@@ -12,6 +12,7 @@ import { reviewCollectively } from './collectiveReview';
 import { analyticalCategory, horizonFit } from './horizonPublicationPolicy';
 import { stampDiscoveryIdentity, stablePublicationId } from './discoveryIdentity';
 import { buildConclusionHierarchyView, p7ActionabilityPrepFields } from './conclusionHierarchyContract';
+import { buildP7ActionabilityFromDiscoveries } from './p7SportingLayer';
 import { buildUnderexplorationReport } from './underexplorationReport';
 import { applyParallelTrajectoryComposition } from './parallelTrajectoryComposition';
 
@@ -362,7 +363,19 @@ export function applyP6({ all = [], selected = [], window = null, voiceKey = 'we
     },
     hierarchy,
     underexploration,
-    p7Prep: p7ActionabilityPrepFields(),
+    p7Prep: (() => {
+      const fromLayer = buildP7ActionabilityFromDiscoveries([
+        ...priorityDiscoveries,
+        ...reserveDiscoveries,
+        ...sourceDiscoveries
+      ]);
+      const hasP7 =
+        (fromLayer.descriptiveConsequences || []).length > 0 ||
+        (fromLayer.conditionalConsequences || []).length > 0 ||
+        (fromLayer.interventionOptions || []).length > 0 ||
+        (fromLayer.sportKnowledgeRefs || []).length > 0;
+      return hasP7 ? fromLayer : p7ActionabilityPrepFields();
+    })(),
     counters,
     priorityReading: explainPriorityCounts({ selectedTotal: collective.priority.length }),
     views: {

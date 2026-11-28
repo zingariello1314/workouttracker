@@ -4,6 +4,7 @@ import RecapAnalyseDetails from './RecapAnalyseDetails';
 import RecapAnalyseExportBar from '../RecapAnalyseExportBar';
 import RecapCardInspectorModal from '../RecapCardInspectorModal';
 import AnalysisVisualInsight from '../AnalysisVisualInsight';
+import P7ImplicationBlock from '../P7ImplicationBlock';
 import { useTranslation } from '../../../../utils/translations';
 import { useWorkout } from '../../../../context/WorkoutContext';
 import { buildRecapPeriodCalendarAnalytics } from '../../../../utils/sport/recapCalendarPeriodAnalytics';
@@ -94,9 +95,13 @@ function motifClass(card, fallback) {
     kind.includes('rhythm') ||
     kind.includes('regular') ||
     kind.includes('continuity') ||
-    kind.includes('freq')
+    kind.includes('freq') ||
+    kind.includes('p7_adaptive_regularity')
   ) {
     return 'r';
+  }
+  if (kind.includes('p7_practice_projection') || kind.includes('projection')) {
+    return 'p';
   }
   if (kind.includes('pending') || kind.includes('absence') || kind.includes('alert')) return 'al';
   if (
@@ -221,6 +226,7 @@ function AnalysisCardBody({ card }) {
           {whyOpen ? <p className="mt-1 text-[12px] text-slate-400">{why}</p> : null}
         </div>
       ) : null}
+      <P7ImplicationBlock p7={card?.metrics?.p7} />
     </>
   );
 }

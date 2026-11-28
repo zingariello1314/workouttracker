@@ -92,20 +92,24 @@ export function buildConclusionHierarchyView({ priority = [], reserve = [], supp
 }
 
 /**
- * Champs préparatoires P7 (conséquences descriptives seulement en P6).
- * Ne produit pas de recommandations sportives ni de projections physiologiques.
+ * Fallback P7Prep — utilisé lorsque la couche `p7SportingLayer` n’a rien attaché.
+ * Le remplissage réel passe par `buildP7ActionabilityFromDiscoveries` (P7 ouverte).
  */
 export function p7ActionabilityPrepFields(claimOrDiscovery = {}) {
   const metrics = claimOrDiscovery?.metrics || claimOrDiscovery?.discovery?.metrics || {};
+  const p7 = metrics.p7 || {};
   return {
     schema: 'momentum.p7ActionabilityPrep.v1',
-    descriptiveConsequences: metrics.descriptiveConsequences || [],
-    conditionalConsequences: metrics.conditionalConsequences || [],
+    descriptiveConsequences:
+      metrics.descriptiveConsequences || (p7.implication ? [p7.implication] : []),
+    conditionalConsequences:
+      metrics.conditionalConsequences || (p7.projection ? [p7.projection] : []),
     continuityHypotheses: metrics.continuityHypotheses || [],
-    interventionOptions: [], // P7
-    followUpIndicators: metrics.followUpIndicators || [],
-    contraindications: [], // P7
-    sportKnowledgeRefs: [], // P7
-    limit: 'P6 autorise seulement les conséquences organisationnelles démontrables. Pas de prédiction physiologique.'
+    interventionOptions: p7.advice ? [p7.advice] : [],
+    followUpIndicators: metrics.followUpIndicators || p7.followUpIndicators || [],
+    contraindications: p7.sportKnowledgeRefs?.flatMap((r) => r.prohibited || []) || [],
+    sportKnowledgeRefs: p7.sportKnowledgeRefs || [],
+    limit:
+      'P7 : implications et scénarios conditionnels traçables uniquement. Pas de prédiction physiologique ni d’objectif inventé.'
   };
 }

@@ -36,6 +36,7 @@ import {
 } from './recapEditorialSelection';
 import { buildExerciseNameMap } from './recapAdaptiveWorkerContract';
 import { applyP6 } from './p6Pipeline';
+import { applyP7Layer } from './p7SportingLayer';
 import {
   buildExerciseBaselines,
   buildSessionCatalog,
@@ -435,12 +436,32 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
     }
     return '';
   };
-  const all = polished.map((d) =>
+  const named = polished.map((d) =>
     withRepairedDisplayName(d, resolveName, {
       snapshot: opts.snapshot || null,
       nameById
     })
   );
+  // P7 — implications / régularité adaptative / projections (vertical v1).
+  // N’altère pas les découvertes P6 : enrichit metrics.p7 et peut ajouter des cartes P7.
+  const voiceKeyForP7 = comparisons.voice?.key || 'week';
+  const openEndP7 =
+    Boolean(opts.window?.end) &&
+    String(opts.window.end) === String(opts.todayYmd || parisTodayYmd());
+  const p7Pack = measure('p7Layer', () =>
+    applyP7Layer({
+      discoveries: named,
+      snapshot: opts.snapshot || null,
+      window: opts.window || comparisons.period?.window || null,
+      getExerciseNameById: opts.getExerciseNameById || null,
+      openEnd: openEndP7,
+      programChanged: Boolean(opts.programChanged),
+      plannedMissEvidence: opts.plannedMissEvidence ?? null,
+      horizonDays: voiceKeyForP7 === 'week' ? 21 : 28,
+      voiceKey: voiceKeyForP7
+    })
+  );
+  const all = [...(p7Pack.discoveries || named), ...(p7Pack.extras || [])];
   const editorialTrace = all
     .map((d) => {
       const v = editorialValidateDiscovery(d, { voiceKey: comparisons.voice?.key });
@@ -531,6 +552,11 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       ...p6,
       structuralGraph: structuralPack?.graph || null,
       omissionCtx: structuralPack?.omissionCtx || null
+    },
+    p7: {
+      meta: p7Pack?.meta || null,
+      identityReady: Boolean(p7Pack?.identity?.ready),
+      extrasCount: (p7Pack?.extras || []).length
     },
     structuralGraph: structuralPack?.graph || null,
     packRole: 'pipeline',

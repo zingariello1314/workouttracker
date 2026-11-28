@@ -32,8 +32,8 @@ function ymd(offsetFromBase, base = '2026-09-28') {
 }
 
 describe('v38b ajustement — week_structural vs ancrage fenêtre', () => {
-  it('édition editorial = p6-sovereign-v38b', () => {
-    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p6-sovereign-v38b');
+  it('édition editorial = p7-open-v1', () => {
+    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p7-open-v1');
   });
 
   it('applique week_structural_context_not_priority (baisse de score réelle, pas no-op)', () => {

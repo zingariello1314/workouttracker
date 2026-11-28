@@ -42,8 +42,8 @@ function trajFrom(totals, exerciseId = 703294235) {
 }
 
 describe('Post-P6 — édition', () => {
-  it('bumpe editorial v38b (ajustement restitution)', () => {
-    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p6-sovereign-v38b');
+  it('bumpe editorial v39 (cohérence analytique)', () => {
+    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p7-open-v1');
   });
 });
 

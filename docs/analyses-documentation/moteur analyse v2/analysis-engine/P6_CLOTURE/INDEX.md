@@ -16,8 +16,9 @@
 | Jalon restitution v38 | [RAPPORT_JALON_RESTITUTION_V38.md](./RAPPORT_JALON_RESTITUTION_V38.md) |
 | Recette visuelle v38 | [RECETTE_V38_VISUEL.md](./RECETTE_V38_VISUEL.md) |
 | Ajustement v38b | [AJUSTEMENT_V38B_RESTITUTION.md](./AJUSTEMENT_V38B_RESTITUTION.md) |
+| **Jalon cohérence v39** | [RAPPORT_JALON_V39_COHERENCE.md](./RAPPORT_JALON_V39_COHERENCE.md) |
 
 Pack source : `artifacts/analysis-eval/p6-closure-v36/zip/` (audit `2026-11-27T20:23:27Z`).  
 Scripts : `run-independent-replay.mjs`, `build-blind-and-quality.mjs`.
 
-> **Post-clôture :** v37 raisonnement · v38 restitution visuelle · **v38b** ajustement classement/lisibilité — P6 reste clôturée · NO-GO P7 · pas Mission 38.
+> **Post-clôture :** v37–v39. **P6 clôturée.** **P7 ouverte** → [../P7_OUVERTURE/RAPPORT_OUVERTURE_P7_VERTICAL_V1.md](../P7_OUVERTURE/RAPPORT_OUVERTURE_P7_VERTICAL_V1.md) · P8 non ouverte · aucun commit.

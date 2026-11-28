@@ -28,6 +28,9 @@ export default function AnalysisVisualInsight({ spec }) {
   if (spec.kind === 'trajectory_sessions') {
     return <TrajectorySessionsChart spec={spec} />;
   }
+  if (spec.kind === 'calendar_distribution') {
+    return <CalendarDistributionChart spec={spec} />;
+  }
   return null;
 }
 
@@ -148,6 +151,41 @@ function RelativeConcentrationChart({ spec }) {
             ]}
           />
           <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={18} label={{ position: 'right', fill: '#94a3b8', fontSize: 10, formatter: (_v, _i, entry) => entry?.detail || `${entry?.value ?? ''} %` }}>
+            {data.map((entry) => (
+              <Cell key={entry.name} fill={entry.fill} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartShell>
+  );
+}
+
+function CalendarDistributionChart({ spec }) {
+  const data = useMemo(
+    () =>
+      (spec.series || []).map((s) => ({
+        name: s.label || String(s.date || '').slice(5),
+        value: s.trained ? s.value : null,
+        fill: s.open ? '#64748b' : s.trained ? '#fbbf24' : '#1e293b',
+        status: s.open ? 'en cours' : s.trained ? 'enregistré' : 'sans enregistrement'
+      })),
+    [spec]
+  );
+  return (
+    <ChartShell title={spec.title} alt={spec.alt} note={spec.meta?.note}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
+          <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 9 }} interval="preserveStartEnd" />
+          <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={32} />
+          <Tooltip
+            contentStyle={{ background: '#0f172a', border: '1px solid #334155', fontSize: 12 }}
+            formatter={(v, _n, ctx) => [
+              v != null ? `${Math.round(v)} reps` : ctx?.payload?.status || '—',
+              ''
+            ]}
+          />
+          <Bar dataKey="value" radius={[3, 3, 0, 0]} barSize={14}>
             {data.map((entry) => (
               <Cell key={entry.name} fill={entry.fill} />
             ))}

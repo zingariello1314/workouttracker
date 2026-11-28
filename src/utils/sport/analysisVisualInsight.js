@@ -103,12 +103,25 @@ export function normalizeVisualMetrics(discovery) {
     }
   }
 
-  // Trajectoire — sessions déjà sur metrics via trajectoryToMetrics
+  // Calendrier / répartition — avant toute trajectoire
   if (
-    flat.trajectoryPrimaryStory === 'outlier_driven' ||
-    flat.composedEvidence?.continuity?.kind === 'isolated_outlier' ||
-    flat.visualKind === 'trajectory_sessions' ||
-    (Array.isArray(flat.sessionTotals) && flat.sessionTotals.length >= 3)
+    kind === 'disc_volume_shape' ||
+    kind === 'disc_calendar_rhythm' ||
+    flat.visualKind === 'calendar_distribution'
+  ) {
+    if (!flat.visualKind) flat.visualKind = 'calendar_distribution';
+  }
+
+  // Trajectoire — sessions déjà sur metrics via trajectoryToMetrics
+  // Ne pas dériver une trajectoire depuis de simples dayRows de volume_shape.
+  if (
+    flat.visualKind !== 'calendar_distribution' &&
+    kind !== 'disc_volume_shape' &&
+    kind !== 'disc_calendar_rhythm' &&
+    (flat.trajectoryPrimaryStory === 'outlier_driven' ||
+      flat.composedEvidence?.continuity?.kind === 'isolated_outlier' ||
+      flat.visualKind === 'trajectory_sessions' ||
+      (Array.isArray(flat.sessionTotals) && flat.sessionTotals.length >= 3))
   ) {
     if (!flat.visualKind && (flat.sessionTotals?.length >= 3 || flat.sessions?.length >= 3)) {
       flat.visualKind = 'trajectory_sessions';
@@ -119,7 +132,7 @@ export function normalizeVisualMetrics(discovery) {
 }
 
 /**
- * @typedef {'volume_freq_content'|'relative_concentration'|'trajectory_sessions'|null} VisualInsightKind
+ * @typedef {'volume_freq_content'|'relative_concentration'|'trajectory_sessions'|'calendar_distribution'|null} VisualInsightKind
  */
 
 /**
@@ -130,6 +143,8 @@ export function buildVisualInsightSpec(discovery) {
   if (!discovery) return null;
   const m = normalizeVisualMetrics(discovery);
   const kind = String(discovery.kind || '');
+
+  if (m.visualKind === 'none' || m.suppressVisual === true) return null;
 
   const fromExplicit = buildFromExplicitVisualKind(m, discovery);
   if (fromExplicit) return fromExplicit;
@@ -152,13 +167,25 @@ export function buildVisualInsightSpec(discovery) {
     if (rel) return rel;
   }
   if (
-    m.composedEvidence?.continuity?.kind === 'isolated_outlier' ||
-    m.trajectoryPrimaryStory === 'outlier_driven' ||
-    m.composedEvidence?.primaryPhenomenon?.primaryStory === 'outlier_driven' ||
-    m.visualKind === 'trajectory_sessions' ||
-    (Array.isArray(m.composedEvidence?.observations) && m.composedEvidence.observations.length >= 3) ||
-    (Array.isArray(m.sessionTotals) && m.sessionTotals.length >= 3) ||
-    (Array.isArray(m.sessions) && m.sessions.length >= 3)
+    kind === 'disc_volume_shape' ||
+    kind === 'disc_calendar_rhythm' ||
+    m.visualKind === 'calendar_distribution'
+  ) {
+    const cal = buildCalendarDistribution(m, discovery);
+    if (cal) return cal;
+  }
+  if (
+    kind !== 'disc_volume_shape' &&
+    kind !== 'disc_calendar_rhythm' &&
+    (m.composedEvidence?.continuity?.kind === 'isolated_outlier' ||
+      m.trajectoryPrimaryStory === 'outlier_driven' ||
+      m.composedEvidence?.primaryPhenomenon?.primaryStory === 'outlier_driven' ||
+      m.visualKind === 'trajectory_sessions' ||
+      (Array.isArray(m.composedEvidence?.observations) && m.composedEvidence.observations.length >= 3) ||
+      (Array.isArray(m.sessionTotals) && m.sessionTotals.length >= 3) ||
+      (Array.isArray(m.sessions) &&
+        m.sessions.length >= 3 &&
+        (m.trajectoryOk || m.composedEvidence || m.exerciseId != null)))
   ) {
     const traj = buildTrajectorySessions(m, discovery);
     if (traj) return traj;
@@ -181,7 +208,77 @@ function buildFromExplicitVisualKind(m, discovery) {
   if (m.visualKind === 'volume_freq_content') return buildVolumeFreqContent(m, discovery);
   if (m.visualKind === 'relative_concentration') return buildRelativeConcentration(m, discovery);
   if (m.visualKind === 'trajectory_sessions') return buildTrajectorySessions(m, discovery);
+  if (m.visualKind === 'calendar_distribution') return buildCalendarDistribution(m, discovery);
   return null;
+}
+
+function enumerateYmdInclusive(start, end) {
+  if (!start || !end || start > end) return [];
+  const out = [];
+  const cur = new Date(`${String(start).slice(0, 10)}T12:00:00`);
+  const last = new Date(`${String(end).slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(cur.getTime()) || Number.isNaN(last.getTime())) return [];
+  while (cur <= last) {
+    out.push(cur.toISOString().slice(0, 10));
+    cur.setDate(cur.getDate() + 1);
+  }
+  return out;
+}
+
+function buildCalendarDistribution(m, discovery) {
+  const start = m.windowStart || m.windows?.primary?.start || discovery.metrics?.windowStart || null;
+  const end = m.windowEnd || m.windows?.primary?.end || discovery.metrics?.windowEnd || null;
+  const rows =
+    (Array.isArray(m.dayRows) && m.dayRows) ||
+    (Array.isArray(m.daysDetail) && m.daysDetail) ||
+    null;
+  const byDate = new Map();
+  (rows || []).forEach((r) => {
+    const d = r.date || r.ymd;
+    if (!d) return;
+    byDate.set(String(d).slice(0, 10), num(r.reps ?? r.value ?? r.totalReps) || 0);
+  });
+  let dates = start && end ? enumerateYmdInclusive(start, end) : [...byDate.keys()].sort();
+  if (m.openEnd && dates.length && dates[dates.length - 1] === end && !byDate.get(end)) {
+    // Jour en cours sans enregistrement : visible comme « en cours », pas comme 0 reps.
+    // On le garde dans la série avec flag open.
+  }
+  if (!dates.length && byDate.size) dates = [...byDate.keys()].sort();
+  if (dates.length < 2) return null;
+  const openEnd = m.openEnd === true;
+  const series = dates.map((date, i) => {
+    const has = byDate.has(date);
+    const value = has ? byDate.get(date) : null;
+    const isOpen = openEnd && i === dates.length - 1 && !has;
+    return {
+      id: `d${i}`,
+      label: String(date).slice(5),
+      date,
+      value: has ? value : null,
+      unit: 'reps',
+      trained: has && value > 0,
+      missing: !has,
+      open: isOpen,
+      // Jamais fabriquer une séance à 0 reps pour un jour sans enregistrement.
+      highlight: isOpen ? 'open' : has && value > 0 ? 'trained' : 'empty'
+    };
+  });
+  const trained = series.filter((s) => s.trained);
+  if (trained.length < 1) return null;
+  return {
+    kind: 'calendar_distribution',
+    title: 'Répartition sur le calendrier',
+    alt: `${trained.length} journée(s) avec répétitions sur ${dates.length} jours de fenêtre ; les jours sans enregistrement ne sont pas des séances à 0.`,
+    revision: revisionOf(discovery, m),
+    series,
+    meta: {
+      openEnd,
+      windowStart: start,
+      windowEnd: end,
+      trainedDays: trained.length,
+      note: 'Jours sans barre = pas d’enregistrement (≠ 0 répétitions).'
+    }
+  };
 }
 
 function buildVolumeFreqContent(m, discovery) {
@@ -302,6 +399,7 @@ function buildTrajectorySessions(m, discovery) {
   }
   if (points.length < 3) return null;
   const name =
+    m.displayName ||
     m.composedEvidence?.primaryPhenomenon?.name ||
     m.name ||
     m.exerciseName ||
@@ -315,6 +413,20 @@ function buildTrajectorySessions(m, discovery) {
     last != null &&
     plateau.every((v) => Math.abs(v - plateau[0]) / Math.max(1, plateau[0]) < 0.12) &&
     last <= plateau[0] * 0.85;
+  // Plateau parfaitement plat sans atypique : peu de valeur ajoutée vs le texte.
+  const perfectlyFlat =
+    !atypical &&
+    values.length >= 3 &&
+    values.every((v) => Math.abs(v - values[0]) < 0.5);
+  if (perfectlyFlat && m.allowFlatTrajectoryVisual !== true) {
+    return null;
+  }
+  const homonymNote =
+    m.distinctStorageLine && m.lastSessionDate
+      ? `Trajectoire distincte — dernière séance ${m.lastSessionDate}${
+          m.habitualWeekday ? ` (${m.habitualWeekday})` : ''
+        }.`
+      : null;
   return {
     kind: 'trajectory_sessions',
     title: `${String(name).trim()} — séances`,
@@ -334,9 +446,12 @@ function buildTrajectorySessions(m, discovery) {
     meta: {
       atypical,
       connectMeans: false,
-      note: atypical
-        ? 'Point final atypique — ne pas lire comme une baisse progressive.'
-        : null
+      distinctStorageLine: Boolean(m.distinctStorageLine),
+      lastSessionDate: m.lastSessionDate || null,
+      habitualWeekday: m.habitualWeekday || null,
+      note: [atypical ? 'Point final atypique — ne pas lire comme une baisse progressive.' : null, homonymNote]
+        .filter(Boolean)
+        .join(' ') || null
     }
   };
 }

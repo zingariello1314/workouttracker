@@ -23,8 +23,8 @@ function ymd(offsetFromBase, base = '2026-09-28') {
 }
 
 describe('Recette v38 — édition', () => {
-  it('editorial = p6-sovereign-v38b', () => {
-    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p6-sovereign-v38b');
+  it('editorial = p7-open-v1', () => {
+    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p7-open-v1');
   });
 });
 

@@ -12,7 +12,9 @@ export const ANALYSIS_EDITION_PARTS = Object.freeze({
   program: 'structural-context-v4',
   identity: 'discovery-occurrence-v1',
   scope: 'short-window-anchor-v1',
-  editorial: 'p6-sovereign-v38b',
+  editorial: 'p7-open-v1',
+  /** Ouverture officielle P7 — implications / régularité / projections (base P6 v39). */
+  p7: 'implications-regularity-projection-v1',
   consolidation: 'narrative-coherence-v3',
   stimulus: 'challenge-unknown-v1',
   review: 'collective-pass4-v13',
@@ -48,6 +50,7 @@ export function analysisEditionKey(parts = ANALYSIS_EDITION_PARTS) {
  */
 export function analysisMissionLabel(parts = ANALYSIS_EDITION_PARTS) {
   const ed = String(parts.editorial || '');
+  if (/^p7-open/i.test(ed)) return 'P7 — Implications & projections';
   const m = ed.match(/p6-sovereign-v(\d+)/i);
   if (!m) return 'Mission P6';
   const n = Number(m[1]);

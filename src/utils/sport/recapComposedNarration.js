@@ -198,6 +198,9 @@ export function titleFromComposedEvidence(composed, { name } = {}) {
     return `${label} : volume par séance en hausse`;
   }
 
+  if (story === 'fluctuation_no_trend' || composed?.shape?.highSessionVariability) {
+    return `${label} : volume sans tendance nette`;
+  }
   if (cont === 'stable_plateau' || story === 'plateau') {
     return `${label} : volume par séance stable`;
   }

@@ -323,7 +323,11 @@ export function detectDiscoveries(cmp, extras = {}) {
         title: calendar.title,
         body: calendar.body,
         evidence: calendar.evidence,
-        metrics: calendar.metrics || null,
+        metrics: {
+          ...(calendar.metrics || {}),
+          visualKind: 'calendar_distribution',
+          openEnd: p.window?.end === parisTodayYmd()
+        },
         weights: { importance: 0.84, reliability: 0.9, novelty: 0.8, fit: isWeek ? 1 : 0.86 }
       })
     );
@@ -451,14 +455,21 @@ export function detectDiscoveries(cmp, extras = {}) {
       ? `Tu as réalisé ${fmtInt(p.totalReps)} répétitions en ${describeActivityDuration(p)}`
       : `${p.trainingDays} séance${p.trainingDays > 1 ? 's' : ''}, ${fmtInt(p.totalReps)} répétitions et ${describeActivityDuration(p)}`;
     const perSess = isToday ? '' : sessionRhythmClause(p);
+    const windowOpen =
+      Boolean(p.window?.end) && p.window.end === (typeof parisTodayYmd === 'function' ? parisTodayYmd() : p.window.end);
     const habitBit =
       habitRate != null && weekRate != null
-        ? `. Ton rythme hebdomadaire reste donc ${Math.abs(weekRate - habitRate) < 0.6 ? 'proche' : weekRate < habitRate ? 'inférieur' : 'supérieur'} à ton niveau habituel de ${formatRateFr(habitRate)} séances/semaine`
+        ? windowOpen && weekRate + 0.4 < habitRate
+          ? `. Sur les journées déjà écoulées, le rythme annualisé (${formatRateFr(weekRate)} séances/semaine) est sous ton habitude de ${formatRateFr(habitRate)} — comparaison provisoire tant que la fenêtre n’est pas clôturée`
+          : `. Ton rythme hebdomadaire reste donc ${Math.abs(weekRate - habitRate) < 0.6 ? 'proche' : weekRate < habitRate ? 'inférieur' : 'supérieur'} à ton niveau habituel de ${formatRateFr(habitRate)} séances/semaine`
         : weekRate != null
-          ? `. Tu es actuellement autour de ${formatRateFr(weekRate)} séances par semaine`
+          ? windowOpen
+            ? `. Tu es actuellement autour de ${formatRateFr(weekRate)} séances par semaine (fenêtre encore ouverte)`
+            : `. Tu es actuellement autour de ${formatRateFr(weekRate)} séances par semaine`
           : '';
     const sparse =
       !isToday &&
+      !windowOpen &&
       p.trainingDays <= 2 &&
       habitRate != null &&
       weekRate != null &&
@@ -468,7 +479,16 @@ export function detectDiscoveries(cmp, extras = {}) {
         ? `La baisse vient du nombre de journées entraînées, pas d'une séance particulièrement courte. ${fmtInt(p.totalReps)} reps sur une seule journée, c'est une organisation plus dense que ton rythme habituel`
         : `Tu n'as pas seulement réduit le total : tu as changé la façon dont il est réparti. Une semaine isolée ne pose pas de problème en soi ; elle rompt avec une organisation habituellement étalée sur plusieurs jours`
       : !isToday && p.trainingDays >= 2 && p.repsPerSession != null && p.repsPerSession >= 200
-        ? `Les séances restent longues. Ce qui change, c'est le nombre de journées, pas la durée de chacune`
+        ? (() => {
+            const dur = describeActivityDuration(p);
+            const durationUnknown = /aucune durée/i.test(dur);
+            // Inconnu ≠ zéro : ne pas affirmer que les séances « restent longues »
+            // quand aucune durée de renforcement n’est mesurée sur la population.
+            if (durationUnknown) {
+              return `Les journées actives restent chargées en répétitions (≈${fmtInt(p.repsPerSession)} / journée). Ce qui change, c’est le nombre de journées, pas le volume moyen par journée active — aucune durée de séance comparable n’est enregistrée pour soutenir une affirmation sur la longueur`;
+            }
+            return `Les séances restent longues (${dur}). Ce qui change, c’est le nombre de journées, pas la durée de chacune`;
+          })()
         : '';
     const volumeTitle = isToday
       ? 'Le volume réalisé aujourd\'hui reste élevé par séance'
@@ -504,7 +524,15 @@ export function detectDiscoveries(cmp, extras = {}) {
         body: volReading.body,
         evidence: '',
         weights: { importance: 0.96, reliability: 0.94, novelty: 0.82, fit: 1 },
-        metrics: periodTraceMetrics(p, { weekRate, habitRate, readingBeats: volReading.beats })
+        metrics: periodTraceMetrics(p, {
+          weekRate,
+          habitRate,
+          readingBeats: volReading.beats,
+          visualKind: 'calendar_distribution',
+          openEnd: Boolean(p.window?.end) && p.window.end === parisTodayYmd(),
+          // Ne pas laisser `sessions` déclencher une courbe de trajectoire trompeuse.
+          sessions: undefined
+        })
       })
     );
   }
@@ -3698,8 +3726,29 @@ export function detectDiscoveries(cmp, extras = {}) {
         half.decomposition?.ok &&
         Math.abs(Number(half.decomposition.volumePct) || 0) >= 8
       ) {
-        const populationNote =
-          ' Population : journées avec répétitions de renforcement (pas toutes les journées actives du calendrier).';
+        // Cohérence v39 : volume total (inclusif) ≠ volume classique (familles).
+        // Les deux cartes peuvent être simultanément correctes — populations distinctes.
+        const classicRecent = out.find(
+          (row) => row?.kind === 'disc_program_family_volume_decomposition'
+        );
+        const classicVol =
+          classicRecent?.metrics?.decomposition?.recent?.volume ??
+          classicRecent?.metrics?.observedValues?.find((o) => o.id === 'volumeRecent')?.value ??
+          null;
+        const classicPrev =
+          classicRecent?.metrics?.decomposition?.previous?.volume ??
+          classicRecent?.metrics?.observedValues?.find((o) => o.id === 'volumePrevious')?.value ??
+          null;
+        const populationNote = [
+          ' Population : journées avec répétitions de renforcement (pas toutes les journées actives du calendrier).',
+          classicVol != null
+            ? ` Distinct du volume classique des familles de séances${
+                classicPrev != null
+                  ? ` (${fmtInt(classicPrev)}→${fmtInt(classicVol)} reps classiques)`
+                  : ` (${fmtInt(classicVol)} reps classiques sur la période)`
+              } : complément hors classique non attribué automatiquement (GTG / défis / autres).`
+            : ' Distinct du volume classique des familles : un complément hors classique peut évoluer séparément sans invalider cette décomposition.'
+        ].join('');
         out.push(
           discovery({
             kind: 'disc_composed_volume_decomp',
@@ -3719,6 +3768,9 @@ export function detectDiscoveries(cmp, extras = {}) {
               contentEffect: half.decomposition?.content ?? null,
               netDelta: half.decomposition?.observed ?? null,
               population: 'strength_positive_reps_days',
+              relatedPopulation: 'classic_session_families',
+              relatedClassicVolume: classicVol,
+              relatedPreviousClassicVolume: classicPrev,
               strengthDaysBefore: daysBefore,
               strengthDaysAfter: daysAfter,
               calendarTrainingDaysBefore: volumeBaseline.trainingDays ?? null,
@@ -4044,18 +4096,28 @@ export function bestCalendarMonths(repsByDate, window = null) {
 export function periodTraceMetrics(periodObj, extra = {}) {
   const repsByDate = periodObj?.repsByDate || {};
   const dayRows = Object.entries(repsByDate)
-    .map(([date, reps]) => ({ date, reps: Number(reps) || 0 }))
+    .map(([date, reps]) => ({ date, reps: Number(reps) || 0, trained: Number(reps) > 0 }))
     .filter((r) => r.reps > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
-  return {
-    ...extra,
+  const base = {
     dates: dayRows.map((r) => r.date),
     daysDetail: dayRows,
-    sessions: dayRows,
+    dayRows,
     trainingDays: periodObj?.trainingDays ?? dayRows.length,
     totalReps: periodObj?.totalReps ?? null,
     windowStart: periodObj?.window?.start || null,
     windowEnd: periodObj?.window?.end || null
+  };
+  // `sessions` seulement si explicitement demandé — sinon une courbe trajectoire
+  // trompeuse peut être construite pour une carte de répartition calendaire.
+  if (extra.includeSessionRows === true) {
+    base.sessions = dayRows;
+  }
+  const { includeSessionRows: _omit, sessions: sessionsOverride, ...rest } = extra;
+  return {
+    ...base,
+    ...rest,
+    ...(sessionsOverride !== undefined ? { sessions: sessionsOverride } : {})
   };
 }
 

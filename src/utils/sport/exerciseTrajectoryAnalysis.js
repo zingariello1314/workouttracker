@@ -48,6 +48,62 @@ function median(nums) {
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 }
 
+function meanOf(nums) {
+  const a = (nums || []).filter((n) => Number.isFinite(n));
+  if (!a.length) return null;
+  return a.reduce((s, n) => s + n, 0) / a.length;
+}
+
+function weekdayLabelFr(ymd) {
+  const d = new Date(`${String(ymd || '').slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][d.getDay()] || null;
+}
+
+/**
+ * Homonymes (même nom affiché, ids distincts) : libellé utilisateur sans fusionner les clés.
+ * Préfère un jour de semaine stable, sinon la dernière date observée.
+ */
+export function resolveHomonymDisplay(identity, sessionsTrace = [], peers = null) {
+  const baseName = String(identity?.name || '').trim() || 'mouvement';
+  const homonyms = peers?.skippedSameLabel || [];
+  const dates = (sessionsTrace || []).map((s) => s?.date).filter(Boolean).sort();
+  const last = dates[dates.length - 1] || null;
+  const first = dates[0] || null;
+  if (!homonyms.length) {
+    return {
+      displayName: baseName,
+      titleName: baseName,
+      distinctStorageLine: false,
+      lastSessionDate: last,
+      firstSessionDate: first,
+      sessionCount: dates.length,
+      habitualWeekday: null,
+      homonymPeerIds: []
+    };
+  }
+  const weekdays = dates.map(weekdayLabelFr).filter(Boolean);
+  const sameWd =
+    weekdays.length >= 2 && weekdays.every((w) => w === weekdays[0]) ? weekdays[0] : null;
+  const singleWd = weekdays.length === 1 ? weekdays[0] : null;
+  const habitualWeekday = sameWd || singleWd;
+  let qualifier = null;
+  if (habitualWeekday) qualifier = `séance du ${habitualWeekday}`;
+  else if (last) qualifier = `ligne vue jusqu’au ${last}`;
+  else if (dates.length) qualifier = `${dates.length} séances documentées`;
+  const titleName = qualifier ? `${baseName} — ${qualifier}` : baseName;
+  return {
+    displayName: titleName,
+    titleName,
+    distinctStorageLine: true,
+    lastSessionDate: last,
+    firstSessionDate: first,
+    sessionCount: dates.length,
+    habitualWeekday,
+    homonymPeerIds: homonyms.map((h) => String(h.exerciseId || h.id || '')).filter(Boolean)
+  };
+}
+
 function mean(nums) {
   const a = (nums || []).filter((n) => Number.isFinite(n));
   if (!a.length) return null;
@@ -167,7 +223,7 @@ function buildSessionList(snapshot, exerciseId, window) {
  * Un rebound (remontée depuis un creux) ne doit JAMAIS masquer un recul net
  * early→late : on sépare `kind` (motif local) et `path` / `primaryStory` (bilan).
  */
-function classifyShape(sessionTotals, sessionMeta = []) {
+export function classifyShape(sessionTotals, sessionMeta = []) {
   const vals = (sessionTotals || []).filter((n) => Number.isFinite(n) && n > 0);
   if (vals.length < 2) {
     return {
@@ -254,11 +310,21 @@ function classifyShape(sessionTotals, sessionMeta = []) {
           ? 'still_down'
           : 'unclear';
 
+  const meanAll = meanOf(vals);
+  const variance =
+    meanAll != null && meanAll > 0
+      ? vals.reduce((s, v) => s + (v - meanAll) ** 2, 0) / vals.length
+      : 0;
+  const sessionCv = meanAll != null && meanAll > 0 ? Math.sqrt(variance) / meanAll : 0;
+  // CV élevé + bilan early≈late : fluctuation sans tendance, pas un plateau « plat ».
+  const highSessionVariability = sessionCv >= 0.15 && vals.length >= 4;
+
   let kind = 'fluctuation';
   if (monotoneDown(lastN) || monotoneDown(vals)) kind = 'steady_decline';
   else if (monotoneUp(lastN) || monotoneUp(vals)) kind = 'steady_rise';
-  else if (Math.abs(delta || 0) < 8 && vals.length >= 3) kind = 'plateau';
-  else if (delta != null && delta <= -15) kind = 'decline_phases';
+  else if (Math.abs(delta || 0) < 8 && vals.length >= 3) {
+    kind = highSessionVariability ? 'fluctuation' : 'plateau';
+  } else if (delta != null && delta <= -15) kind = 'decline_phases';
   else if (delta != null && delta >= 15) kind = 'rise_phases';
 
   let path = kind;
@@ -292,6 +358,7 @@ function classifyShape(sessionTotals, sessionMeta = []) {
   else if (path === 'decline_then_full_recovery') primaryStory = 'recovered';
   else if (path === 'decline_then_partial_recovery') primaryStory = 'partial_recovery';
   else if (kind === 'plateau') primaryStory = 'plateau';
+  else if (kind === 'fluctuation' && Math.abs(delta || 0) < 8) primaryStory = 'fluctuation_no_trend';
   else if (kind === 'steady_decline' || kind === 'decline_phases') primaryStory = 'net_decline';
   else if (kind === 'steady_rise' || kind === 'rise_phases') primaryStory = 'net_rise';
 
@@ -374,6 +441,8 @@ function classifyShape(sessionTotals, sessionMeta = []) {
     trailingDeclineCount,
     terminalPunctualDrop: Boolean(terminalPunctualDrop),
     terminalPunctualRise: Boolean(terminalPunctualRise),
+    sessionCv: round1(sessionCv),
+    highSessionVariability: Boolean(highSessionVariability),
     precedingPlateauMedian: preceding.length ? round1(precedingMed) : null,
     trough: {
       value: round1(troughVal),
@@ -786,9 +855,24 @@ function horizonPhrase(window) {
   return 'la période affichée';
 }
 
-function buildFindings({ identity, volume, setMechanism, shape, peers, installation, mode, temporalScope = null, window = null }) {
+function buildFindings({
+  identity,
+  volume,
+  setMechanism,
+  shape,
+  peers,
+  installation,
+  mode,
+  temporalScope = null,
+  window = null,
+  sessionsTrace = []
+}) {
   const limits = [];
   const positions = [];
+  const homonym = resolveHomonymDisplay(identity, sessionsTrace, peers);
+  // Titres : nom désambiguïsé si homonyme ; prose interne garde le nom court.
+  const label = homonym.titleName || identity.name;
+  const shortName = identity.name;
 
   if (!setMechanism.available) {
     limits.push({
@@ -837,8 +921,14 @@ function buildFindings({ identity, volume, setMechanism, shape, peers, installat
   const arcN = shape.sessionCount || temporalScope?.arcSessionCount || volume.windowSessionCount || 0;
   const lexicon = resolveVolumeLexicon({ setMechanism, peers, ok: true });
   const volumeNoun = lexicon.maySayPerformance
-    ? `tes performances en ${identity.name.toLowerCase()}`
-    : `ton volume de répétitions enregistré sur ${identity.name.toLowerCase()}`;
+    ? `tes performances en ${shortName.toLowerCase()}`
+    : `ton volume de répétitions enregistré sur ${shortName.toLowerCase()}`;
+  const homonymScope =
+    homonym.distinctStorageLine && homonym.lastSessionDate
+      ? ` Cette trajectoire (stockage distinct) s’arrête au ${homonym.lastSessionDate}${
+          homonym.habitualWeekday ? ` — créneau typique : ${homonym.habitualWeekday}` : ''
+        } ; une autre ligne porte le même nom sans être fusionnée.`
+      : '';
   const scopeLead = (() => {
     if (!temporalScope?.interpretingWithHistory) return '';
     const before = temporalScope.contextSessionCountBeforeWindow || 0;
@@ -874,17 +964,16 @@ function buildFindings({ identity, volume, setMechanism, shape, peers, installat
         }. C’est une répétition du format, pas encore une installation durable dans le programme.`
       };
     } else if (installation.kind === 'first_session') {
-      const homonym = (peers.skippedSameLabel || []).length > 0;
-      titleHint = homonym
-        ? `${identity.name} : une ligne, une séance`
-        : `${identity.name} entre dans ton historique`;
+      titleHint = homonym.distinctStorageLine
+        ? `${label} : une ligne, une séance`
+        : `${shortName} entre dans ton historique`;
       main = {
         stance: 'established',
-        text: homonym
-          ? `Cette ligne de ${identity.name} n’a qu’une séance dans la période (${volume.windowTotal} répétitions). Une autre ligne porte le même nom sans équivalence démontrée : elles restent séparées.`
+        text: homonym.distinctStorageLine
+          ? `Cette ligne de ${shortName} n’a qu’une séance dans la période (${volume.windowTotal} répétitions). Une autre ligne porte le même nom sans équivalence démontrée : elles restent séparées.`
           : installation.firstEver
-            ? `Tu enregistres ${identity.name} pour la première fois dans l’historique disponible : ${volume.windowTotal} répétitions sur cette séance.`
-            : `Une seule séance de ${identity.name} dans la période (${volume.windowTotal} répétitions).`
+            ? `Tu enregistres ${shortName} pour la première fois dans l’historique disponible : ${volume.windowTotal} répétitions sur cette séance.`
+            : `Une seule séance de ${shortName} dans la période (${volume.windowTotal} répétitions).`
       };
       implication = {
         stance: 'probable',
@@ -1053,23 +1142,23 @@ function buildFindings({ identity, volume, setMechanism, shape, peers, installat
           : '';
 
     if (story === 'outlier_driven' || shape.withoutAtypical?.kind === 'outlier_driven') {
-      titleHint = `${identity.name} : une séance atypique, pas encore une tendance`;
+      titleHint = `${label} : une séance atypique, pas encore une tendance`;
       const plateauBit =
         shape.terminalPunctualDrop && shape.precedingPlateauMedian != null
           ? `Après ${Math.max(0, (shape.sessionCount || 1) - 1)} séances autour de ${shape.precedingPlateauMedian} répétitions, la dernière descend à ${shape.lastPerformance}. Cette baisse ponctuelle réduit la moyenne récente (≈${shape.lateMean}), sans permettre de conclure à un recul installé.`
           : shape.terminalPunctualRise && shape.precedingPlateauMedian != null
             ? `Après un plateau autour de ${shape.precedingPlateauMedian} répétitions, une séance monte à ${shape.lastPerformance}. Écart ponctuel, pas une hausse installée.`
-            : `l’écart sur ${identity.name} (≈${shape.earlyMean} → ≈${shape.lateMean} répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît.`;
+            : `l’écart sur ${shortName} (≈${shape.earlyMean} → ≈${shape.lateMean} répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît.`;
       main = {
         stance: 'watch',
-        text: `${scopeLead}${plateauBit}`
+        text: `${scopeLead}${plateauBit}${homonymScope}`
       };
     } else if (story === 'net_decline' || story === 'partial_recovery') {
       titleHint = almostHalf
-        ? `${identity.name} : presque deux fois moins de répétitions par séance`
+        ? `${label} : presque deux fois moins de répétitions par séance`
         : story === 'partial_recovery'
-          ? `${identity.name} : recul net malgré une reprise partielle`
-          : `${identity.name} : le volume par séance recule`;
+          ? `${label} : recul net malgré une reprise partielle`
+          : `${label} : le volume par séance recule`;
       main = {
         stance: shape.path === 'progressive_decline' || shape.kind === 'steady_decline' ? 'established' : 'probable',
         text: `${scopeLead}${volumeNoun} ${
@@ -1090,30 +1179,36 @@ function buildFindings({ identity, volume, setMechanism, shape, peers, installat
       const lastPerf = shape.lastPerformance ?? shape.referenceLevels?.lastPerformance;
       const troughVal = shape.trough?.value ?? '—';
       const troughDate = troughDateFr ? ` (${troughDateFr})` : '';
-      titleHint = `${identity.name} : recul puis retour au niveau de départ`;
+      titleHint = `${label} : recul puis retour au niveau de départ`;
       main = {
         stance: 'probable',
-        text: `${scopeLead}${identity.name} est passé par un creux (≈${troughVal}${troughDate}) puis la dernière séance est revenue à ≈${lastPerf} répétitions, proche du départ de l’arc (≈${shape.earlyMean}). La moyenne des dernières séances de l’arc (≈${shape.lateMean}) mélange encore creux et reprise : ce n’est pas le niveau final.`
+        text: `${scopeLead}${shortName} est passé par un creux (≈${troughVal}${troughDate}) puis la dernière séance est revenue à ≈${lastPerf} répétitions, proche du départ de l’arc (≈${shape.earlyMean}). La moyenne des dernières séances de l’arc (≈${shape.lateMean}) mélange encore creux et reprise : ce n’est pas le niveau final.${homonymScope}`
       };
     } else if (story === 'net_rise') {
-      titleHint = `${identity.name} : le volume par séance progresse`;
+      titleHint = `${label} : le volume par séance progresse`;
       main = {
         stance: 'probable',
-        text: `${scopeLead}${identity.name} : d’environ ${shape.earlyMean} à ${shape.lateMean} répétitions par séance (${shape.deltaPct} %)${
+        text: `${scopeLead}${shortName} : d’environ ${shape.earlyMean} à ${shape.lateMean} répétitions par séance (${shape.deltaPct} %)${
           arcN >= 3 ? ` sur ${arcN} séances` : ''
-        }.`
+        }.${homonymScope}`
       };
     } else if (story === 'plateau') {
-      titleHint = `${identity.name} : niveau récemment stable`;
+      titleHint = `${label} : niveau récemment stable`;
       main = {
         stance: 'probable',
-        text: `${scopeLead}le volume par séance de ${identity.name} reste autour de ≈${shape.lateMean} répétitions.`
+        text: `${scopeLead}le volume par séance de ${shortName} reste autour de ≈${shape.lateMean} répétitions, avec peu de variation d’une séance à l’autre.${homonymScope}`
+      };
+    } else if (story === 'fluctuation_no_trend') {
+      titleHint = `${label} : volume sans tendance nette`;
+      main = {
+        stance: 'probable',
+        text: `${scopeLead}les séances de ${shortName} oscillent autour de ≈${shape.lateMean} répétitions sans direction early→late claire (variabilité inter-séances, pas un plateau plat).${homonymScope}`
       };
     } else {
-      titleHint = `${identity.name} : évolution irrégulière`;
+      titleHint = `${label} : évolution irrégulière`;
       main = {
         stance: 'indeterminate',
-        text: `${scopeLead}les séances de ${identity.name} ne dessinent pas une tendance nette (${shape.detail}).`
+        text: `${scopeLead}les séances de ${shortName} ne dessinent pas une tendance nette (${shape.detail}).${homonymScope}`
       };
     }
 
@@ -1187,7 +1282,8 @@ function buildFindings({ identity, volume, setMechanism, shape, peers, installat
     limits,
     positions,
     primaryStory: shape.primaryStory || null,
-    path: shape.path || null
+    path: shape.path || null,
+    homonymDisplay: homonym
   };
 }
 
@@ -1401,6 +1497,7 @@ function buildExerciseTrajectoryUncached({
   if (!setMechanism.available) exclusions.push({ id: 'sets', reason: setMechanism.reason });
   if (!peers.available) exclusions.push({ id: 'peers', reason: peers.reason });
 
+  const sessionsTrace = arcSessions.slice(-40);
   const findings = buildFindings({
     identity,
     volume,
@@ -1410,13 +1507,22 @@ function buildExerciseTrajectoryUncached({
     installation,
     mode,
     temporalScope,
-    window
+    window,
+    sessionsTrace
   });
+  const homonymDisplay = resolveHomonymDisplay(identity, sessionsTrace, peers);
 
   const trajectory = {
     ok: true,
     mode,
-    identity,
+    identity: {
+      ...identity,
+      displayName: homonymDisplay.titleName,
+      distinctStorageLine: homonymDisplay.distinctStorageLine,
+      habitualWeekday: homonymDisplay.habitualWeekday,
+      lastSessionDate: homonymDisplay.lastSessionDate
+    },
+    homonymDisplay,
     windows: {
       selected: window,
       previousComparable: prevWin,
@@ -1429,7 +1535,7 @@ function buildExerciseTrajectoryUncached({
       lifetime: allSessions,
       interpretationArc: arcSessions,
       // cap pour metrics/console
-      trace: arcSessions.slice(-40)
+      trace: sessionsTrace
     },
     volume,
     setMechanism,
@@ -1698,6 +1804,11 @@ export function trajectoryToMetrics(trajectory) {
     trajectoryPeers: trajectory.peers?.verdict || null,
     trajectoryReferenceLevels: trajectory.shape?.referenceLevels || null,
     peersSkippedSameLabel: trajectory.peers?.skippedSameLabel || [],
+    distinctStorageLine: Boolean(trajectory.homonymDisplay?.distinctStorageLine),
+    displayName: trajectory.homonymDisplay?.titleName || trajectory.identity?.displayName || null,
+    habitualWeekday: trajectory.homonymDisplay?.habitualWeekday || null,
+    lastSessionDate: trajectory.homonymDisplay?.lastSessionDate || trajectory.identity?.lastSessionDate || null,
+    homonymPeerIds: trajectory.homonymDisplay?.homonymPeerIds || [],
     trajectoryTitleHint: trajectory.findings?.titleHint || null,
     trajectoryImplicationRule: trajectory.findings?.implication?.ruleId || null,
     trajectoryRichness: richness,

@@ -209,6 +209,13 @@ export function classifyContinuity(trajectory) {
       detail: inst.detail || null
     };
   }
+  if (story === 'fluctuation_no_trend' || (shape.highSessionVariability && story !== 'plateau')) {
+    return {
+      kind: 'fluctuation_no_trend',
+      stance: 'probable',
+      detail: 'Volume sans tendance early→late claire, avec variabilité entre séances'
+    };
+  }
   if (story === 'plateau') {
     return {
       kind: 'stable_plateau',
