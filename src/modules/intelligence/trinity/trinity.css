@@ -161,6 +161,19 @@
   padding: 40px 20px;
 }
 
+.trinity-immersive .training-select-dual {
+  flex-direction: column;
+  gap: 0;
+}
+
+.trinity-immersive .training-select-dual .submit-btn {
+  margin-top: 28px;
+}
+
+.trinity-immersive .training-select-dual .submit-btn:first-of-type {
+  margin-top: 0;
+}
+
 .trinity-immersive .submit-btn,
 .trinity-immersive .menu-btn {
   color: var(--trinity-green-short);
@@ -307,6 +320,361 @@
     filter: brightness(0.2);
     transform: scaleY(0.02);
   }
+}
+
+/* —— Discussion S.Pri —— */
+.trinity-immersive .discussion-container {
+  padding-top: 2%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.trinity-immersive .discussion-content {
+  padding: 30px;
+  text-align: center;
+}
+
+.trinity-immersive .draw-icon {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto;
+  object-fit: contain;
+  display: block;
+}
+
+.trinity-immersive .discussion-text {
+  width: 100%;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.trinity-immersive .discussion-line {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.trinity-immersive .discussion-trinity {
+  margin-top: 30px;
+  font-size: 20px;
+}
+
+/* —— Interaction (composition relative au corps) —— */
+.trinity-immersive .interaction-container {
+  padding: 28px 16px 40px;
+  text-align: center;
+}
+
+.trinity-immersive .interaction-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.trinity-immersive .interaction-id {
+  margin: 8px 0 0;
+  font-size: 20px;
+}
+
+.trinity-immersive .interaction-stage {
+  position: relative;
+  width: 420px;
+  max-width: min(420px, 94vw);
+  height: 340px;
+  margin: 28px auto 0;
+}
+
+.trinity-immersive .interaction-stage .body-container {
+  position: absolute;
+  object-fit: contain;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.trinity-immersive .interaction-emotion-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trinity-immersive .emotion-label {
+  position: absolute;
+  z-index: 3;
+  background: transparent;
+  color: var(--trinity-green-short, #0f0);
+  border: none;
+  border-bottom: 1px solid #0f0;
+  padding: 0 0 2px;
+  font-size: 15px;
+  font-family: 'Share Tech Mono', monospace;
+  cursor: default;
+  transition: transform 0.4s;
+  line-height: 1.2;
+}
+
+.trinity-immersive .emotion-label:hover {
+  transform: scale(1.08);
+}
+
+.trinity-immersive .emotion-label--red {
+  color: #ff3333;
+  border-bottom-color: #ff3333;
+}
+
+.trinity-immersive .compatibility-block {
+  margin-top: 8px;
+}
+
+.trinity-immersive .interaction-desc {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.trinity-immersive .interaction-status {
+  font-size: 20px;
+  margin: 0 0 18px;
+}
+
+.trinity-immersive .compatibility-block .submit-btn {
+  margin-top: 4px;
+}
+
+/* —— SyncLab (dev) —— */
+.trinity-sync-lab {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #0a0a0a;
+  color: #cfc;
+  font-family: 'Share Tech Mono', monospace;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  overflow: auto;
+}
+
+.trinity-sync-lab__head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.trinity-sync-lab__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.trinity-sync-lab__controls button,
+.trinity-sync-lab__nudge button {
+  background: #111;
+  color: #0f0;
+  border: 1px solid #0f0;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trinity-sync-lab__scrub {
+  width: 100%;
+  margin: 8px 0 12px;
+}
+
+.trinity-sync-lab__wave {
+  width: 100%;
+  height: 72px;
+  display: block;
+  cursor: pointer;
+  border: 1px solid #243;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.trinity-sync-lab__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  opacity: 0.65;
+  margin-bottom: 8px;
+}
+
+.trinity-sync-lab__nudge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.trinity-sync-lab__anom {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #fc8;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trinity-sync-lab__anom-btn {
+  text-align: left;
+  background: #1a1510;
+  color: #fc8;
+  border: 1px solid #653;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.trinity-sync-lab__quality {
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.trinity-sync-lab__body {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.trinity-sync-lab__sidebar select,
+.trinity-sync-lab__sidebar input {
+  width: 100%;
+  margin-bottom: 8px;
+  background: #111;
+  color: #0f0;
+  border: 1px solid #353;
+}
+
+.trinity-sync-lab__nudge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trinity-sync-lab__preview {
+  border: 1px solid #242;
+  padding: 20px;
+  background: #000;
+  position: relative;
+}
+
+.trinity-sync-lab__preview-label {
+  opacity: 0.5;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.trinity-sync-lab__snap {
+  margin-top: 16px;
+  font-size: 11px;
+  opacity: 0.55;
+  white-space: pre-wrap;
+}
+
+.trinity-sync-lab__import input {
+  display: block;
+}
+
+.trinity-sync-lab__status {
+  color: #8f8;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .trinity-sync-lab__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* —— Reconnect / hologramme —— */
+.trinity-immersive .trinity-face-container {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.trinity-immersive .trinity-face-container .trinity-icon {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.trinity-immersive .trinity-title {
+  font-size: 15px;
+  margin: 12px auto;
+}
+
+/* —— Dialogue final —— */
+.trinity-immersive .menu-content-container {
+  position: relative;
+  z-index: 2;
+  padding: 12% 24px 40px;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.trinity-immersive .menu-content-title {
+  font-size: 15px;
+  margin: 14px auto;
+}
+
+.trinity-immersive .menu-trinity {
+  font-size: 28px;
+  margin: 20px auto;
+  letter-spacing: 0.12em;
+}
+
+.trinity-immersive .menu-content-bigtitle {
+  font-size: 18px;
+  margin: 18px auto 28px;
+}
+
+.trinity-immersive .menu-reveal .submit-btn {
+  margin-top: 20px;
+}
+
+/* —— Matrix rain —— */
+.trinity-immersive .trinity-matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.trinity-immersive .trinity-matrix-soft {
+  z-index: 0;
+}
+
+.trinity-immersive .trinity-matrix-fallback {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.trinity-immersive .crash-container {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+}
+
+.trinity-immersive .crash-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.35;
+  font-size: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

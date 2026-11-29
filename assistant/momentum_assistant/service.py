@@ -24,6 +24,10 @@ from .paths import (
     runtime_path,
     token_path,
 )
+from .ai_config import AIConfig, ensure_ai_config
+from .conversation import ConversationEngine
+from .providers.fake import FakeProvider
+from .providers.ollama_http import OllamaProvider
 from .server import LocalServer, RequestContext, create_server
 from .state import IllegalTransition, Machine, State
 from .tokenstore import TokenError, ensure_token, read_token, rotate_token
@@ -35,11 +39,22 @@ class ServiceError(Exception):
         self.code = code
 
 
+def build_provider(ai: AIConfig):
+    """Instancie le provider sans charger de modèle."""
+    forced = (os.environ.get("MA_PROVIDER") or "").strip().lower()
+    name = forced or ai.provider
+    if name == "fake":
+        return FakeProvider()
+    return OllamaProvider(ai.ollama_base_url)
+
+
 class AssistantService:
     def __init__(self, home: Path) -> None:
         self.home = home
         self.machine = Machine(State.UNCONFIGURED)
         self.config: Config | None = None
+        self.ai_config: AIConfig | None = None
+        self.engine: ConversationEngine | None = None
         self.token: str | None = None
         self.journal: Journal | None = None
         self.lock_record: lock.HeldLock | None = None
@@ -85,6 +100,20 @@ class AssistantService:
             status=status,
             config=self.config,
         )
+        provider = self.engine.provider_status() if self.engine else None
+        if provider is not None:
+            status = {**status, "provider": provider}
+            diag = {
+                **diag,
+                "ma2": {
+                    "conversation": True,
+                    "modelConfigured": self.ai_config.model if self.ai_config else None,
+                    "provider": provider.get("provider"),
+                    "available": provider.get("available"),
+                    "momentumDataAccess": False,
+                    "modelLoadedAtStartup": False,
+                },
+            }
         return {
             "version": __version__,
             "state": self.machine.state.value,
@@ -175,6 +204,19 @@ class AssistantService:
             raise ServiceError(str(exc), EXIT_CONFIG) from exc
         self.journal.register_secret(self.token)
 
+        # MA2 : config IA + moteur (aucun chargement de modèle ici).
+        try:
+            self.ai_config = ensure_ai_config(self.home)
+            provider = build_provider(self.ai_config)
+            self.engine = ConversationEngine(provider, self.ai_config)
+            self.journal.info(
+                f"ma2 provider={provider.name()} model={self.ai_config.model} "
+                f"(pas de preload au démarrage)"
+            )
+        except Exception as exc:  # noqa: BLE001
+            self._note_error(f"ma2 init: {exc}")
+            self.engine = None
+
         self._ctx = RequestContext(
             config=self.config,
             token=self.token,
@@ -182,6 +224,7 @@ class AssistantService:
             get_snapshot=self.snapshot,
             request_shutdown=self._request_shutdown,
             rotate_token=self._rotate,
+            engine=self.engine,
         )
         try:
             self.server = create_server(self._ctx)
@@ -252,6 +295,8 @@ class AssistantService:
             pass
 
         deadline = time.monotonic() + (self.config.shutdown_timeout_seconds if self.config else 8.0)
+        if self.engine:
+            self.engine.cancel()
         if self._ctx:
             self._ctx.closed = True
         if self.server:

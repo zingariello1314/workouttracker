@@ -7,7 +7,9 @@
 const BASE = '/trinity-assets';
 const PLACEHOLDERS = `${BASE}/placeholders`;
 
-/** @typedef {'welcome'|'init'|'login'|'train'|'simulation'|'cover'|'trini'|'helicopter'|'sniper'|'font'} TrinityAssetId */
+/**
+ * @typedef {'welcome'|'init'|'login'|'train'|'simulation'|'crash'|'hillzEnd'|'hillzSong'|'interaction'|'trinityFace'|'manuel'|'cover'|'trini'|'helicopter'|'sniper'|'laylowdraw'|'sprinoirdraw'|'body'|'trinitydraw'|'font'} TrinityAssetId
+ */
 
 /** @type {Record<TrinityAssetId, { file: string, placeholder: string, kind: 'audio'|'image'|'font' }>} */
 export const TRINITY_ASSET_MANIFEST = {
@@ -16,10 +18,20 @@ export const TRINITY_ASSET_MANIFEST = {
   login: { file: 'login.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
   train: { file: 'train.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
   simulation: { file: 'simulation.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
+  crash: { file: 'crash.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
+  hillzEnd: { file: 'hillz-end.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
+  hillzSong: { file: 'hillz-song.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
+  interaction: { file: 'interaction.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
+  trinityFace: { file: 'trinity-face.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
+  manuel: { file: 'manuel.mp3', placeholder: 'welcome-silent.mp3', kind: 'audio' },
   cover: { file: 'trinitycove.jpg', placeholder: 'cover-placeholder.svg', kind: 'image' },
   trini: { file: 'trini.png', placeholder: 'trini-placeholder.svg', kind: 'image' },
   helicopter: { file: 'helicopter.gif', placeholder: 'helicopter-placeholder.svg', kind: 'image' },
   sniper: { file: 'sniper.gif', placeholder: 'sniper-placeholder.svg', kind: 'image' },
+  laylowdraw: { file: 'laylowdraw.png', placeholder: 'trini-placeholder.svg', kind: 'image' },
+  sprinoirdraw: { file: 'sprinoirdraw.png', placeholder: 'trini-placeholder.svg', kind: 'image' },
+  body: { file: 'body.png', placeholder: 'trini-placeholder.svg', kind: 'image' },
+  trinitydraw: { file: 'trinitydraw.png', placeholder: 'trini-placeholder.svg', kind: 'image' },
   font: { file: 'share-tech-mono.woff2', placeholder: '', kind: 'font' },
 };
 
@@ -30,7 +42,6 @@ async function probeUrl(url) {
   try {
     const res = await fetch(url, { method: 'HEAD', cache: 'force-cache' });
     if (res.ok) return true;
-    // Certains serveurs refusent HEAD — tenter GET range
     const get = await fetch(url, {
       method: 'GET',
       headers: { Range: 'bytes=0-0' },

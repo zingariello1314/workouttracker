@@ -1,0 +1,331 @@
+{
+  "duration_s": 56.888875,
+  "words": [
+    {
+      "t": " Tu",
+      "startMs": 5140,
+      "endMs": 5820
+    },
+    {
+      "t": " sais,",
+      "startMs": 5820,
+      "endMs": 6160
+    },
+    {
+      "t": " tu",
+      "startMs": 6420,
+      "endMs": 7700
+    },
+    {
+      "t": " cherches",
+      "startMs": 7700,
+      "endMs": 8040
+    },
+    {
+      "t": " la",
+      "startMs": 8040,
+      "endMs": 8180
+    },
+    {
+      "t": " réponse,",
+      "startMs": 8180,
+      "endMs": 8640
+    },
+    {
+      "t": " mais",
+      "startMs": 9400,
+      "endMs": 10000
+    },
+    {
+      "t": " c",
+      "startMs": 10000,
+      "endMs": 10140
+    },
+    {
+      "t": "'est",
+      "startMs": 10140,
+      "endMs": 10160
+    },
+    {
+      "t": " la",
+      "startMs": 10160,
+      "endMs": 10280
+    },
+    {
+      "t": " question",
+      "startMs": 10280,
+      "endMs": 10660
+    },
+    {
+      "t": " qui",
+      "startMs": 10660,
+      "endMs": 10920
+    },
+    {
+      "t": " nous",
+      "startMs": 10920,
+      "endMs": 11080
+    },
+    {
+      "t": " quitte.",
+      "startMs": 11080,
+      "endMs": 11300
+    },
+    {
+      "t": " Tout",
+      "startMs": 15020,
+      "endMs": 15700
+    },
+    {
+      "t": " ce",
+      "startMs": 15700,
+      "endMs": 15800
+    },
+    {
+      "t": " qu",
+      "startMs": 15800,
+      "endMs": 15880
+    },
+    {
+      "t": "'on",
+      "startMs": 15880,
+      "endMs": 15900
+    },
+    {
+      "t": " a",
+      "startMs": 15900,
+      "endMs": 16040
+    },
+    {
+      "t": " vécu,",
+      "startMs": 16040,
+      "endMs": 16280
+    },
+    {
+      "t": " c",
+      "startMs": 16420,
+      "endMs": 16420
+    },
+    {
+      "t": "'était",
+      "startMs": 16420,
+      "endMs": 16500
+    },
+    {
+      "t": " réellement...",
+      "startMs": 16500,
+      "endMs": 18000
+    },
+    {
+      "t": " Les",
+      "startMs": 19020,
+      "endMs": 19700
+    },
+    {
+      "t": " concepts",
+      "startMs": 19700,
+      "endMs": 20040
+    },
+    {
+      "t": " de",
+      "startMs": 20040,
+      "endMs": 20420
+    },
+    {
+      "t": " réalité",
+      "startMs": 20420,
+      "endMs": 20880
+    },
+    {
+      "t": " et",
+      "startMs": 20880,
+      "endMs": 21620
+    },
+    {
+      "t": " de",
+      "startMs": 21620,
+      "endMs": 21800
+    },
+    {
+      "t": " virtualité",
+      "startMs": 21800,
+      "endMs": 22600
+    },
+    {
+      "t": " sont",
+      "startMs": 22600,
+      "endMs": 23220
+    },
+    {
+      "t": " très",
+      "startMs": 23220,
+      "endMs": 23540
+    },
+    {
+      "t": " flots",
+      "startMs": 23540,
+      "endMs": 23800
+    },
+    {
+      "t": " pour",
+      "startMs": 23800,
+      "endMs": 24040
+    },
+    {
+      "t": " moi.",
+      "startMs": 24040,
+      "endMs": 24300
+    },
+    {
+      "t": " Je",
+      "startMs": 25940,
+      "endMs": 26480
+    },
+    {
+      "t": " suis",
+      "startMs": 26480,
+      "endMs": 26680
+    },
+    {
+      "t": " désolée.",
+      "startMs": 26680,
+      "endMs": 27300
+    },
+    {
+      "t": " Mais",
+      "startMs": 31580,
+      "endMs": 31980
+    },
+    {
+      "t": " t",
+      "startMs": 31980,
+      "endMs": 32080
+    },
+    {
+      "t": "'es",
+      "startMs": 32080,
+      "endMs": 32140
+    },
+    {
+      "t": " qu",
+      "startMs": 32140,
+      "endMs": 32280
+    },
+    {
+      "t": "'enfin...",
+      "startMs": 32280,
+      "endMs": 33400
+    },
+    {
+      "t": " T",
+      "startMs": 33400,
+      "endMs": 33600
+    },
+    {
+      "t": "'es",
+      "startMs": 33600,
+      "endMs": 33700
+    },
+    {
+      "t": " qu",
+      "startMs": 33700,
+      "endMs": 33880
+    },
+    {
+      "t": "'il",
+      "startMs": 33880,
+      "endMs": 33880
+    },
+    {
+      "t": " n",
+      "startMs": 33880,
+      "endMs": 34040
+    },
+    {
+      "t": "'est",
+      "startMs": 34040,
+      "endMs": 34040
+    },
+    {
+      "t": " pas",
+      "startMs": 34040,
+      "endMs": 34260
+    },
+    {
+      "t": " non",
+      "startMs": 34260,
+      "endMs": 34660
+    },
+    {
+      "t": " plus.",
+      "startMs": 34660,
+      "endMs": 34840
+    },
+    {
+      "t": " Je",
+      "startMs": 39860,
+      "endMs": 40260
+    },
+    {
+      "t": " suis...",
+      "startMs": 40260,
+      "endMs": 40660
+    },
+    {
+      "t": " Trinity.",
+      "startMs": 41160,
+      "endMs": 41560
+    },
+    {
+      "t": " Mais",
+      "startMs": 43380,
+      "endMs": 43580
+    },
+    {
+      "t": " je",
+      "startMs": 43580,
+      "endMs": 43760
+    },
+    {
+      "t": " suis",
+      "startMs": 43760,
+      "endMs": 43960
+    },
+    {
+      "t": " l",
+      "startMs": 43960,
+      "endMs": 44120
+    },
+    {
+      "t": "'une",
+      "startMs": 44120,
+      "endMs": 44160
+    },
+    {
+      "t": " de",
+      "startMs": 44160,
+      "endMs": 44300
+    },
+    {
+      "t": " l",
+      "startMs": 44300,
+      "endMs": 44300
+    },
+    {
+      "t": "'estimation",
+      "startMs": 44300,
+      "endMs": 44940
+    },
+    {
+      "t": " des",
+      "startMs": 44940,
+      "endMs": 45300
+    },
+    {
+      "t": " messieurs.",
+      "startMs": 45300,
+      "endMs": 45700
+    }
+  ],
+  "segments": []
+}

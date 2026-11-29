@@ -1,0 +1,126 @@
+{
+  "duration_s": 9.469,
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 8.88,
+      "text": " Bienvenue dans le programme Trinity. Veuillez composer votre code personnel à trois chiffres afin d'accéder à votre interface."
+    }
+  ],
+  "words": [
+    {
+      "t": " Bienvenue",
+      "startMs": 140,
+      "endMs": 1500,
+      "prob": 0.9588805139064789
+    },
+    {
+      "t": " dans",
+      "startMs": 1500,
+      "endMs": 1660,
+      "prob": 0.991438627243042
+    },
+    {
+      "t": " le",
+      "startMs": 1660,
+      "endMs": 1780,
+      "prob": 0.9845150709152222
+    },
+    {
+      "t": " programme",
+      "startMs": 1780,
+      "endMs": 2160,
+      "prob": 0.8773266673088074
+    },
+    {
+      "t": " Trinity.",
+      "startMs": 2160,
+      "endMs": 2660,
+      "prob": 0.9426990151405334
+    },
+    {
+      "t": " Veuillez",
+      "startMs": 4000,
+      "endMs": 4480,
+      "prob": 0.9949394017457962
+    },
+    {
+      "t": " composer",
+      "startMs": 4480,
+      "endMs": 4800,
+      "prob": 0.9457479119300842
+    },
+    {
+      "t": " votre",
+      "startMs": 4800,
+      "endMs": 5160,
+      "prob": 0.9965298771858215
+    },
+    {
+      "t": " code",
+      "startMs": 5160,
+      "endMs": 5520,
+      "prob": 0.9821632504463196
+    },
+    {
+      "t": " personnel",
+      "startMs": 5520,
+      "endMs": 6020,
+      "prob": 0.8775726556777954
+    },
+    {
+      "t": " à",
+      "startMs": 6020,
+      "endMs": 6160,
+      "prob": 0.9858168363571167
+    },
+    {
+      "t": " trois",
+      "startMs": 6160,
+      "endMs": 6340,
+      "prob": 0.616919755935669
+    },
+    {
+      "t": " chiffres",
+      "startMs": 6340,
+      "endMs": 7500,
+      "prob": 0.9905567765235901
+    },
+    {
+      "t": " afin",
+      "startMs": 7500,
+      "endMs": 7680,
+      "prob": 0.6419912576675415
+    },
+    {
+      "t": " d",
+      "startMs": 7680,
+      "endMs": 7860,
+      "prob": 0.9990911483764648
+    },
+    {
+      "t": "'accéder",
+      "startMs": 7860,
+      "endMs": 8180,
+      "prob": 0.9839412868022919
+    },
+    {
+      "t": " à",
+      "startMs": 8180,
+      "endMs": 8280,
+      "prob": 0.9928612112998962
+    },
+    {
+      "t": " votre",
+      "startMs": 8280,
+      "endMs": 8420,
+      "prob": 0.9973801970481873
+    },
+    {
+      "t": " interface.",
+      "startMs": 8420,
+      "endMs": 8880,
+      "prob": 0.9967209696769714
+    }
+  ]
+}

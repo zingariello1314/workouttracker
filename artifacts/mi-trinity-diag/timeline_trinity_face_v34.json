@@ -1,0 +1,343 @@
+{
+  "id": "trinity-face",
+  "audio": "trinityFace",
+  "file": "trinity-face.mp3",
+  "durationMs": 28444,
+  "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870",
+  "method": "faster-whisper small + fenêtres promptées (apparition) / énergie (veuiller)",
+  "quality": {
+    "status": "lexical-whisper-partial",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "Apparition Me touche/Dégage/Y'a rien = whisper prompté. Pause code avant 10000ms."
+  },
+  "speechSegmentsMs": [
+    [
+      0,
+      3080
+    ],
+    [
+      8350,
+      11200
+    ],
+    [
+      11900,
+      13220
+    ],
+    [
+      15180,
+      16580
+    ],
+    [
+      19840,
+      21880
+    ]
+  ],
+  "codePauseBeforeMs": 10000,
+  "lines": [
+    {
+      "text": "Reconnexion au programme TRINITY...",
+      "atMs": 0,
+      "endMs": 3080,
+      "words": [
+        {
+          "t": "Reconnexion ",
+          "startMs": 0,
+          "endMs": 1800,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "au ",
+          "startMs": 1800,
+          "endMs": 2050,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "programme ",
+          "startMs": 2050,
+          "endMs": 2600,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "TRINITY...",
+          "startMs": 2600,
+          "endMs": 3080,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted+manual-fill",
+      "uncertainNote": "ASR: Reconnexion/TRINITY — « au programme » intercalé dans la fenêtre."
+    },
+    {
+      "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+      "atMs": 8350,
+      "endMs": 9980,
+      "words": [
+        {
+          "t": "Veuillez ",
+          "startMs": 8350,
+          "endMs": 8526,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "composer ",
+          "startMs": 8526,
+          "endMs": 8702,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "votre ",
+          "startMs": 8702,
+          "endMs": 8812,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "code ",
+          "startMs": 8812,
+          "endMs": 8900,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "personnel ",
+          "startMs": 8900,
+          "endMs": 9098,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "à ",
+          "startMs": 9098,
+          "endMs": 9138,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "3 ",
+          "startMs": 9138,
+          "endMs": 9178,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "chiffres ",
+          "startMs": 9178,
+          "endMs": 9354,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "afin ",
+          "startMs": 9354,
+          "endMs": 9442,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "d'accéder ",
+          "startMs": 9442,
+          "endMs": 9640,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "à ",
+          "startMs": 9640,
+          "endMs": 9680,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "votre ",
+          "startMs": 9680,
+          "endMs": 9790,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "interface :",
+          "startMs": 9790,
+          "endMs": 9980,
+          "method": "energy-proportional"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "energy-proportional",
+      "uncertainNote": "ASR faible sur cette phrase — fenêtre énergie 8350–9980 avant « Me touche pas »."
+    },
+    {
+      "text": "RECONNEXION TRINITY...",
+      "atMs": 10000,
+      "endMs": 10600,
+      "words": [
+        {
+          "t": "RECONNEXION ",
+          "startMs": 10000,
+          "endMs": 10360,
+          "method": "ui-bridge"
+        },
+        {
+          "t": "TRINITY...",
+          "startMs": 10360,
+          "endMs": 10600,
+          "method": "ui-bridge"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "ui-bridge",
+      "uncertainNote": "Pont UI post-code ; parole apparition commence ~10000 (Me touche)."
+    },
+    {
+      "text": "Me touche pas",
+      "atMs": 10000,
+      "endMs": 11200,
+      "words": [
+        {
+          "t": "Me ",
+          "startMs": 10000,
+          "endMs": 10800,
+          "method": "whisper-prompted",
+          "asr": "Me/Ne"
+        },
+        {
+          "t": "touche ",
+          "startMs": 10800,
+          "endMs": 11040,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "pas",
+          "startMs": 11040,
+          "endMs": 11200,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Me touche pas j't'ai dit",
+      "atMs": 11900,
+      "endMs": 13220,
+      "words": [
+        {
+          "t": "Me ",
+          "startMs": 11900,
+          "endMs": 12380,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "touche ",
+          "startMs": 12380,
+          "endMs": 12640,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "pas ",
+          "startMs": 12640,
+          "endMs": 12780,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "j't'ai ",
+          "startMs": 12780,
+          "endMs": 13060,
+          "method": "whisper-prompted",
+          "asr": "j't + 'ai"
+        },
+        {
+          "t": "dit",
+          "startMs": 13060,
+          "endMs": 13220,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Dégage, dégage de là",
+      "atMs": 15180,
+      "endMs": 16580,
+      "words": [
+        {
+          "t": "Dégage, ",
+          "startMs": 15180,
+          "endMs": 15660,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "dégage ",
+          "startMs": 15820,
+          "endMs": 16300,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "de ",
+          "startMs": 16300,
+          "endMs": 16420,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "là",
+          "startMs": 16420,
+          "endMs": 16580,
+          "method": "whisper-prompted",
+          "asr": "moi/mot"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted",
+      "uncertainNote": "ASR: « Dégage … moi/mot » — timestamps conservés, texte référence."
+    },
+    {
+      "text": "Y'a rien dans toi, y'a rien",
+      "atMs": 19840,
+      "endMs": 21880,
+      "words": [
+        {
+          "t": "Y'a ",
+          "startMs": 19840,
+          "endMs": 20800,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "rien ",
+          "startMs": 20800,
+          "endMs": 21040,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "dans ",
+          "startMs": 21040,
+          "endMs": 21260,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "toi, ",
+          "startMs": 21260,
+          "endMs": 21500,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "y'a ",
+          "startMs": 21580,
+          "endMs": 21720,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "rien",
+          "startMs": 21720,
+          "endMs": 21880,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    }
+  ],
+  "verified": [
+    "Me touche pas",
+    "Me touche pas j't'ai dit",
+    "Y'a rien dans toi, y'a rien"
+  ],
+  "uncertain": [
+    "Reconnexion au programme TRINITY...",
+    "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+    "RECONNEXION TRINITY...",
+    "Dégage, dégage de là"
+  ],
+  "protected": []
+}

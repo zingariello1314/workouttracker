@@ -1,0 +1,33 @@
+{
+  "audio": "simulation.mp3",
+  "durationMs": 38920,
+  "v31_energy": {
+    "backup": "src/modules/intelligence/trinity/timelines/simulation.v31-energy.bak.json",
+    "firstSpeechMs": 590,
+    "tirSniper": { "startMs": 3239, "endMs": 10908, "spanMs": 7669 },
+    "userLine": { "startMs": 10908, "endMs": 28341, "spanMs": 17433 },
+    "deconnecte": { "startMs": 28341, "endMs": 28443, "spanMs": 102 },
+    "speedFlags": 14,
+    "method": "energy-segmentation + proportional tokens"
+  },
+  "v32_whisper_manual": {
+    "file": "src/modules/intelligence/trinity/timelines/simulation.json",
+    "firstSpeechMs": 3990,
+    "tirSniper": { "startMs": 16980, "endMs": 17980, "spanMs": 1000 },
+    "userLine": { "startMs": 20430, "endMs": 25740, "spanMs": 5310 },
+    "deconnecte": { "startMs": 28020, "endMs": 28860, "spanMs": 840 },
+    "speedFlags": 3,
+    "method": "faster-whisper small + manual reference remap",
+    "uncertain": [
+      "Arrête… (ASR variants pompes/C'est quoi)",
+      "Déconnecte-moi (ASR: T'es connecte, moi)",
+      "Choix confirmé (estimated-manual)"
+    ]
+  },
+  "engineFixes": [
+    "single Typewriter clock for simulation",
+    "simStep/disconnect driven by audio currentTime",
+    "GIF atMs from graphicEvents"
+  ],
+  "hillzTrinityPreserved": { "startMs": 18680, "endMs": 19120 }
+}

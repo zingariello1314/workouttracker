@@ -1,0 +1,132 @@
+{
+  "duration_s": 14.09925,
+  "segments": [
+    {
+      "start": 0.72,
+      "end": 13.85,
+      "text": " Qu'adiriez-vous d'un programme d'entraînement, territoire extérieur, condition climatique, excellente, programme de pilotage à haute vitesse, englojé."
+    }
+  ],
+  "words": [
+    {
+      "t": " Qu",
+      "startMs": 720,
+      "endMs": 1160,
+      "prob": 0.5784594416618347
+    },
+    {
+      "t": "'adiriez",
+      "startMs": 1160,
+      "endMs": 1480,
+      "prob": 0.636500695720315
+    },
+    {
+      "t": "-vous",
+      "startMs": 1480,
+      "endMs": 1620,
+      "prob": 0.8154198527336121
+    },
+    {
+      "t": " d",
+      "startMs": 1620,
+      "endMs": 1700,
+      "prob": 0.9947925209999084
+    },
+    {
+      "t": "'un",
+      "startMs": 1700,
+      "endMs": 1780,
+      "prob": 0.9989240169525146
+    },
+    {
+      "t": " programme",
+      "startMs": 1780,
+      "endMs": 2040,
+      "prob": 0.9791790246963501
+    },
+    {
+      "t": " d",
+      "startMs": 2040,
+      "endMs": 2240,
+      "prob": 0.9981186985969543
+    },
+    {
+      "t": "'entraînement,",
+      "startMs": 2240,
+      "endMs": 2640,
+      "prob": 0.9484795451164245
+    },
+    {
+      "t": " territoire",
+      "startMs": 3910,
+      "endMs": 4610,
+      "prob": 0.9567527174949646
+    },
+    {
+      "t": " extérieur,",
+      "startMs": 4610,
+      "endMs": 5110,
+      "prob": 0.8888329565525055
+    },
+    {
+      "t": " condition",
+      "startMs": 6650,
+      "endMs": 7150,
+      "prob": 0.538529634475708
+    },
+    {
+      "t": " climatique,",
+      "startMs": 7150,
+      "endMs": 8050,
+      "prob": 0.9980088770389557
+    },
+    {
+      "t": " excellente,",
+      "startMs": 8270,
+      "endMs": 9210,
+      "prob": 0.9240538477897644
+    },
+    {
+      "t": " programme",
+      "startMs": 10020,
+      "endMs": 10580,
+      "prob": 0.9881525635719299
+    },
+    {
+      "t": " de",
+      "startMs": 10580,
+      "endMs": 10780,
+      "prob": 0.996803879737854
+    },
+    {
+      "t": " pilotage",
+      "startMs": 10780,
+      "endMs": 11240,
+      "prob": 0.9793480038642883
+    },
+    {
+      "t": " à",
+      "startMs": 11240,
+      "endMs": 11340,
+      "prob": 0.983198344707489
+    },
+    {
+      "t": " haute",
+      "startMs": 11340,
+      "endMs": 11500,
+      "prob": 0.9771080911159515
+    },
+    {
+      "t": " vitesse,",
+      "startMs": 11500,
+      "endMs": 11860,
+      "prob": 0.9974992871284485
+    },
+    {
+      "t": " englojé.",
+      "startMs": 13370,
+      "endMs": 13850,
+      "prob": 0.3627132773399353
+    }
+  ]
+}

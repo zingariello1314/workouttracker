@@ -1,0 +1,30 @@
+{
+  "duration_s": 7.417,
+  "words": [
+    {
+      "t": " Authentification",
+      "startMs": 0,
+      "endMs": 1560
+    },
+    {
+      "t": " en",
+      "startMs": 1560,
+      "endMs": 1980
+    },
+    {
+      "t": " cours.",
+      "startMs": 1980,
+      "endMs": 2160
+    },
+    {
+      "t": " Accès",
+      "startMs": 4660,
+      "endMs": 5700
+    },
+    {
+      "t": " autorisé.",
+      "startMs": 5700,
+      "endMs": 6220
+    }
+  ]
+}

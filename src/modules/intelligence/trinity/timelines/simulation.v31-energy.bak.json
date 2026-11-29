@@ -1,0 +1,355 @@
+{
+  "id": "simulation",
+  "audio": "simulation",
+  "file": "simulation.mp3",
+  "durationMs": 38920,
+  "sha256": "6f05b5ad2e355a84a2e3eda3a0a83ad6a09962818cbec1d9e73329dd61655137",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": ""
+  },
+  "speechSegmentsMs": [
+    [
+      590,
+      880
+    ],
+    [
+      1280,
+      3540
+    ],
+    [
+      10800,
+      11170
+    ],
+    [
+      18400,
+      18770
+    ],
+    [
+      20600,
+      20910
+    ],
+    [
+      22450,
+      22930
+    ],
+    [
+      28230,
+      28750
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Tous vos taux sont au minimum",
+      "atMs": 590,
+      "endMs": 1603,
+      "words": [
+        {
+          "t": "Tous ",
+          "startMs": 590,
+          "endMs": 759
+        },
+        {
+          "t": "vos ",
+          "startMs": 759,
+          "endMs": 886
+        },
+        {
+          "t": "taux ",
+          "startMs": 886,
+          "endMs": 1055
+        },
+        {
+          "t": "sont ",
+          "startMs": 1055,
+          "endMs": 1224
+        },
+        {
+          "t": "au ",
+          "startMs": 1224,
+          "endMs": 1308
+        },
+        {
+          "t": "minimum",
+          "startMs": 1308,
+          "endMs": 1603
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Que diriez-vous d'un nouveau programme d'entrainement ?",
+      "atMs": 1603,
+      "endMs": 2319,
+      "words": [
+        {
+          "t": "Que ",
+          "startMs": 1603,
+          "endMs": 1648
+        },
+        {
+          "t": "diriez-vous ",
+          "startMs": 1648,
+          "endMs": 1798
+        },
+        {
+          "t": "d'un ",
+          "startMs": 1798,
+          "endMs": 1858
+        },
+        {
+          "t": "nouveau ",
+          "startMs": 1858,
+          "endMs": 1963
+        },
+        {
+          "t": "programme ",
+          "startMs": 1963,
+          "endMs": 2098
+        },
+        {
+          "t": "d'entrainement ",
+          "startMs": 2098,
+          "endMs": 2309
+        },
+        {
+          "t": "?",
+          "startMs": 2309,
+          "endMs": 2319
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Le mode hélicoptère :",
+      "atMs": 2319,
+      "endMs": 2728,
+      "words": [
+        {
+          "t": "Le ",
+          "startMs": 2319,
+          "endMs": 2365
+        },
+        {
+          "t": "mode ",
+          "startMs": 2365,
+          "endMs": 2458
+        },
+        {
+          "t": "hélicoptère ",
+          "startMs": 2458,
+          "endMs": 2714
+        },
+        {
+          "t": ":",
+          "startMs": 2714,
+          "endMs": 2728
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Ou bien la simulation ?",
+      "atMs": 2728,
+      "endMs": 3239,
+      "words": [
+        {
+          "t": "Ou ",
+          "startMs": 2728,
+          "endMs": 2783
+        },
+        {
+          "t": "bien ",
+          "startMs": 2783,
+          "endMs": 2893
+        },
+        {
+          "t": "la ",
+          "startMs": 2893,
+          "endMs": 2948
+        },
+        {
+          "t": "simulation ",
+          "startMs": 2948,
+          "endMs": 3224
+        },
+        {
+          "t": "?",
+          "startMs": 3224,
+          "endMs": 3239
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Tir au sniper :",
+      "atMs": 3239,
+      "endMs": 10908,
+      "words": [
+        {
+          "t": "Tir ",
+          "startMs": 3239,
+          "endMs": 5232
+        },
+        {
+          "t": "au ",
+          "startMs": 5232,
+          "endMs": 6560
+        },
+        {
+          "t": "sniper ",
+          "startMs": 6560,
+          "endMs": 10545
+        },
+        {
+          "t": ":",
+          "startMs": 10545,
+          "endMs": 10908
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Arrête de parler dans ma tête, tu m'fais péter les plombs là. T'sais quoi ?",
+      "atMs": 10908,
+      "endMs": 28341,
+      "words": [
+        {
+          "t": "Arrête ",
+          "startMs": 10908,
+          "endMs": 12694
+        },
+        {
+          "t": "de ",
+          "startMs": 12694,
+          "endMs": 13290
+        },
+        {
+          "t": "parler ",
+          "startMs": 13290,
+          "endMs": 15077
+        },
+        {
+          "t": "dans ",
+          "startMs": 15077,
+          "endMs": 16268
+        },
+        {
+          "t": "ma ",
+          "startMs": 16268,
+          "endMs": 16864
+        },
+        {
+          "t": "tête, ",
+          "startMs": 16864,
+          "endMs": 18055
+        },
+        {
+          "t": "tu ",
+          "startMs": 18055,
+          "endMs": 18651
+        },
+        {
+          "t": "m'fais ",
+          "startMs": 18651,
+          "endMs": 20438
+        },
+        {
+          "t": "péter ",
+          "startMs": 20438,
+          "endMs": 21927
+        },
+        {
+          "t": "les ",
+          "startMs": 21927,
+          "endMs": 22820
+        },
+        {
+          "t": "plombs ",
+          "startMs": 22820,
+          "endMs": 24607
+        },
+        {
+          "t": "là. ",
+          "startMs": 24607,
+          "endMs": 25203
+        },
+        {
+          "t": "T'sais ",
+          "startMs": 25203,
+          "endMs": 26990
+        },
+        {
+          "t": "quoi ",
+          "startMs": 26990,
+          "endMs": 28181
+        },
+        {
+          "t": "?",
+          "startMs": 28181,
+          "endMs": 28341
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Déconnecte-moi",
+      "atMs": 28341,
+      "endMs": 28443,
+      "words": [
+        {
+          "t": "Déconnecte-moi",
+          "startMs": 28341,
+          "endMs": 28443
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "D'accord.",
+      "atMs": 28443,
+      "endMs": 28546,
+      "words": [
+        {
+          "t": "D'accord.",
+          "startMs": 28443,
+          "endMs": 28546
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Choix confirmé",
+      "atMs": 28546,
+      "endMs": 28750,
+      "words": [
+        {
+          "t": "Choix ",
+          "startMs": 28546,
+          "endMs": 28624
+        },
+        {
+          "t": "confirmé",
+          "startMs": 28624,
+          "endMs": 28750
+        }
+      ],
+      "className": "trinity-synced"
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Tous vos taux sont au minimum",
+    "Que diriez-vous d'un nouveau programme d'entrainement ?",
+    "Le mode hélicoptère :",
+    "Ou bien la simulation ?",
+    "Tir au sniper :",
+    "Arrête de parler dans ma tête, tu m'fais péter les plombs là. T'sais quoi ?",
+    "Déconnecte-moi",
+    "D'accord.",
+    "Choix confirmé"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "welcome",
+  "audio": "welcome",
+  "file": "welcome.mp3",
+  "durationMs": 4250,
+  "sha256": "af7328af1e5833088f1b5665bee9a1e4a32c03be3132359743d54198834fe994",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": "Accueil : pas de typewriter vocal synchronisé"
+  },
+  "speechSegmentsMs": [
+    [
+      620,
+      3720
+    ]
+  ],
+  "lines": [],
+  "verified": [],
+  "uncertain": []
+}

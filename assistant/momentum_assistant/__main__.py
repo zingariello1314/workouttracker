@@ -149,10 +149,28 @@ def cmd_token_rotate(home: Path) -> int:
     return EXIT_OK if status == 200 else EXIT_INTERNAL
 
 
+def cmd_chat(home: Path) -> int:
+    from .cli_chat import run_chat
+
+    return run_chat(home)
+
+
+def cmd_provider(home: Path) -> int:
+    try:
+        status, payload = client_call(home, "GET", "/v1/provider")
+    except ServiceError as exc:
+        print(str(exc), file=sys.stderr)
+        return EXIT_NOT_RUNNING
+    if status == 401:
+        return EXIT_UNAUTHORIZED
+    _print_json(payload)
+    return EXIT_OK if status == 200 else EXIT_INTERNAL
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="momentum-assistant",
-        description="Socle local Momentum Assistant (MA1)",
+        description="Momentum Assistant (MA1 socle + MA2 conversation)",
     )
     parser.add_argument("--home", default=None, help="Profil d'exécution isolé")
     parser.add_argument("--version", action="store_true")
@@ -165,6 +183,8 @@ def build_parser() -> argparse.ArgumentParser:
     diag = sub.add_parser("diagnostics", help="Diagnostic non sensible")
     diag.add_argument("--export", default=None, help="Fichier JSON de sortie")
     sub.add_parser("doctor", help="Contrôle local sans serveur")
+    sub.add_parser("provider", help="État du provider / modèle (MA2)")
+    sub.add_parser("chat", help="Conversation CLI via le service (MA2)")
     token = sub.add_parser("token", help="Gestion du jeton local")
     token_sub = token.add_subparsers(dest="token_command")
     token_sub.add_parser("show", help="Afficher le jeton (stdout)")
@@ -194,6 +214,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_diagnostics(home, args.export)
     if args.command == "doctor":
         return cmd_doctor(home)
+    if args.command == "provider":
+        return cmd_provider(home)
+    if args.command == "chat":
+        return cmd_chat(home)
     if args.command == "token":
         if args.token_command == "show":
             return cmd_token_show(home)

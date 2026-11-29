@@ -1,0 +1,7 @@
+{
+  "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "wordCount": 17,
+  "uncertainCount": 6,
+  "speedFlags": [],
+  "protectedConflicts": []
+}

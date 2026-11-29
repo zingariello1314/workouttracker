@@ -54,6 +54,46 @@ export class TrinityAudioManager {
     return this._audio?.currentTime ?? 0;
   }
 
+  get paused() {
+    return !this._audio || this._audio.paused;
+  }
+
+  /** Pause sans détruire la piste (ex. saisie code reconnexion). */
+  pause() {
+    if (this._audio && !this._audio.paused) {
+      try {
+        this._audio.pause();
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
+  /** Reprend la piste courante si elle est en pause. */
+  async resume() {
+    if (!this._audio) return { ok: false, reason: 'no_audio' };
+    if (!this._audio.paused) return { ok: true, alreadyPlaying: true };
+    try {
+      await this._audio.play();
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, reason: 'resume_failed', error: e };
+    }
+  }
+
+  /**
+   * @param {number} seconds
+   */
+  seek(seconds) {
+    if (!this._audio) return;
+    const t = Math.max(0, Number(seconds) || 0);
+    try {
+      this._audio.currentTime = t;
+    } catch {
+      /* ignore */
+    }
+  }
+
   /**
    * @param {import('./assets.js').TrinityAssetId} assetId
    * @param {{ onEnded?: () => void, onError?: (err: Error) => void, onPlaying?: () => void }} [opts]

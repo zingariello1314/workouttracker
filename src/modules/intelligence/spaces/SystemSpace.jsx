@@ -33,6 +33,7 @@ export default function SystemSpace({
   uiPrefs,
   onUiPrefsChange,
   onReplayIntro,
+  onOpenSyncLab,
 }) {
   const section = uiPrefs.systemSection || 'overview';
   const [trinityPrefs, setTrinityPrefs] = useState(() => readTrinityPreferences(userId));
@@ -275,6 +276,62 @@ export default function SystemSpace({
             Réduire les animations du didacticiel
           </label>
 
+          <p className="mi-kicker" style={{ marginTop: '1.25rem' }}>
+            Synchronisation audiovisuelle
+          </p>
+          <p className="mi-empty-quiet" style={{ marginBottom: '0.5rem' }}>
+            Réglage rapide — compensation globale. Pour les phrases et les mots, ouvrir
+            l’éditeur avancé.
+          </p>
+
+          <label className="mi-meta" htmlFor="mi-trinity-sync">
+            Compensation sync visuelle ({trinityPrefs.syncOffsetMs ?? 0} ms)
+          </label>
+          <p className="mi-empty-quiet">
+            Positif = retarde l’affichage · Négatif = avance l’affichage · Plage −1500…+1500 ms.
+            Ne remplace pas une timeline mal calibrée.
+          </p>
+          <input
+            id="mi-trinity-sync"
+            type="range"
+            min="-1500"
+            max="1500"
+            step="25"
+            value={trinityPrefs.syncOffsetMs ?? 0}
+            onChange={(e) =>
+              setTrinityPrefs(
+                writeTrinityPreferences({ syncOffsetMs: Number(e.target.value) }, userId)
+              )
+            }
+            style={{ width: 'min(320px, 100%)' }}
+          />
+          <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() =>
+                setTrinityPrefs(writeTrinityPreferences({ syncOffsetMs: 0 }, userId))
+              }
+            >
+              Réinitialiser sync
+            </button>
+          </div>
+
+          <p className="mi-kicker">Synchronisation avancée</p>
+          <p className="mi-empty-quiet" style={{ marginBottom: '0.65rem' }}>
+            Éditeur SyncLab : forme d’onde réelle, réglage mot / phrase / événements
+            graphiques, export JSON et corrections locales persistantes.
+          </p>
+          <div className="mi-link-row" style={{ marginBottom: '1rem' }}>
+            <button
+              type="button"
+              className="mi-btn"
+              onClick={() => onOpenSyncLab?.()}
+            >
+              Ouvrir l’éditeur de synchronisation
+            </button>
+          </div>
+
           <p className="mi-meta" style={{ marginBottom: '0.75rem' }}>
             Statut : {trinityPrefs.hasSeenIntro ? 'déjà présenté' : 'pas encore présenté'}
             {' · '}
@@ -284,6 +341,20 @@ export default function SystemSpace({
           <div className="mi-link-row" style={{ marginTop: '1rem' }}>
             <button type="button" className="mi-btn" onClick={() => onReplayIntro?.()}>
               Rejouer l’introduction
+            </button>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() => onReplayIntro?.('training')}
+            >
+              Rejouer Entraînement
+            </button>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() => onReplayIntro?.('discuss')}
+            >
+              Rejouer Discuter
             </button>
             <button
               type="button"

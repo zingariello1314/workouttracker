@@ -75,7 +75,6 @@ import { isAdminUser } from './utils/accessControl';
 import { getDateStr } from './utils/dateUtils';
 import { markSessionFeedbackInvitation } from './utils/sessionFeedbackOffer';
 import ProfileQuestionnaireModal, { registerProfileQuestionnaireOpenHandler } from './features/profileQuestionnaire/ProfileQuestionnaireModal';
-import { useProfileQuestionnaire } from './features/profileQuestionnaire/useProfileQuestionnaire';
 import Phase3SyncEffects from './components/sync/Phase3SyncEffects';
 import SettingsUiRemoteSyncEffects from './components/sync/SettingsUiRemoteSyncEffects';
 import AuthPersistenceGate from './components/AuthPersistenceGate';
@@ -205,7 +204,6 @@ const WorkoutTrackerContent = () => {
     saveSessionFeedback
   } = useWorkout();
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
-  const { questionnaire } = useProfileQuestionnaire();
   const isAdmin = isAdminUser(currentUser);
   const [showProfileQuiz, setShowProfileQuiz] = useState(false);
   const [onboardingPromptHandled, setOnboardingPromptHandled] = useState(false);
@@ -229,7 +227,9 @@ const WorkoutTrackerContent = () => {
     quests: '-700px',
     books: '-720px',
     knowledge: 'calc(-720px + 1cm)',
-    intelligence: '-720px',
+    // Moins remonté que finance/settings : sous-nav MI + titre Trinity
+    // doivent rester sous la barre d’onglets native (scrollTop=0).
+    intelligence: '-440px',
     // Onglets Sport : un peu moins de marge négative pour laisser la barre XP respirer sous la sous-nav
     recap: '-620px',
     today: '-620px',
@@ -355,24 +355,10 @@ const WorkoutTrackerContent = () => {
       return;
     }
     if (onboardingPromptHandled) return;
-    const shouldPrompt =
-      questionnaire.completedCount < questionnaire.totalCount &&
-      !questionnaire.onboardingSkippedAt &&
-      !questionnaire.onboardingWizardCompletedAt;
-    if (shouldPrompt) {
-      setShowProfileQuiz(true);
-    }
+    // Auto-popup quiz désactivé : ouverture uniquement via Paramètres → Quiz profil
+    // (ONBOARDING_OPEN_EVENT / ProfileQuizSettings.openQuiz).
     setOnboardingPromptHandled(true);
-  }, [
-    authLoading,
-    currentUser?.id,
-    isAuthenticated,
-    onboardingPromptHandled,
-    questionnaire.completedCount,
-    questionnaire.onboardingSkippedAt,
-    questionnaire.onboardingWizardCompletedAt,
-    questionnaire.totalCount
-  ]);
+  }, [authLoading, currentUser?.id, isAuthenticated, onboardingPromptHandled]);
 
   const renderTabContent = () => {
     switch (activeTab) {

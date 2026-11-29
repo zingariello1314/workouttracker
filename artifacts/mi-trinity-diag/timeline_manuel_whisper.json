@@ -1,0 +1,540 @@
+{
+  "id": "manuel",
+  "audio": "manuel",
+  "file": "manuel.mp3",
+  "durationMs": 56889,
+  "sha256": "6092ad79404c216183db604c8583c9be584612299b4994b305af10be064ce947",
+  "method": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "quality": {
+    "status": "lexical-whisper-partial",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "Reference dialogues preserved. Uncertain listed."
+  },
+  "speechSegmentsMs": [
+    [
+      540.0,
+      4460.0
+    ],
+    [
+      5640.0,
+      11290.0
+    ],
+    [
+      19670.0,
+      27220.0
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Utilisateur : Pourquoi tu m'fais ça ?",
+      "atMs": 540,
+      "endMs": 3286,
+      "words": [
+        {
+          "t": "Utilisateur: ",
+          "startMs": 540,
+          "endMs": 1602,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "Pourquoi ",
+          "startMs": 1602,
+          "endMs": 2310,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "tu ",
+          "startMs": 2310,
+          "endMs": 2487,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "m'fais ",
+          "startMs": 2487,
+          "endMs": 3018,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "ça?",
+          "startMs": 3018,
+          "endMs": 3286,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "TRINITY : Tu le sais",
+      "atMs": 3286,
+      "endMs": 5247,
+      "words": [
+        {
+          "t": "TRINITY: ",
+          "startMs": 3286,
+          "endMs": 4265,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "Tu ",
+          "startMs": 4265,
+          "endMs": 4510,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "le ",
+          "startMs": 4510,
+          "endMs": 4755,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "sais",
+          "startMs": 4755,
+          "endMs": 5247,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Tu cherches la réponse",
+      "atMs": 5247,
+      "endMs": 6816,
+      "words": [
+        {
+          "t": "Tu ",
+          "startMs": 5247,
+          "endMs": 5412,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "cherches ",
+          "startMs": 5412,
+          "endMs": 6072,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "la ",
+          "startMs": 6072,
+          "endMs": 6237,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "réponse",
+          "startMs": 6237,
+          "endMs": 6816,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Mais c'est la question qui m'inquiète",
+      "atMs": 6816,
+      "endMs": 9170,
+      "words": [
+        {
+          "t": "Mais ",
+          "startMs": 6816,
+          "endMs": 7110,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "c'est ",
+          "startMs": 7110,
+          "endMs": 7477,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "la ",
+          "startMs": 7477,
+          "endMs": 7624,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "question ",
+          "startMs": 7624,
+          "endMs": 8212,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "qui ",
+          "startMs": 8212,
+          "endMs": 8432,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "m'inquiète",
+          "startMs": 8432,
+          "endMs": 9170,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Utilisateur : Tout c'qu'on a vécu, c'était réel au moins ?",
+      "atMs": 9170,
+      "endMs": 13485,
+      "words": [
+        {
+          "t": "Utilisateur: ",
+          "startMs": 9170,
+          "endMs": 10247,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "Tout ",
+          "startMs": 10247,
+          "endMs": 10606,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "c'qu'on ",
+          "startMs": 10606,
+          "endMs": 11235,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "a ",
+          "startMs": 11235,
+          "endMs": 11324,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "vécu, ",
+          "startMs": 11324,
+          "endMs": 11404,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "c'était ",
+          "startMs": 11773,
+          "endMs": 12402,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "réel ",
+          "startMs": 12402,
+          "endMs": 12761,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "au ",
+          "startMs": 12761,
+          "endMs": 12940,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "moins?",
+          "startMs": 12940,
+          "endMs": 13485,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "TRINITY : Les concepts de réalité, et de virtualité, sont très flous pour moi",
+      "atMs": 13485,
+      "endMs": 18977,
+      "words": [
+        {
+          "t": "TRINITY: ",
+          "startMs": 13485,
+          "endMs": 14170,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "Les ",
+          "startMs": 14170,
+          "endMs": 14427,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "concepts ",
+          "startMs": 14427,
+          "endMs": 15113,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "de ",
+          "startMs": 15113,
+          "endMs": 15284,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "réalité, ",
+          "startMs": 15284,
+          "endMs": 15364,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "et ",
+          "startMs": 15970,
+          "endMs": 16141,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "de ",
+          "startMs": 16141,
+          "endMs": 16312,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "virtualité, ",
+          "startMs": 16312,
+          "endMs": 16392,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "sont ",
+          "startMs": 17255,
+          "endMs": 17598,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "très ",
+          "startMs": 17598,
+          "endMs": 17941,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "flous ",
+          "startMs": 17941,
+          "endMs": 18370,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "pour ",
+          "startMs": 18370,
+          "endMs": 18713,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "moi",
+          "startMs": 18713,
+          "endMs": 18977,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Je suis désolée",
+      "atMs": 18977,
+      "endMs": 20154,
+      "words": [
+        {
+          "t": "Je ",
+          "startMs": 18977,
+          "endMs": 19158,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "suis ",
+          "startMs": 19158,
+          "endMs": 19520,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "désolée",
+          "startMs": 19520,
+          "endMs": 20154,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Utilisateur : Mais t'es quoi en fait ?",
+      "atMs": 20154,
+      "endMs": 23292,
+      "words": [
+        {
+          "t": "Utilisateur: ",
+          "startMs": 20154,
+          "endMs": 21368,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "Mais ",
+          "startMs": 21368,
+          "endMs": 21772,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "t'es ",
+          "startMs": 21772,
+          "endMs": 22176,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "quoi ",
+          "startMs": 22176,
+          "endMs": 22580,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "en ",
+          "startMs": 22580,
+          "endMs": 22782,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "fait?",
+          "startMs": 22782,
+          "endMs": 23292,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "T'es qui ?",
+      "atMs": 23292,
+      "endMs": 24469,
+      "words": [
+        {
+          "t": "T'es ",
+          "startMs": 23292,
+          "endMs": 23880,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "qui?",
+          "startMs": 23880,
+          "endMs": 24469,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Je suis",
+      "atMs": 24469,
+      "endMs": 25253,
+      "words": [
+        {
+          "t": "Je ",
+          "startMs": 24469,
+          "endMs": 24730,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "suis",
+          "startMs": 24730,
+          "endMs": 25253,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "TRINITY",
+      "atMs": 25253,
+      "endMs": 25645,
+      "words": [
+        {
+          "t": "TRINITY",
+          "startMs": 25253,
+          "endMs": 25645,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Logiciel de stimulation d'émotions",
+      "atMs": 25645,
+      "endMs": 27220,
+      "words": [
+        {
+          "t": "Logiciel ",
+          "startMs": 25645,
+          "endMs": 26051,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "de ",
+          "startMs": 26051,
+          "endMs": 26152,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "stimulation ",
+          "startMs": 26152,
+          "endMs": 26710,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "d'émotions",
+          "startMs": 26710,
+          "endMs": 27220,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Utilisateur : Pourquoi tu m'fais ça ?",
+    "TRINITY : Tu le sais",
+    "Tu cherches la réponse",
+    "Mais c'est la question qui m'inquiète",
+    "Utilisateur : Tout c'qu'on a vécu, c'était réel au moins ?",
+    "TRINITY : Les concepts de réalité, et de virtualité, sont très flous pour moi",
+    "Je suis désolée",
+    "Utilisateur : Mais t'es quoi en fait ?",
+    "T'es qui ?",
+    "Je suis",
+    "TRINITY",
+    "Logiciel de stimulation d'émotions"
+  ],
+  "protected": [],
+  "comparison": {
+    "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+    "wordCount": 59,
+    "uncertainCount": 12,
+    "speedFlags": [
+      {
+        "flag": "TOO_FAST",
+        "word": "réalité, ",
+        "msPerChar": 10,
+        "line": "TRINITY : Les concepts de réalité, et de"
+      },
+      {
+        "flag": "TOO_FAST",
+        "word": "virtualité, ",
+        "msPerChar": 7,
+        "line": "TRINITY : Les concepts de réalité, et de"
+      }
+    ],
+    "protectedConflicts": []
+  }
+}

@@ -5,15 +5,29 @@ import {
   markTrinityIntroSeen,
   readTrinityPreferences,
   shouldPlayTrinityIntro,
+  writeTrinityPreferences,
   TRINITY_PREFS_EVENT,
 } from './preferences/trinityPreferences';
 
 const TrinityTutorial = lazy(() => import('./trinity/TrinityTutorial'));
+const TrinitySyncLab = lazy(() => import('./trinity/TrinitySyncLab'));
+
+function readSyncLabFlag() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    // Accès historique URL (toujours accepté en local) + ouverture via Paramètres
+    if (q.get('trinitySync') === '1') return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Onglet principal Momentum Intelligence.
  * Le didacticiel TRINITY est optionnel, lazy, et indépendant du moteur IA.
  * Après dismiss / désactivation : shell graphique des 7 espaces.
+ * Calibration : ?trinitySync=1
  */
 export default function IntelligenceTab() {
   const { currentUser } = useAuth();
@@ -24,6 +38,7 @@ export default function IntelligenceTab() {
   const [showTutorial, setShowTutorial] = useState(() =>
     shouldPlayTrinityIntro(readTrinityPreferences(userId))
   );
+  const [showSyncLab, setShowSyncLab] = useState(() => readSyncLabFlag());
 
   /** Empêche la réouverture auto après Passer / fin (course prefs ↔ effect). */
   const dismissLockRef = useRef(false);
@@ -52,8 +67,15 @@ export default function IntelligenceTab() {
       }
       setPrefs(detail?.prefs || readTrinityPreferences(userId));
     };
+    const onClearPath = () => {
+      setPrefs(writeTrinityPreferences({ preferredPath: null }, userId));
+    };
     window.addEventListener(TRINITY_PREFS_EVENT, onUpd);
-    return () => window.removeEventListener(TRINITY_PREFS_EVENT, onUpd);
+    window.addEventListener('trinityClearPreferredPath', onClearPath);
+    return () => {
+      window.removeEventListener(TRINITY_PREFS_EVENT, onUpd);
+      window.removeEventListener('trinityClearPreferredPath', onClearPath);
+    };
   }, [userId]);
 
   const closeTutorial = useCallback(() => {
@@ -64,11 +86,14 @@ export default function IntelligenceTab() {
     setShowTutorial(false);
   }, [userId]);
 
-  const replayIntro = useCallback(() => {
+  const replayIntro = useCallback((path = null) => {
     dismissLockRef.current = false;
+    if (path === 'training' || path === 'discuss') {
+      setPrefs(writeTrinityPreferences({ preferredPath: path }, userId));
+    }
     setForceReplay(true);
     setShowTutorial(true);
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     if (forceReplay) {
@@ -89,6 +114,8 @@ export default function IntelligenceTab() {
       volume: prefs.volume,
       reduceMotion: prefs.reduceMotion,
       autoPlay: prefs.autoPlay,
+      syncOffsetMs: prefs.syncOffsetMs || 0,
+      forcedPath: prefs.preferredPath || null,
       onFinished: closeTutorial,
       onSkip: closeTutorial,
     }),
@@ -97,13 +124,23 @@ export default function IntelligenceTab() {
 
   return (
     <>
-      {!showTutorial && (
-        <IntelligenceShell userId={userId} onReplayIntro={replayIntro} />
+      {!showTutorial && !showSyncLab && (
+        <IntelligenceShell
+          userId={userId}
+          onReplayIntro={replayIntro}
+          onOpenSyncLab={() => setShowSyncLab(true)}
+        />
       )}
 
-      {showTutorial && (
+      {showTutorial && !showSyncLab && (
         <Suspense fallback={null}>
           <TrinityTutorial {...tutorialProps} />
+        </Suspense>
+      )}
+
+      {showSyncLab && (
+        <Suspense fallback={null}>
+          <TrinitySyncLab onClose={() => setShowSyncLab(false)} />
         </Suspense>
       )}
     </>

@@ -1,0 +1,367 @@
+{
+  "id": "trinity-face",
+  "audio": "trinityFace",
+  "file": "trinity-face.mp3",
+  "durationMs": 28444,
+  "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870",
+  "method": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "quality": {
+    "status": "lexical-whisper-partial",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "Reference dialogues preserved. Uncertain listed."
+  },
+  "speechSegmentsMs": [
+    [
+      2419.9999999999936,
+      3300.0
+    ],
+    [
+      10139.999999999993,
+      11740.0
+    ],
+    [
+      11740.0,
+      15180.0
+    ],
+    [
+      15180.0,
+      19380.0
+    ],
+    [
+      19380.0,
+      22460.0
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Reconnexion au programme TRINITY...",
+      "atMs": 2420,
+      "endMs": 3948,
+      "words": [
+        {
+          "t": "Reconnexion ",
+          "startMs": 2420,
+          "endMs": 3144,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "au ",
+          "startMs": 3144,
+          "endMs": 3275,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "programme ",
+          "startMs": 3275,
+          "endMs": 3868,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "TRINITY...",
+          "startMs": 3868,
+          "endMs": 3948,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+      "atMs": 4529,
+      "endMs": 11912,
+      "words": [
+        {
+          "t": "Veuillez ",
+          "startMs": 4529,
+          "endMs": 5338,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "composer ",
+          "startMs": 5338,
+          "endMs": 6147,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "votre ",
+          "startMs": 6147,
+          "endMs": 6652,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "code ",
+          "startMs": 6652,
+          "endMs": 7056,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "personnel ",
+          "startMs": 7056,
+          "endMs": 7966,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "à ",
+          "startMs": 7966,
+          "endMs": 8067,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "3 ",
+          "startMs": 8067,
+          "endMs": 8168,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "chiffres ",
+          "startMs": 8168,
+          "endMs": 8977,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "afin ",
+          "startMs": 8977,
+          "endMs": 9381,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "d'accéder ",
+          "startMs": 9381,
+          "endMs": 10291,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "à ",
+          "startMs": 10291,
+          "endMs": 10392,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "votre ",
+          "startMs": 10392,
+          "endMs": 10897,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "interface:",
+          "startMs": 10897,
+          "endMs": 11912,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "RECONNEXION TRINITY...",
+      "atMs": 11912,
+      "endMs": 12544,
+      "words": [
+        {
+          "t": "RECONNEXION ",
+          "startMs": 11912,
+          "endMs": 12464,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "TRINITY...",
+          "startMs": 12464,
+          "endMs": 12544,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Me touche pas",
+      "atMs": 12966,
+      "endMs": 14548,
+      "words": [
+        {
+          "t": "Me ",
+          "startMs": 12966,
+          "endMs": 13253,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "touche ",
+          "startMs": 13253,
+          "endMs": 14115,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "pas",
+          "startMs": 14115,
+          "endMs": 14548,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Me touche pas j't'ai dit",
+      "atMs": 14548,
+      "endMs": 17184,
+      "words": [
+        {
+          "t": "Me ",
+          "startMs": 14548,
+          "endMs": 14811,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "touche ",
+          "startMs": 14811,
+          "endMs": 15601,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "pas ",
+          "startMs": 15601,
+          "endMs": 15996,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "j't'ai ",
+          "startMs": 15996,
+          "endMs": 16786,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "dit",
+          "startMs": 16786,
+          "endMs": 17184,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Dégage, dégage de là",
+      "atMs": 17184,
+      "endMs": 19293,
+      "words": [
+        {
+          "t": "Dégage, ",
+          "startMs": 17184,
+          "endMs": 17264,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "dégage ",
+          "startMs": 18052,
+          "endMs": 18796,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "de ",
+          "startMs": 18796,
+          "endMs": 19044,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "là",
+          "startMs": 19044,
+          "endMs": 19293,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Y'a rien dans toi, y'a rien",
+      "atMs": 19293,
+      "endMs": 22460,
+      "words": [
+        {
+          "t": "Y'a ",
+          "startMs": 19293,
+          "endMs": 19724,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "rien ",
+          "startMs": 19724,
+          "endMs": 20299,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "dans ",
+          "startMs": 20299,
+          "endMs": 20874,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "toi, ",
+          "startMs": 20874,
+          "endMs": 20954,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "y'a ",
+          "startMs": 21449,
+          "endMs": 21880,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "rien",
+          "startMs": 21880,
+          "endMs": 22460,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Reconnexion au programme TRINITY...",
+    "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+    "RECONNEXION TRINITY...",
+    "Me touche pas",
+    "Me touche pas j't'ai dit",
+    "Dégage, dégage de là",
+    "Y'a rien dans toi, y'a rien"
+  ],
+  "protected": [],
+  "comparison": {
+    "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+    "wordCount": 37,
+    "uncertainCount": 7,
+    "speedFlags": [
+      {
+        "flag": "TOO_FAST",
+        "word": "TRINITY...",
+        "msPerChar": 8,
+        "line": "Reconnexion au programme TRINITY..."
+      },
+      {
+        "flag": "TOO_FAST",
+        "word": "TRINITY...",
+        "msPerChar": 8,
+        "line": "RECONNEXION TRINITY..."
+      },
+      {
+        "flag": "TOO_FAST",
+        "word": "Dégage, ",
+        "msPerChar": 11,
+        "line": "Dégage, dégage de là"
+      }
+    ],
+    "protectedConflicts": []
+  }
+}

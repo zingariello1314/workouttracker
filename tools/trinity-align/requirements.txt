@@ -1,0 +1,3 @@
+# Léger — alignement énergétique + métadonnées audio (dev only).
+# Pas de torch / whisper ici (Python 3.14 / Windows : wheels souvent absents).
+mutagen>=1.47

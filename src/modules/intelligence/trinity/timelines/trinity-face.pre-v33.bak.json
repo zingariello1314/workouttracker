@@ -1,0 +1,290 @@
+{
+  "id": "trinity-face",
+  "audio": "trinityFace",
+  "file": "trinity-face.mp3",
+  "durationMs": 28444,
+  "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": ""
+  },
+  "speechSegmentsMs": [
+    [
+      180,
+      1120
+    ],
+    [
+      1450,
+      2650
+    ],
+    [
+      5470,
+      5970
+    ],
+    [
+      8350,
+      27940
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Reconnexion au programme TRINITY...",
+      "atMs": 180,
+      "endMs": 5670,
+      "words": [
+        {
+          "t": "Reconnexion ",
+          "startMs": 180,
+          "endMs": 2262
+        },
+        {
+          "t": "au ",
+          "startMs": 2262,
+          "endMs": 2641
+        },
+        {
+          "t": "programme ",
+          "startMs": 2641,
+          "endMs": 4345
+        },
+        {
+          "t": "TRINITY...",
+          "startMs": 4345,
+          "endMs": 5670
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+      "atMs": 5670,
+      "endMs": 16240,
+      "words": [
+        {
+          "t": "Veuillez ",
+          "startMs": 5670,
+          "endMs": 6836
+        },
+        {
+          "t": "composer ",
+          "startMs": 6836,
+          "endMs": 8002
+        },
+        {
+          "t": "votre ",
+          "startMs": 8002,
+          "endMs": 8731
+        },
+        {
+          "t": "code ",
+          "startMs": 8731,
+          "endMs": 9314
+        },
+        {
+          "t": "personnel ",
+          "startMs": 9314,
+          "endMs": 10625
+        },
+        {
+          "t": "à ",
+          "startMs": 10625,
+          "endMs": 10771
+        },
+        {
+          "t": "3 ",
+          "startMs": 10771,
+          "endMs": 10917
+        },
+        {
+          "t": "chiffres ",
+          "startMs": 10917,
+          "endMs": 12083
+        },
+        {
+          "t": "afin ",
+          "startMs": 12083,
+          "endMs": 12666
+        },
+        {
+          "t": "d'accéder ",
+          "startMs": 12666,
+          "endMs": 13977
+        },
+        {
+          "t": "à ",
+          "startMs": 13977,
+          "endMs": 14123
+        },
+        {
+          "t": "votre ",
+          "startMs": 14123,
+          "endMs": 14852
+        },
+        {
+          "t": "interface ",
+          "startMs": 14852,
+          "endMs": 16163
+        },
+        {
+          "t": ":",
+          "startMs": 16163,
+          "endMs": 16240
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "RECONNEXION TRINITY...",
+      "atMs": 16240,
+      "endMs": 17410,
+      "words": [
+        {
+          "t": "RECONNEXION ",
+          "startMs": 16240,
+          "endMs": 16955
+        },
+        {
+          "t": "TRINITY...",
+          "startMs": 16955,
+          "endMs": 17410
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Me touche pas",
+      "atMs": 17410,
+      "endMs": 19165,
+      "words": [
+        {
+          "t": "Me ",
+          "startMs": 17410,
+          "endMs": 17729
+        },
+        {
+          "t": "touche ",
+          "startMs": 17729,
+          "endMs": 18686
+        },
+        {
+          "t": "pas",
+          "startMs": 18686,
+          "endMs": 19165
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Me touche pas j't'ai dit",
+      "atMs": 19165,
+      "endMs": 22090,
+      "words": [
+        {
+          "t": "Me ",
+          "startMs": 19165,
+          "endMs": 19458
+        },
+        {
+          "t": "touche ",
+          "startMs": 19458,
+          "endMs": 20336
+        },
+        {
+          "t": "pas ",
+          "startMs": 20336,
+          "endMs": 20775
+        },
+        {
+          "t": "j't'ai ",
+          "startMs": 20775,
+          "endMs": 21652
+        },
+        {
+          "t": "dit",
+          "startMs": 21652,
+          "endMs": 22090
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Dégage, dégage de là",
+      "atMs": 22090,
+      "endMs": 24430,
+      "words": [
+        {
+          "t": "Dégage, ",
+          "startMs": 22090,
+          "endMs": 22968
+        },
+        {
+          "t": "dégage ",
+          "startMs": 22968,
+          "endMs": 23846
+        },
+        {
+          "t": "de ",
+          "startMs": 23846,
+          "endMs": 24138
+        },
+        {
+          "t": "là",
+          "startMs": 24138,
+          "endMs": 24430
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Y'a rien dans toi, y'a rien",
+      "atMs": 24430,
+      "endMs": 27940,
+      "words": [
+        {
+          "t": "Y'a ",
+          "startMs": 24430,
+          "endMs": 24931
+        },
+        {
+          "t": "rien ",
+          "startMs": 24931,
+          "endMs": 25600
+        },
+        {
+          "t": "dans ",
+          "startMs": 25600,
+          "endMs": 26269
+        },
+        {
+          "t": "toi, ",
+          "startMs": 26269,
+          "endMs": 26770
+        },
+        {
+          "t": "y'a ",
+          "startMs": 26770,
+          "endMs": 27271
+        },
+        {
+          "t": "rien",
+          "startMs": 27271,
+          "endMs": 27940
+        }
+      ],
+      "className": "trinity-synced"
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Reconnexion au programme TRINITY...",
+    "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+    "RECONNEXION TRINITY...",
+    "Me touche pas",
+    "Me touche pas j't'ai dit",
+    "Dégage, dégage de là",
+    "Y'a rien dans toi, y'a rien"
+  ]
+}

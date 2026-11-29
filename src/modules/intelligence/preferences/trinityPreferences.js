@@ -19,6 +19,8 @@ export const TRINITY_PREFS_KEY = TRINITY_PREFS_KEY_PREFIX;
  *  volume: number,
  *  reduceMotion: boolean,
  *  autoPlay: boolean,
+ *  syncOffsetMs: number,
+ *  preferredPath: 'training'|'discuss'|null,
  * }} TrinityPreferences */
 
 /** @type {TrinityPreferences} */
@@ -30,6 +32,8 @@ export const DEFAULT_TRINITY_PREFERENCES = {
   volume: 1,
   reduceMotion: false,
   autoPlay: false,
+  syncOffsetMs: 0,
+  preferredPath: null,
 };
 
 function clampVolume(v) {
@@ -55,6 +59,13 @@ function normalize(raw) {
   if (raw.volume != null) base.volume = clampVolume(raw.volume);
   if (typeof raw.reduceMotion === 'boolean') base.reduceMotion = raw.reduceMotion;
   if (typeof raw.autoPlay === 'boolean') base.autoPlay = raw.autoPlay;
+  if (typeof raw.syncOffsetMs === 'number' && Number.isFinite(raw.syncOffsetMs)) {
+    // Plage élargie v3 : −1500…+1500 (positif = retarde l’affichage)
+    base.syncOffsetMs = Math.min(1500, Math.max(-1500, Math.round(raw.syncOffsetMs)));
+  }
+  if (raw.preferredPath === 'training' || raw.preferredPath === 'discuss' || raw.preferredPath == null) {
+    base.preferredPath = raw.preferredPath ?? null;
+  }
   return base;
 }
 

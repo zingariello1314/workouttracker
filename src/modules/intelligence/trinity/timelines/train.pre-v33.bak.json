@@ -1,0 +1,183 @@
+{
+  "id": "train",
+  "audio": "train",
+  "file": "train.mp3",
+  "durationMs": 14099,
+  "sha256": "73b5c3af72d20180d7c526cf2440426f85ef0a76ab51fbb429b63c487a468795",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": ""
+  },
+  "speechSegmentsMs": [
+    [
+      0,
+      9680
+    ],
+    [
+      10130,
+      14080
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Que diriez-vous d'un programme d'entraînement ?",
+      "atMs": 0,
+      "endMs": 4089,
+      "words": [
+        {
+          "t": "Que ",
+          "startMs": 0,
+          "endMs": 303
+        },
+        {
+          "t": "diriez-vous ",
+          "startMs": 303,
+          "endMs": 1311
+        },
+        {
+          "t": "d'un ",
+          "startMs": 1311,
+          "endMs": 1714
+        },
+        {
+          "t": "programme ",
+          "startMs": 1714,
+          "endMs": 2622
+        },
+        {
+          "t": "d'entraînement ",
+          "startMs": 2622,
+          "endMs": 4034
+        },
+        {
+          "t": "?",
+          "startMs": 4034,
+          "endMs": 4089
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Territoire extérieur",
+      "atMs": 4089,
+      "endMs": 5452,
+      "words": [
+        {
+          "t": "Territoire ",
+          "startMs": 4089,
+          "endMs": 4806
+        },
+        {
+          "t": "extérieur",
+          "startMs": 4806,
+          "endMs": 5452
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Condition climatique :",
+      "atMs": 5452,
+      "endMs": 7496,
+      "words": [
+        {
+          "t": "Condition ",
+          "startMs": 5452,
+          "endMs": 6393
+        },
+        {
+          "t": "climatique ",
+          "startMs": 6393,
+          "endMs": 7439
+        },
+        {
+          "t": ":",
+          "startMs": 7439,
+          "endMs": 7496
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Excellente",
+      "atMs": 7496,
+      "endMs": 8178,
+      "words": [
+        {
+          "t": "Excellente",
+          "startMs": 7496,
+          "endMs": 8178
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Programme de pilotage à haute vitesse :",
+      "atMs": 8178,
+      "endMs": 13398,
+      "words": [
+        {
+          "t": "Programme ",
+          "startMs": 8178,
+          "endMs": 9622
+        },
+        {
+          "t": "de ",
+          "startMs": 9622,
+          "endMs": 9943
+        },
+        {
+          "t": "pilotage ",
+          "startMs": 9943,
+          "endMs": 11226
+        },
+        {
+          "t": "à ",
+          "startMs": 11226,
+          "endMs": 11386
+        },
+        {
+          "t": "haute ",
+          "startMs": 11386,
+          "endMs": 12188
+        },
+        {
+          "t": "vitesse ",
+          "startMs": 12188,
+          "endMs": 13311
+        },
+        {
+          "t": ":",
+          "startMs": 13311,
+          "endMs": 13398
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Enclenché",
+      "atMs": 13398,
+      "endMs": 14080,
+      "words": [
+        {
+          "t": "Enclenché",
+          "startMs": 13398,
+          "endMs": 14080
+        }
+      ],
+      "className": "trinity-synced"
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Que diriez-vous d'un programme d'entraînement ?",
+    "Territoire extérieur",
+    "Condition climatique :",
+    "Excellente",
+    "Programme de pilotage à haute vitesse :",
+    "Enclenché"
+  ]
+}

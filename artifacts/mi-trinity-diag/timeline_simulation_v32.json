@@ -1,0 +1,481 @@
+{
+  "id": "simulation",
+  "audio": "simulation",
+  "file": "simulation.mp3",
+  "durationMs": 38920,
+  "sha256": "6f05b5ad2e355a84a2e3eda3a0a83ad6a09962818cbec1d9e73329dd61655137",
+  "method": "faster-whisper small word timestamps + manual reference remapping (no silence stretch)",
+  "quality": {
+    "status": "lexical-whisper-manual",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "Whisper CPU/INT8 + fenêtres promptées. D'accord / Choix confirmé = lexical whisper (35.0–36.5s)."
+  },
+  "speechSegmentsMs": [
+    [
+      3990,
+      5630
+    ],
+    [
+      7440,
+      10360
+    ],
+    [
+      10710,
+      12500
+    ],
+    [
+      14860,
+      16300
+    ],
+    [
+      16980,
+      17980
+    ],
+    [
+      20430,
+      23090
+    ],
+    [
+      24620,
+      25740
+    ],
+    [
+      27910,
+      28880
+    ],
+    [
+      31980,
+      33020
+    ],
+    [
+      35000,
+      36540
+    ]
+  ],
+  "graphicEvents": [
+    {
+      "id": "heli-gif",
+      "atMs": 12500,
+      "kind": "image",
+      "ref": "helicopter"
+    },
+    {
+      "id": "sniper-gif",
+      "atMs": 17980,
+      "kind": "image",
+      "ref": "sniper"
+    },
+    {
+      "id": "disconnect-ready",
+      "atMs": 36540,
+      "kind": "ui",
+      "ref": "disconnectButton"
+    }
+  ],
+  "lines": [
+    {
+      "text": "Tous vos taux sont au minimum",
+      "atMs": 3990,
+      "endMs": 5630,
+      "words": [
+        {
+          "t": "Tous ",
+          "startMs": 3990,
+          "endMs": 4470,
+          "method": "whisper-forced",
+          "asr": "Tous"
+        },
+        {
+          "t": "vos ",
+          "startMs": 4470,
+          "endMs": 4670,
+          "method": "whisper-forced",
+          "asr": "vos"
+        },
+        {
+          "t": "taux ",
+          "startMs": 4670,
+          "endMs": 4870,
+          "method": "whisper-forced",
+          "asr": "tours"
+        },
+        {
+          "t": "sont ",
+          "startMs": 4870,
+          "endMs": 5130,
+          "method": "whisper-forced",
+          "asr": "sont"
+        },
+        {
+          "t": "au ",
+          "startMs": 5130,
+          "endMs": 5250,
+          "method": "whisper-forced",
+          "asr": "au"
+        },
+        {
+          "t": "minimum",
+          "startMs": 5250,
+          "endMs": 5630,
+          "method": "whisper-forced",
+          "asr": "minimum."
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    },
+    {
+      "text": "Que diriez-vous d'un nouveau programme d'entrainement ?",
+      "atMs": 7440,
+      "endMs": 10360,
+      "words": [
+        {
+          "t": "Que ",
+          "startMs": 7440,
+          "endMs": 7920,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "diriez-vous ",
+          "startMs": 7920,
+          "endMs": 8380,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "d'un ",
+          "startMs": 8380,
+          "endMs": 8520,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "nouveau ",
+          "startMs": 8520,
+          "endMs": 8700,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "programme ",
+          "startMs": 8700,
+          "endMs": 9060,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "d'entrainement ",
+          "startMs": 9060,
+          "endMs": 9640,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "?",
+          "startMs": 9640,
+          "endMs": 10360,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    },
+    {
+      "text": "Le mode hélicoptère :",
+      "atMs": 10710,
+      "endMs": 12500,
+      "words": [
+        {
+          "t": "Le ",
+          "startMs": 10710,
+          "endMs": 10910,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "mode ",
+          "startMs": 10910,
+          "endMs": 11190,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "hélicoptère ",
+          "startMs": 11190,
+          "endMs": 12310,
+          "method": "whisper-forced"
+        },
+        {
+          "t": ":",
+          "startMs": 12310,
+          "endMs": 12500,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    },
+    {
+      "text": "Ou bien la simulation ?",
+      "atMs": 14860,
+      "endMs": 16300,
+      "words": [
+        {
+          "t": "Ou ",
+          "startMs": 14860,
+          "endMs": 15200,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "bien ",
+          "startMs": 15200,
+          "endMs": 15380,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "la ",
+          "startMs": 15380,
+          "endMs": 15520,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "simulation ",
+          "startMs": 15520,
+          "endMs": 16040,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "?",
+          "startMs": 16040,
+          "endMs": 16300,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    },
+    {
+      "text": "Tir au sniper :",
+      "atMs": 16980,
+      "endMs": 17980,
+      "words": [
+        {
+          "t": "Tir ",
+          "startMs": 16980,
+          "endMs": 17320,
+          "method": "whisper-forced",
+          "asr": "Tire"
+        },
+        {
+          "t": "au ",
+          "startMs": 17320,
+          "endMs": 17440,
+          "method": "whisper-forced",
+          "asr": "aux"
+        },
+        {
+          "t": "sniper ",
+          "startMs": 17440,
+          "endMs": 17900,
+          "method": "whisper-forced",
+          "asr": "snipers."
+        },
+        {
+          "t": ":",
+          "startMs": 17900,
+          "endMs": 17980,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    },
+    {
+      "text": "Arrête de parler dans ma tête, tu m'fais péter les plombs là. T'sais quoi ?",
+      "atMs": 20430,
+      "endMs": 25740,
+      "words": [
+        {
+          "t": "Arrête ",
+          "startMs": 20430,
+          "endMs": 20910,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "de ",
+          "startMs": 20910,
+          "endMs": 21170,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "parler ",
+          "startMs": 21170,
+          "endMs": 21330,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "dans ",
+          "startMs": 21330,
+          "endMs": 21510,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "ma ",
+          "startMs": 21510,
+          "endMs": 21670,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "tête, ",
+          "startMs": 21670,
+          "endMs": 21870,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "tu ",
+          "startMs": 22030,
+          "endMs": 22070,
+          "method": "whisper-forced",
+          "asr": "je"
+        },
+        {
+          "t": "m'fais ",
+          "startMs": 22070,
+          "endMs": 22210,
+          "method": "whisper-forced",
+          "asr": "me fais"
+        },
+        {
+          "t": "péter ",
+          "startMs": 22210,
+          "endMs": 22510,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "les ",
+          "startMs": 22510,
+          "endMs": 22610,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "plombs ",
+          "startMs": 22610,
+          "endMs": 22930,
+          "method": "whisper-forced",
+          "asr": "pompes,"
+        },
+        {
+          "t": "là. ",
+          "startMs": 22990,
+          "endMs": 23090,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "T'sais ",
+          "startMs": 24620,
+          "endMs": 24920,
+          "method": "whisper-forced",
+          "asr": "C'est",
+          "note": "ASR: C'est quoi"
+        },
+        {
+          "t": "quoi ",
+          "startMs": 24920,
+          "endMs": 25040,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "?",
+          "startMs": 25040,
+          "endMs": 25740,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced-with-asr-variants",
+      "uncertainNote": "ASR a entendu « je me fais péter les pompes » / « C'est quoi » — timestamps conservés, texte référence préservé."
+    },
+    {
+      "text": "Déconnecte-moi",
+      "atMs": 27910,
+      "endMs": 28880,
+      "words": [
+        {
+          "t": "Déconnecte-",
+          "startMs": 27910,
+          "endMs": 28680,
+          "method": "whisper-forced",
+          "asr": "Tu connectes"
+        },
+        {
+          "t": "moi",
+          "startMs": 28680,
+          "endMs": 28880,
+          "method": "whisper-forced",
+          "asr": "-moi."
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced-with-asr-variants",
+      "uncertainNote": "ASR: « Tu connectes-moi » — timestamps Whisper, texte référence."
+    },
+    {
+      "text": "D'accord.",
+      "atMs": 31980,
+      "endMs": 33020,
+      "words": [
+        {
+          "t": "D'",
+          "startMs": 31980,
+          "endMs": 32680,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "accord.",
+          "startMs": 32680,
+          "endMs": 33020,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    },
+    {
+      "text": "Choix confirmé",
+      "atMs": 35000,
+      "endMs": 36540,
+      "words": [
+        {
+          "t": "Choix ",
+          "startMs": 35000,
+          "endMs": 35820,
+          "method": "whisper-forced"
+        },
+        {
+          "t": "confirmé",
+          "startMs": 35820,
+          "endMs": 36540,
+          "method": "whisper-forced"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-forced"
+    }
+  ],
+  "verified": [
+    "Tous vos taux sont au minimum",
+    "Que diriez-vous d'un nouveau programme d'entrainement ?",
+    "Le mode hélicoptère :",
+    "Ou bien la simulation ?",
+    "Tir au sniper :",
+    "D'accord.",
+    "Choix confirmé"
+  ],
+  "uncertain": [
+    "Arrête de parler dans ma tête, tu m'fais péter les plombs là. T'sais quoi ?",
+    "Déconnecte-moi"
+  ],
+  "comparisonVsEnergyV31": {
+    "oldFirstSpeechMs": 590,
+    "newFirstSpeechMs": 3990,
+    "oldTirSniperEndMs": 10908,
+    "newTirSniperEndMs": 17980,
+    "oldUserLineSpanMs": 17433,
+    "newUserLineSpanMs": 5310,
+    "rootCause": "RMS segments missed soft speech; proportional allocator stretched words across SFX/silence gaps"
+  }
+}

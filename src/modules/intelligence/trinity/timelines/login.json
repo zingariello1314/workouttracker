@@ -1,0 +1,41 @@
+{
+  "id": "login",
+  "audio": "login",
+  "file": "login.mp3",
+  "durationMs": 7417,
+  "sha256": "0bdcbba155ac2570c56dc208487f63d7c19494bf8a925b86998d3ecb0bafcc33",
+  "method": "faster-whisper small word_timestamps (cpu/int8, wav)",
+  "quality": {
+    "status": "lexical-whisper",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "SFX avant parole : Accès autorisé commence à 4660ms (pas avant)."
+  },
+  "speechSegmentsMs": [
+    [0, 2160],
+    [4660, 6220]
+  ],
+  "lines": [
+    {
+      "text": "Authentification en cours.",
+      "atMs": 0,
+      "endMs": 2160,
+      "words": [
+        { "t": "Authentification ", "startMs": 0, "endMs": 1560, "method": "whisper" },
+        { "t": "en ", "startMs": 1560, "endMs": 1980, "method": "whisper" },
+        { "t": "cours.", "startMs": 1980, "endMs": 2160, "method": "whisper" }
+      ]
+    },
+    {
+      "text": "Accès autorisé.",
+      "atMs": 4660,
+      "endMs": 6220,
+      "words": [
+        { "t": "Accès ", "startMs": 4660, "endMs": 5700, "method": "whisper" },
+        { "t": "autorisé.", "startMs": 5700, "endMs": 6220, "method": "whisper" }
+      ]
+    }
+  ],
+  "verified": ["Authentification en cours.", "Accès autorisé."],
+  "uncertain": []
+}

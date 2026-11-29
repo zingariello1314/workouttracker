@@ -1,0 +1,541 @@
+{
+  "id": "manuel",
+  "audio": "manuel",
+  "file": "manuel.mp3",
+  "durationMs": 56888,
+  "sha256": "6092ad79404c216183db604c8583c9be584612299b4994b305af10be064ce947",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": ""
+  },
+  "speechSegmentsMs": [
+    [
+      2640,
+      4530
+    ],
+    [
+      7630,
+      8040
+    ],
+    [
+      8460,
+      8730
+    ],
+    [
+      9910,
+      10830
+    ],
+    [
+      13620,
+      17070
+    ],
+    [
+      17810,
+      18340
+    ],
+    [
+      18740,
+      19320
+    ],
+    [
+      19670,
+      21080
+    ],
+    [
+      21650,
+      22870
+    ],
+    [
+      23090,
+      23500
+    ],
+    [
+      23970,
+      24210
+    ],
+    [
+      26330,
+      27600
+    ],
+    [
+      29160,
+      29420
+    ],
+    [
+      29640,
+      29840
+    ],
+    [
+      34150,
+      37020
+    ],
+    [
+      38530,
+      38830
+    ],
+    [
+      43510,
+      46780
+    ],
+    [
+      47220,
+      50980
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Utilisateur : Pourquoi tu m'fais ça ?",
+      "atMs": 2640,
+      "endMs": 8554,
+      "words": [
+        {
+          "t": "Utilisateur ",
+          "startMs": 2640,
+          "endMs": 4802
+        },
+        {
+          "t": ": ",
+          "startMs": 4802,
+          "endMs": 4909
+        },
+        {
+          "t": "Pourquoi ",
+          "startMs": 4909,
+          "endMs": 6481
+        },
+        {
+          "t": "tu ",
+          "startMs": 6481,
+          "endMs": 6874
+        },
+        {
+          "t": "m'fais ",
+          "startMs": 6874,
+          "endMs": 8053
+        },
+        {
+          "t": "ça ",
+          "startMs": 8053,
+          "endMs": 8446
+        },
+        {
+          "t": "?",
+          "startMs": 8446,
+          "endMs": 8554
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "TRINITY : Tu le sais",
+      "atMs": 8554,
+      "endMs": 14235,
+      "words": [
+        {
+          "t": "TRINITY ",
+          "startMs": 8554,
+          "endMs": 11112
+        },
+        {
+          "t": ": ",
+          "startMs": 11112,
+          "endMs": 11311
+        },
+        {
+          "t": "Tu ",
+          "startMs": 11311,
+          "endMs": 12042
+        },
+        {
+          "t": "le ",
+          "startMs": 12042,
+          "endMs": 12773
+        },
+        {
+          "t": "sais",
+          "startMs": 12773,
+          "endMs": 14235
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Tu cherches la réponse",
+      "atMs": 14235,
+      "endMs": 15603,
+      "words": [
+        {
+          "t": "Tu ",
+          "startMs": 14235,
+          "endMs": 14379
+        },
+        {
+          "t": "cherches ",
+          "startMs": 14379,
+          "endMs": 14955
+        },
+        {
+          "t": "la ",
+          "startMs": 14955,
+          "endMs": 15099
+        },
+        {
+          "t": "réponse",
+          "startMs": 15099,
+          "endMs": 15603
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Mais c'est la question qui m'inquiète",
+      "atMs": 15603,
+      "endMs": 18795,
+      "words": [
+        {
+          "t": "Mais ",
+          "startMs": 15603,
+          "endMs": 16002
+        },
+        {
+          "t": "c'est ",
+          "startMs": 16002,
+          "endMs": 16501
+        },
+        {
+          "t": "la ",
+          "startMs": 16501,
+          "endMs": 16701
+        },
+        {
+          "t": "question ",
+          "startMs": 16701,
+          "endMs": 17499
+        },
+        {
+          "t": "qui ",
+          "startMs": 17499,
+          "endMs": 17798
+        },
+        {
+          "t": "m'inquiète",
+          "startMs": 17798,
+          "endMs": 18795
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Utilisateur : Tout c'qu'on a vécu, c'était réel au moins ?",
+      "atMs": 18795,
+      "endMs": 24168,
+      "words": [
+        {
+          "t": "Utilisateur ",
+          "startMs": 18795,
+          "endMs": 20078
+        },
+        {
+          "t": ": ",
+          "startMs": 20078,
+          "endMs": 20142
+        },
+        {
+          "t": "Tout ",
+          "startMs": 20142,
+          "endMs": 20608
+        },
+        {
+          "t": "c'qu'on ",
+          "startMs": 20608,
+          "endMs": 21424
+        },
+        {
+          "t": "a ",
+          "startMs": 21424,
+          "endMs": 21541
+        },
+        {
+          "t": "vécu, ",
+          "startMs": 21541,
+          "endMs": 22007
+        },
+        {
+          "t": "c'était ",
+          "startMs": 22007,
+          "endMs": 22823
+        },
+        {
+          "t": "réel ",
+          "startMs": 22823,
+          "endMs": 23289
+        },
+        {
+          "t": "au ",
+          "startMs": 23289,
+          "endMs": 23522
+        },
+        {
+          "t": "moins ",
+          "startMs": 23522,
+          "endMs": 24105
+        },
+        {
+          "t": "?",
+          "startMs": 24105,
+          "endMs": 24168
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "TRINITY : Les concepts de réalité, et de virtualité, sont très flous pour moi",
+      "atMs": 24168,
+      "endMs": 38677,
+      "words": [
+        {
+          "t": "TRINITY ",
+          "startMs": 24168,
+          "endMs": 25818
+        },
+        {
+          "t": ": ",
+          "startMs": 25818,
+          "endMs": 25947
+        },
+        {
+          "t": "Les ",
+          "startMs": 25947,
+          "endMs": 26654
+        },
+        {
+          "t": "concepts ",
+          "startMs": 26654,
+          "endMs": 28540
+        },
+        {
+          "t": "de ",
+          "startMs": 28540,
+          "endMs": 29011
+        },
+        {
+          "t": "réalité, ",
+          "startMs": 29011,
+          "endMs": 30661
+        },
+        {
+          "t": "et ",
+          "startMs": 30661,
+          "endMs": 31132
+        },
+        {
+          "t": "de ",
+          "startMs": 31132,
+          "endMs": 31603
+        },
+        {
+          "t": "virtualité, ",
+          "startMs": 31603,
+          "endMs": 33960
+        },
+        {
+          "t": "sont ",
+          "startMs": 33960,
+          "endMs": 34903
+        },
+        {
+          "t": "très ",
+          "startMs": 34903,
+          "endMs": 35846
+        },
+        {
+          "t": "flous ",
+          "startMs": 35846,
+          "endMs": 37025
+        },
+        {
+          "t": "pour ",
+          "startMs": 37025,
+          "endMs": 37968
+        },
+        {
+          "t": "moi",
+          "startMs": 37968,
+          "endMs": 38677
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Je suis désolée",
+      "atMs": 38677,
+      "endMs": 44383,
+      "words": [
+        {
+          "t": "Je ",
+          "startMs": 38677,
+          "endMs": 39555
+        },
+        {
+          "t": "suis ",
+          "startMs": 39555,
+          "endMs": 41311
+        },
+        {
+          "t": "désolée",
+          "startMs": 41311,
+          "endMs": 44383
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Utilisateur : Mais t'es quoi en fait ?",
+      "atMs": 44383,
+      "endMs": 47559,
+      "words": [
+        {
+          "t": "Utilisateur ",
+          "startMs": 44383,
+          "endMs": 45544
+        },
+        {
+          "t": ": ",
+          "startMs": 45544,
+          "endMs": 45602
+        },
+        {
+          "t": "Mais ",
+          "startMs": 45602,
+          "endMs": 46024
+        },
+        {
+          "t": "t'es ",
+          "startMs": 46024,
+          "endMs": 46446
+        },
+        {
+          "t": "quoi ",
+          "startMs": 46446,
+          "endMs": 46868
+        },
+        {
+          "t": "en ",
+          "startMs": 46868,
+          "endMs": 47079
+        },
+        {
+          "t": "fait ",
+          "startMs": 47079,
+          "endMs": 47501
+        },
+        {
+          "t": "?",
+          "startMs": 47501,
+          "endMs": 47559
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "T'es qui ?",
+      "atMs": 47559,
+      "endMs": 48586,
+      "words": [
+        {
+          "t": "T'es ",
+          "startMs": 47559,
+          "endMs": 48103
+        },
+        {
+          "t": "qui ",
+          "startMs": 48103,
+          "endMs": 48511
+        },
+        {
+          "t": "?",
+          "startMs": 48511,
+          "endMs": 48586
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Je suis",
+      "atMs": 48586,
+      "endMs": 49270,
+      "words": [
+        {
+          "t": "Je ",
+          "startMs": 48586,
+          "endMs": 48814
+        },
+        {
+          "t": "suis",
+          "startMs": 48814,
+          "endMs": 49270
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "TRINITY",
+      "atMs": 49270,
+      "endMs": 49612,
+      "words": [
+        {
+          "t": "TRINITY",
+          "startMs": 49270,
+          "endMs": 49612
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Logiciel de stimulation d'émotions",
+      "atMs": 49612,
+      "endMs": 50980,
+      "words": [
+        {
+          "t": "Logiciel ",
+          "startMs": 49612,
+          "endMs": 49965
+        },
+        {
+          "t": "de ",
+          "startMs": 49965,
+          "endMs": 50053
+        },
+        {
+          "t": "stimulation ",
+          "startMs": 50053,
+          "endMs": 50539
+        },
+        {
+          "t": "d'émotions",
+          "startMs": 50539,
+          "endMs": 50980
+        }
+      ],
+      "className": "trinity-synced"
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Utilisateur : Pourquoi tu m'fais ça ?",
+    "TRINITY : Tu le sais",
+    "Tu cherches la réponse",
+    "Mais c'est la question qui m'inquiète",
+    "Utilisateur : Tout c'qu'on a vécu, c'était réel au moins ?",
+    "TRINITY : Les concepts de réalité, et de virtualité, sont très flous pour moi",
+    "Je suis désolée",
+    "Utilisateur : Mais t'es quoi en fait ?",
+    "T'es qui ?",
+    "Je suis",
+    "TRINITY",
+    "Logiciel de stimulation d'émotions"
+  ]
+}

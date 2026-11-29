@@ -1,9 +1,9 @@
-"""Socle local de Momentum Assistant, phase MA1.
+"""Momentum Assistant — socle MA1 + moteur conversationnel MA2.
 
-Aucune intelligence artificielle, aucun accès aux données de Momentum.
+Aucun accès aux données de Momentum. Aucun provider cloud.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 EXIT_OK = 0
 EXIT_USAGE = 1

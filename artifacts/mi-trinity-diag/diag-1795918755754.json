@@ -1,0 +1,272 @@
+{
+  "kind": "mi-trinity-diagnostic",
+  "revision": "working-tree-uncommitted",
+  "generatedAt": "2026-11-29T02:19:15.753Z",
+  "browser": null,
+  "window": null,
+  "background": null,
+  "note": "Valeurs null = non mesurées (pas inventées). Perf / contraste / parcours navigateur à remplir via Playwright ou __miPerf.flush().",
+  "unitTests": {
+    "intelligence": "voir vitest — dernière exécution manuelle 27/27"
+  },
+  "timelines": [
+    {
+      "file": "hillz-end.json",
+      "id": "hillz-end",
+      "audio": "hillzEnd",
+      "durationMs": 23275,
+      "method": "energy-segmentation + manual word cues (RMS ≠ alignement lexical)",
+      "quality": {
+        "status": "manual-correction",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "acousticAnnotation": true,
+        "note": "TRINITY : pic RMS ~18850–19150 — start avancé à 18680 car le rendu était perçu en retard. Validation perceptuelle encore ouverte."
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": null,
+      "lineCount": 4
+    },
+    {
+      "file": "init.json",
+      "id": "init",
+      "audio": "init",
+      "durationMs": 9469,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": ""
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "ea25af2660e6cbb1383fee78a7fcea2a8a154df0ff5a1fd93d8d47a774914a50",
+      "lineCount": 2
+    },
+    {
+      "file": "train.json",
+      "id": "train",
+      "audio": "train",
+      "durationMs": 14099,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": ""
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "73b5c3af72d20180d7c526cf2440426f85ef0a76ab51fbb429b63c487a468795",
+      "lineCount": 6
+    },
+    {
+      "file": "simulation.json",
+      "id": "simulation",
+      "audio": "simulation",
+      "durationMs": 38920,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": ""
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "6f05b5ad2e355a84a2e3eda3a0a83ad6a09962818cbec1d9e73329dd61655137",
+      "lineCount": 9
+    },
+    {
+      "file": "trinity-face.json",
+      "id": "trinity-face",
+      "audio": "trinityFace",
+      "durationMs": 28444,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": ""
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870",
+      "lineCount": 7
+    },
+    {
+      "file": "manuel.json",
+      "id": "manuel",
+      "audio": "manuel",
+      "durationMs": 56888,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": ""
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "6092ad79404c216183db604c8583c9be584612299b4994b305af10be064ce947",
+      "lineCount": 12
+    },
+    {
+      "file": "welcome.json",
+      "id": "welcome",
+      "audio": "welcome",
+      "durationMs": 4250,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": "Accueil : pas de typewriter vocal synchronisé"
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "af7328af1e5833088f1b5665bee9a1e4a32c03be3132359743d54198834fe994",
+      "lineCount": 0
+    },
+    {
+      "file": "login.json",
+      "id": "login",
+      "audio": "login",
+      "durationMs": 7417,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": "Authentification : timers UI, pas de dialogue texté"
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "0bdcbba155ac2570c56dc208487f63d7c19494bf8a925b86998d3ecb0bafcc33",
+      "lineCount": 0
+    },
+    {
+      "file": "interaction.json",
+      "id": "interaction",
+      "audio": "interaction",
+      "durationMs": 12440,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": "Révélations graphiques (body/emotions) — pas de dialogue texté"
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "03bf9bee83f9800ca1caab827859885573eb0345f952ab8a85fae071bddb6096",
+      "lineCount": 0
+    },
+    {
+      "file": "crash.json",
+      "id": "crash",
+      "audio": "crash",
+      "durationMs": 7749,
+      "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+      "quality": {
+        "status": "acoustic-annotation",
+        "perceptualValidation": false,
+        "lexicalAlignment": false,
+        "note": "Crash Matrix : audio d'ambiance + canvas, pas de dialogue texté"
+      },
+      "perceptualValidation": false,
+      "lexicalAlignment": false,
+      "sha256": "7fd13ab3a8d55572ba6ec56e94f912169e260990916ef6872b610a0225f58609",
+      "lineCount": 0
+    }
+  ],
+  "audio": [
+    {
+      "file": "welcome.mp3",
+      "sha256": "af7328af1e5833088f1b5665bee9a1e4a32c03be3132359743d54198834fe994",
+      "present": true
+    },
+    {
+      "file": "init.mp3",
+      "sha256": "ea25af2660e6cbb1383fee78a7fcea2a8a154df0ff5a1fd93d8d47a774914a50",
+      "present": true
+    },
+    {
+      "file": "login.mp3",
+      "sha256": "0bdcbba155ac2570c56dc208487f63d7c19494bf8a925b86998d3ecb0bafcc33",
+      "present": true
+    },
+    {
+      "file": "train.mp3",
+      "sha256": "73b5c3af72d20180d7c526cf2440426f85ef0a76ab51fbb429b63c487a468795",
+      "present": true
+    },
+    {
+      "file": "hillz-end.mp3",
+      "sha256": "db362a1beb2bcc41bbf9f64c54503403a733862e3dca8a7b36979ab83510ce05",
+      "present": true
+    },
+    {
+      "file": "interaction.mp3",
+      "sha256": "03bf9bee83f9800ca1caab827859885573eb0345f952ab8a85fae071bddb6096",
+      "present": true
+    },
+    {
+      "file": "simulation.mp3",
+      "sha256": "6f05b5ad2e355a84a2e3eda3a0a83ad6a09962818cbec1d9e73329dd61655137",
+      "present": true
+    },
+    {
+      "file": "trinity-face.mp3",
+      "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870",
+      "present": true
+    },
+    {
+      "file": "manuel.mp3",
+      "sha256": "6092ad79404c216183db604c8583c9be584612299b4994b305af10be064ce947",
+      "present": true
+    },
+    {
+      "file": "crash.mp3",
+      "sha256": "7fd13ab3a8d55572ba6ec56e94f912169e260990916ef6872b610a0225f58609",
+      "present": true
+    }
+  ],
+  "syncArchitecture": {
+    "clockMaster": "audio.currentTime",
+    "typewriterMode": "snapshotAt + rAF (setState only on text change)",
+    "legacyRemaining": "délais artistiques UI sans parole (auth timers, crash canvas)",
+    "syncOffsetMsRange": [
+      -1500,
+      1500
+    ]
+  },
+  "discussPath": {
+    "pressureStatesRemovedFromNormalPath": true,
+    "crashLabel": "CRASH DU SYSTÈME"
+  },
+  "performance": {
+    "status": "unavailable",
+    "scenarios": [],
+    "longTasks": null,
+    "memory": null
+  },
+  "contrast": {
+    "status": "unavailable",
+    "samples": []
+  },
+  "browserValidation": {
+    "status": "unavailable",
+    "trainingFullPath": false,
+    "discussFullPath": false,
+    "interactionCapture": false,
+    "multiBackground": false
+  },
+  "limits": [
+    "Pas d’alignement lexical WhisperX/MFA (Python 3.14 / Windows — environnement align = énergie seule).",
+    "Aucune validation perceptuelle cochée dans les timelines.",
+    "Captures Playwright / multi-fonds non exécutées dans cette passe si serveurs absents."
+  ]
+}

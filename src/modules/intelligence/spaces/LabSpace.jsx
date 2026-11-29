@@ -22,12 +22,16 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
 
   return (
     <div>
-      <p className="mi-kicker">Laboratoire</p>
-      <h2 className="mi-title">Identité Trinity</h2>
-      <p className="mi-lead" style={{ marginBottom: '1rem' }}>
-        Apparence abstraite, voix et personnalité — indépendantes. Une seule identité principale
-        pour cette phase.
-      </p>
+      <header className="mi-space-head">
+        <p className="mi-kicker">Identité Trinity</p>
+        <h1 className="mi-title" style={{ fontSize: '1.35rem' }}>
+          Laboratoire
+        </h1>
+        <p className="mi-lead">
+          Apparence abstraite, voix et personnalité — indépendantes. Pas de respiration
+          permanente.
+        </p>
+      </header>
 
       <nav className="mi-lab-subnav" aria-label="Laboratoire">
         {SECTIONS.map((s) => (
@@ -45,18 +49,18 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
 
       {(section === 'appearance' || section === 'preview') && (
         <div className="mi-lab-layout">
-          <div className="mi-lab-preview">
+          <div className="mi-lab-preview mi-surface--viz">
             <TrinitySpectre
               variant={uiPrefs.labRepresentation}
               density={uiPrefs.labDensity}
               connections={uiPrefs.labConnections}
               size={uiPrefs.labSize}
               brightness={uiPrefs.labBrightness}
-              width={360}
-              height={360}
+              width={380}
+              height={380}
             />
           </div>
-          <div className="mi-lab-controls mi-module mi-module--bare">
+          <div className="mi-lab-controls mi-surface--module">
             <p className="mi-kicker">Représentation</p>
             <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
               {REPS.map((r) => (

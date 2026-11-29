@@ -1,0 +1,26 @@
+{
+  "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "wordCount": 37,
+  "uncertainCount": 7,
+  "speedFlags": [
+    {
+      "flag": "TOO_FAST",
+      "word": "TRINITY...",
+      "msPerChar": 8,
+      "line": "Reconnexion au programme TRINITY..."
+    },
+    {
+      "flag": "TOO_FAST",
+      "word": "TRINITY...",
+      "msPerChar": 8,
+      "line": "RECONNEXION TRINITY..."
+    },
+    {
+      "flag": "TOO_FAST",
+      "word": "Dégage, ",
+      "msPerChar": 11,
+      "line": "Dégage, dégage de là"
+    }
+  ],
+  "protectedConflicts": []
+}

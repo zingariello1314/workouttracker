@@ -11,13 +11,26 @@ PROTOCOL = "momentum.assistant.v1"
 PROTOCOL_VERSION = 1
 COMPATIBLE_VERSIONS = (1,)
 
-# Implémentés par le serveur MA1.
-IMPLEMENTED_TYPES = ("health", "status", "diagnostics", "shutdown", "token.rotate", "error")
+# Implémentés par le serveur (MA1 + MA2 conversation).
+IMPLEMENTED_TYPES = (
+    "health",
+    "status",
+    "diagnostics",
+    "shutdown",
+    "token.rotate",
+    "error",
+    "text.delta",
+    "text.done",
+    "cancel",
+    "state",
+    "progress",
+    "conversation.created",
+    "conversation.info",
+    "provider.status",
+)
 
 # Présents dans le contrat pour ne pas casser les clients futurs, sans traitement.
 RESERVED_TYPES = (
-    "text.delta",
-    "text.done",
     "transcript",
     "tool.call",
     "tool.result",
@@ -25,9 +38,6 @@ RESERVED_TYPES = (
     "confirmation.response",
     "speech",
     "notice",
-    "progress",
-    "state",
-    "cancel",
 )
 
 _ID = re.compile(r"^[A-Za-z0-9._:-]{1,80}$")

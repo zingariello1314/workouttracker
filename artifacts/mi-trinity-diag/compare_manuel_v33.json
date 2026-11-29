@@ -1,0 +1,20 @@
+{
+  "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "wordCount": 59,
+  "uncertainCount": 12,
+  "speedFlags": [
+    {
+      "flag": "TOO_FAST",
+      "word": "réalité, ",
+      "msPerChar": 10,
+      "line": "TRINITY : Les concepts de réalité, et de"
+    },
+    {
+      "flag": "TOO_FAST",
+      "word": "virtualité, ",
+      "msPerChar": 7,
+      "line": "TRINITY : Les concepts de réalité, et de"
+    }
+  ],
+  "protectedConflicts": []
+}

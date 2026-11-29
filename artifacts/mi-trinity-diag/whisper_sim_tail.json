@@ -1,0 +1,142 @@
+[
+  {
+    "t": " Arrête",
+    "startMs": 20360,
+    "endMs": 20880
+  },
+  {
+    "t": " de",
+    "startMs": 20880,
+    "endMs": 21180
+  },
+  {
+    "t": " parler",
+    "startMs": 21180,
+    "endMs": 21320
+  },
+  {
+    "t": " dans",
+    "startMs": 21320,
+    "endMs": 21500
+  },
+  {
+    "t": " ma",
+    "startMs": 21500,
+    "endMs": 21640
+  },
+  {
+    "t": " tête,",
+    "startMs": 21640,
+    "endMs": 21880
+  },
+  {
+    "t": " je",
+    "startMs": 22040,
+    "endMs": 22080
+  },
+  {
+    "t": " me",
+    "startMs": 22080,
+    "endMs": 22120
+  },
+  {
+    "t": " fais",
+    "startMs": 22120,
+    "endMs": 22200
+  },
+  {
+    "t": " péter",
+    "startMs": 22200,
+    "endMs": 22460
+  },
+  {
+    "t": " le",
+    "startMs": 22460,
+    "endMs": 22640
+  },
+  {
+    "t": " pont",
+    "startMs": 22640,
+    "endMs": 22880
+  },
+  {
+    "t": " là.",
+    "startMs": 22880,
+    "endMs": 23060
+  },
+  {
+    "t": " C",
+    "startMs": 24420,
+    "endMs": 24860
+  },
+  {
+    "t": "'est",
+    "startMs": 24860,
+    "endMs": 24920
+  },
+  {
+    "t": " quoi",
+    "startMs": 24920,
+    "endMs": 25060
+  },
+  {
+    "t": " ?",
+    "startMs": 25060,
+    "endMs": 27020
+  },
+  {
+    "t": " Tu",
+    "startMs": 27910,
+    "endMs": 28280
+  },
+  {
+    "t": " connectes",
+    "startMs": 28280,
+    "endMs": 28680
+  },
+  {
+    "t": "-moi.",
+    "startMs": 28680,
+    "endMs": 28880
+  },
+  {
+    "t": " D",
+    "startMs": 31940,
+    "endMs": 32680
+  },
+  {
+    "t": "'accord.",
+    "startMs": 32680,
+    "endMs": 32980
+  },
+  {
+    "t": " Je",
+    "startMs": 35180,
+    "endMs": 35620
+  },
+  {
+    "t": " crois",
+    "startMs": 35620,
+    "endMs": 35780
+  },
+  {
+    "t": " que",
+    "startMs": 35780,
+    "endMs": 35940
+  },
+  {
+    "t": " je",
+    "startMs": 35940,
+    "endMs": 36040
+  },
+  {
+    "t": " suis",
+    "startMs": 36040,
+    "endMs": 36180
+  },
+  {
+    "t": " ennui.",
+    "startMs": 36180,
+    "endMs": 36520
+  }
+]

@@ -1,0 +1,468 @@
+{
+  "id": "simulation",
+  "audio": "simulation",
+  "file": "simulation.mp3",
+  "durationMs": 38920,
+  "sha256": "6f05b5ad2e355a84a2e3eda3a0a83ad6a09962818cbec1d9e73329dd61655137",
+  "method": "faster-whisper small word_timestamps + reference mapping (cpu/int8, wav decode)",
+  "quality": {
+    "status": "lexical-whisper-partial",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "ASR mapped onto authorized reference lines. Uncertain listed."
+  },
+  "speechSegmentsMs": [
+    [
+      3990,
+      5630
+    ],
+    [
+      7440,
+      12910
+    ],
+    [
+      14860,
+      17980
+    ],
+    [
+      20430,
+      23090
+    ],
+    [
+      24620,
+      25740
+    ],
+    [
+      28020,
+      28860
+    ],
+    [
+      32520,
+      32920
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Tous vos taux sont au minimum",
+      "atMs": 3990,
+      "endMs": 5630,
+      "words": [
+        {
+          "t": "Tous ",
+          "startMs": 3990,
+          "endMs": 4470,
+          "method": "whisper-word",
+          "asr": "Tous",
+          "prob": 0.1732507348060608
+        },
+        {
+          "t": "vos ",
+          "startMs": 4470,
+          "endMs": 4670,
+          "method": "whisper-word",
+          "asr": "vos",
+          "prob": 0.9587130546569824
+        },
+        {
+          "t": "taux ",
+          "startMs": 4670,
+          "endMs": 4870,
+          "method": "whisper-word",
+          "asr": "tours",
+          "prob": 0.8509787321090698
+        },
+        {
+          "t": "sont ",
+          "startMs": 4870,
+          "endMs": 5130,
+          "method": "whisper-word",
+          "asr": "sont",
+          "prob": 0.9963070154190063
+        },
+        {
+          "t": "au ",
+          "startMs": 5130,
+          "endMs": 5250,
+          "method": "whisper-word",
+          "asr": "au",
+          "prob": 0.9406940340995789
+        },
+        {
+          "t": "minimum",
+          "startMs": 5250,
+          "endMs": 5630,
+          "method": "whisper-word",
+          "asr": "minimum.",
+          "prob": 0.9637652635574341
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 1.333
+    },
+    {
+      "text": "Que diriez-vous d'un nouveau programme d'entrainement ?",
+      "atMs": 7440,
+      "endMs": 9060,
+      "words": [
+        {
+          "t": "Que ",
+          "startMs": 7440,
+          "endMs": 7920,
+          "method": "whisper-word",
+          "asr": "Que",
+          "prob": 0.9566807150840759
+        },
+        {
+          "t": "diriez-vous ",
+          "startMs": 7920,
+          "endMs": 8200,
+          "method": "whisper-word",
+          "asr": "diriez",
+          "prob": 0.9066306948661804
+        },
+        {
+          "t": "d'un ",
+          "startMs": 8200,
+          "endMs": 8380,
+          "method": "whisper-word",
+          "asr": "-vous",
+          "prob": 0.8226657211780548
+        },
+        {
+          "t": "nouveau ",
+          "startMs": 8380,
+          "endMs": 8500,
+          "method": "whisper-word",
+          "asr": "d",
+          "prob": 0.9765064120292664
+        },
+        {
+          "t": "programme ",
+          "startMs": 8500,
+          "endMs": 8530,
+          "method": "whisper-word",
+          "asr": "'un",
+          "prob": 0.9925975501537323
+        },
+        {
+          "t": "d'entrainement ",
+          "startMs": 8520,
+          "endMs": 8700,
+          "method": "whisper-word",
+          "asr": "nouveau",
+          "prob": 0.997272789478302
+        },
+        {
+          "t": "?",
+          "startMs": 8700,
+          "endMs": 9060,
+          "method": "whisper-word",
+          "asr": "programme",
+          "prob": 0.9769450426101685
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 0.786
+    },
+    {
+      "text": "Le mode hélicoptère :",
+      "atMs": 10710,
+      "endMs": 12910,
+      "words": [
+        {
+          "t": "Le ",
+          "startMs": 10710,
+          "endMs": 10910,
+          "method": "whisper-word",
+          "asr": "Le",
+          "prob": 0.8255240321159363
+        },
+        {
+          "t": "mode ",
+          "startMs": 10910,
+          "endMs": 11190,
+          "method": "whisper-word",
+          "asr": "mode",
+          "prob": 0.7467979788780212
+        },
+        {
+          "t": "hélicoptère ",
+          "startMs": 11190,
+          "endMs": 12310,
+          "method": "whisper-word",
+          "asr": "hélicoptère",
+          "prob": 0.8076807856559753
+        },
+        {
+          "t": ":",
+          "startMs": 12310,
+          "endMs": 12910,
+          "method": "whisper-word",
+          "asr": "?",
+          "prob": 0.6930138468742371
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 1.25
+    },
+    {
+      "text": "Ou bien la simulation ?",
+      "atMs": 14860,
+      "endMs": 16980,
+      "words": [
+        {
+          "t": "Ou ",
+          "startMs": 14860,
+          "endMs": 15200,
+          "method": "whisper-word",
+          "asr": "Ou",
+          "prob": 0.9622896313667297
+        },
+        {
+          "t": "bien ",
+          "startMs": 15200,
+          "endMs": 15380,
+          "method": "whisper-word",
+          "asr": "bien",
+          "prob": 0.9970299005508423
+        },
+        {
+          "t": "la ",
+          "startMs": 15380,
+          "endMs": 15520,
+          "method": "whisper-word",
+          "asr": "la",
+          "prob": 0.6832094788551331
+        },
+        {
+          "t": "simulation ",
+          "startMs": 15520,
+          "endMs": 16040,
+          "method": "whisper-word",
+          "asr": "simulation",
+          "prob": 0.9746013283729553
+        },
+        {
+          "t": "?",
+          "startMs": 16040,
+          "endMs": 16980,
+          "method": "whisper-word",
+          "asr": "?",
+          "prob": 0.9063155055046082
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 1.3
+    },
+    {
+      "text": "Tir au sniper :",
+      "atMs": 16980,
+      "endMs": 20910,
+      "words": [
+        {
+          "t": "Tir ",
+          "startMs": 16980,
+          "endMs": 17320,
+          "method": "whisper-word",
+          "asr": "Tire",
+          "prob": 0.6385145485401154
+        },
+        {
+          "t": "au ",
+          "startMs": 17320,
+          "endMs": 17440,
+          "method": "whisper-word",
+          "asr": "aux",
+          "prob": 0.7461442351341248
+        },
+        {
+          "t": "sniper ",
+          "startMs": 17440,
+          "endMs": 17980,
+          "method": "whisper-word",
+          "asr": "snipers.",
+          "prob": 0.9057192504405975
+        },
+        {
+          "t": ":",
+          "startMs": 20430,
+          "endMs": 20910,
+          "method": "whisper-word",
+          "asr": "Arrête",
+          "prob": 0.9353796044985453
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 1.25
+    },
+    {
+      "text": "Arrête de parler dans ma tête, tu m'fais péter les plombs là. T'sais quoi ?",
+      "atMs": 25040,
+      "endMs": 32920,
+      "words": [
+        {
+          "t": "Arrête ",
+          "startMs": 25040,
+          "endMs": 25815,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "de ",
+          "startMs": 25815,
+          "endMs": 26073,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "parler ",
+          "startMs": 26073,
+          "endMs": 26848,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "dans ",
+          "startMs": 26848,
+          "endMs": 27364,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "ma ",
+          "startMs": 27364,
+          "endMs": 27622,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "tête, ",
+          "startMs": 27622,
+          "endMs": 28267,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "tu ",
+          "startMs": 28267,
+          "endMs": 28525,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "m'fais ",
+          "startMs": 28525,
+          "endMs": 29300,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "péter ",
+          "startMs": 29300,
+          "endMs": 29945,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "les ",
+          "startMs": 29945,
+          "endMs": 30332,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "plombs ",
+          "startMs": 30332,
+          "endMs": 31107,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "là. ",
+          "startMs": 31107,
+          "endMs": 31494,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "T'sais ",
+          "startMs": 31494,
+          "endMs": 32269,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "quoi ",
+          "startMs": 32269,
+          "endMs": 32785,
+          "method": "whisper-window-proportional"
+        },
+        {
+          "t": "?",
+          "startMs": 32785,
+          "endMs": 32920,
+          "method": "whisper-window-proportional"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-uncertain",
+      "matchScore": 0.3
+    },
+    {
+      "text": "Déconnecte-moi",
+      "atMs": 33120,
+      "endMs": 34286,
+      "words": [
+        {
+          "t": "Déconnecte-moi",
+          "startMs": 33120,
+          "endMs": 34286,
+          "method": "estimated-fallback"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "estimated-fallback"
+    },
+    {
+      "text": "D'accord.",
+      "atMs": 33120,
+      "endMs": 33870,
+      "words": [
+        {
+          "t": "D'accord.",
+          "startMs": 33120,
+          "endMs": 33870,
+          "method": "estimated-fallback"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "estimated-fallback"
+    },
+    {
+      "text": "Choix confirmé",
+      "atMs": 33120,
+      "endMs": 34285,
+      "words": [
+        {
+          "t": "Choix ",
+          "startMs": 33120,
+          "endMs": 33619,
+          "method": "estimated-fallback"
+        },
+        {
+          "t": "confirmé",
+          "startMs": 33619,
+          "endMs": 34285,
+          "method": "estimated-fallback"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "estimated-fallback"
+    }
+  ],
+  "verified": [
+    "Tous vos taux sont au minimum",
+    "Que diriez-vous d'un nouveau programme d'entrainement ?",
+    "Le mode hélicoptère :",
+    "Ou bien la simulation ?",
+    "Tir au sniper :"
+  ],
+  "uncertain": [
+    "Arrête de parler dans ma tête, tu m'fais péter les plombs là. T'sais quoi ?",
+    "Déconnecte-moi",
+    "D'accord.",
+    "Choix confirmé"
+  ]
+}

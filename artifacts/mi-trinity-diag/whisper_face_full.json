@@ -1,0 +1,136 @@
+{
+  "duration_s": 28.4444375,
+  "words": [
+    {
+      "t": "RECONNECTS",
+      "startMs": 2340,
+      "endMs": 2820
+    },
+    {
+      "t": "RINGT",
+      "startMs": 2820,
+      "endMs": 3300
+    },
+    {
+      "t": "Ne",
+      "startMs": 10060,
+      "endMs": 10540
+    },
+    {
+      "t": "touche",
+      "startMs": 10540,
+      "endMs": 11020
+    },
+    {
+      "t": "pas",
+      "startMs": 11020,
+      "endMs": 11220
+    },
+    {
+      "t": "!",
+      "startMs": 11220,
+      "endMs": 11740
+    },
+    {
+      "t": "Ne",
+      "startMs": 11740,
+      "endMs": 12380
+    },
+    {
+      "t": "touche",
+      "startMs": 12380,
+      "endMs": 12620
+    },
+    {
+      "t": "pas,",
+      "startMs": 12620,
+      "endMs": 12780
+    },
+    {
+      "t": "j'te",
+      "startMs": 12860,
+      "endMs": 13000
+    },
+    {
+      "t": "dis",
+      "startMs": 13000,
+      "endMs": 13220
+    },
+    {
+      "t": "!",
+      "startMs": 13220,
+      "endMs": 15180
+    },
+    {
+      "t": "Dégâche,",
+      "startMs": 15180,
+      "endMs": 15680
+    },
+    {
+      "t": "dégâche",
+      "startMs": 15800,
+      "endMs": 16300
+    },
+    {
+      "t": "les",
+      "startMs": 16300,
+      "endMs": 16460
+    },
+    {
+      "t": "mains",
+      "startMs": 16460,
+      "endMs": 16580
+    },
+    {
+      "t": "!",
+      "startMs": 16580,
+      "endMs": 17000
+    },
+    {
+      "t": "Y",
+      "startMs": 19840,
+      "endMs": 20320
+    },
+    {
+      "t": "'a",
+      "startMs": 20320,
+      "endMs": 20800
+    },
+    {
+      "t": "rien",
+      "startMs": 20800,
+      "endMs": 21040
+    },
+    {
+      "t": "dans",
+      "startMs": 21040,
+      "endMs": 21260
+    },
+    {
+      "t": "toi,",
+      "startMs": 21260,
+      "endMs": 21500
+    },
+    {
+      "t": "y",
+      "startMs": 21580,
+      "endMs": 21680
+    },
+    {
+      "t": "'a",
+      "startMs": 21680,
+      "endMs": 21720
+    },
+    {
+      "t": "rien",
+      "startMs": 21720,
+      "endMs": 21900
+    },
+    {
+      "t": "!",
+      "startMs": 21900,
+      "endMs": 22460
+    }
+  ],
+  "segments": []
+}

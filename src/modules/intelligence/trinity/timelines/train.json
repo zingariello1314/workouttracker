@@ -1,0 +1,201 @@
+{
+  "id": "train",
+  "audio": "train",
+  "file": "train.mp3",
+  "durationMs": 14099,
+  "sha256": "73b5c3af72d20180d7c526cf2440426f85ef0a76ab51fbb429b63c487a468795",
+  "method": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "quality": {
+    "status": "lexical-whisper-partial",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "Reference dialogues preserved. Uncertain listed."
+  },
+  "speechSegmentsMs": [
+    [
+      720.0,
+      13850.0
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Que diriez-vous d'un programme d'entraînement ?",
+      "atMs": 720,
+      "endMs": 4659,
+      "words": [
+        {
+          "t": "Que ",
+          "startMs": 720,
+          "endMs": 1001,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "diriez-vous ",
+          "startMs": 1001,
+          "endMs": 2032,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "d'un ",
+          "startMs": 2032,
+          "endMs": 2407,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "programme ",
+          "startMs": 2407,
+          "endMs": 3251,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "d'entraînement?",
+          "startMs": 3251,
+          "endMs": 4659,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Territoire extérieur",
+      "atMs": 4659,
+      "endMs": 5972,
+      "words": [
+        {
+          "t": "Territoire ",
+          "startMs": 4659,
+          "endMs": 5350,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "extérieur",
+          "startMs": 5350,
+          "endMs": 5972,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Condition climatique :",
+      "atMs": 5972,
+      "endMs": 7941,
+      "words": [
+        {
+          "t": "Condition ",
+          "startMs": 5972,
+          "endMs": 6858,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "climatique:",
+          "startMs": 6858,
+          "endMs": 7941,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Excellente",
+      "atMs": 7941,
+      "endMs": 8597,
+      "words": [
+        {
+          "t": "Excellente",
+          "startMs": 7941,
+          "endMs": 8597,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Programme de pilotage à haute vitesse :",
+      "atMs": 8597,
+      "endMs": 13192,
+      "words": [
+        {
+          "t": "Programme ",
+          "startMs": 8597,
+          "endMs": 9850,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "de ",
+          "startMs": 9850,
+          "endMs": 10128,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "pilotage ",
+          "startMs": 10128,
+          "endMs": 11241,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "à ",
+          "startMs": 11241,
+          "endMs": 11380,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "haute ",
+          "startMs": 11380,
+          "endMs": 12076,
+          "method": "whisper-window-sequential"
+        },
+        {
+          "t": "vitesse:",
+          "startMs": 12076,
+          "endMs": 13192,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    },
+    {
+      "text": "Enclenché",
+      "atMs": 13192,
+      "endMs": 13850,
+      "words": [
+        {
+          "t": "Enclenché",
+          "startMs": 13192,
+          "endMs": 13850,
+          "method": "whisper-window-sequential"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-window-sequential",
+      "matchScore": 0.4
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Que diriez-vous d'un programme d'entraînement ?",
+    "Territoire extérieur",
+    "Condition climatique :",
+    "Excellente",
+    "Programme de pilotage à haute vitesse :",
+    "Enclenché"
+  ],
+  "protected": [],
+  "comparison": {
+    "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+    "wordCount": 17,
+    "uncertainCount": 6,
+    "speedFlags": [],
+    "protectedConflicts": []
+  }
+}

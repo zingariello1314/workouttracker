@@ -1,0 +1,163 @@
+{
+  "id": "init",
+  "audio": "init",
+  "file": "init.mp3",
+  "durationMs": 9469,
+  "sha256": "ea25af2660e6cbb1383fee78a7fcea2a8a154df0ff5a1fd93d8d47a774914a50",
+  "method": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+  "quality": {
+    "status": "lexical-whisper",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "Reference dialogues preserved. Uncertain listed."
+  },
+  "speechSegmentsMs": [
+    [
+      140.0,
+      8880.0
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Bienvenue dans le programme TRINITY",
+      "atMs": 140,
+      "endMs": 2660,
+      "words": [
+        {
+          "t": "Bienvenue ",
+          "startMs": 140,
+          "endMs": 871,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "dans ",
+          "startMs": 871,
+          "endMs": 1196,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "le ",
+          "startMs": 1196,
+          "endMs": 1358,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "programme ",
+          "startMs": 1358,
+          "endMs": 2089,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "TRINITY",
+          "startMs": 2089,
+          "endMs": 2660,
+          "method": "whisper-mapped"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 1.35
+    },
+    {
+      "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+      "atMs": 4000,
+      "endMs": 8280,
+      "words": [
+        {
+          "t": "Veuillez ",
+          "startMs": 4000,
+          "endMs": 4469,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "composer ",
+          "startMs": 4469,
+          "endMs": 4938,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "votre ",
+          "startMs": 4938,
+          "endMs": 5231,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "code ",
+          "startMs": 5231,
+          "endMs": 5465,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "personnel ",
+          "startMs": 5465,
+          "endMs": 5992,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "à ",
+          "startMs": 5992,
+          "endMs": 6050,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "3 ",
+          "startMs": 6050,
+          "endMs": 6108,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "chiffres ",
+          "startMs": 6108,
+          "endMs": 6577,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "afin ",
+          "startMs": 6577,
+          "endMs": 6811,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "d'accéder ",
+          "startMs": 6811,
+          "endMs": 7338,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "à ",
+          "startMs": 7338,
+          "endMs": 7396,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "votre ",
+          "startMs": 7396,
+          "endMs": 7689,
+          "method": "whisper-mapped"
+        },
+        {
+          "t": "interface:",
+          "startMs": 7689,
+          "endMs": 8280,
+          "method": "whisper-mapped"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-mapped",
+      "matchScore": 1.207
+    }
+  ],
+  "verified": [
+    "Bienvenue dans le programme TRINITY",
+    "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :"
+  ],
+  "uncertain": [],
+  "protected": [],
+  "comparison": {
+    "previousMethod": "faster-whisper small word_timestamps + reference remap (cpu/int8, wav)",
+    "wordCount": 18,
+    "uncertainCount": 0,
+    "speedFlags": [],
+    "protectedConflicts": []
+  }
+}

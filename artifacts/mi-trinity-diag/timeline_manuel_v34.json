@@ -1,0 +1,585 @@
+{
+  "id": "manuel",
+  "audio": "manuel",
+  "file": "manuel.mp3",
+  "durationMs": 56921,
+  "sha256": "6092ad79404c216183db604c8583c9be584612299b4994b305af10be064ce947",
+  "method": "faster-whisper small fenêtres promptées + remap référence (v3.4)",
+  "quality": {
+    "status": "lexical-whisper-manual",
+    "perceptualValidation": false,
+    "lexicalAlignment": true,
+    "note": "v3.4: timestamps sur ~57s (plus de compression ~27s). Bruitage final 49100–51000 exclu des mots. Révélation Je suis/TRINITY/Logiciel à 39.8–45.7s."
+  },
+  "speechSegmentsMs": [
+    [
+      2800,
+      4500
+    ],
+    [
+      5180,
+      11300
+    ],
+    [
+      15600,
+      17760
+    ],
+    [
+      18500,
+      24300
+    ],
+    [
+      25940,
+      27320
+    ],
+    [
+      31620,
+      34720
+    ],
+    [
+      39860,
+      41720
+    ],
+    [
+      43380,
+      45680
+    ]
+  ],
+  "soundEvents": [
+    {
+      "id": "final-sfx",
+      "kind": "sfx",
+      "atMs": 49100,
+      "endMs": 51000,
+      "label": "Bruitage conclusif (post-parole)",
+      "triggersText": false
+    }
+  ],
+  "graphicEvents": [
+    {
+      "id": "matrix-rain",
+      "kind": "visual",
+      "atMs": 39660,
+      "label": "Pluie numérique Matrix"
+    },
+    {
+      "id": "reveal-scene",
+      "kind": "scene",
+      "atMs": 39860,
+      "label": "Passage révélation (Je suis…)"
+    },
+    {
+      "id": "reveal-trinity",
+      "kind": "visual",
+      "atMs": 41160,
+      "label": "Mot TRINITY (point culminant)"
+    },
+    {
+      "id": "consult-button",
+      "kind": "ui",
+      "atMs": 51800,
+      "label": "Bouton CONSULTER MOMENTUM INTELLIGENCE"
+    }
+  ],
+  "revealAtMs": 39860,
+  "matrixAtMs": 39660,
+  "buttonAtMs": 51800,
+  "dialogueEndMs": 34720,
+  "lastSpeechEndMs": 45680,
+  "sfxAtMs": 49100,
+  "sfxEndMs": 51000,
+  "lines": [
+    {
+      "text": "Utilisateur : Pourquoi tu m'fais ça ?",
+      "atMs": 2800,
+      "endMs": 4500,
+      "words": [
+        {
+          "t": "Utilisateur : ",
+          "startMs": 2800,
+          "endMs": 3200,
+          "method": "ui-speaker-label"
+        },
+        {
+          "t": "Pourquoi ",
+          "startMs": 3200,
+          "endMs": 3720,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "tu ",
+          "startMs": 3720,
+          "endMs": 3850,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "m'fais ",
+          "startMs": 3850,
+          "endMs": 4240,
+          "method": "energy-proportional"
+        },
+        {
+          "t": "ça ?",
+          "startMs": 4240,
+          "endMs": 4500,
+          "method": "energy-proportional"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "energy-proportional",
+      "uncertainNote": "ASR n'a pas capté la phrase exacte — fenêtre énergie 2.8–4.5s."
+    },
+    {
+      "text": "TRINITY : Tu le sais",
+      "atMs": 5180,
+      "endMs": 6280,
+      "words": [
+        {
+          "t": "TRINITY : ",
+          "startMs": 5180,
+          "endMs": 5300,
+          "method": "ui-speaker-label"
+        },
+        {
+          "t": "Tu ",
+          "startMs": 5180,
+          "endMs": 5820,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "le ",
+          "startMs": 5820,
+          "endMs": 5980,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "sais",
+          "startMs": 5980,
+          "endMs": 6280,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Tu cherches la réponse",
+      "atMs": 7120,
+      "endMs": 8600,
+      "words": [
+        {
+          "t": "Tu ",
+          "startMs": 7120,
+          "endMs": 7700,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "cherches ",
+          "startMs": 7700,
+          "endMs": 8060,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "la ",
+          "startMs": 8060,
+          "endMs": 8180,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "réponse",
+          "startMs": 8180,
+          "endMs": 8600,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Mais c'est la question qui m'inquiète",
+      "atMs": 9460,
+      "endMs": 11300,
+      "words": [
+        {
+          "t": "Mais ",
+          "startMs": 9460,
+          "endMs": 10020,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "c'est ",
+          "startMs": 10020,
+          "endMs": 10180,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "la ",
+          "startMs": 10180,
+          "endMs": 10280,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "question ",
+          "startMs": 10280,
+          "endMs": 10640,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "qui ",
+          "startMs": 10640,
+          "endMs": 10920,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "m'inquiète",
+          "startMs": 10920,
+          "endMs": 11300,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Utilisateur : Tout c'qu'on a vécu, c'était réel au moins ?",
+      "atMs": 15200,
+      "endMs": 17760,
+      "words": [
+        {
+          "t": "Utilisateur : ",
+          "startMs": 15200,
+          "endMs": 15600,
+          "method": "ui-speaker-label"
+        },
+        {
+          "t": "Tout ",
+          "startMs": 15600,
+          "endMs": 15800,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "c'qu'on ",
+          "startMs": 15800,
+          "endMs": 15940,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "a ",
+          "startMs": 15940,
+          "endMs": 16020,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "vécu, ",
+          "startMs": 16020,
+          "endMs": 16280,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "c'était ",
+          "startMs": 16360,
+          "endMs": 16520,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "réel ",
+          "startMs": 16520,
+          "endMs": 16860,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "au ",
+          "startMs": 16860,
+          "endMs": 17020,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "moins ?",
+          "startMs": 17020,
+          "endMs": 17760,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "TRINITY : Les concepts de réalité, et de virtualité, sont très flous pour moi",
+      "atMs": 18500,
+      "endMs": 24300,
+      "words": [
+        {
+          "t": "TRINITY : ",
+          "startMs": 18500,
+          "endMs": 18650,
+          "method": "ui-speaker-label"
+        },
+        {
+          "t": "Les ",
+          "startMs": 18500,
+          "endMs": 19680,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "concepts ",
+          "startMs": 19680,
+          "endMs": 20040,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "de ",
+          "startMs": 20040,
+          "endMs": 20380,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "réalité, ",
+          "startMs": 20380,
+          "endMs": 20900,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "et ",
+          "startMs": 21320,
+          "endMs": 21620,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "de ",
+          "startMs": 21620,
+          "endMs": 21780,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "virtualité, ",
+          "startMs": 21780,
+          "endMs": 22600,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "sont ",
+          "startMs": 22600,
+          "endMs": 23220,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "très ",
+          "startMs": 23220,
+          "endMs": 23600,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "flous ",
+          "startMs": 23600,
+          "endMs": 23780,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "pour ",
+          "startMs": 23780,
+          "endMs": 24020,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "moi",
+          "startMs": 24020,
+          "endMs": 24300,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Je suis désolée",
+      "atMs": 25940,
+      "endMs": 27320,
+      "words": [
+        {
+          "t": "Je ",
+          "startMs": 25940,
+          "endMs": 26480,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "suis ",
+          "startMs": 26480,
+          "endMs": 26680,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "désolée",
+          "startMs": 26680,
+          "endMs": 27320,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "Utilisateur : Mais t'es quoi en fait ?",
+      "atMs": 31200,
+      "endMs": 33400,
+      "words": [
+        {
+          "t": "Utilisateur : ",
+          "startMs": 31200,
+          "endMs": 31620,
+          "method": "ui-speaker-label"
+        },
+        {
+          "t": "Mais ",
+          "startMs": 31620,
+          "endMs": 31980,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "t'es ",
+          "startMs": 31980,
+          "endMs": 32140,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "quoi ",
+          "startMs": 32140,
+          "endMs": 32320,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "en ",
+          "startMs": 32320,
+          "endMs": 32480,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "fait ?",
+          "startMs": 32480,
+          "endMs": 33400,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted"
+    },
+    {
+      "text": "T'es qui ?",
+      "atMs": 33400,
+      "endMs": 34720,
+      "words": [
+        {
+          "t": "T'es ",
+          "startMs": 33400,
+          "endMs": 33700,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "qui ?",
+          "startMs": 33700,
+          "endMs": 34720,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "trinity-synced",
+      "alignment": "whisper-prompted",
+      "uncertainNote": "ASR a ajouté « en fait » — fenêtre 33.4–34.7s, texte référence « T'es qui ? »."
+    },
+    {
+      "text": "Je suis",
+      "atMs": 39860,
+      "endMs": 40660,
+      "words": [
+        {
+          "t": "Je ",
+          "startMs": 39860,
+          "endMs": 40260,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "suis",
+          "startMs": 40260,
+          "endMs": 40660,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "menu-content-title",
+      "alignment": "whisper-prompted",
+      "role": "reveal"
+    },
+    {
+      "text": "TRINITY",
+      "atMs": 41160,
+      "endMs": 41720,
+      "words": [
+        {
+          "t": "TRINITY",
+          "startMs": 41160,
+          "endMs": 41720,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "menu-trinity glitch",
+      "alignment": "whisper-prompted",
+      "role": "reveal"
+    },
+    {
+      "text": "Logiciel de stimulation d'émotions",
+      "atMs": 43380,
+      "endMs": 45680,
+      "words": [
+        {
+          "t": "Logiciel ",
+          "startMs": 43380,
+          "endMs": 44040,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "de ",
+          "startMs": 44040,
+          "endMs": 44160,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "stimulation ",
+          "startMs": 44160,
+          "endMs": 44700,
+          "method": "whisper-prompted"
+        },
+        {
+          "t": "d'émotions",
+          "startMs": 44700,
+          "endMs": 45680,
+          "method": "whisper-prompted"
+        }
+      ],
+      "className": "menu-content-bigtitle",
+      "alignment": "whisper-prompted",
+      "role": "reveal"
+    }
+  ],
+  "verified": [
+    "TRINITY : Tu le sais",
+    "Tu cherches la réponse",
+    "Mais c'est la question qui m'inquiète",
+    "Utilisateur : Tout c'qu'on a vécu, c'était réel au moins ?",
+    "TRINITY : Les concepts de réalité, et de virtualité, sont très flous pour moi",
+    "Je suis désolée",
+    "Utilisateur : Mais t'es quoi en fait ?",
+    "Je suis",
+    "TRINITY",
+    "Logiciel de stimulation d'émotions"
+  ],
+  "uncertain": [
+    "Utilisateur : Pourquoi tu m'fais ça ?",
+    "T'es qui ?"
+  ],
+  "comparisonVsV33": {
+    "oldLastWordEndMs": 27220,
+    "newLastSpeechEndMs": 45680,
+    "oldRevealPackedBeforeMs": 27220,
+    "newRevealAtMs": 39860,
+    "rootCause": "Remap whisper-window-sequential avait compressé les 12 lignes dans ~0–27s alors que la parole s'étend jusqu'à ~45.7s et le SFX jusqu'à ~51s. onDialogueTypingDone basculait alors trop tôt."
+  },
+  "exportVersion": "trinity-manuel-v34",
+  "exportedFor": "SyncLab + validation perceptuelle"
+}

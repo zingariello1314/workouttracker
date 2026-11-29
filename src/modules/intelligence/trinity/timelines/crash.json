@@ -1,0 +1,35 @@
+{
+  "id": "crash",
+  "audio": "crash",
+  "file": "crash.mp3",
+  "durationMs": 7749,
+  "sha256": "7fd13ab3a8d55572ba6ec56e94f912169e260990916ef6872b610a0225f58609",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": "Crash Matrix : audio d'ambiance + canvas, pas de dialogue texté"
+  },
+  "speechSegmentsMs": [
+    [
+      780,
+      1170
+    ],
+    [
+      1390,
+      2750
+    ],
+    [
+      3520,
+      5600
+    ],
+    [
+      5960,
+      6670
+    ]
+  ],
+  "lines": [],
+  "verified": [],
+  "uncertain": []
+}

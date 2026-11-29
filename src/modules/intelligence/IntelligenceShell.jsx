@@ -30,7 +30,11 @@ function SpaceFallback() {
  * Shell graphique Momentum Intelligence (post-TRINITY).
  * Sous-navigation native dans l’espace contenu — pas de second shell applicatif.
  */
-export default function IntelligenceShell({ userId = null, onReplayIntro }) {
+export default function IntelligenceShell({
+  userId = null,
+  onReplayIntro,
+  onOpenSyncLab,
+}) {
   const [activeSpace, setActiveSpace] = useNavigationCache(
     'intelligence.activeSpace',
     'accueil',
@@ -136,7 +140,7 @@ export default function IntelligenceShell({ userId = null, onReplayIntro }) {
             openDraftId={uiPrefs.activeDraftId}
           />
         )}
-        {space === 'activity' && <ActivitySpace />}
+        {space === 'activity' && <ActivitySpace onOpenWorkspace={openWorkspace} />}
         {space === 'memory' && (
           <MemorySpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />
         )}
@@ -147,6 +151,7 @@ export default function IntelligenceShell({ userId = null, onReplayIntro }) {
             uiPrefs={uiPrefs}
             onUiPrefsChange={onUiPrefsChange}
             onReplayIntro={onReplayIntro}
+            onOpenSyncLab={onOpenSyncLab}
           />
         )}
       </Suspense>

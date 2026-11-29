@@ -29,6 +29,7 @@ class RequestContext:
         get_snapshot: Callable[[], dict[str, Any]],
         request_shutdown: Callable[[str], None],
         rotate_token: Callable[[], str],
+        engine: Any | None = None,
     ) -> None:
         self.config = config
         self.token = token
@@ -36,6 +37,7 @@ class RequestContext:
         self.get_snapshot = get_snapshot
         self.request_shutdown = request_shutdown
         self.rotate_token = rotate_token
+        self.engine = engine
         self.started_at = time.monotonic()
         self.request_count = 0
         self.error_count = 0
@@ -75,7 +77,8 @@ def _cors(handler: BaseHTTPRequestHandler, origin: str | None, allowlist: tuple[
 
 class AssistantHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    timeout = 10
+    # Timeout par défaut court ; les routes de streaming le relâchent explicitement.
+    timeout = 30
 
     @property
     def ctx(self) -> RequestContext:
@@ -250,6 +253,36 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 )
                 self._send_json(200, body, origin=origin)
                 return
+            if path == "/v1/provider":
+                if self.ctx.engine is None:
+                    self._error(503, "connector_unavailable", "moteur absent", request_id=request_id, origin=origin)
+                    return
+                body = protocol.envelope(
+                    "provider.status",
+                    ok=True,
+                    request_id=request_id,
+                    result=self.ctx.engine.provider_status(),
+                )
+                self._send_json(200, body, origin=origin)
+                return
+            if path.startswith("/v1/conversations/") and path.count("/") == 3:
+                conv_id = path.rsplit("/", 1)[-1]
+                if self.ctx.engine is None:
+                    self._error(503, "connector_unavailable", "moteur absent", request_id=request_id, origin=origin)
+                    return
+                conv = self.ctx.engine.store.get(conv_id)
+                if conv is None:
+                    self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
+                    return
+                body = protocol.envelope(
+                    "conversation.info",
+                    ok=True,
+                    request_id=request_id,
+                    conversation_id=conv_id,
+                    result=conv.public(),
+                )
+                self._send_json(200, body, origin=origin)
+                return
             self._error(404, "not_found", "route inconnue", request_id=request_id, origin=origin)
         finally:
             self._leave()
@@ -300,9 +333,123 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 # new_token enregistré côté service via rotate callback
                 _ = new_token
                 return
+            if self.ctx.engine is None:
+                self._error(404, "not_found", "route inconnue", request_id=request_id, origin=origin)
+                return
+            if path == "/v1/conversations":
+                conv = self.ctx.engine.create_conversation()
+                payload = protocol.envelope(
+                    "conversation.created",
+                    ok=True,
+                    request_id=request_id,
+                    conversation_id=conv.id,
+                    result=conv.public(),
+                )
+                self._send_json(201, payload, origin=origin)
+                return
+            if path.endswith("/reset") and path.startswith("/v1/conversations/"):
+                conv_id = path.split("/")[3]
+                conv = self.ctx.engine.store.reset(conv_id)
+                if conv is None:
+                    self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
+                    return
+                payload = protocol.envelope(
+                    "conversation.info",
+                    ok=True,
+                    request_id=request_id,
+                    conversation_id=conv_id,
+                    result=conv.public(),
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path.endswith("/cancel") and path.startswith("/v1/conversations/"):
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    data = {}
+                rid = data.get("requestId") if isinstance(data, dict) else None
+                result = self.ctx.engine.cancel(rid if isinstance(rid, str) else None)
+                payload = protocol.envelope(
+                    "cancel",
+                    ok=True,
+                    request_id=request_id,
+                    conversation_id=path.split("/")[3],
+                    result=result,
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path.endswith("/messages") and path.startswith("/v1/conversations/"):
+                self._handle_chat_stream(path.split("/")[3], body, request_id, origin)
+                return
             self._error(404, "not_found", "route inconnue", request_id=request_id, origin=origin)
         finally:
             self._leave()
+
+    def _handle_chat_stream(
+        self,
+        conversation_id: str,
+        body: bytes,
+        request_id: str,
+        origin: str | None,
+    ) -> None:
+        assert self.ctx.engine is not None
+        try:
+            data = json.loads(body.decode("utf-8") or "{}")
+        except json.JSONDecodeError:
+            self._error(400, "protocol_error", "JSON invalide", request_id=request_id, origin=origin)
+            return
+        text = data.get("text") if isinstance(data, dict) else None
+        if not isinstance(text, str) or not text.strip():
+            self._error(400, "protocol_error", "text requis", request_id=request_id, origin=origin)
+            return
+        text = text.strip()
+        if len(text.encode("utf-8")) > self.ctx.config.max_request_bytes:
+            self._error(413, "payload_too_large", "message trop long", request_id=request_id, origin=origin)
+            return
+        # Relâcher le timeout socket pour la génération.
+        try:
+            self.connection.settimeout(None)
+        except OSError:
+            pass
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.send_header("X-Accel-Buffering", "no")
+        _cors(self, origin, self.ctx.config.browser_origins)
+        self.end_headers()
+        try:
+            for event in self.ctx.engine.stream_chat(
+                conversation_id, text, request_id=request_id
+            ):
+                etype = event.get("type") or "message"
+                line = (
+                    f"event: {etype}\n"
+                    f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                ).encode("utf-8")
+                self.wfile.write(line)
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Client parti — tenter d'annuler la génération active.
+            self.ctx.engine.cancel(request_id)
+            self.ctx.journal.info("client déconnecté pendant stream")
+        except Exception as exc:  # noqa: BLE001
+            self.ctx.error_count += 1
+            self.ctx.journal.warning(f"stream error: {type(exc).__name__}")
+            try:
+                err = protocol.envelope(
+                    "error",
+                    ok=False,
+                    request_id=request_id,
+                    conversation_id=conversation_id,
+                    error=protocol.error_body("internal", "flux interrompu"),
+                )
+                self.wfile.write(
+                    f"event: error\ndata: {json.dumps(err, ensure_ascii=False)}\n\n".encode("utf-8")
+                )
+                self.wfile.flush()
+            except Exception:  # noqa: BLE001
+                pass
 
 
 def create_server(context: RequestContext) -> LocalServer:

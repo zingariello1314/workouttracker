@@ -1,0 +1,138 @@
+{
+  "id": "init",
+  "audio": "init",
+  "file": "init.mp3",
+  "durationMs": 9469,
+  "sha256": "ea25af2660e6cbb1383fee78a7fcea2a8a154df0ff5a1fd93d8d47a774914a50",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": ""
+  },
+  "speechSegmentsMs": [
+    [
+      20,
+      9450
+    ]
+  ],
+  "lines": [
+    {
+      "text": "Bienvenue dans le programme TRINITY",
+      "atMs": 20,
+      "endMs": 2502,
+      "words": [
+        {
+          "t": "Bienvenue ",
+          "startMs": 20,
+          "endMs": 740
+        },
+        {
+          "t": "dans ",
+          "startMs": 740,
+          "endMs": 1060
+        },
+        {
+          "t": "le ",
+          "startMs": 1060,
+          "endMs": 1220
+        },
+        {
+          "t": "programme ",
+          "startMs": 1220,
+          "endMs": 1940
+        },
+        {
+          "t": "TRINITY",
+          "startMs": 1940,
+          "endMs": 2502
+        }
+      ],
+      "className": "trinity-synced"
+    },
+    {
+      "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
+      "atMs": 2502,
+      "endMs": 9450,
+      "words": [
+        {
+          "t": "Veuillez ",
+          "startMs": 2502,
+          "endMs": 3268
+        },
+        {
+          "t": "composer ",
+          "startMs": 3268,
+          "endMs": 4034
+        },
+        {
+          "t": "votre ",
+          "startMs": 4034,
+          "endMs": 4513
+        },
+        {
+          "t": "code ",
+          "startMs": 4513,
+          "endMs": 4896
+        },
+        {
+          "t": "personnel ",
+          "startMs": 4896,
+          "endMs": 5758
+        },
+        {
+          "t": "à ",
+          "startMs": 5758,
+          "endMs": 5854
+        },
+        {
+          "t": "3 ",
+          "startMs": 5854,
+          "endMs": 5950
+        },
+        {
+          "t": "chiffres ",
+          "startMs": 5950,
+          "endMs": 6716
+        },
+        {
+          "t": "afin ",
+          "startMs": 6716,
+          "endMs": 7099
+        },
+        {
+          "t": "d'accéder ",
+          "startMs": 7099,
+          "endMs": 7961
+        },
+        {
+          "t": "à ",
+          "startMs": 7961,
+          "endMs": 8057
+        },
+        {
+          "t": "votre ",
+          "startMs": 8057,
+          "endMs": 8536
+        },
+        {
+          "t": "interface ",
+          "startMs": 8536,
+          "endMs": 9398
+        },
+        {
+          "t": ":",
+          "startMs": 9398,
+          "endMs": 9450
+        }
+      ],
+      "className": "trinity-synced"
+    }
+  ],
+  "verified": [],
+  "uncertain": [
+    "Bienvenue dans le programme TRINITY",
+    "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :"
+  ]
+}

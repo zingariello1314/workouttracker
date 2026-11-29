@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import MiUnavailable from '../components/MiUnavailable';
 import MiStatusPill from '../components/MiStatusPill';
 import TrinitySpectre from '../components/TrinitySpectre';
+import MiDemoMessage from '../components/MiDemoMessage';
 import { createEmptyDraft } from '../contracts/miContracts';
+import { DEMO_CONVERSATIONS } from '../demo/miDemoFixtures';
 
 /**
  * Espace de travail hybride — historique + conversation + panneau contextuel.
- * Pas de réponses IA simulées. Brouillons locaux uniquement.
+ * Brouillons locaux uniquement. Mode démo graphique isolé (non persisté).
  */
 export default function WorkspaceSpace({
   uiPrefs,
@@ -20,6 +22,7 @@ export default function WorkspaceSpace({
   const [panelOpen, setPanelOpen] = useState(false);
   const [input, setInput] = useState('');
   const [analysisMode, setAnalysisMode] = useState(uiPrefs.analysisModeDefault || 'normal');
+  const [demoId, setDemoId] = useState(null);
 
   const activeId = openDraftId || uiPrefs.activeDraftId || drafts[0]?.id || null;
   const active = useMemo(
@@ -103,173 +106,226 @@ export default function WorkspaceSpace({
     setInput('');
   };
 
+  const demo = DEMO_CONVERSATIONS.find((d) => d.id === demoId) || null;
+
   return (
-    <div className={`mi-workspace${panelOpen ? ' mi-workspace--panel' : ''}`}>
-      {historyOpen && (
-        <aside className="mi-ws-history mi-module mi-module--bare">
-          <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
-            <button type="button" className="mi-btn" onClick={createDraft}>
-              Nouveau
-            </button>
-            <button type="button" className="mi-btn mi-btn--ghost" onClick={() => setHistoryOpen(false)}>
-              Replier
-            </button>
-          </div>
-          <p className="mi-kicker">Historique local</p>
-          {drafts.length === 0 ? (
-            <p className="mi-empty-quiet">Aucun travail. Les brouillons restent sur cet appareil.</p>
-          ) : (
-            <ul style={{ listStyle: 'none', padding: 0, margin: '0.5rem 0 0' }}>
-              {drafts.map((d) => (
-                <li key={d.id} style={{ marginBottom: '0.55rem' }}>
-                  <button
-                    type="button"
-                    className="mi-btn mi-btn--ghost"
-                    style={{
-                      width: '100%',
-                      textAlign: 'left',
-                      borderColor: d.id === activeId ? 'var(--mi-glacial)' : undefined,
-                    }}
-                    onClick={() => selectDraft(d.id)}
-                  >
-                    {d.title}
-                  </button>
-                  <div className="mi-link-row" style={{ marginTop: '0.25rem' }}>
-                    <button type="button" className="mi-btn mi-btn--ghost" onClick={() => renameDraft(d.id)}>
-                      Renommer
-                    </button>
-                    <button type="button" className="mi-btn mi-btn--ghost" onClick={() => pinDraft(d.id)}>
-                      Épingler
-                    </button>
-                    <button type="button" className="mi-btn mi-btn--ghost" onClick={() => deleteDraft(d.id)}>
-                      Suppr.
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </aside>
-      )}
+    <div>
+      <header className="mi-space-head">
+        <p className="mi-kicker">Conversation & analyse</p>
+        <h1 className="mi-title" style={{ fontSize: '1.35rem' }}>
+          Espace de travail
+        </h1>
+      </header>
 
-      <section className="mi-ws-thread">
-        {!historyOpen && (
-          <button type="button" className="mi-btn mi-btn--ghost" onClick={() => setHistoryOpen(true)}>
-            Historique
-          </button>
-        )}
-
-        <div className="mi-ws-toolbar">
-          <MiStatusPill status="prepared" label="Conversation — MA2 non branché" />
-          <label className="mi-meta">
-            Mode{' '}
-            <select
-              className="mi-select"
-              value={analysisMode}
-              onChange={(e) => {
-                setAnalysisMode(e.target.value);
-                onUiPrefsChange?.({ analysisModeDefault: e.target.value });
-              }}
-            >
-              <option value="normal">Conversation normale</option>
-              <option value="deep">Analyse approfondie (préparée)</option>
-            </select>
-          </label>
-          <label className="mi-meta">
-            Modèle{' '}
-            <select className="mi-select" disabled title="MA2">
-              <option>Non configuré</option>
-            </select>
-          </label>
-          <button
-            type="button"
-            className="mi-btn mi-btn--ghost"
-            onClick={() => setPanelOpen((v) => !v)}
-          >
-            {panelOpen ? 'Fermer le panneau' : 'Panneau de travail'}
-          </button>
-        </div>
-
-        {uiPrefs.trinityVisibleInWorkspace && (
-          <div style={{ maxWidth: 180, opacity: 0.85 }}>
-            <TrinitySpectre
-              variant={uiPrefs.labRepresentation}
-              density={uiPrefs.labDensity}
-              connections={uiPrefs.labConnections}
-              size={uiPrefs.labSize * 0.85}
-              brightness={uiPrefs.labBrightness}
-              width={160}
-              height={120}
-            />
-          </div>
-        )}
-
-        <div>
-          {(active?.messages || []).map((m, i) => (
-            <div
-              key={`${m.at}-${i}`}
-              className={`mi-ws-msg ${m.role === 'user' ? 'mi-ws-msg--user' : 'mi-ws-msg--assistant'}`}
-              style={{ marginBottom: '0.85rem' }}
-            >
-              {m.text}
+      <div className={`mi-workspace${panelOpen ? ' mi-workspace--panel' : ''}`}>
+        {historyOpen && (
+          <aside className="mi-ws-history mi-surface--module">
+            <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
+              <button type="button" className="mi-btn" onClick={createDraft}>
+                Nouveau
+              </button>
+              <button
+                type="button"
+                className="mi-btn mi-btn--ghost"
+                onClick={() => setHistoryOpen(false)}
+              >
+                Replier
+              </button>
             </div>
-          ))}
-          {(!active || active.messages.length === 0) && (
-            <p className="mi-empty-quiet">
-              Saisissez un message pour créer un brouillon local. Trinity ne répondra pas tant que
-              MA2 n’est pas raccordé — aucune réponse fictive.
-            </p>
+            <p className="mi-kicker">Historique local</p>
+            {drafts.length === 0 ? (
+              <p className="mi-empty-quiet">
+                Aucun travail. Les brouillons restent sur cet appareil.
+              </p>
+            ) : (
+              <ul className="mi-ws-draft-list">
+                {drafts.map((d) => (
+                  <li key={d.id}>
+                    <button
+                      type="button"
+                      className={`mi-ws-draft${d.id === activeId && !demoId ? ' is-active' : ''}`}
+                      onClick={() => {
+                        setDemoId(null);
+                        selectDraft(d.id);
+                      }}
+                    >
+                      <strong>{d.title}</strong>
+                      <span className="mi-meta">
+                        {new Date(d.updatedAt).toLocaleDateString('fr-FR')}
+                      </span>
+                    </button>
+                    <div className="mi-link-row" style={{ marginTop: '0.25rem' }}>
+                      <button
+                        type="button"
+                        className="mi-btn mi-btn--ghost"
+                        onClick={() => renameDraft(d.id)}
+                      >
+                        Renommer
+                      </button>
+                      <button
+                        type="button"
+                        className="mi-btn mi-btn--ghost"
+                        onClick={() => pinDraft(d.id)}
+                      >
+                        Épingler
+                      </button>
+                      <button
+                        type="button"
+                        className="mi-btn mi-btn--ghost"
+                        onClick={() => deleteDraft(d.id)}
+                      >
+                        Suppr.
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </aside>
+        )}
+
+        <section className="mi-ws-thread mi-surface--read">
+          {!historyOpen && (
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() => setHistoryOpen(true)}
+            >
+              Historique
+            </button>
           )}
-        </div>
 
-        <MiUnavailable title="Réponses Trinity" phase="MA2">
-          <p>
-            L’infrastructure visuelle est prête (Markdown, graphiques, blocs analytiques). Le
-            moteur conversationnel n’est pas connecté à cette interface.
-          </p>
-        </MiUnavailable>
+          <div className="mi-ws-toolbar">
+            <MiStatusPill status="prepared" label="Réponses non branchées" />
+            <label className="mi-meta">
+              Mode{' '}
+              <select
+                className="mi-select"
+                value={analysisMode}
+                onChange={(e) => {
+                  setAnalysisMode(e.target.value);
+                  onUiPrefsChange?.({ analysisModeDefault: e.target.value });
+                }}
+              >
+                <option value="normal">Conversation normale</option>
+                <option value="deep">Analyse approfondie (préparée)</option>
+              </select>
+            </label>
+            <label className="mi-meta">
+              Modèle{' '}
+              <select className="mi-select" disabled title="Non raccordé">
+                <option>Non configuré</option>
+              </select>
+            </label>
+            <label className="mi-meta">
+              Démo UI{' '}
+              <select
+                className="mi-select"
+                value={demoId || ''}
+                onChange={(e) => setDemoId(e.target.value || null)}
+              >
+                <option value="">— (brouillons réels)</option>
+                {DEMO_CONVERSATIONS.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() => setPanelOpen((v) => !v)}
+            >
+              {panelOpen ? 'Fermer le panneau' : 'Panneau de travail'}
+            </button>
+          </div>
 
-        <div className="mi-compose" style={{ marginTop: '0.75rem', maxWidth: '100%' }}>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') appendUserMessage();
-            }}
-            placeholder="Écrire un message (brouillon local)…"
-            aria-label="Message"
-          />
-          <button type="button" className="mi-btn" onClick={appendUserMessage}>
-            Envoyer
-          </button>
-          <button type="button" className="mi-btn mi-btn--ghost" disabled title="MA6">
-            Mic
-          </button>
-        </div>
-      </section>
+          {uiPrefs.trinityVisibleInWorkspace && (
+            <div className="mi-ws-trinity-mini">
+              <TrinitySpectre
+                variant={uiPrefs.labRepresentation}
+                density={uiPrefs.labDensity}
+                connections={uiPrefs.labConnections}
+                size={uiPrefs.labSize * 0.85}
+                brightness={uiPrefs.labBrightness}
+                width={160}
+                height={120}
+              />
+            </div>
+          )}
 
-      {panelOpen && (
-        <aside className="mi-ws-panel mi-module mi-module--bare">
-          <p className="mi-kicker">Panneau contextuel</p>
-          <h2 className="mi-title">Travail</h2>
-          <MiUnavailable title="Graphiques & rapports" phase="MA5">
-            <p>
-              Ce panneau accueillera graphiques, tableaux, simulations et propositions de
-              programme. Fermez-le pour élargir la conversation.
-            </p>
-          </MiUnavailable>
-          <div style={{ marginTop: '1rem' }}>
-            <p className="mi-kicker">Validation de programme</p>
-            <MiUnavailable title="Avant / après" phase="MA7">
+          <div className="mi-ws-read-column">
+            {demo
+              ? demo.messages.map((m, i) => <MiDemoMessage key={`${demo.id}-${i}`} msg={m} />)
+              : (active?.messages || []).map((m, i) => (
+                  <div
+                    key={`${m.at}-${i}`}
+                    className={`mi-ws-msg ${
+                      m.role === 'user' ? 'mi-ws-msg--user' : 'mi-ws-msg--assistant'
+                    }`}
+                  >
+                    {m.text}
+                  </div>
+                ))}
+            {!demo && (!active || active.messages.length === 0) && (
+              <p className="mi-empty-quiet">
+                Saisissez un message pour créer un brouillon local. Les réponses Trinity ne sont
+                pas simulées ici — utilisez « Démo UI » pour valider les compositions.
+              </p>
+            )}
+          </div>
+
+          {!demo && (
+            <MiUnavailable title="Envoi = brouillon local" phase="MA2">
               <p>
-                Socle prévu : diff séries/répétitions/charge, justification, acceptation
-                progressive, confirmation explicite — sans modification silencieuse.
+                Le bouton enregistre votre texte localement. Il n’envoie rien à un modèle tant que
+                le moteur conversationnel n’est pas raccordé.
               </p>
             </MiUnavailable>
+          )}
+
+          <div className="mi-compose mi-compose--workspace">
+            <textarea
+              rows={2}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  appendUserMessage();
+                }
+              }}
+              placeholder="Écrire un message (brouillon local)…"
+              aria-label="Message"
+              disabled={!!demo}
+            />
+            <button type="button" className="mi-btn" onClick={appendUserMessage} disabled={!!demo}>
+              Enregistrer
+            </button>
+            <button type="button" className="mi-btn mi-btn--ghost" disabled title="Non raccordé">
+              Mic
+            </button>
           </div>
-        </aside>
-      )}
+        </section>
+
+        {panelOpen && (
+          <aside className="mi-ws-panel mi-surface--module">
+            <p className="mi-kicker">Panneau contextuel</p>
+            <h2 className="mi-title">Travail</h2>
+            {demo?.id === 'demo-chart' || demo?.id === 'demo-program' ? (
+              <MiDemoMessage msg={demo.messages.find((m) => m.role === 'assistant')} />
+            ) : (
+              <MiUnavailable title="Graphiques & rapports">
+                <p>
+                  Ce panneau accueillera graphiques, tableaux, simulations et propositions.
+                  Fermez-le pour élargir la conversation.
+                </p>
+              </MiUnavailable>
+            )}
+          </aside>
+        )}
+      </div>
     </div>
   );
 }

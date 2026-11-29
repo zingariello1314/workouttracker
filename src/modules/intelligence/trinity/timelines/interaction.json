@@ -1,0 +1,31 @@
+{
+  "id": "interaction",
+  "audio": "interaction",
+  "file": "interaction.mp3",
+  "durationMs": 12440,
+  "sha256": "03bf9bee83f9800ca1caab827859885573eb0345f952ab8a85fae071bddb6096",
+  "method": "energy-segmentation + proportional tokens within speech (NOT lexical ASR)",
+  "quality": {
+    "status": "acoustic-annotation",
+    "perceptualValidation": false,
+    "lexicalAlignment": false,
+    "note": "Révélations graphiques (body/emotions) — pas de dialogue texté"
+  },
+  "speechSegmentsMs": [
+    [
+      370,
+      1380
+    ],
+    [
+      1590,
+      10340
+    ],
+    [
+      11700,
+      11900
+    ]
+  ],
+  "lines": [],
+  "verified": [],
+  "uncertain": []
+}

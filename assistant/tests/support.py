@@ -47,7 +47,29 @@ def env_for(home: Path) -> dict[str, str]:
     env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
     # Empêche l'usage accidentel du venv backend.
     env.pop("VIRTUAL_ENV", None)
+    # Tests : provider factice (Ollama n'est pas une dépendance des CI/unitaires).
+    env.setdefault("MA_PROVIDER", "fake")
     return env
+
+
+def write_ai_profile(home: Path, *, provider: str = "fake", model: str = "fake-local") -> None:
+    home.mkdir(parents=True, exist_ok=True)
+    ai = {
+        "schemaVersion": 1,
+        "provider": provider,
+        "ollamaBaseUrl": "http://127.0.0.1:11434",
+        "model": model,
+        "systemPromptId": "momentum-assistant-v1",
+        "numCtx": 4096,
+        "temperature": 0.2,
+        "topP": 0.9,
+        "keepAlive": "0",
+        "maxHistoryMessages": 12,
+        "maxHistoryChars": 4000,
+        "generationTimeoutSeconds": 30.0,
+        "allowModelPull": False,
+    }
+    (home / "ai.json").write_text(json.dumps(ai, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def start_service(home: Path, *, python: str | None = None) -> subprocess.Popen:

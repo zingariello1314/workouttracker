@@ -1,0 +1,353 @@
+{
+  "duration_s": 38.92,
+  "segments": [
+    {
+      "start": 3.99,
+      "end": 10.36,
+      "text": " Tous vos tours sont au minimum. Que diriez-vous d'un nouveau programme d'entraînement ?"
+    },
+    {
+      "start": 10.71,
+      "end": 12.91,
+      "text": " Le mode hélicoptère ?"
+    },
+    {
+      "start": 14.86,
+      "end": 16.98,
+      "text": " Ou bien la simulation ?"
+    },
+    {
+      "start": 16.98,
+      "end": 17.98,
+      "text": " Tire aux snipers."
+    },
+    {
+      "start": 20.43,
+      "end": 23.09,
+      "text": " Arrête de parler dans ma tête, je me fais péter les pompes, là."
+    },
+    {
+      "start": 24.62,
+      "end": 25.74,
+      "text": " C'est quoi ?"
+    },
+    {
+      "start": 28.02,
+      "end": 28.86,
+      "text": " T'es connecte, moi."
+    },
+    {
+      "start": 32.52,
+      "end": 32.92,
+      "text": " D'accord."
+    }
+  ],
+  "words": [
+    {
+      "t": " Tous",
+      "startMs": 3990,
+      "endMs": 4470,
+      "prob": 0.1732507348060608
+    },
+    {
+      "t": " vos",
+      "startMs": 4470,
+      "endMs": 4670,
+      "prob": 0.9587130546569824
+    },
+    {
+      "t": " tours",
+      "startMs": 4670,
+      "endMs": 4870,
+      "prob": 0.8509787321090698
+    },
+    {
+      "t": " sont",
+      "startMs": 4870,
+      "endMs": 5130,
+      "prob": 0.9963070154190063
+    },
+    {
+      "t": " au",
+      "startMs": 5130,
+      "endMs": 5250,
+      "prob": 0.9406940340995789
+    },
+    {
+      "t": " minimum.",
+      "startMs": 5250,
+      "endMs": 5630,
+      "prob": 0.9637652635574341
+    },
+    {
+      "t": " Que",
+      "startMs": 7440,
+      "endMs": 7920,
+      "prob": 0.9566807150840759
+    },
+    {
+      "t": " diriez",
+      "startMs": 7920,
+      "endMs": 8200,
+      "prob": 0.9066306948661804
+    },
+    {
+      "t": "-vous",
+      "startMs": 8200,
+      "endMs": 8380,
+      "prob": 0.8226657211780548
+    },
+    {
+      "t": " d",
+      "startMs": 8380,
+      "endMs": 8500,
+      "prob": 0.9765064120292664
+    },
+    {
+      "t": "'un",
+      "startMs": 8500,
+      "endMs": 8520,
+      "prob": 0.9925975501537323
+    },
+    {
+      "t": " nouveau",
+      "startMs": 8520,
+      "endMs": 8700,
+      "prob": 0.997272789478302
+    },
+    {
+      "t": " programme",
+      "startMs": 8700,
+      "endMs": 9060,
+      "prob": 0.9769450426101685
+    },
+    {
+      "t": " d",
+      "startMs": 9060,
+      "endMs": 9320,
+      "prob": 0.18105635046958923
+    },
+    {
+      "t": "'entraînement",
+      "startMs": 9320,
+      "endMs": 9640,
+      "prob": 0.9699974298477173
+    },
+    {
+      "t": " ?",
+      "startMs": 9640,
+      "endMs": 10360,
+      "prob": 0.7129267454147339
+    },
+    {
+      "t": " Le",
+      "startMs": 10710,
+      "endMs": 10910,
+      "prob": 0.8255240321159363
+    },
+    {
+      "t": " mode",
+      "startMs": 10910,
+      "endMs": 11190,
+      "prob": 0.7467979788780212
+    },
+    {
+      "t": " hélicoptère",
+      "startMs": 11190,
+      "endMs": 12310,
+      "prob": 0.8076807856559753
+    },
+    {
+      "t": " ?",
+      "startMs": 12310,
+      "endMs": 12910,
+      "prob": 0.6930138468742371
+    },
+    {
+      "t": " Ou",
+      "startMs": 14860,
+      "endMs": 15200,
+      "prob": 0.9622896313667297
+    },
+    {
+      "t": " bien",
+      "startMs": 15200,
+      "endMs": 15380,
+      "prob": 0.9970299005508423
+    },
+    {
+      "t": " la",
+      "startMs": 15380,
+      "endMs": 15520,
+      "prob": 0.6832094788551331
+    },
+    {
+      "t": " simulation",
+      "startMs": 15520,
+      "endMs": 16040,
+      "prob": 0.9746013283729553
+    },
+    {
+      "t": " ?",
+      "startMs": 16040,
+      "endMs": 16980,
+      "prob": 0.9063155055046082
+    },
+    {
+      "t": " Tire",
+      "startMs": 16980,
+      "endMs": 17320,
+      "prob": 0.6385145485401154
+    },
+    {
+      "t": " aux",
+      "startMs": 17320,
+      "endMs": 17440,
+      "prob": 0.7461442351341248
+    },
+    {
+      "t": " snipers.",
+      "startMs": 17440,
+      "endMs": 17980,
+      "prob": 0.9057192504405975
+    },
+    {
+      "t": " Arrête",
+      "startMs": 20430,
+      "endMs": 20910,
+      "prob": 0.9353796044985453
+    },
+    {
+      "t": " de",
+      "startMs": 20910,
+      "endMs": 21170,
+      "prob": 0.8557019829750061
+    },
+    {
+      "t": " parler",
+      "startMs": 21170,
+      "endMs": 21330,
+      "prob": 0.9574254155158997
+    },
+    {
+      "t": " dans",
+      "startMs": 21330,
+      "endMs": 21510,
+      "prob": 0.9884656667709351
+    },
+    {
+      "t": " ma",
+      "startMs": 21510,
+      "endMs": 21670,
+      "prob": 0.9859171509742737
+    },
+    {
+      "t": " tête,",
+      "startMs": 21670,
+      "endMs": 21870,
+      "prob": 0.9759815335273743
+    },
+    {
+      "t": " je",
+      "startMs": 22030,
+      "endMs": 22070,
+      "prob": 0.6757880449295044
+    },
+    {
+      "t": " me",
+      "startMs": 22070,
+      "endMs": 22130,
+      "prob": 0.9240177273750305
+    },
+    {
+      "t": " fais",
+      "startMs": 22130,
+      "endMs": 22210,
+      "prob": 0.9204721450805664
+    },
+    {
+      "t": " péter",
+      "startMs": 22210,
+      "endMs": 22510,
+      "prob": 0.6778205633163452
+    },
+    {
+      "t": " les",
+      "startMs": 22510,
+      "endMs": 22610,
+      "prob": 0.7573662996292114
+    },
+    {
+      "t": " pompes,",
+      "startMs": 22610,
+      "endMs": 22930,
+      "prob": 0.4180314727127552
+    },
+    {
+      "t": " là.",
+      "startMs": 22990,
+      "endMs": 23090,
+      "prob": 0.5236331224441528
+    },
+    {
+      "t": " C",
+      "startMs": 24620,
+      "endMs": 24860,
+      "prob": 0.34580931067466736
+    },
+    {
+      "t": "'est",
+      "startMs": 24860,
+      "endMs": 24920,
+      "prob": 0.9989219307899475
+    },
+    {
+      "t": " quoi",
+      "startMs": 24920,
+      "endMs": 25040,
+      "prob": 0.9983931183815002
+    },
+    {
+      "t": " ?",
+      "startMs": 25040,
+      "endMs": 25740,
+      "prob": 0.9218212962150574
+    },
+    {
+      "t": " T",
+      "startMs": 28020,
+      "endMs": 28260,
+      "prob": 0.49622318148612976
+    },
+    {
+      "t": "'es",
+      "startMs": 28260,
+      "endMs": 28340,
+      "prob": 0.9015196859836578
+    },
+    {
+      "t": " connecte,",
+      "startMs": 28340,
+      "endMs": 28760,
+      "prob": 0.6472129225730896
+    },
+    {
+      "t": " moi.",
+      "startMs": 28780,
+      "endMs": 28860,
+      "prob": 0.9862048029899597
+    },
+    {
+      "t": " D",
+      "startMs": 32520,
+      "endMs": 32680,
+      "prob": 0.9510406851768494
+    },
+    {
+      "t": "'accord.",
+      "startMs": 32680,
+      "endMs": 32920,
+      "prob": 0.9986953139305115
+    }
+  ]
+}

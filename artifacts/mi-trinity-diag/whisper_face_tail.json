@@ -1,0 +1,127 @@
+[
+  {
+    "t": " Ne",
+    "startMs": 10140,
+    "endMs": 10580
+  },
+  {
+    "t": " touche",
+    "startMs": 10580,
+    "endMs": 11020
+  },
+  {
+    "t": " pas",
+    "startMs": 11020,
+    "endMs": 11220
+  },
+  {
+    "t": " !",
+    "startMs": 11220,
+    "endMs": 11740
+  },
+  {
+    "t": " Ne",
+    "startMs": 11740,
+    "endMs": 12380
+  },
+  {
+    "t": " touche",
+    "startMs": 12380,
+    "endMs": 12620
+  },
+  {
+    "t": " pas,",
+    "startMs": 12620,
+    "endMs": 12780
+  },
+  {
+    "t": " je",
+    "startMs": 12840,
+    "endMs": 12920
+  },
+  {
+    "t": " te",
+    "startMs": 12920,
+    "endMs": 13020
+  },
+  {
+    "t": " dis",
+    "startMs": 13020,
+    "endMs": 13240
+  },
+  {
+    "t": " !",
+    "startMs": 13240,
+    "endMs": 15180
+  },
+  {
+    "t": " Dégage,",
+    "startMs": 15180,
+    "endMs": 15660
+  },
+  {
+    "t": " dégage",
+    "startMs": 15800,
+    "endMs": 16260
+  },
+  {
+    "t": " ce",
+    "startMs": 16260,
+    "endMs": 16420
+  },
+  {
+    "t": " mot",
+    "startMs": 16420,
+    "endMs": 16580
+  },
+  {
+    "t": " !",
+    "startMs": 16580,
+    "endMs": 19380
+  },
+  {
+    "t": " Y",
+    "startMs": 19380,
+    "endMs": 19440
+  },
+  {
+    "t": "'a",
+    "startMs": 19440,
+    "endMs": 20800
+  },
+  {
+    "t": " rien",
+    "startMs": 20800,
+    "endMs": 21040
+  },
+  {
+    "t": " dans",
+    "startMs": 21040,
+    "endMs": 21260
+  },
+  {
+    "t": " toi,",
+    "startMs": 21260,
+    "endMs": 21480
+  },
+  {
+    "t": " y",
+    "startMs": 21600,
+    "endMs": 21680
+  },
+  {
+    "t": "'a",
+    "startMs": 21680,
+    "endMs": 21720
+  },
+  {
+    "t": " rien",
+    "startMs": 21720,
+    "endMs": 21900
+  },
+  {
+    "t": " !",
+    "startMs": 21900,
+    "endMs": 22460
+  }
+]

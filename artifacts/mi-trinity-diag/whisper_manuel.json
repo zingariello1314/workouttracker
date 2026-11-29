@@ -1,0 +1,232 @@
+{
+  "duration_s": 56.888875,
+  "segments": [
+    {
+      "start": 0.54,
+      "end": 4.46,
+      "text": " Bon, tu me fais ça."
+    },
+    {
+      "start": 5.64,
+      "end": 11.29,
+      "text": " Tu le sais, tu cherches la réponse, mais c'est la question qui nous quitte."
+    },
+    {
+      "start": 19.67,
+      "end": 27.22,
+      "text": " Le concept de réalité et de virtualité sont très flots pour moi. Je suis désolé."
+    }
+  ],
+  "words": [
+    {
+      "t": " Bon,",
+      "startMs": 540,
+      "endMs": 1060,
+      "prob": 0.09326149523258209
+    },
+    {
+      "t": " tu",
+      "startMs": 3860,
+      "endMs": 4000,
+      "prob": 0.4704822301864624
+    },
+    {
+      "t": " me",
+      "startMs": 4000,
+      "endMs": 4120,
+      "prob": 0.5902431011199951
+    },
+    {
+      "t": " fais",
+      "startMs": 4120,
+      "endMs": 4260,
+      "prob": 0.9527019262313843
+    },
+    {
+      "t": " ça.",
+      "startMs": 4260,
+      "endMs": 4460,
+      "prob": 0.9656676650047302
+    },
+    {
+      "t": " Tu",
+      "startMs": 5640,
+      "endMs": 5820,
+      "prob": 0.8967194557189941
+    },
+    {
+      "t": " le",
+      "startMs": 5820,
+      "endMs": 6020,
+      "prob": 0.9660792350769043
+    },
+    {
+      "t": " sais,",
+      "startMs": 6020,
+      "endMs": 6280,
+      "prob": 0.9969093203544617
+    },
+    {
+      "t": " tu",
+      "startMs": 7380,
+      "endMs": 7700,
+      "prob": 0.9840789437294006
+    },
+    {
+      "t": " cherches",
+      "startMs": 7700,
+      "endMs": 8060,
+      "prob": 0.934484601020813
+    },
+    {
+      "t": " la",
+      "startMs": 8060,
+      "endMs": 8160,
+      "prob": 0.9591741561889648
+    },
+    {
+      "t": " réponse,",
+      "startMs": 8160,
+      "endMs": 8620,
+      "prob": 0.9910411238670349
+    },
+    {
+      "t": " mais",
+      "startMs": 9650,
+      "endMs": 9990,
+      "prob": 0.9673018455505371
+    },
+    {
+      "t": " c",
+      "startMs": 9990,
+      "endMs": 10130,
+      "prob": 0.9935008883476257
+    },
+    {
+      "t": "'est",
+      "startMs": 10130,
+      "endMs": 10170,
+      "prob": 0.9995837509632111
+    },
+    {
+      "t": " la",
+      "startMs": 10170,
+      "endMs": 10270,
+      "prob": 0.9905738234519958
+    },
+    {
+      "t": " question",
+      "startMs": 10270,
+      "endMs": 10650,
+      "prob": 0.9960993528366089
+    },
+    {
+      "t": " qui",
+      "startMs": 10650,
+      "endMs": 10910,
+      "prob": 0.8828327655792236
+    },
+    {
+      "t": " nous",
+      "startMs": 10910,
+      "endMs": 11070,
+      "prob": 0.8978033661842346
+    },
+    {
+      "t": " quitte.",
+      "startMs": 11070,
+      "endMs": 11290,
+      "prob": 0.3675965704023838
+    },
+    {
+      "t": " Le",
+      "startMs": 19670,
+      "endMs": 19790,
+      "prob": 0.13156607747077942
+    },
+    {
+      "t": " concept",
+      "startMs": 19790,
+      "endMs": 20070,
+      "prob": 0.9923201203346252
+    },
+    {
+      "t": " de",
+      "startMs": 20070,
+      "endMs": 20390,
+      "prob": 0.9969484210014343
+    },
+    {
+      "t": " réalité",
+      "startMs": 20390,
+      "endMs": 20910,
+      "prob": 0.9094254970550537
+    },
+    {
+      "t": " et",
+      "startMs": 20910,
+      "endMs": 21610,
+      "prob": 0.8772892951965332
+    },
+    {
+      "t": " de",
+      "startMs": 21610,
+      "endMs": 21770,
+      "prob": 0.998573899269104
+    },
+    {
+      "t": " virtualité",
+      "startMs": 21770,
+      "endMs": 22610,
+      "prob": 0.6344481259584427
+    },
+    {
+      "t": " sont",
+      "startMs": 22610,
+      "endMs": 23210,
+      "prob": 0.9487207531929016
+    },
+    {
+      "t": " très",
+      "startMs": 23210,
+      "endMs": 23530,
+      "prob": 0.6267461776733398
+    },
+    {
+      "t": " flots",
+      "startMs": 23530,
+      "endMs": 23810,
+      "prob": 0.6326481103897095
+    },
+    {
+      "t": " pour",
+      "startMs": 23810,
+      "endMs": 24050,
+      "prob": 0.9947457313537598
+    },
+    {
+      "t": " moi.",
+      "startMs": 24050,
+      "endMs": 24250,
+      "prob": 0.9995031356811523
+    },
+    {
+      "t": " Je",
+      "startMs": 26380,
+      "endMs": 26480,
+      "prob": 0.993497371673584
+    },
+    {
+      "t": " suis",
+      "startMs": 26480,
+      "endMs": 26680,
+      "prob": 0.9994022846221924
+    },
+    {
+      "t": " désolé.",
+      "startMs": 26680,
+      "endMs": 27220,
+      "prob": 0.9059607684612274
+    }
+  ]
+}
