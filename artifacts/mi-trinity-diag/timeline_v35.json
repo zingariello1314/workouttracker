@@ -1,0 +1,157 @@
+{
+  "revision": "TRINITY-v3.5",
+  "generatedAt": "2026-11-29T04:45:00.000Z",
+  "scope": "targeted audiovisual sync — spoken vs unspoken vs SFX vs userGate",
+  "noBlindRegen": true,
+  "audioFingerprints": {
+    "welcome": { "file": "welcome.mp3", "wav": "artifacts/mi-trinity-diag/welcome.wav", "durationS": 4.25 },
+    "init": { "file": "init.mp3", "sha256": "ea25af2660e6cbb1383fee78a7fcea2a8a154df0ff5a1fd93d8d47a774914a50", "durationMs": 9469 },
+    "hillzEnd": { "file": "hillz-end.mp3", "durationMs": 23275 },
+    "simulation": { "file": "simulation.mp3" },
+    "trinityFace": { "file": "trinity-face.mp3", "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870", "durationMs": 28444 },
+    "manuel": { "file": "manuel.mp3", "sha256": "6092ad79404c216183db604c8583c9be584612299b4994b305af10be064ce947", "durationMs": 56921 }
+  },
+  "eventKinds": ["spoken", "unspoken", "soundEffect", "visual", "userGate"],
+  "passages": [
+    {
+      "id": "first-phrase",
+      "audio": "welcome",
+      "text": "Initialisation du programme TRINITY...",
+      "cause": "Typewriter legacy sans horloge audio — écriture dès mount, avant play()/parole. Whisper plein fichier attribuait aussi Initialisation@0 (SFX/silence).",
+      "method": "faster-whisper small fenêtre 0.9–3.5s + energy; Typewriter branché sur audio.currentTime",
+      "old": { "mode": "legacy-delay", "firstCharAt": "immédiat (~0ms wall)" },
+      "new": {
+        "kind": "spoken",
+        "words": [
+          { "t": "Initialisation ", "startMs": 900, "endMs": 1220 },
+          { "t": "du ", "startMs": 1220, "endMs": 1420 },
+          { "t": "programme ", "startMs": 1420, "endMs": 1880 },
+          { "t": "TRINITY...", "startMs": 1880, "endMs": 3400 }
+        ]
+      },
+      "sfx": { "preSpeechSilenceOrNoiseMs": [0, 900] }
+    },
+    {
+      "id": "init-bienvenue",
+      "audio": "init",
+      "text": "Bienvenue dans le programme TRINITY",
+      "cause": "Timestamps whisper-mapped trop précoces (Bienvenue@140) alors que VAD+énergie placent la voix ~1100.",
+      "method": "faster-whisper VAD fenêtre 0–5s",
+      "old": { "atMs": 140, "Bienvenue": [140, 871] },
+      "new": { "atMs": 1100, "Bienvenue": [1100, 1500], "TRINITY": [2160, 2740] },
+      "note": "Veuillez sur init.mp3 reste spoken (ASR confirme parole)."
+    },
+    {
+      "id": "spri-talkie-and-last",
+      "audio": "hillzEnd",
+      "cause": "Écriture s2 démarrée sur burst talkie RMS 14720–14940; mots suivants comprimés vers TRINITY fixe.",
+      "method": "energy + whisper fenêtre 14.5–18s; TRINITY non modifié",
+      "sfx": { "id": "s2-talkie", "atMs": 14720, "endMs": 14940, "triggersText": false },
+      "old": {
+        "stepStartMs": 14700,
+        "Ah": [14840, 15040],
+        "peu": [17240, 17680],
+        "TRINITY": [18680, 19120]
+      },
+      "new": {
+        "stepStartMs": 15340,
+        "Ah": [15420, 15660],
+        "peu": [17600, 17880],
+        "TRINITY": [18680, 19120]
+      },
+      "protected": [{ "text": "TRINITY", "startMs": 18680, "endMs": 19120, "source": "user-validated" }]
+    },
+    {
+      "id": "que-entrainement",
+      "audio": "simulation",
+      "text": "Que diriez-vous d'un nouveau programme d'entrainement ?",
+      "cause": "Whisper VAD ~7470 indexait un onset pré-vocal; énergie vocale forte dès ~8200. Avance perçue ~0.7–1.0s.",
+      "method": "energy 6.5–9s + whisper VAD comparatif; décalage local +740ms",
+      "old": { "Que": [7440, 7920] },
+      "new": { "Que": [8180, 8660], "endMs": 11100 },
+      "measuredLagMs": 740,
+      "note": "Reste de la simulation non régénéré."
+    },
+    {
+      "id": "reconnect-second-code",
+      "audio": "trinityFace",
+      "chronology": [
+        { "t": "0–1400", "event": "SFX intro électronique", "kind": "soundEffect" },
+        { "t": "1400–3080", "event": "Reconnexion au programme TRINITY...", "kind": "spoken" },
+        { "t": "3400–7309", "event": "Veuillez composer…", "kind": "unspoken", "cps": 22 },
+        { "t": "8360–9980", "event": "SFX connexion", "kind": "soundEffect" },
+        { "t": "≤10000", "event": "cases code (onTypingDone unspoken)", "kind": "userGate" },
+        { "t": "10000", "event": "pause audio (poll) avant Me touche pas", "kind": "userGate" },
+        { "t": "après code", "event": "seek+resume @10000 → apparition", "kind": "spoken" }
+      ],
+      "cause": "Veuillez packée energy-proportional dans SFX 8350–9980; Reconnexion@0 indexée sur SFX.",
+      "old": {
+        "Reconnexion": [0, 3080],
+        "Veuillez": { "atMs": 8350, "endMs": 9980, "method": "energy-proportional" }
+      },
+      "new": {
+        "Reconnexion": [1400, 3080],
+        "Veuillez": { "kind": "unspoken", "atMs": 3400, "endMs": 7309, "charsPerSecond": 22 }
+      },
+      "orchestration": "A-ish: parole → instruction narrative → SFX → gate code; SFX non coupé si instruction finit avant 10s"
+    },
+    {
+      "id": "je-suis-final",
+      "audio": "manuel",
+      "cause": "Je/suis @39860 après SFX pré-révélation; voix réelle ~38500 (whisper VAD fenêtre 38.5–42).",
+      "method": "energy 37–43 + whisper VAD fenêtre; TRINITY 41160–41720 conservé",
+      "sfx": { "id": "pre-reveal-sfx", "atMs": 37000, "endMs": 38480, "triggersText": false },
+      "old": { "Je": [39860, 40260], "suis": [40260, 40660], "revealAtMs": 39860, "matrixAtMs": 39660 },
+      "new": { "Je": [38500, 38700], "suis": [38700, 39020], "revealAtMs": 38500, "matrixAtMs": 38300 },
+      "preserved": { "TRINITY": [41160, 41720], "Logiciel…": [43380, 45680], "finalSfx": [49100, 51000], "buttonAtMs": 51800 }
+    }
+  ],
+  "engineChanges": [
+    "wordTimeline: EVENT_KINDS + isUnspokenLine + cadence charsPerSecond",
+    "loadTimeline.syncedLine: propage kind/charsPerSecond, drop words ASR pour unspoken",
+    "WELCOME_SEQUENCE.lines + Typewriter clock sur INITIALIZATION",
+    "useTrinityMachine: pause poll @ codePauseBeforeMs (SFX inclus, indépendant typing)",
+    "timelineOverrides: unspoken immune aux mots ASR; mots protected non écrasés",
+    "SyncLab: events SFX/userGate/protected + label unspoken"
+  ],
+  "protectedMarkers": [
+    { "id": "spri-trinity", "startMs": 18680, "endMs": 19120 }
+  ],
+  "localOverrideConflicts": {
+    "risk": "Anciennes corrections locales SyncLab (trinity-face Veuillez energy, simulation Que@7440, manuel Je@39860, hillz s2) peuvent encore exister dans localStorage.",
+    "mitigation": "mergeLineWithOverride ignore mots ASR sur unspoken; TRINITY protected; pour Que/Je/Reconnexion spoken: effacer override séquence ou ré-appliquer depuis SyncLab si conflit.",
+    "key": "momentum.intelligence.trinity.timelines.v1"
+  },
+  "tests": {
+    "file": "src/modules/intelligence/__tests__/trinityTimelines.test.js",
+    "result": "28 passed",
+    "added": [
+      "S.Pri TRINITY protégé",
+      "voix après talkie",
+      "Veuillez unspoken",
+      "Bienvenue ≥1000",
+      "Que ≥8000",
+      "Reconnexion pas pendant SFX intro",
+      "manuel Je suis hors SFX"
+    ]
+  },
+  "limits": [
+    "Pas de validation perceptuelle navigateur formalisée dans ce tour (écoute utilisateur requise).",
+    "« au programme » dans Reconnexion = fill manuel entre ASR Reconnexion et TRINITY.",
+    "Cadence unspoken 22 cps = choix design initial, ajustable SyncLab/JSON.",
+    "Mesure Que = +740 ms vs whisper VAD, pas une vérité absolue à 50 ms."
+  ],
+  "verdicts": {
+    "premierePhrase": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "spriConversation": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "spriAvantDerniere": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "spriDerniere": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "trinityPreserve": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "queEntrainement": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "reconnect2": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "instructionEcrite": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "troisCases": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "repriseApresCode": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" },
+    "jeSuis": { "implemented": true, "tech": true, "browser": false, "listen": false, "userConfirm": "pending" }
+  }
+}

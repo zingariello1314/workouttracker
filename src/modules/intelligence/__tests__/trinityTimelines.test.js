@@ -74,8 +74,12 @@ describe('sequences wired to acoustic timelines', () => {
     expect(findTimelineLine(login, 'Accès autorisé.')).toBeTruthy();
   });
 
-  it('reconnect intro/confirm/apparence ont des mots', () => {
-    expect(RECONNECT_SEQUENCE.introLines.every((l) => l.words?.length)).toBe(true);
+  it('reconnect intro/confirm/apparence ont des mots (ou cadence unspoken)', () => {
+    expect(RECONNECT_SEQUENCE.introLines.length).toBe(2);
+    expect(RECONNECT_SEQUENCE.introLines[0].kind || 'spoken').toBe('spoken');
+    expect(RECONNECT_SEQUENCE.introLines[0].words?.length).toBeGreaterThan(0);
+    expect(RECONNECT_SEQUENCE.introLines[1].kind).toBe('unspoken');
+    expect(RECONNECT_SEQUENCE.introLines[1].charsPerSecond).toBeGreaterThanOrEqual(18);
     expect(RECONNECT_SEQUENCE.reconnectConfirmLines[0]?.words?.length).toBeGreaterThan(0);
     expect(RECONNECT_SEQUENCE.appearanceLines.length).toBeGreaterThanOrEqual(3);
   });
@@ -100,22 +104,71 @@ describe('sequences wired to acoustic timelines', () => {
     expect(RECONNECT_SEQUENCE.codePauseBeforeMs).toBeLessThanOrEqual(first.words[0].startMs + 50);
   });
 
-  it('manuel v3.4 : plus de compression ~27s, révélation ~40s', () => {
+  it('manuel v3.5 : révélation Je suis hors SFX préalables', () => {
     expect(manuel.durationMs).toBeGreaterThan(56000);
-    expect(FINAL_DIALOGUE_SEQUENCE.revealAtMs).toBeGreaterThanOrEqual(39000);
+    expect(FINAL_DIALOGUE_SEQUENCE.revealAtMs).toBeGreaterThanOrEqual(38400);
+    expect(FINAL_DIALOGUE_SEQUENCE.revealAtMs).toBeLessThan(39000);
     expect(FINAL_DIALOGUE_SEQUENCE.buttonAtMs).toBeGreaterThan(
       FINAL_DIALOGUE_SEQUENCE.sfxEndMs
     );
     expect(FINAL_DIALOGUE_SEQUENCE.sfxAtMs).toBeGreaterThan(
       FINAL_DIALOGUE_SEQUENCE.lastSpeechEndMs
     );
+    const jeSuis = findTimelineLine(manuel, 'Je suis');
+    expect(jeSuis.words[0].startMs).toBeGreaterThanOrEqual(38400);
+    expect(jeSuis.words[0].startMs).toBeLessThan(38700);
     const trinity = findTimelineLine(manuel, 'TRINITY');
     expect(trinity.words[0].startMs).toBeGreaterThanOrEqual(41000);
     const lastDialogue = FINAL_DIALOGUE_SEQUENCE.dialogueLines.at(-1);
     expect(lastDialogue.endMs || lastDialogue.words.at(-1).endMs).toBeLessThan(36000);
-    // Pas de mot pendant le SFX
+    // Pas de mot pendant le SFX final
     const allEnds = manuel.lines.flatMap((l) => (l.words || []).map((w) => w.endMs));
     expect(Math.max(...allEnds)).toBeLessThan(FINAL_DIALOGUE_SEQUENCE.sfxAtMs);
+  });
+});
+
+describe('TRINITY v3.5 — catégories et repères protégés', () => {
+  it('S.Pri TRINITY protégé 18680–19120', () => {
+    const s2 = hillz.steps.find((s) => s.id === 's2');
+    const tri = s2.lines.find((l) => (l.words || []).some((w) => w.t === 'TRINITY'));
+    expect(tri.words[0].startMs).toBe(18680);
+    expect(tri.words[0].endMs).toBe(19120);
+    expect(hillz.protectedMarkers?.[0]?.startMs).toBe(18680);
+  });
+
+  it('S.Pri avant-dernière réplique après talkie (pas @14700)', () => {
+    const s2 = hillz.steps.find((s) => s.id === 's2');
+    expect(s2.startMs).toBeGreaterThanOrEqual(15300);
+    const firstSpeech = s2.lines[0].words.find((w) => w.t.startsWith('Ah'));
+    expect(firstSpeech.startMs).toBeGreaterThanOrEqual(15400);
+    expect(hillz.soundEvents?.some((e) => e.id === 's2-talkie' && !e.triggersText)).toBe(true);
+  });
+
+  it('Veuillez reconnexion = unspoken, pas energy-proportional', () => {
+    const face = RECONNECT_SEQUENCE.introLines[1];
+    expect(face.kind).toBe('unspoken');
+    const words = snapshotAt([face], face.atMs + 500, 0).texts[0] || '';
+    expect(words.length).toBeGreaterThan(0);
+    expect(words.length).toBeLessThan(face.text.length);
+    const done = snapshotAt([face], (face.endMs || face.atMs + 5000) + 50, 0);
+    expect(done.texts[0]).toBe(face.text);
+  });
+
+  it('Bienvenue init ne démarre pas pendant le silence initial', () => {
+    const bienvenue = PERSONAL_CODE_SEQUENCE.lines[0];
+    expect(bienvenue.words[0].startMs).toBeGreaterThanOrEqual(1000);
+  });
+
+  it('Que diriez-vous décalé hors SFX pré-parole (~8180)', () => {
+    const que = findTimelineLine(sim, "Que diriez-vous d'un nouveau programme d'entrainement ?");
+    expect(que.words[0].startMs).toBeGreaterThanOrEqual(8000);
+  });
+
+  it('SFX non vocal ne doit pas démarrer une ligne spoken Reconnexion', () => {
+    const recon = RECONNECT_SEQUENCE.introLines[0];
+    expect(recon.words[0].startMs).toBeGreaterThanOrEqual(1300);
+    const early = snapshotAt([recon], 500, 0);
+    expect(early.texts[0] || '').toBe('');
   });
 });
 

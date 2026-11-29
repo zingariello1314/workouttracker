@@ -8,11 +8,31 @@
     "perceptualValidation": false,
     "lexicalAlignment": false,
     "acousticAnnotation": true,
-    "note": "TRINITY : pic RMS ~18850–19150 — start avancé à 18680 car le rendu était perçu en retard. Validation perceptuelle encore ouverte."
+    "note": "v3.5: s2 voix après talkie (~14720–14940). TRINITY protégé 18680–19120 (validé utilisateur)."
   },
-  "verified": [],
-  "uncertain": ["trinity-reveal"],
-  "notes": "Préfixes locuteur non prononcés : révélés en 120–180 ms. Statuts: acoustic+manual — PAS validation perceptuelle.",
+  "protectedMarkers": [
+    {
+      "id": "spri-trinity",
+      "text": "TRINITY",
+      "startMs": 18680,
+      "endMs": 19120,
+      "stepId": "s2",
+      "source": "user-validated"
+    }
+  ],
+  "soundEvents": [
+    {
+      "id": "s2-talkie",
+      "kind": "soundEffect",
+      "atMs": 14720,
+      "endMs": 14940,
+      "label": "Bruit talkie-walkie avant voix S.Pri",
+      "triggersText": false
+    }
+  ],
+  "verified": ["TRINITY@s2"],
+  "uncertain": [],
+  "notes": "v3.5: écriture s2 démarre à la voix (~15420), pas au talkie. TRINITY figé. Préfixes locuteur = UI.",
   "steps": [
     {
       "id": "u1",
@@ -84,30 +104,35 @@
     {
       "id": "s2",
       "speaker": "spri",
-      "startMs": 14700,
+      "startMs": 15340,
       "lines": [
         {
           "className": "discussion-line",
+          "kind": "spoken",
           "words": [
-            { "t": "S.Pri : ", "startMs": 14700, "endMs": 14840 },
-            { "t": "Ah, ", "startMs": 14840, "endMs": 15040 },
-            { "t": "ah ", "startMs": 15040, "endMs": 15280 },
-            { "t": "elle ", "startMs": 15380, "endMs": 15620 },
-            { "t": "est ", "startMs": 15620, "endMs": 15800 },
-            { "t": "spéciale ", "startMs": 15800, "endMs": 16480 },
-            { "t": "elle ", "startMs": 16700, "endMs": 17040 },
-            { "t": "un ", "startMs": 17040, "endMs": 17240 },
-            { "t": "peu,", "startMs": 17240, "endMs": 17680 }
+            { "t": "S.Pri : ", "startMs": 15340, "endMs": 15420, "method": "ui-label" },
+            { "t": "Ah, ", "startMs": 15420, "endMs": 15660, "method": "voice-after-talkie-v35" },
+            { "t": "ah ", "startMs": 15660, "endMs": 15900, "method": "voice-after-talkie-v35" },
+            { "t": "elle ", "startMs": 15900, "endMs": 16240, "method": "voice-after-talkie-v35" },
+            { "t": "est ", "startMs": 16240, "endMs": 16440, "method": "voice-after-talkie-v35" },
+            { "t": "spéciale ", "startMs": 16440, "endMs": 17080, "method": "voice-after-talkie-v35" },
+            { "t": "elle ", "startMs": 17120, "endMs": 17400, "method": "voice-after-talkie-v35" },
+            { "t": "un ", "startMs": 17400, "endMs": 17600, "method": "voice-after-talkie-v35" },
+            { "t": "peu,", "startMs": 17600, "endMs": 17880, "method": "voice-after-talkie-v35" }
           ]
         },
         {
           "className": "discussion-trinity glitch",
+          "kind": "spoken",
+          "protected": true,
           "words": [
             {
               "t": "TRINITY",
               "startMs": 18680,
               "endMs": 19120,
-              "reveal": "trinity"
+              "reveal": "trinity",
+              "protected": true,
+              "method": "user-validated"
             }
           ]
         }

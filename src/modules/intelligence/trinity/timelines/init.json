@@ -13,59 +13,75 @@
   },
   "speechSegmentsMs": [
     [
-      140.0,
-      8880.0
+      1100,
+      2740
+    ],
+    [
+      3660,
+      8280
     ]
+  ],
+  "soundEvents": [
+    {
+      "id": "init-preamble",
+      "kind": "soundEffect",
+      "atMs": 0,
+      "endMs": 1100,
+      "label": "Silence / ambiance avant Bienvenue",
+      "triggersText": false
+    }
   ],
   "lines": [
     {
       "text": "Bienvenue dans le programme TRINITY",
-      "atMs": 140,
-      "endMs": 2660,
+      "kind": "spoken",
+      "atMs": 1100,
+      "endMs": 2740,
       "words": [
         {
           "t": "Bienvenue ",
-          "startMs": 140,
-          "endMs": 871,
-          "method": "whisper-mapped"
+          "startMs": 1100,
+          "endMs": 1500,
+          "method": "whisper-vad-v35"
         },
         {
           "t": "dans ",
-          "startMs": 871,
-          "endMs": 1196,
-          "method": "whisper-mapped"
+          "startMs": 1500,
+          "endMs": 1660,
+          "method": "whisper-vad-v35"
         },
         {
           "t": "le ",
-          "startMs": 1196,
-          "endMs": 1358,
-          "method": "whisper-mapped"
+          "startMs": 1660,
+          "endMs": 1760,
+          "method": "whisper-vad-v35"
         },
         {
           "t": "programme ",
-          "startMs": 1358,
-          "endMs": 2089,
-          "method": "whisper-mapped"
+          "startMs": 1760,
+          "endMs": 2160,
+          "method": "whisper-vad-v35"
         },
         {
           "t": "TRINITY",
-          "startMs": 2089,
-          "endMs": 2660,
-          "method": "whisper-mapped"
+          "startMs": 2160,
+          "endMs": 2740,
+          "method": "whisper-vad-v35"
         }
       ],
       "className": "trinity-synced",
-      "alignment": "whisper-mapped",
+      "alignment": "whisper-vad-v35",
       "matchScore": 1.35
     },
     {
       "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
-      "atMs": 4000,
+      "kind": "spoken",
+      "atMs": 3660,
       "endMs": 8280,
       "words": [
         {
           "t": "Veuillez ",
-          "startMs": 4000,
+          "startMs": 3660,
           "endMs": 4469,
           "method": "whisper-mapped"
         },

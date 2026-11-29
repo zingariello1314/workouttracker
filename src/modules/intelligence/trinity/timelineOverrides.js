@@ -104,14 +104,54 @@ export function mergeLineWithOverride(line, overrideSeq) {
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const want = norm(line.text);
   const hit = overrideSeq.lines.find((l) => norm(l.text) === want);
-  if (!hit?.words?.length) return line;
-  return {
-    ...line,
-    words: hit.words.map((w) => ({
+  if (!hit) return line;
+
+  // Textes non prononcés : ne jamais réinjecter des mots ASR/énergie.
+  // Seuls déclenchement / cadence peuvent être ajustés localement.
+  if (line.kind === 'unspoken' || hit.kind === 'unspoken') {
+    return {
+      ...line,
+      kind: 'unspoken',
+      charsPerSecond: hit.charsPerSecond ?? line.charsPerSecond,
+      durationMs: hit.durationMs ?? line.durationMs,
+      atMs: hit.atMs ?? line.atMs,
+      endMs: hit.endMs ?? line.endMs,
+      words: undefined,
+    };
+  }
+
+  if (!hit.words?.length) return line;
+
+  // Repères protégés (ex. TRINITY S.Pri) : timestamps référence prioritaires.
+  const protectedByToken = new Map();
+  (line.words || []).forEach((w) => {
+    if (w?.protected) protectedByToken.set(norm(w.t), w);
+  });
+
+  const mergedWords = hit.words.map((w, i) => {
+    const key = norm(w.t);
+    const locked = protectedByToken.get(key) || (line.words?.[i]?.protected ? line.words[i] : null);
+    if (locked) {
+      return {
+        t: locked.t,
+        startMs: locked.startMs,
+        endMs: locked.endMs,
+        reveal: locked.reveal,
+        protected: true,
+        method: locked.method || 'protected',
+      };
+    }
+    return {
       t: w.t,
       startMs: w.startMs,
       endMs: w.endMs,
-    })),
+      reveal: w.reveal ?? line.words?.[i]?.reveal,
+    };
+  });
+
+  return {
+    ...line,
+    words: mergedWords,
     atMs: hit.atMs ?? hit.words[0]?.startMs,
     endMs: hit.endMs ?? hit.words[hit.words.length - 1]?.endMs,
   };

@@ -22,7 +22,17 @@ import {
 } from './timelineOverrides';
 import simulationTimeline from './timelines/simulation.json';
 import loginTimeline from './timelines/login.json';
+import trinityFaceTimeline from './timelines/trinity-face.json';
+import hillzEndTimeline from './timelines/hillz-end.json';
 import './trinity.css';
+
+function withResolvedWords(line) {
+  if (!line || line.image) return line;
+  if (Array.isArray(line.words) && line.words.length) return line;
+  const words = resolveLineWords(line);
+  if (!words.length) return line;
+  return { ...line, words, atMs: line.atMs ?? words[0].startMs, endMs: line.endMs ?? words.at(-1).endMs };
+}
 
 const NUDGE = [10, 25, 50, 100];
 
@@ -51,11 +61,29 @@ const CATALOG = [
     label: 'S.Pri (hillz-end)',
     asset: 'hillzEnd',
     sequenceKey: 'hillz-end',
-    quality: () => 'manual-correction / TRINITY validé',
-    method: () => 'manual + energy',
+    quality: () => 'manual-correction / TRINITY validé 18680–19120',
+    method: () => 'manual + voice-after-talkie v3.5',
     durationHint: () => DISCUSS_SPRINOIR_SEQUENCE.durationMs,
     wordCount: () => null,
-    getSteps: () => structuredClone(DISCUSS_SPRINOIR_SEQUENCE.steps),
+    getSteps: () =>
+      structuredClone(DISCUSS_SPRINOIR_SEQUENCE.steps).map((s) =>
+        s.id === 's2'
+          ? {
+              ...s,
+              events: [
+                ...(hillzEndTimeline.soundEvents || []),
+                {
+                  id: 'protected-trinity',
+                  kind: 'spoken',
+                  atMs: 18680,
+                  endMs: 19120,
+                  label: 'TRINITY protégé (ne pas écraser)',
+                  protected: true,
+                },
+              ],
+            }
+          : s
+      ),
   },
   {
     id: 'train',
@@ -147,8 +175,8 @@ const CATALOG = [
     label: 'Reconnexion / apparition',
     asset: 'trinityFace',
     sequenceKey: 'trinity-face',
-    quality: () => 'lexical-whisper-partial',
-    method: () => 'faster-whisper',
+    quality: () => 'v3.5 spoken+unspoken+sfx',
+    method: () => trinityFaceTimeline.method || 'faster-whisper',
     durationHint: () => RECONNECT_SEQUENCE.durationMs,
     wordCount: () => null,
     getSteps: () => [
@@ -156,19 +184,28 @@ const CATALOG = [
         id: 'intro',
         speaker: 'system',
         startMs: 0,
-        lines: RECONNECT_SEQUENCE.introLines,
+        lines: RECONNECT_SEQUENCE.introLines.map(withResolvedWords),
+        events: [
+          ...(trinityFaceTimeline.soundEvents || []),
+          {
+            id: 'code-user-gate',
+            kind: 'userGate',
+            atMs: RECONNECT_SEQUENCE.codePauseBeforeMs ?? 10000,
+            label: 'Pause audio — saisie code (userGate)',
+          },
+        ],
       },
       {
         id: 'confirm',
         speaker: 'system',
         startMs: RECONNECT_SEQUENCE.reconnectConfirmLines[0]?.atMs || 0,
-        lines: RECONNECT_SEQUENCE.reconnectConfirmLines,
+        lines: RECONNECT_SEQUENCE.reconnectConfirmLines.map(withResolvedWords),
       },
       {
         id: 'appear',
         speaker: 'trinity',
         startMs: RECONNECT_SEQUENCE.appearanceLines[0]?.atMs || 0,
-        lines: RECONNECT_SEQUENCE.appearanceLines,
+        lines: RECONNECT_SEQUENCE.appearanceLines.map(withResolvedWords),
       },
     ],
   },
@@ -764,8 +801,11 @@ export default function TrinitySyncLab({ onClose }) {
       if (String(w.method || '').includes('estimated') || String(w.method || '').includes('uncertain')) {
         list.push({ ...base, label: `Estimé/incertain: ${JSON.stringify(w.t)}` });
       }
+      if (String(w.method || '').includes('unspoken')) {
+        // Cadence narrative — ne pas signaler comme anomalie lexicale
+      }
     });
-    return list;
+    return list.filter((a) => !String(words[a.wordIndex]?.method || '').includes('unspoken'));
   }, [words]);
 
   const jumpNextAnomaly = () => {
@@ -939,9 +979,16 @@ export default function TrinitySyncLab({ onClose }) {
               </option>
             ))}
           </select>
+          {steps[stepIdx]?.lines?.some((l) => l.kind === 'unspoken') && (
+            <p className="trinity-sync-lab__status">
+              Ligne unspoken : cadence artistique (pas d’ASR). Ajuster atMs / charsPerSecond
+              via décalage de phrase ou export JSON.
+            </p>
+          )}
           {currentWord && (
             <div className="trinity-sync-lab__nudge">
               <p>
+                {currentWord.method?.includes('unspoken') ? '[unspoken] ' : ''}
                 « {currentWord.t.trim()} » {currentWord.startMs} → {currentWord.endMs} (
                 {currentWord.endMs - currentWord.startMs} ms)
               </p>

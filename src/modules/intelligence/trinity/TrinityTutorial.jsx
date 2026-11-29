@@ -234,7 +234,11 @@ export default function TrinityTutorial({
               <Typewriter
                 key="init-text"
                 {...twProps}
-                lines={[{ text: WELCOME_SEQUENCE.initText, className: 'loading-text' }]}
+                lines={
+                  WELCOME_SEQUENCE.lines || [
+                    { text: WELCOME_SEQUENCE.initText, className: 'loading-text' },
+                  ]
+                }
               />
             )}
           </div>

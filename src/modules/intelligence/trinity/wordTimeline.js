@@ -1,7 +1,34 @@
 /**
  * Alignement temporel mot-à-mot pour le Typewriter TRINITY.
  * L'horloge maîtresse est toujours audio.currentTime (ms).
+ *
+ * Catégories d'événements (contrats légers, non exclusifs) :
+ * - spoken     : paroles — timestamps lexicaux / ASR
+ * - unspoken   : instruction / UI — cadence artistique (charsPerSecond)
+ * - soundEffect / visual / userGate : repères narratifs (hors Typewriter mot-à-mot)
  */
+
+export const EVENT_KINDS = Object.freeze({
+  spoken: 'spoken',
+  unspoken: 'unspoken',
+  soundEffect: 'soundEffect',
+  visual: 'visual',
+  userGate: 'userGate',
+});
+
+export function lineKind(line) {
+  const k = line?.kind || line?.category || null;
+  if (k && EVENT_KINDS[k]) return k;
+  if (line?.unspoken) return EVENT_KINDS.unspoken;
+  return EVENT_KINDS.spoken;
+}
+
+export function isUnspokenLine(line) {
+  return lineKind(line) === EVENT_KINDS.unspoken;
+}
+
+/** Cadence par défaut pour textes non prononcés (caractères / seconde). */
+export const UNSPOKEN_DEFAULT_CPS = 22;
 
 /** Poids relatif d'un token pour une répartition estimée (ponctuation = pause courte). */
 function tokenWeight(token) {
@@ -43,9 +70,32 @@ export function estimateWords(text, startMs, endMs) {
 }
 
 /**
- * Normalise une ligne : words explicites, ou estimation via atMs/endMs/durationMs.
+ * Cadence artistique pour une ligne non prononcée (indépendante de l'ASR / SFX).
+ */
+export function unspokenDurationMs(line) {
+  const text = line?.text || '';
+  if (line?.durationMs != null) return Math.max(200, Number(line.durationMs));
+  const cps = Math.min(60, Math.max(8, Number(line?.charsPerSecond) || UNSPOKEN_DEFAULT_CPS));
+  return Math.max(400, Math.round((text.length / cps) * 1000));
+}
+
+/**
+ * Normalise une ligne : words explicites, unspoken (cadence), ou estimation via atMs/endMs.
+ * Les lignes `unspoken` ignorent d'éventuels mots ASR/énergie — cadence seule.
  */
 export function resolveLineWords(line, fallbackStartMs = 0) {
+  if (isUnspokenLine(line) && line.text) {
+    const start =
+      line.atMs != null
+        ? Number(line.atMs)
+        : fallbackStartMs + (Number(line.delayMs) || 0);
+    const end =
+      line.endMs != null ? Number(line.endMs) : start + unspokenDurationMs(line);
+    return estimateWords(line.text, start, end).map((w) => ({
+      ...w,
+      method: 'unspoken-cadence',
+    }));
+  }
   if (Array.isArray(line.words) && line.words.length) {
     return line.words.map((w) => ({
       t: w.t ?? w.text ?? '',

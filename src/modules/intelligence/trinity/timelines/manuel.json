@@ -9,7 +9,7 @@
     "status": "lexical-whisper-manual",
     "perceptualValidation": false,
     "lexicalAlignment": true,
-    "note": "v3.4: timestamps sur ~57s (plus de compression ~27s). Bruitage final 49100–51000 exclu des mots. Révélation Je suis/TRINITY/Logiciel à 39.8–45.7s."
+    "note": "v3.5: Je/suis à 38500–39020 (voix), hors SFX pré-révélation. TRINITY 41160–41720 inchangé. Matrix/reveal alignés sur Je."
   },
   "speechSegmentsMs": [
     [
@@ -37,7 +37,7 @@
       34720
     ],
     [
-      39860,
+      38500,
       41720
     ],
     [
@@ -46,6 +46,14 @@
     ]
   ],
   "soundEvents": [
+    {
+      "id": "pre-reveal-sfx",
+      "kind": "soundEffect",
+      "atMs": 37000,
+      "endMs": 38480,
+      "label": "Bruitages électroniques avant « Je suis »",
+      "triggersText": false
+    },
     {
       "id": "final-sfx",
       "kind": "sfx",
@@ -59,13 +67,13 @@
     {
       "id": "matrix-rain",
       "kind": "visual",
-      "atMs": 39660,
+      "atMs": 38300,
       "label": "Pluie numérique Matrix"
     },
     {
       "id": "reveal-scene",
       "kind": "scene",
-      "atMs": 39860,
+      "atMs": 38500,
       "label": "Passage révélation (Je suis…)"
     },
     {
@@ -81,8 +89,8 @@
       "label": "Bouton CONSULTER MOMENTUM INTELLIGENCE"
     }
   ],
-  "revealAtMs": 39860,
-  "matrixAtMs": 39660,
+  "revealAtMs": 38500,
+  "matrixAtMs": 38300,
   "buttonAtMs": 51800,
   "dialogueEndMs": 34720,
   "lastSpeechEndMs": 45680,
@@ -486,25 +494,27 @@
     },
     {
       "text": "Je suis",
-      "atMs": 39860,
-      "endMs": 40660,
+      "kind": "spoken",
+      "atMs": 38500,
+      "endMs": 39020,
       "words": [
         {
           "t": "Je ",
-          "startMs": 39860,
-          "endMs": 40260,
-          "method": "whisper-prompted"
+          "startMs": 38500,
+          "endMs": 38700,
+          "method": "whisper-vad-window-v35"
         },
         {
           "t": "suis",
-          "startMs": 40260,
-          "endMs": 40660,
-          "method": "whisper-prompted"
+          "startMs": 38700,
+          "endMs": 39020,
+          "method": "whisper-vad-window-v35"
         }
       ],
       "className": "menu-content-title",
-      "alignment": "whisper-prompted",
-      "role": "reveal"
+      "alignment": "whisper-vad-window-v35",
+      "role": "reveal",
+      "uncertainNote": "v3.5: voix isolée hors SFX 37.0–38.48s ; TRINITY suivant inchangé."
     },
     {
       "text": "TRINITY",

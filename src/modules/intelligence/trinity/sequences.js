@@ -17,13 +17,32 @@ export const TYPEWRITER_DEFAULTS = Object.freeze({
   stdTypingDelay: 12,
 });
 
+/**
+ * welcome.mp3 — première phrase orale.
+ * Whisper fenêtre 0.9–3.5s : Initialisation@900 (SFX/silence avant ≠ parole).
+ */
 export const WELCOME_SEQUENCE = Object.freeze({
   title: 'TRINITY',
   execLabel: 'Exécuter le programme',
   initText: 'Initialisation du programme TRINITY...',
   audio: 'welcome',
   fallbackMs: 5500,
-  alignment: 'n/a-ui',
+  alignment: 'lexical-whisper-windowed',
+  lines: [
+    Object.freeze({
+      text: 'Initialisation du programme TRINITY...',
+      className: 'loading-text',
+      kind: 'spoken',
+      atMs: 900,
+      endMs: 3400,
+      words: Object.freeze([
+        Object.freeze({ t: 'Initialisation ', startMs: 900, endMs: 1220, method: 'whisper-windowed' }),
+        Object.freeze({ t: 'du ', startMs: 1220, endMs: 1420, method: 'whisper-windowed' }),
+        Object.freeze({ t: 'programme ', startMs: 1420, endMs: 1880, method: 'whisper-windowed' }),
+        Object.freeze({ t: 'TRINITY...', startMs: 1880, endMs: 3400, method: 'whisper-windowed' }),
+      ]),
+    }),
+  ],
 });
 
 export const PERSONAL_CODE_SEQUENCE = Object.freeze({
@@ -342,8 +361,8 @@ export const FINAL_DIALOGUE_SEQUENCE = Object.freeze({
   dialogueEndMs: manuelTimeline.dialogueEndMs ?? 34720,
   lastSpeechEndMs: manuelTimeline.lastSpeechEndMs ?? 45680,
   /** Passage révélation = début oral de « Je suis », pas fin Typewriter. */
-  revealAtMs: manuelTimeline.revealAtMs ?? 39860,
-  matrixAtMs: manuelTimeline.matrixAtMs ?? 39660,
+  revealAtMs: manuelTimeline.revealAtMs ?? 38500,
+  matrixAtMs: manuelTimeline.matrixAtMs ?? 38300,
   buttonAtMs: manuelTimeline.buttonAtMs ?? 51800,
   sfxAtMs: manuelTimeline.sfxAtMs ?? 49100,
   sfxEndMs: manuelTimeline.sfxEndMs ?? 51000,

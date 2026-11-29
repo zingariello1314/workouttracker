@@ -127,50 +127,51 @@
     },
     {
       "text": "Que diriez-vous d'un nouveau programme d'entrainement ?",
-      "atMs": 7440,
-      "endMs": 10360,
+      "kind": "spoken",
+      "atMs": 8180,
+      "endMs": 11100,
       "words": [
         {
           "t": "Que ",
-          "startMs": 7440,
-          "endMs": 7920,
-          "method": "whisper-forced"
+          "startMs": 8180,
+          "endMs": 8660,
+          "method": "energy-voice-v35"
         },
         {
           "t": "diriez-vous ",
-          "startMs": 7920,
-          "endMs": 8380,
-          "method": "whisper-forced"
+          "startMs": 8660,
+          "endMs": 9120,
+          "method": "energy-voice-v35"
         },
         {
           "t": "d'un ",
-          "startMs": 8380,
-          "endMs": 8520,
-          "method": "whisper-forced"
+          "startMs": 9120,
+          "endMs": 9260,
+          "method": "energy-voice-v35"
         },
         {
           "t": "nouveau ",
-          "startMs": 8520,
-          "endMs": 8700,
-          "method": "whisper-forced"
+          "startMs": 9260,
+          "endMs": 9440,
+          "method": "energy-voice-v35"
         },
         {
           "t": "programme ",
-          "startMs": 8700,
-          "endMs": 9060,
-          "method": "whisper-forced"
+          "startMs": 9440,
+          "endMs": 9800,
+          "method": "energy-voice-v35"
         },
         {
           "t": "d'entrainement ",
-          "startMs": 9060,
-          "endMs": 9640,
-          "method": "whisper-forced"
+          "startMs": 9800,
+          "endMs": 10380,
+          "method": "energy-voice-v35"
         },
         {
           "t": "?",
-          "startMs": 9640,
-          "endMs": 10360,
-          "method": "whisper-forced"
+          "startMs": 10380,
+          "endMs": 11100,
+          "method": "energy-voice-v35"
         }
       ],
       "className": "trinity-synced",

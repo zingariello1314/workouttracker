@@ -4,12 +4,26 @@
 
 export function syncedLine(tlLine, className) {
   if (!tlLine) return null;
-  return {
+  const kind = tlLine.kind || tlLine.category || 'spoken';
+  const base = {
     text: tlLine.text,
     className: className || tlLine.className || '',
-    words: tlLine.words,
     atMs: tlLine.atMs,
     endMs: tlLine.endMs,
+    kind,
+  };
+  if (kind === 'unspoken') {
+    return {
+      ...base,
+      charsPerSecond: tlLine.charsPerSecond ?? 22,
+      durationMs: tlLine.durationMs,
+      // Pas de mots ASR : cadence narrative via resolveLineWords
+      words: undefined,
+    };
+  }
+  return {
+    ...base,
+    words: tlLine.words,
   };
 }
 

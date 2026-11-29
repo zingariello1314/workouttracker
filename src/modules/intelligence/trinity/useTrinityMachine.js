@@ -534,6 +534,21 @@ export function useTrinityMachine({
       }
     });
 
+    // Horloge audio : suspendre avant « Me touche pas », SFX de reconnexion inclus.
+    // Indépendant de la durée d'écriture de l'instruction non prononcée.
+    const pauseAtMs = RECONNECT_SEQUENCE.codePauseBeforeMs ?? 10000;
+    let pausedForCode = false;
+    const pollPause = setInterval(() => {
+      if (abortedRef.current || pausedForCode || !audioEnabled) return;
+      const tMs = (audio.currentTime || 0) * 1000;
+      if (tMs >= pauseAtMs - 40) {
+        pausedForCode = true;
+        audio.seek(pauseAtMs / 1000);
+        audio.pause();
+      }
+    }, 40);
+    timersRef.current.push(pollPause);
+
     // Filet : si l'intro sync ne termine pas, proposer le code quand même.
     timersRef.current.push(
       setTimeout(() => {
@@ -542,19 +557,19 @@ export function useTrinityMachine({
       }, 16000)
     );
 
-    return undefined;
-  }, [state, play, audioEnabled, tryAdvanceAfterFace]);
+    return () => clearInterval(pollPause);
+  }, [state, play, audioEnabled, tryAdvanceAfterFace, audio]);
 
-  /** Intro terminée → pause juste avant l'apparition orale (~10 s). */
+  /** Intro écrite terminée → cases code ; audio déjà (ou bientôt) en pause à codePauseBeforeMs. */
   const onReconnectIntroDone = useCallback(() => {
     if (abortedRef.current) return;
     setReconnectPhase(1);
     if (!audioEnabled) return;
     const pauseAt = (RECONNECT_SEQUENCE.codePauseBeforeMs ?? 10000) / 1000;
     const t = audio.currentTime || 0;
-    // Ne pas dépasser le début de « Me touche pas »
     if (t > pauseAt + 0.05) audio.seek(pauseAt);
-    audio.pause();
+    // Ne pas couper le SFX trop tôt : si l'instruction finit avant pauseAt, laisser jouer jusqu'au poll.
+    if (t >= pauseAt - 0.05) audio.pause();
   }, [audio, audioEnabled]);
 
   const submitReconnectCode = useCallback(

@@ -4,20 +4,38 @@
   "file": "trinity-face.mp3",
   "durationMs": 28444,
   "sha256": "447ebf18d671fef5699dbc1a404e63543d6a7dbbc97d05265dac1de8fde84870",
-  "method": "faster-whisper small + fenêtres promptées (apparition) / énergie (veuiller)",
+  "method": "faster-whisper small + fenêtres promptées (apparition) / unspoken cadence (Veuillez)",
   "quality": {
     "status": "lexical-whisper-partial",
     "perceptualValidation": false,
     "lexicalAlignment": true,
-    "note": "Apparition Me touche/Dégage/Y'a rien = whisper prompté. Pause code avant 10000ms."
+    "note": "v3.5: Reconnexion voix@1400 (SFX intro ≠ parole). Veuillez = unspoken cps22 @3400. SFX reconnexion 8360–9980. Pause code 10000."
   },
+  "soundEvents": [
+    {
+      "id": "reconnect-intro-sfx",
+      "kind": "soundEffect",
+      "atMs": 180,
+      "endMs": 1100,
+      "label": "SFX électronique avant Reconnexion",
+      "triggersText": false
+    },
+    {
+      "id": "reconnect-confirm-sfx",
+      "kind": "soundEffect",
+      "atMs": 8360,
+      "endMs": 9980,
+      "label": "SFX connexion après annonce (≠ parole)",
+      "triggersText": false
+    }
+  ],
   "speechSegmentsMs": [
     [
-      0,
+      1400,
       3080
     ],
     [
-      8350,
+      10000,
       11200
     ],
     [
@@ -37,125 +55,49 @@
   "lines": [
     {
       "text": "Reconnexion au programme TRINITY...",
-      "atMs": 0,
+      "kind": "spoken",
+      "atMs": 1400,
       "endMs": 3080,
       "words": [
         {
           "t": "Reconnexion ",
-          "startMs": 0,
-          "endMs": 1800,
-          "method": "whisper-prompted"
+          "startMs": 1400,
+          "endMs": 2000,
+          "method": "whisper-windowed-v35"
         },
         {
           "t": "au ",
-          "startMs": 1800,
-          "endMs": 2050,
-          "method": "whisper-prompted"
+          "startMs": 2000,
+          "endMs": 2150,
+          "method": "manual-fill-v35"
         },
         {
           "t": "programme ",
-          "startMs": 2050,
-          "endMs": 2600,
-          "method": "whisper-prompted"
+          "startMs": 2150,
+          "endMs": 2500,
+          "method": "manual-fill-v35"
         },
         {
           "t": "TRINITY...",
-          "startMs": 2600,
+          "startMs": 2500,
           "endMs": 3080,
-          "method": "whisper-prompted"
+          "method": "whisper-windowed-v35"
         }
       ],
       "className": "trinity-synced",
-      "alignment": "whisper-prompted+manual-fill",
-      "uncertainNote": "ASR: Reconnexion/TRINITY — « au programme » intercalé dans la fenêtre."
+      "alignment": "whisper-windowed+manual-fill",
+      "uncertainNote": "v3.5: début voix ~1400 après SFX intro ; « au programme » intercalé (ASR ne les a pas séparés)."
     },
     {
       "text": "Veuillez composer votre code personnel à 3 chiffres afin d'accéder à votre interface :",
-      "atMs": 8350,
-      "endMs": 9980,
-      "words": [
-        {
-          "t": "Veuillez ",
-          "startMs": 8350,
-          "endMs": 8526,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "composer ",
-          "startMs": 8526,
-          "endMs": 8702,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "votre ",
-          "startMs": 8702,
-          "endMs": 8812,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "code ",
-          "startMs": 8812,
-          "endMs": 8900,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "personnel ",
-          "startMs": 8900,
-          "endMs": 9098,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "à ",
-          "startMs": 9098,
-          "endMs": 9138,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "3 ",
-          "startMs": 9138,
-          "endMs": 9178,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "chiffres ",
-          "startMs": 9178,
-          "endMs": 9354,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "afin ",
-          "startMs": 9354,
-          "endMs": 9442,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "d'accéder ",
-          "startMs": 9442,
-          "endMs": 9640,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "à ",
-          "startMs": 9640,
-          "endMs": 9680,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "votre ",
-          "startMs": 9680,
-          "endMs": 9790,
-          "method": "energy-proportional"
-        },
-        {
-          "t": "interface :",
-          "startMs": 9790,
-          "endMs": 9980,
-          "method": "energy-proportional"
-        }
-      ],
+      "kind": "unspoken",
+      "category": "unspoken",
+      "charsPerSecond": 22,
+      "atMs": 3400,
+      "endMs": 7309,
       "className": "trinity-synced",
-      "alignment": "energy-proportional",
-      "uncertainNote": "ASR faible sur cette phrase — fenêtre énergie 8350–9980 avant « Me touche pas »."
+      "alignment": "unspoken-cadence",
+      "uncertainNote": "Non prononcée. Cadence narrative 22 cps après la parole, indépendante du SFX 8360–9980."
     },
     {
       "text": "RECONNEXION TRINITY...",
