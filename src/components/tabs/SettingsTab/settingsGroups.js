@@ -4,7 +4,12 @@ export const SETTINGS_GROUPS = [
     id: 'account',
     label: 'Compte & sécurité',
     accent: '#fb7185',
-    sectionIds: ['settings-quiz', 'settings-profil', 'settings-verrou'],
+    sectionIds: [
+      'settings-quiz',
+      'settings-objectif-analyses',
+      'settings-profil',
+      'settings-verrou'
+    ],
   },
   {
     id: 'integrations',

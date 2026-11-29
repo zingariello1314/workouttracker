@@ -16,6 +16,7 @@ export const HOME_NAV_TAB_IDS = [
   'books',
   'code',
   'finance',
+  'intelligence',
   'settings'
 ];
 
@@ -29,6 +30,7 @@ export const HOME_NAV_TAB_LABELS = {
   books: 'Livres',
   code: 'Code',
   finance: 'Finance',
+  intelligence: 'Momentum Intelligence',
   settings: 'Paramètres'
 };
 

@@ -12,6 +12,10 @@ import {
 } from './sessionStructureGraph';
 import { matchSessionToProgramSlot } from './sessionSlotMatching';
 import { POPULATION_ID, POPULATION_LABEL } from './canonicalAnalyticalPopulations';
+import {
+  editorialFamilyLabel,
+  buildFamilyCompositionReadingLevels
+} from './p7ExplanatoryPresentation';
 
 function ymd(d) {
   return String(d || '').slice(0, 10);
@@ -245,15 +249,23 @@ function contributionMath(r, p) {
   const previousDays = p?.days || 0;
   const recentMean = r?.meanContent || 0;
   const previousMean = p?.meanContent || 0;
-  const freqEffect = (recentDays - previousDays) * previousMean;
-  const contentEffect = recentDays * (recentMean - previousMean);
-  const explained = freqEffect + contentEffect;
+  // Laspeyres : ΔV = (n1−n0)·a0 + n1·(a1−a0). Exact avant arrondi.
+  const freqEffectRaw = (recentDays - previousDays) * previousMean;
+  const contentEffectRaw = recentDays * (recentMean - previousMean);
   const volumeDelta = (r?.volume || 0) - (p?.volume || 0);
+  // Affichage réconcilié : arrondir fréquence, residualiser le contenu sur ΔV
+  // (évite les écarts ±1…3 lorsque freq et content sont arrondis indépendamment).
+  const freqEffect = Math.round(freqEffectRaw);
+  const contentEffect = Math.round(volumeDelta) - freqEffect;
+  const explained = freqEffect + contentEffect;
   return {
-    freqEffect: Math.round(freqEffect),
-    contentEffect: Math.round(contentEffect),
-    explained: Math.round(explained),
-    residual: Math.round(volumeDelta - explained)
+    freqEffectRaw,
+    contentEffectRaw,
+    freqEffect,
+    contentEffect,
+    explained,
+    residual: Math.round(volumeDelta) - explained,
+    roundingPolicy: 'round_freq_residualize_content_to_volumeDelta'
   };
 }
 
@@ -357,53 +369,82 @@ export function decomposeMonthlyProgramChange({
 
   let conclusion = null;
   let conclusionScope = 'full_training';
+  let readingLevels = null;
   if (Math.abs(deltaVolume) < 30 && Math.abs(deltaDays) <= 1) {
     conclusion = null;
   } else if (drivers.length) {
-    const bits = drivers.slice(0, 3).map((d) => {
-      const mathBit = `effet fréquence ${d.freqEffect >= 0 ? '+' : ''}${d.freqEffect}, effet contenu ${
-        d.contentEffect >= 0 ? '+' : ''
-      }${d.contentEffect}`;
+    const driversWithLabels = drivers.slice(0, 3).map((d) => {
+      const ed = editorialFamilyLabel(d.familyName);
+      return { ...d, editorialLabel: ed.short, editorialFull: ed.full, groupingNote: ed.groupingNote };
+    });
+    const bits = driversWithLabels.map((d) => {
+      const repsBit =
+        d.volumeDelta > 0
+          ? `${d.volumeDelta} répétitions de plus`
+          : d.volumeDelta < 0
+            ? `${Math.abs(d.volumeDelta)} répétitions de moins`
+            : 'volume inchangé';
       if (d.evolution === 'appearance') {
-        return `${d.familyName} apparaît et apporte ${d.volumeDelta} répétitions (${mathBit})`;
+        return `${d.editorialLabel} apparaît et apporte ${d.volumeDelta} répétitions`;
+      }
+      if (d.evolution === 'frequency_up' && d.volumeDelta < 0) {
+        return `${d.editorialLabel} est plus fréquent (${d.previousDays}→${d.recentDays} j.) mais totalise ${repsBit} : le volume moyen par journée a suffisamment baissé pour l’emporter`;
       }
       if (d.evolution === 'frequency_up') {
-        return `${d.familyName} est plus fréquente (${d.previousDays}→${d.recentDays} j, Δ ${d.volumeDelta} reps ; ${mathBit})`;
+        return `${d.editorialLabel} est plus fréquent (${d.previousDays}→${d.recentDays} j.) et contribue pour ${repsBit}`;
       }
       if (d.evolution === 'frequency_down') {
-        return `${d.familyName} est moins fréquente (${d.previousDays}→${d.recentDays} j, Δ ${d.volumeDelta} reps ; ${mathBit})`;
+        return `${d.editorialLabel} est moins fréquent (${d.previousDays}→${d.recentDays} j.) : ${repsBit}`;
       }
       if (d.evolution === 'content_change') {
-        return `${d.familyName} change de contenu moyen (${d.previousMeanContent}→${d.recentMeanContent} reps/séance ; ${mathBit})`;
+        return `${d.editorialLabel} change de volume moyen par journée (${Math.round(d.previousMeanContent)}→${Math.round(d.recentMeanContent)}) : ${repsBit}`;
       }
-      return `${d.familyName} : Δ ${d.volumeDelta} reps (${mathBit})`;
+      return `${d.editorialLabel} : ${repsBit}`;
     });
     const dayBit =
       Math.abs(deltaDays) >= 1
         ? `Les journées de renforcement classique passent de ${previous.trainingDays} à ${recent.trainingDays}.`
         : `Le nombre de journées classiques reste proche (${recent.trainingDays}).`;
-    const verb =
-      direction === 'up' ? 'passe de' : direction === 'down' ? 'passe de' : 'reste proche entre';
-    conclusion = `Le volume classique ${verb} ${previous.volume} à ${recent.volume} répétitions. ${dayBit} Principaux contributeurs : ${bits.join(' ; ')}.`;
+    const upCount = driversWithLabels.filter((d) => d.volumeDelta > 0).length;
+    const downDespiteFreq = driversWithLabels.some(
+      (d) => d.recentDays > d.previousDays && d.volumeDelta < 0
+    );
+    const L1 =
+      direction === 'up'
+        ? `Le volume classique augmente (${previous.volume} → ${recent.volume}). ${upCount >= 2 ? 'Deux familles portent surtout la hausse' : upCount === 1 ? 'Une famille porte surtout la hausse' : 'Les contributeurs principaux se compensent'}${downDespiteFreq ? ', tandis qu’une autre diminue malgré une fréquence plus élevée' : ''}.`
+        : direction === 'down'
+          ? `Le volume classique diminue (${previous.volume} → ${recent.volume}).`
+          : `Le volume classique reste proche (${previous.volume} → ${recent.volume}).`;
+    const L2 = `${dayBit} ${bits.join(' ; ')}.`;
+    conclusion = `${L1} ${L2}`;
     if (proseRemainder !== 0) {
-      conclusion += ` Contribution nette au Δ des familles hors top contributeurs : ${proseRemainder >= 0 ? '+' : ''}${proseRemainder} reps (complète la réconciliation du Δ volume, distincte d’un stock).`;
+      conclusion += ` Les autres familles évoluent au total de ${
+        proseRemainder >= 0 ? `${proseRemainder} répétitions de plus` : `${Math.abs(proseRemainder)} répétitions de moins`
+      }.`;
     }
     const unAttr = recent.unattributedVolume || 0;
     if (unAttr > 0) {
-      // Niveau (stock) de volume récent hors famille — ≠ contribution nette au Δ ci-dessus.
-      conclusion += ` Volume de la période récente non rattaché à une famille reconnue (stock, pas le Δ) : ${unAttr} reps (${Math.round(
+      conclusion += ` ${unAttr} répétitions récentes (${Math.round(
         (recent.unattributedVolumeShare || 0) * 100
-      )} % du volume récent).`;
+      )} % du volume récent) ne sont rattachées à aucun type de séance reconnu.`;
     }
     if (coverageComparability.caution) {
       conclusionScope = 'recognized_sessions_only';
-      conclusion += ` Attention : la couverture d’attribution s’améliore (${Math.round(
+      conclusion += ` Attention : davantage de séances sont reconnues dans le programme (${Math.round(
         coveragePrevious * 100
       )} % → ${Math.round(coverageRecent * 100)} %) — une part de la hausse familiale peut refléter une meilleure reconnaissance plutôt qu’une évolution sportive seule.`;
     }
     if (Math.abs(reconciliationGap) > 0) {
-      conclusion += ` Écart de réconciliation des contributions : ${reconciliationGap}.`;
+      conclusion += ` Un petit écart de ${Math.abs(reconciliationGap)} répétitions reste entre la somme des familles et l’évolution totale.`;
     }
+    readingLevels = buildFamilyCompositionReadingLevels({
+      ok: true,
+      direction,
+      previous: { volume: previous.volume, unattributedVolume: previous.unattributedVolume },
+      recent: { volume: recent.volume, unattributedVolume: recent.unattributedVolume },
+      drivers: driversWithLabels,
+      proseRemainder
+    });
   }
 
   return {
@@ -419,9 +460,13 @@ export function decomposeMonthlyProgramChange({
     contributionRegistry: contributions.map((c) => {
       const rFam = recent.families.find((f) => f.familyId === c.familyId);
       const pFam = previous.families.find((f) => f.familyId === c.familyId);
+      const ed = editorialFamilyLabel(c.familyName);
       return {
         familyId: c.familyId,
         familyName: c.familyName,
+        editorialLabel: ed.short,
+        editorialFull: ed.full,
+        groupingNote: ed.groupingNote,
         stableIdentity: c.familyId,
         window,
         previousWindow: prevWin,
@@ -432,7 +477,10 @@ export function decomposeMonthlyProgramChange({
         volumeDelta: c.volumeDelta,
         freqEffect: c.freqEffect,
         contentEffect: c.contentEffect,
+        freqEffectRaw: c.freqEffectRaw,
+        contentEffectRaw: c.contentEffectRaw,
         residual: c.residual,
+        roundingPolicy: c.roundingPolicy,
         confidence: c.confidence,
         coverage: {
           recognizedVolumeShareRecent: recent.recognizedVolumeShare,
@@ -445,11 +493,15 @@ export function decomposeMonthlyProgramChange({
         topVariantsPrevious: c.topVariantsPrevious
       };
     }),
-    drivers,
+    drivers: drivers.map((d) => {
+      const ed = editorialFamilyLabel(d.familyName);
+      return { ...d, editorialLabel: ed.short, editorialFull: ed.full, groupingNote: ed.groupingNote };
+    }),
     driversVolumeSum,
     proseRemainder,
     reconciliationGap,
     conclusion,
+    readingLevels,
     conclusionScope,
     coverageComparability,
     templatesUsed: familyIndex.templates.length,
@@ -492,21 +544,33 @@ export function discoveryFromMonthlyComposition(decomp, { voiceKey = 'month', sh
   const pct = (v) => Math.round((Number(v) || 0) * 100);
   const attr = decomp.attribution || {};
   const factIds = (sharedFacts?.facts || sharedFacts || []).map((f) => f.id || f).filter(Boolean);
+  const L1 = decomp.readingLevels?.levels?.L1_immediate || null;
   return {
     kind: 'disc_program_family_volume_decomposition',
     nature: 'trajectory',
     family: 'program_structure',
     title,
     body: decomp.conclusion,
-    evidence: decomp.drivers
-      .slice(0, 4)
-      .map((d) => `${d.familyName}:${d.volumeDelta}`)
-      .join(' · '),
+    evidence: [
+      'Principales contributions',
+      ...decomp.drivers.slice(0, 3).map((d) => {
+        const label = d.editorialLabel || editorialFamilyLabel(d.familyName).short;
+        const reps =
+          d.volumeDelta > 0
+            ? `+${d.volumeDelta} reps`
+            : d.volumeDelta < 0
+              ? `−${Math.abs(d.volumeDelta)} reps`
+              : '0 reps';
+        return `${label} : ${reps}`;
+      })
+    ].join('\n'),
     weights: { importance: 0.93, reliability: 0.82, novelty: 0.88, fit: voiceKey === 'month' ? 1 : 0.75 },
     drafting: { authority: 'composition' },
     metrics: {
       thesis: 'program_family_volume_decomposition',
       narrativeAuthority: 'composition',
+      readingLevels: decomp.readingLevels?.levels || null,
+      leadThesis: L1,
       composition: { conclusion: decomp.conclusion, kind: 'monthly_family_decomposition' },
       decomposition: decomp,
       direction: decomp.direction,

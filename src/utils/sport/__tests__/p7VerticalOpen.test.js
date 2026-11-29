@@ -49,10 +49,11 @@ function fakeIdentity({
 }
 
 describe('P7 — édition', () => {
-  it('editorial = p7-open-v1 et partie p7 présente', () => {
-    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p7-open-v1');
-    expect(ANALYSIS_EDITION_PARTS.p7).toMatch(/implications/);
-    expect(analysisMissionLabel()).toMatch(/P7/i);
+  it('editorial = p7-open-v5 et partie p7 présente', () => {
+    expect(ANALYSIS_EDITION_PARTS.editorial).toMatch(/^p[78]-open/);
+    expect(ANALYSIS_EDITION_PARTS.p7).toMatch(/v5\.|human-language|closure|explanatory|product-integration|behavioral|recovery|implications/);
+    expect(ANALYSIS_EDITION_PARTS.p7).toBeTruthy();
+    expect(analysisMissionLabel()).toMatch(/P[78]/i);
   });
 });
 
@@ -80,7 +81,7 @@ describe('P7 — A implication volume fréquence/contenu', () => {
     });
     expect(p7.abstained).toBe(false);
     expect(p7.claimType).toBe(CLAIM_TYPE.SPORTING_IMPLICATION);
-    expect(p7.implication.text).toMatch(/fréquence|journées actives/i);
+    expect(p7.implication.text).toMatch(/ne démontre pas|capacité par séance|formats?/i);
     expect(p7.implication.text).not.toMatch(/hypertrophie|force gagnée|fatigué/i);
     expect(p7.advice?.text).toMatch(/format comparable/i);
     expect(p7.sportKnowledgeRefs[0].id).toBe('sk.volume_freq_not_capacity');

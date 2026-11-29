@@ -38,6 +38,10 @@ import {
   writeEnduranceLocalBackup,
   mergeEnduranceWithoutSilentWipe
 } from '../services/endurance/enduranceWipeGuard';
+import {
+  attachP8MutationsToPayload,
+  emitP8MutationEvent
+} from '../utils/sport/p8ProductBridge';
 import { normalizeExerciseSetLog } from '../utils/exerciseSetLogUtils';
 import { yieldToNextPaint, scheduleTodayCheckIdle } from '../utils/todayCheckMeasure';
 import { withIdbOperationTimeout } from '../utils/sessionSaveTimeout.js';
@@ -743,6 +747,33 @@ export const useWorkoutData = (options = {}) => {
       );
     }
 
+    // P8 — journal / prefs globales hors slice jour : les conserver sur l’agrégat.
+    if (newData?.sportEventJournal || newData?.trainingPrefs) {
+      try {
+        const raw = await getWorkoutRow(effectiveKey);
+        if (raw && typeof raw === 'object') {
+          const flat =
+            raw.data && typeof raw.data === 'object'
+              ? { ...raw.data, id: raw.id || effectiveKey }
+              : { ...raw, id: effectiveKey };
+          const patched = {
+            ...flat,
+            id: effectiveKey,
+            lastSaved: new Date().toISOString()
+          };
+          if (newData.sportEventJournal) {
+            patched.sportEventJournal = newData.sportEventJournal;
+          }
+          if (newData.trainingPrefs) {
+            patched.trainingPrefs = newData.trainingPrefs;
+          }
+          await putWorkoutRow(effectiveKey, patched);
+        }
+      } catch (journalErr) {
+        workoutDataLog.warn('P8 journal/prefs agrégat non fusionnés', journalErr);
+      }
+    }
+
     if (!skipCloud && !ephemeral && !generateTestData && isWorkoutAggregateCloudSyncEnabled()) {
       const { accessToken } = readServerTokens();
       const cloudRow = { ...newData, id: effectiveKey, lastSaved: new Date().toISOString() };
@@ -1363,9 +1394,25 @@ export const useWorkoutData = (options = {}) => {
       reactOnly = false,
       reportOutcome = false
     } = options;
+    const previousForP8 = dataRef.current;
     const resolved = typeof newData === 'function' ? newData(dataRef.current) : newData;
     workoutDataLog.debug('🔄 updateData appelé avec:', resolved);
     let toStore = resolved;
+    // P8 — journal de corrections + mutations (clone) avant persistance.
+    let p8Mutations = [];
+    if (toStore && typeof toStore === 'object' && previousForP8 && !reactOnly) {
+      try {
+        const bridged = attachP8MutationsToPayload(previousForP8, toStore, {
+          source: sessionDay ? `updateData:session:${sessionDay}` : 'updateData'
+        });
+        toStore = bridged.payload;
+        p8Mutations = bridged.mutations || [];
+      } catch (p8Err) {
+        if (process.env.NODE_ENV === 'development') {
+          console.warn('[P8] attach mutations skipped', p8Err);
+        }
+      }
+    }
     if (toStore && typeof toStore === 'object' && !toStore.trainingPrefs?.journeyStartYmd) {
       const derivedStart = deriveJourneyStartYmd(toStore);
       if (derivedStart) {
@@ -1413,6 +1460,15 @@ export const useWorkoutData = (options = {}) => {
     const publishConfirmedSave = async () => {
       lastAutoSaveFingerprintRef.current = workoutDataFingerprint(toStore);
       workoutDataLog.debug('✅ Données sauvegardées avec succès');
+
+      if (p8Mutations.length) {
+        emitP8MutationEvent({
+          mutations: p8Mutations,
+          sessionDay: sessionDay || null,
+          persistedAt: new Date().toISOString(),
+          level: 'product_persistence'
+        });
+      }
 
       if (applyReactAfterPaint) {
         await yieldToNextPaint();
@@ -1645,6 +1701,8 @@ export const useWorkoutData = (options = {}) => {
     }
   }, []);
 
+  const getDataSnapshot = useCallback(() => dataRef.current, []);
+
   return {
     data,
     isDataLoading,
@@ -1654,5 +1712,6 @@ export const useWorkoutData = (options = {}) => {
     saveSessionFeedback,
     cancelPendingAutoSave,
     flushPendingSaveNow,
+    getDataSnapshot,
   };
 };

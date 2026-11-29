@@ -12,10 +12,12 @@ export const ANALYSIS_EDITION_PARTS = Object.freeze({
   program: 'structural-context-v4',
   identity: 'discovery-occurrence-v1',
   scope: 'short-window-anchor-v1',
-  editorial: 'p7-open-v1',
-  /** Ouverture officielle P7 — implications / régularité / projections (base P6 v39). */
-  p7: 'implications-regularity-projection-v1',
-  consolidation: 'narrative-coherence-v3',
+  editorial: 'p8-open-v3',
+  /** P7 clôturée — langage humain · relations orientées · absence ≠ abandon. */
+  p7: 'human-language-closure-v5.2',
+  /** P8 tranche 3 — écouteur Recap · multi-horizons · préparation clôture. */
+  p8: 'recap-listener-closure-prep-v3',
+  consolidation: 'narrative-coherence-v4',
   stimulus: 'challenge-unknown-v1',
   review: 'collective-pass4-v13',
   claim: 'assertion-population-v4',
@@ -50,6 +52,7 @@ export function analysisEditionKey(parts = ANALYSIS_EDITION_PARTS) {
  */
 export function analysisMissionLabel(parts = ANALYSIS_EDITION_PARTS) {
   const ed = String(parts.editorial || '');
+  if (/^p8-open/i.test(ed)) return 'P8 — Recalcul dynamique & dépendances';
   if (/^p7-open/i.test(ed)) return 'P7 — Implications & projections';
   const m = ed.match(/p6-sovereign-v(\d+)/i);
   if (!m) return 'Mission P6';

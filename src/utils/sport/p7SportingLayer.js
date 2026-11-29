@@ -6,6 +6,7 @@
  * Abstention si preuve insuffisante. Aucun objectif inventé.
  */
 
+import DateHelper from '../dateHelper';
 import {
   buildAthleteTrainingIdentity,
   formatRateFr,
@@ -18,6 +19,21 @@ import {
 import { CLAIM_TYPE } from './analyticalClaim';
 import { discovery } from './recapPeriodVoice';
 import { parisTodayYmd } from './recapTemporalContracts';
+import {
+  buildRecoveryContexts,
+  buildRecoveryImplicationFromContexts
+} from './p7RecoveryContext';
+import { buildFamilyFrequencyScenario } from './p7ProgramScenarios';
+import { applyAdviceArbitration } from './p7AdviceArbitration';
+import { buildBehavioralFootprint } from './p7BehavioralFootprint';
+import { interpretBehavioralSituation } from './p7BehavioralReasoning';
+import { summarizeQualificationSet } from './p7EventQualification';
+import { applyP7DiscoveryRelations } from './p7DiscoveryRelations';
+import {
+  assessP7ImplicationAddedValue,
+  runExplanatoryPublicationChecks,
+  formatHabitualFrequencyFr
+} from './p7ExplanatoryPresentation';
 
 const P7_SCHEMA = 'momentum.p7Actionability.v1';
 
@@ -39,7 +55,7 @@ function ruleRef(id) {
   };
 }
 
-function emptyP7({ abstainReason = null } = {}) {
+function emptyP7({ abstainReason = null, abstainClass = null } = {}) {
   return {
     schema: P7_SCHEMA,
     claimType: null,
@@ -48,6 +64,7 @@ function emptyP7({ abstainReason = null } = {}) {
     projection: null,
     abstained: Boolean(abstainReason),
     abstainReason,
+    abstainClass,
     sportKnowledgeRefs: [],
     followUpIndicators: [],
     limits: [],
@@ -83,21 +100,22 @@ export function buildVolumeFreqImplication(discovery) {
     return emptyP7({ abstainReason: 'implication_not_informative' });
   }
 
+  // Valeur ajoutée P7 : limite d’interprétation / orientation, pas la reformulation du mécanisme P6.
   const implication = contrastUpLessContent
     ? {
         text:
-          'La hausse de volume enregistré vient surtout de journées actives supplémentaires, alors que le contenu moyen par journée active diminue. Cela ne démontre pas à lui seul une amélioration de capacité par séance.',
+          'Cette hausse de volume cumulé ne démontre pas à elle seule une amélioration de capacité par séance. Pour trancher, il faudrait comparer des formats, exercices et charges réellement comparables.',
         code: 'volume_rise_driven_by_more_active_days'
       }
     : volUp
       ? {
           text:
-            'L’augmentation du volume s’explique principalement par la fréquence des journées actives, pas par un contenu moyen plus élevé. Pour juger une progression du contenu, il faudra comparer des formats réellement comparables.',
+            'Une hausse de volume portée surtout par la fréquence des journées actives n’équivaut pas à une progression du contenu. Pour juger le contenu, compare des formats réellement comparables.',
           code: 'volume_rise_does_not_prove_session_capacity'
         }
       : {
           text:
-            'La variation de volume est surtout fréquentielle. Une baisse ou une hausse du total n’équivaut pas automatiquement à un changement de capacité physique.',
+            'Une variation de volume surtout fréquentielle n’équivaut pas automatiquement à un changement de capacité physique.',
           code: 'volume_change_frequency_led'
         };
 
@@ -196,14 +214,23 @@ export function assessAdaptiveRegularity(identity, opts = {}) {
 
   // Cas C — routine naturellement variable
   if (highVariability && status !== 'low' && !(canUnusual && z != null && z <= -1.6)) {
+    const habitFr = formatHabitualFrequencyFr(mean, std);
+    const hasObservedTrough = current < mean - Math.max(0.25, std * 0.35);
+    const implication = hasObservedTrough
+      ? {
+          code: 'gap_consistent_with_personal_variability',
+          text: `Tu t’entraînes d’habitude ${habitFr}. Le rythme récent (≈${formatRateFr(current)} séances/semaine) est un peu plus bas, mais reste cohérent avec ta variabilité habituelle — ce n’est pas, à lui seul, une rupture.`
+        }
+      : {
+          code: 'rhythm_within_personal_variability',
+          text: `Tu t’entraînes d’habitude ${habitFr}. Le rythme récent (≈${formatRateFr(current)} séances/semaine) reste dans cette zone variable — rien n’indique ici une rupture de régularité.`
+        };
     return {
       schema: P7_SCHEMA,
       claimType: CLAIM_TYPE.SPORTING_IMPLICATION,
       case: 'C',
-      implication: {
-        code: 'gap_consistent_with_personal_variability',
-        text: `Ta routine historique est déjà variable (≈${formatRateFr(mean)}±${formatRateFr(std)} séances/semaine). Un creux récent peut rester cohérent avec cette variabilité personnelle — ce n’est pas, à lui seul, une rupture.`
-      },
+      subcase: hasObservedTrough ? 'observed_trough_within_variability' : 'no_trough_within_variability',
+      implication,
       advice: null,
       projection: null,
       abstained: false,
@@ -212,10 +239,12 @@ export function assessAdaptiveRegularity(identity, opts = {}) {
       followUpIndicators: ['weekly_rate_vs_personal_band'],
       limits: [
         ...(rule.limitations || []),
-        openEnd ? 'Fenêtre encore ouverte : lecture provisoire.' : null
+        openEnd ? 'Fenêtre encore ouverte : lecture provisoire.' : null,
+        'Détail statistique (moyenne ± écart-type) disponible dans l’inspecteur.'
       ].filter(Boolean),
       layer: 'p7',
-      reference: freq
+      reference: freq,
+      observedTrough: hasObservedTrough
     };
   }
 
@@ -274,7 +303,7 @@ export function assessAdaptiveRegularity(identity, opts = {}) {
       case: 'A',
       implication: {
         code: 'isolated_gap_within_personal_tolerance',
-        text: `Compte tenu de ta référence (≈${formatRateFr(mean)}±${formatRateFr(std)}/sem.), l’écart récent reste dans ta tolérance personnelle. Ce n’est pas présenté comme une rupture durable.`
+        text: `Compte tenu de ta référence (${formatHabitualFrequencyFr(mean, std)}), l’écart récent reste dans ta tolérance personnelle. Ce n’est pas présenté comme une rupture durable.`
       },
       advice: null,
       projection: null,
@@ -379,8 +408,62 @@ export function buildPracticeContinuityProjection(identity, opts = {}) {
 /**
  * Implication légère pour outlier de trajectoire (pas de conseil inventé).
  */
+/**
+ * Direction d’un écart atypique (hausse / baisse / indéterminée) à partir des métriques.
+ * Ne conclut pas à une progression/régression physiologique.
+ */
+export function resolveOutlierDirection(discovery) {
+  const m = discovery?.metrics || {};
+  const composedDir =
+    m.composedEvidence?.volumeDirection?.direction ||
+    m.f4Narration?.volumeDirection ||
+    m.volumeDirection ||
+    null;
+  if (composedDir === 'up' || composedDir === 'down') return composedDir;
+
+  const delta =
+    num(m.delta) ??
+    num(m.netDelta) ??
+    num(m.volumeDelta) ??
+    (num(m.curReps) != null && num(m.prevReps) != null
+      ? num(m.curReps) - num(m.prevReps)
+      : null) ??
+    (num(m.meanPerSession) != null && num(m.prevMeanPerSession) != null
+      ? num(m.meanPerSession) - num(m.prevMeanPerSession)
+      : null);
+
+  // Titre / corps : « ≈30 → ≈41 » ou baisse
+  const text = `${discovery?.title || ''} ${discovery?.body || ''}`;
+  const arrow = text.match(/≈?\s*([\d.,]+)\s*→\s*≈?\s*([\d.,]+)/);
+  if (arrow) {
+    const a = Number(String(arrow[1]).replace(',', '.'));
+    const b = Number(String(arrow[2]).replace(',', '.'));
+    if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(b - a) >= 0.5) {
+      return b > a ? 'up' : 'down';
+    }
+  }
+
+  if (delta != null && Math.abs(delta) >= 0.5) return delta > 0 ? 'up' : 'down';
+  if (/hausse|plus haut|augmente|tiré par une séance h/i.test(text) && !/recul|baisse/i.test(text)) {
+    return 'up';
+  }
+  if (/recul|baisse|plus bas|diminue/i.test(text) && !/hausse|augmente/i.test(text)) {
+    return 'down';
+  }
+  return 'indeterminate';
+}
+
+const OUTLIER_P7_PRIMARY_KINDS = new Set([
+  'disc_comparable',
+  'disc_emergence',
+  'disc_trajectory',
+  'disc_composed_trajectory',
+  'disc_same_format_time_change'
+]);
+
 export function buildOutlierImplication(discovery) {
   const m = discovery?.metrics || {};
+  const kind = String(discovery?.kind || '');
   const story =
     m.composedEvidence?.continuity?.kind ||
     m.trajectoryPrimaryStory ||
@@ -392,21 +475,46 @@ export function buildOutlierImplication(discovery) {
     m.composedEvidence?.continuity?.kind === 'isolated_outlier';
   if (!isOutlier) return null;
 
+  // Ne pas republier la même implication générique sur les cartes structurelles satellites.
+  if (kind && !OUTLIER_P7_PRIMARY_KINDS.has(kind) && kind.startsWith('disc_structural')) {
+    return emptyP7({
+      abstainReason: 'outlier_implication_reserved_to_primary_trajectory',
+      abstainClass: 'not_applicable'
+    });
+  }
+
   const rule = ruleRef('sk.outlier_session_not_trend');
   if (!rule) return emptyP7({ abstainReason: 'rule_unavailable' });
+
+  const direction = resolveOutlierDirection(discovery);
+  const implication =
+    direction === 'up'
+      ? {
+          code: 'await_next_observations_before_uptrend',
+          text:
+            'Une séance atypique à la hausse ne suffit pas à conclure à une progression installée. Les prochaines observations sur le même identifiant de stockage permettront de départager un pic ponctuel d’un nouveau plateau — sans inventer un gain de capacité.'
+        }
+      : direction === 'down'
+        ? {
+            code: 'await_next_observations_before_downtrend',
+            text:
+              'Une séance atypique à la baisse ne suffit pas à conclure à un recul installé. Les prochaines observations sur le même identifiant de stockage permettront de départager un creux ponctuel d’un nouveau plateau — sans inventer fatigue ni blessure.'
+          }
+        : {
+            code: 'await_next_observations_before_trend',
+            text:
+              'Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.'
+          };
 
   return {
     schema: P7_SCHEMA,
     claimType: CLAIM_TYPE.SPORTING_IMPLICATION,
-    implication: {
-      code: 'await_next_observations_before_trend',
-      text:
-        'Une séance atypique ne suffit pas à conclure à un recul installé. Les prochaines observations sur le même identifiant de stockage permettront de départager un écart ponctuel d’un nouveau plateau — sans inventer fatigue ni blessure.'
-    },
+    implication,
     advice: null,
     projection: null,
     abstained: false,
     abstainReason: null,
+    outlierDirection: direction,
     sportKnowledgeRefs: [rule],
     followUpIndicators: ['same_storage_id_next_session_total'],
     limits: rule.limitations,
@@ -465,7 +573,7 @@ function discoveryStub({ kind, title, body, evidence, metrics, nature = 'traject
 }
 
 /**
- * Enrichit les découvertes P6 et ajoute au besoin 1–2 cartes P7 autonomes.
+ * Enrichit les découvertes P6 et ajoute des cartes P7 autonomes (v1 + tranche 2).
  * Ne supprime aucune découverte P6.
  */
 export function applyP7Layer({
@@ -477,7 +585,12 @@ export function applyP7Layer({
   programChanged = false,
   plannedMissEvidence = null,
   horizonDays = 28,
-  voiceKey = 'month'
+  voiceKey = 'month',
+  userObjective = null,
+  plannedFamilyWeekly = null,
+  programHistoricallyReconstructible = false,
+  /** Contexte comportemental v3 (qualification, épisode, signaux). */
+  behavioralContext = null
 } = {}) {
   const identity =
     snapshot && window?.end
@@ -492,8 +605,31 @@ export function applyP7Layer({
     let next = d;
     const vol = buildVolumeFreqImplication(d);
     if (vol && !vol.abstained) {
-      next = attachP7(next, vol);
-      volumeImplicationAttached = true;
+      const valueAdd = assessP7ImplicationAddedValue(d.body, vol.implication?.text);
+      const checks = runExplanatoryPublicationChecks({
+        thesis: d.title,
+        body: d.body,
+        implication: vol.implication,
+        reconciliationOk: true
+      });
+      if (!valueAdd.useful) {
+        next = attachP7(next, {
+          ...vol,
+          abstained: true,
+          abstainReason: valueAdd.reason,
+          implication: null,
+          advice: null,
+          visible: false,
+          explanatoryChecks: checks
+        });
+      } else {
+        next = attachP7(next, {
+          ...vol,
+          addedValue: valueAdd,
+          explanatoryChecks: checks
+        });
+        volumeImplicationAttached = true;
+      }
     } else {
       const out = buildOutlierImplication(d);
       if (out && !out.abstained) {
@@ -507,6 +643,17 @@ export function applyP7Layer({
   }
 
   const extras = [];
+  let regularityAbstention = null;
+  let recoveryAbstention = null;
+  let scenarioAbstention = null;
+  let behavioralAbstention = null;
+  let behavioralPack = null;
+  let footprint = null;
+
+  const bx = behavioralContext && typeof behavioralContext === 'object' ? behavioralContext : {};
+  const qualifiedEvents = Array.isArray(bx.qualifiedEvents) ? bx.qualifiedEvents : [];
+  const qualSummary = qualifiedEvents.length ? summarizeQualificationSet(qualifiedEvents) : null;
+
   // Régularité : utile surtout sur week/month ; abstention si historique insuffisant.
   if (voiceKey === 'week' || voiceKey === 'month' || voiceKey === 'today') {
     const reg = assessAdaptiveRegularity(identity, {
@@ -524,7 +671,9 @@ export function applyP7Layer({
             reg.case === 'B'
               ? 'Régularité : écart inhabituel vs ta routine personnelle'
               : reg.case === 'C'
-                ? 'Régularité : creux cohérent avec ta variabilité'
+                ? reg.observedTrough || reg.subcase === 'observed_trough_within_variability'
+                  ? 'Régularité : un creux encore cohérent avec ta variabilité'
+                  : 'Régularité : ton rythme reste dans ta variabilité habituelle'
                 : reg.case === 'D'
                   ? 'Régularité : lire aussi le changement de programme'
                   : 'Régularité : écart dans ta tolérance personnelle',
@@ -555,14 +704,12 @@ export function applyP7Layer({
         })
       );
     } else if (reg.abstained) {
-      // Carte d’abstention non publiée comme découverte — métrique de pipeline seulement.
-      extras._regularityAbstention = reg;
+      regularityAbstention = reg;
     }
   }
 
   const proj = buildPracticeContinuityProjection(identity, { horizonDays });
   if (!proj.abstained && proj.projection?.uncertaintyStatus === 'deterministic_scenario') {
-    // Éviter de spammer tous les horizons avec la même projection : month prioritaire.
     if (voiceKey === 'month' || voiceKey === 'week') {
       extras.push(
         discoveryStub({
@@ -595,16 +742,259 @@ export function applyP7Layer({
     }
   }
 
+  // Tranche 2-A — recovery_context musculaire
+  let recoveryPack = null;
+  if (snapshot && window?.end && (voiceKey === 'week' || voiceKey === 'month')) {
+    recoveryPack = buildRecoveryContexts({
+      snapshot,
+      window: {
+        start: window.start || DateHelper.addDays(window.end, -89),
+        end: window.end
+      },
+      getExerciseNameById,
+      maxGroups: 4,
+      lookbackDays: 90
+    });
+    const recImpl = buildRecoveryImplicationFromContexts(recoveryPack);
+    if (!recImpl.abstained && recImpl.implication) {
+      extras.push(
+        discoveryStub({
+          kind: 'disc_p7_recovery_context',
+          nature: 'now',
+          family: 'recovery',
+          title:
+            recImpl.recoveryKind === 'closely_reexposed'
+              ? 'Exposition : même groupe réexposé rapidement'
+              : recImpl.recoveryKind === 'return_after_unusual_gap'
+                ? 'Exposition : reprise après un intervalle inhabituel'
+                : 'Exposition musculaire : rythme en évolution',
+          body: [
+            recImpl.implication.text,
+            recImpl.advice?.text || null,
+            (recImpl.limits || []).slice(0, 2).join(' ')
+          ]
+            .filter(Boolean)
+            .join(' '),
+          evidence: recImpl.focus
+            ? `${recImpl.focus.label} · ${recImpl.focus.kind} · écart ${recImpl.focus.recentGapDays ?? '?'} j.`
+            : 'recovery_context',
+          metrics: {
+            p7: { ...recImpl, visible: true },
+            recoveryKind: recImpl.recoveryKind,
+            sportKnowledgeRefs: recImpl.sportKnowledgeRefs,
+            informativeValue: recImpl.recoveryKind === 'closely_reexposed' ? 88 : 82,
+            observedValues: recImpl.focus
+              ? [
+                  { id: 'recentGapDays', value: recImpl.focus.recentGapDays, unit: 'days' },
+                  { id: 'habitGapDays', value: recImpl.focus.habitGapDays, unit: 'days' },
+                  { id: 'exposureCount', value: recImpl.focus.exposureCount, unit: 'count' }
+                ]
+              : []
+          }
+        })
+      );
+    } else {
+      recoveryAbstention = recImpl;
+    }
+  }
+
+  // Tranche 2-B — scénario 1× vs 2× / semaine (enrichi indices comportementaux si fournis)
+  if (snapshot && window?.end && (voiceKey === 'month' || voiceKey === 'week')) {
+    const scen = buildFamilyFrequencyScenario({
+      snapshot,
+      window,
+      getExerciseNameById,
+      horizonWeeks: voiceKey === 'week' ? 4 : 6,
+      plannedFamilyWeekly,
+      programHistoricallyReconstructible,
+      behavioralHints: bx.behavioralHints || null
+    });
+    if (!scen.abstained && scen.projection) {
+      extras.push(
+        discoveryStub({
+          kind: 'disc_p7_program_frequency_scenario',
+          nature: 'trajectory',
+          family: 'projection',
+          title: 'Scénario : 1 vs 2 expositions / semaine (famille musculaire)',
+          body: [
+            scen.implication?.text,
+            (scen.layers?.conditions || []).slice(0, 2).join(' · '),
+            (scen.limits || []).slice(0, 2).join(' ')
+          ]
+            .filter(Boolean)
+            .join(' '),
+          evidence: scen.layers?.observedPractice
+            ? `${scen.layers.observedPractice.label} · ≈${formatRateFr(scen.layers.observedPractice.ratePerWeek)}/sem.`
+            : 'scenario_1_vs_2',
+          metrics: {
+            p7: { ...scen, visible: true },
+            projection: scen.projection,
+            sportKnowledgeRefs: scen.sportKnowledgeRefs,
+            informativeValue: 84,
+            observedValues: [
+              {
+                id: 'observedRate',
+                value: scen.layers?.observedPractice?.ratePerWeek,
+                unit: 'exposures/week'
+              },
+              {
+                id: 'scenario1',
+                value: scen.projection.scenarios?.[0]?.expectedValue,
+                unit: 'occasions'
+              },
+              {
+                id: 'scenario2',
+                value: scen.projection.scenarios?.[1]?.expectedValue,
+                unit: 'occasions'
+              }
+            ]
+          }
+        })
+      );
+    } else {
+      scenarioAbstention = scen;
+    }
+  }
+
+  // Tranche 3 — intelligence comportementale (empreinte + raisonnement multidimensionnel)
+  if (
+    snapshot &&
+    window?.end &&
+    (voiceKey === 'week' || voiceKey === 'month' || voiceKey === 'today')
+  ) {
+    footprint = buildBehavioralFootprint({
+      snapshot,
+      window,
+      getExerciseNameById,
+      identity,
+      confirmedMissEpisodes: bx.confirmedMissEpisodes || null
+    });
+    behavioralPack = interpretBehavioralSituation({
+      footprint,
+      qualifiedEvents,
+      episode: bx.episode || null,
+      justification: bx.justification || null,
+      resumeObserved: Boolean(bx.resumeObserved),
+      loadIntensifiedBefore: Boolean(bx.loadIntensifiedBefore),
+      familySkew: bx.familySkew || null,
+      userObjective,
+      openEnd
+    });
+    // Si aucune preuve d’épisode n’est fournie, ne pas forcer une carte :
+    // l’empreinte reste disponible dans meta pour consommation ultérieure.
+    const hasEpisodeSignal =
+      Boolean(bx.episode) ||
+      Boolean(bx.resumeObserved) ||
+      (qualSummary &&
+        (qualSummary.mayInterpretMissed ||
+          qualSummary.hasPostponedRealized ||
+          qualSummary.hasUnknownCoverage));
+    if (hasEpisodeSignal && behavioralPack && !behavioralPack.abstained && behavioralPack.implication) {
+      extras.push(
+        discoveryStub({
+          kind: 'disc_p7_behavioral_intelligence',
+          nature: 'now',
+          family: 'rythme',
+          title:
+            behavioralPack.pathTag === 'resume_after_interruption'
+              ? 'Comportement : reprise après interruption'
+              : behavioralPack.pathTag === 'fragile_resume_profile'
+                ? 'Comportement : vigilance sur la durée de reprise'
+                : behavioralPack.pathTag === 'postponed_realized'
+                  ? 'Comportement : report réalisé vs absence'
+                  : behavioralPack.pathTag === 'localized_family'
+                    ? 'Comportement : absences localisées sur une famille'
+                    : behavioralPack.pathTag === 'interruption_after_load'
+                      ? 'Comportement : interruption après intensification'
+                      : 'Comportement : lecture multidimensionnelle',
+          body: [
+            behavioralPack.implication.text,
+            behavioralPack.advice?.text || null,
+            (behavioralPack.limits || []).slice(0, 2).join(' ')
+          ]
+            .filter(Boolean)
+            .join(' '),
+          evidence: behavioralPack.pathTag || 'behavioral_v3',
+          metrics: {
+            p7: { ...behavioralPack, visible: true },
+            behavioralPath: behavioralPack.pathTag,
+            dimensions: behavioralPack.dimensions,
+            normalities: behavioralPack.normalities,
+            confrontation: behavioralPack.confrontation,
+            editorialIntents: behavioralPack.editorialIntents,
+            footprintReady: footprint?.ready,
+            sportKnowledgeRefs: behavioralPack.sportKnowledgeRefs,
+            informativeValue: 90,
+            observedValues: [
+              {
+                id: 'missedCount',
+                value: bx.episode?.missedCount ?? qualSummary?.confirmedMisses ?? null,
+                unit: 'sessions'
+              },
+              {
+                id: 'trajectory',
+                value: footprint?.dynamics?.trajectory?.label || null,
+                unit: 'label'
+              }
+            ]
+          }
+        })
+      );
+    } else if (hasEpisodeSignal && behavioralPack?.abstained) {
+      behavioralAbstention = behavioralPack;
+    }
+  }
+
+  const merged = [...enriched, ...extras.filter((x) => x && x.kind)];
+
+  // Tranche 2-C — arbitrage multi-conseils (§11.2), enrichi contextuellement v3
+  const arb = applyAdviceArbitration(merged, {
+    userObjective,
+    voiceKey,
+    resumeObserved: Boolean(bx.resumeObserved),
+    healthConstraint:
+      bx.justification === 'illness' ||
+      bx.justification === 'maladie' ||
+      bx.justification === 'pain' ||
+      bx.justification === 'douleur',
+    loadIntensifiedBefore: Boolean(bx.loadIntensifiedBefore),
+    obsoleteAdviceCodes: Array.isArray(bx.obsoleteAdviceCodes)
+      ? bx.obsoleteAdviceCodes
+      : null
+  });
+
+  // Relations structurées inter-cartes (populations / Δ), avant split discoveries/extras
+  const related = applyP7DiscoveryRelations(arb.discoveries);
+
   return {
-    discoveries: enriched,
-    extras: extras.filter((x) => x && x.kind),
+    discoveries: related.discoveries.slice(0, enriched.length),
+    extras: related.discoveries.slice(enriched.length),
     identity,
+    footprint,
+    behavioral: behavioralPack,
+    recoveryPack,
+    arbitration: arb.arbitration,
+    discoveryRelations: related.relations,
     meta: {
       volumeImplicationAttached,
       outlierAttached,
-      regularityCase: extras.find((e) => e.kind === 'disc_p7_adaptive_regularity')?.metrics?.regularityCase || null,
-      projectionAttached: extras.some((e) => e.kind === 'disc_p7_practice_projection'),
-      regularityAbstention: extras._regularityAbstention || null,
+      regularityCase:
+        related.discoveries.find((e) => e.kind === 'disc_p7_adaptive_regularity')?.metrics
+          ?.regularityCase || null,
+      projectionAttached: related.discoveries.some((e) => e.kind === 'disc_p7_practice_projection'),
+      recoveryAttached: related.discoveries.some((e) => e.kind === 'disc_p7_recovery_context'),
+      programScenarioAttached: related.discoveries.some(
+        (e) => e.kind === 'disc_p7_program_frequency_scenario'
+      ),
+      behavioralAttached: related.discoveries.some(
+        (e) => e.kind === 'disc_p7_behavioral_intelligence'
+      ),
+      interCardRelations: related.relations.length,
+      regularityAbstention,
+      recoveryAbstention,
+      scenarioAbstention,
+      behavioralAbstention,
+      arbitrationAbstained: Boolean(arb.arbitration?.abstained),
       asOf: window?.end || null
     }
   };
@@ -620,16 +1010,20 @@ export function buildP7ActionabilityFromDiscoveries(discoveries = []) {
   const advice = [];
   const followUps = [];
   const contraindications = [];
+  let arbitration = null;
 
   for (const d of discoveries || []) {
     const p7 = d?.metrics?.p7;
+    if (d?.metrics?.p7Arbitration && !arbitration) {
+      arbitration = d.metrics.p7Arbitration;
+    }
     if (!p7) continue;
     (p7.sportKnowledgeRefs || []).forEach((r) => {
       if (r?.id && !refs.some((x) => x.id === r.id)) refs.push(r);
     });
     if (p7.implication) implications.push(p7.implication);
     if (p7.projection) projections.push(p7.projection);
-    if (p7.advice) advice.push(p7.advice);
+    if (p7.advice && p7.advicePublished !== false) advice.push(p7.advice);
     (p7.followUpIndicators || []).forEach((f) => {
       if (!followUps.includes(f)) followUps.push(f);
     });
@@ -640,15 +1034,26 @@ export function buildP7ActionabilityFromDiscoveries(discoveries = []) {
     });
   }
 
+  if (arbitration?.published?.length) {
+    arbitration.published.forEach((a) => {
+      if (a?.text && !advice.some((x) => x.text === a.text)) {
+        advice.push({ type: a.type, text: a.text, conditions: a.conditions || [] });
+      }
+    });
+  }
+
   return {
     schema: 'momentum.p7ActionabilityPrep.v1',
     descriptiveConsequences: implications,
     conditionalConsequences: projections,
-    continuityHypotheses: projections.filter((p) => p?.id === 'proj.practice_continuity'),
+    continuityHypotheses: projections.filter(
+      (p) => p?.id === 'proj.practice_continuity' || p?.id === 'proj.family_frequency_1_vs_2'
+    ),
     interventionOptions: advice,
     followUpIndicators: followUps,
     contraindications,
     sportKnowledgeRefs: refs,
+    arbitration: arbitration || null,
     limit:
       'P7 autorise implications et scénarios conditionnels traçables. Interdit : gains corporels chiffrés, blessure, fatigue diagnostiquée, motivation inventée.'
   };

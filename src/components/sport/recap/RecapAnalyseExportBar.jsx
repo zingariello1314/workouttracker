@@ -75,6 +75,17 @@ export default function RecapAnalyseExportBar({
         setNotice(`Export 8 périodes incomplet. ${missing || 'période manquante'}.`);
         return;
       }
+      if (result?.schema === 'momentum.p7EightPeriodDossier.v1') {
+        const file = result?.download?.filename || '';
+        const s = result?.summary || {};
+        const gate = result?.passGate?.status || '';
+        setNotice(
+          `Dossier P7 · ${s.totalP7Outputs ?? 0} sorties · abstentions ${s.abstained ?? 0}${
+            file ? ` · ${file}` : ''
+          }${gate ? ` · ${gate}` : ''}. Mémoire non mutée.`
+        );
+        return;
+      }
       if (result?.schema === 'momentum.domEightPeriodVerify.v1') {
         const s = result.summary || {};
         const file = result?.download?.filename || result?.filename || '';
@@ -185,6 +196,22 @@ export default function RecapAnalyseExportBar({
               }
             >
               Exporter le JSON analytique complet
+            </button>
+            <button
+              type="button"
+              className="rounded-md border border-amber-500/50 px-2 py-1 text-[11px] font-medium text-amber-50 hover:bg-amber-950/50 disabled:opacity-40"
+              disabled={busy}
+              title="JSON compact P7 (8 horizons) — raisonnement, abstentions, mémoire, objectif — distinct du dossier analytique 141 Mo"
+              onClick={() =>
+                run(
+                  'momentumExportP7Dossier',
+                  {},
+                  'Préparation du dossier P7 (8 périodes)…'
+                )
+              }
+              data-p7-export="eight-period-dossier"
+            >
+              Exporter le dossier P7 (8 périodes)
             </button>
             <button
               type="button"

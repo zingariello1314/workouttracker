@@ -1,0 +1,170 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\zinga\\Desktop\\momentum\\playwright.p8.config.js",
+    "rootDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "diagnostics/p8-recette-playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/zinga/Desktop/momentum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "p8-recette-produit-isolated.spec.js"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host 127.0.0.1 --port 3012 --strictPort",
+      "port": 3012,
+      "timeout": 120000,
+      "reuseExistingServer": false,
+      "env": {
+        "NODE_ENV": "test",
+        "VITE_AUTH_MODE": "local"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "p8-recette-produit-isolated.spec.js",
+      "file": "p8-recette-produit-isolated.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "P8 recette produit isolée",
+          "file": "p8-recette-produit-isolated.spec.js",
+          "line": 187,
+          "column": 6,
+          "specs": [
+            {
+              "title": "parcours A–D + horizons + concurrence + perf navigateur",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 177820,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur loadQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadQuestsFromIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:68:28)\n    at loadData (http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:400:37)\n"
+                        },
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur loadUserData: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadUserDataFromIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:204:28)\n    at loadData (http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:401:35)\n"
+                        },
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur loadValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadValidationsFromIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:136:28)\n    at loadData (http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:402:42)\n"
+                        },
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur loadDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadDailyPerformancesFromIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:257:28)\n    at loadData (http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:403:36)\n"
+                        },
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur saveQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveQuestsToIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:95:28)\n    at http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:633:19\n"
+                        },
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur saveValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveValidationsToIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:163:28)\n    at http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:670:19\n"
+                        },
+                        {
+                          "text": "[browser] [quietQuestIndexedDB] Erreur saveDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveDailyPerformancesToIndexedDB (http://127.0.0.1:3012/src/utils/quietQuestIndexedDB.js:289:28)\n    at http://127.0.0.1:3012/src/hooks/useQuietQuestEngine.js:707:19\n"
+                        },
+                        {
+                          "text": "[browser] [apprentissageExportImport] Erreur préparation export: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:99:10)\n    at prepareApprentissageExportData (http://127.0.0.1:3012/src/utils/apprentissageExportImport.js:104:27)\n    at async loadApprentissageStats (http://127.0.0.1:3012/src/components/tabs/SettingsTab/hooks/useSettingsStats.js:127:28)\n"
+                        },
+                        {
+                          "text": "[browser] [SettingsTab] Erreur chargement stats Apprentissage: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:99:10)\n    at prepareApprentissageExportData (http://127.0.0.1:3012/src/utils/apprentissageExportImport.js:104:27)\n    at async loadApprentissageStats (http://127.0.0.1:3012/src/components/tabs/SettingsTab/hooks/useSettingsStats.js:127:28)\n"
+                        },
+                        {
+                          "text": "[browser] [apprentissageExportImport] Erreur préparation export: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:142:28\n    at new Promise (<anonymous>)\n    at loadSessionsHistoryFromIndexedDB (http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:141:10)\n    at prepareApprentissageExportData (http://127.0.0.1:3012/src/utils/apprentissageExportImport.js:105:32)\n    at async loadApprentissageStats (http://127.0.0.1:3012/src/components/tabs/SettingsTab/hooks/useSettingsStats.js:127:28)\n"
+                        },
+                        {
+                          "text": "[browser] [SettingsTab] Erreur chargement stats Apprentissage: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:142:28\n    at new Promise (<anonymous>)\n    at loadSessionsHistoryFromIndexedDB (http://127.0.0.1:3012/src/utils/apprentissageIndexedDB.js:141:10)\n    at prepareApprentissageExportData (http://127.0.0.1:3012/src/utils/apprentissageExportImport.js:105:32)\n    at async loadApprentissageStats (http://127.0.0.1:3012/src/components/tabs/SettingsTab/hooks/useSettingsStats.js:127:28)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T00:40:58.854Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "p8-recette-closure.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJwcm9maWxlIjogInBsYXl3cmlnaHQtaXNvbGF0ZWQiLAogICJwZXJzb25hbENocm9tZSI6IGZhbHNlLAogICJzdGFydGVkQXQiOiAiMjAyNi0xMS0yOVQwMDo0MDo1OS4xNDFaIiwKICAicGFyY291cnMiOiB7CiAgICAiQSI6IHsKICAgICAgInByZXZSZXBzIjogMzAsCiAgICAgICJhZnRlclJlcHMiOiAzNiwKICAgICAgInNhdmVNcyI6IDY1LAogICAgICAibXV0YXRpb25LaW5kcyI6IFsKICAgICAgICAiaGlzdG9yaWNhbF9zZXNzaW9uX2NvcnJlY3Rpb24iCiAgICAgIF0sCiAgICAgICJub3RTcG9ydEV2b2x1dGlvbiI6IHRydWUsCiAgICAgICJqb3VybmFsTGFzdCI6IHsKICAgICAgICAiZXZlbnRUaW1lIjogIjIwMjYtMTAtMjAiLAogICAgICAgICJrbm93bkF0IjogIjIwMjYtMTEtMjlUMDA6NDM6MDIuNDgyWiIsCiAgICAgICAgImJlZm9yZVZhbHVlIjogMzAsCiAgICAgICAgImFmdGVyVmFsdWUiOiAzNgogICAgICB9LAogICAgICAiaW52YWxpZGF0ZUV2ZW50cyI6IDEsCiAgICAgICJwZXJpb2RzIjogWwogICAgICAgICIzMGQiLAogICAgICAgICIzbSIsCiAgICAgICAgIjZtIiwKICAgICAgICAiMXkiLAogICAgICAgICIyeSIsCiAgICAgICAgImFsbCIKICAgICAgXSwKICAgICAgInNraXBwZWQiOiBbCiAgICAgICAgInRvZGF5IiwKICAgICAgICAiN2QiCiAgICAgIF0sCiAgICAgICJ3YWxsTXMiOiA1OTkKICAgIH0sCiAgICAiQiI6IHsKICAgICAgImtpbmRzIjogWwogICAgICAgICJuZXdfc2Vzc2lvbiIKICAgICAgXSwKICAgICAgImlzQ29ycmVjdGlvbiI6IGZhbHNlLAogICAgICAiYWZ0ZXJSZXBzIjogNDAKICAgIH0sCiAgICAiQyI6IHsKICAgICAgImtpbmRzIjogWwogICAgICAgICJkZWxldGVfb3JfY2FuY2VsIgogICAgICBdLAogICAgICAia2V5R29uZSI6IHRydWUKICAgIH0sCiAgICAiRCI6IHsKICAgICAgInZpYSI6ICJzZXR0aW5ncy1zZWxlY3QiLAogICAgICAib2JqZWN0aXZlVmFsdWUiOiAiaHlwZXJ0cm9waHkiLAogICAgICAiYXBwbGllZEF0IjogIjIwMjYtMTEtMjkiLAogICAgICAia2luZHMiOiBbCiAgICAgICAgIm9iamVjdGl2ZV9jaGFuZ2UiCiAgICAgIF0sCiAgICAgICJmYWN0c1ByZXNlcnZlZCI6IHRydWUKICAgIH0KICB9LAogICJob3Jpem9ucyI6IHsKICAgICJvayI6IHRydWUsCiAgICAiZXF1aXZhbGVudCI6IHRydWUsCiAgICAiY2FsY0xldmVsIjogMSwKICAgICJwZXJpb2RzSW52YWxpZGF0ZWQiOiBbCiAgICAgICIzMGQiLAogICAgICAiM20iLAogICAgICAiNm0iLAogICAgICAiMXkiLAogICAgICAiMnkiLAogICAgICAiYWxsIgogICAgXSwKICAgICJwZXJpb2RzUHJlc2VydmVkIjogWwogICAgICAidG9kYXkiLAogICAgICAiN2QiCiAgICBdLAogICAgImRpdmVyZ2VuY2VzIjogW10sCiAgICAicHJlc2VydmF0aW9uT21pc3Npb25zIjogW10sCiAgICAicGVyZm9ybWFuY2UiOiB7CiAgICAgICJpbmNyZW1lbnRhbE1zIjogMTQ4OCwKICAgICAgImZ1bGxNcyI6IDE2NDMuOSwKICAgICAgIndhbGxJbmNyZW1lbnRhbFBhdGhNcyI6IDM0NjcuNCwKICAgICAgIndhbGxGdWxsT25seU1zIjogMTY0NC4xLAogICAgICAicGVyaW9kc0ludmFsaWRhdGVkIjogNiwKICAgICAgInBlcmlvZHNQcmVzZXJ2ZWQiOiAyLAogICAgICAibm90ZSI6ICJDaGVtaW4gUDggKGhvcml6b25zIHRvdWNow6lzKSDiiaQgc29tbWUgZnJvaWRlIG1lc3Vyw6llIHN1ciBjZXR0ZSBmaXh0dXJlLiIKICAgIH0KICB9LAogICJjb25jdXJyZW5jeSI6IHsKICAgICJvayI6IHRydWUsCiAgICAicmVqZWN0QSI6IHsKICAgICAgImFjY2VwdCI6IGZhbHNlLAogICAgICAicmVhc29uIjogImdlbmVyYXRpb25fc3VwZXJzZWRlZCIsCiAgICAgICJkZXRhaWwiOiAiYXR0ZW5kdSAyLCByZcOndSAxIiwKICAgICAgInB1Ymxpc2giOiBmYWxzZSwKICAgICAgIndyaXRlTWVtb3J5IjogZmFsc2UsCiAgICAgICJzY2hlbWEiOiAibW9tZW50dW0ucDhDb25jdXJyZW5jeUdhdGUudjEiCiAgICB9LAogICAgImZpbmFsUmVwcyI6IDMyCiAgfSwKICAicGVyZm9ybWFuY2UiOiB7CiAgICAidGltZVRvQXV0aGVudGljYXRlZFJlY2lwZU1zIjogMTE1MjQ3LAogICAgInNlZWRTYXZlTXMiOiAzNDQ4LAogICAgImJyb3dzZXIiOiB7CiAgICAgICJsb25nVGFza3MiOiBbCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogMzk0LAogICAgICAgICAgInN0YXJ0IjogMzMzMTMKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDM5NCwKICAgICAgICAgICJzdGFydCI6IDMzNzE0CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiZHVyYXRpb24iOiA2MzAsCiAgICAgICAgICAic3RhcnQiOiAzNDExNQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogMTM2LAogICAgICAgICAgInN0YXJ0IjogMzQ3NDYKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDQzNCwKICAgICAgICAgICJzdGFydCI6IDM0ODgzCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiZHVyYXRpb24iOiAzOTEsCiAgICAgICAgICAic3RhcnQiOiAzNTM0MwogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogNDE5LAogICAgICAgICAgInN0YXJ0IjogMzU3NDcKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDQwMiwKICAgICAgICAgICJzdGFydCI6IDM2MTc0CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiZHVyYXRpb24iOiA0NDksCiAgICAgICAgICAic3RhcnQiOiAzNjU4MgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogNDUxLAogICAgICAgICAgInN0YXJ0IjogMzcwMzQKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDg2MSwKICAgICAgICAgICJzdGFydCI6IDM3NDg3CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiZHVyYXRpb24iOiAzOTgsCiAgICAgICAgICAic3RhcnQiOiAzODM0OAogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogMzgzLAogICAgICAgICAgInN0YXJ0IjogMzg3OTYKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDU5MiwKICAgICAgICAgICJzdGFydCI6IDM5MTgyCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiZHVyYXRpb24iOiA0MjQsCiAgICAgICAgICAic3RhcnQiOiAzOTc3NQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogNDA3LAogICAgICAgICAgInN0YXJ0IjogNDAzMDAKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDYyNiwKICAgICAgICAgICJzdGFydCI6IDQwNzM5CiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiZHVyYXRpb24iOiA0NDEsCiAgICAgICAgICAic3RhcnQiOiA0MTM4NgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImR1cmF0aW9uIjogNDE3LAogICAgICAgICAgInN0YXJ0IjogNDE4NTgKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJkdXJhdGlvbiI6IDQyMCwKICAgICAgICAgICJzdGFydCI6IDQyMzE0CiAgICAgICAgfQogICAgICBdLAogICAgICAibG9uZ1Rhc2tDb3VudCI6IDg3LAogICAgICAibWVtb3J5IjogewogICAgICAgICJ1c2VkSlNIZWFwTUIiOiAyNzMsCiAgICAgICAgInRvdGFsSlNIZWFwTUIiOiAzMDcKICAgICAgfSwKICAgICAgIm5vdGUiOiAiUGxheXdyaWdodCBpc29sw6kg4oCUIHBhcyBWaXRlc3QsIHBhcyBDaHJvbWUgcGVyc29ubmVsIgogICAgfQogIH0sCiAgInVpT2JzZXJ2YXRpb24iOiB7CiAgICAicmVjYXBUYWIiOiB0cnVlLAogICAgInNldHRpbmdzT2JqZWN0aXZlQXR0ZW1wdGVkIjogdHJ1ZSwKICAgICJtdXRhdGlvbnNWaWFVcGRhdGVEYXRhIjogdHJ1ZSwKICAgICJwZXJzb25hbERhdGFUb3VjaGVkIjogZmFsc2UKICB9LAogICJ1c2VySWQiOiAiM2JkYWE4NmUtNjBkNC00MDYzLThkZDMtZTM5MzcxMmFkZjRjIiwKICAidXNlcm5hbWUiOiAicDhyZWNldHRlX214MTQ1YWt5IiwKICAiYXV0aFZpYSI6ICJhdXRoLmxvZ2luIiwKICAiYWZ0ZXJSZWxvYWQiOiB7CiAgICAiY29ycmVjdGlvbiI6IDM2LAogICAgIm5ld1Nlc3Npb24iOiA0MCwKICAgICJkZWxldGVkR29uZSI6IHRydWUsCiAgICAib2JqZWN0aXZlIjogImh5cGVydHJvcGh5IiwKICAgICJqb3VybmFsTGVuIjogMAogIH0sCiAgImFmdGVyUmVsb2FkSm91cm5hbER1cmFibGUiOiBmYWxzZSwKICAiZmluaXNoZWRBdCI6ICIyMDI2LTExLTI5VDAwOjQzOjU0LjM0N1oiCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "95b1304619c6d2ed48d3-9d81ce807c792a938461",
+              "file": "p8-recette-produit-isolated.spec.js",
+              "line": 188,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T00:40:56.096Z",
+    "duration": 181785.952,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

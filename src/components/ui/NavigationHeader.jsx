@@ -23,6 +23,7 @@ const TAB_ARIA = {
   books: 'Navigate to Books section',
   code: 'Navigate to Code section',
   finance: 'Navigate to Finance section',
+  intelligence: 'Navigate to Momentum Intelligence',
   settings: 'Navigate to Settings'
 };
 
@@ -79,6 +80,7 @@ const NavigationHeader = ({ activeTabOverride = null, previewConfig = null } = {
       books: t('nav.books'),
       code: t('nav.code'),
       finance: t('nav.finance'),
+      intelligence: t('nav.intelligence'),
       settings: t('nav.settings')
     };
     return map[id] || HOME_NAV_TAB_LABELS[id] || id;
@@ -126,6 +128,7 @@ const NavigationHeader = ({ activeTabOverride = null, previewConfig = null } = {
     'books',
     'code',
     'finance',
+    'intelligence',
     'settings'
   ];
 

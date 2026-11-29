@@ -69,6 +69,12 @@ import { isAdminUser } from '../../utils/accessControl';
 /** Sections paramètres : ancres + texte indexé pour la recherche (synonymes / termes courants) */
 const SETTINGS_SECTIONS = [
   { id: 'settings-quiz', label: 'Quiz', searchText: 'quiz onboarding questionnaire bilan profil personnalisation reprendre générer entraînement nutrition' },
+  {
+    id: 'settings-objectif-analyses',
+    label: 'Objectif sportif (Analyses)',
+    searchText:
+      'objectif sportif analyses hypertrophie force endurance régularité équilibre p7 implication trainingPrefs sportObjective recap musculaire'
+  },
   { id: 'settings-profil', label: 'Profil', searchText: 'profil avatar email vérification code mot de passe compte utilisateur migration données anonyme invité photo nom utilisateur' },
   { id: 'settings-github', label: 'GitHub', searchText: 'github code contributions calendrier oauth jeton pat développeur intégration module dashboard momentum' },
   { id: 'settings-spotify', label: 'Spotify', searchText: 'spotify musique premium oauth lecture player sidebar son en cours piste album api' },
@@ -119,6 +125,7 @@ const SettingsTab = () => {
     setActiveTab,
     setSwapRestConfirmEnabled,
     setSessionFeedbackAutoOpenEnabled,
+    setSportObjectivePrefs,
     programs,
     activeProgram,
     programHistory,
@@ -234,6 +241,9 @@ const SettingsTab = () => {
   const [showHomePageSettings, setShowHomePageSettings] = useState(false);
   const swapRestConfirmEnabled = data?.trainingPrefs?.swapRestConfirmEnabled !== false;
   const sessionFeedbackAutoOpenEnabled = data?.trainingPrefs?.sessionFeedbackAutoOpen !== false;
+  const sportObjectivePrefs = data?.trainingPrefs?.sportObjective || null;
+  const useQuizGoalAsSportObjective =
+    data?.trainingPrefs?.useQuizGoalAsSportObjective === true;
 
   // Hooks personnalisés
   const stats = useSettingsStats();
@@ -507,6 +517,70 @@ const SettingsTab = () => {
         {isSectionVisible('settings-quiz') && (
         <div id="settings-quiz" className="scroll-mt-28">
           <ProfileQuizSettings currentUser={currentUser} setActiveTab={setActiveTab} />
+        </div>
+        )}
+        {isSectionVisible('settings-objectif-analyses') && (
+        <div id="settings-objectif-analyses" className="scroll-mt-4">
+          <Card variant="settings" data-p7-sport-objective="true">
+            <CardHeader variant="settings">
+              <CardTitle tone="settings" className="flex items-center normal-case tracking-normal">
+                Objectif sportif (Analyses)
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-red-100/80 mb-3">
+                Objectif volontaire pour contextualiser certaines implications P7 dans
+                Récap musculaire → Analyse. Laisser « Inconnu » est valide. Momentum ne
+                déduit jamais un objectif à partir du programme ou du physique.
+              </p>
+              <label className="mb-2 block text-xs text-red-100/70" htmlFor="p7-sport-objective">
+                Objectif enregistré
+              </label>
+              <select
+                id="p7-sport-objective"
+                className="mb-3 w-full rounded-md border border-red-900/40 bg-black/40 px-3 py-2 text-sm text-red-50"
+                value={
+                  sportObjectivePrefs?.disabled
+                    ? ''
+                    : sportObjectivePrefs?.value || ''
+                }
+                onChange={async (e) => {
+                  const v = e.target.value;
+                  if (!v) {
+                    await setSportObjectivePrefs({ clear: true });
+                  } else {
+                    await setSportObjectivePrefs({ value: v, clear: false });
+                  }
+                }}
+              >
+                <option value="">Inconnu (aucune conclusion stratégique forcée)</option>
+                <option value="hypertrophy">Hypertrophie / développement musculaire</option>
+                <option value="strength">Force</option>
+                <option value="endurance">Endurance</option>
+                <option value="regularity">Régularité / maintien d’habitude</option>
+                <option value="balanced">Équilibre général</option>
+                <option value="other">Autre</option>
+              </select>
+              <button
+                type="button"
+                onClick={async () => {
+                  await setSportObjectivePrefs({
+                    useQuizGoal: !useQuizGoalAsSportObjective
+                  });
+                }}
+                className={`${useQuizGoalAsSportObjective ? settingsUi.btnPrimary : settingsUi.btnSecondary} w-full`}
+              >
+                {useQuizGoalAsSportObjective
+                  ? 'Réutiliser l’objectif du questionnaire : oui'
+                  : 'Réutiliser l’objectif du questionnaire : non'}
+              </button>
+              {sportObjectivePrefs?.appliedAt ? (
+                <p className="mt-2 text-[11px] text-red-100/50">
+                  Révision : {sportObjectivePrefs.appliedAt}
+                </p>
+              ) : null}
+            </CardContent>
+          </Card>
         </div>
         )}
         {isSectionVisible('settings-profil') && (
@@ -882,6 +956,7 @@ const SettingsTab = () => {
               </button>
             </CardContent>
           </Card>
+
         </div>
         )}
 

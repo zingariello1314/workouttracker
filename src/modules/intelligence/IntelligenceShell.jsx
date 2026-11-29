@@ -1,0 +1,155 @@
+import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { MI_SPACES } from './miTheme';
+import {
+  readMiUiPreferences,
+  writeMiUiPreferences,
+  MI_UI_PREFS_EVENT,
+} from './preferences/miUiPreferences';
+import { useNavigationCache } from '../../hooks/useNavigationCache';
+import './mi.css';
+
+const AccueilSpace = lazy(() => import('./spaces/AccueilSpace'));
+const DashboardSpace = lazy(() => import('./spaces/DashboardSpace'));
+const WorkspaceSpace = lazy(() => import('./spaces/WorkspaceSpace'));
+const ActivitySpace = lazy(() => import('./spaces/ActivitySpace'));
+const MemorySpace = lazy(() => import('./spaces/MemorySpace'));
+const LabSpace = lazy(() => import('./spaces/LabSpace'));
+const SystemSpace = lazy(() => import('./spaces/SystemSpace'));
+
+const SPACE_IDS = new Set(MI_SPACES.map((s) => s.id));
+
+function SpaceFallback() {
+  return (
+    <p className="mi-empty-quiet" role="status">
+      Chargement de l’espace…
+    </p>
+  );
+}
+
+/**
+ * Shell graphique Momentum Intelligence (post-TRINITY).
+ * Sous-navigation native dans l’espace contenu — pas de second shell applicatif.
+ */
+export default function IntelligenceShell({ userId = null, onReplayIntro }) {
+  const [activeSpace, setActiveSpace] = useNavigationCache(
+    'intelligence.activeSpace',
+    'accueil',
+    { enableCache: true, maxRetries: 2 }
+  );
+
+  const [uiPrefs, setUiPrefs] = useState(() => readMiUiPreferences(userId));
+  const [workspaceSeed, setWorkspaceSeed] = useState({ text: '', key: 0 });
+
+  useEffect(() => {
+    setUiPrefs(readMiUiPreferences(userId));
+  }, [userId]);
+
+  useEffect(() => {
+    const onUpd = (e) => {
+      const detail = e.detail;
+      const eventUser = detail?.userId;
+      const myScope = userId ?? null;
+      if (
+        eventUser != null &&
+        String(eventUser) !== String(myScope) &&
+        String(eventUser) !== 'anonymous'
+      ) {
+        return;
+      }
+      setUiPrefs(detail?.prefs || readMiUiPreferences(userId));
+    };
+    window.addEventListener(MI_UI_PREFS_EVENT, onUpd);
+    return () => window.removeEventListener(MI_UI_PREFS_EVENT, onUpd);
+  }, [userId]);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('tab-change', {
+        detail: { tab: activeSpace, isSubTab: true, module: 'intelligence' },
+      })
+    );
+  }, [activeSpace]);
+
+  const goSpace = useCallback(
+    (id) => {
+      if (!SPACE_IDS.has(id)) return;
+      setActiveSpace(id);
+    },
+    [setActiveSpace]
+  );
+
+  const onUiPrefsChange = useCallback(
+    (patch) => {
+      setUiPrefs(writeMiUiPreferences(patch, userId));
+    },
+    [userId]
+  );
+
+  const openWorkspace = useCallback(
+    (text = '') => {
+      const trimmed = typeof text === 'string' ? text.trim() : '';
+      if (trimmed) {
+        setWorkspaceSeed({ text: trimmed, key: Date.now() });
+      }
+      goSpace('workspace');
+    },
+    [goSpace]
+  );
+
+  const openDashboard = useCallback(() => goSpace('dashboard'), [goSpace]);
+
+  const space = SPACE_IDS.has(activeSpace) ? activeSpace : 'accueil';
+
+  return (
+    <div className="mi-shell" data-mi-space={space}>
+      <nav className="mi-subnav" aria-label="Espaces Momentum Intelligence">
+        {MI_SPACES.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-current={space === s.id ? 'page' : undefined}
+            onClick={() => goSpace(s.id)}
+          >
+            {s.label}
+            <span className="mi-subnav-hint">{s.hint}</span>
+          </button>
+        ))}
+      </nav>
+
+      <Suspense fallback={<SpaceFallback />}>
+        {space === 'accueil' && (
+          <AccueilSpace
+            onOpenWorkspace={openWorkspace}
+            onOpenDashboard={openDashboard}
+            assistantStatus="pending"
+          />
+        )}
+        {space === 'dashboard' && (
+          <DashboardSpace drafts={uiPrefs.drafts || []} onOpenWorkspace={openWorkspace} />
+        )}
+        {space === 'workspace' && (
+          <WorkspaceSpace
+            uiPrefs={uiPrefs}
+            onUiPrefsChange={onUiPrefsChange}
+            seedText={workspaceSeed.text}
+            seedKey={workspaceSeed.key}
+            openDraftId={uiPrefs.activeDraftId}
+          />
+        )}
+        {space === 'activity' && <ActivitySpace />}
+        {space === 'memory' && (
+          <MemorySpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />
+        )}
+        {space === 'lab' && <LabSpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />}
+        {space === 'system' && (
+          <SystemSpace
+            userId={userId}
+            uiPrefs={uiPrefs}
+            onUiPrefsChange={onUiPrefsChange}
+            onReplayIntro={onReplayIntro}
+          />
+        )}
+      </Suspense>
+    </div>
+  );
+}

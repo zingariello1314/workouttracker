@@ -137,15 +137,16 @@ export const AuthProvider = ({ children }) => {
   );
 
   const handleLogin = useCallback(
-    async ({ username, password, remember }) => {
+    async ({ username, password, remember, rememberMe }) => {
       setError(null);
-      const result = await login({ username, password, rememberMe: remember });
+      const rememberFlag = rememberMe ?? remember;
+      const result = await login({ username, password, rememberMe: rememberFlag });
       if (!result.success) {
         setError(result.error || 'LOGIN_FAILED');
         return result;
       }
       setCurrentUser(result.user);
-      setRememberMe(!!remember);
+      setRememberMe(!!rememberFlag);
       return result;
     },
     [login],
@@ -250,6 +251,21 @@ export const AuthProvider = ({ children }) => {
       handleRollbackAnonymousMigration,
     ],
   );
+
+  // Pont recette P8 — login/register sans dépendre du restore rememberMe.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.__P8_RECIPE_ENABLE__) return undefined;
+    window.__P8_AUTH__ = {
+      loading,
+      isAuthenticated: !!currentUser,
+      userId: currentUser?.id || null,
+      login: handleLogin,
+      register: handleRegister
+    };
+    return () => {
+      if (window.__P8_AUTH__) delete window.__P8_AUTH__;
+    };
+  }, [loading, currentUser, handleLogin, handleRegister]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

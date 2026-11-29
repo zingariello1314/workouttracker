@@ -1,0 +1,321 @@
+/* TRINITY tutorial — isolé, scoped sous .trinity-immersive */
+
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/trinity-assets/share-tech-mono.woff2') format('woff2');
+}
+
+.trinity-immersive {
+  --trinity-green: #00ff00;
+  --trinity-green-short: #0f0;
+  --trinity-bg: #000;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: var(--trinity-bg);
+  color: var(--trinity-green-short);
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.trinity-immersive * {
+  box-sizing: border-box;
+}
+
+.trinity-immersive .trinity-stage {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: auto;
+}
+
+.trinity-skip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  color: var(--trinity-green-short);
+  background: transparent;
+  border: 1px solid #0f03;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.trinity-skip:hover,
+.trinity-skip:focus-visible {
+  opacity: 1;
+  border-color: var(--trinity-green-short);
+  outline: none;
+}
+
+.trinity-asset-banner {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  font-size: 10px;
+  opacity: 0.45;
+  max-width: 60%;
+}
+
+.trinity-auto-hint {
+  margin-top: 1rem;
+  font-size: 11px;
+  opacity: 0.45;
+  text-align: center;
+}
+
+/* —— Welcome —— */
+.trinity-immersive .loading-container {
+  text-align: center;
+  margin-top: 50vh;
+  transform: translateY(-50%);
+}
+
+.trinity-immersive .loading-container .cover-icon {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  object-fit: cover;
+  display: block;
+}
+
+.trinity-immersive .loading-container .loading-title {
+  color: var(--trinity-green-short);
+  font-size: 17px;
+  text-decoration: none;
+  margin: 0;
+}
+
+.trinity-immersive .loading-container .btn-exec {
+  color: var(--trinity-green-short);
+  cursor: pointer;
+  background-color: #000;
+  border: 1px solid var(--trinity-green-short);
+  border-radius: 5px;
+  margin-top: 10%;
+  padding: 7px 15px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+}
+
+.trinity-immersive .loading-container .btn-exec:hover {
+  color: #000;
+  background-color: var(--trinity-green-short);
+}
+
+.trinity-immersive .loading-container .loading-text {
+  margin-top: 2rem;
+  font-size: 15px;
+}
+
+/* —— Login / code —— */
+.trinity-immersive .login-container {
+  padding: 20px;
+  text-align: center;
+  min-height: 100%;
+}
+
+.trinity-immersive .login-container .trinity-icon {
+  width: min(335px, 90vw);
+  height: auto;
+  max-height: 60px;
+  margin: 0 auto 5%;
+  object-fit: contain;
+  display: block;
+}
+
+.trinity-immersive .login-title {
+  margin: 10% 0 5%;
+  font-size: 15px;
+}
+
+.trinity-immersive .login-desc {
+  margin: 10% 0 7%;
+  font-size: 13px;
+}
+
+.trinity-immersive .login-desc,
+.trinity-immersive .login-title {
+  margin: 5% 0 !important;
+}
+
+/* —— Training selection —— */
+.trinity-immersive .training-select-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 40px 20px;
+}
+
+.trinity-immersive .submit-btn,
+.trinity-immersive .menu-btn {
+  color: var(--trinity-green-short);
+  cursor: pointer;
+  background-color: #000;
+  border: 1px solid var(--trinity-green-short);
+  border-radius: 10px;
+  margin-top: 40px;
+  padding: 7px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.trinity-immersive .submit-btn:hover,
+.trinity-immersive .menu-btn:hover {
+  color: #000;
+  background-color: var(--trinity-green-short);
+}
+
+/* —— Train —— */
+.trinity-immersive .train-container {
+  padding: 10% 30px;
+}
+
+.trinity-immersive .train-container .title {
+  margin-top: 30px;
+  font-size: 15px;
+}
+
+/* —— Simulation —— */
+.trinity-immersive .simulation-container {
+  padding: 50px 20px;
+  padding-top: min(30%, 180px);
+  text-align: center;
+}
+
+.trinity-immersive .simulation-title {
+  font-size: 15px;
+  margin: 12px auto;
+}
+
+.trinity-immersive .simulation-container .sniper-title {
+  margin: 20px auto 0;
+}
+
+.trinity-immersive .simulation-container .helicopter-icon,
+.trinity-immersive .simulation-container .sniper-icon {
+  width: 150px;
+  height: 150px;
+  margin: 16px auto;
+  display: block;
+  object-fit: contain;
+}
+
+.trinity-immersive .simulation-container .submit-btn {
+  margin-top: 40px;
+}
+
+/* —— Glitch —— */
+.trinity-immersive .glitch-variables {
+  --duration-effect: 3s;
+  --gap-horizontal: 10px;
+  --iteration-count: infinite;
+}
+
+.trinity-immersive .glitch {
+  animation-name: trinity-glitch-effect;
+  animation-duration: var(--duration-effect);
+  animation-timing-function: linear;
+  animation-iteration-count: var(--iteration-count);
+}
+
+@keyframes trinity-glitch-effect {
+  0% {
+    transform: translate3d(calc(-1 * var(--gap-horizontal)), 0, 0) scale3d(-1, -1, 1);
+    clip-path: polygon(0 20%, 100% 20%, 100% 21%, 0 21%);
+  }
+  2% {
+    clip-path: polygon(0 33%, 100% 33%, 100% 33%, 0 33%);
+  }
+  4% {
+    clip-path: polygon(0 44%, 100% 44%, 100% 44%, 0 44%);
+  }
+  5% {
+    clip-path: polygon(0 50%, 100% 50%, 100% 20%, 0 20%);
+  }
+  6% {
+    clip-path: polygon(0 70%, 100% 70%, 100% 70%, 0 70%);
+  }
+  7% {
+    clip-path: polygon(0 80%, 100% 80%, 100% 80%, 0 80%);
+  }
+  8% {
+    clip-path: polygon(0 50%, 100% 50%, 100% 55%, 0 55%);
+  }
+  9% {
+    clip-path: polygon(0 70%, 100% 70%, 100% 80%, 0 80%);
+  }
+  9.9% {
+    transform: translate3d(calc(-1 * var(--gap-horizontal)), 0, 0) scale3d(-1, -1, 1);
+  }
+  10%,
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes trinity-float {
+  0% {
+    transform: translate(0);
+  }
+  50% {
+    transform: translateY(15px);
+  }
+  to {
+    transform: translate(0);
+  }
+}
+
+.trinity-immersive .cover-float {
+  animation: trinity-float 2.7s ease-in-out infinite;
+}
+
+/* Exit transition */
+.trinity-immersive.trinity-exiting {
+  animation: trinity-fade-out 0.9s ease forwards;
+}
+
+.trinity-immersive.trinity-exiting .trinity-stage {
+  animation: trinity-terminal-close 0.7s ease forwards;
+}
+
+@keyframes trinity-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes trinity-terminal-close {
+  to {
+    opacity: 0;
+    filter: brightness(0.2);
+    transform: scaleY(0.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trinity-immersive .glitch,
+  .trinity-immersive .cover-float {
+    animation: none !important;
+  }
+  .trinity-immersive.trinity-exiting,
+  .trinity-immersive.trinity-exiting .trinity-stage {
+    animation-duration: 0.01ms !important;
+  }
+}

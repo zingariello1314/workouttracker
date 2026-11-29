@@ -2421,7 +2421,7 @@ export function detectDiscoveries(cmp, extras = {}) {
               .filter((exercise) => (exercise.reps || 0) >= 48 && !(p.byExercise?.[exercise.id]?.reps > 0))
               .sort((a, b) => b.reps - a.reps)[0];
             return gone
-              ? ` ${gone.name} comptait ${fmtInt(gone.reps)} répétitions sur la période précédente et n'apparaît plus ici. Une partie du changement de part vient de cette disparition, pas seulement d'une baisse générale.`
+              ? ` ${gone.name} totalisait ${fmtInt(gone.reps)} répétitions sur la période précédente ; aucune répétition de cet exercice n’est enregistrée ici. Une partie du changement de part vient de cette absence d’enregistrement, pas seulement d’une baisse générale — cela ne démontre pas à lui seul un abandon du mouvement.`
               : '';
           })()} Lecture de structure de parts conventionnelles, pas une mesure anatomique exacte.`,
           evidence: `${lead.label} ${fmtPct(lead.thenShare)} → ${fmtPct(lead.nowShare)}`,
@@ -3761,6 +3761,8 @@ export function detectDiscoveries(cmp, extras = {}) {
             metrics: {
               ...half.decomposition,
               composition: half,
+              readingLevels: half.readingLevels || null,
+              leadThesis: half.readingLevels?.L1_immediate || null,
               visualKind: 'volume_freq_content',
               prevReps: Number(volumeBaseline.totalReps),
               curReps: Number(p.totalReps),

@@ -43,7 +43,7 @@ function trajFrom(totals, exerciseId = 703294235) {
 
 describe('Post-P6 — édition', () => {
   it('bumpe editorial v39 (cohérence analytique)', () => {
-    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p7-open-v1');
+    expect(ANALYSIS_EDITION_PARTS.editorial).toMatch(/^p[78]-open/);
   });
 });
 

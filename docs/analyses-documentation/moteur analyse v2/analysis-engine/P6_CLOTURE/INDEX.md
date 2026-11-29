@@ -21,4 +21,4 @@
 Pack source : `artifacts/analysis-eval/p6-closure-v36/zip/` (audit `2026-11-27T20:23:27Z`).  
 Scripts : `run-independent-replay.mjs`, `build-blind-and-quality.mjs`.
 
-> **Post-clôture :** v37–v39. **P6 clôturée.** **P7 ouverte** → [../P7_OUVERTURE/RAPPORT_OUVERTURE_P7_VERTICAL_V1.md](../P7_OUVERTURE/RAPPORT_OUVERTURE_P7_VERTICAL_V1.md) · P8 non ouverte · aucun commit.
+> **Post-clôture :** v37–v39. **P6 clôturée.** **P7 ouverte** → [../P7_OUVERTURE/INDEX.md](../P7_OUVERTURE/INDEX.md) (`p7-open-v2`) · P8 non ouverte · aucun commit.

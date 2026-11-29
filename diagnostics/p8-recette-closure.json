@@ -1,0 +1,210 @@
+{
+  "profile": "playwright-isolated",
+  "personalChrome": false,
+  "startedAt": "2026-11-29T00:40:59.141Z",
+  "parcours": {
+    "A": {
+      "prevReps": 30,
+      "afterReps": 36,
+      "saveMs": 65,
+      "mutationKinds": [
+        "historical_session_correction"
+      ],
+      "notSportEvolution": true,
+      "journalLast": {
+        "eventTime": "2026-10-20",
+        "knownAt": "2026-11-29T00:43:02.482Z",
+        "beforeValue": 30,
+        "afterValue": 36
+      },
+      "invalidateEvents": 1,
+      "periods": [
+        "30d",
+        "3m",
+        "6m",
+        "1y",
+        "2y",
+        "all"
+      ],
+      "skipped": [
+        "today",
+        "7d"
+      ],
+      "wallMs": 599
+    },
+    "B": {
+      "kinds": [
+        "new_session"
+      ],
+      "isCorrection": false,
+      "afterReps": 40
+    },
+    "C": {
+      "kinds": [
+        "delete_or_cancel"
+      ],
+      "keyGone": true
+    },
+    "D": {
+      "via": "settings-select",
+      "objectiveValue": "hypertrophy",
+      "appliedAt": "2026-11-29",
+      "kinds": [
+        "objective_change"
+      ],
+      "factsPreserved": true
+    }
+  },
+  "horizons": {
+    "ok": true,
+    "equivalent": true,
+    "calcLevel": 1,
+    "periodsInvalidated": [
+      "30d",
+      "3m",
+      "6m",
+      "1y",
+      "2y",
+      "all"
+    ],
+    "periodsPreserved": [
+      "today",
+      "7d"
+    ],
+    "divergences": [],
+    "preservationOmissions": [],
+    "performance": {
+      "incrementalMs": 1488,
+      "fullMs": 1643.9,
+      "wallIncrementalPathMs": 3467.4,
+      "wallFullOnlyMs": 1644.1,
+      "periodsInvalidated": 6,
+      "periodsPreserved": 2,
+      "note": "Chemin P8 (horizons touchés) ≤ somme froide mesurée sur cette fixture."
+    }
+  },
+  "concurrency": {
+    "ok": true,
+    "rejectA": {
+      "accept": false,
+      "reason": "generation_superseded",
+      "detail": "attendu 2, reçu 1",
+      "publish": false,
+      "writeMemory": false,
+      "schema": "momentum.p8ConcurrencyGate.v1"
+    },
+    "finalReps": 32
+  },
+  "performance": {
+    "timeToAuthenticatedRecipeMs": 115247,
+    "seedSaveMs": 3448,
+    "browser": {
+      "longTasks": [
+        {
+          "duration": 394,
+          "start": 33313
+        },
+        {
+          "duration": 394,
+          "start": 33714
+        },
+        {
+          "duration": 630,
+          "start": 34115
+        },
+        {
+          "duration": 136,
+          "start": 34746
+        },
+        {
+          "duration": 434,
+          "start": 34883
+        },
+        {
+          "duration": 391,
+          "start": 35343
+        },
+        {
+          "duration": 419,
+          "start": 35747
+        },
+        {
+          "duration": 402,
+          "start": 36174
+        },
+        {
+          "duration": 449,
+          "start": 36582
+        },
+        {
+          "duration": 451,
+          "start": 37034
+        },
+        {
+          "duration": 861,
+          "start": 37487
+        },
+        {
+          "duration": 398,
+          "start": 38348
+        },
+        {
+          "duration": 383,
+          "start": 38796
+        },
+        {
+          "duration": 592,
+          "start": 39182
+        },
+        {
+          "duration": 424,
+          "start": 39775
+        },
+        {
+          "duration": 407,
+          "start": 40300
+        },
+        {
+          "duration": 626,
+          "start": 40739
+        },
+        {
+          "duration": 441,
+          "start": 41386
+        },
+        {
+          "duration": 417,
+          "start": 41858
+        },
+        {
+          "duration": 420,
+          "start": 42314
+        }
+      ],
+      "longTaskCount": 87,
+      "memory": {
+        "usedJSHeapMB": 273,
+        "totalJSHeapMB": 307
+      },
+      "note": "Playwright isolé — pas Vitest, pas Chrome personnel"
+    }
+  },
+  "uiObservation": {
+    "recapTab": true,
+    "settingsObjectiveAttempted": true,
+    "mutationsViaUpdateData": true,
+    "personalDataTouched": false
+  },
+  "userId": "3bdaa86e-60d4-4063-8dd3-e393712adf4c",
+  "username": "p8recette_mx145aky",
+  "authVia": "auth.login",
+  "afterReload": {
+    "correction": 36,
+    "newSession": 40,
+    "deletedGone": true,
+    "objective": "hypertrophy",
+    "journalLen": 0
+  },
+  "afterReloadJournalDurable": false,
+  "finishedAt": "2026-11-29T00:43:54.347Z"
+}

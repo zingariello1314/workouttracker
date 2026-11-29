@@ -57,6 +57,13 @@ temp/
 # Vite
 .vite/
 
+# TRINITY / Momentum Intelligence — assets locaux hors dépôt (droits)
+.local/
+public/trinity-assets/*
+!public/trinity-assets/.gitkeep
+!public/trinity-assets/README.md
+!public/trinity-assets/placeholders/
+
 # Cache Garmin local (régénéré, ne pas versionner)
 garmin-server/.cache/
 

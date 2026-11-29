@@ -50,6 +50,7 @@ const ExerciseVariations = lazy(() => import('./components/ExerciseVariations/Ex
 const AdvancedStats = lazy(() => import('./components/AdvancedStats'));
 const SessionFeedback = lazy(() => import('./components/SessionFeedback'));
 const AnalysisEngineConsole = lazy(() => import('./components/dev/AnalysisEngineConsole'));
+const IntelligenceTab = lazy(() => import('./modules/intelligence/IntelligenceTab'));
 import SidebarPremium from './components/sidebar/SidebarPremium';
 import { useGarminData } from './hooks/useGarminData';
 import { useAuth } from './context/AuthContext';
@@ -228,6 +229,7 @@ const WorkoutTrackerContent = () => {
     quests: '-700px',
     books: '-720px',
     knowledge: 'calc(-720px + 1cm)',
+    intelligence: '-720px',
     // Onglets Sport : un peu moins de marge négative pour laisser la barre XP respirer sous la sous-nav
     recap: '-620px',
     today: '-620px',
@@ -449,6 +451,8 @@ const WorkoutTrackerContent = () => {
         return <DashboardTab />;
       case 'finance':
         return <FinanceTab />;
+      case 'intelligence':
+        return <IntelligenceTab />;
       case 'code-calendar':
       case 'code-journal':
       case 'code-stats':

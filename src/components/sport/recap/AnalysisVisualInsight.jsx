@@ -51,11 +51,13 @@ function ChartShell({ title, alt, children, note }) {
 
 function VolumeFreqContentChart({ spec }) {
   const data = useMemo(() => {
+    // Uniquement contributions + net en répétitions — jamais jours/reps-jour sur cet axe.
     return (spec.series || [])
-      .filter((s) => s.id !== 'before' && s.id !== 'after' && s.value != null)
+      .filter((s) => (s.role === 'contribution' || s.role === 'net') && s.value != null && s.unit === 'reps')
       .map((s) => ({
         name: s.label,
         value: s.value,
+        unit: 'reps',
         fill: s.id === 'freq' ? '#34d399' : s.id === 'content' ? '#f87171' : '#a78bfa'
       }));
   }, [spec]);
@@ -66,6 +68,7 @@ function VolumeFreqContentChart({ spec }) {
   const net = spec.series.find((s) => s.id === 'net')?.value;
   const labelBefore = spec.meta?.windowLabels?.before || spec.series.find((s) => s.id === 'before')?.label;
   const labelAfter = spec.meta?.windowLabels?.after || spec.series.find((s) => s.id === 'after')?.label;
+  const ctx = spec.contextComparisons || {};
   const recon =
     freq != null && content != null && net != null
       ? `${freq >= 0 ? '+' : ''}${freq} ${(content >= 0 ? '+' : '') + content} = ${net >= 0 ? '+' : ''}${net}`
@@ -74,22 +77,41 @@ function VolumeFreqContentChart({ spec }) {
     labelBefore && labelAfter && labelBefore !== 'Avant' && labelAfter !== 'Après'
       ? `${labelBefore} → ${labelAfter} · `
       : '';
+  const contextBit = [ctx.days?.label, ctx.perDay?.label].filter(Boolean).join(' · ');
+  const mixed = (spec.series || []).some(
+    (s) =>
+      (s.role === 'contribution' || s.role === 'net') &&
+      s.unit &&
+      s.unit !== 'reps' &&
+      s.value != null
+  );
   return (
     <ChartShell
       title={spec.title}
       alt={spec.alt}
       note={
-        before != null && after != null
-          ? `${windowBit}${Math.round(before)} → ${Math.round(after)} reps · ${recon || 'fréquence vs contenu'}${
-              spec.meta?.reconciliationOk === false ? ' (écart de réconciliation)' : ''
-            }`
-          : spec.meta?.note
+        [
+          before != null && after != null
+            ? `${windowBit}${Math.round(before)} → ${Math.round(after)} reps`
+            : null,
+          contextBit || null,
+          recon ? `répartition ${recon} reps` : null,
+          spec.meta?.reconciliationOk === false ? 'écart de réconciliation' : null,
+          mixed ? 'unités mixtes détectées — graphique filtré' : null
+        ]
+          .filter(Boolean)
+          .join(' · ') || spec.meta?.note
       }
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
           <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 10 }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fill: '#64748b', fontSize: 10 }} axisLine={false} tickLine={false} width={36} />
+          <YAxis
+            tick={{ fill: '#64748b', fontSize: 10 }}
+            axisLine={false}
+            tickLine={false}
+            width={36}
+          />
           <Tooltip
             contentStyle={{ background: '#0f172a', border: '1px solid #334155', fontSize: 12 }}
             formatter={(v) => [`${v >= 0 ? '+' : ''}${Math.round(v)} reps`, '']}

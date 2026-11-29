@@ -20,6 +20,9 @@ import {
 } from '../utils/sport/recapAdaptiveWorkerContract';
 import { snapshotRevisionOf } from '../utils/sport/recapComputeScope';
 import { analysisEditionKey, mayPresentBundleAsCurrent } from '../utils/sport/analysisEdition';
+import { decideProductPublication } from '../utils/sport/p8ConcurrencyGate';
+import { P8_PRODUCT_EVENT } from '../utils/sport/p8ProductBridge';
+import { resolveP8RecapInvalidation } from '../utils/sport/p8RecapInvalidation';
 import { tracePublication } from '../utils/sport/publicationLifecycleTrace';
 import { withWorkSpan } from '../dev/todayDiagnostics/workSpanTracker';
 import {
@@ -452,6 +455,47 @@ export function clearRecapMetricsCache() {
         })
     )
     .catch(() => {});
+}
+
+/**
+ * P8 — invalidation ciblée : retire les bundles dont analysisPeriod ∈ periods.
+ * Si conservative / periods vide → clear complet (justesse > granularité).
+ * @returns {{ cleared: number, mode: 'targeted'|'full' }}
+ */
+export function invalidateRecapMetricsCacheForP8({
+  periods = [],
+  conservative = false
+} = {}) {
+  const set = new Set((periods || []).map(String));
+  if (conservative || set.size === 0) {
+    clearRecapMetricsCache();
+    return { cleared: -1, mode: 'full' };
+  }
+  let cleared = 0;
+  for (const [key, bundle] of [...bundlesByFull.entries()]) {
+    const p =
+      bundle?.analysisPeriod ||
+      bundle?.recapAssessment?.insightsPublication?.period ||
+      null;
+    if (p && set.has(String(p))) {
+      bundlesByFull.delete(key);
+      cleared += 1;
+    }
+  }
+  for (const [wk, row] of [...bundlesByWorkout.entries()]) {
+    const p =
+      row?.bundle?.analysisPeriod ||
+      row?.bundle?.recapAssessment?.insightsPublication?.period ||
+      null;
+    if (p && set.has(String(p))) {
+      bundlesByWorkout.delete(wk);
+      cleared += 1;
+    }
+  }
+  // Empreinte nameMap : la mutation reps peut invalider les agrégats — reset léger.
+  cachedExerciseNameMap = { fp: '', map: null };
+  schedulePersistRecapBundles();
+  return { cleared, mode: 'targeted' };
 }
 
 function buildRecapMetricsKey({
@@ -907,6 +951,68 @@ export function useRecapTabMetrics({
   const publishedInsightsRef = useRef(null);
   const prevComputeKeyRef = useRef({ period: '', workout: '', full: '' });
   const callbacksRef = useRef({});
+
+  // P8 tranche 3 — écoute mutations confirmées (post-save uniquement via emitP8MutationEvent).
+  useEffect(() => {
+    if (!enabled || typeof window === 'undefined') return undefined;
+    const onP8Mutation = (ev) => {
+      const detail = ev?.detail || {};
+      if (detail.level && detail.level !== 'product_persistence') return;
+      const mutations = Array.isArray(detail.mutations) ? detail.mutations : [];
+      if (!mutations.length) return;
+      const endYmd =
+        periodWindow?.end ||
+        new Date().toISOString().slice(0, 10);
+      const plan = resolveP8RecapInvalidation({
+        mutations,
+        endYmd,
+        discoveries: []
+      });
+      if (!plan.invalidate) return;
+      const currentPeriod = deferredPeriod || null;
+      const touchesCurrent =
+        plan.conservative ||
+        !currentPeriod ||
+        plan.periods.includes(currentPeriod);
+      const cacheResult = invalidateRecapMetricsCacheForP8({
+        periods: plan.periods,
+        conservative: plan.conservative
+      });
+      genRef.current += 1;
+      softCancelBusyAdaptiveRequest();
+      f70iTrace({
+        event: 'p8_mutation_invalidate',
+        generation: genRef.current,
+        period: currentPeriod,
+        periods: plan.periods,
+        skipped: plan.skipped,
+        conservative: plan.conservative,
+        cacheMode: cacheResult.mode,
+        cleared: cacheResult.cleared,
+        reason: plan.reason,
+        calcLevel: plan.calcLevel,
+        touchesCurrent
+      });
+      tracePublication('generation_superseded', {
+        generation: genRef.current,
+        period: currentPeriod,
+        reason: `p8_mutation:${plan.reason}`,
+        before: 'in_flight_or_ready',
+        after: 'invalidated'
+      });
+      if (touchesCurrent) {
+        startTransition(() => {
+          setBundle((prev) =>
+            clearPublishableInsights(prev, currentPeriod, periodWindow)
+          );
+          setComputing(true);
+        });
+      }
+    };
+    window.addEventListener(P8_PRODUCT_EVENT, onP8Mutation);
+    return () => window.removeEventListener(P8_PRODUCT_EVENT, onP8Mutation);
+  }, [enabled, deferredPeriod, periodWindow]);
+
   callbacksRef.current = {
     getExerciseNameById,
     getWorkoutForDateForRecap,
@@ -1386,18 +1492,38 @@ export function useRecapTabMetrics({
           if (!adaptive?.insights || !pack?.assessment || !pack?.enrichment || !pack?.recapState) {
             throw Object.assign(new Error('worker_empty_result'), { code: 'empty' });
           }
-          if (adaptive.historyUpdate?.nextHistory && adaptive.historyUpdate?.signature) {
-            saveInsightHistory(adaptive.historyUpdate.nextHistory);
-            saveLastInsightSignature(adaptive.historyUpdate.signature);
-          }
-          if (adaptive.memoryUpdate?.memory) {
-            // Mission 27 — même clé que RecapTab / audit (`u:{id}`), jamais `u:u:{id}`.
-            const profile = resolveAnalyticalMemoryProfile(accountScope);
-            saveAnalyticalMemory({
-              ...adaptive.memoryUpdate.memory,
-              profile: resolveAnalyticalMemoryProfile(
-                adaptive.memoryUpdate.memory.profile || profile
-              )
+          // P8 — ne pas écrire mémoire / historique si la génération UI est déjà périmée.
+          // dataRevision déjà validé par matchesWorkerPublicationGate côté client worker.
+          const memGate = decideProductPublication({
+            uiGeneration: genRef.current,
+            resultGeneration: gen,
+            expectedRequestId: workerRequestId,
+            resultRequestId: workerResp?.requestId || workerRequestId
+          });
+          if (memGate.writeMemory) {
+            if (adaptive.historyUpdate?.nextHistory && adaptive.historyUpdate?.signature) {
+              saveInsightHistory(adaptive.historyUpdate.nextHistory);
+              saveLastInsightSignature(adaptive.historyUpdate.signature);
+            }
+            if (adaptive.memoryUpdate?.memory) {
+              // Mission 27 — même clé que RecapTab / audit (`u:{id}`), jamais `u:u:{id}`.
+              const profile = resolveAnalyticalMemoryProfile(accountScope);
+              saveAnalyticalMemory({
+                ...adaptive.memoryUpdate.memory,
+                profile: resolveAnalyticalMemoryProfile(
+                  adaptive.memoryUpdate.memory.profile || profile
+                )
+              });
+            }
+          } else {
+            tracePublication('publication_rejected', {
+              generation: gen,
+              runId: `g${gen}`,
+              requestId: workerRequestId,
+              period: periodId,
+              reason: memGate.reason || 'p8_memory_gate',
+              before: 'worker_result',
+              after: 'memory_not_written'
             });
           }
 
@@ -1574,13 +1700,19 @@ export function useRecapTabMetrics({
             reason: `cards:${cardN}`
           });
         rememberBundle(keyFull, inputKey.workout, nextBundle);
-        if (!publish || gen !== genRef.current) {
+        const publishGate = decideProductPublication({
+          uiGeneration: genRef.current,
+          resultGeneration: gen,
+          expectedRequestId: postedRequestId,
+          resultRequestId: postedRequestId
+        });
+        if (!publish || !publishGate.publish) {
           tracePublication('generation_superseded', {
             generation: gen,
             runId: `g${gen}`,
             requestId: postedRequestId,
             period: periodId,
-            reason: 'stale_before_set_state',
+            reason: publishGate.reason || 'stale_before_set_state',
             before: 'cached',
             after: 'not_rendered'
           });

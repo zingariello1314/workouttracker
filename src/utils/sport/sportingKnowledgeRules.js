@@ -147,7 +147,206 @@ export const SPORTING_KNOWLEDGE_RULES = Object.freeze([
     evidenceReferences: ['spec-11.1', 'post-p6-v37-outlier'],
     reviewedAt: '2026-11-28',
     validUntil: '2027-05-28'
+  }),
+  Object.freeze({
+    id: 'sk.recovery_context_exposure',
+    version: '1.0.0',
+    domain: 'recovery',
+    prerequisites: [
+      'primary_muscle_exposure_dates',
+      'anatomy_attribution_admissible'
+    ],
+    requiredClaims: [],
+    requiredContext: ['recovery_context'],
+    supportingMetrics: [
+      'recentGapDays',
+      'habitGapDays',
+      'exposureCount',
+      'rateEarly',
+      'rateLate'
+    ],
+    permittedImplications: [
+      'closely_reexposed_same_group',
+      'spaced_habitual_exposure',
+      'return_after_unusual_gap',
+      'exposure_frequency_changing',
+      'insufficient_exposure_data'
+    ],
+    prohibitedImplications: [
+      'muscle_fully_recovered',
+      'muscle_insufficiently_recovered',
+      'fatigue_diagnosis',
+      'overtraining_diagnosis'
+    ],
+    limitations: [
+      'Intervalle calendaire ≠ récupération physiologique.',
+      'Groupes distincts sur jours consécutifs ≠ même sollicitation.',
+      'Identités storageId non fusionnées.'
+    ],
+    allowedAdviceTypes: ['recovery', 'continuity'],
+    projectionEligibility: false,
+    evidenceReferences: ['spec-11.3', 'spec-11.7', 'p7-tranche-2'],
+    reviewedAt: '2026-11-28',
+    validUntil: '2027-05-28'
+  }),
+  Object.freeze({
+    id: 'sk.program_family_frequency_scenario',
+    version: '1.0.0',
+    domain: 'hypertrophy',
+    prerequisites: [
+      'family_primary_exposures_ge_3',
+      'observed_weekly_rate_estimable'
+    ],
+    requiredClaims: [],
+    requiredContext: ['observed_practice', 'optional_documented_program'],
+    supportingMetrics: ['observedRate', 'scenario1', 'scenario2', 'horizonWeeks'],
+    permittedImplications: [
+      'organizational_1_vs_2_weekly_occasions',
+      'more_occasions_not_guaranteed_adaptation'
+    ],
+    prohibitedImplications: [
+      'hypertrophy_guaranteed',
+      'strength_guaranteed',
+      'rewrite_user_program',
+      'prescribe_recovery_capacity'
+    ],
+    limitations: [
+      'Scénario arithmétique sous hypothèses explicites.',
+      'Programme non reconstructible ⇒ comparaison sur pratique observée seulement.'
+    ],
+    allowedAdviceTypes: [],
+    projectionEligibility: true,
+    evidenceReferences: ['spec-11.5', 'spec-11.8', 'p7-tranche-2'],
+    reviewedAt: '2026-11-28',
+    validUntil: '2027-05-28'
+  }),
+  Object.freeze({
+    id: 'sk.exposure_occasions_not_hypertrophy',
+    version: '1.0.0',
+    domain: 'hypertrophy',
+    prerequisites: ['muscle_family_identified', 'comparable_periods'],
+    requiredClaims: [],
+    requiredContext: ['primary_exposure_or_series'],
+    supportingMetrics: ['exposureOccasions', 'seriesIfAvailable'],
+    permittedImplications: [
+      'more_work_occasions_for_family',
+      'may_support_hypertrophy_objective_if_known'
+    ],
+    prohibitedImplications: [
+      'muscle_gain_achieved',
+      'hypertrophy_from_reps_alone'
+    ],
+    limitations: [
+      'Sans objectif stocké, s’arrêter aux occasions de travail démontrables.',
+      'Séries > reps pour une implication hypertrophie engagée (spec 11.9).'
+    ],
+    allowedAdviceTypes: ['progression'],
+    projectionEligibility: false,
+    evidenceReferences: ['spec-11.1', 'spec-11.9'],
+    reviewedAt: '2026-11-28',
+    validUntil: '2027-05-28'
+  }),
+  Object.freeze({
+    id: 'sk.load_increase_comparable_format',
+    version: '1.0.0',
+    domain: 'strength',
+    prerequisites: ['load_documented', 'format_comparable'],
+    requiredClaims: [],
+    requiredContext: ['same_storage_id_or_declared_variant'],
+    supportingMetrics: ['loadBefore', 'loadAfter', 'formatStable'],
+    permittedImplications: ['progression_of_resistance_work'],
+    prohibitedImplications: ['max_strength_tested', '1rm_claim_without_protocol'],
+    limitations: ['Charge ↑ à format non comparable ≠ progression de force démontrée.'],
+    allowedAdviceTypes: ['progression'],
+    projectionEligibility: false,
+    evidenceReferences: ['spec-11.1'],
+    reviewedAt: '2026-11-28',
+    validUntil: '2027-05-28'
+  }),
+  Object.freeze({
+    id: 'sk.plan_proof_before_miss_claim',
+    version: '1.0.0',
+    domain: 'training_adherence',
+    prerequisites: ['calendar_day_plan_snapshot', 'plan_compare_eligible_or_unknown'],
+    requiredClaims: [],
+    requiredContext: ['calendarDayPlanSnapshots'],
+    supportingMetrics: ['planProvenance', 'confirmedMissDays', 'frozenCompareEligibleDays'],
+    permittedImplications: [
+      'confirmed_miss_with_historical_plan',
+      'abstain_without_plan_proof',
+      'postponed_realized_not_miss'
+    ],
+    prohibitedImplications: [
+      'invented_missed_session',
+      'current_program_rewrites_past',
+      'no_record_equals_miss'
+    ],
+    limitations: [
+      'Sans snapshot compare-eligible, journée vide ≠ séance manquée.',
+      'Le programme actuel ne reconstitue pas rétroactivement les attentes passées.'
+    ],
+    allowedAdviceTypes: ['continuity', 'coverage'],
+    projectionEligibility: false,
+    evidenceReferences: ['spec-11.4', 'p33-plan-capture', 'p7-event-qualification'],
+    reviewedAt: '2026-11-28',
+    validUntil: '2027-05-28'
+  }),
+  Object.freeze({
+    id: 'sk.nutrition_coverage_abstention',
+    version: '1.0.0',
+    domain: 'nutrition',
+    prerequisites: ['nutrition_sources_inspected'],
+    requiredClaims: [],
+    requiredContext: ['nutritionPlanChecks_or_quantified_logs'],
+    supportingMetrics: ['daysWithAnyPlanCheck', 'quantityEntries'],
+    permittedImplications: [
+      'nutrition_plan_check_adherence_only',
+      'nutrition_abstain_missing_sources',
+      'nutrition_abstain_unparsed_quantities'
+    ],
+    prohibitedImplications: [
+      'protein_deficiency',
+      'calorie_deficit_from_missing_log',
+      'generic_diet_advice_without_data'
+    ],
+    limitations: [
+      'Absence de saisie ≠ carence.',
+      'Coches de plan ≠ apports quantifiés.',
+      'Pas d’import automatique depuis d’autres systèmes.'
+    ],
+    allowedAdviceTypes: ['nutrition', 'coverage'],
+    projectionEligibility: false,
+    evidenceReferences: ['spec-11.6', 'spec-13-nutrition'],
+    reviewedAt: '2026-11-28',
+    validUntil: '2027-05-28'
   })
+]);
+
+/**
+ * Règles critiques prévues par la spec, non encore activées en parcours moteur.
+ * Documentées pour la clôture P7 — pas un quota à remplir.
+ */
+export const SPORTING_RULES_BACKLOG = Object.freeze([
+  {
+    id: 'sk.series_volume_hypertrophy_multiweek',
+    domain: 'hypertrophy',
+    reason: 'Exige séries fiables multi-semaines + objectif stocké'
+  },
+  {
+    id: 'sk.nutrition_macronutrient_implication',
+    domain: 'nutrition',
+    reason: 'Quantités rattachables + objectif Analyses + règle calibrée encore absente'
+  },
+  {
+    id: 'sk.family_omission_coverage',
+    domain: 'training_adherence',
+    reason: 'Couverture musculaire vs programme — partiellement P5 / path F'
+  },
+  {
+    id: 'sk.performance_projection_banned_linear',
+    domain: 'strength',
+    reason: 'Interdiction explicite déjà couverte par sk.practice_continuity_projection'
+  }
 ]);
 
 const BY_ID = new Map(SPORTING_KNOWLEDGE_RULES.map((r) => [r.id, r]));

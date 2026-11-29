@@ -515,6 +515,44 @@ const RecapTab = ({ isActive = true }) => {
       return dossier;
     };
 
+    window.momentumExportP7Dossier = async (opts = {}) => {
+      const { assembleP7EightPeriodDossier } = await import('../../utils/sport/p7EightPeriodDossier');
+      window.dispatchEvent(
+        new CustomEvent('momentum:analysis-export-progress', {
+          detail: { period: 'p7', phase: 'eight_periods', index: 1, total: 2 }
+        })
+      );
+      // Réutilise les paquets 8 périodes déjà calculés — pas de mutation mémoire dédiée.
+      const eight = await window.momentumExportEightPeriods({
+        ...opts,
+        download: false
+      });
+      window.dispatchEvent(
+        new CustomEvent('momentum:analysis-export-progress', {
+          detail: { period: 'p7', phase: 'assemble_p7', index: 2, total: 2 }
+        })
+      );
+      const memBefore = eight?.analyticalMemorySnapshot
+        ? JSON.stringify(eight.analyticalMemorySnapshot)
+        : null;
+      const dossier = assembleP7EightPeriodDossier({
+        eightPeriodExport: eight,
+        analysisRunId: eight?.analysisRunId || null,
+        fingerprint: eight?.fingerprint || null,
+        memorySnapshot: eight?.analyticalMemorySnapshot || window.__momentumEightPeriodMemoryFreeze || null,
+        capturedAt: eight?.capturedAt || new Date().toISOString(),
+        download: opts.download !== false
+      });
+      const memAfter = eight?.analyticalMemorySnapshot
+        ? JSON.stringify(eight.analyticalMemorySnapshot)
+        : null;
+      dossier.memoryIntegrity = {
+        exportDidNotMutateSource: memBefore === memAfter,
+        note: 'Assemblage P7 en lecture seule sur le freeze existant.'
+      };
+      return dossier;
+    };
+
     window.momentumExportEightPeriods = async (opts = {}) => {
       const dossierMod = await import('../../utils/sport/analysisEnvironmentDossier');
       const { buildAnalysisRunEnvelope } = await import('../../utils/sport/analysisRunEnvelope');
@@ -1074,6 +1112,7 @@ const RecapTab = ({ isActive = true }) => {
     return () => {
       delete window.momentumExportAnalysisDossier;
       delete window.momentumExportEightPeriods;
+      delete window.momentumExportP7Dossier;
       delete window.momentumExportPeriodComparison;
       delete window.momentumExportCompleteAudit;
       delete window.momentumExportAuditIa;

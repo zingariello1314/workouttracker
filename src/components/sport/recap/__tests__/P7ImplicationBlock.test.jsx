@@ -37,6 +37,34 @@ describe('P7ImplicationBlock (React)', () => {
     expect(container.querySelector('[data-p7-block]')).toBeNull();
   });
 
+  it('expose dimensions comportementales et path', () => {
+    render(
+      <P7ImplicationBlock
+        p7={{
+          visible: true,
+          claimType: 'sporting_implication',
+          pathTag: 'fragile_resume_profile',
+          implication: { text: 'Histor historique montre des reprises difficiles.' },
+          advice: { text: 'Limiter la durée de l’interruption.' },
+          dimensions: {
+            singularity: { level: 'moderate' },
+            persistence: { level: 'low' },
+            consequence: { level: 'limited' },
+            resumeDifficulty: { level: 'historically_difficult' },
+            interventionRelevance: { level: 'prevent_prolongation' },
+            confidenceInFinding: { level: 'high' },
+            confidenceInExplanation: { level: 'very_low' }
+          },
+          editorialIntents: ['prevenir', 'contextualiser']
+        }}
+      />
+    );
+    expect(document.querySelector('[data-p7-behavioral="fragile_resume_profile"]')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button'));
+    expect(document.querySelector('[data-p7-dimensions]')).toBeTruthy();
+    expect(document.querySelector('[data-p7-intents]')).toHaveTextContent(/prevenir/i);
+  });
+
   it('affiche une projection conditionnelle', () => {
     render(
       <P7ImplicationBlock
@@ -54,7 +82,7 @@ describe('P7ImplicationBlock (React)', () => {
       />
     );
     fireEvent.click(screen.getByRole('button'));
-    expect(screen.getByText(/Projection conditionnelle/i)).toBeTruthy();
+    expect(screen.getByText(/Projection \/ scénario/i)).toBeTruthy();
     expect(screen.getByText(/14/)).toBeTruthy();
     expect(screen.getByText(/hold\(3\.5\)/)).toBeTruthy();
   });

@@ -68,6 +68,7 @@ const Navigation = () => {
     { id: 'knowledge', labelKey: 'nav.knowledge', icon: '🧠' },
     { id: 'code', labelKey: 'nav.code', icon: '💻' },
     { id: 'finance', labelKey: 'nav.finance', icon: '💰' },
+    { id: 'intelligence', labelKey: 'nav.intelligence', icon: '◈' },
     { id: 'settings', labelKey: 'nav.settings', icon: '⚙️' }
     ],
     []

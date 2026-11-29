@@ -102,13 +102,14 @@ Repères DOM : `[data-p7-block]`, `[data-p7-toggle]`.
 
 ## 8. Limites & plan de clôture P7 (fini)
 
-### Restant pour clôturer P7 (pas une série de missions)
-1. Étendre le registre (~20 règles spec) avec revue `validUntil`.
-2. `recovery_context` musculaire (espacé / rapproché / reprise) branché sur le ledger d’exposition.
-3. Scénarios de programmation (type B) : 1 vs 2 expositions famille.
-4. Arbitrage multi-conseils (§11.2) quand plusieurs implications coexistent.
-5. Objectif utilisateur **explicitement stocké** → débloquer formulations « susceptible de soutenir ton objectif » sans invention.
-6. Recette visuelle navigateur + jeux A/B/C de projection.
+### Suite livrée
+→ [RAPPORT_P7_TRANCHE2_FONCTIONNELLE.md](./RAPPORT_P7_TRANCHE2_FONCTIONNELLE.md) (`p7-open-v2`) : recovery_context · scénario 1×/2× · arbitrage · registre étendu.
+
+### Restant pour clôturer P7 (plan fini)
+1. Objectif utilisateur **explicitement stocké** → formulations « susceptible de soutenir… ».
+2. Couverture / nutrition : parcours ou abstention documentée.
+3. Recette visuelle navigateur 8 horizons sans regression P6.
+4. 1–2 règles backlog branchées seulement si données fiables (pas de quota).
 
 ### Condition de clôture P7
 - Les cinq familles de conseils ont au moins un parcours tracé **ou** un motif d’abstention documenté.

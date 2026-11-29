@@ -18,6 +18,7 @@ export const BACKGROUND_TAB_TARGETS = [
   { id: 'knowledge', label: 'Savoir' },
   { id: 'code', label: 'Code' },
   { id: 'finance', label: 'Finance' },
+  { id: 'intelligence', label: 'Momentum Intelligence' },
   { id: 'settings', label: 'Paramètres' },
 ];
 

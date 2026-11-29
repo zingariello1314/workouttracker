@@ -100,8 +100,15 @@ function motifClass(card, fallback) {
   ) {
     return 'r';
   }
-  if (kind.includes('p7_practice_projection') || kind.includes('projection')) {
+  if (
+    kind.includes('p7_practice_projection') ||
+    kind.includes('p7_program_frequency') ||
+    kind.includes('projection')
+  ) {
     return 'p';
+  }
+  if (kind.includes('p7_recovery') || kind.includes('recovery_context')) {
+    return 'r';
   }
   if (kind.includes('pending') || kind.includes('absence') || kind.includes('alert')) return 'al';
   if (
@@ -136,8 +143,22 @@ function leadFigure(card) {
 
 const LONG_BODY_CHARS = 420;
 
-function splitBodyForReading(body) {
+function splitBodyForReading(body, { leadThesis = null } = {}) {
   const text = String(body || '').trim();
+  const lead = String(leadThesis || '').trim();
+  // L1 prioritaire : éviter de répéter les mêmes chiffres dans le résumé et le reste.
+  if (lead && text.startsWith(lead)) {
+    const rest = text.slice(lead.length).trim();
+    return {
+      summary: lead,
+      rest,
+      long: rest.length > 40
+    };
+  }
+  if (lead && text.includes(lead) && text.length > lead.length + 80) {
+    const rest = text.replace(lead, '').replace(/\s{2,}/g, ' ').trim();
+    return { summary: lead, rest, long: rest.length > 40 };
+  }
   if (text.length <= LONG_BODY_CHARS) {
     return { summary: text, rest: '', long: false };
   }
@@ -179,13 +200,22 @@ function whyThisAnalysis(card) {
 function AnalysisCardBody({ card }) {
   const [open, setOpen] = useState(false);
   const [whyOpen, setWhyOpen] = useState(false);
-  const parts = splitBodyForReading(card.body || card.text);
+  const lead = card.metrics?.leadThesis || card.metrics?.readingLevels?.L1_immediate || null;
+  const parts = splitBodyForReading(card.body || card.text, { leadThesis: lead });
   const visual = card.metrics?.visualInsight || buildVisualInsightSpec(card);
   const why = whyThisAnalysis(card);
+  const relationNote = (card.metrics?.discoveryRelations || [])
+    .map((r) => r.editorial || r.note)
+    .filter(Boolean)[0];
   return (
     <>
       {parts.summary ? (
         <p className="whitespace-pre-line">{markValues(parts.summary)}</p>
+      ) : null}
+      {relationNote ? (
+        <p className="mt-1 text-[12px] text-slate-400" data-analyse-relation="true">
+          {relationNote}
+        </p>
       ) : null}
       {visual ? <AnalysisVisualInsight spec={visual} /> : null}
       {parts.long && parts.rest ? (
@@ -226,7 +256,10 @@ function AnalysisCardBody({ card }) {
           {whyOpen ? <p className="mt-1 text-[12px] text-slate-400">{why}</p> : null}
         </div>
       ) : null}
-      <P7ImplicationBlock p7={card?.metrics?.p7} />
+      <P7ImplicationBlock
+        p7={card?.metrics?.p7}
+        arbitration={card?.metrics?.p7Arbitration || null}
+      />
     </>
   );
 }
@@ -540,7 +573,9 @@ export default function RecapAnalyseView({
               {leadFigure(card) ? <div className="n">{leadFigure(card)}</div> : null}
               {card.title ? <h4>{markValues(card.title)}</h4> : null}
               <AnalysisCardBody card={card} />
-              {card.evidence ? <div className="meta">{markValues(card.evidence)}</div> : null}
+              {card.evidence ? (
+                <div className="meta whitespace-pre-line leading-snug">{markValues(card.evidence)}</div>
+              ) : null}
               {card.confidence ? <div className="meta">{card.confidence}</div> : null}
             </article>
           ))}

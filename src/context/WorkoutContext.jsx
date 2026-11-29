@@ -161,7 +161,8 @@ const WorkoutProvider = ({ children }) => {
     saveToDB,
     saveSessionFeedback,
     cancelPendingAutoSave,
-    flushPendingSaveNow
+    flushPendingSaveNow,
+    getDataSnapshot
   } = useWorkoutData({
     storageKey,
     generateTestData: false,
@@ -625,6 +626,27 @@ const WorkoutProvider = ({ children }) => {
           ...(currentData.trainingPrefs || {}),
           sessionFeedbackAutoOpen: enabled !== false
         }
+      };
+      await updateData(nextData);
+    },
+    [getCurrentData, updateData]
+  );
+
+  /** Objectif sportif Analyses (explicite) — ne déduit rien du programme. */
+  const setSportObjectivePrefs = useCallback(
+    async ({ value = null, clear = false, useQuizGoal = null } = {}) => {
+      const currentData = getCurrentData();
+      const { buildSportObjectivePrefsPatch } = await import(
+        '../utils/sport/p7SportObjective'
+      );
+      const nextData = {
+        ...currentData,
+        trainingPrefs: buildSportObjectivePrefsPatch(currentData.trainingPrefs || {}, {
+          value,
+          clear,
+          useQuizGoal,
+          asOf: new Date().toISOString().slice(0, 10)
+        })
       };
       await updateData(nextData);
     },
@@ -1782,6 +1804,7 @@ const WorkoutProvider = ({ children }) => {
     applyWeeklyRestDaySwap,
     setSwapRestConfirmEnabled,
     setSessionFeedbackAutoOpenEnabled,
+    setSportObjectivePrefs,
     
     // Données et fonctions de données
     data,
@@ -2277,6 +2300,45 @@ const WorkoutProvider = ({ children }) => {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentUser, isAuthenticated, isAdmin, loadContext, cancelPendingContextSave, flushAutoSave]);
+
+  // Pont de recette P8 (Playwright isolé uniquement) — pas d’architecture parallèle.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.__P8_RECIPE_ENABLE__) return undefined;
+    window.__P8_RECIPE__ = {
+      storageKey,
+      isAuthenticated: Boolean(isAuthenticated),
+      userId: currentUser?.id || null,
+      isWorkoutDataLoading: Boolean(isWorkoutDataLoading),
+      /** Agrégat React (peut être en retard d’un rendu). */
+      getPersistedData: () => data,
+      /** Lecture synchrone post-updateData (dataRef). */
+      getDataSnapshot,
+      updateData,
+      getCurrentData,
+      setSportObjectivePrefs,
+      setActiveTab,
+      flushPendingSaveNow,
+      getPubTrace: () =>
+        Array.isArray(window.__f70iPub) ? window.__f70iPub.slice(-80) : [],
+      clearPubTrace: () => {
+        window.__f70iPub = [];
+      }
+    };
+    return () => {
+      if (window.__P8_RECIPE__) delete window.__P8_RECIPE__;
+    };
+  }, [
+    storageKey,
+    isAuthenticated,
+    currentUser?.id,
+    isWorkoutDataLoading,
+    data,
+    getDataSnapshot,
+    updateData,
+    getCurrentData,
+    setSportObjectivePrefs,
+    flushPendingSaveNow
+  ]);
 
   // S'assurer que contextValue est toujours défini avant de rendre
   if (!contextValue) {

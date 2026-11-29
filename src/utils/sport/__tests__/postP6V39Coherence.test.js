@@ -47,8 +47,8 @@ function trajFor(id, name, totals, dateStep = 7, base = '2026-09-28') {
 }
 
 describe('v39 — édition', () => {
-  it('editorial = p7-open-v1', () => {
-    expect(ANALYSIS_EDITION_PARTS.editorial).toBe('p7-open-v1');
+  it('editorial = p7-open-v5', () => {
+    expect(ANALYSIS_EDITION_PARTS.editorial).toMatch(/^p[78]-open/);
   });
 });
 

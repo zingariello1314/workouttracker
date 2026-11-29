@@ -37,6 +37,11 @@ import {
 import { buildExerciseNameMap } from './recapAdaptiveWorkerContract';
 import { applyP6 } from './p6Pipeline';
 import { applyP7Layer } from './p7SportingLayer';
+import { buildBehavioralContextFromProduct } from './p7BehavioralContextFromProduct';
+import { evolveBehavioralEpisodeMemory } from './p7BehavioralEpisodeMemory';
+import { emptyAnalyticalMemory } from './analyticalMemory';
+import { buildP7NutritionImplication } from './p7NutritionImplication';
+import { summarizeQualificationSet } from './p7EventQualification';
 import {
   buildExerciseBaselines,
   buildSessionCatalog,
@@ -442,25 +447,142 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       nameById
     })
   );
-  // P7 — implications / régularité adaptative / projections (vertical v1).
+  // P7 — implications / régularité / recovery / scénarios / comportemental produit.
   // N’altère pas les découvertes P6 : enrichit metrics.p7 et peut ajouter des cartes P7.
   const voiceKeyForP7 = comparisons.voice?.key || 'week';
   const openEndP7 =
     Boolean(opts.window?.end) &&
     String(opts.window.end) === String(opts.todayYmd || parisTodayYmd());
+  const p7Window = opts.window || comparisons.period?.window || null;
+  const productBehavioral = measure('p7BehavioralAdapter', () =>
+    buildBehavioralContextFromProduct({
+      snapshot: opts.snapshot || null,
+      window: p7Window,
+      todayYmd: opts.todayYmd || null,
+      openEnd: openEndP7,
+      profileQuestionnaireRaw: opts.profileQuestionnaireRaw || null,
+      userObjective: opts.userObjective || null
+    })
+  );
+  const resolvedObjective =
+    productBehavioral.userObjective ||
+    (typeof opts.userObjective === 'string' ? opts.userObjective : null);
+  // Continuité éditoriale avant arbitrage (même store analyticalMemory).
+  const episodeMemPre = evolveBehavioralEpisodeMemory({
+    priorMemory: opts.analyticalMemory || emptyAnalyticalMemory(),
+    episode: productBehavioral.behavioralContext?.episode || null,
+    resumeObserved: Boolean(productBehavioral.behavioralContext?.resumeObserved),
+    pathTag: null,
+    conclusionText: null,
+    asOf: p7Window?.end || null
+  });
+  const behavioralContextForLayer = productBehavioral.behavioralContext
+    ? {
+        ...productBehavioral.behavioralContext,
+        obsoleteAdviceCodes: episodeMemPre.obsoleteAdviceCodes || []
+      }
+    : null;
   const p7Pack = measure('p7Layer', () =>
     applyP7Layer({
       discoveries: named,
       snapshot: opts.snapshot || null,
-      window: opts.window || comparisons.period?.window || null,
+      window: p7Window,
       getExerciseNameById: opts.getExerciseNameById || null,
       openEnd: openEndP7,
-      programChanged: Boolean(opts.programChanged),
-      plannedMissEvidence: opts.plannedMissEvidence ?? null,
+      programChanged:
+        Boolean(opts.programChanged) || Boolean(productBehavioral.programChanged),
+      plannedMissEvidence:
+        opts.plannedMissEvidence ?? productBehavioral.plannedMissEvidence ?? null,
       horizonDays: voiceKeyForP7 === 'week' ? 21 : 28,
-      voiceKey: voiceKeyForP7
+      voiceKey: voiceKeyForP7,
+      userObjective: resolvedObjective,
+      plannedFamilyWeekly: opts.plannedFamilyWeekly || null,
+      programHistoricallyReconstructible:
+        opts.programHistoricallyReconstructible != null
+          ? Boolean(opts.programHistoricallyReconstructible)
+          : Boolean(productBehavioral.programHistoricallyReconstructible),
+      behavioralContext: behavioralContextForLayer
     })
   );
+  const behavioralCard = (p7Pack.extras || []).find(
+    (e) => e?.kind === 'disc_p7_behavioral_intelligence'
+  );
+  const episodeMem = evolveBehavioralEpisodeMemory({
+    priorMemory: opts.analyticalMemory || emptyAnalyticalMemory(),
+    episode: productBehavioral.behavioralContext?.episode || null,
+    resumeObserved: Boolean(productBehavioral.behavioralContext?.resumeObserved),
+    pathTag: behavioralCard?.metrics?.behavioralPath || p7Pack.behavioral?.pathTag || null,
+    conclusionText: behavioralCard?.body || p7Pack.behavioral?.implication?.text || null,
+    asOf: p7Window?.end || null
+  });
+  if (behavioralCard && episodeMem) {
+    behavioralCard.metrics = {
+      ...(behavioralCard.metrics || {}),
+      episodeMemory: {
+        episodeId: episodeMem.episodeId,
+        state: episodeMem.state,
+        transition: episodeMem.transition,
+        newFacts: episodeMem.newFacts,
+        priorState: episodeMem.priorState,
+        obsoleteAdviceCodes: episodeMem.obsoleteAdviceCodes
+      }
+    };
+  }
+  // Nutrition P7 — abstention ou coche plan uniquement (jamais carence inventée).
+  const nutritionP7 = buildP7NutritionImplication({
+    snapshot: opts.snapshot || null,
+    window: p7Window,
+    userObjective: resolvedObjective
+  });
+  if (!nutritionP7.abstained && nutritionP7.implication) {
+    p7Pack.extras = [
+      ...(p7Pack.extras || []),
+      {
+        id: `p7|nutrition|${p7Window?.end || 'x'}`,
+        kind: 'disc_p7_nutrition_coverage',
+        nature: 'now',
+        family: 'nutrition',
+        title: 'Nutrition : suivi de plan (sans conclusion d’apports)',
+        body: [
+          nutritionP7.implication.text,
+          nutritionP7.advice?.text || null,
+          (nutritionP7.limits || []).slice(0, 2).join(' ')
+        ]
+          .filter(Boolean)
+          .join(' '),
+        evidence: 'nutritionPlanChecks',
+        metrics: {
+          p7: { ...nutritionP7, visible: true },
+          informativeValue: 70
+        }
+      }
+    ];
+  }
+  p7Pack.meta = {
+    ...(p7Pack.meta || {}),
+    productBehavioral: {
+      triggered: productBehavioral.triggered,
+      abstainClass: productBehavioral.abstainClass,
+      coverage: productBehavioral.coverage,
+      objectiveKnown: Boolean(productBehavioral.objective?.known)
+    },
+    episodeMemory: episodeMem
+      ? {
+          state: episodeMem.state,
+          transition: episodeMem.transition,
+          newFacts: episodeMem.newFacts,
+          episodeId: episodeMem.episodeId
+        }
+      : null,
+    nutritionAbstention: nutritionP7.abstained
+      ? {
+          reason: nutritionP7.abstainReason,
+          class: nutritionP7.abstainClass,
+          coverage: nutritionP7.coverage
+        }
+      : null,
+    nextAnalyticalMemory: episodeMem?.memory || null
+  };
   const all = [...(p7Pack.discoveries || named), ...(p7Pack.extras || [])];
   const editorialTrace = all
     .map((d) => {
@@ -554,9 +676,169 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       omissionCtx: structuralPack?.omissionCtx || null
     },
     p7: {
+      schema: 'momentum.p7PeriodLayer.v1',
       meta: p7Pack?.meta || null,
       identityReady: Boolean(p7Pack?.identity?.ready),
-      extrasCount: (p7Pack?.extras || []).length
+      identity: p7Pack?.identity?.ready
+        ? {
+            ready: true,
+            meanPerWeek: p7Pack.identity.frequency?.meanPerWeek ?? null,
+            stdPerWeek: p7Pack.identity.frequency?.stdPerWeek ?? null,
+            currentPerWeek: p7Pack.identity.frequency?.currentPerWeek ?? null,
+            recentPerWeek: p7Pack.identity.frequency?.recentPerWeek ?? null,
+            bandLow: p7Pack.identity.frequency?.bandLow ?? null,
+            bandHigh: p7Pack.identity.frequency?.bandHigh ?? null,
+            zScore: p7Pack.identity.frequency?.zScore ?? null,
+            sampleTrainingDays: p7Pack.identity.sample?.trainingDays ?? null,
+            sampleWeeks: p7Pack.identity.sample?.weeks ?? null
+          }
+        : {
+            ready: false,
+            reason: p7Pack?.identity?.reason || 'identity_not_ready',
+            status: 'not_ready'
+          },
+      footprint: p7Pack?.footprint
+        ? {
+            ready: Boolean(p7Pack.footprint.ready),
+            reason: p7Pack.footprint.reason || null,
+            structure: p7Pack.footprint.structure
+              ? {
+                  trainingDaysObserved: p7Pack.footprint.structure.trainingDaysObserved ?? null,
+                  weeksObserved: p7Pack.footprint.structure.weeksObserved ?? null,
+                  meanPerWeek: p7Pack.footprint.structure.frequency?.meanPerWeek ?? null,
+                  stdPerWeek: p7Pack.footprint.structure.frequency?.stdPerWeek ?? null
+                }
+              : null,
+            dynamics: p7Pack.footprint.dynamics
+              ? {
+                  trajectory: p7Pack.footprint.dynamics.trajectory || null,
+                  recentRate: p7Pack.footprint.dynamics.recentRate ?? null,
+                  historicalMean: p7Pack.footprint.dynamics.historicalMean ?? null
+                }
+              : null,
+            interruptions: p7Pack.footprint.interruptions
+              ? {
+                  openQuiet: Boolean(p7Pack.footprint.interruptions.openQuiet),
+                  openConfirmed: Boolean(p7Pack.footprint.interruptions.openConfirmed),
+                  closedQuietCount: (
+                    p7Pack.footprint.interruptions.quietStretches?.referenceEpisodes || []
+                  ).length,
+                  note: p7Pack.footprint.interruptions.note || null
+                }
+              : null,
+            resilience: p7Pack.footprint.resilience
+              ? {
+                  fromQuietN: p7Pack.footprint.resilience.fromQuietStretches?.n ?? null,
+                  fromMissN: p7Pack.footprint.resilience.fromConfirmedMisses?.n ?? null
+                }
+              : null
+          }
+        : {
+            ready: false,
+            reason: 'footprint_not_computed',
+            status: 'not_calculated'
+          },
+      qualification: (() => {
+        const cov =
+          behavioralContextForLayer?.coverage ||
+          productBehavioral?.coverage ||
+          null;
+        const events = behavioralContextForLayer?.qualifiedEvents || [];
+        const sum = events.length
+          ? summarizeQualificationSet(events)
+          : behavioralContextForLayer?.coverage?.summary || null;
+        const counts = sum?.counts || {};
+        if (!cov && !events.length) {
+          return {
+            status: productBehavioral?.ok === false ? 'abstention_justified' : 'absent_from_context',
+            abstainClass: productBehavioral?.abstainClass || null,
+            abstainReason: productBehavioral?.abstainReason || null,
+            note:
+              productBehavioral?.abstainClass === 'plan_historique_absent'
+                ? 'Aucun plan historique compare-eligible : pas d’absences confirmables inventées.'
+                : 'Contexte de qualification non disponible sur ce run.'
+          };
+        }
+        return {
+          status: 'computed',
+          studiedDays: cov?.daysStudied ?? cov?.studiedDays ?? events.length ?? null,
+          dataCoverage: {
+            frozenCompareEligibleDays: cov?.frozenCompareEligibleDays ?? null,
+            recordedDays: cov?.recordedDays ?? null,
+            reconstructible: Boolean(cov?.reconstructible),
+            hasSignal: Boolean(cov?.hasSignal),
+            abstainClass: cov?.abstainClass || null
+          },
+          historicalPlansReliable: cov?.frozenCompareEligibleDays ?? null,
+          compareEligiblePlans: cov?.frozenCompareEligibleDays ?? null,
+          recordedDays: cov?.recordedDays ?? null,
+          confirmedAbsences: sum?.confirmedMisses ?? counts.confirmed_missed ?? 0,
+          unknownDays:
+            (counts.no_record || 0) +
+            (counts.unknown_coverage || 0) +
+            (counts.plan_not_reconstructible || 0),
+          openDays: counts.open_day || 0,
+          documentedRests: (counts.programmed_rest || 0) + (counts.voluntary_rest || 0),
+          postponedRealized: counts.postponed_realized || 0,
+          qualificationCounts: counts,
+          mayInterpretMissed: Boolean(sum?.mayInterpretMissed),
+          reconstructible: Boolean(cov?.reconstructible),
+          abstainClass: cov?.abstainClass || productBehavioral?.abstainClass || null,
+          note: 'Journée sans enregistrement ≠ absence confirmée.'
+        };
+      })(),
+      extrasCount: (p7Pack?.extras || []).length,
+      arbitration: p7Pack?.arbitration
+        ? {
+            abstained: Boolean(p7Pack.arbitration.abstained),
+            abstainReason: p7Pack.arbitration.abstainReason || p7Pack.arbitration.reason || null,
+            published: (p7Pack.arbitration.published || []).slice(0, 8).map((a) => ({
+              id: a.id || null,
+              type: a.type || null,
+              text: a.text ? String(a.text).slice(0, 160) : null
+            })),
+            suppressed: (p7Pack.arbitration.suppressed || p7Pack.arbitration.redundant || [])
+              .slice(0, 8)
+              .map((a) => ({
+                id: a.id || null,
+                reason: a.reason || a.cause || null
+              })),
+            tensions: (p7Pack.arbitration.tensions || []).slice(0, 6),
+            unifiedBalance: p7Pack.arbitration.unifiedBalance || p7Pack.arbitration.bilan || null
+          }
+        : null,
+      recoveryContexts: (p7Pack?.recoveryPack?.contexts || []).slice(0, 8).map((c) => ({
+        kind: c.kind || null,
+        label: c.label || null,
+        status: c.status || null
+      })),
+      behavioral: p7Pack?.behavioral
+        ? {
+            abstained: Boolean(p7Pack.behavioral.abstained),
+            abstainReason: p7Pack.behavioral.abstainReason || null,
+            pathTag: p7Pack.behavioral.pathTag || null,
+            dimensions: p7Pack.behavioral.dimensions || null,
+            normalities: p7Pack.behavioral.normalities || null
+          }
+        : null,
+      abstentions: {
+        regularity: p7Pack?.meta?.regularityAbstention || null,
+        recovery: p7Pack?.meta?.recoveryAbstention || null,
+        scenario: p7Pack?.meta?.scenarioAbstention || null,
+        behavioral: p7Pack?.meta?.behavioralAbstention || null
+      },
+      episodeMemory: p7Pack?.meta?.episodeMemory || null,
+      objective: productBehavioral?.objective || null,
+      nutrition: nutritionP7?.abstained
+        ? {
+            status: 'abstention_justified',
+            abstainReason: nutritionP7.abstainReason,
+            coverage: nutritionP7.coverage || null
+          }
+        : nutritionP7?.implication
+          ? { status: 'computed', code: nutritionP7.implication.code || null }
+          : { status: 'not_applicable' },
+      discoveryRelations: p7Pack?.discoveryRelations || null
     },
     structuralGraph: structuralPack?.graph || null,
     packRole: 'pipeline',
@@ -584,8 +866,22 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       abstentions: p36Pack.abstentions || []
     },
     extras,
-    memoryUpdates: extras?._memoryUpdates || [],
+    memoryUpdates: [
+      ...(extras?._memoryUpdates || []),
+      ...(episodeMem?.memory
+        ? [
+            {
+              source: 'p7_behavioral_episode',
+              memory: episodeMem.memory,
+              transition: episodeMem.transition,
+              state: episodeMem.state
+            }
+          ]
+        : [])
+    ],
     analyticalMemoryOut: (() => {
+      // Priorité : mémoire comportementale P7 (dernière) > updates collectifs > prior
+      if (episodeMem?.memory) return episodeMem.memory;
       const updates = extras?._memoryUpdates || [];
       if (!updates.length) return opts.analyticalMemory || null;
       return updates[updates.length - 1]?.memory || opts.analyticalMemory || null;

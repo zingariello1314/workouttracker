@@ -241,14 +241,15 @@ function repertoireIdea(dossier) {
   const label = userFacingExerciseLabel(exit.name);
   // Sans vrai libellé : ne pas publier « Exercice 1596… » (rejeté + illisible)
   if (label === 'un mouvement') return null;
+  // Absence d’enregistrement ≠ exercice abandonné / performance à zéro démontrée.
   return {
     role: 'evolution',
     analysisType: 'evolution',
-    title: `${label} a quitté cette fenêtre`,
-    body: `${label} comptait ${fmtInt(exit.reps)} répétitions sur la période précédente et tombe à zéro ici. Le mouvement disparaît du journal sur cette fenêtre. ${
+    title: `${label} : aucune répétition enregistrée sur cette fenêtre`,
+    body: `Tu avais enregistré ${fmtInt(exit.reps)} répétitions de ${label} sur la période précédente. Aucune répétition de cet exercice n’est enregistrée sur la fenêtre actuelle. ${
       dossier.voice === 'week'
-        ? `Sur une fenêtre courte, la capacité spécifique tient encore. Le reprendre plus bas que ${fmtInt(exit.reps)} montre si le geste revient.`
-        : `Sur cette durée, l'absence pèse plus qu'une semaine sautée. S'il ne revient pas sur la fenêtre suivante, c'est un changement de répertoire.`
+        ? `Sur une fenêtre courte, cela ne suffit pas à conclure que le mouvement a quitté ta pratique — les prochaines séances le diront.`
+        : `Il faudra davantage d’observations pour savoir si ce mouvement a réellement quitté ta pratique, ou s’il s’agit seulement d’une période sans enregistrement de ce geste.`
     }`,
     factId: `exit|${String(label).toLowerCase()}|${dossier.voice || ''}`,
     metrics: {
@@ -256,6 +257,8 @@ function repertoireIdea(dossier) {
       repsThen: exit.reps,
       repsNow: 0,
       name: label,
+      absenceKind: 'no_recorded_reps',
+      notConfirmedAbandonment: true,
       observedValues: [
         { id: 'priorWindowReps', value: exit.reps, unit: 'reps' },
         { id: 'currentWindowReps', value: 0, unit: 'reps' }

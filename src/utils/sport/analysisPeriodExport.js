@@ -441,6 +441,8 @@ export function buildPeriodAuditDossier({
       bundle?.recapAssessment?.periodDiscoveries?.analyticalMemoryOut ||
       bundle?.analyticalMemoryOut ||
       null,
+    /** Couche P7 compacte déjà calculée — ne pas recalculer à l’export. */
+    p7: discoveries.p7 || assessment.periodDiscoveries?.p7 || null,
     dom,
     publicationTrace: Array.isArray(publicationTrace) ? publicationTrace.slice(-40) : null
   };

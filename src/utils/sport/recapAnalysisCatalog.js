@@ -631,8 +631,8 @@ const ANALYSES = [
       if (!best) return null;
       return {
         strength: Math.min(90, 60 + best.idle / 10),
-        title: `${best.name} a quitté la rotation`,
-        body: `${best.sessions} séances enregistrées, puis plus rien depuis ${best.idle} jours (dernière fois le ${best.last}). Ce n’est pas une semaine sans ce mouvement : c’est une disparition dans le parcours.`
+        title: `${best.name} : plus aucune séance enregistrée depuis longtemps`,
+        body: `${best.sessions} séances enregistrées, puis aucune depuis ${best.idle} jours (dernière le ${best.last}). Sur cette durée, l’absence d’enregistrement est nette — sans preuve externe, on ne peut toutefois pas affirmer que le mouvement a définitivement quitté ta pratique réelle.`
       };
     }
   },

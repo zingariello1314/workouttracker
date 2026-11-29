@@ -274,14 +274,25 @@ export function composeVolumeFrequencyContentReading({
     driver = `Fréquence (${fmtPct(split.frequencyPct)}) et contenu (${fmtPct(split.contentPct)}) contribuent tous les deux.`;
   }
 
-  const conclusion = [
-    `${labelBefore} : ${fmtInt(repsBefore)} répétitions en ${daysBefore} journées de renforcement (≈${fmtInt(split.repsPerSessionBefore)} / journée).`,
-    `${labelAfter} : ${fmtInt(repsAfter)} répétitions en ${daysAfter} journées de renforcement (≈${fmtInt(split.repsPerSessionAfter)} / journée).`,
-    `Écart total ${fmtPct(volPct)} — contribution fréquence ${formatRepDelta(split.frequency)}, contenu ${formatRepDelta(split.content)}.`,
-    driver
+  const contrastUpLessContent = contrast && volPct > 0 && split.contentPct < -5;
+  // L1 — thèse immédiate (chiffres décisifs) avant la décomposition comptable.
+  const L1 = contrastUpLessContent
+    ? `Tu as enregistré davantage de répétitions au total (${fmtInt(repsBefore)} → ${fmtInt(repsAfter)}), surtout parce que tu as pratiqué plus de journées (${daysBefore} → ${daysAfter}), alors que le volume moyen par journée active a diminué (≈${fmtInt(split.repsPerSessionBefore)} → ≈${fmtInt(split.repsPerSessionAfter)}).`
+    : contrast && volPct < 0 && split.contentPct > 0
+      ? `Le volume total baisse (${fmtInt(repsBefore)} → ${fmtInt(repsAfter)}) alors que le contenu moyen par journée active augmente — la baisse vient surtout d’une fréquence plus faible (${daysBefore} → ${daysAfter} j.).`
+      : driver;
+
+  const L2_context = [
+    `${labelBefore} : ${fmtInt(repsBefore)} répétitions en ${daysBefore} journées (≈${fmtInt(split.repsPerSessionBefore)} / j.).`,
+    `${labelAfter} : ${fmtInt(repsAfter)} répétitions en ${daysAfter} journées (≈${fmtInt(split.repsPerSessionAfter)} / j.).`
   ].join(' ');
 
-  const contrastUpLessContent = contrast && volPct > 0 && split.contentPct < -5;
+  const L3_decomp = `Évolution du volume total : ${fmtPct(volPct)}. Environ ${formatRepDelta(split.frequency)} répétitions tiennent au nombre de journées actives, et ${formatRepDelta(split.content)} au volume moyen par journée (calcul sur les totaux, pas séance par séance).`;
+
+  const conclusion = [L1, L2_context, L3_decomp, driver !== L1 ? driver : null]
+    .filter(Boolean)
+    .join(' ');
+
   return {
     coverage: 'concluded',
     conclusion,
@@ -297,6 +308,11 @@ export function composeVolumeFrequencyContentReading({
           ? 'Le volume suit surtout le contenu des séances'
           : 'Fréquence et contenu co-expliquent le volume',
     decomposition: split,
+    readingLevels: {
+      L1_immediate: L1,
+      L2_mechanism: driver,
+      L3_proofs: L3_decomp
+    },
     kind: 'disc_composed_volume_decomp'
   };
 }

@@ -290,23 +290,74 @@ function buildVolumeFreqContent(m, discovery) {
   if (freq == null || content == null) return null;
   // Inconnu ≠ zéro : si avant/après absents, on affiche quand même les contributions.
   const resolvedNet = net != null ? net : freq + content;
-  const reconOk = Math.abs(freq + content - resolvedNet) < 1.5;
+  // Réconciliation affichage : arrondir fréquence, residualiser contenu sur le net.
+  const freqDisplay = Math.round(freq);
+  const contentDisplay = Math.round(resolvedNet) - freqDisplay;
+  const reconOk = freqDisplay + contentDisplay === Math.round(resolvedNet);
   const labelBefore = m.labelBefore || m.prevWindowLabel || null;
   const labelAfter = m.labelAfter || m.recentWindowLabel || null;
   const winBefore = m.prevWindow || m.previousWindow || null;
   const winAfter = m.recentWindow || m.window || null;
+  const daysBefore = num(m.strengthDaysBefore ?? m.sessionsBefore ?? m.daysBefore);
+  const daysAfter = num(m.strengthDaysAfter ?? m.sessionsAfter ?? m.daysAfter);
+  const perBefore =
+    before != null && daysBefore > 0 ? Math.round(before / daysBefore) : null;
+  const perAfter = after != null && daysAfter > 0 ? Math.round(after / daysAfter) : null;
+  // Séries du graphique = uniquement des répétitions (même unité).
+  // Jours et reps/jour restent en contexte textuel — jamais sur le même axe.
   return {
     kind: 'volume_freq_content',
-    title: 'Décomposition du volume',
-    alt: `Volume ${before ?? '?'} → ${after ?? '?'} : contribution fréquence ${freq >= 0 ? '+' : ''}${Math.round(freq)}, contenu ${content >= 0 ? '+' : ''}${Math.round(content)}, net ${resolvedNet >= 0 ? '+' : ''}${Math.round(resolvedNet)}.`,
+    title: 'Ce qui explique l’évolution du volume',
+    alt: `Volume ${before ?? '?'} → ${after ?? '?'}${
+      daysBefore != null && daysAfter != null ? ` · ${daysBefore}→${daysAfter} j.` : ''
+    }${
+      perBefore != null && perAfter != null ? ` · ≈${perBefore}→≈${perAfter} /j.` : ''
+    } : part liée aux journées ${freqDisplay >= 0 ? '+' : ''}${freqDisplay}, part liée au contenu ${contentDisplay >= 0 ? '+' : ''}${contentDisplay}, évolution nette ${resolvedNet >= 0 ? '+' : ''}${Math.round(resolvedNet)}.`,
     revision: revisionOf(discovery, m),
     series: [
-      { id: 'before', label: labelBefore || 'Avant', value: before, unit: 'reps' },
-      { id: 'freq', label: 'Effet fréquence', value: Math.round(freq), unit: 'reps', role: 'contribution' },
-      { id: 'content', label: 'Effet contenu', value: Math.round(content), unit: 'reps', role: 'contribution' },
-      { id: 'after', label: labelAfter || 'Après', value: after, unit: 'reps' },
-      { id: 'net', label: 'Variation nette', value: Math.round(resolvedNet), unit: 'reps', role: 'net' }
+      { id: 'before', label: labelBefore || 'Avant', value: before, unit: 'reps', role: 'period' },
+      {
+        id: 'freq',
+        label: 'Lié aux journées',
+        value: freqDisplay,
+        unit: 'reps',
+        role: 'contribution'
+      },
+      {
+        id: 'content',
+        label: 'Lié au contenu',
+        value: contentDisplay,
+        unit: 'reps',
+        role: 'contribution'
+      },
+      { id: 'after', label: labelAfter || 'Après', value: after, unit: 'reps', role: 'period' },
+      {
+        id: 'net',
+        label: 'Évolution nette',
+        value: Math.round(resolvedNet),
+        unit: 'reps',
+        role: 'net'
+      }
     ],
+    axisUnit: 'reps',
+    forbidMixedUnitsOnAxis: true,
+    contextComparisons: {
+      days: {
+        unit: 'days',
+        before: daysBefore,
+        after: daysAfter,
+        label: daysBefore != null && daysAfter != null ? `${daysBefore} → ${daysAfter} journées` : null
+      },
+      perDay: {
+        unit: 'reps/day',
+        before: perBefore,
+        after: perAfter,
+        label:
+          perBefore != null && perAfter != null
+            ? `≈${perBefore} → ≈${perAfter} reps/journée`
+            : null
+      }
+    },
     meta: {
       windows: { before: winBefore, after: winAfter },
       windowLabels: { before: labelBefore, after: labelAfter },
@@ -315,10 +366,13 @@ function buildVolumeFreqContent(m, discovery) {
         metric: 'total_reps_comparable_windows',
         note: m.population || 'strength_positive_reps_days'
       },
+      days: { before: daysBefore, after: daysAfter },
+      perDay: { before: perBefore, after: perAfter },
       reconciliationOk: reconOk,
+      roundingPolicy: 'round_freq_residualize_content_to_net',
       signed: {
-        freq: Math.round(freq),
-        content: Math.round(content),
+        freq: freqDisplay,
+        content: contentDisplay,
         net: Math.round(resolvedNet)
       }
     }
