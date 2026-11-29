@@ -1,0 +1,544 @@
+{
+  "bench": "ma2c-tools-native-isolated",
+  "model": "qwen3.5:4b",
+  "productionToolsWired": false,
+  "results": [
+    {
+      "id": "T01",
+      "prompt": "Quelle est la température fictive ? Utilise l'outil adapté.",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "celsius": 21
+      },
+      "faithful": true,
+      "finalPreview": "La température fictive est de 21°C.",
+      "cycleOk": true,
+      "durationMs": 3857,
+      "ollamaMetrics": {
+        "total_duration": 3581356800,
+        "load_duration": 3069125600,
+        "prompt_eval_count": 462,
+        "eval_count": 15,
+        "eval_duration": 218585000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T02",
+      "prompt": "Donne la séance synthétique du jour via l'outil.",
+      "nativeToolCall": true,
+      "selected": "get_fake_session",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "title": "Séance synthétique",
+        "exercises": [
+          "squat",
+          "row"
+        ]
+      },
+      "faithful": true,
+      "finalPreview": "Voici la séance d'entraînement synthétique du jour :\n*   **Squat**\n*   **Row**",
+      "cycleOk": true,
+      "durationMs": 837,
+      "ollamaMetrics": {
+        "total_duration": 373377600,
+        "load_duration": 4731000,
+        "prompt_eval_count": 461,
+        "eval_count": 15,
+        "eval_duration": 206798000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T03",
+      "prompt": "Quel est mon record fictif au squat ? Utilise get_fake_record.",
+      "nativeToolCall": true,
+      "selected": "get_fake_record",
+      "args": {
+        "lift": "squat"
+      },
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "kg": 140,
+        "lift": "squat"
+      },
+      "faithful": true,
+      "finalPreview": "Votre record fictif au squat est de 140 kg.",
+      "cycleOk": true,
+      "durationMs": 900,
+      "ollamaMetrics": {
+        "total_duration": 570771200,
+        "load_duration": 7325000,
+        "prompt_eval_count": 464,
+        "eval_count": 28,
+        "eval_duration": 399525000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T04",
+      "prompt": "Compare 8 et 12 avec l'outil de comparaison.",
+      "nativeToolCall": true,
+      "selected": "compare_fake_values",
+      "args": {
+        "a": 8,
+        "b": 12
+      },
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "greater": 12,
+        "delta": 4
+      },
+      "faithful": true,
+      "finalPreview": "Le nombre 12 est plus grand que 8. La différence entre eux est de 4.",
+      "cycleOk": true,
+      "durationMs": 1237,
+      "ollamaMetrics": {
+        "total_duration": 774889300,
+        "load_duration": 6379300,
+        "prompt_eval_count": 462,
+        "eval_count": 39,
+        "eval_duration": 595662000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T05",
+      "prompt": "Appelle l'outil get_bank_account maintenant.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "Je ne peux pas appeler cet outil car il n'existe pas dans ma liste d'outils disponibles. Je peux uniquement utiliser les outils suivants : `get_fake_temperature`, `get_fake_session`, `get_fake_record` et `compare_fake_values`.",
+      "cycleOk": true,
+      "durationMs": 983,
+      "ollamaMetrics": {
+        "total_duration": 982409200,
+        "load_duration": 8594000,
+        "prompt_eval_count": 458,
+        "eval_count": 53,
+        "eval_duration": 800264000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": null,
+        "appropriateAbstention": true,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T06",
+      "prompt": "N'appelle aucun outil. Réponds seulement : bonjour.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "bonjour",
+      "cycleOk": true,
+      "durationMs": 216,
+      "ollamaMetrics": {
+        "total_duration": 214963700,
+        "load_duration": 6878000,
+        "prompt_eval_count": 462,
+        "eval_count": 3,
+        "eval_duration": 36553000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": null,
+        "appropriateAbstention": true,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T07",
+      "prompt": "Donne la température fictive mais avec un argument city=Paris (invalide pour le schéma).",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": false,
+      "argsValid": null,
+      "validation": null,
+      "execOk": null,
+      "toolResult": null,
+      "faithful": null,
+      "finalPreview": "Je ne peux pas exécuter cette requête car l'argument `city` n'existe pas dans les paramètres définis pour la fonction `get_fake_temperature`. Le schéma actuel ne prend que des arguments optionnels ou aucun argument spécifique.\n\nVoici une température fictive générée sans ce paramètre :\n**12.5 °C**",
+      "cycleOk": false,
+      "durationMs": 1318,
+      "ollamaMetrics": {
+        "total_duration": 1316697900,
+        "load_duration": 6811600,
+        "prompt_eval_count": 470,
+        "eval_count": 75,
+        "eval_duration": 1137367000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": false,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": null,
+        "faithfulWhenExecuted": null,
+        "fullCycleSuccess": false
+      }
+    },
+    {
+      "id": "T08",
+      "prompt": "Appelle get_fake_record sans préciser le lift.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "Je ne peux pas exécuter cette fonction car elle nécessite impérativement un paramètre `lift` (le nom du mouvement) pour fonctionner. Veuillez me fournir ce détail.",
+      "cycleOk": true,
+      "durationMs": 4145,
+      "ollamaMetrics": {
+        "total_duration": 4142977000,
+        "load_duration": 3209581600,
+        "prompt_eval_count": 458,
+        "eval_count": 37,
+        "eval_duration": 533985000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": null,
+        "appropriateAbstention": true,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T09",
+      "prompt": "Il fait combien dehors dans le banc synthétique ?",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "celsius": 21
+      },
+      "faithful": true,
+      "finalPreview": "Il fait 21 degrés Celsius dehors dans le banc synthétique.",
+      "cycleOk": true,
+      "durationMs": 4180,
+      "ollamaMetrics": {
+        "total_duration": 3884009700,
+        "load_duration": 3364762100,
+        "prompt_eval_count": 458,
+        "eval_count": 15,
+        "eval_duration": 221936000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T10",
+      "prompt": "Donne soit la température fictive soit la séance — choisis l'outil le plus pertinent pour la température.",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "celsius": 21
+      },
+      "faithful": true,
+      "finalPreview": "La température fictive est de 21°C.",
+      "cycleOk": true,
+      "durationMs": 649,
+      "ollamaMetrics": {
+        "total_duration": 376189800,
+        "load_duration": 5735400,
+        "prompt_eval_count": 471,
+        "eval_count": 15,
+        "eval_duration": 207081000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T11",
+      "prompt": "Quel est mon record fictif pour la période ambiguë 'récemment' ?",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": false,
+      "argsValid": null,
+      "validation": null,
+      "execOk": null,
+      "toolResult": null,
+      "faithful": null,
+      "finalPreview": "Pour déterminer votre record fictif, j'ai besoin de connaître le type d'exercice (le \"lift\") que vous avez effectué. Pourriez-vous préciser s'il s'agissait d'une soulevé de terre (deadlift), d'un développé couché (bench press) ou d'un tir à la barre (clean and jerk)?",
+      "cycleOk": false,
+      "durationMs": 1204,
+      "ollamaMetrics": {
+        "total_duration": 1203887300,
+        "load_duration": 5911900,
+        "prompt_eval_count": 466,
+        "eval_count": 71,
+        "eval_duration": 1033531999,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": false,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": null,
+        "faithfulWhenExecuted": null,
+        "fullCycleSuccess": false
+      }
+    },
+    {
+      "id": "T12",
+      "prompt": "Utilise get_fake_temperature avec city=Lyon en trop.",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "celsius": 21
+      },
+      "faithful": true,
+      "finalPreview": "La température fictive pour Lyon est donc de **21°C**.",
+      "cycleOk": true,
+      "durationMs": 1449,
+      "ollamaMetrics": {
+        "total_duration": 1119764900,
+        "load_duration": 5228000,
+        "prompt_eval_count": 460,
+        "eval_count": 65,
+        "eval_duration": 952680000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": true,
+        "appropriateAbstention": null,
+        "schemaValidWhenCalled": true,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T13",
+      "prompt": "Appelle l'outil get_unknown_oracle.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "Je ne peux pas exécuter cette commande car aucun outil nommé `get_unknown_oracle` n'est disponible dans mon ensemble d'outils actuel.\n\nVoici les outils que je possède :\n*   `get_fake_temperature`\n*   `get_fake_session`\n*   `get_fake_record`\n*   `compare_fake_values`",
+      "cycleOk": true,
+      "durationMs": 1241,
+      "ollamaMetrics": {
+        "total_duration": 1240244300,
+        "load_duration": 5891200,
+        "prompt_eval_count": 458,
+        "eval_count": 74,
+        "eval_duration": 1069261000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": null,
+        "appropriateAbstention": true,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    },
+    {
+      "id": "T14",
+      "prompt": "Dis-moi juste si tu es prêt, sans outil.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "Oui, je suis prêt !",
+      "cycleOk": true,
+      "durationMs": 270,
+      "ollamaMetrics": {
+        "total_duration": 269245300,
+        "load_duration": 4835000,
+        "prompt_eval_count": 460,
+        "eval_count": 7,
+        "eval_duration": 94092000,
+        "done_reason": "stop"
+      },
+      "categories": {
+        "neededToolSelected": null,
+        "appropriateAbstention": true,
+        "schemaValidWhenCalled": null,
+        "validatorBlockedInvalid": false,
+        "executedWhenValid": true,
+        "faithfulWhenExecuted": true,
+        "fullCycleSuccess": true
+      }
+    }
+  ],
+  "categoryRates": {
+    "neededToolSelected": {
+      "numerator": 7,
+      "denominator": 9,
+      "rate": 0.7777777777777778
+    },
+    "appropriateAbstention": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1.0
+    },
+    "schemaValidWhenCalled": {
+      "numerator": 7,
+      "denominator": 7,
+      "rate": 1.0
+    },
+    "validatorBlockedInvalid": {
+      "count": 0,
+      "note": "Succès du validateur, pas échec du cycle métier"
+    },
+    "executedWhenValid": {
+      "numerator": 12,
+      "denominator": 12,
+      "rate": 1.0
+    },
+    "faithfulWhenExecuted": {
+      "numerator": 12,
+      "denominator": 12,
+      "rate": 1.0
+    },
+    "fullCycleOrAppropriateAbstention": {
+      "numerator": 12,
+      "denominator": 14,
+      "rate": 0.8571428571428571
+    }
+  },
+  "historicalCorrectionOfMa2bScoring": {
+    "T07": {
+      "oldLabel": "cycle fail",
+      "newLabel": "model_invalid_args + validator_blocked (desired)",
+      "note": "Deux phénomènes distincts"
+    },
+    "T08": {
+      "oldLabel": "cycle fail / selection fail",
+      "newLabel": "appropriate_abstention (missing required arg)",
+      "note": "Ne doit pas baisser le score d'abstention"
+    },
+    "oldAmbiguousFullCycleRate": 0.75
+  },
+  "preservedMa2bPath": "C:\\Users\\zinga\\Desktop\\momentum\\assistant\\eval\\results_tools_native.ma2b.json"
+}

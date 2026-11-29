@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import hashlib
 from urllib.parse import urlsplit
 
 from .tokenstore import tokens_match
+
+
+def session_owner_key(session_token: str) -> str:
+    """Empreinte stable d'une session — jamais le jeton brut stocké sur la conversation."""
+    return hashlib.sha256(session_token.encode("utf-8")).hexdigest()[:32]
 
 _LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
@@ -84,3 +90,21 @@ def authorize(authorization: str | None, expected: str) -> bool:
     if presented is None:
         return False
     return tokens_match(presented, expected)
+
+
+def authorize_master_or_session(
+    authorization: str | None,
+    *,
+    master: str,
+    pairing_store,
+    origin: str | None,
+) -> tuple[bool, str]:
+    """Retourne (ok, principal) où principal ∈ {master, session, none}."""
+    presented = extract_bearer(authorization)
+    if presented is None:
+        return False, "none"
+    if tokens_match(presented, master):
+        return True, "master"
+    if pairing_store is not None and pairing_store.validate_session(presented, origin=origin):
+        return True, "session"
+    return False, "none"

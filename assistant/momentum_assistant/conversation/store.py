@@ -30,6 +30,8 @@ class Conversation:
     messages: list[Message] = field(default_factory=list)
     state: str = "idle"  # idle | generating | cancelled | error
     active_request_id: str | None = None
+    # Empreinte session (sha256 tronquée) ou "master" — cloisonnement MA3-A verify
+    owner_key: str | None = None
 
     def public(self) -> dict[str, Any]:
         return {
@@ -39,6 +41,7 @@ class Conversation:
             "state": self.state,
             "messageCount": len(self.messages),
             "activeRequestId": self.active_request_id,
+            "owned": bool(self.owner_key),
             "messages": [
                 {
                     "id": m.id,
@@ -59,9 +62,14 @@ class ConversationStore:
         self._lock = threading.RLock()
         self._items: dict[str, Conversation] = {}
 
-    def create(self) -> Conversation:
+    def create(self, *, owner_key: str | None = None) -> Conversation:
         now = time.time()
-        conv = Conversation(id=uuid.uuid4().hex, created_at=now, updated_at=now)
+        conv = Conversation(
+            id=uuid.uuid4().hex,
+            created_at=now,
+            updated_at=now,
+            owner_key=owner_key,
+        )
         with self._lock:
             self._items[conv.id] = conv
         return conv

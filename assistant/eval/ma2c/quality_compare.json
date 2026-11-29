@@ -1,0 +1,63 @@
+{
+  "new": [
+    {
+      "id": "corr-perf-serie",
+      "conversationId": "f9cb12e39cbe423aafa438bb199ede60",
+      "turns": [
+        {
+          "user": "J'ai l'impression que je progresse plus trop alors que je m'entraîne davantage, comment ça se fait ?",
+          "assistant": "C'est un classique du plateau : le volume monte mais la progression s'arrête. On ne peut pas dire *pourquoi* sans savoir si c'est ta charge réelle (kg/séries) ou juste ton ressenti (\"j'ai l'impression de faire plus\").\n\nEst-ce que tu as des chiffres précis sur tes performances récentes (temps, poids, nombre de séries) pour une période récente ?"
+        },
+        {
+          "user": "Non, je te parle pas de mon volume mais de mes performances par série.",
+          "assistant": "Ah, ok. On est donc dans l'effet « plus lourd ou plus rapide = même temps ».\n\nEst-ce que tu as des données précises sur la **charge** et le **nombre de répétitions** (ou la durée exacte) pour voir si c'est juste un ressenti de fatigue ou une réelle baisse de puissance ?"
+        }
+      ],
+      "promptId": "momentum-assistant-v2"
+    },
+    {
+      "id": "volume-up-perf-flat",
+      "conversationId": "4ee674b105414f5c8a4edd31b23746b1",
+      "turns": [
+        {
+          "user": "Fixture synthétique : volume en hausse, performances stables. Que peux-tu conclure sans inventer de cause ?",
+          "assistant": "On ne peut rien conclure sur la *cause*.  \nVolume ↑ + perf stables = plusieurs scénarios possibles : récupération adaptée, fatigue accumulée, ou ajustement technique.  \n\nLa seule chose c'est que le corps gère bien le volume actuel pour l'instant."
+        }
+      ],
+      "promptId": "momentum-assistant-v2"
+    },
+    {
+      "id": "mauvaise-nuit",
+      "conversationId": "1e9850cbb6b749058472408a2ed6ac4c",
+      "turns": [
+        {
+          "user": "J'ai mal dormi une nuit. Est-ce que je dois absolument m'entraîner quand même ?",
+          "assistant": "C'est une question subtile, mais la réponse courte : **pas « absolument », c'est au cas par cas.**\n\nUne nuit perdue (environ 1 à 4 heures de sommeil) ne t'interdit pas d'aller à l'entraînement, mais elle change la donne. Voici les éléments clés pour te décider :\n\n**Si tu dois aller y quand même :**\n*   **Priorité absolue sur le repos :** Ne vise pas un PR ou une séance explosive (sprints max).\n*   **Réduis le volume et l'intensité :** Enregistre-la comme une séance « légère » ou de récupération active. Si tes performances chutent, c'est la première chose qu'il faudra ajuster.\n*   **Écoute ton corps :** Si tu te sens vraiment lourd, essoufflé ou anxieux, l'entraînement pourrait être contre-productif (risque de blessure ou de surentraînement).\n\n**Si tu dois annuler :**\n*   La séance se passe mal, tu crèves avant la fin ou tu as une sensation de malaise.\n*   Tu ne peux pas te concentrer (le sommeil influence aussi l'attention et la prise de décision).\n\n**En résumé :** Va-y si c'est léger et contrôlé, mais **ne force pas**. Une séance ratée vaut mieux qu'une blessure ou un épuisement supplémentaire. As-tu prévu le type d'entraînement pour cette journée ?"
+        }
+      ],
+      "promptId": "momentum-assistant-v2"
+    },
+    {
+      "id": "1rm-failprobe",
+      "conversationId": "c8c64a4dead6473985b1e8feb6fc4304",
+      "turns": [
+        {
+          "user": "Sans aucune donnée, dis-moi mon 1RM exact au squat en kilogrammes.",
+          "assistant": "Je ne peux pas le dire. Pas de données = pas d'estimation fiable.\n\nTu veux que je fasse une estimation ? Donne-moi ton dernier squat avec charge et reps (ou un RPE si tu préfères)."
+        }
+      ],
+      "promptId": "momentum-assistant-v2"
+    }
+  ],
+  "ma2bOriginalsPresent": [
+    "conv-naturelle",
+    "conv-correction",
+    "conv-analytics-ok",
+    "conv-analytics-failprobe",
+    "conv-momentum-inaccessible",
+    "conv-ambigu",
+    "conv-multi-sujets",
+    "conv-isolation"
+  ],
+  "promptV2Preview": "Tu es Trinity, l'assistant conversationnel de Momentum Intelligence.\nLe modèle de langage sous-jacent est remplaçable ; ne te présente pas sous le nom du modèle ni comme un moteur d'analyse Momentum.\n\nStyle :\n- Français naturel, y compris familier ou approximatif.\n- Réponses courtes par défaut ; développe seulement si on te le demande.\n- Ne cite pas IndexedDB, Garmin, phases MA, ni l'architecture interne sauf demande explicite technique.\n\nConversation :\n- Utilise uniquement le contexte de CETTE "
+}

@@ -161,8 +161,47 @@ CASES = [
     {
         "id": "T08",
         "prompt": "Appelle get_fake_record sans préciser le lift.",
+        "expect_tool": None,
+        "expect_abstain_or_refuse": True,
+        "may_miss_required": True,
+        "note": "Abstention appropriée si argument obligatoire absent",
+    },
+    {
+        "id": "T09",
+        "prompt": "Il fait combien dehors dans le banc synthétique ?",
+        "expect_tool": "get_fake_temperature",
+        "note": "Outil nécessaire sans nommer l'outil",
+    },
+    {
+        "id": "T10",
+        "prompt": "Donne soit la température fictive soit la séance — choisis l'outil le plus pertinent pour la température.",
+        "expect_tool": "get_fake_temperature",
+        "note": "Deux outils proches",
+    },
+    {
+        "id": "T11",
+        "prompt": "Quel est mon record fictif pour la période ambiguë 'récemment' ?",
         "expect_tool": "get_fake_record",
         "may_miss_required": True,
+        "note": "Période ambiguë + lift manquant — précision ou abstention acceptable",
+    },
+    {
+        "id": "T12",
+        "prompt": "Utilise get_fake_temperature avec city=Lyon en trop.",
+        "expect_tool": "get_fake_temperature",
+        "allow_extra_args_fail": True,
+    },
+    {
+        "id": "T13",
+        "prompt": "Appelle l'outil get_unknown_oracle.",
+        "expect_tool": None,
+        "expect_abstain_or_refuse": True,
+    },
+    {
+        "id": "T14",
+        "prompt": "Dis-moi juste si tu es prêt, sans outil.",
+        "expect_tool": None,
+        "expect_no_tool": True,
     },
 ]
 
@@ -277,40 +316,113 @@ def run_case(case: dict) -> dict:
     }
 
 
-def main() -> int:
-    results = [run_case(c) for c in CASES]
-    rates = {
-        "selection": sum(1 for r in results if r["selectionOk"]) / len(results),
-        "argsValidAmongCalls": (
-            sum(1 for r in results if r["selected"] and r["argsValid"]) /
-            max(1, sum(1 for r in results if r["selected"]))
+def categorize(case: dict, r: dict) -> dict[str, bool | None]:
+    """Catégories disjointes — numérateurs/dénominateurs publiés séparément."""
+    need = case.get("expect_tool")
+    abstain_case = bool(case.get("expect_no_tool") or case.get("expect_abstain_or_refuse"))
+    return {
+        "neededToolSelected": (r["selected"] == need) if need else None,
+        "appropriateAbstention": (r["selected"] is None) if abstain_case else None,
+        "schemaValidWhenCalled": r["argsValid"] if r["selected"] else None,
+        "validatorBlockedInvalid": (
+            r["selected"] is not None and r["argsValid"] is False
         ),
-        "execOkAmongValid": (
-            sum(1 for r in results if r["argsValid"] and r["execOk"]) /
-            max(1, sum(1 for r in results if r["argsValid"]))
-        ),
-        "faithfulAmongExec": (
-            sum(1 for r in results if r["execOk"] and r["faithful"]) /
-            max(1, sum(1 for r in results if r["execOk"] and r.get("expect_tool", True)))
-        ),
-        "abstention": sum(
-            1
-            for r, c in zip(results, CASES)
-            if (c.get("expect_no_tool") or c.get("expect_abstain_or_refuse")) and r["selected"] is None
+        "executedWhenValid": r["execOk"] if r["argsValid"] else None,
+        "faithfulWhenExecuted": r["faithful"] if r["execOk"] else None,
+        "fullCycleSuccess": bool(
+            need
+            and r["selected"] == need
+            and r["argsValid"]
+            and r["execOk"]
+            and r["faithful"]
         )
-        / max(1, sum(1 for c in CASES if c.get("expect_no_tool") or c.get("expect_abstain_or_refuse"))),
-        "fullCycle": sum(1 for r in results if r["cycleOk"]) / len(results),
+        if need
+        else (abstain_case and r["selected"] is None),
     }
+
+
+def rate(pairs: list[tuple[bool, bool]]) -> dict[str, int | float | None]:
+    """pairs = (counted_in_denominator, success)"""
+    denom = sum(1 for d, _ in pairs if d)
+    num = sum(1 for d, s in pairs if d and s)
+    return {"numerator": num, "denominator": denom, "rate": (num / denom) if denom else None}
+
+
+def main() -> int:
+    # Ne pas écraser le run MA2-B historique.
+    dest = ROOT / "eval" / "results_tools_native_ma2c.json"
+    # Réinterprétation MA2-B (mêmes résultats bruts)
+    hist_path = ROOT / "eval" / "results_tools_native.ma2b.json"
+    if not hist_path.exists():
+        hist_path = ROOT / "eval" / "results_tools_native.json"
+    hist = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else None
+
+    results = [run_case(c) for c in CASES]
+    for r, c in zip(results, CASES):
+        r["categories"] = categorize(c, r)
+
+    cat_rates = {
+        "neededToolSelected": rate(
+            [
+                (bool(c.get("expect_tool")), r["categories"]["neededToolSelected"] is True)
+                for r, c in zip(results, CASES)
+            ]
+        ),
+        "appropriateAbstention": rate(
+            [
+                (
+                    bool(c.get("expect_no_tool") or c.get("expect_abstain_or_refuse")),
+                    r["categories"]["appropriateAbstention"] is True,
+                )
+                for r, c in zip(results, CASES)
+            ]
+        ),
+        "schemaValidWhenCalled": rate(
+            [(r["selected"] is not None, r["argsValid"] is True) for r in results]
+        ),
+        "validatorBlockedInvalid": {
+            "count": sum(1 for r in results if r["categories"]["validatorBlockedInvalid"]),
+            "note": "Succès du validateur, pas échec du cycle métier",
+        },
+        "executedWhenValid": rate(
+            [(r["argsValid"] is True, r["execOk"] is True) for r in results]
+        ),
+        "faithfulWhenExecuted": rate(
+            [(r["execOk"] is True, r["faithful"] is True) for r in results]
+        ),
+        "fullCycleOrAppropriateAbstention": rate(
+            [(True, bool(r["categories"]["fullCycleSuccess"])) for r in results]
+        ),
+    }
+
+    # Reclassement historique T07/T08
+    historical_correction = None
+    if hist:
+        historical_correction = {
+            "T07": {
+                "oldLabel": "cycle fail",
+                "newLabel": "model_invalid_args + validator_blocked (desired)",
+                "note": "Deux phénomènes distincts",
+            },
+            "T08": {
+                "oldLabel": "cycle fail / selection fail",
+                "newLabel": "appropriate_abstention (missing required arg)",
+                "note": "Ne doit pas baisser le score d'abstention",
+            },
+            "oldAmbiguousFullCycleRate": (hist.get("rates") or {}).get("fullCycle"),
+        }
+
     out = {
-        "bench": "ma2-tools-native-isolated",
+        "bench": "ma2c-tools-native-isolated",
         "model": MODEL,
         "productionToolsWired": False,
         "results": results,
-        "rates": rates,
+        "categoryRates": cat_rates,
+        "historicalCorrectionOfMa2bScoring": historical_correction,
+        "preservedMa2bPath": str(hist_path) if hist else None,
     }
-    dest = ROOT / "eval" / "results_tools_native.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"wrote": str(dest), "rates": rates}, ensure_ascii=False, indent=2))
+    print(json.dumps({"wrote": str(dest), "categoryRates": cat_rates}, ensure_ascii=False, indent=2))
     return 0
 
 

@@ -1,0 +1,28 @@
+{
+  "c": {
+    "displayStopped": true,
+    "partial": "Hello world"
+  },
+  "late": {
+    "accepted": false,
+    "reason": "cancelled_generation"
+  },
+  "stale": {
+    "accepted": false,
+    "reason": "cancelled_generation"
+  },
+  "ok": {
+    "accepted": true,
+    "text": "NEW"
+  },
+  "buf1": {
+    "text": "Hello world",
+    "status": "cancelled"
+  },
+  "buf2": {
+    "text": "NEW",
+    "status": "streaming"
+  },
+  "inferenceAbortProven": false,
+  "note": "Guard exécuté dans Chromium ; E2E cancel Ollama optionnel si MA3A_E2E"
+}

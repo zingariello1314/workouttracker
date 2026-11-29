@@ -29,11 +29,22 @@ describe('Mission complétude — vérité Toujours + journal', () => {
       sportEventJournal: {
         schema: 'momentum.p8SportEventJournal.v1',
         introducedAt: '2026-11-01',
-        entries: [{ eventTime: '2026-10-01', knownAt: '2026-11-01', beforeValue: 1, afterValue: 2 }]
+        entries: [
+          {
+            field: 'reps',
+            storageKey: '2026-10-20_exA',
+            eventTime: '2026-10-20',
+            knownAt: '2026-11-01T12:00:00.000Z',
+            beforeValue: 30,
+            afterValue: 36
+          }
+        ]
       }
     });
     expect(projected.sportEventJournal.entries).toHaveLength(1);
+    expect(projected.sportEventJournal.entries[0].beforeValue).toBe(30);
     const meta = pickWorkoutMetadataFromAggregate(projected);
-    expect(meta.sportEventJournal.entries[0].afterValue).toBe(2);
+    expect(meta.sportEventJournal.entries[0].beforeValue).toBe(30);
+    expect(meta.sportEventJournal.entries[0].afterValue).toBe(36);
   });
 });

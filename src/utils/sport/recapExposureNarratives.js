@@ -85,8 +85,22 @@ function habitPhrase(period, habitDays) {
 export function deriveExposureWindows(period, window) {
   const end = window?.end;
   if (!end) return null;
+  // « all » / Toujours : ne jamais inventer un début à 3650 jours.
+  if (period === 'all' || (window?.start == null && period === 'all')) {
+    const current = window?.start != null ? window : { start: null, end };
+    const habit = { start: DateHelper.addDays(end, -21), end: DateHelper.addDays(end, -1) };
+    const longTerm = { start: DateHelper.addDays(end, -89), end };
+    return {
+      current,
+      habit,
+      longTerm,
+      currentLen: window?.start != null ? Math.max(1, windowDayCount(window)) : null,
+      habitLen: windowDayCount(habit),
+      coversAllHistory: true
+    };
+  }
   const openSpan =
-    period === '2y' ? 730 : period === '1y' ? 365 : period === '6m' ? 183 : period === '3m' ? 92 : period === '30d' ? 30 : 3650;
+    period === '2y' ? 730 : period === '1y' ? 365 : period === '6m' ? 183 : period === '3m' ? 92 : period === '30d' ? 30 : 365;
   const len = window.start != null ? Math.max(1, windowDayCount(window)) : openSpan;
   const current =
     window.start != null

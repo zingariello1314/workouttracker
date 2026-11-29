@@ -6,10 +6,36 @@
  * Intégré au pipeline via `runAhpDiscoveryPass` → pool P6.
  */
 
-export const AHP_STATUS = 'pipeline_integrated';
+import {
+  qualifyAhpOrganizationSignals,
+  buildSearchTrace,
+  SOLIDITY
+} from './comparisonPolicy';
+
+export const AHP_STATUS = 'pipeline_generalized';
 export const AHP_SCHEMA = 'momentum.analyticalHypothesisPlanner.v1';
 export const AHP_PATH_ID = 'ahp-v1-organization-shift';
-export const AHP_METHOD_VERSION = 'v1.1';
+export const AHP_METHOD_VERSION = 'v1.2';
+
+/** Verdict analytique (faits) — distinct de la décision éditoriale. */
+export const AHP_ANALYTICAL = Object.freeze({
+  SUPPORTED: 'supported',
+  REFUTED: 'refuted',
+  INDETERMINATE: 'indeterminate',
+  UNTESTABLE: 'untestable',
+  NOT_RUN: 'not_run'
+});
+
+/** Décision éditoriale (publication) — distincte du verdict analytique. */
+export const AHP_EDITORIAL = Object.freeze({
+  NEW_ADMISSIBLE: 'new_admissible',
+  EQUIVALENT_EXISTING: 'equivalent_existing',
+  COMPLEMENTARY: 'complementary',
+  NOT_ADMISSIBLE: 'not_admissible',
+  ADMISSIBLE_NOT_PRIORITY: 'admissible_not_priority',
+  PUBLISHED: 'published',
+  RESERVED: 'reserved'
+});
 
 /** Kinds déjà couverts par des détecteurs classiques (pas de double carte). */
 const REDUNDANT_DETECTOR_KINDS = new Set([
@@ -18,6 +44,8 @@ const REDUNDANT_DETECTOR_KINDS = new Set([
   'disc_composed_volume_decomp',
   'ahp_organization_shift'
 ]);
+
+const MAX_QUESTIONS_PER_PASS = 5;
 
 /**
  * Formule la question candidate à partir de co-occurrences observées.
@@ -140,6 +168,8 @@ export function verifyOrganizationShiftHypothesis(input = {}) {
       reason: 'no_question',
       publishable: false,
       discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
       limits: ['aucune question formulée']
     };
   }
@@ -175,6 +205,8 @@ export function verifyOrganizationShiftHypothesis(input = {}) {
       reason: 'faits_insuffisants',
       publishable: false,
       discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.UNTESTABLE,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
       limits,
       question
     };
@@ -187,7 +219,18 @@ export function verifyOrganizationShiftHypothesis(input = {}) {
       decision: 'rejected',
       reason: 'redondant_detecteur_existant',
       publishable: false,
-      discovery: null,
+      discovery: {
+        kind: 'ahp_organization_shift',
+        verified: true,
+        metrics: {
+          sessionCountA: freqA,
+          sessionCountB: freqB,
+          meanVolumePerSessionA: volA,
+          meanVolumePerSessionB: volB
+        }
+      },
+      analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+      editorialDecision: AHP_EDITORIAL.EQUIVALENT_EXISTING,
       limits: ['éviter_double_publication'],
       question
     };
@@ -208,6 +251,8 @@ export function verifyOrganizationShiftHypothesis(input = {}) {
       reason: 'relation_non_confirmee',
       publishable: false,
       discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.REFUTED,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
       limits: ['deltas_non_opposes_sur_faits'],
       question
     };
@@ -222,6 +267,8 @@ export function verifyOrganizationShiftHypothesis(input = {}) {
       reason: 'interpretations_concurrentes',
       publishable: false,
       discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.INDETERMINATE,
+      editorialDecision: AHP_EDITORIAL.RESERVED,
       limits: [
         'changement_programme_non_documente',
         'plusieurs_lectures_possibles'
@@ -261,6 +308,8 @@ export function verifyOrganizationShiftHypothesis(input = {}) {
     reason: 'relation_verifiee_sur_faits',
     publishable: true,
     discovery,
+    analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+    editorialDecision: AHP_EDITORIAL.NEW_ADMISSIBLE,
     limits: [
       'ne_pas_extrapoler_hors_fenetres',
       'pas_de_causalite_programme_sans_preuve'
@@ -372,6 +421,56 @@ export function runOrganizationShiftVertical(signals = {}, facts = {}) {
 /**
  * Entrée de registre d’investigation (spec §3.3).
  */
+/**
+ * Mappe l’ancien `decision` vers verdict analytique + décision éditoriale.
+ * Une hypothèse démontrée mais redondante reste analytically supported.
+ */
+export function splitAnalyticalAndEditorial({
+  decision = null,
+  reason = null,
+  publishable = false,
+  redundant = false
+} = {}) {
+  let analyticalVerdict = AHP_ANALYTICAL.NOT_RUN;
+  if (decision === 'accepted' || (publishable && !redundant)) {
+    analyticalVerdict = AHP_ANALYTICAL.SUPPORTED;
+  } else if (decision === 'indeterminate') {
+    analyticalVerdict = AHP_ANALYTICAL.INDETERMINATE;
+  } else if (reason === 'faits_insuffisants' || reason === 'couverture_insuffisante') {
+    analyticalVerdict = AHP_ANALYTICAL.UNTESTABLE;
+  } else if (reason === 'relation_non_confirmee' || decision === 'rejected') {
+    analyticalVerdict =
+      reason === 'redondant_detecteur_existant'
+        ? AHP_ANALYTICAL.SUPPORTED
+        : decision === 'no_run'
+          ? AHP_ANALYTICAL.NOT_RUN
+          : reason === 'faits_insuffisants'
+            ? AHP_ANALYTICAL.UNTESTABLE
+            : AHP_ANALYTICAL.REFUTED;
+  } else if (decision === 'no_run') {
+    analyticalVerdict = AHP_ANALYTICAL.NOT_RUN;
+  }
+
+  if (reason === 'redondant_detecteur_existant') {
+    analyticalVerdict = AHP_ANALYTICAL.SUPPORTED;
+  }
+
+  let editorialDecision = AHP_EDITORIAL.NOT_ADMISSIBLE;
+  if (reason === 'redondant_detecteur_existant') {
+    editorialDecision = AHP_EDITORIAL.EQUIVALENT_EXISTING;
+  } else if (publishable) {
+    editorialDecision = AHP_EDITORIAL.NEW_ADMISSIBLE;
+  } else if (analyticalVerdict === AHP_ANALYTICAL.INDETERMINATE) {
+    editorialDecision = AHP_EDITORIAL.RESERVED;
+  } else if (analyticalVerdict === AHP_ANALYTICAL.UNTESTABLE) {
+    editorialDecision = AHP_EDITORIAL.NOT_ADMISSIBLE;
+  } else if (analyticalVerdict === AHP_ANALYTICAL.SUPPORTED && !publishable) {
+    editorialDecision = AHP_EDITORIAL.EQUIVALENT_EXISTING;
+  }
+
+  return { analyticalVerdict, editorialDecision };
+}
+
 export function buildInvestigationRecord({
   hypothesisId,
   question = null,
@@ -381,16 +480,31 @@ export function buildInvestigationRecord({
   comparators = [],
   samples = {},
   testResult = null,
+  analyticalVerdict = null,
+  editorialDecision = null,
   supporting = [],
   contradicting = [],
   rejectReason = null,
   solidity = null,
   computeCostMs = null,
   discoveryId = null,
-  invalidationDeps = []
+  invalidationDeps = [],
+  comparisonEvaluation = null,
+  searchTrace = null,
+  concurrentMechanisms = [],
+  resourceSkipped = false
 } = {}) {
+  const split =
+    analyticalVerdict && editorialDecision
+      ? { analyticalVerdict, editorialDecision }
+      : splitAnalyticalAndEditorial({
+          decision: testResult,
+          reason: rejectReason,
+          publishable: editorialDecision === AHP_EDITORIAL.NEW_ADMISSIBLE,
+          redundant: rejectReason === 'redondant_detecteur_existant'
+        });
   return {
-    schema: 'momentum.ahpInvestigation.v1',
+    schema: 'momentum.ahpInvestigation.v2',
     hypothesisId: hypothesisId || `${AHP_PATH_ID}:anon`,
     methodVersion: AHP_METHOD_VERSION,
     question: question?.text || question || null,
@@ -401,13 +515,19 @@ export function buildInvestigationRecord({
     comparators,
     samples,
     testResult,
+    analyticalVerdict: split.analyticalVerdict,
+    editorialDecision: split.editorialDecision,
     supporting,
     contradicting,
     rejectReason,
     solidity,
     computeCostMs,
     discoveryId,
-    invalidationDeps
+    invalidationDeps,
+    comparisonEvaluation,
+    searchTrace,
+    concurrentMechanisms,
+    resourceSkipped: Boolean(resourceSkipped)
   };
 }
 
@@ -504,22 +624,545 @@ export function extractOrganizationShiftSignals(comparisons = {}, discoveries = 
   };
 }
 
+/**
+ * Compose des questions candidates à partir des phénomènes P6 réellement détectés
+ * + signaux de fenêtres (pas seulement 2 if hardcodés).
+ */
+export function composeCandidateQuestions({
+  discoveries = [],
+  signals = {},
+  policyGates = null,
+  opts = {}
+} = {}) {
+  const gates =
+    policyGates ||
+    qualifyAhpOrganizationSignals({
+      ...(signals.facts || {}),
+      ...signals,
+      meanVolumePerSessionA:
+        signals.meanVolumePerSessionA ?? signals.facts?.meanVolumePerSessionA,
+      meanVolumePerSessionB:
+        signals.meanVolumePerSessionB ?? signals.facts?.meanVolumePerSessionB,
+      sessionCountA: signals.sessionCountA ?? signals.facts?.sessionCountA,
+      sessionCountB: signals.sessionCountB ?? signals.facts?.sessionCountB
+    });
+  const candidates = [];
+  const kinds = new Set((discoveries || []).map((d) => String(d?.kind || '')));
+
+  const hasVolumeShape =
+    kinds.has('span_volume_vs_frequency') ||
+    kinds.has('disc_volume_shape') ||
+    kinds.has('disc_composed_volume_decomp');
+  const hasReturn =
+    [...kinds].some((k) => /return|reprise|interrupt|quiet|gap/i.test(k)) ||
+    Boolean(opts.resumeObserved);
+  const hasFormat =
+    [...kinds].some((k) => /format|consolidation|resistance|series/i.test(k)) ||
+    Boolean(opts.formatShiftFacts);
+
+  if (gates.organizationShiftCandidate) {
+    candidates.push({
+      family: 'organization_shift',
+      priority: 10,
+      formulate: () => formulateOrganizationShiftQuestion(signals),
+      factsBuilder: () => ({
+        ...signals.facts,
+        redundantWithExistingDetector: hasVolumeShape || signals.facts?.redundantWithExistingDetector
+      })
+    });
+  }
+
+  if (gates.totalStable && gates.redistribution) {
+    candidates.push({
+      family: 'stable_redistribution',
+      priority: 9,
+      formulate: () => formulateStableTotalRedistributionQuestion(signals),
+      factsBuilder: () => ({
+        ...signals.facts,
+        redundantWithExistingDetector: (discoveries || []).some(
+          (d) =>
+            String(d?.kind || '') === 'ahp_stable_total_redistribution' ||
+            String(d?.kind || '').includes('redistribution') ||
+            String(d?.kind || '').includes('relative_concentration')
+        )
+      })
+    });
+  }
+
+  if (hasFormat || opts.formatShiftFacts) {
+    candidates.push({
+      family: 'format_redistribution',
+      priority: 8,
+      formulate: () => formulateFormatRedistributionQuestion(opts.formatShiftFacts || {}),
+      factsBuilder: () => opts.formatShiftFacts || {}
+    });
+  }
+
+  if (hasReturn || opts.resumeFacts) {
+    candidates.push({
+      family: 'interruption_resume',
+      priority: 8,
+      formulate: () => formulateInterruptionResumeQuestion(opts.resumeFacts || {}),
+      factsBuilder: () => opts.resumeFacts || {}
+    });
+  }
+
+  // Hausse de volume → mécanismes concurrents (exploration bornée)
+  const totalUp =
+    Number.isFinite(signals.totalVolumeDeltaPct) && signals.totalVolumeDeltaPct >= 12;
+  if (totalUp) {
+    candidates.push({
+      family: 'volume_rise_mechanisms',
+      priority: 7,
+      formulate: () => ({
+        schema: AHP_SCHEMA,
+        pathId: AHP_PATH_ID,
+        status: 'candidate',
+        question: {
+          id: `${AHP_PATH_ID}:q-volume-mechanisms`,
+          text:
+            'La hausse du volume total s’explique-t-elle surtout par davantage de journées actives, ' +
+            'par un contenu moyen plus dense, ou les deux sans dominante claire ?',
+          requiredFacts: ['session_count_A', 'session_count_B', 'mean_volume_A', 'mean_volume_B'],
+          comparisonMethod: 'concurrent_mechanism_arbitration'
+        },
+        publishable: false
+      }),
+      factsBuilder: () => signals.facts
+    });
+  }
+
+  return candidates.sort((a, b) => b.priority - a.priority).slice(0, MAX_QUESTIONS_PER_PASS);
+}
+
+export function formulateFormatRedistributionQuestion(facts = {}) {
+  const repsA = Number(facts.meanRepsA);
+  const repsB = Number(facts.meanRepsB);
+  const setsA = Number(facts.meanSetsA);
+  const setsB = Number(facts.meanSetsB);
+  const modalityOk = facts.modalityCompatible === true;
+  if (!modalityOk || !Number.isFinite(repsA) || !Number.isFinite(repsB)) {
+    return {
+      schema: AHP_SCHEMA,
+      pathId: 'ahp-v1-format-redistribution',
+      status: 'no_candidate',
+      question: null,
+      reason: 'modalite_ou_reps_insuffisantes',
+      publishable: false
+    };
+  }
+  const repsMoved = Math.abs(repsB - repsA) / Math.max(1, Math.abs(repsA)) >= 0.15;
+  const setsMoved =
+    Number.isFinite(setsA) && Number.isFinite(setsB) && Math.abs(setsB - setsA) >= 1;
+  if (!repsMoved && !setsMoved) {
+    return {
+      schema: AHP_SCHEMA,
+      pathId: 'ahp-v1-format-redistribution',
+      status: 'no_candidate',
+      question: null,
+      reason: 'pas_de_decalage_format',
+      publishable: false
+    };
+  }
+  return {
+    schema: AHP_SCHEMA,
+    pathId: 'ahp-v1-format-redistribution',
+    status: 'candidate',
+    question: {
+      id: 'ahp-v1-format-redistribution:q1',
+      text:
+        'Le changement observé correspond-il à une redistribution du format de travail ' +
+        'plutôt qu’à une simple baisse du volume enregistré ?',
+      requiredFacts: ['mean_reps_A', 'mean_reps_B', 'mean_sets_A', 'mean_sets_B', 'modality'],
+      comparisonMethod: 'format_vs_volume_gate'
+    },
+    publishable: false
+  };
+}
+
+export function verifyFormatRedistributionHypothesis({ question, facts = {} } = {}) {
+  if (!question) {
+    return {
+      decision: 'rejected',
+      reason: 'no_question',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE
+    };
+  }
+  if (facts.coverageOk !== true || facts.modalityCompatible !== true) {
+    return {
+      decision: 'rejected',
+      reason: 'faits_insuffisants',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.UNTESTABLE,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      question,
+      limits: ['modalite_ou_couverture']
+    };
+  }
+  if (facts.redundantWithExistingDetector === true) {
+    return {
+      decision: 'rejected',
+      reason: 'redondant_detecteur_existant',
+      publishable: false,
+      discovery: {
+        kind: 'ahp_format_redistribution',
+        verified: true,
+        metrics: facts
+      },
+      analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+      editorialDecision: AHP_EDITORIAL.EQUIVALENT_EXISTING,
+      question
+    };
+  }
+  const repsA = Number(facts.meanRepsA);
+  const repsB = Number(facts.meanRepsB);
+  const totalA = Number(facts.totalRepsA);
+  const totalB = Number(facts.totalRepsB);
+  const totalStable =
+    Number.isFinite(totalA) && totalA > 0 && Number.isFinite(totalB)
+      ? Math.abs((totalB - totalA) / totalA) <= 0.12
+      : false;
+  const formatMoved = Math.abs(repsB - repsA) / Math.max(1, Math.abs(repsA)) >= 0.15;
+  if (!formatMoved) {
+    return {
+      decision: 'rejected',
+      reason: 'relation_non_confirmee',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.REFUTED,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      question
+    };
+  }
+  return {
+    decision: 'accepted',
+    reason: 'relation_verifiee_sur_faits',
+    publishable: true,
+    analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+    editorialDecision: AHP_EDITORIAL.NEW_ADMISSIBLE,
+    discovery: {
+      kind: 'ahp_format_redistribution',
+      pathId: 'ahp-v1-format-redistribution',
+      title: 'Redistribution du format de travail',
+      summary:
+        totalStable
+          ? 'Le volume total reste proche, mais le format (reps / séries) se réorganise.'
+          : 'Le format de travail se réorganise au-delà d’une simple variation de volume.',
+      metrics: {
+        meanRepsA: repsA,
+        meanRepsB: repsB,
+        meanSetsA: facts.meanSetsA,
+        meanSetsB: facts.meanSetsB,
+        totalRepsA: totalA,
+        totalRepsB: totalB,
+        totalStable
+      },
+      verified: true,
+      source: 'AnalyticalHypothesisPlanner'
+    },
+    limits: ['pas_de_causalite_physiologique', 'modalite_comparable_requise'],
+    question
+  };
+}
+
+export function formulateInterruptionResumeQuestion(facts = {}) {
+  const quietDays = Number(facts.quietDays);
+  if (!(quietDays >= 14) || !facts.exerciseId) {
+    return {
+      schema: AHP_SCHEMA,
+      pathId: 'ahp-v1-interruption-resume',
+      status: 'no_candidate',
+      question: null,
+      reason: 'interruption_non_documentee',
+      publishable: false
+    };
+  }
+  return {
+    schema: AHP_SCHEMA,
+    pathId: 'ahp-v1-interruption-resume',
+    status: 'candidate',
+    question: {
+      id: 'ahp-v1-interruption-resume:q1',
+      text:
+        'L’exercice retrouve-t-il seulement son ancien volume, ou retrouve-t-il aussi son format habituel ?',
+      requiredFacts: ['volume_before', 'volume_after', 'format_before', 'format_after', 'quiet_days'],
+      comparisonMethod: 'pre_post_quiet_format_match'
+    },
+    publishable: false
+  };
+}
+
+export function verifyInterruptionResumeHypothesis({ question, facts = {} } = {}) {
+  if (!question) {
+    return {
+      decision: 'rejected',
+      reason: 'no_question',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE
+    };
+  }
+  if (facts.coverageOk !== true || !(Number(facts.quietDays) >= 14)) {
+    return {
+      decision: 'rejected',
+      reason: 'faits_insuffisants',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.UNTESTABLE,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      question
+    };
+  }
+  const volBefore = Number(facts.volumeBefore);
+  const volAfter = Number(facts.volumeAfter);
+  const formatMatch = facts.formatMatch === true;
+  const volumeRecovered =
+    Number.isFinite(volBefore) &&
+    Number.isFinite(volAfter) &&
+    volBefore > 0 &&
+    Math.abs(volAfter - volBefore) / volBefore <= 0.2;
+
+  if (!volumeRecovered && !formatMatch) {
+    return {
+      decision: 'rejected',
+      reason: 'relation_non_confirmee',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.REFUTED,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      question
+    };
+  }
+
+  if (volumeRecovered && !formatMatch && facts.formatKnown === true) {
+    return {
+      decision: 'accepted',
+      reason: 'relation_verifiee_sur_faits',
+      publishable: true,
+      analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+      editorialDecision: AHP_EDITORIAL.NEW_ADMISSIBLE,
+      discovery: {
+        kind: 'ahp_resume_volume_not_format',
+        pathId: 'ahp-v1-interruption-resume',
+        title: 'Reprise : volume retrouvé, format différent',
+        summary:
+          'Après interruption, le volume se rapproche de l’ancien niveau, mais le format habituel n’est pas rétabli.',
+        metrics: {
+          quietDays: facts.quietDays,
+          volumeBefore: volBefore,
+          volumeAfter: volAfter,
+          formatMatch: false,
+          exerciseId: facts.exerciseId
+        },
+        verified: true,
+        source: 'AnalyticalHypothesisPlanner'
+      },
+      limits: ['pas_d_inference_blessure_ou_motivation'],
+      question
+    };
+  }
+
+  if (volumeRecovered && formatMatch) {
+    return {
+      decision: 'accepted',
+      reason: 'relation_verifiee_sur_faits',
+      publishable: facts.redundantWithExistingDetector !== true,
+      analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+      editorialDecision:
+        facts.redundantWithExistingDetector === true
+          ? AHP_EDITORIAL.EQUIVALENT_EXISTING
+          : AHP_EDITORIAL.NEW_ADMISSIBLE,
+      discovery: {
+        kind: 'ahp_resume_full_return',
+        pathId: 'ahp-v1-interruption-resume',
+        title: 'Reprise : volume et format rétablis',
+        summary:
+          'Après interruption documentée, l’exercice retrouve à la fois un volume et un format proches de la référence antérieure.',
+        metrics: {
+          quietDays: facts.quietDays,
+          volumeBefore: volBefore,
+          volumeAfter: volAfter,
+          formatMatch: true,
+          exerciseId: facts.exerciseId
+        },
+        verified: true,
+        source: 'AnalyticalHypothesisPlanner'
+      },
+      limits: ['reference_anterieure_bornee'],
+      question
+    };
+  }
+
+  return {
+    decision: 'indeterminate',
+    reason: 'interpretations_concurrentes',
+    publishable: false,
+    analyticalVerdict: AHP_ANALYTICAL.INDETERMINATE,
+    editorialDecision: AHP_EDITORIAL.RESERVED,
+    discovery: null,
+    question,
+    alternatives: ['reprise_partielle', 'nouveau_format_volontaire_non_documente']
+  };
+}
+
+export function verifyVolumeRiseMechanisms({ question, facts = {} } = {}) {
+  if (!question) {
+    return {
+      decision: 'rejected',
+      reason: 'no_question',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE
+    };
+  }
+  if (facts.coverageOk !== true) {
+    return {
+      decision: 'rejected',
+      reason: 'faits_insuffisants',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.UNTESTABLE,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      question
+    };
+  }
+  const freqDelta = Number(facts.sessionCountB) - Number(facts.sessionCountA);
+  const volDelta =
+    Number(facts.meanVolumePerSessionB) - Number(facts.meanVolumePerSessionA);
+  const mechanisms = [];
+  if (freqDelta >= 2) mechanisms.push({ id: 'more_active_days', status: 'supported' });
+  else if (freqDelta <= -2) mechanisms.push({ id: 'fewer_active_days', status: 'rejected' });
+  else mechanisms.push({ id: 'more_active_days', status: 'unsupported' });
+
+  if (volDelta > 0 && facts.meanVolumePerSessionA > 0) {
+    const rel = (volDelta / facts.meanVolumePerSessionA) * 100;
+    mechanisms.push({
+      id: 'denser_sessions',
+      status: rel >= 15 ? 'supported' : rel <= 8 ? 'unsupported' : 'weak'
+    });
+  } else {
+    mechanisms.push({ id: 'denser_sessions', status: 'unsupported' });
+  }
+
+  const supported = mechanisms.filter((m) => m.status === 'supported');
+  if (supported.length === 0) {
+    return {
+      decision: 'rejected',
+      reason: 'relation_non_confirmee',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.REFUTED,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      concurrentMechanisms: mechanisms,
+      question
+    };
+  }
+  if (supported.length >= 2) {
+    return {
+      decision: 'indeterminate',
+      reason: 'interpretations_concurrentes',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.INDETERMINATE,
+      editorialDecision: AHP_EDITORIAL.RESERVED,
+      concurrentMechanisms: mechanisms,
+      question,
+      limits: ['plusieurs_leviers_sans_dominante']
+    };
+  }
+  if (facts.redundantWithExistingDetector === true) {
+    return {
+      decision: 'rejected',
+      reason: 'redondant_detecteur_existant',
+      publishable: false,
+      discovery: { kind: 'ahp_volume_rise_mechanism', verified: true, metrics: { mechanisms } },
+      analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+      editorialDecision: AHP_EDITORIAL.EQUIVALENT_EXISTING,
+      concurrentMechanisms: mechanisms,
+      question
+    };
+  }
+  const dominant = supported[0].id;
+  return {
+    decision: 'accepted',
+    reason: 'relation_verifiee_sur_faits',
+    publishable: true,
+    analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+    editorialDecision: AHP_EDITORIAL.NEW_ADMISSIBLE,
+    concurrentMechanisms: mechanisms,
+    discovery: {
+      kind: 'ahp_volume_rise_mechanism',
+      pathId: AHP_PATH_ID,
+      title:
+        dominant === 'more_active_days'
+          ? 'Hausse de volume surtout via davantage de journées'
+          : 'Hausse de volume surtout via des séances plus denses',
+      summary:
+        'Plusieurs mécanismes ont été examinés ; un seul est soutenu assez nettement pour être retenu.',
+      metrics: {
+        dominantMechanism: dominant,
+        mechanisms,
+        sessionCountA: facts.sessionCountA,
+        sessionCountB: facts.sessionCountB,
+        meanVolumePerSessionA: facts.meanVolumePerSessionA,
+        meanVolumePerSessionB: facts.meanVolumePerSessionB
+      },
+      verified: true,
+      source: 'AnalyticalHypothesisPlanner'
+    },
+    limits: ['pas_de_causalite_programme_sans_preuve'],
+    question
+  };
+}
+
+function verifyByFamily(family, formulated, facts) {
+  if (family === 'format_redistribution') {
+    return verifyFormatRedistributionHypothesis({ question: formulated.question, facts });
+  }
+  if (family === 'interruption_resume') {
+    return verifyInterruptionResumeHypothesis({ question: formulated.question, facts });
+  }
+  if (family === 'volume_rise_mechanisms') {
+    return verifyVolumeRiseMechanisms({ question: formulated.question, facts });
+  }
+  return verifyOrganizationShiftHypothesis({ question: formulated.question, facts });
+}
+
 function cardFromAcceptedDiscovery(accepted, voiceNature = 'trend') {
   if (!accepted?.discovery) return null;
   const d = accepted.discovery;
   const m = d.metrics || {};
   const kind = d.kind || 'ahp_organization_shift';
-  const body =
-    kind === 'ahp_stable_total_redistribution'
-      ? `Le volume total reste proche (${Math.round(m.totalRepsA)} → ${Math.round(m.totalRepsB)} reps), ` +
-        `mais la part du travail principal se déplace nettement ` +
-        `(Δ part ≈ ${m.topShareDeltaPct > 0 ? '+' : ''}${Math.round(m.topShareDeltaPct * 10) / 10} pts). ` +
-        `Ce n’est pas une simple hausse ou baisse de volume : c’est une réorganisation du contenu.`
-      : `Les journées actives passent de ${m.sessionCountA} à ${m.sessionCountB}, ` +
-        `tandis que le volume moyen par séance passe d’environ ${Math.round(m.meanVolumePerSessionA)} ` +
-        `à ${Math.round(m.meanVolumePerSessionB)} reps. ` +
-        `Les deux leviers bougent en sens opposés : l’organisation de l’entraînement change, ` +
-        `sans conclure à une cause physiologique.`;
+  let body = d.summary || '';
+  if (kind === 'ahp_stable_total_redistribution') {
+    body =
+      `Le volume total reste proche (${Math.round(m.totalRepsA)} → ${Math.round(m.totalRepsB)} reps), ` +
+      `mais la part du travail principal se déplace nettement ` +
+      `(Δ part ≈ ${m.topShareDeltaPct > 0 ? '+' : ''}${Math.round(m.topShareDeltaPct * 10) / 10} pts). ` +
+      `Ce n’est pas une simple hausse ou baisse de volume : c’est une réorganisation du contenu.`;
+  } else if (kind === 'ahp_organization_shift') {
+    body =
+      `Les journées actives passent de ${m.sessionCountA} à ${m.sessionCountB}, ` +
+      `tandis que le volume moyen par séance passe d’environ ${Math.round(m.meanVolumePerSessionA)} ` +
+      `à ${Math.round(m.meanVolumePerSessionB)} reps. ` +
+      `Les deux leviers bougent en sens opposés : l’organisation de l’entraînement change, ` +
+      `sans conclure à une cause physiologique.`;
+  } else if (kind === 'ahp_format_redistribution') {
+    body =
+      `Le format de travail évolue (≈${Math.round(m.meanRepsA)} → ≈${Math.round(m.meanRepsB)} reps moyennes)` +
+      (m.totalStable ? ' alors que le volume total reste proche.' : '.') +
+      ' Ce n’est pas présenté comme une adaptation physiologique.';
+  } else if (kind === 'ahp_resume_volume_not_format' || kind === 'ahp_resume_full_return') {
+    body = d.summary;
+  } else if (kind === 'ahp_volume_rise_mechanism') {
+    body = d.summary;
+  }
 
   return {
     kind,
@@ -527,7 +1170,7 @@ function cardFromAcceptedDiscovery(accepted, voiceNature = 'trend') {
     family: 'organization',
     title: d.title,
     body,
-    evidence: `ahp:${AHP_PATH_ID}|${accepted.reason}`,
+    evidence: `ahp:${d.pathId || AHP_PATH_ID}|${accepted.reason}`,
     weights: { novelty: 72, clarity: 70, actionability: 55 },
     metrics: {
       ...(m || {}),
@@ -535,38 +1178,46 @@ function cardFromAcceptedDiscovery(accepted, voiceNature = 'trend') {
       contentClass: 'mechanism',
       producer: 'AnalyticalHypothesisPlanner',
       ahp: {
-        pathId: AHP_PATH_ID,
+        pathId: d.pathId || AHP_PATH_ID,
         methodVersion: AHP_METHOD_VERSION,
+        analyticalVerdict: accepted.analyticalVerdict || AHP_ANALYTICAL.SUPPORTED,
+        editorialDecision: accepted.editorialDecision || AHP_EDITORIAL.NEW_ADMISSIBLE,
         decision: accepted.decision,
         questionId: accepted.question?.id || null,
         question: accepted.question?.text || null,
-        limits: accepted.limits || []
+        limits: accepted.limits || [],
+        concurrentMechanisms: accepted.concurrentMechanisms || []
       },
-      conclusionKey: `ahp|${kind}|${m.sessionCountA ?? 'x'}→${m.sessionCountB ?? 'x'}|${Math.round(m.meanVolumePerSessionA || 0)}→${Math.round(m.meanVolumePerSessionB || 0)}`
+      conclusionKey: `ahp|${kind}|${accepted.question?.id || 'q'}|${m.sessionCountA ?? m.volumeBefore ?? 'x'}`
     },
-    phenomenonId: `ahp:${AHP_PATH_ID}:${kind}`,
+    phenomenonId: `ahp:${d.pathId || AHP_PATH_ID}:${kind}`,
     lineage: {
       producer: 'AnalyticalHypothesisPlanner',
-      pathId: AHP_PATH_ID
+      pathId: d.pathId || AHP_PATH_ID
     }
   };
 }
 
 /**
- * Passe pipeline : signaux → questions → vérification → cartes candidates + registre.
- * Les cartes acceptées rejoignent le pool avant admission P6.
+ * Passe pipeline généralisée : compose des questions depuis phénomènes + signaux,
+ * vérifie via politiques, sépare verdict analytique / décision éditoriale.
  */
 export function runAhpDiscoveryPass({
   comparisons = null,
   discoveries = [],
   programChanged = false,
   concurrentInterpretations = false,
-  voiceNature = 'trend'
+  voiceNature = 'trend',
+  formatShiftFacts = null,
+  resumeFacts = null,
+  resumeObserved = false,
+  maxQuestions = MAX_QUESTIONS_PER_PASS
 } = {}) {
   const t0 =
     typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
   const investigations = [];
   const outCards = [];
+  const skipped = [];
 
   if (!comparisons?.period || !comparisons?.prevSameLength) {
     investigations.push(
@@ -574,6 +1225,8 @@ export function runAhpDiscoveryPass({
         hypothesisId: `${AHP_PATH_ID}:skip`,
         rejectReason: 'comparaisons_absentes',
         testResult: 'no_run',
+        analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+        editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
         solidity: 'none'
       })
     );
@@ -591,23 +1244,148 @@ export function runAhpDiscoveryPass({
     programChanged,
     concurrentInterpretations
   });
+  // Enrichir facts pour politiques
+  signals.facts.meanVolumePerSessionA = signals.facts.meanVolumePerSessionA;
+  signals.facts.meanVolumePerSessionB = signals.facts.meanVolumePerSessionB;
+  signals.meanVolumePerSessionA = signals.facts.meanVolumePerSessionA;
+  signals.meanVolumePerSessionB = signals.facts.meanVolumePerSessionB;
+  signals.sessionCountA = signals.facts.sessionCountA;
+  signals.sessionCountB = signals.facts.sessionCountB;
 
-  // Vertical 1 — organisation fréquence × contenu
-  const formulated = formulateOrganizationShiftQuestion(signals);
-  let verified = null;
-  if (formulated.status === 'candidate') {
-    verified = verifyOrganizationShiftHypothesis({
-      question: formulated.question,
-      facts: signals.facts
+  const policyGates = qualifyAhpOrganizationSignals({
+    ...signals,
+    ...signals.facts
+  });
+
+  const composed = composeCandidateQuestions({
+    discoveries,
+    signals,
+    policyGates,
+    opts: {
+      programChanged,
+      formatShiftFacts,
+      resumeFacts,
+      resumeObserved
+    }
+  });
+
+  const searchTrace = buildSearchTrace({
+    candidatesProposed: composed.length,
+    methodsTried: composed.map((c) => c.family),
+    comparatorsExamined: ['prevSameLength'],
+    selectedAfterSeeingResults: true,
+    discoveryDataKeys: ['period', 'prevSameLength', 'discoveries.kinds'],
+    confirmationDataKeys: ['period.metrics', 'prevSameLength.metrics']
+  });
+
+  let tested = 0;
+  for (const candidate of composed) {
+    if (tested >= maxQuestions) {
+      skipped.push({
+        family: candidate.family,
+        reason: 'resource_budget',
+        resourceSkipped: true
+      });
+      investigations.push(
+        buildInvestigationRecord({
+          hypothesisId: `${AHP_PATH_ID}:${candidate.family}:deferred`,
+          rejectReason: 'resource_budget',
+          testResult: 'no_run',
+          analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+          editorialDecision: AHP_EDITORIAL.RESERVED,
+          resourceSkipped: true,
+          searchTrace
+        })
+      );
+      continue;
+    }
+    tested += 1;
+    const formulated = candidate.formulate();
+    let verified;
+    if (formulated.status !== 'candidate') {
+      verified = {
+        decision: 'no_run',
+        reason: formulated.reason,
+        publishable: false,
+        discovery: null,
+        analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+        editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+        question: null
+      };
+    } else {
+      verified = verifyByFamily(candidate.family, formulated, candidate.factsBuilder());
+    }
+
+    const split = splitAnalyticalAndEditorial({
+      decision: verified.decision,
+      reason: verified.reason,
+      publishable: verified.publishable,
+      redundant: verified.reason === 'redondant_detecteur_existant'
     });
-  } else {
-    verified = {
-      decision: 'no_run',
-      reason: formulated.reason,
-      publishable: false,
-      discovery: null,
-      question: null
-    };
+    const analyticalVerdict = verified.analyticalVerdict || split.analyticalVerdict;
+    const editorialDecision = verified.editorialDecision || split.editorialDecision;
+
+    const card =
+      verified.publishable && editorialDecision === AHP_EDITORIAL.NEW_ADMISSIBLE
+        ? cardFromAcceptedDiscovery(
+            { ...verified, analyticalVerdict, editorialDecision },
+            voiceNature
+          )
+        : null;
+    if (card) outCards.push(card);
+
+    const now =
+      typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+    const costMs = Math.round((now - t0) * 10) / 10;
+
+    investigations.push(
+      buildInvestigationRecord({
+        hypothesisId: formulated.question?.id || `${AHP_PATH_ID}:${candidate.family}`,
+        question: formulated.question || { text: null, id: null },
+        triggerPhenomena: [
+          candidate.family,
+          ...(policyGates.organizationShiftCandidate ? ['organization_shift_gate'] : []),
+          ...(policyGates.totalStable ? ['total_stable_gate'] : []),
+          ...(policyGates.redistribution ? ['redistribution_gate'] : [])
+        ],
+        sources: ['comparisons.period', 'comparisons.prevSameLength', 'discoveries'],
+        metrics: {
+          family: candidate.family,
+          frequencyDelta: signals.frequencyDelta,
+          volumePerSessionDelta: signals.volumePerSessionDelta,
+          policyGates: {
+            frequencyDown: policyGates.frequencyDown,
+            contentUp: policyGates.contentUp,
+            totalStable: policyGates.totalStable,
+            redistribution: policyGates.redistribution
+          }
+        },
+        comparators: ['prevSameLength'],
+        samples: {
+          sessionCountA: signals.facts.sessionCountA,
+          sessionCountB: signals.facts.sessionCountB
+        },
+        testResult: verified.decision,
+        analyticalVerdict,
+        editorialDecision,
+        supporting: verified.publishable ? ['faits_confirmes'] : [],
+        contradicting:
+          analyticalVerdict === AHP_ANALYTICAL.REFUTED ? ['relation_non_tenue'] : [],
+        rejectReason: verified.publishable ? null : verified.reason || formulated.reason,
+        solidity:
+          analyticalVerdict === AHP_ANALYTICAL.SUPPORTED
+            ? SOLIDITY.EXPLORATORY
+            : analyticalVerdict === AHP_ANALYTICAL.INDETERMINATE
+              ? SOLIDITY.INDETERMINATE
+              : 'none',
+        computeCostMs: costMs,
+        discoveryId: card ? card.metrics.conclusionKey : null,
+        invalidationDeps: ['period.trainingDays', 'period.repsPerSession', 'prevSameLength'],
+        comparisonEvaluation: policyGates.evaluation,
+        searchTrace,
+        concurrentMechanisms: verified.concurrentMechanisms || []
+      })
+    );
   }
 
   const costMs = Math.round(
@@ -615,112 +1393,6 @@ export function runAhpDiscoveryPass({
       t0) *
       10
   ) / 10;
-
-  const card1 = verified.publishable ? cardFromAcceptedDiscovery(verified, voiceNature) : null;
-  if (card1) outCards.push(card1);
-
-  investigations.push(
-    buildInvestigationRecord({
-      hypothesisId: formulated.question?.id || `${AHP_PATH_ID}:q1`,
-      question: formulated.question || { text: null, id: null },
-      triggerPhenomena: [
-        signals.frequencyDelta != null ? `frequency_delta:${signals.frequencyDelta}` : null,
-        signals.volumePerSessionDelta != null
-          ? `volume_per_session_delta:${Math.round(signals.volumePerSessionDelta)}`
-          : null,
-        signals.distributionChanged ? 'distribution_changed' : null,
-        programChanged ? 'program_changed' : null
-      ].filter(Boolean),
-      sources: ['comparisons.period', 'comparisons.prevSameLength'],
-      metrics: {
-        frequencyDelta: signals.frequencyDelta,
-        volumePerSessionDelta: signals.volumePerSessionDelta
-      },
-      comparators: ['prevSameLength'],
-      samples: {
-        sessionCountA: signals.facts.sessionCountA,
-        sessionCountB: signals.facts.sessionCountB
-      },
-      testResult: verified.decision,
-      supporting: verified.publishable
-        ? ['deltas_opposes_confirmes', 'couverture_ok']
-        : [],
-      contradicting:
-        verified.decision === 'rejected' && verified.reason === 'relation_non_confirmee'
-          ? ['deltas_non_opposes']
-          : [],
-      rejectReason: verified.publishable ? null : verified.reason || formulated.reason,
-      solidity: verified.publishable
-        ? 'corroborated_descriptive'
-        : verified.decision === 'indeterminate'
-          ? 'exploratory'
-          : 'rejected',
-      computeCostMs: costMs,
-      discoveryId: card1 ? card1.metrics.conclusionKey : null,
-      invalidationDeps: ['period.trainingDays', 'period.repsPerSession', 'prevSameLength']
-    })
-  );
-
-  // Vertical 2 — volume stable + redistribution (peut coexister si distinct)
-  const formulated2 = formulateStableTotalRedistributionQuestion(signals);
-  let verified2 = null;
-  if (formulated2.status === 'candidate') {
-    verified2 = verifyOrganizationShiftHypothesis({
-      question: formulated2.question,
-      facts: {
-        ...signals.facts,
-        // Ne pas bloquer q2 uniquement parce que q1 / volume-freq existe :
-        // redondance = détecteurs de redistribution déjà présents.
-        redundantWithExistingDetector: (discoveries || []).some(
-          (d) =>
-            String(d?.kind || '') === 'ahp_stable_total_redistribution' ||
-            String(d?.kind || '').includes('redistribution') ||
-            String(d?.kind || '').includes('relative_concentration')
-        )
-      }
-    });
-  } else {
-    verified2 = {
-      decision: 'no_run',
-      reason: formulated2.reason,
-      publishable: false,
-      discovery: null
-    };
-  }
-
-  const card2 = verified2.publishable ? cardFromAcceptedDiscovery(verified2, voiceNature) : null;
-  if (card2) outCards.push(card2);
-
-  investigations.push(
-    buildInvestigationRecord({
-      hypothesisId: formulated2.question?.id || `${AHP_PATH_ID}:q2`,
-      question: formulated2.question || { text: null, id: null },
-      triggerPhenomena: [
-        signals.totalVolumeDeltaPct != null
-          ? `total_delta_pct:${Math.round(signals.totalVolumeDeltaPct * 10) / 10}`
-          : null,
-        signals.distributionChanged ? 'distribution_changed' : null
-      ].filter(Boolean),
-      sources: ['comparisons.period.exercises', 'comparisons.prevSameLength.exercises'],
-      metrics: {
-        totalVolumeDeltaPct: signals.totalVolumeDeltaPct,
-        topShareDeltaPct: signals.topShareDeltaPct
-      },
-      comparators: ['prevSameLength'],
-      samples: {
-        totalRepsA: signals.facts.totalRepsA,
-        totalRepsB: signals.facts.totalRepsB
-      },
-      testResult: verified2.decision,
-      supporting: verified2.publishable ? ['total_stable', 'share_moved'] : [],
-      contradicting: [],
-      rejectReason: verified2.publishable ? null : verified2.reason || formulated2.reason,
-      solidity: verified2.publishable ? 'corroborated_descriptive' : 'rejected',
-      computeCostMs: costMs,
-      discoveryId: card2 ? card2.metrics.conclusionKey : null,
-      invalidationDeps: ['period.totalReps', 'period.exercises', 'prevSameLength']
-    })
-  );
 
   return {
     schema: AHP_SCHEMA,
@@ -732,7 +1404,16 @@ export function runAhpDiscoveryPass({
       ran: true,
       accepted: outCards.length,
       investigated: investigations.length,
-      computeCostMs: costMs
+      candidatesProposed: composed.length,
+      questionsTested: tested,
+      resourceSkipped: skipped.length,
+      computeCostMs: costMs,
+      policyVersion: policyGates.policyId,
+      variationKinds: {
+        frequency: policyGates.frequencyQualification?.kind || null,
+        volume: policyGates.volumeQualification?.kind || null
+      },
+      searchTrace
     }
   };
 }

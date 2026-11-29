@@ -11,6 +11,7 @@ import {
 
 const TrinityTutorial = lazy(() => import('./trinity/TrinityTutorial'));
 const TrinitySyncLab = lazy(() => import('./trinity/TrinitySyncLab'));
+const Ma3aDevBridge = lazy(() => import('./runtime/Ma3aDevBridge'));
 
 function readSyncLabFlag() {
   try {
@@ -143,6 +144,11 @@ export default function IntelligenceTab() {
           <TrinitySyncLab onClose={() => setShowSyncLab(false)} />
         </Suspense>
       )}
+
+      {/* MA3-A : pont dev isolé — inactif sauf localStorage mi.ma3a.devBridge=1 */}
+      <Suspense fallback={null}>
+        <Ma3aDevBridge />
+      </Suspense>
     </>
   );
 }

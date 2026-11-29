@@ -4,7 +4,7 @@
  * Aucune hypothèse non vérifiée ne doit être publiée.
  */
 
-export const HYPOTHESIS_PLANNER_STATUS = 'pipeline_integrated';
+export const HYPOTHESIS_PLANNER_STATUS = 'pipeline_generalized';
 
 export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
   schema: 'momentum.analyticalHypothesisPlanner.roadmap.v1',
@@ -13,9 +13,10 @@ export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
   mission: 'Mission 3 — exploration analytique avancée',
   implementation: 'src/utils/sport/p8AnalyticalHypothesisPlanner.js',
   pipelineHook: 'buildPeriodDiscoveryBundle → runAhpDiscoveryPass → pool P6',
+  comparisonPolicies: 'comparisonPolicy.js (qualifyAhpOrganizationSignals)',
   blockedUntil: [],
   noteClosure:
-    'Recalcul dynamique P8 décidé séparément. Mission 3 ≠ clôture P8 recalcul. Vertical ahp-v1 branché.',
+    'Passe 2 : composition de questions depuis phénomènes + familles format/reprise + verdict analytique/éditorial.',
   sourcesCanoniques: [
     'phénomènes P6 (discoveries + phenomenonId)',
     'implications P7 (sportKnowledgeRules)',
@@ -61,14 +62,18 @@ export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
     titre: 'Transformation commune de l’organisation des entraînements',
     entree: '≥2 phénomènes co-occurrents (fréquence↓ + volume/séance↑ + répartition)',
     sortie: 'question vérifiée ou rejetée avec preuves — jamais carte spéculative',
-    statut: 'pipeline_integrated',
+    statut: 'pipeline_generalized',
     api: [
       'formulateOrganizationShiftQuestion',
       'formulateStableTotalRedistributionQuestion',
+      'formulateFormatRedistributionQuestion',
+      'formulateInterruptionResumeQuestion',
+      'composeCandidateQuestions',
       'verifyOrganizationShiftHypothesis',
       'runOrganizationShiftVertical',
       'runAhpDiscoveryPass',
-      'extractOrganizationShiftSignals'
+      'extractOrganizationShiftSignals',
+      'splitAnalyticalAndEditorial'
     ]
   }
 });

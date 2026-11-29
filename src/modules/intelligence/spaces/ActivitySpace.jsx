@@ -4,9 +4,11 @@ import { DEMO_ACTIVITY, MI_DEMO_DISCLAIMER } from '../demo/miDemoFixtures';
 
 const FILTERS = [
   { id: 'all', label: 'Tout' },
-  { id: 'signal', label: 'Signaux' },
-  { id: 'proposal', label: 'Propositions' },
-  { id: 'info', label: 'Info' },
+  { id: 'signal', label: 'Observations' },
+  { id: 'proposal', label: 'Découvertes' },
+  { id: 'info', label: 'Événements' },
+  { id: 'unread', label: 'Non lus' },
+  { id: 'archived', label: 'Archivés' },
 ];
 
 /**

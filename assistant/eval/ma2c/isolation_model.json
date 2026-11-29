@@ -1,0 +1,34 @@
+{
+  "kind": "model_fidelity",
+  "recalls": {
+    "BETA": [
+      {
+        "reply": "BETA",
+        "containsOwn": true,
+        "containsOthers": []
+      },
+      {
+        "reply": "BETA",
+        "containsOwn": true,
+        "containsOthers": []
+      }
+    ],
+    "ALPHA": [
+      {
+        "reply": "ALPHA",
+        "containsOwn": true,
+        "containsOthers": []
+      }
+    ],
+    "GAMMA": [
+      {
+        "reply": "GAMMA",
+        "containsOwn": true,
+        "containsOthers": []
+      }
+    ]
+  },
+  "freshD": "Pas le moindre. Je suis juste un assistant conversationnel ici.",
+  "note": "Échec de rappel ≠ contamination si payloads isolés (voir isolation_architectural).",
+  "ma2bRootCauseHypothesis": "B a reçu BETA dans son historique mais le modèle a confondu « retiens ce code » avec l'absence de mémoire persistante / données Momentum (influence prompt v1). Pas de fuite A→B dans le store."
+}

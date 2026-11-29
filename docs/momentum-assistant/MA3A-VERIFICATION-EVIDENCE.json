@@ -1,0 +1,2210 @@
+{
+  "phase": "MA3-A-VERIFICATION",
+  "generatedAt": "2026-11-29T20:09:52.597233+00:00",
+  "preserves": [
+    "MA3A-CLOSURE.md",
+    "MA3A-FINAL-EVIDENCE.json"
+  ],
+  "git": {
+    "head": "6443f1e07450f39d6bd9f183fc49dcfa59f80988",
+    "statusShort": " M assistant/momentum_assistant/__main__.py\n M assistant/momentum_assistant/ai_config.py\n M assistant/momentum_assistant/conversation/engine.py\n M assistant/momentum_assistant/conversation/store.py\n M assistant/momentum_assistant/prompts.py\n M assistant/momentum_assistant/providers/ollama_http.py\n M assistant/momentum_assistant/security.py\n M assistant/momentum_assistant/server.py\n M assistant/momentum_assistant/service.py\n M assistant/scripts/eval_tools_native_ma2.py\n M backend/auth_server.db\n M \"docs/analyses-documentation/moteur analyse v2/analysis-engine/FONCTIONNEMENT_MOTEUR_ANALYSES.md\"\n M docs/momentum-assistant/README.md\n D playwright-report-perf/data/61b6ce3b2afc9d3612300b8441c079d0cca683fc.png\n D playwright-report-perf/data/896e41abd36958aa4fac5429a2ff6f9ce7657624.webm\n D playwright-report-perf/data/a44d58c8a6db20ff2779e6636e3e50dc96081c21.webm\n D playwright-report-perf/data/dbc72e6542094decc3f77de64fee4433487095ff.md\n M playwright-report-perf/index.html\n M playwright-report-perf/results.json\n M playwright-report/index.html\n M playwright-report/results.json\n M playwright.p8.config.js\n M src/components/sport/recap/AnalysisVisualInsight.jsx\n M src/components/sport/recap/views/RecapAnalyseView.jsx\n M src/modules/intelligence/IntelligenceTab.jsx\n M src/modules/intelligence/contracts/miContracts.js\n M src/services/knowledge/knowledgeIndexedDB.js\n M src/utils/sport/__tests__/missionCompletenessTruthAndToujours.test.js\n M src/utils/sport/__tests__/p8AnalyticalHypothesisPlanner.test.js\n M src/utils/sport/__tests__/p8Tranche3ClosurePrep.test.js\n M src/utils/sport/analyticalMemory.js\n M src/utils/sport/comparisonPolicy.js\n M src/utils/sport/p8AnalyticalHypothesisPlanner.js\n M src/utils/sport/p8HypothesisPlannerRoadmap.js\n M src/utils/sport/recapExposureNarratives.js\n?? assistant/eval/judge_ma2c.py\n?? assistant/eval/ma2b-preserved/\n?? assistant/eval/ma2b/corpus_ma2c-v2.json\n?? assistant/eval/ma2c/\n?? assistant/eval/ma3a-verify/\n?? assistant/eval/ma3a/\n?? assistant/eval/results_tools_native.ma2b.json\n?? assistant/eval/results_tools_native_ma2c.json\n?? assistant/momentum_assistant/capabilities.py\n?? assistant/momentum_assistant/events.py\n?? assistant/momentum_assistant/lifecycle_config.py\n?? assistant/momentum_assistant/pairing.py\n?? assistant/momentum_assistant/providers/recording.py\n?? assistant/momentum_assistant/supervisor.py\n?? assistant/scripts/ma2c_experiment.py\n?? assistant/scripts/ma3a_baseline.py\n?? assistant/scripts/ma3a_verify_prepare.py\n?? assistant/scripts/ollama_portable.py\n?? assistant/tests/test_ma2c_isolation.py\n?? assistant/tests/test_ma3a_pairing.py\n?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/MATRICE_COMPLETUDE_V2.md\"\n?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/RAPPORT_MISSION_COMPLETUDE_PASSE2.md\"\n?? docs/momentum-assistant/MA2-FINAL-EVIDENCE.ma2b.json\n?? docs/momentum-assistant/MA2C-CLOSURE.md\n?? docs/momentum-assistant/MA2C-FINAL-EVIDENCE.json\n?? docs/momentum-assistant/MA3A-CLOSURE.md\n?? docs/momentum-assistant/MA3A-FINAL-EVIDENCE.json\n?? docs/momentum-assistant/MA3A-VERIFICATION-CLOSURE.md\n?? docs/momentum-assistant/v2/\n?? playwright.ma3a-verify.config.js\n?? src/modules/intelligence/__tests__/generationGuard.test.js\n?? src/modules/intelligence/runtime/\n?? src/utils/sport/__tests__/missionCompletenessPass2.test.js\n?? src/utils/sport/visualInsightEngine.js\n?? tests/e2e/p8-journal-asof-reload.spec.js\n?? tests/ma3a-verify/\n",
+    "noCommit": true
+  },
+  "playwrightReportPerfOrigin": {
+    "conclusion": "Rewritten during MA3-A playwright --list ~2026-11-29 20:38; data assets deleted/rewritten; not restored; new evidence under assistant/eval/ma3a-verify/"
+  },
+  "commandsExecuted": [
+    "python -m unittest discover -s tests -v  # 48 OK",
+    "npx vitest run src/modules/intelligence/__tests__/generationGuard.test.js  # 3 OK",
+    "python scripts/ma3a_verify_prepare.py",
+    "npx playwright test --config=playwright.ma3a-verify.config.js  # 4 passed (2.4m)",
+    "python -m momentum_assistant --home ... stop",
+    "python scripts/ollama_portable.py stop"
+  ],
+  "fingerprints": {
+    "docs/momentum-assistant/MA3A-VERIFICATION-CLOSURE.md": "7337171765ab3f1580ee7622c8870852c4b5ba3c48eb7743edb99b92a85af56c",
+    "playwright.ma3a-verify.config.js": "1ada318c96a0d9449f8118432f4db705db6c23a0353a47ae9dfdef8fbe3e2b12",
+    "tests/ma3a-verify/browser-baseline.spec.js": "9ed88f39b643556514e0b024ad810783cbe6218103881822f14247ae66f6dee0",
+    "tests/ma3a-verify/pairing-stream.spec.js": "ff565d15cb2384500243cc4b727f65c0ea4341a2a72efc3788773e54c91bc31e",
+    "docs/momentum-assistant/v2/LIFECYCLE-SOURCE-OF-TRUTH.md": "cc8c0998dd0e1cf7e0cae58a128625293ff0f48ca176955632643e627cef6dcb",
+    "docs/momentum-assistant/v2/CONTRACTS-INVENTORY-MA3A.md": "bef0f3b1ff93060363802ff7491cfa1ce34ac8a39ec6696d0e4265d427281d0a",
+    "assistant/momentum_assistant/server.py": "9f1736400dcfd68b6e696ca0c0eb0043d75284dff1caf49673df8ed69d41c169",
+    "assistant/momentum_assistant/conversation/engine.py": "4a7a533b1ccca6f4505bbfcb4b1bde7eb4a8a10b42d2a38341f01ce5b12d50fa"
+  },
+  "browserBaseline": {
+    "browserName": "chromium",
+    "generatedAt": "2026-11-29T20:04:12.963Z",
+    "historicalBaselineReconstructed": false,
+    "historicalLimit": "HEAD+working tree contient P8 + MA3-A mélangés ; pas de checkout destructif. Référence = état actuel contrôlé.",
+    "playwrightReportOrigine": "playwright-report-perf modifié le 2026-11-29 ~20:38 lors du --list MA3-A (ne pas réutiliser ce dossier).",
+    "runs": [
+      {
+        "label": "A_disabled_run1",
+        "totalMs": 21242,
+        "domContentLoadedMs": 4272,
+        "ttiApprox": {
+          "domInteractive": 2795.0999999940395,
+          "domContentLoaded": 4262.699999988079,
+          "loadEvent": 4311.29999999702
+        },
+        "tabClicks": [
+          {
+            "name": "Sport",
+            "ms": 2872,
+            "ok": true
+          },
+          {
+            "name": "Intelligence",
+            "ms": 5148,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Intelligence' }).or(getByText('Intelligence', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"Navigate to Momentum Intelligence\" class=\"w-full md:w-auto bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-2 py-2 md:px-4 md:py-3 rounded-xl md:rounded-2xl transition-all duration-500 hover:bg-white/15 hover:border-white/25 hover:shadow-2xl hover:shadow-white/10 hover:scale-105 whitespace-nowrap\">Momentum Intelligence</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex items-center justify-between h-16\">…</div> from <div class=\"w-full flex flex-col relative z-10\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+          },
+          {
+            "name": "Sport",
+            "ms": 5489,
+            "ok": true
+          }
+        ],
+        "longTasks": [
+          {
+            "name": "self",
+            "duration": 363,
+            "startTime": 3903
+          },
+          {
+            "name": "self",
+            "duration": 511,
+            "startTime": 4523.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 53,
+            "startTime": 5035.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 86,
+            "startTime": 5126
+          },
+          {
+            "name": "self",
+            "duration": 79,
+            "startTime": 5550.29999999702
+          },
+          {
+            "name": "unknown",
+            "duration": 55,
+            "startTime": 5845
+          },
+          {
+            "name": "self",
+            "duration": 123,
+            "startTime": 6316.5999999940395
+          },
+          {
+            "name": "self",
+            "duration": 536,
+            "startTime": 6439.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 110,
+            "startTime": 6994.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 207,
+            "startTime": 7217.5999999940395
+          },
+          {
+            "name": "self",
+            "duration": 103,
+            "startTime": 7425.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 88,
+            "startTime": 7560.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 286,
+            "startTime": 7649.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 194,
+            "startTime": 8161.199999988079
+          },
+          {
+            "name": "unknown",
+            "duration": 1879,
+            "startTime": 8927.5
+          },
+          {
+            "name": "self",
+            "duration": 225,
+            "startTime": 10875.09999999404
+          },
+          {
+            "name": "self",
+            "duration": 135,
+            "startTime": 11105.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 116,
+            "startTime": 11256.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 125,
+            "startTime": 11376.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 135,
+            "startTime": 11504.199999988079
+          },
+          {
+            "name": "self",
+            "duration": 120,
+            "startTime": 11649.699999988079
+          },
+          {
+            "name": "self",
+            "duration": 124,
+            "startTime": 11774.199999988079
+          },
+          {
+            "name": "self",
+            "duration": 119,
+            "startTime": 11914.5
+          },
+          {
+            "name": "self",
+            "duration": 130,
+            "startTime": 12036.39999999106
+          },
+          {
+            "name": "self",
+            "duration": 120,
+            "startTime": 12176
+          },
+          {
+            "name": "self",
+            "duration": 124,
+            "startTime": 12305.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 129,
+            "startTime": 12431.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 123,
+            "startTime": 12569.39999999106
+          },
+          {
+            "name": "self",
+            "duration": 122,
+            "startTime": 12696.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 129,
+            "startTime": 12821.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 121,
+            "startTime": 12960.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 297,
+            "startTime": 13083.09999999404
+          },
+          {
+            "name": "self",
+            "duration": 134,
+            "startTime": 13380.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 110,
+            "startTime": 13608.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 195,
+            "startTime": 13719.39999999106
+          },
+          {
+            "name": "self",
+            "duration": 136,
+            "startTime": 14029.199999988079
+          },
+          {
+            "name": "unknown",
+            "duration": 73,
+            "startTime": 14210.39999999106
+          },
+          {
+            "name": "self",
+            "duration": 125,
+            "startTime": 14283.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 115,
+            "startTime": 14409.699999988079
+          },
+          {
+            "name": "self",
+            "duration": 130,
+            "startTime": 14525.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 437,
+            "startTime": 14719.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 409,
+            "startTime": 15163.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 385,
+            "startTime": 15578.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 412,
+            "startTime": 15968.199999988079
+          },
+          {
+            "name": "self",
+            "duration": 389,
+            "startTime": 16396.39999999106
+          },
+          {
+            "name": "self",
+            "duration": 123,
+            "startTime": 16786.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 60,
+            "startTime": 16909.5
+          },
+          {
+            "name": "self",
+            "duration": 338,
+            "startTime": 16974
+          },
+          {
+            "name": "self",
+            "duration": 328,
+            "startTime": 17325.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 103,
+            "startTime": 17654.69999998808
+          },
+          {
+            "name": "self",
+            "duration": 236,
+            "startTime": 17760.39999999106
+          },
+          {
+            "name": "self",
+            "duration": 562,
+            "startTime": 17997.19999998808
+          },
+          {
+            "name": "self",
+            "duration": 319,
+            "startTime": 18609.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 310,
+            "startTime": 18938.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 315,
+            "startTime": 19250.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 329,
+            "startTime": 19614.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 308,
+            "startTime": 19950.89999999106
+          },
+          {
+            "name": "self",
+            "duration": 309,
+            "startTime": 20265.89999999106
+          }
+        ],
+        "longTaskCount": 58,
+        "longTaskMaxMs": 1879,
+        "networkSpy": {
+          "sessionTokenPresent": false,
+          "lifecycle": {
+            "schemaVersion": 1,
+            "enabled": false,
+            "startMode": "manual",
+            "startWithWindows": false,
+            "preloadModel": false,
+            "localOnly": true,
+            "baseUrl": "http://127.0.0.1:18766"
+          },
+          "devBridge": null
+        },
+        "httpStatus": 200
+      },
+      {
+        "label": "B_infra_present_disabled_run1",
+        "totalMs": 19437,
+        "domContentLoadedMs": 1789,
+        "ttiApprox": {
+          "domInteractive": 755.7000000029802,
+          "domContentLoaded": 1783,
+          "loadEvent": 1794.7000000029802
+        },
+        "tabClicks": [
+          {
+            "name": "Sport",
+            "ms": 3913,
+            "ok": true
+          },
+          {
+            "name": "Intelligence",
+            "ms": 5045,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Intelligence' }).or(getByText('Intelligence', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"Navigate to Momentum Intelligence\" class=\"w-full md:w-auto bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-2 py-2 md:px-4 md:py-3 rounded-xl md:rounded-2xl transition-all duration-500 hover:bg-white/15 hover:border-white/25 hover:shadow-2xl hover:shadow-white/10 hover:scale-105 whitespace-nowrap\">Momentum Intelligence</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+          },
+          {
+            "name": "Sport",
+            "ms": 5203,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sport' }).or(getByText('Sport', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"h-7 rounded-md border border-[#ffd700]/35 bg-black/25 px-2.5 text-slate-100 transition-colors hover:border-[#ff8c00]/55 hover:bg-[rgba(255,20,147,0.12)] hover:text-white\">Sport</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n"
+          }
+        ],
+        "longTasks": [
+          {
+            "name": "unknown",
+            "duration": 81,
+            "startTime": 651.5
+          },
+          {
+            "name": "self",
+            "duration": 180,
+            "startTime": 1606.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 279,
+            "startTime": 1978
+          },
+          {
+            "name": "self",
+            "duration": 50,
+            "startTime": 2257.7999999970198
+          },
+          {
+            "name": "self",
+            "duration": 83,
+            "startTime": 2352.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 82,
+            "startTime": 2658.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 68,
+            "startTime": 2839.4000000059605
+          },
+          {
+            "name": "unknown",
+            "duration": 77,
+            "startTime": 3147.2000000029802
+          },
+          {
+            "name": "unknown",
+            "duration": 64,
+            "startTime": 3251.5
+          },
+          {
+            "name": "unknown",
+            "duration": 641,
+            "startTime": 3468.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 791,
+            "startTime": 4112.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 211,
+            "startTime": 4933.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 130,
+            "startTime": 5212.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 107,
+            "startTime": 5442.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 64,
+            "startTime": 5570
+          },
+          {
+            "name": "self",
+            "duration": 138,
+            "startTime": 5634.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 300,
+            "startTime": 5807.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 148,
+            "startTime": 6109.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 125,
+            "startTime": 6258.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 221,
+            "startTime": 6502.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 181,
+            "startTime": 6877.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 216,
+            "startTime": 7108.5
+          },
+          {
+            "name": "unknown",
+            "duration": 2141,
+            "startTime": 7425.5
+          },
+          {
+            "name": "self",
+            "duration": 221,
+            "startTime": 9606.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 227,
+            "startTime": 9864.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 168,
+            "startTime": 10105
+          },
+          {
+            "name": "self",
+            "duration": 159,
+            "startTime": 10290
+          },
+          {
+            "name": "self",
+            "duration": 169,
+            "startTime": 10468
+          },
+          {
+            "name": "self",
+            "duration": 285,
+            "startTime": 10637.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 195,
+            "startTime": 10923.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 181,
+            "startTime": 11243.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 142,
+            "startTime": 11426.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 195,
+            "startTime": 11568.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 64,
+            "startTime": 11769.20000000298
+          },
+          {
+            "name": "unknown",
+            "duration": 96,
+            "startTime": 11834.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 188,
+            "startTime": 11931.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 125,
+            "startTime": 12119.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 233,
+            "startTime": 12245.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 174,
+            "startTime": 12583.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 50,
+            "startTime": 12791.5
+          },
+          {
+            "name": "self",
+            "duration": 607,
+            "startTime": 12843
+          },
+          {
+            "name": "self",
+            "duration": 487,
+            "startTime": 13457
+          },
+          {
+            "name": "self",
+            "duration": 453,
+            "startTime": 13950.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 469,
+            "startTime": 14411.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 449,
+            "startTime": 14891.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 140,
+            "startTime": 15342.09999999404
+          },
+          {
+            "name": "self",
+            "duration": 79,
+            "startTime": 15483.09999999404
+          },
+          {
+            "name": "self",
+            "duration": 371,
+            "startTime": 15570.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 314,
+            "startTime": 15953.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 69,
+            "startTime": 16268.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 100,
+            "startTime": 16337.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 274,
+            "startTime": 16438.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 264,
+            "startTime": 16823.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 98,
+            "startTime": 17088.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 792,
+            "startTime": 17265
+          },
+          {
+            "name": "self",
+            "duration": 346,
+            "startTime": 18068.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 338,
+            "startTime": 18423.5
+          }
+        ],
+        "longTaskCount": 57,
+        "longTaskMaxMs": 2141,
+        "networkSpy": {
+          "sessionTokenPresent": false,
+          "lifecycle": {
+            "schemaVersion": 1,
+            "enabled": false,
+            "startMode": "manual",
+            "startWithWindows": false,
+            "preloadModel": false,
+            "localOnly": true,
+            "baseUrl": "http://127.0.0.1:18766"
+          },
+          "devBridge": null
+        },
+        "httpStatus": 200,
+        "note": "B ≡ A sur l’arbre actuel : modules runtime présents mais enabled=false, pas de session, pas de DevBridge"
+      },
+      {
+        "label": "A_disabled_run2",
+        "totalMs": 15066,
+        "domContentLoadedMs": 2019,
+        "ttiApprox": {
+          "domInteractive": 812.2000000029802,
+          "domContentLoaded": 2013.7000000029802,
+          "loadEvent": 2029.5
+        },
+        "tabClicks": [
+          {
+            "name": "Sport",
+            "ms": 3751,
+            "ok": true
+          },
+          {
+            "name": "Intelligence",
+            "ms": 5450,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Intelligence' }).or(getByText('Intelligence', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"Navigate to Momentum Intelligence\" class=\"w-full md:w-auto bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-2 py-2 md:px-4 md:py-3 rounded-xl md:rounded-2xl transition-all duration-500 hover:bg-white/15 hover:border-white/25 hover:shadow-2xl hover:shadow-white/10 hover:scale-105 whitespace-nowrap\">Momentum Intelligence</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex items-center justify-between h-16\">…</div> from <div class=\"w-full flex flex-col relative z-10\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+          },
+          {
+            "name": "Sport",
+            "ms": 89,
+            "ok": false,
+            "reason": "not_found"
+          }
+        ],
+        "longTasks": [
+          {
+            "name": "unknown",
+            "duration": 112,
+            "startTime": 674.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 177,
+            "startTime": 1841.7999999970198
+          },
+          {
+            "name": "self",
+            "duration": 334,
+            "startTime": 2165.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 62,
+            "startTime": 2500.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 88,
+            "startTime": 2610.5999999940395
+          },
+          {
+            "name": "self",
+            "duration": 59,
+            "startTime": 2699.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 113,
+            "startTime": 2935.2000000029802
+          },
+          {
+            "name": "self",
+            "duration": 168,
+            "startTime": 3207.2000000029802
+          },
+          {
+            "name": "unknown",
+            "duration": 81,
+            "startTime": 3791.7999999970198
+          },
+          {
+            "name": "unknown",
+            "duration": 780,
+            "startTime": 4136.5
+          },
+          {
+            "name": "self",
+            "duration": 817,
+            "startTime": 4918.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 235,
+            "startTime": 5803.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 112,
+            "startTime": 6132.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 73,
+            "startTime": 6244.5
+          },
+          {
+            "name": "self",
+            "duration": 134,
+            "startTime": 6403.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 310,
+            "startTime": 6576.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 186,
+            "startTime": 6892.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 106,
+            "startTime": 7080.5
+          },
+          {
+            "name": "self",
+            "duration": 289,
+            "startTime": 7297.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 58,
+            "startTime": 7601.70000000298
+          },
+          {
+            "name": "unknown",
+            "duration": 86,
+            "startTime": 7664.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 121,
+            "startTime": 7751.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 207,
+            "startTime": 8046.5999999940395
+          },
+          {
+            "name": "unknown",
+            "duration": 2127,
+            "startTime": 8378.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 181,
+            "startTime": 10595.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 230,
+            "startTime": 10803.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 157,
+            "startTime": 11056.5
+          },
+          {
+            "name": "self",
+            "duration": 137,
+            "startTime": 11234.09999999404
+          },
+          {
+            "name": "self",
+            "duration": 146,
+            "startTime": 11400.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 133,
+            "startTime": 11561.09999999404
+          },
+          {
+            "name": "self",
+            "duration": 137,
+            "startTime": 11734.5
+          },
+          {
+            "name": "self",
+            "duration": 143,
+            "startTime": 11885.5
+          },
+          {
+            "name": "self",
+            "duration": 154,
+            "startTime": 12052.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 156,
+            "startTime": 12221.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 146,
+            "startTime": 12391.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 143,
+            "startTime": 12552.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 135,
+            "startTime": 12708.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 194,
+            "startTime": 12859.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 149,
+            "startTime": 13060.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 138,
+            "startTime": 13218.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 143,
+            "startTime": 13366.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 140,
+            "startTime": 13518.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 368,
+            "startTime": 13658.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 167,
+            "startTime": 14027.59999999404
+          }
+        ],
+        "longTaskCount": 44,
+        "longTaskMaxMs": 2127,
+        "networkSpy": {
+          "sessionTokenPresent": false,
+          "lifecycle": {
+            "schemaVersion": 1,
+            "enabled": false,
+            "startMode": "manual",
+            "startWithWindows": false,
+            "preloadModel": false,
+            "localOnly": true,
+            "baseUrl": "http://127.0.0.1:18766"
+          },
+          "devBridge": null
+        },
+        "httpStatus": 200
+      },
+      {
+        "label": "B_infra_present_disabled_run2",
+        "totalMs": 12402,
+        "domContentLoadedMs": 1320,
+        "ttiApprox": {
+          "domInteractive": 156.29999999701977,
+          "domContentLoaded": 1314.8999999910593,
+          "loadEvent": 1329.3999999910593
+        },
+        "tabClicks": [
+          {
+            "name": "Sport",
+            "ms": 5516,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sport' }).or(getByText('Sport', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"h-7 rounded-md border border-[#ffd700]/35 bg-black/25 px-2.5 text-slate-100 transition-colors hover:border-[#ff8c00]/55 hover:bg-[rgba(255,20,147,0.12)] hover:text-white\">Sport</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - <h1 class=\"text-3xl font-bold text-white flex items-center gap-3 mb-2\">…</h1> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"Navigate to Sport section\" class=\"w-full md:w-auto bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-2 py-2 md:px-4 md:py-3 rounded-xl md:rounded-2xl transition-all duration-500 hover:bg-white/15 hover:border-white/25 hover:shadow-2xl hover:shadow-white/10 hover:scale-105 whitespace-nowrap\">Sport</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+          },
+          {
+            "name": "Intelligence",
+            "ms": 1529,
+            "ok": false,
+            "reason": "not_found"
+          },
+          {
+            "name": "Sport",
+            "ms": 286,
+            "ok": false,
+            "reason": "not_found"
+          }
+        ],
+        "longTasks": [
+          {
+            "name": "unknown",
+            "duration": 79,
+            "startTime": 54.29999999701977
+          },
+          {
+            "name": "self",
+            "duration": 198,
+            "startTime": 1122.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 343,
+            "startTime": 1460.8999999910593
+          },
+          {
+            "name": "self",
+            "duration": 66,
+            "startTime": 1804.699999988079
+          },
+          {
+            "name": "self",
+            "duration": 131,
+            "startTime": 1919.8999999910593
+          },
+          {
+            "name": "self",
+            "duration": 62,
+            "startTime": 2051.7999999970198
+          },
+          {
+            "name": "self",
+            "duration": 50,
+            "startTime": 2181.8999999910593
+          },
+          {
+            "name": "self",
+            "duration": 104,
+            "startTime": 2296.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 52,
+            "startTime": 2456.7999999970198
+          },
+          {
+            "name": "self",
+            "duration": 156,
+            "startTime": 2562.5999999940395
+          },
+          {
+            "name": "unknown",
+            "duration": 80,
+            "startTime": 3081.3999999910593
+          },
+          {
+            "name": "unknown",
+            "duration": 747,
+            "startTime": 3376.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 875,
+            "startTime": 4125.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 239,
+            "startTime": 5036.699999988079
+          },
+          {
+            "name": "self",
+            "duration": 94,
+            "startTime": 5295.399999991059
+          },
+          {
+            "name": "self",
+            "duration": 85,
+            "startTime": 5390
+          },
+          {
+            "name": "self",
+            "duration": 183,
+            "startTime": 5675.699999988079
+          },
+          {
+            "name": "self",
+            "duration": 52,
+            "startTime": 5864.399999991059
+          },
+          {
+            "name": "self",
+            "duration": 110,
+            "startTime": 5918.899999991059
+          },
+          {
+            "name": "self",
+            "duration": 107,
+            "startTime": 6029.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 111,
+            "startTime": 6260.399999991059
+          },
+          {
+            "name": "self",
+            "duration": 60,
+            "startTime": 6475.899999991059
+          },
+          {
+            "name": "self",
+            "duration": 247,
+            "startTime": 6814.0999999940395
+          },
+          {
+            "name": "self",
+            "duration": 114,
+            "startTime": 7088.899999991059
+          },
+          {
+            "name": "unknown",
+            "duration": 2108,
+            "startTime": 7328.199999988079
+          },
+          {
+            "name": "self",
+            "duration": 256,
+            "startTime": 9489.5
+          },
+          {
+            "name": "self",
+            "duration": 151,
+            "startTime": 9764.5
+          },
+          {
+            "name": "self",
+            "duration": 141,
+            "startTime": 9930.199999988079
+          },
+          {
+            "name": "self",
+            "duration": 154,
+            "startTime": 10097.699999988079
+          },
+          {
+            "name": "self",
+            "duration": 138,
+            "startTime": 10279
+          },
+          {
+            "name": "self",
+            "duration": 140,
+            "startTime": 10432
+          },
+          {
+            "name": "self",
+            "duration": 144,
+            "startTime": 10587
+          },
+          {
+            "name": "self",
+            "duration": 290,
+            "startTime": 10740.59999999404
+          },
+          {
+            "name": "self",
+            "duration": 173,
+            "startTime": 11031.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 156,
+            "startTime": 11206
+          },
+          {
+            "name": "self",
+            "duration": 164,
+            "startTime": 11363
+          }
+        ],
+        "longTaskCount": 36,
+        "longTaskMaxMs": 2108,
+        "networkSpy": {
+          "sessionTokenPresent": false,
+          "lifecycle": {
+            "schemaVersion": 1,
+            "enabled": false,
+            "startMode": "manual",
+            "startWithWindows": false,
+            "preloadModel": false,
+            "localOnly": true,
+            "baseUrl": "http://127.0.0.1:18766"
+          },
+          "devBridge": null
+        },
+        "httpStatus": 200,
+        "note": "B ≡ A sur l’arbre actuel : modules runtime présents mais enabled=false, pas de session, pas de DevBridge"
+      },
+      {
+        "label": "A_disabled_run3",
+        "totalMs": 14960,
+        "domContentLoadedMs": 2542,
+        "ttiApprox": {
+          "domInteractive": 1231.1000000089407,
+          "domContentLoaded": 2536.1000000089407,
+          "loadEvent": 2549.7999999970198
+        },
+        "tabClicks": [
+          {
+            "name": "Sport",
+            "ms": 5522,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sport' }).or(getByText('Sport', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"h-7 rounded-md border border-[#ffd700]/35 bg-black/25 px-2.5 text-slate-100 transition-colors hover:border-[#ff8c00]/55 hover:bg-[rgba(255,20,147,0.12)] hover:text-white\">Sport</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - <h1 class=\"text-3xl font-bold text-white flex items-center gap-3 mb-2\">…</h1> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"Navigate to Sport section\" class=\"w-full md:w-auto bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-2 py-2 md:px-4 md:py-3 rounded-xl md:rounded-2xl transition-all duration-500 hover:bg-white/15 hover:border-white/25 hover:shadow-2xl hover:shadow-white/10 hover:scale-105 whitespace-nowrap\">Sport</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+          },
+          {
+            "name": "Intelligence",
+            "ms": 1890,
+            "ok": false,
+            "reason": "not_found"
+          },
+          {
+            "name": "Sport",
+            "ms": 303,
+            "ok": false,
+            "reason": "not_found"
+          }
+        ],
+        "longTasks": [
+          {
+            "name": "unknown",
+            "duration": 267,
+            "startTime": 942.6000000089407
+          },
+          {
+            "name": "self",
+            "duration": 184,
+            "startTime": 2357.2000000029802
+          },
+          {
+            "name": "self",
+            "duration": 340,
+            "startTime": 2695.1000000089407
+          },
+          {
+            "name": "self",
+            "duration": 128,
+            "startTime": 3112.5
+          },
+          {
+            "name": "self",
+            "duration": 65,
+            "startTime": 3240.7000000029802
+          },
+          {
+            "name": "self",
+            "duration": 98,
+            "startTime": 3488.5
+          },
+          {
+            "name": "self",
+            "duration": 57,
+            "startTime": 3656
+          },
+          {
+            "name": "self",
+            "duration": 156,
+            "startTime": 3776
+          },
+          {
+            "name": "unknown",
+            "duration": 831,
+            "startTime": 4612.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 1019,
+            "startTime": 5445.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 235,
+            "startTime": 6496.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 111,
+            "startTime": 6747
+          },
+          {
+            "name": "self",
+            "duration": 200,
+            "startTime": 7097.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 248,
+            "startTime": 7320.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 200,
+            "startTime": 7569.5
+          },
+          {
+            "name": "self",
+            "duration": 55,
+            "startTime": 7848.4000000059605
+          },
+          {
+            "name": "self",
+            "duration": 232,
+            "startTime": 8187.5
+          },
+          {
+            "name": "self",
+            "duration": 199,
+            "startTime": 8471.29999999702
+          },
+          {
+            "name": "unknown",
+            "duration": 2255,
+            "startTime": 8747.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 267,
+            "startTime": 11065.79999999702
+          },
+          {
+            "name": "self",
+            "duration": 162,
+            "startTime": 11356.60000000894
+          },
+          {
+            "name": "self",
+            "duration": 145,
+            "startTime": 11538.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 136,
+            "startTime": 11700.5
+          },
+          {
+            "name": "self",
+            "duration": 141,
+            "startTime": 11850.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 150,
+            "startTime": 11999.10000000894
+          },
+          {
+            "name": "self",
+            "duration": 362,
+            "startTime": 12172.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 170,
+            "startTime": 12534.5
+          },
+          {
+            "name": "self",
+            "duration": 131,
+            "startTime": 12706.60000000894
+          },
+          {
+            "name": "self",
+            "duration": 177,
+            "startTime": 12837.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 62,
+            "startTime": 13027.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 144,
+            "startTime": 13089.29999999702
+          },
+          {
+            "name": "self",
+            "duration": 142,
+            "startTime": 13234.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 170,
+            "startTime": 13376.40000000596
+          }
+        ],
+        "longTaskCount": 33,
+        "longTaskMaxMs": 2255,
+        "networkSpy": {
+          "sessionTokenPresent": false,
+          "lifecycle": {
+            "schemaVersion": 1,
+            "enabled": false,
+            "startMode": "manual",
+            "startWithWindows": false,
+            "preloadModel": false,
+            "localOnly": true,
+            "baseUrl": "http://127.0.0.1:18766"
+          },
+          "devBridge": null
+        },
+        "httpStatus": 200
+      },
+      {
+        "label": "B_infra_present_disabled_run3",
+        "totalMs": 21326,
+        "domContentLoadedMs": 2273,
+        "ttiApprox": {
+          "domInteractive": 1113.800000011921,
+          "domContentLoaded": 2265.300000011921,
+          "loadEvent": 2282.7000000029802
+        },
+        "tabClicks": [
+          {
+            "name": "Sport",
+            "ms": 4170,
+            "ok": true
+          },
+          {
+            "name": "Intelligence",
+            "ms": 5214,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Intelligence' }).or(getByText('Intelligence', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-label=\"Navigate to Momentum Intelligence\" class=\"w-full md:w-auto bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-2 py-2 md:px-4 md:py-3 rounded-xl md:rounded-2xl transition-all duration-500 hover:bg-white/15 hover:border-white/25 hover:shadow-2xl hover:shadow-white/10 hover:scale-105 whitespace-nowrap\">Momentum Intelligence</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+          },
+          {
+            "name": "Sport",
+            "ms": 5310,
+            "ok": false,
+            "reason": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sport' }).or(getByText('Sport', { exact: true })).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"h-7 rounded-md border border-[#ffd700]/35 bg-black/25 px-2.5 text-slate-100 transition-colors hover:border-[#ff8c00]/55 hover:bg-[rgba(255,20,147,0.12)] hover:text-white\">Sport</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n"
+          }
+        ],
+        "longTasks": [
+          {
+            "name": "unknown",
+            "duration": 227,
+            "startTime": 864.5
+          },
+          {
+            "name": "self",
+            "duration": 177,
+            "startTime": 2094.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 347,
+            "startTime": 2412.6000000089407
+          },
+          {
+            "name": "self",
+            "duration": 67,
+            "startTime": 2760
+          },
+          {
+            "name": "self",
+            "duration": 85,
+            "startTime": 2872.300000011921
+          },
+          {
+            "name": "self",
+            "duration": 55,
+            "startTime": 2957.7000000029802
+          },
+          {
+            "name": "self",
+            "duration": 118,
+            "startTime": 3187.300000011921
+          },
+          {
+            "name": "self",
+            "duration": 148,
+            "startTime": 3453.2000000029802
+          },
+          {
+            "name": "unknown",
+            "duration": 78,
+            "startTime": 3940.4000000059605
+          },
+          {
+            "name": "unknown",
+            "duration": 744,
+            "startTime": 4252.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 1036,
+            "startTime": 4998.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 234,
+            "startTime": 6074
+          },
+          {
+            "name": "self",
+            "duration": 94,
+            "startTime": 6308.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 76,
+            "startTime": 6411.9000000059605
+          },
+          {
+            "name": "self",
+            "duration": 127,
+            "startTime": 6626.600000008941
+          },
+          {
+            "name": "self",
+            "duration": 55,
+            "startTime": 6791.600000008941
+          },
+          {
+            "name": "self",
+            "duration": 129,
+            "startTime": 6847.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 104,
+            "startTime": 6976.5
+          },
+          {
+            "name": "self",
+            "duration": 99,
+            "startTime": 7094.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 66,
+            "startTime": 7260.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 105,
+            "startTime": 7539.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 110,
+            "startTime": 7780
+          },
+          {
+            "name": "self",
+            "duration": 245,
+            "startTime": 7977
+          },
+          {
+            "name": "unknown",
+            "duration": 2182,
+            "startTime": 8368
+          },
+          {
+            "name": "self",
+            "duration": 217,
+            "startTime": 10594
+          },
+          {
+            "name": "self",
+            "duration": 171,
+            "startTime": 10834.300000011921
+          },
+          {
+            "name": "self",
+            "duration": 140,
+            "startTime": 11023.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 147,
+            "startTime": 11175.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 133,
+            "startTime": 11346.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 138,
+            "startTime": 11493.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 368,
+            "startTime": 11631.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 175,
+            "startTime": 12000.60000000894
+          },
+          {
+            "name": "self",
+            "duration": 141,
+            "startTime": 12286.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 135,
+            "startTime": 12430.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 159,
+            "startTime": 12566
+          },
+          {
+            "name": "self",
+            "duration": 151,
+            "startTime": 12776.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 193,
+            "startTime": 13035.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 146,
+            "startTime": 13229.300000011921
+          },
+          {
+            "name": "self",
+            "duration": 156,
+            "startTime": 13375.60000000894
+          },
+          {
+            "name": "self",
+            "duration": 142,
+            "startTime": 13659.300000011921
+          },
+          {
+            "name": "self",
+            "duration": 601,
+            "startTime": 13873.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 447,
+            "startTime": 14487
+          },
+          {
+            "name": "self",
+            "duration": 407,
+            "startTime": 14941.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 443,
+            "startTime": 15357
+          },
+          {
+            "name": "self",
+            "duration": 417,
+            "startTime": 15807.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 113,
+            "startTime": 16224.60000000894
+          },
+          {
+            "name": "self",
+            "duration": 71,
+            "startTime": 16337.800000011921
+          },
+          {
+            "name": "self",
+            "duration": 97,
+            "startTime": 16412.30000001192
+          },
+          {
+            "name": "self",
+            "duration": 195,
+            "startTime": 16530.40000000596
+          },
+          {
+            "name": "self",
+            "duration": 149,
+            "startTime": 16725.5
+          },
+          {
+            "name": "self",
+            "duration": 112,
+            "startTime": 16874.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 402,
+            "startTime": 16989.70000000298
+          },
+          {
+            "name": "self",
+            "duration": 97,
+            "startTime": 17391.80000001192
+          },
+          {
+            "name": "self",
+            "duration": 59,
+            "startTime": 17504.80000001192
+          },
+          {
+            "name": "self",
+            "duration": 521,
+            "startTime": 17563.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 455,
+            "startTime": 18085.90000000596
+          },
+          {
+            "name": "self",
+            "duration": 55,
+            "startTime": 18579.80000001192
+          },
+          {
+            "name": "self",
+            "duration": 388,
+            "startTime": 18637.20000000298
+          },
+          {
+            "name": "self",
+            "duration": 357,
+            "startTime": 19033
+          },
+          {
+            "name": "self",
+            "duration": 348,
+            "startTime": 19396.5
+          },
+          {
+            "name": "self",
+            "duration": 356,
+            "startTime": 19751.90000000596
+          }
+        ],
+        "longTaskCount": 61,
+        "longTaskMaxMs": 2182,
+        "networkSpy": {
+          "sessionTokenPresent": false,
+          "lifecycle": {
+            "schemaVersion": 1,
+            "enabled": false,
+            "startMode": "manual",
+            "startWithWindows": false,
+            "preloadModel": false,
+            "localOnly": true,
+            "baseUrl": "http://127.0.0.1:18766"
+          },
+          "devBridge": null
+        },
+        "httpStatus": 200,
+        "note": "B ≡ A sur l’arbre actuel : modules runtime présents mais enabled=false, pas de session, pas de DevBridge"
+      }
+    ]
+  },
+  "pairing": {
+    "origin": "http://127.0.0.1:3001",
+    "assistantBase": "http://127.0.0.1:18766",
+    "badStatus": 401,
+    "okStatus": 200,
+    "reuseStatus": 401,
+    "sessionTokenPresent": true,
+    "expiresInSeconds": 43200,
+    "sessionCannotShutdown": true,
+    "crossSessionConversationBlocked": true,
+    "revokeThenUnauthorized": true,
+    "codeTtlDocumentedSeconds": 60,
+    "sessionTtlDocumentedSeconds": 43200,
+    "attemptLimit": "8 / 60s (PairingStore)"
+  },
+  "streamE2E": {
+    "status": 200,
+    "generationId": "verify1a228e8c905",
+    "eventTypes": [
+      "state",
+      "text.delta",
+      "text.delta",
+      "text.done"
+    ],
+    "eventCount": 4,
+    "textPreview": "PONG",
+    "provider": "ollama/qwen",
+    "conversationIdAnon": "2fcc713a…",
+    "fakeProvider": false
+  },
+  "cancelVisible": {
+    "c": {
+      "displayStopped": true,
+      "partial": "Hello world"
+    },
+    "late": {
+      "accepted": false,
+      "reason": "cancelled_generation"
+    },
+    "stale": {
+      "accepted": false,
+      "reason": "cancelled_generation"
+    },
+    "ok": {
+      "accepted": true,
+      "text": "NEW"
+    },
+    "buf1": {
+      "text": "Hello world",
+      "status": "cancelled"
+    },
+    "buf2": {
+      "text": "NEW",
+      "status": "streaming"
+    },
+    "inferenceAbortProven": false,
+    "note": "Guard exécuté dans Chromium ; E2E cancel Ollama optionnel si MA3A_E2E"
+  },
+  "cancelE2E": {
+    "generationId": "cancel1a228e8f3a1",
+    "events": [
+      {
+        "tMs": 853,
+        "event": "cancel_requested"
+      },
+      {
+        "tMs": 981,
+        "event": "cancel_acked"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "state"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "text.delta"
+      },
+      {
+        "tMs": 1007,
+        "event": "sse",
+        "type": "cancel"
+      },
+      {
+        "tMs": 1007,
+        "event": "stream_end",
+        "displayedLen": 0,
+        "lateAfterCancel": 34
+      }
+    ],
+    "displayedLen": 0,
+    "lateAfterCancel": 34,
+    "inferenceAbortProven": false,
+    "displayIgnoresLate": true
+  },
+  "situationsCH": {
+    "generatedAt": "2026-11-29T20:08:17.729611+00:00",
+    "runs": [
+      {
+        "sit": "C_service_up",
+        "health": 200,
+        "hw": {
+          "utilPct": 2.0,
+          "vramUsedMiB": 5756.0,
+          "vramTotalMiB": 8188.0,
+          "tempC": 68.0
+        },
+        "ps": {
+          "models": [
+            {
+              "name": "qwen3.5:4b",
+              "model": "qwen3.5:4b",
+              "size": 3140495604,
+              "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen35",
+                "families": [
+                  "qwen35"
+                ],
+                "parameter_size": "4.2B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-11-29T21:09:45.9581406+01:00",
+              "size_vram": 3140495604,
+              "context_length": 4096,
+              "runner": "llamacpp"
+            }
+          ]
+        }
+      },
+      {
+        "sit": "D_model_loaded_idle",
+        "genMs": 357,
+        "text": "Got it! How can I help you today? 😊",
+        "hw": {
+          "utilPct": 86.0,
+          "vramUsedMiB": 5758.0,
+          "vramTotalMiB": 8188.0,
+          "tempC": 70.0
+        },
+        "ps": {
+          "models": [
+            {
+              "name": "qwen3.5:4b",
+              "model": "qwen3.5:4b",
+              "size": 3140495604,
+              "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen35",
+                "families": [
+                  "qwen35"
+                ],
+                "parameter_size": "4.2B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-11-29T21:13:17.1562045+01:00",
+              "size_vram": 3140495604,
+              "context_length": 4096,
+              "runner": "llamacpp"
+            }
+          ]
+        }
+      },
+      {
+        "sit": "E_generation",
+        "ref": "stream-e2e-chromium.json",
+        "hw": {
+          "utilPct": 86.0,
+          "vramUsedMiB": 5758.0,
+          "vramTotalMiB": 8188.0,
+          "tempC": 70.0
+        }
+      },
+      {
+        "sit": "F_cancel",
+        "ref": "cancel-e2e-ollama.json",
+        "hw": {
+          "utilPct": 86.0,
+          "vramUsedMiB": 5760.0,
+          "vramTotalMiB": 8188.0,
+          "tempC": 70.0
+        }
+      },
+      {
+        "sit": "H_provider_status",
+        "status": 200,
+        "available": true,
+        "hw": {
+          "utilPct": 18.0,
+          "vramUsedMiB": 5760.0,
+          "vramTotalMiB": 8188.0,
+          "tempC": 72.0
+        }
+      }
+    ],
+    "note": "C-H process/GPU; browser A/B in browser-baseline-AB.json; E/F chromium evidence files"
+  },
+  "shutdown": {
+    "at": "2026-11-29T20:08:44.564345+00:00",
+    "assistantStop": "commanded",
+    "ollamaPortableStop": "commanded",
+    "listening18766": false,
+    "listening11434": false,
+    "note": "voir sortie shell pour netstat avant/apres"
+  },
+  "playwrightSummary": {
+    "passed": 4,
+    "failed": 0,
+    "durationApprox": "2.4m",
+    "reportDir": "assistant/eval/ma3a-verify/playwright-report"
+  },
+  "securityFixesDuringVerify": [
+    "POST /v1/shutdown and /v1/token/rotate master-only",
+    "conversation owner_key cloisonnement inter-sessions"
+  ],
+  "gates": {
+    "V1": "GO",
+    "V2": "GO",
+    "V3": "GO",
+    "V4": "GO",
+    "V5": "GO",
+    "V6": "GO_CONDITIONNEL",
+    "V7": "GO",
+    "MA3A_definitive": "GO_CONDITIONNEL"
+  },
+  "answers21": {
+    "1_real_browser_baseline": true,
+    "2_AB_rigorous": "Comparable on current tree (both disabled); not vs pre-MA3-A commit",
+    "3_historical_limits": "Mixed local P8+MA3-A; no destructive checkout",
+    "4_disabled_cost": "No session, no DevBridge, no assistant polling observed; import/runtime present in bundle but inactive",
+    "5_streaming_rerenders_other_modules": "Not observed in disabled A/B; E2E stream isolated to fetch in page evaluate",
+    "6_sport_saves_affected": "Not deeply measured (no personal fixtures); no sport engine code changed",
+    "7_real_chromium_conversation": true,
+    "8_pairing_revoke_browser": true,
+    "9_codes_sessions_expire": "Code one-shot+TTL 60s; session TTL 43200s documented/enforced server-side",
+    "10_conversations_partitioned": true,
+    "11_late_fragments_blocked_display": true,
+    "12_ui_start_stopped_service": false,
+    "13_ui_stop_service": false,
+    "14_lifecycle_authority": "Process reality = OS+runtime; prefs = intent only (see LIFECYCLE-SOURCE-OF-TRUTH)",
+    "15_ma3c_remaining": [
+      "UI start/stop/restart",
+      "prefs reconciliation",
+      "optional preload",
+      "explicit Windows start"
+    ],
+    "16_tutorial_prototypes_preserved": true,
+    "17_preexisting": [
+      "startup long tasks",
+      "Intelligence nav overlay click intercept",
+      "perf-baseline.json still default budgets"
+    ],
+    "18_ma3a_regressions": "None demonstrated for disabled path; report-perf folder rewritten by prior --list",
+    "19_block_ma4": [
+      "R-MA2-04",
+      "R-MA2-05",
+      "R-MA2-06"
+    ],
+    "20_ma3b_without_rebuild": true,
+    "21_chatgpt_extra": [
+      "assistant/eval/ma3a-verify/stream-e2e-chromium.json",
+      "assistant/eval/ma3a-verify/pairing-browser.json",
+      "assistant/eval/ma3a-verify/browser-baseline-AB.json",
+      "docs/momentum-assistant/v2/CONTRACTS-INVENTORY-MA3A.md"
+    ]
+  }
+}

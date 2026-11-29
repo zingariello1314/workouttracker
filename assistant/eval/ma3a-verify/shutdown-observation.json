@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-29T20:08:44.564345+00:00",
+  "assistantStop": "commanded",
+  "ollamaPortableStop": "commanded",
+  "listening18766": false,
+  "listening11434": false,
+  "note": "voir sortie shell pour netstat avant/apres"
+}

@@ -1,0 +1,52 @@
+{
+  "phase": "MA3-A",
+  "generatedAt": "2026-11-29T19:37:57.762518+00:00",
+  "method": "synthetic_service_fake_provider_isolated_home",
+  "note": "Ne remplace pas npm run test:perf sur fixtures navigateur. Aucune base sportive personnelle utilisée.",
+  "runs": [
+    {
+      "situation": "A_idle",
+      "hw": {
+        "utilPct": 4.0,
+        "vramUsedMiB": 1715.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 54.0
+      },
+      "portListening": false
+    },
+    {
+      "situation": "C_service_up_model_unloaded",
+      "healthOk": true,
+      "startMs": 948,
+      "hw": {
+        "utilPct": 4.0,
+        "vramUsedMiB": 1724.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 55.0
+      },
+      "port": 62669
+    },
+    {
+      "situation": "G_stopped",
+      "stopExit": 0,
+      "stopMs": 902,
+      "hw": {
+        "utilPct": 8.0,
+        "vramUsedMiB": 1724.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 55.0
+      }
+    },
+    {
+      "situation": "B_modules_import_disabled_path",
+      "importMs": 3
+    }
+  ],
+  "playwrightPerf": {
+    "commands": [
+      "npm run perf:baseline",
+      "npm run test:perf"
+    ],
+    "status": "separate_campaign"
+  }
+}

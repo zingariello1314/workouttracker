@@ -1,0 +1,203 @@
+{
+  "generationId": "cancel1a228e8f3a1",
+  "events": [
+    {
+      "tMs": 853,
+      "event": "cancel_requested"
+    },
+    {
+      "tMs": 981,
+      "event": "cancel_acked"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "state"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "text.delta"
+    },
+    {
+      "tMs": 1007,
+      "event": "sse",
+      "type": "cancel"
+    },
+    {
+      "tMs": 1007,
+      "event": "stream_end",
+      "displayedLen": 0,
+      "lateAfterCancel": 34
+    }
+  ],
+  "displayedLen": 0,
+  "lateAfterCancel": 34,
+  "inferenceAbortProven": false,
+  "displayIgnoresLate": true
+}

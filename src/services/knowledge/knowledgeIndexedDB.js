@@ -31,7 +31,7 @@ function nowIso() {
   return new Date().toISOString();
 }
 
-function openKnowledgeDb() {
+export function openKnowledgeDb() {
   return new Promise((resolve) => {
     if (typeof window === 'undefined' || !window.indexedDB) {
       resolve(null);

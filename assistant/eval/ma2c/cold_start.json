@@ -1,0 +1,247 @@
+{
+  "B_daemon_model_unloaded": {
+    "label": "B",
+    "totalMs": 2891,
+    "firstFragmentMs": 2865,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 2862911500,
+      "load_duration": 2741002700,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 93709000,
+      "eval_count": 2,
+      "eval_duration": 26317000,
+      "done_reason": "stop"
+    },
+    "loadDurationNs": 2741002700,
+    "hw": {
+      "utilPct": 18.0,
+      "vramUsedMiB": 1655.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 62.0
+    },
+    "ps": {
+      "models": []
+    }
+  },
+  "C_first_after_coldish": {
+    "label": "C",
+    "totalMs": 3411,
+    "firstFragmentMs": 3384,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 3396066700,
+      "load_duration": 3263333800,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 100742000,
+      "eval_count": 2,
+      "eval_duration": 26989000,
+      "done_reason": "stop"
+    },
+    "loadDurationNs": 3263333800,
+    "hw": {
+      "utilPct": 14.0,
+      "vramUsedMiB": 5420.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 62.0
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "qwen3.5:4b",
+          "model": "qwen3.5:4b",
+          "size": 3140495604,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-29T20:13:53.7573759+01:00",
+          "size_vram": 3140495604,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "D_hot": {
+    "label": "D",
+    "totalMs": 89,
+    "firstFragmentMs": 68,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 76023000,
+      "load_duration": 4898200,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 48447000,
+      "eval_count": 2,
+      "eval_duration": 20419000,
+      "done_reason": "stop"
+    },
+    "loadDurationNs": 4898200,
+    "hw": {
+      "utilPct": 14.0,
+      "vramUsedMiB": 5420.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 62.0
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "qwen3.5:4b",
+          "model": "qwen3.5:4b",
+          "size": 3140495604,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-29T20:13:53.9229341+01:00",
+          "size_vram": 3140495604,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "D2_hot": {
+    "label": "D2",
+    "totalMs": 105,
+    "firstFragmentMs": 85,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 76883800,
+      "load_duration": 5231800,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 48567000,
+      "eval_count": 2,
+      "eval_duration": 20410000,
+      "done_reason": "stop"
+    },
+    "loadDurationNs": 5231800,
+    "hw": {
+      "utilPct": 40.0,
+      "vramUsedMiB": 5420.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 64.0
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "qwen3.5:4b",
+          "model": "qwen3.5:4b",
+          "size": 3140495604,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-29T20:13:54.1084396+01:00",
+          "size_vram": 3140495604,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "E_after_keepalive0": {
+    "label": "E",
+    "totalMs": 3202,
+    "firstFragmentMs": 3174,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 3166646500,
+      "load_duration": 3035364700,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 100172000,
+      "eval_count": 2,
+      "eval_duration": 28262000,
+      "done_reason": "stop"
+    },
+    "loadDurationNs": 3035364700,
+    "hw": {
+      "utilPct": 17.0,
+      "vramUsedMiB": 1657.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 63.0
+    },
+    "ps": {
+      "models": []
+    }
+  },
+  "t01Interpretation": {
+    "ma2b_T01_total_ms": 137360,
+    "ma2b_load_duration_ns_approx": 66750000000.0,
+    "hypothesis": "Premier appel à froid (CUDA+poids) dominé par load_duration; tours suivants ~1s à chaud.",
+    "notGeneralTrinityLatency": "194ms = premier fragment à CHAUD, pas latence générale."
+  },
+  "B_repeat_after_unload": {
+    "label": "B_repeat_after_unload",
+    "totalMs": 617,
+    "firstFragmentMs": 591,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 602718900,
+      "load_duration": 482516600,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 91341000,
+      "eval_count": 2,
+      "eval_duration": 26307000,
+      "done_reason": "stop"
+    },
+    "note": "Daemon already warm; not first-ever CUDA init. Compare to MA2-B T01 load~67s."
+  },
+  "optionalPreloadStrategy": {
+    "recommend": "optional_preload_on_assistant_idle_after_user_consent",
+    "activateInMomentumNow": false,
+    "justification": "Hot first-fragment ~70-200ms vs unload reload ~3s (warm CUDA) or ~60s+ (true cold MA2-B T01)."
+  },
+  "A_after_daemon_restart": {
+    "label": "A_after_daemon_restart",
+    "totalMs": 2928,
+    "firstFragmentMs": 2901,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 2868852200,
+      "load_duration": 2747786300,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 91879000,
+      "eval_count": 2,
+      "eval_duration": 26830000,
+      "done_reason": "stop"
+    },
+    "daemonJustStarted": true
+  },
+  "A2_hot_after_daemon_cold": {
+    "totalMs": 101,
+    "firstFragmentMs": 82,
+    "text": "OK",
+    "metrics": {
+      "total_duration": 69202700,
+      "load_duration": 4644600,
+      "prompt_eval_count": 16,
+      "prompt_eval_duration": 43344000,
+      "eval_count": 2,
+      "eval_duration": 18770000,
+      "done_reason": "stop"
+    }
+  }
+}

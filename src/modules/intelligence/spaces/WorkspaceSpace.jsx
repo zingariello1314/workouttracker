@@ -1,8 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import MiUnavailable from '../components/MiUnavailable';
 import MiStatusPill from '../components/MiStatusPill';
-import TrinitySpectre from '../components/TrinitySpectre';
+import TrinityVisual from '../visuals/TrinityVisual';
 import MiDemoMessage from '../components/MiDemoMessage';
+import {
+  MiHypothesisBlock,
+  MiLimitationBlock,
+  MiRecommendationBlock,
+  MiSourceBlock,
+  MiTextBlock,
+} from '../components/response/MiResponseBlocks';
 import { createEmptyDraft } from '../contracts/miContracts';
 import { DEMO_CONVERSATIONS } from '../demo/miDemoFixtures';
 
@@ -241,16 +248,15 @@ export default function WorkspaceSpace({
             </button>
           </div>
 
-          {uiPrefs.trinityVisibleInWorkspace && (
+          {uiPrefs.trinityVisibleInWorkspace && !uiPrefs.trinityHidden && (
             <div className="mi-ws-trinity-mini">
-              <TrinitySpectre
-                variant={uiPrefs.labRepresentation}
-                density={uiPrefs.labDensity}
-                connections={uiPrefs.labConnections}
-                size={uiPrefs.labSize * 0.85}
-                brightness={uiPrefs.labBrightness}
+              <TrinityVisual
+                representation={uiPrefs.labRepresentation}
+                uiPrefs={uiPrefs}
                 width={160}
                 height={120}
+                interactive={false}
+                aria-label="Trinity"
               />
             </div>
           )}
@@ -316,12 +322,22 @@ export default function WorkspaceSpace({
             {demo?.id === 'demo-chart' || demo?.id === 'demo-program' ? (
               <MiDemoMessage msg={demo.messages.find((m) => m.role === 'assistant')} />
             ) : (
-              <MiUnavailable title="Graphiques & rapports">
-                <p>
-                  Ce panneau accueillera graphiques, tableaux, simulations et propositions.
-                  Fermez-le pour élargir la conversation.
-                </p>
-              </MiUnavailable>
+              <div className="mi-ws-panel-prep">
+                <MiTextBlock>
+                  Emplacement pour graphiques, rapports, simulations et propositions. La
+                  composition intelligente relève de MA5 bis.
+                </MiTextBlock>
+                <MiSourceBlock label="Aucune source métier raccordée" phase="MA4" />
+                <MiHypothesisBlock>
+                  Les hypothèses seront clairement séparées des faits mesurés.
+                </MiHypothesisBlock>
+                <MiLimitationBlock>
+                  Aucune donnée sportive n’est lue depuis ce panneau en MA3-B.
+                </MiLimitationBlock>
+                <MiRecommendationBlock>
+                  Les recommandations actionnables arriveront avec MA7.
+                </MiRecommendationBlock>
+              </div>
             )}
           </aside>
         )}

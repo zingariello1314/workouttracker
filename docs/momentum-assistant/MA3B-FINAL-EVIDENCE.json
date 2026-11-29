@@ -1,0 +1,77 @@
+{
+  "phase": "MA3-B",
+  "generatedAt": "2026-11-29T21:55:00+01:00",
+  "head": "6443f1e07450f39d6bd9f183fc49dcfa59f80988",
+  "closureCommit": false,
+  "authorized": ["MA3-B"],
+  "forbidden": ["MA3-C", "MA3 bis", "MA4+", "closure commit"],
+  "gates": {
+    "B1": "GO",
+    "B2": "GO_CONDITIONAL",
+    "B3": "PENDING_USER_ARTISTIC",
+    "B4": "GO_CONDITIONAL",
+    "B5": "GO_CONDITIONAL",
+    "B6": "GO",
+    "B7": "GO_CONDITIONAL",
+    "B8": "GO_CONDITIONAL",
+    "global": "GO_CONDITIONAL"
+  },
+  "depsAdded": {
+    "@fontsource/syne": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0"
+  },
+  "depsRationale": "Typographie locale WOFF2 pour identité MI sans CDN runtime",
+  "tests": {
+    "vitest": {
+      "command": "npx vitest run src/modules/intelligence/__tests__/miUiPreferences.test.js src/modules/intelligence/__tests__/fluxGeometry.test.js src/modules/intelligence/__tests__/generationGuard.test.js",
+      "passed": 8,
+      "failed": 0
+    },
+    "playwrightMa3b": "not_run",
+    "perfCampaignB7": "partial — reuse MA3-A baseline; full A–H comparative not completed in this pass"
+  },
+  "spaces": {
+    "accueil": { "maturity": 2, "notes": "Flux 3D, starters, drafts, hide Trinity" },
+    "dashboard": { "maturity": 2, "notes": "Source map, capabilities maturity, empty activity" },
+    "workspace": { "maturity": 2, "notes": "3 zones; local drafts; panel grammar stubs; no engine wire" },
+    "activity": { "maturity": 1, "notes": "Filters + empty + demo isolated" },
+    "memory": { "maturity": 1, "notes": "4 views prepared; no personal memory engine" },
+    "lab": { "maturity": 2, "notes": "Visual lab functional; voice UI prepared; personality local" },
+    "system": { "maturity": 2, "notes": "12 sections; honest unavailable controls" }
+  },
+  "capturesDir": "docs/momentum-assistant/ma3b-captures/",
+  "docs": [
+    "docs/momentum-assistant/MA3B-CLOSURE.md",
+    "docs/momentum-assistant/v2/FONDATEUR-ARTISTIQUE-MI.md",
+    "docs/momentum-assistant/v2/MA3B-TRACEABILITY-MATRIX.md",
+    "docs/momentum-assistant/v2/MA3B-COMPONENT-CARTOGRAPHY.md",
+    "docs/momentum-assistant/v2/CAPABILITY-MATURITY-MATRIX.md"
+  ],
+  "chatgptAnswers": {
+    "q1_seven_spaces": true,
+    "q2_distinct_composition": true,
+    "q3_art_refs": ["MI-UI v3 user brief", "FONDATEUR-ARTISTIQUE-MI", "flow fields / R3F / three"],
+    "q4_shell_unchanged": true,
+    "q5_scroll_preserved": true,
+    "q6_tutorial_intact": true,
+    "q7_trinity_reps": ["flux", "spectre", "constellation"],
+    "q8_observable_params": ["shape", "preset", "material", "density", "twist", "turbulence", "elongation", "quality", "brightness", "size", "trinityHidden"],
+    "q9_prefs_persist": true,
+    "q10_hide_stops_render": "accueil/workspace skip Canvas when trinityHidden",
+    "q11_animations_when_closed": "no intentional MI loops; frameloop demand on static",
+    "q12_resource_cost": "Flux balanced ~662 filaments ~90ms build; GPU shared with backgrounds",
+    "q13_other_tabs_regression": "not fully measured — no intentional shared shell CSS",
+    "q14_unwired_controls": ["lifecycle start/stop", "voice preview", "pairing UI button", "exports", "deep analysis mode"],
+    "q15_misleading_active": false,
+    "q16_voice_lab_prepared_only": true,
+    "q17_personality": "configured locally, not applied to engine",
+    "q18_capability_catalog": true,
+    "q19_art_validation_needed": ["palette", "Flux silhouette", "typography scale", "Lab canvas clarity"],
+    "q20_ergonomics": ["sidebar+MI density on narrow viewports", "Lab WebGL first-frame sensitivity"],
+    "q21_ma3c_contracts": ["assistantClient chat wire", "lifecycle start/stop", "pairing UI", "personality prompt injection"],
+    "q22_chatgpt_read": ["MA3B-CLOSURE.md", "MA3B-FINAL-EVIDENCE.json", "ma3b-captures/", "MI-UI-V3-ART-RAPPORT.md"],
+    "q23_user_manual": ["navigate 7 spaces", "Lab presets", "hide Trinity", "personality sliders", "System lifecycle honesty"]
+  },
+  "assistantProcessesAtEnd": "none on :8791"
+}

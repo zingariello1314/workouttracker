@@ -1,0 +1,264 @@
+{
+  "phase": "MA3-A",
+  "generatedAt": "2026-11-29T19:41:12.322617+00:00",
+  "git": {
+    "headInitialAndFinal": "6443f1e07450f39d6bd9f183fc49dcfa59f80988",
+    "note": "Aucun commit de clôture. HEAD inchangé.",
+    "statusShort": " M assistant/momentum_assistant/__main__.py\n M assistant/momentum_assistant/ai_config.py\n M assistant/momentum_assistant/prompts.py\n M assistant/momentum_assistant/providers/ollama_http.py\n M assistant/momentum_assistant/security.py\n M assistant/momentum_assistant/server.py\n M assistant/momentum_assistant/service.py\n M assistant/scripts/eval_tools_native_ma2.py\n M backend/auth_server.db\n M \"docs/analyses-documentation/moteur analyse v2/analysis-engine/FONCTIONNEMENT_MOTEUR_ANALYSES.md\"\n D playwright-report-perf/data/61b6ce3b2afc9d3612300b8441c079d0cca683fc.png\n D playwright-report-perf/data/896e41abd36958aa4fac5429a2ff6f9ce7657624.webm\n D playwright-report-perf/data/a44d58c8a6db20ff2779e6636e3e50dc96081c21.webm\n D playwright-report-perf/data/dbc72e6542094decc3f77de64fee4433487095ff.md\n M playwright-report-perf/index.html\n M playwright-report-perf/results.json\n M playwright-report/index.html\n M playwright-report/results.json\n M playwright.p8.config.js\n M src/components/sport/recap/AnalysisVisualInsight.jsx\n M src/components/sport/recap/views/RecapAnalyseView.jsx\n M src/modules/intelligence/IntelligenceTab.jsx\n M src/modules/intelligence/contracts/miContracts.js\n M src/services/knowledge/knowledgeIndexedDB.js\n M src/utils/sport/__tests__/missionCompletenessTruthAndToujours.test.js\n M src/utils/sport/__tests__/p8AnalyticalHypothesisPlanner.test.js\n M src/utils/sport/__tests__/p8Tranche3ClosurePrep.test.js\n M src/utils/sport/analyticalMemory.js\n M src/utils/sport/comparisonPolicy.js\n M src/utils/sport/p8AnalyticalHypothesisPlanner.js\n M src/utils/sport/p8HypothesisPlannerRoadmap.js\n M src/utils/sport/recapExposureNarratives.js\n M test-results/.last-run.json\n?? assistant/eval/judge_ma2c.py\n?? assistant/eval/ma2b-preserved/\n?? assistant/eval/ma2b/corpus_ma2c-v2.json\n?? assistant/eval/ma2c/\n?? assistant/eval/ma3a/\n?? assistant/eval/results_tools_native.ma2b.json\n?? assistant/eval/results_tools_native_ma2c.json\n?? assistant/momentum_assistant/capabilities.py\n?? assistant/momentum_assistant/events.py\n?? assistant/momentum_assistant/lifecycle_config.py\n?? assistant/momentum_assistant/pairing.py\n?? assistant/momentum_assistant/providers/recording.py\n?? assistant/momentum_assistant/supervisor.py\n?? assistant/scripts/ma2c_experiment.py\n?? assistant/scripts/ma3a_baseline.py\n?? assistant/scripts/ollama_portable.py\n?? assistant/tests/test_ma2c_isolation.py\n?? assistant/tests/test_ma3a_pairing.py\n?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/MATRICE_COMPLETUDE_V2.md\"\n?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/RAPPORT_MISSION_COMPLETUDE_PASSE2.md\"\n?? docs/momentum-assistant/MA2-FINAL-EVIDENCE.ma2b.json\n?? docs/momentum-assistant/MA2C-CLOSURE.md\n?? docs/momentum-assistant/MA2C-FINAL-EVIDENCE.json\n?? docs/momentum-assistant/MA3A-CLOSURE.md\n?? docs/momentum-assistant/v2/\n?? src/modules/intelligence/__tests__/generationGuard.test.js\n?? src/modules/intelligence/runtime/\n?? src/utils/sport/__tests__/missionCompletenessPass2.test.js\n?? src/utils/sport/visualInsightEngine.js\n?? test-results/p8-journal-asof-reload-P8--84d5b-ads-â†’-as-of-reconstruisible/\n?? tests/e2e/p8-journal-asof-reload.spec.js\n"
+  },
+  "versions": {
+    "protocol": "momentum.assistant.v1",
+    "miContractVersion": 2,
+    "pairing": "code_one_shot_plus_browser_session"
+  },
+  "fingerprintsSha256": {
+    "docs/momentum-assistant/v2/PRODUCT-VISION-V2.md": "d37266c81e38f839312bf22395302d76304d2b00f085b08d4be31b1fff871e73",
+    "docs/momentum-assistant/v2/ROADMAP-V2.md": "612d0e5718567b88acc4db61b684f029690cce8428f13568c96e46cbcee3dff4",
+    "docs/momentum-assistant/v2/PRODUCT-SPACE-MAP.md": "92c215b6a0784d5baf111c7fc60e8e49f91d576807db77729eb66346a777a771",
+    "docs/momentum-assistant/v2/CAPABILITY-MATURITY-MATRIX.md": "90a0d2e68bdd9b81f9cd1968c1b5ff8088b83dc15c0548acfedfb8476357414d",
+    "docs/momentum-assistant/v2/ARCHITECTURE-DECISIONS-V2.md": "cb756256d7cea882389b35a873299b6e2330f31238f5f10652e2548e2f0dcf76",
+    "docs/momentum-assistant/v2/DEFERRED-RISKS-REGISTER.md": "050e2c315e67e876f0d058481e7ed6735400b7579a4d1939eb7fd60e28bdbd9d",
+    "docs/momentum-assistant/v2/ENTITY-EXTENSION-POINTS.md": "243d6a8d75b2087d4587220a9ced5ad4fe2d4cc60996a7c90188c96cd673f337",
+    "docs/momentum-assistant/MA3A-CLOSURE.md": "694841270196b40020b0b42b8f2273e77a8fee05e23e804176a342488a65b4dd",
+    "assistant/momentum_assistant/pairing.py": "9c17e5244e6675f83ed6be441d43bc9b526d232edbcca799147cb774a1f0baba",
+    "assistant/momentum_assistant/supervisor.py": "274bffb0026e3264a865cd73b18a83ac2961dac517944f502d152d441dc3318e",
+    "assistant/momentum_assistant/lifecycle_config.py": "d25269e243716e620387ee5070f08368bfec81da91d4cacd2e00b830b0f5126d",
+    "assistant/momentum_assistant/capabilities.py": "5a2721b3f95c81b78e34dba89e72172881532255b45cd13abfa859366bf085d1",
+    "assistant/momentum_assistant/events.py": "2549df9592fa2562a3afeb6dfb8698b72ddc56ca94c3574c7164ddc65dbb2ad0",
+    "assistant/momentum_assistant/security.py": "c8a42a0d5dc118516868e9cdd07697573498dc79270701931f958c34b59090ed",
+    "assistant/momentum_assistant/server.py": "196279834601dc3ecdadeebc8545d6e191829263e7d1aaa012bf12968def166a",
+    "assistant/momentum_assistant/service.py": "f3ff0034a033c3d5a11ed93319fd4445a2a4adbedb62953bc195109ab03f2f14",
+    "src/modules/intelligence/runtime/assistantClient.js": "7bb7a0bc94166be28db5406e130120fe1596aaf8ffafa1d584158b30e6190a43",
+    "src/modules/intelligence/runtime/generationGuard.js": "dfa3aba313146be820986b11b49957440382ac569a69140b0f1ee382e339034a",
+    "src/modules/intelligence/runtime/lifecyclePreferences.js": "93c4af2b500ec5c9f1569d91f6575d33dd9abd381f1100b17f453217973767e3",
+    "src/modules/intelligence/runtime/capabilityCatalog.js": "2353f445d1693b2fc95b136f9dbf1840c69a7acb9adb73738dc459a96de6826a",
+    "src/modules/intelligence/runtime/Ma3aDevBridge.jsx": "917fd6a868a1f53a1beece1e13b2ee6049fd16b8c0921c04392f56db450be946",
+    "src/modules/intelligence/IntelligenceTab.jsx": "69aab4695aebc39c2e296c8ad7706fa59a12e7ad0c8d7541a04f11a04356d8bf",
+    "src/modules/intelligence/contracts/miContracts.js": "0302e50fb7d28f507a7fbed297dac9f7c00b2bd67f47eec025cadd750c61dd4d",
+    "assistant/eval/ma3a/baseline_process.json": "5418a9a733e96f8942de80a5a55d92dc274810f3e2039bed917e3a1ceda5a352",
+    "assistant/eval/ma3a/cancel_guard_evidence.json": "37ba3b46b33619da360c41ee4149df538577eeed5e6d0cf977fcfd6cff694975",
+    "docs/momentum-assistant/MA3A-FINAL-EVIDENCE.json": "36aa573121af17253e6814d1e0fc82279db3b7c34cd62ec29428852944abfdb4"
+  },
+  "documentationV2": {
+    "dir": "docs/momentum-assistant/v2/",
+    "roadmapFull": "# ROADMAP-V2 — Momentum Intelligence\n\nHistorique MA0–MA2 : conserver les documents et verdicts d’origine (`docs/momentum-assistant/00-VISION.md`, `10-ROADMAP.md`, clôtures MA1/MA2/MA2-C).  \nCette roadmap V2 **ne réécrit pas** ces anciens verdicts.\n\n| Phase | Objet | Statut au 2026-11-29 |\n|-------|-------|----------------------|\n| MA0 | Audit et conception | Clôturé |\n| MA1 | Socle technique indépendant | Clôturé |\n| MA2 | Intelligence conversationnelle locale | Clôture **conditionnelle** |\n| **MA3-A** | Fondations d’intégration | **En cours / objet de cette phase** |\n| MA3-B | Sept espaces et identité visuelle | Verrouillé |\n| MA3-C | Raccordement fonctionnel et consolidation | Verrouillé |\n| MA3 bis | Travaux et investigations persistantes | Verrouillé |\n| MA4 | Passerelle de données et outils Momentum | Verrouillé |\n| MA5 | Intelligence analytique conversationnelle | Verrouillé |\n| MA5 bis | Intelligence éditoriale et réponses enrichies | Verrouillé |\n| MA6 | Identité vocale et interactions audio | Verrouillé |\n| MA7 | Propositions, simulations et actions sécurisées | Verrouillé |\n| MA8 | Mémoire et connaissances personnelles | Verrouillé |\n| MA9 | Intelligence proactive non intrusive | Verrouillé |\n| MA10 | Investigations approfondies et orchestration avancée | Verrouillé |\n| MA11 | Consolidation générale | Verrouillé |\n\n## Exigences rattachées aux phases\n\n### MA3 bis — Travaux persistants\nConversation → travail/investigation : messages, références, artefacts, propositions, décisions. Identifiants stables, contextes indépendants, persistance réversible, versions, fraîcheur. Historique conversationnel ≠ mémoire personnelle. Pas de réécriture silencieuse des rapports historiques.\n\n### MA4 — Passerelle métier\nNavigateur seul propriétaire IndexedDB. Distinguer zéro / inconnu / non enregistré / non autorisé / indisponible / obsolète / hors couverture / erreur. Préserver unités, périodes, provenance, couverture.\n\n### MA5 — Intelligence analytique\nExploiter moteurs existants. Distinguer faits / corrélations / hypothèses / limites / recommandations. Interdire la promotion libre LLM d’hypothèse → conclusion certaine. Régularité / adhérence / tolérance lorsque présents.\n\n### MA5 bis — Réponses enrichies\nGrammaire structurée versionnée (texte, indicateur, graphique, comparaison, tableau, source, hypothèse, limitation, recommandation, simulation, proposition, résultat d’action, choix). Données = moteurs autorisés. Rendu = composants contrôlés. Pas d’exécution de code généré.\n\n### MA6 — Voix\nIdentité vocale féminine synthétique (inspiration artistique TRINITY/Laylow ; origine exacte à établir). Micro manuel prioritaire, transcription visible/corrigible, interruption, labo vocal. Pas d’écoute permanente ni d’ambiance sonore permanente par défaut.\n\n### MA7 — Propositions et actions\nSéparer proposition / aperçu / simulation / validation / exécution. Avant-après, acceptation granulaire, dépendances, idempotence, restauration. Jamais d’application silencieuse d’un ensemble incohérent.\n\n### MA8 — Mémoire\nDéclaré / enregistré / observation / habitude inférée / hypothèse / obsolète. Provenance, validité, contradictions. Pas d’invention de relations mémorielles par le LLM.\n\n### MA9 — Proactivité\nDétection → qualification → observation → Activité → notification facultative → consultation volontaire → ouverture volontaire. **Jamais** démarrer une conversation sans l’utilisateur.\n\n### MA10 — Mode approfondi\n≠ `think=true` seul. Dimensions distinctes : modèle, identité, profondeur, voix, permissions.\n\n### MA11 — Consolidation\nQualité technique, graphique, analytique, éditoriale, vocale, ergonomique, sécuritaire.\n\n## Subdivision MA3\n\n1. **MA3-A** — association navigateur/service, superviseur, cycle de vie, client runtime, garde d’annulation visible, catalogues, événements, baseline.\n2. **MA3-B** — direction artistique et interfaces des sept espaces (autorisation séparée).\n3. **MA3-C** — raccordement fonctionnel et consolidation.\n",
+    "risksFull": "# DEFERRED-RISKS-REGISTER — risques issus de MA2 (traçabilité)\n\n| ID | Gravité | Preuve | Responsable tech | Phase traitement | Critère de résolution |\n|----|---------|--------|------------------|------------------|------------------------|\n| **R-MA2-01** Annulation effective inférence | Haute | MA2C cancel_timing ; `inferenceAbortProven:false` | Momentum Assistant / Ollama | MA3-A (pubs visibles) + **MA6** (texte+inférence+voix) | Abort runner démontré **ou** limite documentée + pubs client toujours stoppées |\n| **R-MA2-02** Fragment tardif | Haute | before_first_fragment : cancel 154 ms / fragment 300 ms | Client runtime | **MA3-A** | Aucun fragment publié après cancel utilisateur (garde) |\n| **R-MA2-03** Démarrage à froid | Moyenne | T01 137 s / load 66,75 s non reproduit à l’identique | Assistant + UX Système | MA3-A états honnêtes ; MA3-B UI | États loading/timeout/cancel/récupération mesurés |\n| **R-MA2-04** Confidentialité locale | Haute | TCP loopback ≠ garantie hors-ligne | Sécurité | **Avant MA4** | Porte confidentialité renforcée passée |\n| **R-MA2-05** Fidélité outils | Moyenne | T07/T11/T12 ; dénominateurs mélangés | Eval + MA4 | **MA4** | Assertions contextuelles + dénominateurs exacts |\n| **R-MA2-06** Fiabilité analytique | Haute | Overclaim volume ; corpus partiels | MA5 + moteurs | **MA5** | Conclusions individuelles non validées tant que non raccordé |\n| **R-MA2-07** Éval qualitative | Moyenne | 35/40 partiel ; A04/D05 | Eval | **MA4/MA5** | Grille intellectuelle ≠ mots-clés seuls |\n| **R-MA2-08** Config globale Ollama | Moyenne | `~\\.ollama\\server.json` | Superviseur / install | MA3-A doc + MA6 | Préservation configs préexistantes ; pas de purge arbitraire |\n| **R-MA2-09** Thermique GPU | Basse | 87 °C observé | Campagnes perf | Continues | Monitoring ; pas de modif drivers sans autorisation |\n| **R-MA2-10** Timeout 30 s | Moyenne | plafond config HTTP | Assistant | MA3-A étude ; fix mesuré ultérieur | Délais distincts connexion/load/premier fragment/inactivité/total |\n\n## Traitement dans MA3-A\n\n- R-MA2-02 : `generationGuard` + client runtime.\n- R-MA2-01 : pubs stoppées ; abort runner **toujours non démontré**.\n- R-MA2-03/10 : documentés ; états lifecycle ; pas de requêtes illimitées.\n- R-MA2-08 : notes config + `ollama_portable` ownership.\n- Autres : reportés sans perte de traçabilité.\n",
+    "capabilityMatrixFull": "# CAPABILITY-MATURITY-MATRIX\n\nDeux dimensions indépendantes.\n\n## Maturité de réalisation\n\n| Niveau | Sens |\n|--------|------|\n| 0 | Non implémenté |\n| 1 | Interface préparée |\n| 2 | Interaction locale fonctionnelle |\n| 3 | Capacité raccordée |\n| 4 | Capacité consolidée |\n\n## Disponibilité effective\n\ndisponible · désactivé · non_configuré · non_autorisé · indisponible_temporairement · non_pris_en_charge · erreur\n\n## Matrice MA3-A\n\n| Capacité | Maturité | Disponibilité | Phase suite | Annonçable en prod UI |\n|----------|----------|---------------|-------------|------------------------|\n| Chat local | 2 | dépend service / enabled | MA2/MA3 | Texte seulement, pas « analytique fiable » |\n| Appairage navigateur | 2 | disponible | MA3-A | Oui (technique) |\n| Supervision processus | 2 | disponible (CLI) | MA3-A | Oui (Système futur) |\n| Sept espaces UI | 1 | non_configuré | MA3-B | Prototypes ≠ produit figé |\n| Travaux persistants | 0 | non_pris_en_charge | MA3 bis | Non |\n| Outils métier / données | 0 | non_pris_en_charge | MA4 | Non |\n| Analytique | 0 | non_pris_en_charge | MA5 | Non |\n| Réponses enrichies | 0 | non_pris_en_charge | MA5 bis | Non |\n| Voix | 0 | non_pris_en_charge | MA6 | Non |\n| Actions | 0 | non_pris_en_charge | MA7 | Non |\n| Mémoire perso | 0 | non_pris_en_charge | MA8 | Non |\n| Proactivité | 0 | non_pris_en_charge | MA9 | Non |\n\nLe fait que le modèle produise du texte **ne** valide **pas** les affirmations contenues.\n",
+    "visionFull": "# PRODUCT-VISION-V2 — Momentum Intelligence\n\n**Version :** 2.0  \n**Date :** 2026-11-29  \n**Statut :** Officiel pour les phases ≥ MA3-A  \n**Note :** Ne remplace pas les verdicts historiques MA0–MA2 ; elle les prolonge.\n\n## Quatre entités\n\n| Entité | Rôle |\n|--------|------|\n| **Momentum Intelligence** | Produit complet : espaces, administration, interactions, services |\n| **Trinity** | Identité principale (personnalité, représentation, voix, communication) |\n| **Momentum Assistant** | Infrastructure technique indépendante (MA0+) |\n| **Momentum Core & Analytics** | Données, moteurs analytiques et persistance existants (désignation conceptuelle — pas de renommage imposé) |\n\nLe modèle de langage est **remplaçable**. Trinity ne dépend ni de Qwen, ni d’Ollama, ni d’un moteur vocal, ni d’une représentation graphique figée.\n\n## Principes\n\n1. Intégration native dans Momentum — pas une seconde application ni un second shell permanent.\n2. Honnêteté des capacités : maturité ≠ disponibilité.\n3. Le navigateur reste propriétaire des accès IndexedDB (MA4).\n4. Pas de conversation spontanée (MA9) : l’utilisateur décide d’ouvrir.\n5. Aucun JSX/HTML/JS arbitraire exécuté depuis le modèle (MA5 bis).\n\n## Sept espaces\n\nVoir [PRODUCT-SPACE-MAP.md](PRODUCT-SPACE-MAP.md).\n\n## Roadmap\n\nVoir [ROADMAP-V2.md](ROADMAP-V2.md). MA3 est subdivisée en MA3-A / MA3-B / MA3-C. Phases ajoutées : **MA3 bis**, **MA5 bis**.\n",
+    "spaceMapFull": "# PRODUCT-SPACE-MAP — Sept espaces\n\nRéférence produit. **Interfaces définitives = MA3-B.** MA3-A prépare contrats et frontières.\n\n| Espace | Mission | Ne doit pas |\n|--------|---------|-------------|\n| **Accueil** | Rencontre Trinity, démarrage conversation, reprise travail récent, disponibilité réelle, accès autres espaces | Devenir un dashboard technique |\n| **Tableau de bord** | Synthèses intelligentes, découvertes, travaux récents, capacités honnêtes | Dupliquer le Dashboard sportif |\n| **Espace de travail** | Conversation + analytique : historique repliable, conversation principale, panneau travail contextuel facultatif | Confondre historique chat et mémoire personnelle |\n| **Activité** | Observations, découvertes, notifications autorisées | Laisser Trinity ouvrir une conversation seule |\n| **Mémoire** | Cartes, chronologie, profil, cartographie (si relations fiables) | Inventer des relations |\n| **Laboratoire** | Représentation, apparence, voix, personnalité, comparaisons — réglages **fonctionnels** | Exposer des toggles sans effet |\n| **Système** | Activation, cycle de vie, modèles, capacités, ressources, journaux, confidentialité | Mélanger secrets dans les sync distantes sans décision |\n\n## Points d’intégration Momentum (MA3-A)\n\n| Point | Fichier / mécanisme | Action MA3-A |\n|-------|---------------------|--------------|\n| Onglet Intelligence | `App.jsx` → lazy `IntelligenceTab` | Préservé |\n| Shell 7 espaces | `IntelligenceShell.jsx` | Préservé ; pas de DA imposée |\n| Didacticiel TRINITY | `TrinityTutorial.jsx` | Indépendant, optionnel, non conditionnant le moteur |\n| Client runtime | `runtime/assistantClient.js` | Nouveau, isolé |\n| Préférences lifecycle | `runtime/lifecyclePreferences.js` | Locales, non sync cloud |\n| Dev bridge | `runtime/Ma3aDevBridge.jsx` | DEV + flag localStorage uniquement |\n\nPas de second shell permanent. Fond / sidebar / navigation Momentum inchangés.\n",
+    "architectureDecisionsFull": "# ARCHITECTURE-DECISIONS-V2 (MA3-A)\n\n## Décisions prises\n\n| ID | Décision | Justification |\n|----|----------|---------------|\n| AD-V2-01 | Appairage par **code one-shot** + jeton de **session navigateur** distinct du jeton maître | Le navigateur ne lit pas le fichier `token` ; CORS ≠ auth ; MA1 option 1 retenue comme plus portable sans API Chrome privée |\n| AD-V2-02 | Superviseur = CLI Python léger (`momentum_assistant.supervisor`) | Pas d’hébergement permanent dans le backend Momentum ; ownership PID+exe |\n| AD-V2-03 | Assistant **désactivé** par défaut ; démarrage **manuel** ; pas de Windows auto ; pas de preload auto | Prudence lifecycle |\n| AD-V2-04 | Client React isolé sous `runtime/` ; pas de token dans contexte global Momentum | Éviter rerenders / latences historiques |\n| AD-V2-05 | Garde `generationGuard` côté client pour fragments tardifs | R-MA2-02 ; n’affirme pas l’abort runner |\n| AD-V2-06 | Sessions révoquées à la rotation du jeton maître | Séparation master/session |\n| AD-V2-07 | Préférences lifecycle en localStorage dédié, hors sync distante | Confidentialité |\n| AD-V2-08 | Prototypes 7 espaces conservés ; DA non figée en MA3-A | MA3-B |\n\n## Décisions reportées\n\n| Sujet | Phase |\n|-------|-------|\n| Direction artistique définitive | MA3-B |\n| Persistance travaux | MA3 bis |\n| Superviseur graphique / tray | MA3-B/C |\n| Abort réel runner Ollama | MA6 / registre R-MA2-01 |\n| Porte confidentialité renforcée avant données perso | avant MA4 (R-MA2-04) |\n| Timeouts HTTP distincts load vs stream | R-MA2-10 |\n\n## Flux\n\n```\nNavigateur --(Origin allowlist + session Bearer)--> Assistant HTTP 127.0.0.1\nCLI/Superviseur --(master Bearer)--> Assistant\nAssistant --(HTTP loopback)--> Ollama portable (si provider ollama)\nAppairage: CLI pair → code → POST /v1/pair/redeem → sessionToken\nCancel: UI cancel → POST .../cancel + generationGuard bloque deltas\nArrêt: superviseur stop → /v1/shutdown (master) → ownership check\n```\n\n## Contradictions éventuelles avec l’archi initiale\n\n- Roadmap MA0 présentait MA3 comme « réglages visibles » ; V2 élargit MA3 en environnement produit (A/B/C) + bis. Les anciens documents restent historiques.\n- Option superviseur « API chrome privée » (MA1) non retenue pour MA3-A faute de host natif ; reste option future.\n",
+    "entityExtensionsFull": "# Points d’extension MA3 bis / MA5 bis (sans persistance durable)\n\nNoms indicatifs. Aucune gigantesque base JSON ni seconde base sportive en MA3-A.\n\n| Entité | Frontière actuelle | Extension future |\n|--------|--------------------|------------------|\n| Conversation | Store mémoire processus, id uuid | Rattacher `workId` optionnel |\n| Message | role/content/request_id/status | Lien artefact / evidence |\n| WorkItem | — | Conteneur investigation + versions + fraîcheur |\n| Investigation | — | Sous-type de WorkItem |\n| Artifact | — | Graphique, rapport, tableau (rendu contrôlé) |\n| EvidenceReference | — | Provenance moteur / couverture |\n| Proposal / Decision / Execution | — | MA7 |\n| OperationEvent | Ring buffer service MA3-A | Export Système borné |\n\nTransport conversationnel (`momentum.assistant.v1` + SSE) reste la base ; les réponses structurées (MA5 bis) s’ajoutent comme enveloppes typées, sans reconstruire le fil.\n"
+  },
+  "preexistingWorkPreserved": {
+    "analysisEngineP8": true,
+    "trinityTutorial": true,
+    "intelligenceShellPrototypes": true
+  },
+  "architectureFlows": {
+    "browserToAssistant": "Origin allowlist + Bearer sessionToken",
+    "cliToAssistant": "Bearer master token (fichier ACL)",
+    "pairing": "CLI pair -> POST /v1/pair/challenge -> UI redeem /v1/pair/redeem -> session",
+    "supervisor": "python -m momentum_assistant.supervisor start|stop|status",
+    "assistantToOllama": "HTTP 127.0.0.1:11434 (si provider ollama)",
+    "cancel": "POST .../cancel + generationGuard client",
+    "routesAdded": [
+      "POST /v1/pair/challenge",
+      "POST /v1/pair/redeem",
+      "POST /v1/pair/revoke",
+      "GET /v1/pair/sessions",
+      "GET /v1/capabilities",
+      "GET /v1/events"
+    ]
+  },
+  "securityTests": {
+    "assistantTests": "48 OK",
+    "pairingScenarios": [
+      "code one-shot",
+      "reuse refused",
+      "foreign origin 403",
+      "session health 200",
+      "unauthenticated 401",
+      "revoke then 401",
+      "origin binding"
+    ],
+    "masterNeverInBundle": true,
+    "threatsNotCovered": [
+      "même utilisateur Windows lisant fichier token",
+      "garantie hors-ligne exhaustive (R-MA2-04)"
+    ]
+  },
+  "lifecycle": {
+    "defaults": {
+      "enabled": false,
+      "startMode": "manual",
+      "startWithWindows": false,
+      "preloadModel": false
+    },
+    "implemented": [
+      "lifecycle.json",
+      "supervisor CLI",
+      "ownership checks"
+    ],
+    "preparedNotOperational": [
+      "start with Windows",
+      "tab-close stop guarantee"
+    ]
+  },
+  "streamingCancel": {
+    "phase": "MA3-A",
+    "subject": "R-MA2-02 late fragments — client display guard",
+    "inferenceAbortProven": false,
+    "tests": {
+      "command": "npx vitest run src/modules/intelligence/__tests__/generationGuard.test.js",
+      "passed": 3,
+      "cases": [
+        "accepte deltas génération active",
+        "bloque fragments après annulation (texte partiel conservé, status cancelled)",
+        "isole nouvelle génération des fragments d'une ancienne"
+      ]
+    },
+    "distinctions": {
+      "displayStopped": true,
+      "streamCancelRequested": true,
+      "ollamaRunnerStopped": "non_démontré"
+    }
+  },
+  "performance": {
+    "processBaseline": {
+      "phase": "MA3-A",
+      "generatedAt": "2026-11-29T19:37:57.762518+00:00",
+      "method": "synthetic_service_fake_provider_isolated_home",
+      "note": "Ne remplace pas npm run test:perf sur fixtures navigateur. Aucune base sportive personnelle utilisée.",
+      "runs": [
+        {
+          "situation": "A_idle",
+          "hw": {
+            "utilPct": 4.0,
+            "vramUsedMiB": 1715.0,
+            "vramTotalMiB": 8188.0,
+            "tempC": 54.0
+          },
+          "portListening": false
+        },
+        {
+          "situation": "C_service_up_model_unloaded",
+          "healthOk": true,
+          "startMs": 948,
+          "hw": {
+            "utilPct": 4.0,
+            "vramUsedMiB": 1724.0,
+            "vramTotalMiB": 8188.0,
+            "tempC": 55.0
+          },
+          "port": 62669
+        },
+        {
+          "situation": "G_stopped",
+          "stopExit": 0,
+          "stopMs": 902,
+          "hw": {
+            "utilPct": 8.0,
+            "vramUsedMiB": 1724.0,
+            "vramTotalMiB": 8188.0,
+            "tempC": 55.0
+          }
+        },
+        {
+          "situation": "B_modules_import_disabled_path",
+          "importMs": 3
+        }
+      ],
+      "playwrightPerf": {
+        "commands": [
+          "npm run perf:baseline",
+          "npm run test:perf"
+        ],
+        "status": "separate_campaign"
+      }
+    },
+    "browserPlaywright": {
+      "config": "playwright.perf.config.js",
+      "listedTests": 8,
+      "fullCampaignAtoH": "not_fully_executed_in_ma3a",
+      "reason": "Campagne navigateur longue; instruments verifies. Baseline processus realisee. Pas de chiffres inventes."
+    }
+  },
+  "integrationNative": {
+    "sharedFileTouched": "IntelligenceTab.jsx — lazy Ma3aDevBridge only",
+    "shellPreserved": true,
+    "tutorialPreserved": true,
+    "daNotFrozen": true
+  },
+  "tests": {
+    "assistant": {
+      "command": "python -m unittest discover -s tests -v",
+      "result": "48 OK ~19.6s"
+    },
+    "vitest": {
+      "command": "npx vitest run src/modules/intelligence/__tests__/generationGuard.test.js",
+      "result": "3 passed"
+    },
+    "notRun": [
+      "npm run test:perf campagne complete A-H",
+      "abort runner Ollama",
+      "Windows autostart"
+    ]
+  },
+  "gates": {
+    "A1": "GO",
+    "A2": "GO",
+    "A3": "GO",
+    "A4": "GO",
+    "A5": "GO",
+    "A6": "GO_CONDITIONNEL",
+    "A7": "GO",
+    "MA3A_global": "GO_CONDITIONNEL"
+  },
+  "answers23": {
+    "1": "Demarrage manuel superviseur/CLI; pas auto Windows. Appairage code pour session.",
+    "2": "Superviseur absent => service down; Momentum utilisable.",
+    "3": "Maitre=fichier token; session=memoire service + sessionStorage.",
+    "4": "POST /v1/pair/revoke ou rotate maitre.",
+    "5": "Non — Origin + auth.",
+    "6": "Refus stop si exe non proprietaire.",
+    "7": "Fermeture onglet != arret garanti.",
+    "8": "enabled=false: pas preload/polling; DevBridge off.",
+    "9": "Aucun si stoppe.",
+    "10": "Non charge au demarrage service.",
+    "11": "Baseline A dans performance.processBaseline.",
+    "12": "Oui generationGuard.",
+    "13": "Oui isolation generation.",
+    "14": "Process OK; browser comparatif incomplet.",
+    "15": "Registre R-MA2-* .",
+    "16": "API pair/*; A6 incomplete.",
+    "17": true,
+    "18": true,
+    "19": true,
+    "20": [
+      "pairing",
+      "capabilities",
+      "events",
+      "lifecycle",
+      "assistantClient",
+      "generationGuard"
+    ],
+    "21": [
+      "R-MA2-04",
+      "R-MA2-05"
+    ],
+    "22": [
+      "DA",
+      "layouts 7 espaces",
+      "UI Systeme"
+    ],
+    "23": [
+      "docs/v2",
+      "test_ma3a_pairing.py",
+      "runtime/*",
+      "MA3A-CLOSURE.md"
+    ]
+  },
+  "processShutdown": {
+    "note": "Verifier ollama_portable status + ports en fin de phase"
+  }
+}

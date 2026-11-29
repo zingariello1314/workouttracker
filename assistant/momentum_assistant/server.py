@@ -30,6 +30,8 @@ class RequestContext:
         request_shutdown: Callable[[str], None],
         rotate_token: Callable[[], str],
         engine: Any | None = None,
+        pairing: Any | None = None,
+        events: Any | None = None,
     ) -> None:
         self.config = config
         self.token = token
@@ -38,6 +40,8 @@ class RequestContext:
         self.request_shutdown = request_shutdown
         self.rotate_token = rotate_token
         self.engine = engine
+        self.pairing = pairing
+        self.events = events
         self.started_at = time.monotonic()
         self.request_count = 0
         self.error_count = 0
@@ -122,42 +126,67 @@ class AssistantHandler(BaseHTTPRequestHandler):
         )
         self._send_json(status, body, origin=origin)
 
-    def _gate(self) -> tuple[bool, str, str | None]:
+    def _gate(self) -> tuple[bool, str, str | None, str]:
+        """Retourne (ok, request_id, origin, principal) principal ∈ master|session|anonymous|none."""
         request_id = self._request_id()
         headers = _headers(self)
         origin_raw = headers.get("Origin")
         client = security.classify_client(headers)
+        self._auth_principal = "none"
+        self._session_owner_key = None
 
         if self.client_address[0] not in {"127.0.0.1", "::1"}:
             self._error(403, "forbidden_peer", "pair non local", request_id=request_id)
-            return False, request_id, None
+            return False, request_id, None, "none"
 
         if security.has_proxy_headers(headers):
             self._error(403, "proxy_headers", "en-têtes de proxy refusés", request_id=request_id)
-            return False, request_id, None
+            return False, request_id, None, "none"
 
         if not security.host_allowed(headers.get("Host")):
             self._error(403, "bad_host", "Host non autorisé", request_id=request_id)
-            return False, request_id, None
+            return False, request_id, None, "none"
 
         if client == "browser":
             if not security.origin_allowed(origin_raw, self.ctx.config.browser_origins):
                 self._error(403, "bad_origin", "Origin non autorisée", request_id=request_id)
-                return False, request_id, None
+                return False, request_id, None, "none"
         else:
             # CLI : Origin doit être absent. Une Origin trompeuse est refusée.
             if origin_raw not in (None, ""):
                 self._error(403, "bad_origin", "Origin inattendue pour un client CLI", request_id=request_id)
-                return False, request_id, None
+                return False, request_id, None, "none"
 
         if self.command == "OPTIONS":
-            return True, request_id, origin_raw
+            return True, request_id, origin_raw, "anonymous"
 
-        if not security.authorize(headers.get("Authorization"), self.ctx.token):
+        path = urlparse(self.path).path
+        # Redeem : navigateur autorisé par Origin, sans Bearer (code one-shot).
+        if path == "/v1/pair/redeem" and self.command == "POST" and client == "browser":
+            self._auth_principal = "anonymous"
+            return True, request_id, origin_raw, "anonymous"
+
+        ok_auth, principal = security.authorize_master_or_session(
+            headers.get("Authorization"),
+            master=self.ctx.token,
+            pairing_store=self.ctx.pairing,
+            origin=origin_raw if client == "browser" else None,
+        )
+        if not ok_auth:
             self._error(401, "unauthorized", "jeton absent ou invalide", request_id=request_id, origin=origin_raw)
-            return False, request_id, origin_raw
+            return False, request_id, origin_raw, "none"
 
-        return True, request_id, origin_raw
+        self._auth_principal = principal
+        if principal == "session":
+            presented = security.extract_bearer(headers.get("Authorization"))
+            self._session_owner_key = security.session_owner_key(presented or "")
+        return True, request_id, origin_raw, principal
+
+    def _require_master(self, request_id: str, origin: str | None) -> bool:
+        if getattr(self, "_auth_principal", "none") == "master":
+            return True
+        self._error(403, "forbidden", "opération réservée au jeton maître", request_id=request_id, origin=origin)
+        return False
 
     def _enter(self) -> bool:
         with self.ctx._active_lock:
@@ -184,7 +213,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
         return data
 
     def do_OPTIONS(self) -> None:  # noqa: N802
-        ok, request_id, origin = self._gate()
+        ok, request_id, origin, _principal = self._gate()
         if not ok:
             return
         self.send_response(204)
@@ -199,12 +228,12 @@ class AssistantHandler(BaseHTTPRequestHandler):
         self._dispatch_write()
 
     def do_PUT(self) -> None:  # noqa: N802
-        ok, request_id, origin = self._gate()
+        ok, request_id, origin, _principal = self._gate()
         if ok:
             self._error(405, "method_not_allowed", "méthode refusée", request_id=request_id, origin=origin)
 
     def do_DELETE(self) -> None:  # noqa: N802
-        ok, request_id, origin = self._gate()
+        ok, request_id, origin, _principal = self._gate()
         if ok:
             self._error(405, "method_not_allowed", "méthode refusée", request_id=request_id, origin=origin)
 
@@ -214,7 +243,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
             self._error(503, "busy", "trop de connexions", request_id=request_id, retryable=True)
             return
         try:
-            ok, request_id, origin = self._gate()
+            ok, request_id, origin, _principal = self._gate()
             if not ok:
                 return
             self.ctx.request_count += 1
@@ -265,10 +294,47 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 )
                 self._send_json(200, body, origin=origin)
                 return
+            if path == "/v1/capabilities":
+                caps = (snapshot.get("status") or {}).get("capabilities") or {}
+                body = protocol.envelope(
+                    "capabilities",
+                    ok=True,
+                    request_id=request_id,
+                    result=caps,
+                )
+                self._send_json(200, body, origin=origin)
+                return
+            if path == "/v1/events":
+                items = self.ctx.events.list_recent(50) if self.ctx.events else []
+                body = protocol.envelope(
+                    "events",
+                    ok=True,
+                    request_id=request_id,
+                    result={"items": items},
+                )
+                self._send_json(200, body, origin=origin)
+                return
+            if path == "/v1/pair/sessions":
+                items = self.ctx.pairing.list_public() if self.ctx.pairing else []
+                body = protocol.envelope(
+                    "pair.sessions",
+                    ok=True,
+                    request_id=request_id,
+                    result={"sessions": items},
+                )
+                self._send_json(200, body, origin=origin)
+                return
             if path.startswith("/v1/conversations/") and path.count("/") == 3:
                 conv_id = path.rsplit("/", 1)[-1]
                 if self.ctx.engine is None:
                     self._error(503, "connector_unavailable", "moteur absent", request_id=request_id, origin=origin)
+                    return
+                if not self.ctx.engine.can_access(
+                    conv_id,
+                    principal=getattr(self, "_auth_principal", "none"),
+                    owner_key=getattr(self, "_session_owner_key", None),
+                ):
+                    self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
                     return
                 conv = self.ctx.engine.store.get(conv_id)
                 if conv is None:
@@ -293,7 +359,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
             self._error(503, "busy", "trop de connexions", request_id=request_id, retryable=True)
             return
         try:
-            ok, request_id, origin = self._gate()
+            ok, request_id, origin, _principal = self._gate()
             if not ok:
                 return
             body = self._read_body()
@@ -309,6 +375,8 @@ class AssistantHandler(BaseHTTPRequestHandler):
             self.ctx.request_count += 1
             path = urlparse(self.path).path
             if path == "/v1/shutdown":
+                if not self._require_master(request_id, origin):
+                    return
                 self.ctx.request_shutdown("client")
                 payload = protocol.envelope(
                     "shutdown",
@@ -319,6 +387,8 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 self._send_json(202, payload, origin=origin)
                 return
             if path == "/v1/token/rotate":
+                if not self._require_master(request_id, origin):
+                    return
                 new_token = self.ctx.rotate_token()
                 # Le nouveau jeton n'est pas renvoyé dans le corps HTTP : le client
                 # CLI le relit depuis le fichier ACL. Évite l'exposition navigateur.
@@ -333,11 +403,96 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 # new_token enregistré côté service via rotate callback
                 _ = new_token
                 return
+            if path == "/v1/pair/challenge":
+                # Réservé au jeton maître (CLI / superviseur).
+                if not security.authorize(self.headers.get("Authorization"), self.ctx.token):
+                    self._error(403, "forbidden", "challenge réservé au jeton maître", request_id=request_id, origin=origin)
+                    return
+                if self.ctx.pairing is None:
+                    self._error(503, "busy", "appairage indisponible", request_id=request_id, origin=origin)
+                    return
+                challenge = self.ctx.pairing.create_challenge()
+                if self.ctx.events:
+                    self.ctx.events.emit("pair.challenge", source="service", status="ok")
+                payload = protocol.envelope(
+                    "pair.challenge",
+                    ok=True,
+                    request_id=request_id,
+                    result=challenge,
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path == "/v1/pair/redeem":
+                if security.classify_client(_headers(self)) != "browser":
+                    self._error(403, "forbidden", "redeem réservé au navigateur", request_id=request_id, origin=origin)
+                    return
+                if not origin:
+                    self._error(403, "bad_origin", "Origin requise", request_id=request_id, origin=origin)
+                    return
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    self._error(400, "protocol_error", "JSON invalide", request_id=request_id, origin=origin)
+                    return
+                code = data.get("code") if isinstance(data, dict) else None
+                if not isinstance(code, str) or not code.strip():
+                    self._error(400, "protocol_error", "code requis", request_id=request_id, origin=origin)
+                    return
+                if self.ctx.pairing is None:
+                    self._error(503, "busy", "appairage indisponible", request_id=request_id, origin=origin)
+                    return
+                session, err = self.ctx.pairing.redeem(code, origin=origin)
+                if err:
+                    if self.ctx.events:
+                        self.ctx.events.emit("pair.redeem", source="service", status="error", error_code=err)
+                    status = 429 if err == "pair_rate_limited" else 401
+                    self._error(status, err, "appairage refusé", request_id=request_id, origin=origin)
+                    return
+                if self.ctx.events:
+                    self.ctx.events.emit("pair.redeem", source="service", status="ok")
+                payload = protocol.envelope(
+                    "pair.session",
+                    ok=True,
+                    request_id=request_id,
+                    result=session,
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path == "/v1/pair/revoke":
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    data = {}
+                presented = security.extract_bearer(_headers(self).get("Authorization"))
+                target = data.get("sessionToken") if isinstance(data, dict) else None
+                if isinstance(target, str) and target:
+                    # Révocation d'une session précise (maître).
+                    if not security.authorize(_headers(self).get("Authorization"), self.ctx.token):
+                        self._error(403, "forbidden", "révocation ciblée réservée au maître", request_id=request_id, origin=origin)
+                        return
+                    ok = bool(self.ctx.pairing and self.ctx.pairing.revoke(target))
+                else:
+                    ok = bool(self.ctx.pairing and presented and self.ctx.pairing.revoke(presented))
+                if self.ctx.events:
+                    self.ctx.events.emit("pair.revoke", source="service", status="ok" if ok else "error")
+                payload = protocol.envelope(
+                    "pair.revoke",
+                    ok=True,
+                    request_id=request_id,
+                    result={"revoked": ok},
+                )
+                self._send_json(200, payload, origin=origin)
+                return
             if self.ctx.engine is None:
                 self._error(404, "not_found", "route inconnue", request_id=request_id, origin=origin)
                 return
             if path == "/v1/conversations":
-                conv = self.ctx.engine.create_conversation()
+                owner = (
+                    "master"
+                    if getattr(self, "_auth_principal", None) == "master"
+                    else getattr(self, "_session_owner_key", None)
+                )
+                conv = self.ctx.engine.create_conversation(owner_key=owner)
                 payload = protocol.envelope(
                     "conversation.created",
                     ok=True,
@@ -349,6 +504,13 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 return
             if path.endswith("/reset") and path.startswith("/v1/conversations/"):
                 conv_id = path.split("/")[3]
+                if not self.ctx.engine.can_access(
+                    conv_id,
+                    principal=getattr(self, "_auth_principal", "none"),
+                    owner_key=getattr(self, "_session_owner_key", None),
+                ):
+                    self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
+                    return
                 conv = self.ctx.engine.store.reset(conv_id)
                 if conv is None:
                     self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
@@ -363,6 +525,14 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 self._send_json(200, payload, origin=origin)
                 return
             if path.endswith("/cancel") and path.startswith("/v1/conversations/"):
+                conv_id = path.split("/")[3]
+                if not self.ctx.engine.can_access(
+                    conv_id,
+                    principal=getattr(self, "_auth_principal", "none"),
+                    owner_key=getattr(self, "_session_owner_key", None),
+                ):
+                    self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
+                    return
                 try:
                     data = json.loads(body.decode("utf-8") or "{}")
                 except json.JSONDecodeError:
@@ -373,13 +543,21 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     "cancel",
                     ok=True,
                     request_id=request_id,
-                    conversation_id=path.split("/")[3],
+                    conversation_id=conv_id,
                     result=result,
                 )
                 self._send_json(200, payload, origin=origin)
                 return
             if path.endswith("/messages") and path.startswith("/v1/conversations/"):
-                self._handle_chat_stream(path.split("/")[3], body, request_id, origin)
+                conv_id = path.split("/")[3]
+                if not self.ctx.engine.can_access(
+                    conv_id,
+                    principal=getattr(self, "_auth_principal", "none"),
+                    owner_key=getattr(self, "_session_owner_key", None),
+                ):
+                    self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
+                    return
+                self._handle_chat_stream(conv_id, body, request_id, origin)
                 return
             self._error(404, "not_found", "route inconnue", request_id=request_id, origin=origin)
         finally:
@@ -403,6 +581,10 @@ class AssistantHandler(BaseHTTPRequestHandler):
             self._error(400, "protocol_error", "text requis", request_id=request_id, origin=origin)
             return
         text = text.strip()
+        # MA3-A : le client peut fournir un generation/requestId stable pour la garde d'affichage.
+        client_rid = data.get("requestId") if isinstance(data, dict) else None
+        if isinstance(client_rid, str) and 8 <= len(client_rid.strip()) <= 64:
+            request_id = client_rid.strip()
         if len(text.encode("utf-8")) > self.ctx.config.max_request_bytes:
             self._error(413, "payload_too_large", "message trop long", request_id=request_id, origin=origin)
             return

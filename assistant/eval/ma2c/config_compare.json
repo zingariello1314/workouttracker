@@ -1,0 +1,114 @@
+{
+  "prompt": "Volume d'entraînement en hausse, performances stables. Donne au plus 3 hypothèses prudentes, sans affirmer de cause.",
+  "runs": [
+    {
+      "id": "current",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "think": false,
+      "num_ctx": 4096,
+      "ok": true,
+      "totalMs": 3108,
+      "firstFragmentMs": 120,
+      "response": "Voici trois hypothèses prudentes qui pourraient expliquer cette dynamique (volume croissant + performances stables) :\n\n1.  **Adaptation progressive du corps** : L'organisme peut être en phase d'apprentissage où il augmente son effort pour préparer le terrain, ce qui permet de maintenir les mêmes résultats sans encore voir une chute due à la fatigue ou une hausse due au gain immédiat.\n2.  **Optimisation des méthodes** : L'augmentation du volume est peut-être l'influence de changements tactiques (meilleure technique, gestion du temps sous charge) qui maximisent l'efficacité par effort, compensant ainsi le volume total pour garder les performances constantes.\n3.  **Accumulation de fatigue résiduelle** : Le corps pourrait être dans une phase de récupération partielle où il tolère un volume plus élevé sans que cela ne se tradaisse immédiatement sur la performance actuelle, attendant que l'organisme soit totalement prêt pour le pic suivant.",
+      "thinkingChars": 0,
+      "metrics": {
+        "total_duration": 3069305900,
+        "load_duration": 5170000,
+        "prompt_eval_count": 40,
+        "prompt_eval_duration": 58248000,
+        "eval_count": 204,
+        "eval_duration": 2987724000,
+        "done_reason": "stop"
+      },
+      "hw": {
+        "utilPct": 90.0,
+        "vramUsedMiB": 5428.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 87.0
+      }
+    },
+    {
+      "id": "deterministic",
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "think": false,
+      "num_ctx": 4096,
+      "ok": true,
+      "totalMs": 3186,
+      "firstFragmentMs": 114,
+      "response": "Voici trois hypothèses prudentes pour expliquer cette situation (volume d'entraînement élevé avec des performances stables), sans établir de causalité directe :\n\n1.  **Adaptation progressive du corps** : L'organisme pourrait être en phase d'intégration des nouvelles charges, où les systèmes physiologiques s'ajustent lentement aux sollicitations accrues, ce qui masque temporairement une baisse de performance immédiate.\n2.  **Facteurs externes ou de récupération** : Des éléments extérieurs (sommeil, nutrition, stress psychologique) ou des variations individuelles dans la capacité de récupération pourraient contrecarrer l'effet attendu d'un volume plus élevé sur les résultats mesurés.\n3.  **Plateau technique spécifique** : Il est possible que le type de performance visé soit moins dépendant du volume actuel (par exemple, une compétence technique déjà maîtrisée) et plus sensible à d'autres variables comme la qualité de l'exécution ou la motivation au moment du test.",
+      "thinkingChars": 0,
+      "metrics": {
+        "total_duration": 3132292400,
+        "load_duration": 5124400,
+        "prompt_eval_count": 40,
+        "prompt_eval_duration": 39559000,
+        "eval_count": 210,
+        "eval_duration": 3071684000,
+        "done_reason": "stop"
+      },
+      "hw": {
+        "utilPct": 90.0,
+        "vramUsedMiB": 5428.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 87.0
+      }
+    },
+    {
+      "id": "think_on_sample",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "think": true,
+      "num_ctx": 4096,
+      "ok": true,
+      "totalMs": 28869,
+      "firstFragmentMs": 27533,
+      "response": "1. Il est possible que l'organisme soit en phase d'adaptation progressive, tolérant les sollicitations sans impacter les résultats à court terme.\n2. Cela pourrait indiquer une optimisation technique ou une meilleure gestion du rythme qui compense l'augmentation de la charge.\n3. Il n'est pas exclu que les processus de récupération (sommeil, nutrition) soient suffisants pour soutenir le volume accru.",
+      "thinkingChars": 7570,
+      "metrics": {
+        "total_duration": 28834399300,
+        "load_duration": 5332300,
+        "prompt_eval_count": 38,
+        "prompt_eval_duration": 39612000,
+        "eval_count": 1914,
+        "eval_duration": 28758235000,
+        "done_reason": "stop"
+      },
+      "hw": {
+        "utilPct": 91.0,
+        "vramUsedMiB": 5428.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 87.0
+      }
+    },
+    {
+      "id": "ctx8192",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "think": false,
+      "num_ctx": 8192,
+      "ok": true,
+      "totalMs": 7181,
+      "firstFragmentMs": 3924,
+      "response": "Voici trois hypothèses prudentes pour expliquer ce phénomène, en évitant toute affirmation sur la cause racine :\n\n1.  **Une adaptation physiologique progressive** : Le corps pourrait être progressivement plus efficace dans l'utilisation des ressources énergétiques (glycogène ou oxygénation) face aux mêmes efforts, permettant de maintenir le niveau de performance malgré une charge accrue.\n2.  **Un ajustement méthodologique ou technique** : L'introduction récente de nouvelles stratégies d'entraînement, de techniques spécifiques ou de révisions du programme pourrait optimiser l'exécution des séances, neutralisant ainsi l'impact négatif potentiel du volume plus élevé sur la fatigue.\n3.  **Une période spécifique de gestion de la fatigue** : La hausse du volume pourrait correspondre à une phase préparatoire ciblée (comme un pic de volume) où le système nerveux central et musculaire sont temporairement capables de compenser l'accumulation de stress grâce à des protocoles de récupération adaptés ou à des facteurs externes (sommeil, nutrition).",
+      "thinkingChars": 0,
+      "metrics": {
+        "total_duration": 7158811100,
+        "load_duration": 3714198700,
+        "prompt_eval_count": 40,
+        "prompt_eval_duration": 184846000,
+        "eval_count": 220,
+        "eval_duration": 3256769000,
+        "done_reason": "stop"
+      },
+      "hw": {
+        "utilPct": 90.0,
+        "vramUsedMiB": 5630.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 87.0
+      }
+    }
+  ],
+  "recommendationPendingClosure": true
+}

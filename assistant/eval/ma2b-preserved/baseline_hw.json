@@ -1,0 +1,102 @@
+{
+  "A_idleHint": "mesures prises avec Ollama déjà démarré pour MA2-B",
+  "ollamaPid": 37508,
+  "hw": {
+    "ts": 1795930138.6569247,
+    "gpu": {
+      "utilPct": 9.0,
+      "vramUsedMiB": 6051.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 63.0
+    },
+    "processes": [
+      {
+        "Name": "ollama",
+        "Id": 37508,
+        "WorkingSet": 58728448,
+        "PrivateMemorySize": 107757568,
+        "CPU": 28.828125
+      },
+      {
+        "Name": "python",
+        "Id": 4748,
+        "WorkingSet": 3817472,
+        "PrivateMemorySize": 794624,
+        "CPU": 0.015625
+      },
+      {
+        "Name": "python",
+        "Id": 10924,
+        "WorkingSet": 39157760,
+        "PrivateMemorySize": 50290688,
+        "CPU": 60.59375
+      },
+      {
+        "Name": "python",
+        "Id": 11836,
+        "WorkingSet": 4231168,
+        "PrivateMemorySize": 856064,
+        "CPU": 0
+      },
+      {
+        "Name": "python",
+        "Id": 17136,
+        "WorkingSet": 33816576,
+        "PrivateMemorySize": 21360640,
+        "CPU": 0.578125
+      },
+      {
+        "Name": "python",
+        "Id": 22436,
+        "WorkingSet": 19116032,
+        "PrivateMemorySize": 21970944,
+        "CPU": 23.625
+      },
+      {
+        "Name": "python",
+        "Id": 30716,
+        "WorkingSet": 26431488,
+        "PrivateMemorySize": 18001920,
+        "CPU": 0.21875
+      },
+      {
+        "Name": "python",
+        "Id": 32192,
+        "WorkingSet": 4202496,
+        "PrivateMemorySize": 815104,
+        "CPU": 0
+      }
+    ],
+    "tcp": {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 11434,
+      "RemoteAddress": "0.0.0.0",
+      "RemotePort": 0,
+      "State": 2
+    }
+  },
+  "ps": {
+    "models": [
+      {
+        "name": "qwen3.5:4b",
+        "model": "qwen3.5:4b",
+        "size": 3140495604,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "4.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-29T06:30:39.9118978+01:00",
+        "size_vram": 3140495604,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

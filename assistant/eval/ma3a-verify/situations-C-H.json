@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-11-29T20:08:17.729611+00:00",
+  "runs": [
+    {
+      "sit": "C_service_up",
+      "health": 200,
+      "hw": {
+        "utilPct": 2.0,
+        "vramUsedMiB": 5756.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 68.0
+      },
+      "ps": {
+        "models": [
+          {
+            "name": "qwen3.5:4b",
+            "model": "qwen3.5:4b",
+            "size": 3140495604,
+            "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen35",
+              "families": [
+                "qwen35"
+              ],
+              "parameter_size": "4.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T21:09:45.9581406+01:00",
+            "size_vram": 3140495604,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      }
+    },
+    {
+      "sit": "D_model_loaded_idle",
+      "genMs": 357,
+      "text": "Got it! How can I help you today? 😊",
+      "hw": {
+        "utilPct": 86.0,
+        "vramUsedMiB": 5758.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 70.0
+      },
+      "ps": {
+        "models": [
+          {
+            "name": "qwen3.5:4b",
+            "model": "qwen3.5:4b",
+            "size": 3140495604,
+            "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen35",
+              "families": [
+                "qwen35"
+              ],
+              "parameter_size": "4.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T21:13:17.1562045+01:00",
+            "size_vram": 3140495604,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      }
+    },
+    {
+      "sit": "E_generation",
+      "ref": "stream-e2e-chromium.json",
+      "hw": {
+        "utilPct": 86.0,
+        "vramUsedMiB": 5758.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 70.0
+      }
+    },
+    {
+      "sit": "F_cancel",
+      "ref": "cancel-e2e-ollama.json",
+      "hw": {
+        "utilPct": 86.0,
+        "vramUsedMiB": 5760.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 70.0
+      }
+    },
+    {
+      "sit": "H_provider_status",
+      "status": 200,
+      "available": true,
+      "hw": {
+        "utilPct": 18.0,
+        "vramUsedMiB": 5760.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 72.0
+      }
+    }
+  ],
+  "note": "C-H process/GPU; browser A/B in browser-baseline-AB.json; E/F chromium evidence files"
+}

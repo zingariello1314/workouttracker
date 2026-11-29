@@ -1,7 +1,16 @@
+# Momentum Assistant / Momentum Intelligence
+
+**Documentation produit V2 (courante)** : [`v2/`](v2/)  
+**Clôture MA3-A** : [`MA3A-CLOSURE.md`](MA3A-CLOSURE.md) · [`MA3A-FINAL-EVIDENCE.json`](MA3A-FINAL-EVIDENCE.json)
+
+Les sections MA0 ci-dessous restent une **archive historique** ; leurs verdicts ne sont pas réécrits.
+
+---
+
 # Momentum Assistant — dossier MA0
 
 Audit de transférabilité et conception, 28 novembre 2026.
-Aucune implémentation n’est autorisée par ce dossier. MA1 attend une validation explicite.
+*(Historique — la phrase « aucune implémentation » décritait MA0 à sa rédaction.)*
 
 | Document | Rôle |
 |---|---|

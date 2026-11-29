@@ -14,7 +14,7 @@ describe('miUiPreferences', () => {
 
   it('retourne les défauts sans données', () => {
     const prefs = readMiUiPreferences('test-user');
-    expect(prefs.labRepresentation).toBe('spectre');
+    expect(prefs.labRepresentation).toBe('flux');
     expect(prefs.memoryView).toBe('cards');
     expect(prefs.drafts).toEqual([]);
   });
@@ -32,6 +32,6 @@ describe('miUiPreferences', () => {
 
   it('rejette une représentation inconnue', () => {
     writeMiUiPreferences({ labRepresentation: 'plasma-ball' }, 'test-user');
-    expect(readMiUiPreferences('test-user').labRepresentation).toBe('spectre');
+    expect(readMiUiPreferences('test-user').labRepresentation).toBe('flux');
   });
 });

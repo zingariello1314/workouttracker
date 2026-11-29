@@ -44,12 +44,12 @@ function makeComparisons({
 }
 
 describe('AnalyticalHypothesisPlanner ahp-v1-organization-shift', () => {
-  it('roadmap pointe vers pipeline intégré', () => {
+  it('roadmap pointe vers pipeline généralisé', () => {
     const road = getHypothesisPlannerRoadmap();
-    expect(HYPOTHESIS_PLANNER_STATUS).toBe('pipeline_integrated');
-    expect(AHP_STATUS).toBe('pipeline_integrated');
+    expect(HYPOTHESIS_PLANNER_STATUS).toBe('pipeline_generalized');
+    expect(AHP_STATUS).toBe('pipeline_generalized');
     expect(road.premierParcoursVertical.id).toBe(AHP_PATH_ID);
-    expect(road.premierParcoursVertical.statut).toBe('pipeline_integrated');
+    expect(road.premierParcoursVertical.statut).toBe('pipeline_generalized');
   });
 
   it('ne formule pas sans co-occurrence', () => {
@@ -172,7 +172,7 @@ describe('AnalyticalHypothesisPlanner ahp-v1-organization-shift', () => {
     expect(pass.discoveries.some((d) => d.kind === 'ahp_organization_shift')).toBe(true);
     const inv = pass.investigations.find((i) => i.testResult === 'accepted');
     expect(inv?.question).toBeTruthy();
-    expect(inv?.solidity).toBe('corroborated_descriptive');
+    expect(inv?.solidity).toBe('exploratory_association');
   });
 
   it('runAhpDiscoveryPass n’ajoute pas de carte si détecteur volume déjà présent', () => {

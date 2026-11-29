@@ -155,6 +155,25 @@ def cmd_chat(home: Path) -> int:
     return run_chat(home)
 
 
+def cmd_pair(home: Path) -> int:
+    """Crée un code d'appairage one-shot (jeton maître). Affiche le code pour l'UI."""
+    try:
+        status, payload = client_call(home, "POST", "/v1/pair/challenge", body=b"{}")
+    except ServiceError as exc:
+        print(str(exc), file=sys.stderr)
+        return EXIT_NOT_RUNNING
+    if status == 401:
+        return EXIT_UNAUTHORIZED
+    if status != 200:
+        _print_json(payload)
+        return EXIT_INTERNAL
+    result = (payload.get("result") or {}) if isinstance(payload, dict) else {}
+    code = result.get("code")
+    print(f"Code d'appairage (usage unique, ~{result.get('expiresInSeconds', 60)}s) : {code}")
+    print("Saisir ce code dans Momentum Intelligence — le jeton maître n'est jamais envoyé au bundle.")
+    return EXIT_OK
+
+
 def cmd_provider(home: Path) -> int:
     try:
         status, payload = client_call(home, "GET", "/v1/provider")
@@ -185,6 +204,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("doctor", help="Contrôle local sans serveur")
     sub.add_parser("provider", help="État du provider / modèle (MA2)")
     sub.add_parser("chat", help="Conversation CLI via le service (MA2)")
+    sub.add_parser("pair", help="Émettre un code d'appairage navigateur (MA3-A)")
     token = sub.add_parser("token", help="Gestion du jeton local")
     token_sub = token.add_subparsers(dest="token_command")
     token_sub.add_parser("show", help="Afficher le jeton (stdout)")
@@ -218,6 +238,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_provider(home)
     if args.command == "chat":
         return cmd_chat(home)
+    if args.command == "pair":
+        return cmd_pair(home)
     if args.command == "token":
         if args.token_command == "show":
             return cmd_token_show(home)

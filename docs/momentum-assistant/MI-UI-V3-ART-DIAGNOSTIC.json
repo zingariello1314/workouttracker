@@ -1,0 +1,72 @@
+{
+  "mission": "MI-UI v3 — Refonte artistique Accueil + Flux Trinity",
+  "generatedAt": "2026-11-29T21:35:00+01:00",
+  "status": {
+    "graphiqueObserve": "implémenté — validation artistique utilisateur en attente",
+    "fonctionnaliteImplementee": true,
+    "fonctionnaliteTestee": "tests unitaires prefs + géométrie Flux",
+    "performanceMesuree": "partiel — buildMs exposé via window.__MI_FLUX_LAST_BUILD__",
+    "validationArtistiqueUtilisateur": false
+  },
+  "depsInitiales": {
+    "three": "0.181.2",
+    "reactThreeFiber": "8.x",
+    "drei": "9.x",
+    "postprocessing": "présent",
+    "react": "18 (non upgradé)"
+  },
+  "depsAjoutees": {
+    "@fontsource/syne": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0"
+  },
+  "architecture": {
+    "renderer": "React Three Fiber Canvas frameloop=demand",
+    "geometry": "BufferGeometry LineSegments + Points, typed arrays",
+    "field": "curl noise 3D + swirl + attracteurs + enveloppe",
+    "integration": "RK2 (Heun)",
+    "cache": "borné 24 entrées, clé déterministe"
+  },
+  "conceptsFlux": ["entrelacs", "vortex", "organisme"],
+  "materiaux": ["obsidian", "silver", "iridescent", "incandescent", "spectral"],
+  "presets": [
+    "obsidienne",
+    "chrome_spectral",
+    "titane_incandescent",
+    "ultraviolet",
+    "entrelacs_mineral"
+  ],
+  "qualites": {
+    "eco": { "filaments": 420, "steps": 42, "particles": 180 },
+    "balanced": { "filaments": 920, "steps": 64, "particles": 420 },
+    "high": { "filaments": 1480, "steps": 84, "particles": 720 }
+  },
+  "typo": {
+    "display": "Syne",
+    "body": "Instrument Sans",
+    "mono": "IBM Plex Mono",
+    "source": "fontsource WOFF2 local"
+  },
+  "chromatique": {
+    "direction": "Obsidienne prismatique × Titane incandescent",
+    "accents": ["#9678FF", "#FFAB61", "#FF7438"],
+    "surfaces": ["#09090D", "#191721", "#353044"]
+  },
+  "perimetrePreserve": [
+    "didacticiel TRINITY",
+    "SyncLab",
+    "audios/timelines",
+    "fonds Momentum",
+    "sidebar",
+    "moteur MA"
+  ],
+  "fichiersCles": [
+    "src/modules/intelligence/visuals/TrinityVisual.jsx",
+    "src/modules/intelligence/visuals/flux/*",
+    "src/modules/intelligence/spaces/AccueilSpace.jsx",
+    "src/modules/intelligence/spaces/LabSpace.jsx",
+    "src/modules/intelligence/mi.css",
+    "src/modules/intelligence/miTheme.js",
+    "src/modules/intelligence/preferences/miUiPreferences.js"
+  ]
+}

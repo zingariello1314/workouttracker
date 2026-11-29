@@ -189,9 +189,24 @@ class OllamaProvider(LLMProvider):
         resp = self._request("POST", "/api/chat", body=payload, stream=True)
 
         finished = False
+        closed_early = False
+
+        def _close_transport() -> None:
+            nonlocal closed_early
+            if closed_early:
+                return
+            closed_early = True
+            try:
+                # Ferme la connexion HTTP client→Ollama. Ce n'est PAS une API d'abort
+                # documentée ; effet sur le runner mesuré expérimentalement (MA2-C).
+                resp.close()
+            except Exception:  # noqa: BLE001
+                pass
+
         try:
             while True:
                 if cancel_event.is_set():
+                    _close_transport()
                     yield StreamDelta(text="", done=True, cancelled=True)
                     raise GenerationCancelled("annulé")
                 line = resp.readline()
@@ -236,11 +251,13 @@ class OllamaProvider(LLMProvider):
                 if done:
                     yield StreamDelta(text="", done=True, metrics=metrics, raw=event)
                     break
+                # Re-check cancel after chaque chunk (fermeture transport immédiate).
+                if cancel_event.is_set():
+                    _close_transport()
+                    yield StreamDelta(text="", done=True, cancelled=True)
+                    raise GenerationCancelled("annulé")
         finally:
-            try:
-                resp.close()
-            except Exception:  # noqa: BLE001
-                pass
+            _close_transport()
         if not finished and not cancel_event.is_set():
             raise IncompleteStream("flux Ollama interrompu avant done")
 

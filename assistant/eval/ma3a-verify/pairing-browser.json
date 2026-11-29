@@ -1,0 +1,15 @@
+{
+  "origin": "http://127.0.0.1:3001",
+  "assistantBase": "http://127.0.0.1:18766",
+  "badStatus": 401,
+  "okStatus": 200,
+  "reuseStatus": 401,
+  "sessionTokenPresent": true,
+  "expiresInSeconds": 43200,
+  "sessionCannotShutdown": true,
+  "crossSessionConversationBlocked": true,
+  "revokeThenUnauthorized": true,
+  "codeTtlDocumentedSeconds": 60,
+  "sessionTtlDocumentedSeconds": 43200,
+  "attemptLimit": "8 / 60s (PairingStore)"
+}

@@ -16,7 +16,7 @@ import {
 /**
  * Rendu des specs produits par analysisVisualInsight (données structurées uniquement).
  */
-export default function AnalysisVisualInsight({ spec }) {
+export default function AnalysisVisualInsight({ spec, onPointSelect = null }) {
   if (!spec?.kind || !Array.isArray(spec.series) || !spec.series.length) return null;
 
   if (spec.kind === 'volume_freq_content') {
@@ -26,10 +26,10 @@ export default function AnalysisVisualInsight({ spec }) {
     return <RelativeConcentrationChart spec={spec} />;
   }
   if (spec.kind === 'trajectory_sessions') {
-    return <TrajectorySessionsChart spec={spec} />;
+    return <TrajectorySessionsChart spec={spec} onPointSelect={onPointSelect} />;
   }
   if (spec.kind === 'calendar_distribution') {
-    return <CalendarDistributionChart spec={spec} />;
+    return <CalendarDistributionChart spec={spec} onPointSelect={onPointSelect} />;
   }
   return null;
 }
@@ -183,14 +183,16 @@ function RelativeConcentrationChart({ spec }) {
   );
 }
 
-function CalendarDistributionChart({ spec }) {
+function CalendarDistributionChart({ spec, onPointSelect = null }) {
   const data = useMemo(
     () =>
       (spec.series || []).map((s) => ({
         name: s.label || String(s.date || '').slice(5),
         value: s.trained ? s.value : null,
         fill: s.open ? '#64748b' : s.trained ? '#fbbf24' : '#1e293b',
-        status: s.open ? 'en cours' : s.trained ? 'enregistré' : 'sans enregistrement'
+        status: s.open ? 'en cours' : s.trained ? 'enregistré' : 'sans enregistrement',
+        date: s.date || null,
+        exerciseId: s.exerciseId || spec.exerciseId || null
       })),
     [spec]
   );
@@ -207,7 +209,20 @@ function CalendarDistributionChart({ spec }) {
               ''
             ]}
           />
-          <Bar dataKey="value" radius={[3, 3, 0, 0]} barSize={14}>
+          <Bar
+            dataKey="value"
+            radius={[3, 3, 0, 0]}
+            barSize={14}
+            cursor={onPointSelect ? 'pointer' : undefined}
+            onClick={(entry) => {
+              if (!onPointSelect || !entry) return;
+              onPointSelect({
+                date: entry.date || null,
+                exerciseId: entry.exerciseId || null,
+                value: entry.value
+              });
+            }}
+          >
             {data.map((entry) => (
               <Cell key={entry.name} fill={entry.fill} />
             ))}
@@ -218,13 +233,15 @@ function CalendarDistributionChart({ spec }) {
   );
 }
 
-function TrajectorySessionsChart({ spec }) {
+function TrajectorySessionsChart({ spec, onPointSelect = null }) {
   const data = useMemo(
     () =>
       (spec.series || []).map((s, i) => ({
         name: s.date ? String(s.date).slice(5) : s.label || `#${i + 1}`,
         value: s.missing ? null : s.value,
-        highlight: s.highlight
+        highlight: s.highlight,
+        date: s.date || null,
+        exerciseId: s.exerciseId || spec.exerciseId || null
       })),
     [spec]
   );
@@ -244,6 +261,22 @@ function TrajectorySessionsChart({ spec }) {
             dataKey="value"
             stroke="#a78bfa"
             strokeWidth={2}
+            activeDot={
+              onPointSelect
+                ? {
+                    r: 6,
+                    onClick: (_e, payload) => {
+                      const p = payload?.payload;
+                      if (!p) return;
+                      onPointSelect({
+                        date: p.date || null,
+                        exerciseId: p.exerciseId || null,
+                        value: p.value
+                      });
+                    }
+                  }
+                : undefined
+            }
             dot={(props) => {
               const { cx, cy, payload } = props;
               if (cx == null || cy == null || payload?.value == null) return null;
@@ -255,6 +288,15 @@ function TrajectorySessionsChart({ spec }) {
                   r={atypical ? 5 : 3}
                   fill={atypical ? '#fbbf24' : '#c084fc'}
                   stroke={atypical ? '#f59e0b' : 'transparent'}
+                  style={onPointSelect ? { cursor: 'pointer' } : undefined}
+                  onClick={() => {
+                    if (!onPointSelect) return;
+                    onPointSelect({
+                      date: payload.date || null,
+                      exerciseId: payload.exerciseId || null,
+                      value: payload.value
+                    });
+                  }}
                 />
               );
             }}

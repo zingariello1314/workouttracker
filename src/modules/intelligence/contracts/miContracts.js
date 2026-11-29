@@ -36,13 +36,34 @@
  * @property {string=} source
  */
 
-export const MI_CONTRACT_VERSION = 1;
+export const MI_CONTRACT_VERSION = 2;
+
+/**
+ * Entités futures (MA3 bis / MA5 bis) — noms indicatifs, pas de stockage durable ici.
+ * @typedef {'WorkItem'|'Conversation'|'Message'|'Investigation'|'Artifact'|'EvidenceReference'|'Proposal'|'Decision'|'Execution'|'OperationEvent'} MiFutureEntity
+ */
+
+export const MI_FUTURE_ENTITIES = Object.freeze([
+  'WorkItem',
+  'Conversation',
+  'Message',
+  'Investigation',
+  'Artifact',
+  'EvidenceReference',
+  'Proposal',
+  'Decision',
+  'Execution',
+  'OperationEvent',
+]);
 
 export const MI_WIRE_STATUS = Object.freeze({
-  assistantService: 'ma1_ready_not_ui_wired',
-  conversation: 'ma2_pending',
+  assistantService: 'ma3a_pairing_supervisor_ready',
+  conversation: 'ma2_local_chat_available',
+  browserClient: 'ma3a_runtime_client',
   dataAccess: 'ma4_pending',
   analytics: 'ma5_pending',
+  enrichedResponses: 'ma5bis_pending',
+  persistentWorks: 'ma3bis_pending',
   voice: 'ma6_pending',
   actions: 'ma7_pending',
   memory: 'ma8_pending',

@@ -425,7 +425,8 @@ Rôle : formuler une **question** à partir de co-occurrences (ex. fréquence �
 
 - Jamais publier une hypothèse non vérifiée.  
 - Pas de LLM obligatoire / API payante.  
-- Premier parcours : `ahp-v1-organization-shift` (`p8AnalyticalHypothesisPlanner.js`) — **intégré** via `runAhpDiscoveryPass` dans `buildPeriodDiscoveryBundle` (registre `bundle.ahp`).  
+- Premier parcours : `ahp-v1-organization-shift` (`p8AnalyticalHypothesisPlanner.js`) — **pipeline_generalized** via `runAhpDiscoveryPass` + `composeCandidateQuestions` (format / reprise / mécanismes) ; politiques `comparisonPolicy.js` ; registre `bundle.ahp` avec verdict analytique ≠ éditorial.
+- Visual Insight V0–V3 : `visualInsightEngine.js` (Presentation→Chart→Validator→Renderer contract).  
 - **≠** clôture du recalcul P8 : c’est la suite exploratoire.
 
 ---

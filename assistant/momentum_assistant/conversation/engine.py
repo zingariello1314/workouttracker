@@ -34,8 +34,8 @@ class ConversationEngine:
             "lastGeneration": None,
         }
 
-    def create_conversation(self) -> Conversation:
-        conv = self.store.create()
+    def create_conversation(self, *, owner_key: str | None = None) -> Conversation:
+        conv = self.store.create(owner_key=owner_key)
         # System prompt stocké pour traçabilité interne ; non exposé tel quel si besoin.
         conv.messages.append(
             Message(
@@ -47,6 +47,20 @@ class ConversationEngine:
             )
         )
         return conv
+
+    def can_access(self, conversation_id: str, *, principal: str, owner_key: str | None) -> bool:
+        """Master voit tout ; une session ne voit que ses conversations."""
+        conv = self.store.get(conversation_id)
+        if conv is None:
+            return False
+        if principal == "master":
+            return True
+        if principal != "session":
+            return False
+        if not conv.owner_key:
+            # Conversations legacy sans owner : accessibles au master uniquement
+            return False
+        return conv.owner_key == owner_key
 
     def provider_status(self) -> dict[str, Any]:
         caps = None

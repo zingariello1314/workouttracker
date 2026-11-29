@@ -1,0 +1,16 @@
+{
+  "label": "B_repeat_after_unload",
+  "totalMs": 617,
+  "firstFragmentMs": 591,
+  "text": "OK",
+  "metrics": {
+    "total_duration": 602718900,
+    "load_duration": 482516600,
+    "prompt_eval_count": 16,
+    "prompt_eval_duration": 91341000,
+    "eval_count": 2,
+    "eval_duration": 26307000,
+    "done_reason": "stop"
+  },
+  "note": "Daemon already warm; not first-ever CUDA init. Compare to MA2-B T01 load~67s."
+}

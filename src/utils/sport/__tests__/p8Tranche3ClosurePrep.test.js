@@ -283,11 +283,11 @@ describe('P8 tranche 3 — intégration finale / préparation clôture', () => {
     expect(sim.rejectA.writeMemory).toBe(false);
   });
 
-  it('HypothesisPlanner : vertical intégré au pipeline (Mission 3 ≠ clôture P8)', () => {
+  it('HypothesisPlanner : vertical généralisé au pipeline (Mission 3 ≠ clôture P8)', () => {
     const road = getHypothesisPlannerRoadmap();
     expect(road.status).toBe(HYPOTHESIS_PLANNER_STATUS);
-    expect(road.status).toBe('pipeline_integrated');
-    expect(road.premierParcoursVertical.statut).toBe('pipeline_integrated');
+    expect(road.status).toBe('pipeline_generalized');
+    expect(road.premierParcoursVertical.statut).toBe('pipeline_generalized');
     expect(road.pipelineHook).toMatch(/runAhpDiscoveryPass/);
     expect(Array.isArray(road.registreQuestions.candidates)).toBe(true);
     expect(road.registreQuestions.candidates.length).toBeGreaterThan(0);

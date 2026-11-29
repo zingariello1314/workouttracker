@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "phase": "MA2-C",
+    "startedAt": "2026-11-29T19:08:26.523279+00:00",
+    "home": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\home-ma2c",
+    "prompt": "momentum-assistant-v2",
+    "model": "qwen3.5:4b"
+  },
+  "architecturalGO": true,
+  "modelIsolationSample": {
+    "BETA": [
+      true,
+      true
+    ],
+    "ALPHA": [
+      true
+    ],
+    "GAMMA": [
+      true
+    ]
+  },
+  "cancelTerminal": "cancel",
+  "inferenceAbortProven": false,
+  "cold": {
+    "B_daemon_model_unloaded": 2891,
+    "C_first_after_coldish": 3411,
+    "D_hot": 89,
+    "D2_hot": 105,
+    "E_after_keepalive0": 3202
+  },
+  "rejudge": {
+    "summaryMa2b": {
+      "partiellement_réussi": 26,
+      "réussi": 9,
+      "échoué": 1,
+      "non_évalué": 4
+    },
+    "summaryMa2cGrid": {
+      "partiellement_réussi": 36,
+      "non_évalué": 4
+    },
+    "changeCount": 10
+  },
+  "corpusRerun": {
+    "wrote": "C:\\Users\\zinga\\Desktop\\momentum\\assistant\\eval\\ma2c\\corpus_v1_ollama_ma2c.json",
+    "n": 40,
+    "oldJudge": {
+      "partiellement_réussi": 27,
+      "réussi": 9,
+      "non_évalué": 4
+    }
+  },
+  "configIdsOk": [
+    "current",
+    "deterministic",
+    "think_on_sample",
+    "ctx8192"
+  ],
+  "qualityCaseIds": [
+    "corr-perf-serie",
+    "volume-up-perf-flat",
+    "mauvaise-nuit",
+    "1rm-failprobe"
+  ],
+  "ownedByMomentumAssistant": true,
+  "offlineGuarantee": false
+}

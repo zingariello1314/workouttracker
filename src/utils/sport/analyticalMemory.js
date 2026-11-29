@@ -161,33 +161,121 @@ export function appendPublication(memory, entry = {}) {
   return next;
 }
 
+/** Niveaux d’exposition distincts (produite ≠ présentée ≠ ouverte). */
+export const EXPOSURE_KIND = Object.freeze({
+  PRODUCED: 'produced',
+  ACCESSIBLE: 'accessible',
+  PRESENTED: 'presented',
+  OPENED: 'opened',
+  EXPANDED: 'expanded'
+});
+
+/** Feedback éditorial (≠ feedback séance sportive). */
+export const EDITORIAL_FEEDBACK_KIND = Object.freeze({
+  INTERESTING: 'interesting',
+  ALREADY_SEEN: 'already_seen',
+  NOT_DEEP_ENOUGH: 'not_deep_enough',
+  NOT_USEFUL: 'not_useful',
+  REPORT_ERROR: 'report_error'
+});
+
 export function noteExposure(memory, event) {
   const next = memory || emptyAnalyticalMemory();
-  const kind = event?.kind || 'presented';
-  const key = [event?.editionKey || '', event?.period || '', event?.windowStart || '', event?.windowEnd || '', kind].join('|');
+  const kind = event?.kind || EXPOSURE_KIND.PRESENTED;
+  const conclusionId = event?.conclusionId || event?.discoveryId || null;
+  const key = [
+    event?.editionKey || '',
+    event?.period || '',
+    event?.windowStart || '',
+    event?.windowEnd || '',
+    kind,
+    conclusionId || ''
+  ].join('|');
+  // Déduplique uniquement un doublon immédiat (même événement renvoyé deux fois).
+  // Plusieurs présentations distinctes du même conclusionId restent comptées.
   const last = next.exposures[next.exposures.length - 1];
-  if (last && last.key === key) return { memory: next, written: false };
+  if (
+    last &&
+    last.key === key &&
+    String(last.at || '') === String(event?.at || '')
+  ) {
+    return { memory: next, written: false };
+  }
   next.exposures.push({
     key,
     kind,
+    conclusionId,
     editionKey: event?.editionKey || null,
     period: event?.period || null,
     windowStart: event?.windowStart || null,
     windowEnd: event?.windowEnd || null,
-    at: event?.at || null
+    at: event?.at || null,
+    // Une carte seulement dans le catalogue n’est pas « lue ».
+    countsAsRead:
+      kind === EXPOSURE_KIND.PRESENTED ||
+      kind === EXPOSURE_KIND.OPENED ||
+      kind === EXPOSURE_KIND.EXPANDED
   });
+  // Bornage
+  if (next.exposures.length > 120) next.exposures = next.exposures.slice(-120);
   return { memory: next, written: true };
+}
+
+/**
+ * Une découverte catalogue-only / worker-only n’est pas présentée.
+ */
+export function isExposurePresented(memory, conclusionId) {
+  const id = conclusionId != null ? String(conclusionId) : '';
+  if (!id) return false;
+  return (memory?.exposures || []).some(
+    (e) =>
+      String(e.conclusionId || '') === id &&
+      (e.kind === EXPOSURE_KIND.PRESENTED ||
+        e.kind === EXPOSURE_KIND.OPENED ||
+        e.kind === EXPOSURE_KIND.EXPANDED ||
+        e.countsAsRead === true)
+  );
 }
 
 export function noteFeedback(memory, feedback) {
   const next = memory || emptyAnalyticalMemory();
+  const kind = feedback?.kind || EDITORIAL_FEEDBACK_KIND.INTERESTING;
   next.feedback.push({
     conclusionId: feedback?.conclusionId || null,
-    kind: feedback?.kind || 'interest',
+    kind,
     note: feedback?.note || '',
-    changesSportFacts: false
+    at: feedback?.at || new Date().toISOString(),
+    changesSportFacts: false,
+    // Signalement d’erreur → investigation, pas mutation des faits.
+    requiresInvestigation: kind === EDITORIAL_FEEDBACK_KIND.REPORT_ERROR
   });
+  if (next.feedback.length > 80) next.feedback = next.feedback.slice(-80);
   return next;
+}
+
+/**
+ * Priorité éditoriale future : rarement exposée > déjà expliquée (faits inchangés).
+ * N’applique PAS un réordonnancement immédiat.
+ */
+export function editorialPriorityBoostFromExposure(memory, conclusionId) {
+  const id = conclusionId != null ? String(conclusionId) : '';
+  if (!id) return { boost: 0, reason: 'no_id' };
+  const hits = (memory?.exposures || []).filter((e) => String(e.conclusionId || '') === id);
+  const presented = hits.filter((e) => e.countsAsRead).length;
+  const feedback = (memory?.feedback || []).filter((f) => String(f.conclusionId || '') === id);
+  if (feedback.some((f) => f.kind === EDITORIAL_FEEDBACK_KIND.ALREADY_SEEN)) {
+    return { boost: -8, reason: 'user_already_seen', applyOn: 'next_edition_only' };
+  }
+  if (feedback.some((f) => f.kind === EDITORIAL_FEEDBACK_KIND.INTERESTING)) {
+    return { boost: 6, reason: 'user_interesting', applyOn: 'next_edition_only' };
+  }
+  if (presented === 0) {
+    return { boost: 4, reason: 'never_presented', applyOn: 'next_edition_only' };
+  }
+  if (presented >= 3) {
+    return { boost: -5, reason: 'repeatedly_presented', applyOn: 'next_edition_only' };
+  }
+  return { boost: 0, reason: 'neutral', applyOn: 'next_edition_only' };
 }
 
 export function decideInformativePriority({

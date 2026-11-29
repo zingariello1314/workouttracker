@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "generationId": "verify1a228e8c905",
+  "eventTypes": [
+    "state",
+    "text.delta",
+    "text.delta",
+    "text.done"
+  ],
+  "eventCount": 4,
+  "textPreview": "PONG",
+  "provider": "ollama/qwen",
+  "conversationIdAnon": "2fcc713a…",
+  "fakeProvider": false
+}

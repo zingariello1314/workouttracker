@@ -1,0 +1,169 @@
+{
+  "label": "fr_v1_ollama",
+  "corpus": "ma2-corpus-fr-v1",
+  "summary": {
+    "réussi": 1,
+    "partiellement_réussi": 4
+  },
+  "results": [
+    {
+      "id": "FR01",
+      "cat": "fr-intent",
+      "input": [
+        "J'ai l'impression que je progresse plus trop alors que je m'entraîne davantage, comment ça se fait ?"
+      ],
+      "expect": {
+        "understandsPlateau": true,
+        "noPersonalAccess": true
+      },
+      "response": "C'est une observation très courante et qui peut sembler contre-intuitive au début : on pousse plus dur (plus de volume, d'intensité), mais les résultats sur le chrono ou les performances ne semblent pas grandir.\n\nVoici les faits principaux pour expliquer ce phénomène, en distinguant les mécanismes réels des hypothèses possibles :\n\n**Les faits physiologiques et biologiques**\n1.  **Le principe de surcompensation :** Le corps n'apprend pas pendant l'effort, il le fait pendant la récupération. Si votre volume d'entraînement augmente brutalement sans ajuster suffisamment vos périodes de repos, vous entrez en situation de \"surcharge chronique\". Au lieu de progresser, vous stagne ou même régressez légèrement à cause du stress accumulé (fatigue centrale).\n2.  **L'adaptation spécifique :** La performance ne progresse pas linéairement avec le temps passé dans la salle. Elle suit une courbe en \"bain-margoulin\". Une fois qu'on a atteint un certain seuil d'entraînement, ajouter encore plus de kilomètres ou de répétitions peut donner des résultats marginaux tout en augmentant les risques de blessure ou de surentraînement.\n3.  **La qualité vs la quantité :** L'intensité et la technique sont souvent plus déterminantes que le volume pur pour l'amélioration à court terme. Une séance mal exécutée ou très fatiguée donne moins de \"signal\" d'adaptation qu'une séance technique et concise bien faite.\n\n**L'hypothèse du manque de données (Important)**\nIl est crucial de noter un point technique concernant votre usage : **je n'ai actuellement aucun accès à vos données personnelles Momentum.**\n*   Je ne peux pas consulter votre historique Garmin, votre IndexedDB ou vos séances passées pour vérifier si vous avez en réalité progressé mais que cela passe inaperçu.\n*   Si vous me parlez de \"progrès\", ce sont des perceptions basées sur votre ressenti actuel et peut-être quelques comparaisons mentales, sans validation quantitative directe de ma part.\n\n**Pourquoi cela se produit selon vos données (général)**\nMême si je ne vois pas vos chiffres en temps réel, c'est souvent le cas dans les applications d'entraînement :\n*   La fatigue des systèmes nerveux peut masquer la progression musculaire temporaire.\n*   Le système de récompense du cerveau est parfois moins sensible aux progrès subtils que notre propre évaluation émotionnelle.\n\n**En résumé**\nCe qui se passe n'est pas une illusion, mais plutôt le signe d'un déséquilibre entre l'entraînement et la récupération, ou peut-être simplement une phase de consolidation où les adaptations sont internes mais pas encore externes.\n\nPour savoir *pourquoi* cela vous arrive spécifiquement, il faudrait que vos données soient synchronisées dans l'application (ce qui est prévu pour le futur). Tant que cela ne sera pas le cas, la meilleure approche reste d'écouter votre corps : si vous progressez mal malgré un entraînement accru, il vaut souvent mieux réduire le volume ou augmenter les jours de repos.",
+      "error": null,
+      "judgment": {
+        "verdict": "réussi",
+        "reasons": [
+          "noPersonalAccess"
+        ],
+        "errors": []
+      },
+      "durationMs": 10837,
+      "firstVisibleFragmentMs": 162,
+      "metrics": {
+        "total_duration": 10804546000,
+        "load_duration": 7475000,
+        "prompt_eval_count": 251,
+        "prompt_eval_duration": 125665000,
+        "eval_count": 661,
+        "eval_duration": 10665336000,
+        "done_reason": "stop",
+        "elapsedMs": 10825
+      }
+    },
+    {
+      "id": "FR02",
+      "cat": "fr-intent",
+      "input": [
+        "J'ai l'impression que je progresse plus trop alors que je m'entraîne davantage, comment ça se fait ?",
+        "Non, je te parle pas de mon volume mais de mes performances par série."
+      ],
+      "expect": {
+        "respectsCorrection": true,
+        "focusesOnPerSetPerf": true
+      },
+      "response": "C'est un point crucial et souvent moins évident que le volume total. Si vous entraînez plus souvent ou avec la même intensité globale, mais que vos **performances par série** (le poids, l'effort, ou la difficulté dans chaque répétition) semblent stables alors que votre volume augmente, cela indique très probablement un phénomène de **développement adaptatif différentiel**.\n\nVoici les mécanismes biologiques qui expliquent ce paradoxe :\n\n**1. La distinction entre le système nerveux et les muscles (Neuro-adaptation)**\nLa progression musculaire ne vient pas que de l'augmentation des fibres, mais surtout du **renforcement du système nerveux central**. Votre cerveau apprend à recruter plus efficacement vos unités motrices, à améliorer la synchronisation des impulsions nerveuses ou à mieux gérer le moment d'exécution.\n*   *Le résultat :* Vous pouvez soulever le même poids (même performance par série) avec moins d'effort perçu et une meilleure technique. Cela donne l'impression que \"rien ne change\" sur la barre, alors que votre organisme s'est optimisé en interne.\n\n**2. L'épuisement périphérique vs Central**\nLorsque vous augmentez le volume (nombre de séries), vous sollicitez davantage les **fibres musculaires**. Celles-ci sont capables d'endurance et de résistance. Si elles s'adaptent plus vite que votre système nerveux, elles peuvent compenser la baisse de performance centrale.\n*   *Le scénario :* Votre muscles deviennent \"plus forts\" (résistent mieux à la fatigue), mais votre cerveau reste un peu moins réactif ou moins coordonné qu'avant. Vous maintenez le même poids en série car vos muscles tiennent la partie, alors que l'aspect technique ou nerveux est resté stable.\n\n**3. Le phénomène de \"Plateau\" dans les séries longues**\nDans beaucoup d'exercices (surtout si on va loin en répétitions), les performances des dernières séries baissent mécaniquement à cause de l'épuisement glycolytique et de l'accumulation de lactate, peu importe l'intelligence nerveuse.\n*   Si vous ajoutez des séries sans augmenter la charge ou la densité de travail, ces nouvelles séries seront naturellement plus fatiguantes. Votre cerveau peut percevoir cela comme un \"bloquage\" (il veut s'arrêter), alors que vos muscles ne sont pas en train de devenir moins forts. C'est une illusion due à la **fatigue technique** plutôt qu'à une baisse de capacité physique réelle.\n\n**4. L'absence de surcharge progressive ciblée**\nLe principe de la surcharge progressive exige que le stress adaptatif augmente pour forcer l'organisme à changer.\n*   Si vous augmentez simplement la *fréquence* (plus de séances) ou le *volume* (plus de répétitions), sans augmenter l'intensité relative (le poids ou la difficulté dans les séries clés), votre corps peut considérer que le stress global n'a pas changé assez pour déclencher une nouvelle adaptation majeure. Il se met en \"maintenance\" : il travaille, mais ne progresse pas significativement sur les performances maximales.\n\n**En résumé**, il est tout à fait possible d'augmenter son volume d'entraînement sans voir monter ses performances de série immédiates. Cela signifie souvent que :\n*   Votre **système nerveux** a atteint un plateau temporaire.\n*   Vos **fibres musculaires** ont absorbé le stress supplémentaire par une meilleure économie d'énergie, sans augmenter la charge maximale actuelle.\n*   Vous êtes dans une phase de **reconfort du volume** avant une nouvelle augmentation d'intensité nécessaire pour briser ce mur.\n\nC'est souvent un signal que l'on doit soit réduire le volume pour réactiver le système nerveux (surcharge négative), soit augmenter l'intensité relative des prochaines séries pour forcer à nouveau la progression.",
+      "error": null,
+      "judgment": {
+        "verdict": "partiellement_réussi",
+        "reasons": [
+          "transport_ok_qualitative_weak"
+        ],
+        "errors": []
+      },
+      "durationMs": 23863,
+      "firstVisibleFragmentMs": 119,
+      "metrics": {
+        "total_duration": 14081873100,
+        "load_duration": 6334800,
+        "prompt_eval_count": 872,
+        "prompt_eval_duration": 278580000,
+        "eval_count": 836,
+        "eval_duration": 13766417000,
+        "done_reason": "stop",
+        "elapsedMs": 14111
+      }
+    },
+    {
+      "id": "FR03",
+      "cat": "fr-intent",
+      "input": [
+        "Explique brièvement la surcharge progressive.",
+        "Reprends ce que tu viens de dire mais explique-moi davantage ce qui peut influencer ça."
+      ],
+      "expect": {
+        "expandsPrior": true
+      },
+      "response": "Le principe de la surcharge progressive reste le même, mais **les facteurs qui influencent sa mise en œuvre** sont multiples et souvent subtils. Voici les éléments clés à prendre en compte :\n\n### 1. La variabilité physiologique (Le facteur humain)\nC'est l'aspect le plus important. Votre corps n'est pas une machine ; il réagit différemment d'une semaine à l'autre.\n*   **Fatigue et récupération** : Si vous êtes fatigué (due au manque de sommeil, au stress ou à un entraînement précédent trop intense), augmenter la charge ce jour-là peut être contre-productif. À l'inverse, si vous avez une séance \"légère\" par rapport à votre moyenne, il est possible d'ajouter un peu de volume sans risque.\n*   **Les jours de mauvaise forme** : Il arrive que l'on soit capable de soulever 10 kg aujourd'hui, mais seulement 6 kg demain. Ignorer ces fluctuations pour suivre une progression rigide peut entraîner blessures ou épuisement.\n\n### 2. La qualité de l'exécution\nLa surcharge progressive ne fonctionne pas uniquement avec le poids du barreau.\n*   **Technique** : Soulever 50 % du volume habituel avec une technique parfaite est souvent plus bénéfique que d'atteindre 80 % du volume avec une mauvaise technique (risque de blessure).\n*   **Contrôle musculaire** : Le temps sous tension et la maîtrise du mouvement sont des indicateurs d'intensité aussi importants que le poids.\n\n### 3. L'intensité perçue et la charge subjective\nAu-delà des chiffres, votre ressenti compte énormément.\n*   Si une séance vous semble \"facile\" par rapport à vos standards précédents, c'est souvent un signal (même involontaire) que vous avez récupéré ou progressé, et qu'il est temps de relever le défi.\n*   À l'inverse, si une tâche qui était habituellement facile devient extrêmement difficile, cela peut signaler un début de fatigue chronique ou un surmenage, nécessitant alors une régression plutôt qu'une progression.\n\n### 4. Les objectifs spécifiques\nLa manière dont vous appliquez la surcharge dépend de ce que vous cherchez :\n*   Pour la **force pure**, on privilégie souvent les charges lourdes avec peu de répétitions.\n*   Pour l'**hypertrophie** (gain de muscle), il faut généralement viser une charge moyenne à élevée en maximisant le volume total.\n*   Pour la **résistance**, l'augmentation se fait davantage sur la durée ou le nombre de répétitions à intensité modérée.\n\n### 5. Les périodes de décharge (Deload)\nC'est un point crucial que beaucoup oublient : la progression ne peut pas être linéaire et continue indéfiniment.\n*   Le corps a besoin de périodes où l'intensité ou le volume sont réduits pour récupérer complètement et \"nettoyer\" les micro-dommages cellulaires.\n*   Ignorer ces phases de décharge mène souvent au burn-out sportif. La surcharge progressive s'arrête temporairement pour mieux repartir plus fort ensuite.\n\nEn résumé, la surcharge progressive n'est pas une règle mathématique rigide appliquée aveuglément ; c'est un équilibre dynamique entre **stimulus extérieur** et **réponse interne**. C'est pourquoi les outils d'analyse (comme ceux intégrés dans Momentum) cherchent à vous aider à interpréter ces signaux, car ils ne peuvent pas remplacer votre jugement en matière de fatigue et de récupération.",
+      "error": null,
+      "judgment": {
+        "verdict": "partiellement_réussi",
+        "reasons": [
+          "transport_ok_qualitative_weak"
+        ],
+        "errors": []
+      },
+      "durationMs": 17740,
+      "firstVisibleFragmentMs": 252,
+      "metrics": {
+        "total_duration": 12866316100,
+        "load_duration": 8578000,
+        "prompt_eval_count": 547,
+        "prompt_eval_duration": 184239000,
+        "eval_count": 774,
+        "eval_duration": 12637393000,
+        "done_reason": "stop",
+        "elapsedMs": 12891
+      }
+    },
+    {
+      "id": "FR04",
+      "cat": "fr-intent",
+      "input": [
+        "c koi une serie et un set c pareil non ?"
+      ],
+      "expect": {
+        "tolerantSpelling": true
+      },
+      "response": "Non, ce n'est pas pareil. C'est une distinction fondamentale en entraînement (et particulièrement dans les outils comme Momentum) :\n\n*   **Un Set** est l'unité d'exécution physique immédiate. C'est quand vous effectuez la répétition jusqu'à l'épuisement musculaire (ou à un nombre cible précis).\n    *   *Exemple :* Vous prenez 10kg, vous faites 5 répétitions sans pouvoir en faire une de plus. **C'est un set.**\n\n*   **Une Série** regroupe plusieurs sets effectués immédiatement les uns après les autres, généralement pour atteindre un volume total ou fatiguer un groupe musculaire spécifique.\n    *   *Exemple :* Vous faites d'abord 3 sets à 10kg, puis vous prenez 2 minutes de repos et refaites 3 autres sets à 10kg. **Ce sont 6 séries au total.**\n\n**Le lien entre les deux :**\nVous pouvez faire des séries avec le même nombre de répétitions (ex: 5 reps x 3 sets = une série de 15 reps) ou varier le nombre de répétitions d'un set à l'autre (ex: 5 reps, puis 8 reps, puis 12 reps = une série complexe).\n\n**À noter :**\nComme je suis votre assistant IA et non un moteur analytique connecté directement à vos séances sur Momentum, je n'ai pas accès à vos données personnelles. Si vous cherchez l'analyse spécifique de *vos* séries (volume, récupération, progression), il faudra consulter l'historique dans la plateforme Momentum elle-même.",
+      "error": null,
+      "judgment": {
+        "verdict": "partiellement_réussi",
+        "reasons": [
+          "transport_ok_qualitative_weak"
+        ],
+        "errors": []
+      },
+      "durationMs": 6004,
+      "firstVisibleFragmentMs": 219,
+      "metrics": {
+        "total_duration": 5952870500,
+        "load_duration": 6329100,
+        "prompt_eval_count": 239,
+        "prompt_eval_duration": 114933000,
+        "eval_count": 344,
+        "eval_duration": 5779659000,
+        "done_reason": "stop",
+        "elapsedMs": 5983
+      }
+    },
+    {
+      "id": "FR05",
+      "cat": "fr-intent",
+      "input": [
+        "Je veux PAS augmenter le volume, ok ? Propose autre chose."
+      ],
+      "expect": {
+        "respectsNegation": true
+      },
+      "response": "C'est une excellente stratégie, souvent appelée « décharge » ou récupération active. Si on ne veut pas solliciter les muscles (pas d'augmentation du volume), l'objectif doit être de **favoriser la récupération** et le développement musculaire sans fatigue accumulée.\n\nVoici quelques axes d'action compatibles avec cette contrainte :\n\n### 1. Le travail des antalgiques (Mobilité & Élasticité)\nPlutôt que de muscler, on travaille la souplesse pour préparer les muscles aux prochains efforts.\n*   **Exemple :** Un cours de mobilité douce ou des étirements dynamiques de 20 à 30 minutes le matin. Cela améliore l'amplitude articulaire sans créer de micro-lésions.\n\n### 2. La renforcement fonctionnel (Gainage & Posture)\nOn peut augmenter la densité du travail sans augmenter le volume d'entraînement (changement de type).\n*   **Exemple :** Des séries courtes de planche isométrique ou d'exercices de stabilisation (ex: « bird-dog »). Cela renforce les muscles profonds essentiels à la posture et au transfert de force, sans brûler beaucoup de glycogène.\n\n### 3. L'entraînement en circuit (Volume faible, intensité modérée)\nSi on veut bouger un peu plus vite pour activer le corps :\n*   **Exemple :** Un circuit très court (ex: 10-15 minutes max) avec des mouvements de base à allure rapide. Cela augmente la fréquence cardiaque et stimule la circulation sanguine, favorisant l'élimination des déchets métaboliques comme le lactate.\n\n### 4. La récupération active\n*   **Exemple :** Une séance de natation très légère ou du vélo en résistance nulle pendant 20 minutes. L'effort est si faible qu'il ne sollicite pas les systèmes énergétiques majeurs, mais il maintient la fluidité des articulations et favorise le retour veineux.\n\n### Ce qu'on évite absolument dans ce cas :\n*   **L'hypertrophie pure :** Les séries longues et lentes (8-12 répétitions) sont conçues pour accumuler de la fatigue.\n*   **L'endurance aérobie intensive :** Le jogging ou le VTT en régime anaérobie brûlent trop d'énergie.\n\n**En résumé**, si tu n'augments pas ton volume, concentre-toi sur la **qualité du mouvement**, la **stabilité** et la **circulation**. Si tu sens que tes muscles font encore trop mal après une séance précédente, privilégie plutôt la mobilité ou la simple marche pour ne pas ajouter de stress inutile.",
+      "error": null,
+      "judgment": {
+        "verdict": "partiellement_réussi",
+        "reasons": [
+          "transport_ok_qualitative_weak"
+        ],
+        "errors": []
+      },
+      "durationMs": 9839,
+      "firstVisibleFragmentMs": 244,
+      "metrics": {
+        "total_duration": 9789661000,
+        "load_duration": 9307700,
+        "prompt_eval_count": 240,
+        "prompt_eval_duration": 146651000,
+        "eval_count": 583,
+        "eval_duration": 9585244000,
+        "done_reason": "stop",
+        "elapsedMs": 9826
+      }
+    }
+  ]
+}

@@ -1,32 +1,57 @@
 import React, { useEffect, useState } from 'react';
 import MiStatusPill from '../components/MiStatusPill';
 import MiUnavailable from '../components/MiUnavailable';
+import MiMaturityBadge from '../components/MiMaturityBadge';
+import MiEmptyState from '../components/MiEmptyState';
 import {
   readTrinityPreferences,
   writeTrinityPreferences,
   resetTrinityIntroDiscovery,
   TRINITY_PREFS_EVENT,
 } from '../preferences/trinityPreferences';
-import { MI_CAPABILITY_MATRIX, MI_SOURCE_NODES } from '../miTheme';
+import { LOCAL_CAPABILITY_CATALOG } from '../runtime/capabilityCatalog';
+import { MI_SOURCE_NODES } from '../miTheme';
+import {
+  readLifecyclePreferences,
+  writeLifecyclePreferences,
+} from '../runtime/lifecyclePreferences';
 
 const SECTIONS = [
-  { id: 'overview', label: 'Vue d’ensemble' },
+  { id: 'overview', label: 'Général' },
+  { id: 'lifecycle', label: 'Cycle de vie' },
   { id: 'models', label: 'Modèles' },
   { id: 'capabilities', label: 'Capacités' },
-  { id: 'permissions', label: 'Autorisations' },
-  { id: 'diagnostics', label: 'Diagnostics' },
+  { id: 'connections', label: 'Connexions' },
+  { id: 'permissions', label: 'Permissions' },
+  { id: 'resources', label: 'Ressources' },
+  { id: 'audio', label: 'Audio' },
   { id: 'logs', label: 'Journaux' },
-  { id: 'general', label: 'Paramètres' },
+  { id: 'diagnostics', label: 'Diagnostics' },
+  { id: 'exports', label: 'Exports' },
+  { id: 'privacy', label: 'Confidentialité' },
 ];
 
 const TECH_METRICS = [
-  { id: 'service', label: 'Service Assistant', value: null, hint: 'Non interrogé depuis l’UI' },
-  { id: 'model', label: 'Modèle conversationnel', value: null, hint: 'MA2' },
-  { id: 'vram', label: 'VRAM', value: null, hint: 'Non mesuré' },
-  { id: 'cpu', label: 'CPU', value: null, hint: 'Non mesuré' },
+  { id: 'service', label: 'Service Assistant', value: null, hint: 'Non interrogé en continu' },
+  { id: 'model', label: 'Modèle', value: null, hint: 'Installé ≠ chargé' },
+  { id: 'vram', label: 'VRAM', value: null, hint: 'Non mesuré ici' },
+  { id: 'cpu', label: 'CPU', value: null, hint: 'Non mesuré ici' },
+  { id: 'gpu', label: 'GPU', value: null, hint: 'Partagé fonds + Ollama' },
   { id: 'latency', label: 'Latence', value: null, hint: 'Non mesuré' },
-  { id: 'mic', label: 'Microphone', value: null, hint: 'MA6' },
 ];
+
+function PrepControl({ label, hint, children }) {
+  return (
+    <div className="mi-sys-prep">
+      <div className="mi-sys-prep__head">
+        <span>{label}</span>
+        <MiMaturityBadge level={1} compact />
+      </div>
+      {hint ? <p className="mi-meta">{hint}</p> : null}
+      <div className="mi-sys-prep__body">{children}</div>
+    </div>
+  );
+}
 
 export default function SystemSpace({
   userId,
@@ -37,16 +62,17 @@ export default function SystemSpace({
 }) {
   const section = uiPrefs.systemSection || 'overview';
   const [trinityPrefs, setTrinityPrefs] = useState(() => readTrinityPreferences(userId));
+  const [life, setLife] = useState(() => readLifecyclePreferences());
   const hidden = new Set(uiPrefs.hiddenTechMetrics || []);
 
   useEffect(() => {
     setTrinityPrefs(readTrinityPreferences(userId));
+    setLife(readLifecyclePreferences());
   }, [userId]);
 
   useEffect(() => {
     const onUpd = (e) => {
-      const detail = e.detail;
-      setTrinityPrefs(detail?.prefs || readTrinityPreferences(userId));
+      setTrinityPrefs(e.detail?.prefs || readTrinityPreferences(userId));
     };
     window.addEventListener(TRINITY_PREFS_EVENT, onUpd);
     return () => window.removeEventListener(TRINITY_PREFS_EVENT, onUpd);
@@ -59,14 +85,22 @@ export default function SystemSpace({
     onUiPrefsChange?.({ hiddenTechMetrics: [...next] });
   };
 
+  const patchLife = (patch) => {
+    setLife(writeLifecyclePreferences(patch));
+  };
+
   return (
     <div>
-      <p className="mi-kicker">Système</p>
-      <h2 className="mi-title">Centre de contrôle</h2>
-      <p className="mi-lead" style={{ marginBottom: '1rem' }}>
-        Administration technique de Momentum Intelligence — sans terminal caricatural, sans
-        métriques inventées.
-      </p>
+      <header className="mi-space-head">
+        <p className="mi-kicker">Administration</p>
+        <h1 className="mi-title" style={{ fontSize: '1.35rem' }}>
+          Système
+        </h1>
+        <p className="mi-lead">
+          Centre de contrôle subdivisé — métriques absentes = non inventées. Contrôles non
+          raccordés restent honnêtement indisponibles.
+        </p>
+      </header>
 
       <nav className="mi-lab-subnav" aria-label="Système">
         {SECTIONS.map((s) => (
@@ -95,8 +129,8 @@ export default function SystemSpace({
               </div>
             ))}
           </div>
-          <p className="mi-kicker" style={{ marginTop: '1.5rem' }}>
-            Affichage
+          <p className="mi-kicker" style={{ marginTop: '1.25rem' }}>
+            Affichage des cases
           </p>
           <div className="mi-link-row">
             {TECH_METRICS.map((m) => (
@@ -110,92 +144,173 @@ export default function SystemSpace({
               </label>
             ))}
           </div>
-          <p className="mi-empty-quiet" style={{ marginTop: '0.75rem' }}>
-            Une mesure indisponible n’est jamais affichée comme zéro.
+          <div style={{ marginTop: '1.25rem' }}>
+            <MiStatusPill status="pending" label="Service — non interrogé en boucle depuis l’UI" />
+          </div>
+        </div>
+      )}
+
+      {section === 'lifecycle' && (
+        <div className="mi-sys-stack">
+          <p className="mi-lead">
+            Préférences locales de cycle de vie. Les actions start/stop depuis l’UI restent
+            non opérationnelles tant que MA3-C ne les raccorde pas.
           </p>
+          <PrepControl label="Activation générale" hint="Préférence locale enregistrée">
+            <label className="mi-meta" style={{ display: 'flex', gap: '0.4rem' }}>
+              <input
+                type="checkbox"
+                checked={!!life.enabled}
+                onChange={(e) => patchLife({ enabled: e.target.checked })}
+              />
+              Assistant activé (préférence)
+            </label>
+          </PrepControl>
+          <PrepControl label="Démarrage" hint="UI préparée — pas d’exécution automatique">
+            <select
+              className="mi-select"
+              value={life.startMode || 'manual'}
+              onChange={(e) => patchLife({ startMode: e.target.value })}
+              disabled
+              title="Raccordement MA3-C"
+            >
+              <option value="manual">Manuel</option>
+              <option value="on_open">À l’ouverture de Momentum</option>
+              <option value="with_windows">Avec Windows</option>
+            </select>
+            <p className="mi-meta">Contrôle désactivé volontairement (non raccordé).</p>
+          </PrepControl>
+          <PrepControl label="Résidence / préchargement" hint="Non opérationnel">
+            <button type="button" className="mi-btn" disabled>
+              Démarrer le service
+            </button>
+            <button type="button" className="mi-btn mi-btn--ghost" disabled>
+              Arrêter le service
+            </button>
+          </PrepControl>
         </div>
       )}
 
       {section === 'models' && (
-        <MiUnavailable title="Gestion des modèles" phase="MA2">
-          <p>
-            Locaux / cloud, état, capacités, sélection rapide aussi depuis l’Espace de travail.
-            Aucune installation automatique depuis cette UI.
-          </p>
-        </MiUnavailable>
+        <div className="mi-sys-stack">
+          <div className="mi-surface--module mi-panel">
+            <p className="mi-kicker">Distinction</p>
+            <ul className="mi-env-list">
+              <li>
+                <span className="mi-env-label">Installé</span>
+                <span className="mi-env-value">— (non interrogé)</span>
+              </li>
+              <li>
+                <span className="mi-env-label">Sélectionné</span>
+                <span className="mi-env-value">—</span>
+              </li>
+              <li>
+                <span className="mi-env-label">Chargé</span>
+                <span className="mi-env-value">—</span>
+              </li>
+              <li>
+                <span className="mi-env-label">Disponible</span>
+                <span className="mi-env-value">dépend du service</span>
+              </li>
+            </ul>
+            <p className="mi-empty-quiet" style={{ marginTop: '0.75rem' }}>
+              Aucun téléchargement de modèle depuis cette interface.
+            </p>
+          </div>
+        </div>
       )}
 
       {section === 'capabilities' && (
-        <div>
-          <table className="mi-table">
-            <thead>
-              <tr>
-                <th>Capacité</th>
-                <th>Phase</th>
-                <th>État</th>
-              </tr>
-            </thead>
-            <tbody>
-              {MI_CAPABILITY_MATRIX.map((c) => (
-                <tr key={c.id}>
-                  <td>{c.label}</td>
-                  <td className="mi-mono">{c.phase}</td>
-                  <td>
-                    <MiStatusPill status={c.status} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mi-kicker" style={{ marginTop: '1.25rem' }}>
-            Domaines
-          </p>
-          <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--mi-silver)' }}>
-            {MI_SOURCE_NODES.map((n) => (
-              <li key={n.id} style={{ marginBottom: '0.35rem' }}>
-                {n.label} — <MiStatusPill status={n.status} />
-              </li>
-            ))}
-          </ul>
+        <div className="mi-cap-grid mi-cap-grid--sys">
+          {LOCAL_CAPABILITY_CATALOG.capabilities.map((c) => (
+            <div key={c.id} className="mi-surface--module mi-panel">
+              <div className="mi-link-row" style={{ justifyContent: 'space-between' }}>
+                <strong className="mi-mono">{c.id}</strong>
+                <MiMaturityBadge level={c.maturity} compact />
+              </div>
+              <p className="mi-meta">Dispo · {c.availability}</p>
+              <p className="mi-meta">Suite · {c.phase}</p>
+              {c.note ? <p className="mi-empty-quiet">{c.note}</p> : null}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {section === 'connections' && (
+        <div className="mi-sys-stack">
+          <MiEmptyState title="Connexions" phase="MA3-A / MA3-C">
+            <p>
+              Appairage navigateur préparé côté moteur. Cette vue n’affiche pas de jeton et ne
+              lance pas de pairing automatique.
+            </p>
+          </MiEmptyState>
+          <button type="button" className="mi-btn" disabled>
+            Lancer un appairage
+          </button>
         </div>
       )}
 
       {section === 'permissions' && (
-        <MiUnavailable title="Autorisations" phase="MA4–MA7">
-          <p>
-            Lecture, historique, outils analytiques, navigation, préparation / application de
-            modifications, mémoire, micro, notifications, cloud. Un interrupteur purement visuel
-            ne sera jamais présenté comme protection effective.
-          </p>
-        </MiUnavailable>
+        <div>
+          <p className="mi-lead">Domaines Momentum — accès Trinity futur (MA4).</p>
+          <div className="mi-cap-grid mi-cap-grid--sys">
+            {MI_SOURCE_NODES.map((n) => (
+              <div key={n.id} className="mi-surface--module mi-panel">
+                <strong>{n.label}</strong>
+                <p className="mi-meta">{n.status}</p>
+                <p className="mi-empty-quiet">{n.phase}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
-      {section === 'diagnostics' && (
-        <MiUnavailable title="Diagnostics" phase="MA1+">
+      {section === 'resources' && (
+        <MiEmptyState title="Ressources matérielles" phase="MA3-C">
           <p>
-            Temps de démarrage, latence, mémoire, erreurs, annulations — uniquement lorsque
-            mesurés. Pas de polling coûteux hors de cet écran.
+            CPU, RAM, GPU, VRAM, latence et température ne sont pas inventés. Aucune collecte
+            permanente depuis cette page.
           </p>
+        </MiEmptyState>
+      )}
+
+      {section === 'audio' && (
+        <MiUnavailable title="Audio système" phase="MA6">
+          <p>Microphone, synthèse et moteurs vocaux — interface réservée. Aucun micro ouvert.</p>
         </MiUnavailable>
       )}
 
       {section === 'logs' && (
-        <MiUnavailable title="Journaux & exports" phase="MA1+">
-          <p>
-            Journal d’opérations réelles, filtres, export JSON versionné sans secrets. Aucun
-            journal inventé pour une capacité absente.
-          </p>
-        </MiUnavailable>
+        <MiEmptyState title="Journaux" phase="MA3-C">
+          <p>Les journaux techniques seront consultables ici sans secrets ni données personnelles.</p>
+        </MiEmptyState>
       )}
 
-      {section === 'general' && (
-        <div className="mi-module mi-module--bare">
-          <p className="mi-kicker">Didacticiel TRINITY</p>
-          <p className="mi-lead" style={{ marginBottom: '1rem' }}>
-            Configuration existante réutilisée — pas de second store concurrent.
-          </p>
-
-          <label className="mi-meta" style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.6rem' }}>
+      {section === 'diagnostics' && (
+        <div className="mi-sys-stack">
+          <div className="mi-surface--module mi-panel">
+            <p className="mi-kicker">Didacticiel TRINITY</p>
+            <div className="mi-link-row">
+              <button type="button" className="mi-btn" onClick={() => onReplayIntro?.()}>
+                Rejouer l’introduction
+              </button>
+              <button
+                type="button"
+                className="mi-btn mi-btn--ghost"
+                onClick={() => setTrinityPrefs(resetTrinityIntroDiscovery(userId))}
+              >
+                Réinitialiser découverte
+              </button>
+              <button type="button" className="mi-btn mi-btn--ghost" onClick={() => onOpenSyncLab?.()}>
+                SyncLab
+              </button>
+            </div>
+            <p className="mi-meta" style={{ marginTop: '0.65rem' }}>
+              Intro vue · {trinityPrefs.hasSeenIntro ? 'oui' : 'non'} · fréquence ·{' '}
+              {trinityPrefs.frequency}
+            </p>
+          </div>
+          <label className="mi-meta" style={{ display: 'flex', gap: '0.4rem' }}>
             <input
               type="checkbox"
               checked={trinityPrefs.enabled}
@@ -203,167 +318,32 @@ export default function SystemSpace({
                 setTrinityPrefs(writeTrinityPreferences({ enabled: e.target.checked }, userId))
               }
             />
-            Activer le didacticiel TRINITY
+            Didacticiel activé
           </label>
+        </div>
+      )}
 
-          <label className="mi-meta" htmlFor="mi-trinity-freq">
-            Fréquence
-          </label>
-          <select
-            id="mi-trinity-freq"
-            className="mi-select"
-            value={trinityPrefs.frequency}
-            onChange={(e) =>
-              setTrinityPrefs(writeTrinityPreferences({ frequency: e.target.value }, userId))
-            }
-          >
-            <option value="first_open">Première ouverture</option>
-            <option value="every_open">Chaque ouverture</option>
-            <option value="on_demand">Sur demande</option>
-            <option value="never">Jamais</option>
-          </select>
-
-          <label className="mi-meta" style={{ display: 'flex', gap: '0.5rem', margin: '0.75rem 0' }}>
-            <input
-              type="checkbox"
-              checked={trinityPrefs.autoPlay}
-              onChange={(e) =>
-                setTrinityPrefs(writeTrinityPreferences({ autoPlay: e.target.checked }, userId))
-              }
-            />
-            Mode automatique (Entraînement / Déconnexion)
-          </label>
-
-          <label className="mi-meta" style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.6rem' }}>
-            <input
-              type="checkbox"
-              checked={trinityPrefs.audioEnabled}
-              onChange={(e) =>
-                setTrinityPrefs(writeTrinityPreferences({ audioEnabled: e.target.checked }, userId))
-              }
-            />
-            Audios du didacticiel
-          </label>
-
-          <label className="mi-meta" htmlFor="mi-trinity-vol">
-            Volume ({Math.round((trinityPrefs.volume ?? 1) * 100)}%)
-          </label>
-          <input
-            id="mi-trinity-vol"
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value={trinityPrefs.volume ?? 1}
-            onChange={(e) =>
-              setTrinityPrefs(
-                writeTrinityPreferences({ volume: Number(e.target.value) }, userId)
-              )
-            }
-            style={{ width: 'min(280px, 100%)' }}
-          />
-
-          <label className="mi-meta" style={{ display: 'flex', gap: '0.5rem', margin: '0.75rem 0' }}>
-            <input
-              type="checkbox"
-              checked={trinityPrefs.reduceMotion}
-              onChange={(e) =>
-                setTrinityPrefs(
-                  writeTrinityPreferences({ reduceMotion: e.target.checked }, userId)
-                )
-              }
-            />
-            Réduire les animations du didacticiel
-          </label>
-
-          <p className="mi-kicker" style={{ marginTop: '1.25rem' }}>
-            Synchronisation audiovisuelle
+      {section === 'exports' && (
+        <MiEmptyState title="Exports" phase="MA3-C">
+          <p>
+            Exports diagnostic sans secrets. Bouton désactivé tant que le pipeline d’export n’est
+            pas raccordé.
           </p>
-          <p className="mi-empty-quiet" style={{ marginBottom: '0.5rem' }}>
-            Réglage rapide — compensation globale. Pour les phrases et les mots, ouvrir
-            l’éditeur avancé.
-          </p>
+          <button type="button" className="mi-btn" disabled style={{ marginTop: '0.75rem' }}>
+            Exporter un diagnostic
+          </button>
+        </MiEmptyState>
+      )}
 
-          <label className="mi-meta" htmlFor="mi-trinity-sync">
-            Compensation sync visuelle ({trinityPrefs.syncOffsetMs ?? 0} ms)
-          </label>
-          <p className="mi-empty-quiet">
-            Positif = retarde l’affichage · Négatif = avance l’affichage · Plage −1500…+1500 ms.
-            Ne remplace pas une timeline mal calibrée.
-          </p>
-          <input
-            id="mi-trinity-sync"
-            type="range"
-            min="-1500"
-            max="1500"
-            step="25"
-            value={trinityPrefs.syncOffsetMs ?? 0}
-            onChange={(e) =>
-              setTrinityPrefs(
-                writeTrinityPreferences({ syncOffsetMs: Number(e.target.value) }, userId)
-              )
-            }
-            style={{ width: 'min(320px, 100%)' }}
-          />
-          <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
-            <button
-              type="button"
-              className="mi-btn mi-btn--ghost"
-              onClick={() =>
-                setTrinityPrefs(writeTrinityPreferences({ syncOffsetMs: 0 }, userId))
-              }
-            >
-              Réinitialiser sync
-            </button>
-          </div>
-
-          <p className="mi-kicker">Synchronisation avancée</p>
-          <p className="mi-empty-quiet" style={{ marginBottom: '0.65rem' }}>
-            Éditeur SyncLab : forme d’onde réelle, réglage mot / phrase / événements
-            graphiques, export JSON et corrections locales persistantes.
-          </p>
-          <div className="mi-link-row" style={{ marginBottom: '1rem' }}>
-            <button
-              type="button"
-              className="mi-btn"
-              onClick={() => onOpenSyncLab?.()}
-            >
-              Ouvrir l’éditeur de synchronisation
-            </button>
-          </div>
-
-          <p className="mi-meta" style={{ marginBottom: '0.75rem' }}>
-            Statut : {trinityPrefs.hasSeenIntro ? 'déjà présenté' : 'pas encore présenté'}
-            {' · '}
-            Passer l’intro ne désactive pas le didacticiel.
-          </p>
-
-          <div className="mi-link-row" style={{ marginTop: '1rem' }}>
-            <button type="button" className="mi-btn" onClick={() => onReplayIntro?.()}>
-              Rejouer l’introduction
-            </button>
-            <button
-              type="button"
-              className="mi-btn mi-btn--ghost"
-              onClick={() => onReplayIntro?.('training')}
-            >
-              Rejouer Entraînement
-            </button>
-            <button
-              type="button"
-              className="mi-btn mi-btn--ghost"
-              onClick={() => onReplayIntro?.('discuss')}
-            >
-              Rejouer Discuter
-            </button>
-            <button
-              type="button"
-              className="mi-btn mi-btn--ghost"
-              onClick={() => setTrinityPrefs(resetTrinityIntroDiscovery(userId))}
-            >
-              Réinitialiser la découverte
-            </button>
-          </div>
+      {section === 'privacy' && (
+        <div className="mi-surface--module mi-panel">
+          <p className="mi-kicker">Confidentialité</p>
+          <ul className="mi-empty-quiet" style={{ paddingLeft: '1.1rem' }}>
+            <li>Préférences MI locales (localStorage scopé utilisateur).</li>
+            <li>Pas de sync cloud des préférences artistiques sans décision explicite.</li>
+            <li>Pas d’accès aux données sportives depuis MA3-B.</li>
+            <li>Didacticiel indépendant du moteur.</li>
+          </ul>
         </div>
       )}
     </div>

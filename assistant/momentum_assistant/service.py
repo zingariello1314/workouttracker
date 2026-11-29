@@ -25,7 +25,11 @@ from .paths import (
     token_path,
 )
 from .ai_config import AIConfig, ensure_ai_config
+from .capabilities import build_capability_catalog
 from .conversation import ConversationEngine
+from .events import OperationEventLog
+from .lifecycle_config import ensure_lifecycle
+from .pairing import PairingStore
 from .providers.fake import FakeProvider
 from .providers.ollama_http import OllamaProvider
 from .server import LocalServer, RequestContext, create_server
@@ -68,6 +72,9 @@ class AssistantService:
         self._last_errors: list[str] = []
         self._init_ok = False
         self._ctx: RequestContext | None = None
+        self.pairing = PairingStore()
+        self.events = OperationEventLog()
+        self.lifecycle = None
 
     def _transition(self, target: State) -> None:
         previous = self.machine.transition(target)
@@ -114,6 +121,23 @@ class AssistantService:
                     "modelLoadedAtStartup": False,
                 },
             }
+        lc = self.lifecycle.to_dict() if self.lifecycle else ensure_lifecycle(self.home).to_dict()
+        prov_ok = bool(provider and provider.get("available"))
+        model = self.ai_config.model if self.ai_config else "unknown"
+        caps = build_capability_catalog(
+            provider_available=prov_ok,
+            model=model,
+            enabled=bool(lc.get("enabled")),
+        )
+        status = {
+            **status,
+            "lifecycle": lc,
+            "capabilities": caps,
+            "ma3a": {
+                "pairing": True,
+                "browserSessions": len(self.pairing.list_public()) if self.pairing else 0,
+            },
+        }
         return {
             "version": __version__,
             "state": self.machine.state.value,
@@ -130,6 +154,10 @@ class AssistantService:
         self.token = new_token
         if self._ctx:
             self._ctx.token = new_token
+        # Rotation maître invalide les sessions navigateur.
+        revoked = self.pairing.revoke_all()
+        if self.journal and revoked:
+            self.journal.info(f"sessions navigateur révoquées: {revoked}")
         return new_token
 
     def _request_shutdown(self, reason: str) -> None:
@@ -217,6 +245,13 @@ class AssistantService:
             self._note_error(f"ma2 init: {exc}")
             self.engine = None
 
+        # MA3-A : cycle de vie prudent + appairage (pas de preload, pas Windows auto).
+        self.lifecycle = ensure_lifecycle(self.home)
+        self.journal.info(
+            f"ma3a lifecycle enabled={self.lifecycle.enabled} "
+            f"startMode={self.lifecycle.start_mode} preload={self.lifecycle.preload_model}"
+        )
+
         self._ctx = RequestContext(
             config=self.config,
             token=self.token,
@@ -225,6 +260,8 @@ class AssistantService:
             request_shutdown=self._request_shutdown,
             rotate_token=self._rotate,
             engine=self.engine,
+            pairing=self.pairing,
+            events=self.events,
         )
         try:
             self.server = create_server(self._ctx)

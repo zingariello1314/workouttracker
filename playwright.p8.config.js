@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests/e2e',
-  testMatch: 'p8-recette-produit-isolated.spec.js',
+  testMatch: /p8-(recette-produit-isolated|journal-asof-reload)\.spec\.js/,
   timeout: 300 * 1000,
   workers: 1,
   fullyParallel: false,

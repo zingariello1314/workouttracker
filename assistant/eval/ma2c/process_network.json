@@ -1,0 +1,40 @@
+{
+  "ollamaOwned": {
+    "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+    "pid": 37220,
+    "alive": true,
+    "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+    "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+    "ownedByMomentumAssistant": true,
+    "meta": {
+      "pid": 37220,
+      "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+      "startedAt": "2026-11-29T19:03:22.939295+00:00",
+      "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+      "host": "127.0.0.1:11434",
+      "noCloud": true,
+      "owner": "MomentumAssistant"
+    }
+  },
+  "children": [],
+  "tcpRelated": [
+    "TCP    127.0.0.1:11434        0.0.0.0:0              LISTENING       37220"
+  ],
+  "nonLoopbackRelated": [],
+  "offlineGuarantee": false,
+  "offlineNote": "Observation TCP favorable (loopback) ≠ garantie technique hors-ligne. Pas de coupure Internet globale ni de pare-feu durable dans MA2-C.",
+  "globalServerJson": "C:\\Users\\zinga\\.ollama\\server.json",
+  "configNotesPath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\config-notes.json",
+  "configNotes": {
+    "globalServerJson": "C:\\Users\\zinga\\.ollama\\server.json",
+    "globalExistedBeforeMa2": true,
+    "ma2Sets": {
+      "disable_ollama_cloud": true,
+      "via": "OLLAMA_NO_CLOUD=1 + server.json"
+    },
+    "warning": "server.json global peut affecter d'autres installs Ollama du même utilisateur",
+    "globalContent": {
+      "disable_ollama_cloud": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "phase": "MA3-A",
+  "subject": "R-MA2-02 late fragments — client display guard",
+  "inferenceAbortProven": false,
+  "tests": {
+    "command": "npx vitest run src/modules/intelligence/__tests__/generationGuard.test.js",
+    "passed": 3,
+    "cases": [
+      "accepte deltas génération active",
+      "bloque fragments après annulation (texte partiel conservé, status cancelled)",
+      "isole nouvelle génération des fragments d'une ancienne"
+    ]
+  },
+  "distinctions": {
+    "displayStopped": true,
+    "streamCancelRequested": true,
+    "ollamaRunnerStopped": "non_démontré"
+  }
+}

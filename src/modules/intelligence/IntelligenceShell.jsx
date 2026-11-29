@@ -6,6 +6,14 @@ import {
   MI_UI_PREFS_EVENT,
 } from './preferences/miUiPreferences';
 import { useNavigationCache } from '../../hooks/useNavigationCache';
+import '@fontsource/syne/400.css';
+import '@fontsource/syne/600.css';
+import '@fontsource/syne/700.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import './mi.css';
 
 const AccueilSpace = lazy(() => import('./spaces/AccueilSpace'));
@@ -123,13 +131,24 @@ export default function IntelligenceShell({
       <Suspense fallback={<SpaceFallback />}>
         {space === 'accueil' && (
           <AccueilSpace
+            uiPrefs={uiPrefs}
+            onUiPrefsChange={onUiPrefsChange}
             onOpenWorkspace={openWorkspace}
             onOpenDashboard={openDashboard}
+            onOpenLab={() => goSpace('lab')}
+            onOpenMemory={() => goSpace('memory')}
             assistantStatus="pending"
           />
         )}
         {space === 'dashboard' && (
-          <DashboardSpace drafts={uiPrefs.drafts || []} onOpenWorkspace={openWorkspace} />
+          <DashboardSpace
+            drafts={uiPrefs.drafts || []}
+            onOpenWorkspace={(id) => {
+              if (id) onUiPrefsChange({ activeDraftId: id });
+              openWorkspace('');
+            }}
+            onOpenActivity={() => goSpace('activity')}
+          />
         )}
         {space === 'workspace' && (
           <WorkspaceSpace

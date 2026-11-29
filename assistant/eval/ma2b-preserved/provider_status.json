@@ -1,0 +1,42 @@
+{
+  "protocol": "momentum.assistant.v1",
+  "protocolVersion": 1,
+  "compatible": [
+    1
+  ],
+  "requestId": "f814426fe60e419385b32d2734a72db7",
+  "sessionId": null,
+  "conversationId": null,
+  "type": "provider.status",
+  "timestamp": "2026-11-29T05:29:00.839471+00:00",
+  "ok": true,
+  "result": {
+    "provider": "ollama",
+    "available": true,
+    "modelConfigured": "qwen3.5:4b",
+    "localOnly": true,
+    "momentumDataAccess": false,
+    "capabilities": {
+      "streaming": true,
+      "tools": true,
+      "localOnly": true,
+      "models": [
+        "qwen3.5:4b"
+      ],
+      "details": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "localOnly": true,
+        "modelCount": 1
+      }
+    },
+    "error": null,
+    "activeGeneration": false,
+    "metrics": {
+      "generations": 0,
+      "cancellations": 0,
+      "errors": 0,
+      "lastGeneration": null
+    }
+  },
+  "error": null
+}

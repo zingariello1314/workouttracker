@@ -1,40 +1,60 @@
 /**
- * Design tokens locaux Momentum Intelligence (Piste A — Intelligence spectrale).
- * Portée limitée au module — ne modifie pas la palette globale Momentum.
- * Vert émeraude explicitement exclu.
- *
- * Surfaces : opacités calibrées pour rester lisibles sur fonds Momentum
- * interchangeables et animés (le fond reste visible *entre* les modules).
+ * Design tokens Momentum Intelligence — MI-UI v3
+ * Direction : Obsidienne prismatique × Titane incandescent.
+ * Portée limitée au module. Vert émeraude exclu.
+ * Le fond Momentum reste visible ENTRE les modules.
  */
 
 export const MI_TOKENS = Object.freeze({
-  graphite: '#0b0f14',
-  graphiteSoft: '#121821',
-  slate: '#1a2330',
-  silver: '#a8b4c4',
-  silverBright: '#d7e0ea',
-  mineral: '#eef3f8',
-  glacial: '#7eb6d6',
-  glacialDeep: '#3d7ea8',
-  cyanSoft: '#8ec8d8',
-  danger: '#c45c5c',
-  warn: '#c9a24b',
-  ok: '#6f9e8a',
-  unavailable: '#5a6573',
+  /* Surfaces */
+  void: '#09090D',
+  obsidian: '#191721',
+  slate: '#353044',
+  titanium: '#555158',
+  silver: '#C4C9D0',
+  mineral: '#F4F0FA',
+  parchment: '#F6F2EB',
+
+  /* Accents artistiques Trinity */
+  prism: '#9678FF',
+  ember: '#FFAB61',
+  emberHot: '#FF7438',
+  chrome: '#8DDDE8',
+  iris: '#EAA4DA',
+
+  /* Texte */
+  textPrimary: '#F4F0FA',
+  textSecondary: '#C4C9D0',
+  textTech: '#8A8494',
+  textMuted: '#6B6578',
+
+  /* Sémantique (distinct des accents artistiques) */
+  danger: '#C45C5C',
+  warn: '#C9A24B',
+  ok: '#6F9E8A',
+  info: '#628BFF',
+  focus: '#9678FF',
+  unavailable: '#5A6573',
+
+  /* Legacy aliases (composants existants) */
+  graphite: '#09090D',
+  graphiteSoft: '#191721',
+  silverBright: '#F4F0FA',
+  glacial: '#9678FF',
+  glacialDeep: '#6B52C4',
+  cyanSoft: '#8DDDE8',
 });
 
-/** Niveaux de surface — consommés via classes CSS (.mi-surface--*). */
 export const MI_SURFACES = Object.freeze({
   read: {
     id: 'read',
     label: 'Lecture',
-    /** ~94 % graphite — conversation, rapports */
-    note: 'Contraste stable pour textes longs',
+    note: 'Conversation, rapports — protection forte',
   },
   module: {
     id: 'module',
-    label: 'Module',
-    note: 'Indicateurs / cartes — légère translucidité',
+    label: 'Module éditorial',
+    note: 'Cartes latérales, listes',
   },
   control: {
     id: 'control',
@@ -44,12 +64,17 @@ export const MI_SURFACES = Object.freeze({
   viz: {
     id: 'viz',
     label: 'Visualisation',
-    note: 'Scènes Trinity / réseau 3D',
+    note: 'Scène Trinity / Flux',
   },
   float: {
     id: 'float',
     label: 'Flottant',
     note: 'Infobulles, panneaux contextuels',
+  },
+  graphic: {
+    id: 'graphic',
+    label: 'Objet graphique',
+    note: 'Illustrations procédurales',
   },
 });
 
@@ -65,7 +90,6 @@ export const MI_SPACES = Object.freeze([
 
 /**
  * Domaines Momentum réellement présents — accès Trinity = MA4 (préparé, non branché).
- * `family` regroupe pour la géométrie 3D ; `semantic: true` = nœud cliquable informatif.
  */
 export const MI_SOURCE_NODES = Object.freeze([
   {
@@ -253,7 +277,71 @@ export const MI_CAPABILITY_MATRIX = Object.freeze([
   { id: 'proactive', label: 'Observations proactives', phase: 'MA9', status: 'prepared' },
 ]);
 
-/** Fixtures de démonstration — jamais persistées dans l’historique utilisateur. */
+/** Familles de capacités Accueil — illustrations conceptuelles (pas de métriques réelles). */
+export const MI_CAPABILITY_FAMILIES = Object.freeze([
+  {
+    id: 'understand',
+    label: 'Comprendre',
+    blurb: 'Explorer les données et le contexte des activités.',
+    destination: 'dashboard',
+    seed: '',
+  },
+  {
+    id: 'analyze',
+    label: 'Analyser',
+    blurb: 'Approfondir une question et établir des relations.',
+    destination: 'workspace',
+    seed: 'Analyse la relation entre ma régularité et ma progression.',
+  },
+  {
+    id: 'act',
+    label: 'Agir',
+    blurb: 'Préparer des adaptations soumises à votre autorisation.',
+    destination: 'workspace',
+    seed: 'Propose une adaptation de programme à valider.',
+  },
+  {
+    id: 'remember',
+    label: 'Mémoriser',
+    blurb: 'Construire progressivement une compréhension personnelle.',
+    destination: 'memory',
+    seed: '',
+  },
+]);
+
+export const MI_STARTERS = Object.freeze([
+  {
+    id: 'progress',
+    label: 'Progression sportive',
+    blurb: 'Ce que montrent vos séances récentes',
+    seed: 'Que montre ma progression sportive récente ?',
+  },
+  {
+    id: 'regularity',
+    label: 'Régularité',
+    blurb: 'Rythme et constance d’entraînement',
+    seed: 'Comment évolue ma régularité d’entraînement ?',
+  },
+  {
+    id: 'program',
+    label: 'Programme',
+    blurb: 'Structure et prochaines étapes',
+    seed: 'Résume mon programme d’entraînement actuel.',
+  },
+  {
+    id: 'goals',
+    label: 'Objectifs',
+    blurb: 'Intentions et jalons suivis',
+    seed: 'Où en suis-je par rapport à mes objectifs ?',
+  },
+  {
+    id: 'data',
+    label: 'Données Momentum',
+    blurb: 'Sources disponibles dans votre environnement',
+    seed: 'Quelles données Momentum peux-tu consulter pour m’aider ?',
+  },
+]);
+
 export const MI_DEMO_CATALOG = Object.freeze({
   isolated: true,
   disclaimer: 'Démonstration graphique isolée — pas une production de Trinity.',

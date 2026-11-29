@@ -13,6 +13,17 @@ import { analysisEditionKey } from '../../../../utils/sport/analysisEdition';
 import { captureAnalyseCardsFromDom } from '../../../../utils/sport/analysisEngineDomCapture';
 import { snapshotFingerprint } from '../../../../utils/sport/analysisEnvironmentDossier';
 import { buildVisualInsightSpec } from '../../../../utils/sport/analysisVisualInsight';
+import { runVisualInsightPipeline, resolveChartPointToSessionKey } from '../../../../utils/sport/visualInsightEngine';
+import {
+  loadAnalyticalMemory,
+  saveAnalyticalMemory,
+  resolveAnalyticalMemoryProfile,
+  noteFeedback,
+  noteExposure,
+  EDITORIAL_FEEDBACK_KIND,
+  EXPOSURE_KIND
+} from '../../../../utils/sport/analyticalMemory';
+import { useAuth } from '../../../../context/AuthContext';
 
 const FAMILIES = {
   short: { id: 'a', cls: 'a' },
@@ -197,16 +208,69 @@ function whyThisAnalysis(card) {
   return bits.join(' ');
 }
 
-function AnalysisCardBody({ card }) {
+const EDITORIAL_FEEDBACK_OPTIONS = [
+  { kind: EDITORIAL_FEEDBACK_KIND.INTERESTING, label: 'Intéressante' },
+  { kind: EDITORIAL_FEEDBACK_KIND.ALREADY_SEEN, label: 'Déjà vue' },
+  { kind: EDITORIAL_FEEDBACK_KIND.NOT_DEEP_ENOUGH, label: 'Pas assez approfondie' },
+  { kind: EDITORIAL_FEEDBACK_KIND.NOT_USEFUL, label: 'Peu utile' },
+  { kind: EDITORIAL_FEEDBACK_KIND.REPORT_ERROR, label: 'Signaler une erreur' }
+];
+
+function AnalysisCardBody({ card, profileId = null }) {
   const [open, setOpen] = useState(false);
   const [whyOpen, setWhyOpen] = useState(false);
+  const [feedbackSaved, setFeedbackSaved] = useState(null);
+  const [proofNav, setProofNav] = useState(null);
   const lead = card.metrics?.leadThesis || card.metrics?.readingLevels?.L1_immediate || null;
   const parts = splitBodyForReading(card.body || card.text, { leadThesis: lead });
-  const visual = card.metrics?.visualInsight || buildVisualInsightSpec(card);
+  const vie = useMemo(() => runVisualInsightPipeline(card), [card]);
+  const visual =
+    (vie.render?.render && vie.spec) ||
+    card.metrics?.visualInsight ||
+    buildVisualInsightSpec(card);
   const why = whyThisAnalysis(card);
   const relationNote = (card.metrics?.discoveryRelations || [])
     .map((r) => r.editorial || r.note)
     .filter(Boolean)[0];
+  const conclusionId =
+    card.id || card.metrics?.conclusionKey || card.phenomenonId || card.kind || null;
+
+  const persistEditorialFeedback = (kind) => {
+    const profile = resolveAnalyticalMemoryProfile(profileId);
+    const memory = loadAnalyticalMemory(profile);
+    const next = noteFeedback(memory, {
+      conclusionId,
+      kind,
+      at: new Date().toISOString(),
+      note: ''
+    });
+    saveAnalyticalMemory(next);
+    setFeedbackSaved(kind);
+  };
+
+  const onExpand = () => {
+    setOpen(true);
+    const profile = resolveAnalyticalMemoryProfile(profileId);
+    const memory = loadAnalyticalMemory(profile);
+    const noted = noteExposure(memory, {
+      kind: EXPOSURE_KIND.EXPANDED,
+      conclusionId,
+      editionKey: analysisEditionKey(),
+      at: new Date().toISOString()
+    });
+    if (noted.written) saveAnalyticalMemory(noted.memory);
+  };
+
+  const onProofClick = (point) => {
+    const nav = resolveChartPointToSessionKey(point, visual);
+    setProofNav(nav);
+    if (nav?.sessionDay && typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('momentum:navigate-session-proof', { detail: nav })
+      );
+    }
+  };
+
   return (
     <>
       {parts.summary ? (
@@ -217,14 +281,22 @@ function AnalysisCardBody({ card }) {
           {relationNote}
         </p>
       ) : null}
-      {visual ? <AnalysisVisualInsight spec={visual} /> : null}
+      {visual ? (
+        <AnalysisVisualInsight spec={visual} onPointSelect={onProofClick} />
+      ) : null}
+      {proofNav ? (
+        <p className="mt-1 text-[11px] text-slate-500" data-analyse-proof-nav="true">
+          Preuve : séance {proofNav.sessionDay}
+          {proofNav.exerciseId ? ` · exercice ${proofNav.exerciseId}` : ''}
+        </p>
+      ) : null}
       {parts.long && parts.rest ? (
         <div className="mt-2">
           {!open ? (
             <button
               type="button"
               className="meta text-left underline-offset-2 hover:underline"
-              onClick={() => setOpen(true)}
+              onClick={onExpand}
               data-analyse-expand="true"
             >
               Lire le raisonnement complet
@@ -256,6 +328,19 @@ function AnalysisCardBody({ card }) {
           {whyOpen ? <p className="mt-1 text-[12px] text-slate-400">{why}</p> : null}
         </div>
       ) : null}
+      <div className="mt-2 flex flex-wrap gap-1" data-analyse-editorial-feedback="true">
+        {EDITORIAL_FEEDBACK_OPTIONS.map((opt) => (
+          <button
+            key={opt.kind}
+            type="button"
+            className="meta rounded border border-white/10 px-1.5 py-0.5 text-[11px] hover:bg-white/5"
+            data-feedback-kind={opt.kind}
+            onClick={() => persistEditorialFeedback(opt.kind)}
+          >
+            {feedbackSaved === opt.kind ? `✓ ${opt.label}` : opt.label}
+          </button>
+        ))}
+      </div>
       <P7ImplicationBlock
         p7={card?.metrics?.p7}
         arbitration={card?.metrics?.p7Arbitration || null}
@@ -282,6 +367,8 @@ export default function RecapAnalyseView({
 }) {
   const t = useTranslation();
   const { getCurrentData, data, getExerciseNameById } = useWorkout();
+  const { currentUser } = useAuth() || {};
+  const profileId = currentUser?.id || null;
   const [family, setFamily] = useState('all');
   const [detailsOn, setDetailsOn] = useState(false);
   const [inspectCard, setInspectCard] = useState(null);
@@ -572,7 +659,7 @@ export default function RecapAnalyseView({
               </header>
               {leadFigure(card) ? <div className="n">{leadFigure(card)}</div> : null}
               {card.title ? <h4>{markValues(card.title)}</h4> : null}
-              <AnalysisCardBody card={card} />
+              <AnalysisCardBody card={card} profileId={profileId} />
               {card.evidence ? (
                 <div className="meta whitespace-pre-line leading-snug">{markValues(card.evidence)}</div>
               ) : null}
@@ -610,7 +697,7 @@ export default function RecapAnalyseView({
                 ) : null}
               </header>
               <h4>{item.title}</h4>
-              <AnalysisCardBody card={item} />
+              <AnalysisCardBody card={item} profileId={profileId} />
               {item.evidence ? <div className="meta">{item.evidence}</div> : null}
             </article>
           ))}
@@ -654,7 +741,7 @@ export default function RecapAnalyseView({
                   ) : null}
                 </header>
                 <h4>{item.title}</h4>
-                <AnalysisCardBody card={item} />
+                <AnalysisCardBody card={item} profileId={profileId} />
                 {item.evidence ? <div className="meta">{item.evidence}</div> : null}
               </article>
             ))}

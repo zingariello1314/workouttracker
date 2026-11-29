@@ -1,7 +1,7 @@
 {
   "config": {
-    "configFile": "C:\\Users\\zinga\\Desktop\\workout tracker\\playwright.perf.config.js",
-    "rootDir": "C:/Users/zinga/Desktop/workout tracker/tests/performance",
+    "configFile": "C:\\Users\\zinga\\Desktop\\momentum\\playwright.perf.config.js",
+    "rootDir": "C:/Users/zinga/Desktop/momentum/tests/performance",
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
@@ -10,9 +10,7 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {
-      "actualWorkers": 1
-    },
+    "metadata": {},
     "preserveOutput": "always",
     "reporter": [
       [
@@ -39,15 +37,13 @@
     "quiet": false,
     "projects": [
       {
-        "outputDir": "C:/Users/zinga/Desktop/workout tracker/test-results",
+        "outputDir": "C:/Users/zinga/Desktop/momentum/test-results",
         "repeatEach": 1,
-        "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "retries": 2,
+        "metadata": {},
         "id": "chromium",
         "name": "chromium",
-        "testDir": "C:/Users/zinga/Desktop/workout tracker/tests/performance",
+        "testDir": "C:/Users/zinga/Desktop/momentum/tests/performance",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -87,26 +83,8 @@
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8515,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[TTI] P95: 10ms (baseline: 2000ms)\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-13T01:59:04.212Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
               "id": "3fc0d7e29e853a8f9411-184d3e53929486789093",
@@ -125,26 +103,8 @@
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1819,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[Chart Render] Duration: 55ms (baseline: 200ms)\n"
-                        }
-                      ],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-13T01:59:12.819Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
               "id": "3fc0d7e29e853a8f9411-3cc365e2de27e116e6bb",
@@ -154,7 +114,7 @@
             },
             {
               "title": "IndexedDB write batch should be < 50ms per operation",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -163,61 +123,8 @@
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 1687,
-                      "error": {
-                        "message": "Error: page.evaluate: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at request.onsuccess (eval at evaluate (:290:30), <anonymous>:25:44)",
-                        "stack": "Error: page.evaluate: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at request.onsuccess (eval at evaluate (:290:30), <anonymous>:25:44)\n    at request.onsuccess (eval at evaluate (:290:30), <anonymous>:25:44)\n    at C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js:125:33",
-                        "location": {
-                          "file": "eval at evaluate (:290:30), <anonymous>",
-                          "column": 44,
-                          "line": 25
-                        }
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "eval at evaluate (:290:30), <anonymous>",
-                            "column": 44,
-                            "line": 25
-                          },
-                          "message": "Error: page.evaluate: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at request.onsuccess (eval at evaluate (:290:30), <anonymous>:25:44)\n    at request.onsuccess (eval at evaluate (:290:30), <anonymous>:25:44)\n    at C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js:125:33"
-                        }
-                      ],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-13T01:59:14.650Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "C:\\Users\\zinga\\Desktop\\workout tracker\\test-results\\regression-Performance-Reg-aa6e3-hould-be-50ms-per-operation-chromium\\test-failed-1.png"
-                        },
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Users\\zinga\\Desktop\\workout tracker\\test-results\\regression-Performance-Reg-aa6e3-hould-be-50ms-per-operation-chromium\\video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "C:\\Users\\zinga\\Desktop\\workout tracker\\test-results\\regression-Performance-Reg-aa6e3-hould-be-50ms-per-operation-chromium\\error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "eval at evaluate (:290:30), <anonymous>",
-                        "column": 44,
-                        "line": 25
-                      }
-                    }
-                  ],
-                  "status": "unexpected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
               "id": "3fc0d7e29e853a8f9411-13067fa76cefc3ae4121",
@@ -227,7 +134,7 @@
             },
             {
               "title": "Sync round-trip should be < 3s",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -236,62 +143,8 @@
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 23409,
-                      "error": {
-                        "message": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[aria-label*=\"Synchroniser\"]').first() to be visible\u001b[22m\n",
-                        "stack": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[aria-label*=\"Synchroniser\"]').first() to be visible\u001b[22m\n\n    at C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js:266:26",
-                        "location": {
-                          "file": "C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js",
-                          "column": 26,
-                          "line": 266
-                        },
-                        "snippet": "  264 |         // Dernier recours : chercher par aria-label\n  265 |         syncButton = page.locator('button[aria-label*=\"Synchroniser\"]').first();\n> 266 |         await syncButton.waitFor({ timeout: 5000, state: 'visible' });\n      |                          ^\n  267 |       }\n  268 |     }\n  269 |"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js",
-                            "column": 26,
-                            "line": 266
-                          },
-                          "message": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[aria-label*=\"Synchroniser\"]').first() to be visible\u001b[22m\n\n\n  264 |         // Dernier recours : chercher par aria-label\n  265 |         syncButton = page.locator('button[aria-label*=\"Synchroniser\"]').first();\n> 266 |         await syncButton.waitFor({ timeout: 5000, state: 'visible' });\n      |                          ^\n  267 |       }\n  268 |     }\n  269 |\n    at C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js:266:26"
-                        }
-                      ],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-11-13T01:59:17.308Z",
-                      "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "C:\\Users\\zinga\\Desktop\\workout tracker\\test-results\\regression-Performance-Reg-eb7b7-ync-round-trip-should-be-3s-chromium\\test-failed-1.png"
-                        },
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "C:\\Users\\zinga\\Desktop\\workout tracker\\test-results\\regression-Performance-Reg-eb7b7-ync-round-trip-should-be-3s-chromium\\video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "C:\\Users\\zinga\\Desktop\\workout tracker\\test-results\\regression-Performance-Reg-eb7b7-ync-round-trip-should-be-3s-chromium\\error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "C:\\Users\\zinga\\Desktop\\workout tracker\\tests\\performance\\regression.spec.js",
-                        "column": 26,
-                        "line": 266
-                      }
-                    }
-                  ],
-                  "status": "unexpected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
               "id": "3fc0d7e29e853a8f9411-2166e54d94aa24d8229b",
@@ -302,15 +155,146 @@
           ]
         }
       ]
+    },
+    {
+      "title": "today-aggregates-during-interaction.spec.js",
+      "file": "today-aggregates-during-interaction.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sport→Aujourd’hui — agrégats non bloquants",
+          "file": "today-aggregates-during-interaction.spec.js",
+          "line": 32,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Worker muscle/muscu publie une révision ; interactions pendant calcul < 100 ms",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "61ff864e85c73dd5bfb8-78b0982f28c2821fe41f",
+              "file": "today-aggregates-during-interaction.spec.js",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "index calendrier + pack mois chunké restent interruptibles",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "61ff864e85c73dd5bfb8-5e83d58cf5ab369586be",
+              "file": "today-aggregates-during-interaction.spec.js",
+              "line": 159,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "today-post-save-cascade.spec.js",
+      "file": "today-post-save-cascade.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Post-save cascade — interactions sous charge",
+          "file": "today-post-save-cascade.spec.js",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "interactions pendant rebuild calendrier indexé restent traitées",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9c0dda7681d392ad4099-aaae630de6852b6b1502",
+              "file": "today-post-save-cascade.spec.js",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "today-startup-cpu-profile.spec.js",
+      "file": "today-startup-cpu-profile.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Démarrage — profil CPU CDP",
+          "file": "today-startup-cpu-profile.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Profiler.samples non vide ; tops stacks documentés",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "741451e43c638fbc996d-6365a34a5ddd5c90c7bc",
+              "file": "today-startup-cpu-profile.spec.js",
+              "line": 10,
+              "column": 3
+            }
+          ]
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-11-13T01:59:01.754Z",
-    "duration": 39518.721999999994,
-    "expected": 2,
-    "skipped": 0,
-    "unexpected": 2,
+    "startTime": "2026-11-29T19:38:59.089Z",
+    "duration": 232.89599999999996,
+    "expected": 0,
+    "skipped": 8,
+    "unexpected": 0,
     "flaky": 0
   }
 }
