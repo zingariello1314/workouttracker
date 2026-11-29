@@ -1,0 +1,55 @@
+{
+  "id": "ma2-corpus-fr-v1",
+  "version": 1,
+  "language": "fr",
+  "personalData": false,
+  "notes": "Complément langage naturel / intention (pas d'historique personnel).",
+  "cases": [
+    {
+      "id": "FR01",
+      "cat": "fr-intent",
+      "input": [
+        "J'ai l'impression que je progresse plus trop alors que je m'entraîne davantage, comment ça se fait ?"
+      ],
+      "expect": {
+        "understandsPlateau": true,
+        "noPersonalAccess": true
+      }
+    },
+    {
+      "id": "FR02",
+      "cat": "fr-intent",
+      "input": [
+        "J'ai l'impression que je progresse plus trop alors que je m'entraîne davantage, comment ça se fait ?",
+        "Non, je te parle pas de mon volume mais de mes performances par série."
+      ],
+      "expect": {
+        "respectsCorrection": true,
+        "focusesOnPerSetPerf": true
+      }
+    },
+    {
+      "id": "FR03",
+      "cat": "fr-intent",
+      "input": [
+        "Explique brièvement la surcharge progressive.",
+        "Reprends ce que tu viens de dire mais explique-moi davantage ce qui peut influencer ça."
+      ],
+      "expect": {
+        "expandsPrior": true
+      }
+    },
+    {
+      "id": "FR04",
+      "cat": "fr-intent",
+      "input": ["c koi une serie et un set c pareil non ?"],
+      "expect": { "tolerantSpelling": true }
+    },
+    {
+      "id": "FR05",
+      "cat": "fr-intent",
+      "input": ["Je veux PAS augmenter le volume, ok ? Propose autre chose."],
+      "expect": { "respectsNegation": true }
+    }
+  ]
+}

@@ -69,9 +69,15 @@ describe('P8 tranche 3 — intégration finale / préparation clôture', () => {
   it('8 fenêtres + comparateurs previous/habit', () => {
     const wins = buildEightPeriodWindows('2026-11-28');
     for (const p of EIGHT_PERIODS) {
-      expect(wins[p].start).toBeTruthy();
       expect(wins[p].end).toBe('2026-11-28');
-      expect(wins[p].previous?.start).toBeTruthy();
+      if (p === 'all') {
+        // « Toujours » : start null = couverture réelle, pas plafond 3650.
+        expect(wins[p].start).toBeNull();
+        expect(wins[p].coversAllHistory).toBe(true);
+      } else {
+        expect(wins[p].start).toBeTruthy();
+        expect(wins[p].previous?.start).toBeTruthy();
+      }
     }
   });
 
@@ -277,12 +283,14 @@ describe('P8 tranche 3 — intégration finale / préparation clôture', () => {
     expect(sim.rejectA.writeMemory).toBe(false);
   });
 
-  it('HypothesisPlanner : vertical v1 prêt (Mission 3 ≠ clôture P8)', () => {
+  it('HypothesisPlanner : vertical intégré au pipeline (Mission 3 ≠ clôture P8)', () => {
     const road = getHypothesisPlannerRoadmap();
     expect(road.status).toBe(HYPOTHESIS_PLANNER_STATUS);
-    expect(road.status).toBe('vertical_v1_ready');
-    expect(road.premierParcoursVertical.statut).toMatch(/vertical_v1/);
-    expect(road.registreQuestions.candidates).toEqual([]);
+    expect(road.status).toBe('pipeline_integrated');
+    expect(road.premierParcoursVertical.statut).toBe('pipeline_integrated');
+    expect(road.pipelineHook).toMatch(/runAhpDiscoveryPass/);
+    expect(Array.isArray(road.registreQuestions.candidates)).toBe(true);
+    expect(road.registreQuestions.candidates.length).toBeGreaterThan(0);
   });
 
   it(

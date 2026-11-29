@@ -194,6 +194,7 @@ export const WORKOUT_METADATA_FIELDS = [
   'circuitDefinitions',
   'circuitDefinitionsVersion',
   'trainingPrefs',
+  'sportEventJournal',
   'restDaySwaps',
   'enduranceData',
   'dataVersion',

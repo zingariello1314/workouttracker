@@ -58,6 +58,8 @@ export function createEmptyWorkoutAggregate() {
     /** Instantanés figés du plan d’exercices par jour (YYYY-MM-DD). */
     calendarDayPlanSnapshots: {},
     garminActivityDateOverrides: {},
+    /** P8 — journal des corrections (eventTime / knownAt). Absent ⇒ jamais inventé. */
+    sportEventJournal: null,
     enduranceData: {
       sessions: {
         boxing: [],

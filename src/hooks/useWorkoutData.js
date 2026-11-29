@@ -621,6 +621,16 @@ export const useWorkoutData = (options = {}) => {
               sessionFeedbackAutoOpen: migratedData.trainingPrefs.sessionFeedbackAutoOpen !== false
             }
           : { swapRestConfirmEnabled: true, sessionFeedbackAutoOpen: true },
+      sportEventJournal:
+        migratedData.sportEventJournal && typeof migratedData.sportEventJournal === 'object'
+          ? {
+              schema: migratedData.sportEventJournal.schema || 'momentum.p8SportEventJournal.v1',
+              introducedAt: migratedData.sportEventJournal.introducedAt || null,
+              entries: Array.isArray(migratedData.sportEventJournal.entries)
+                ? migratedData.sportEventJournal.entries
+                : []
+            }
+          : migratedData.sportEventJournal ?? null,
       restDaySwaps:
         migratedData.restDaySwaps && typeof migratedData.restDaySwaps === 'object'
           ? { ...migratedData.restDaySwaps }
@@ -747,28 +757,29 @@ export const useWorkoutData = (options = {}) => {
       );
     }
 
-    // P8 — journal / prefs globales hors slice jour : les conserver sur l’agrégat.
+    // P8 — journal / prefs globales hors slice jour : les conserver sur l’agrégat
+    // (même si la ligne workouts n’existait pas encore — création minimale).
     if (newData?.sportEventJournal || newData?.trainingPrefs) {
       try {
         const raw = await getWorkoutRow(effectiveKey);
-        if (raw && typeof raw === 'object') {
-          const flat =
-            raw.data && typeof raw.data === 'object'
+        const flat =
+          raw && typeof raw === 'object'
+            ? raw.data && typeof raw.data === 'object'
               ? { ...raw.data, id: raw.id || effectiveKey }
-              : { ...raw, id: effectiveKey };
-          const patched = {
-            ...flat,
-            id: effectiveKey,
-            lastSaved: new Date().toISOString()
-          };
-          if (newData.sportEventJournal) {
-            patched.sportEventJournal = newData.sportEventJournal;
-          }
-          if (newData.trainingPrefs) {
-            patched.trainingPrefs = newData.trainingPrefs;
-          }
-          await putWorkoutRow(effectiveKey, patched);
+              : { ...raw, id: effectiveKey }
+            : { id: effectiveKey };
+        const patched = {
+          ...flat,
+          id: effectiveKey,
+          lastSaved: new Date().toISOString()
+        };
+        if (newData.sportEventJournal) {
+          patched.sportEventJournal = newData.sportEventJournal;
         }
+        if (newData.trainingPrefs) {
+          patched.trainingPrefs = newData.trainingPrefs;
+        }
+        await putWorkoutRow(effectiveKey, patched);
       } catch (journalErr) {
         workoutDataLog.warn('P8 journal/prefs agrégat non fusionnés', journalErr);
       }

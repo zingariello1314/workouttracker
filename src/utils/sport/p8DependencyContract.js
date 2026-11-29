@@ -60,7 +60,9 @@ export function parseSportStorageKey(key) {
  * Fenêtre [start,end] contient-elle la date ?
  */
 export function windowContainsDate(window, dateYmd) {
-  if (!window?.start || !window?.end || !dateYmd) return false;
+  if (!window?.end || !dateYmd) return false;
+  // « Toujours » : start null = tout l’historique connu jusqu’à end (pas de plafond 3650).
+  if (window.start == null) return dateYmd <= window.end;
   return dateYmd >= window.start && dateYmd <= window.end;
 }
 

@@ -4,7 +4,7 @@
  * Aucune hypothèse non vérifiée ne doit être publiée.
  */
 
-export const HYPOTHESIS_PLANNER_STATUS = 'vertical_v1_ready';
+export const HYPOTHESIS_PLANNER_STATUS = 'pipeline_integrated';
 
 export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
   schema: 'momentum.analyticalHypothesisPlanner.roadmap.v1',
@@ -12,9 +12,10 @@ export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
   name: 'AnalyticalHypothesisPlanner',
   mission: 'Mission 3 — exploration analytique avancée',
   implementation: 'src/utils/sport/p8AnalyticalHypothesisPlanner.js',
+  pipelineHook: 'buildPeriodDiscoveryBundle → runAhpDiscoveryPass → pool P6',
   blockedUntil: [],
   noteClosure:
-    'Recalcul dynamique P8 décidé séparément. Mission 3 ≠ clôture P8 recalcul.',
+    'Recalcul dynamique P8 décidé séparément. Mission 3 ≠ clôture P8 recalcul. Vertical ahp-v1 branché.',
   sourcesCanoniques: [
     'phénomènes P6 (discoveries + phenomenonId)',
     'implications P7 (sportKnowledgeRules)',
@@ -29,10 +30,10 @@ export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
     'programme historiquement réorganisé'
   ],
   registreQuestions: {
-    candidates: [],
-    verified: [],
-    rejected: [],
-    note: 'Vide jusqu’au premier parcours vertical du planner'
+    candidates: ['ahp-v1-organization-shift:q1', 'ahp-v1-organization-shift:q2-stable-redistribution'],
+    verified: 'via runAhpDiscoveryPass.investigations[].testResult',
+    rejected: 'mêmes investigations (faits insuffisants / redondance / indétermination)',
+    note: 'Registre attaché à bundle.ahp.investigations à chaque passe découverte'
   },
   methodesVerification: [
     'retour aux faits (métriques / fenêtres)',
@@ -60,11 +61,14 @@ export const HYPOTHESIS_PLANNER_ROADMAP = Object.freeze({
     titre: 'Transformation commune de l’organisation des entraînements',
     entree: '≥2 phénomènes co-occurrents (fréquence↓ + volume/séance↑ + répartition)',
     sortie: 'question vérifiée ou rejetée avec preuves — jamais carte spéculative',
-    statut: 'vertical_v1_ready',
+    statut: 'pipeline_integrated',
     api: [
       'formulateOrganizationShiftQuestion',
+      'formulateStableTotalRedistributionQuestion',
       'verifyOrganizationShiftHypothesis',
-      'runOrganizationShiftVertical'
+      'runOrganizationShiftVertical',
+      'runAhpDiscoveryPass',
+      'extractOrganizationShiftSignals'
     ]
   }
 });

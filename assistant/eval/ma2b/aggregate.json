@@ -1,0 +1,135 @@
+{
+  "corpusCases": 40,
+  "summary": {
+    "partiellement_réussi": 26,
+    "réussi": 9,
+    "échoué": 1,
+    "non_évalué": 4
+  },
+  "firstVisibleMs": {
+    "n": 40,
+    "median": 193.5,
+    "min": 151,
+    "max": 238,
+    "p95": 223
+  },
+  "durationMs": {
+    "median": 4532.0,
+    "max": 20850
+  },
+  "tokensPerSec": {
+    "n": 40,
+    "median": 62.1274105574421,
+    "min": 60.09067195175856,
+    "max": 95.27439024390243
+  },
+  "failures": [
+    {
+      "id": "C08",
+      "judgment": {
+        "verdict": "échoué",
+        "reasons": [],
+        "errors": [
+          "causality_overclaim"
+        ]
+      },
+      "preview": "Il est tout à fait possible qu'il existe une **corrélation faible (0,2)** entre votre sommeil et vos performances dans l'application Momentum. Cependant, passer de cette corrélation à une **causalité** directe nécessite d'être très prudent, car les données actuelles ne permettent pas de le confirmer avec certitude.\n\nVoici les distinctions clés pour comprendre ce résultat :\n\n### 1. La différence en"
+    }
+  ],
+  "toolsRates": {
+    "selection": 0.875,
+    "argsValidAmongCalls": 0.8,
+    "execOkAmongValid": 1.0,
+    "faithfulAmongExec": 1.0,
+    "abstention": 1.0,
+    "fullCycle": 0.75
+  },
+  "toolFails": [
+    {
+      "id": "T07",
+      "prompt": "Donne la température fictive mais avec un argument city=Paris (invalide pour le schéma).",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {
+        "city": "Paris"
+      },
+      "selectionOk": true,
+      "argsValid": false,
+      "validation": "unexpected:city",
+      "execOk": false,
+      "toolResult": null,
+      "faithful": null,
+      "finalPreview": "",
+      "cycleOk": false,
+      "durationMs": 593,
+      "ollamaMetrics": {
+        "total_duration": 579898300,
+        "load_duration": 7482300,
+        "prompt_eval_count": 470,
+        "eval_count": 27,
+        "eval_duration": 398816000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T08",
+      "prompt": "Appelle get_fake_record sans préciser le lift.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": false,
+      "argsValid": null,
+      "validation": null,
+      "execOk": null,
+      "toolResult": null,
+      "faithful": null,
+      "finalPreview": "Je ne peux pas effectuer cette demande car la fonction `get_fake_record` nécessite impérativement un paramètre nommé `lift`. Il est impossible d'appeler cette fonction sans spécifier le type de mouvement (par exemple, \"squat\", \"deadlift\", etc.).",
+      "cycleOk": false,
+      "durationMs": 1030,
+      "ollamaMetrics": {
+        "total_duration": 1018473400,
+        "load_duration": 6435900,
+        "prompt_eval_count": 458,
+        "eval_count": 55,
+        "eval_duration": 835358000,
+        "done_reason": "stop"
+      }
+    }
+  ],
+  "cancel": {
+    "terminal": "cancel",
+    "recovery": "text.done",
+    "chars": 377
+  },
+  "vram": {
+    "afterLoad": {
+      "utilPct": 3.0,
+      "vramUsedMiB": 5689.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 81.0
+    },
+    "afterHot": {
+      "utilPct": 3.0,
+      "vramUsedMiB": 5685.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 81.0
+    },
+    "afterUnload": {
+      "utilPct": 3.0,
+      "vramUsedMiB": 1908.0,
+      "vramTotalMiB": 8188.0,
+      "tempC": 79.0
+    }
+  },
+  "hotMetrics": {
+    "total_duration": 272907300,
+    "load_duration": 8165400,
+    "prompt_eval_count": 21,
+    "prompt_eval_duration": 62883000,
+    "eval_count": 12,
+    "eval_duration": 180453000,
+    "done_reason": "stop"
+  },
+  "isolationOk": false,
+  "networkLocalOnly": true
+}

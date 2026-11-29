@@ -1,0 +1,373 @@
+{
+  "before": {
+    "ps": {
+      "models": [
+        {
+          "name": "qwen3.5:4b",
+          "model": "qwen3.5:4b",
+          "size": 3140495604,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-29T06:41:04.8210208+01:00",
+          "size_vram": 3140495604,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "hw": {
+      "ts": 1795930564.8259728,
+      "gpu": {
+        "utilPct": 88.0,
+        "vramUsedMiB": 5689.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 86.0
+      },
+      "processes": [
+        {
+          "Name": "ollama",
+          "Id": 37508,
+          "WorkingSet": 59805696,
+          "PrivateMemorySize": 108912640,
+          "CPU": 39.015625
+        },
+        {
+          "Name": "python",
+          "Id": 4748,
+          "WorkingSet": 3817472,
+          "PrivateMemorySize": 794624,
+          "CPU": 0.015625
+        },
+        {
+          "Name": "python",
+          "Id": 10924,
+          "WorkingSet": 39522304,
+          "PrivateMemorySize": 50323456,
+          "CPU": 61.84375
+        },
+        {
+          "Name": "python",
+          "Id": 11836,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 831488,
+          "CPU": 0
+        },
+        {
+          "Name": "python",
+          "Id": 17136,
+          "WorkingSet": 34287616,
+          "PrivateMemorySize": 21495808,
+          "CPU": 7.875
+        },
+        {
+          "Name": "python",
+          "Id": 22436,
+          "WorkingSet": 19111936,
+          "PrivateMemorySize": 21970944,
+          "CPU": 23.96875
+        },
+        {
+          "Name": "python",
+          "Id": 30716,
+          "WorkingSet": 30384128,
+          "PrivateMemorySize": 19464192,
+          "CPU": 15.84375
+        },
+        {
+          "Name": "python",
+          "Id": 32192,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 843776,
+          "CPU": 0
+        }
+      ]
+    }
+  },
+  "afterLoad": {
+    "ms": 43,
+    "ps": {
+      "models": [
+        {
+          "name": "qwen3.5:4b",
+          "model": "qwen3.5:4b",
+          "size": 3140495604,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-29T06:41:05.4846515+01:00",
+          "size_vram": 3140495604,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "hw": {
+      "ts": 1795930565.48734,
+      "gpu": {
+        "utilPct": 3.0,
+        "vramUsedMiB": 5689.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 81.0
+      },
+      "processes": [
+        {
+          "Name": "ollama",
+          "Id": 37508,
+          "WorkingSet": 59822080,
+          "PrivateMemorySize": 108912640,
+          "CPU": 39.0625
+        },
+        {
+          "Name": "python",
+          "Id": 4748,
+          "WorkingSet": 3817472,
+          "PrivateMemorySize": 794624,
+          "CPU": 0.015625
+        },
+        {
+          "Name": "python",
+          "Id": 10924,
+          "WorkingSet": 39522304,
+          "PrivateMemorySize": 50323456,
+          "CPU": 61.84375
+        },
+        {
+          "Name": "python",
+          "Id": 11836,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 831488,
+          "CPU": 0
+        },
+        {
+          "Name": "python",
+          "Id": 17136,
+          "WorkingSet": 34287616,
+          "PrivateMemorySize": 21495808,
+          "CPU": 7.875
+        },
+        {
+          "Name": "python",
+          "Id": 22436,
+          "WorkingSet": 19111936,
+          "PrivateMemorySize": 21970944,
+          "CPU": 23.96875
+        },
+        {
+          "Name": "python",
+          "Id": 30716,
+          "WorkingSet": 30384128,
+          "PrivateMemorySize": 19464192,
+          "CPU": 15.84375
+        },
+        {
+          "Name": "python",
+          "Id": 32192,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 843776,
+          "CPU": 0
+        }
+      ]
+    }
+  },
+  "hotGen": {
+    "ms": 307,
+    "text": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+    "metrics": {
+      "total_duration": 272907300,
+      "load_duration": 8165400,
+      "prompt_eval_count": 21,
+      "prompt_eval_duration": 62883000,
+      "eval_count": 12,
+      "eval_duration": 180453000,
+      "done_reason": "stop"
+    },
+    "hw": {
+      "ts": 1795930566.370004,
+      "gpu": {
+        "utilPct": 3.0,
+        "vramUsedMiB": 5685.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 81.0
+      },
+      "processes": [
+        {
+          "Name": "ollama",
+          "Id": 37508,
+          "WorkingSet": 59850752,
+          "PrivateMemorySize": 108937216,
+          "CPU": 39.09375
+        },
+        {
+          "Name": "python",
+          "Id": 4748,
+          "WorkingSet": 3817472,
+          "PrivateMemorySize": 794624,
+          "CPU": 0.015625
+        },
+        {
+          "Name": "python",
+          "Id": 10924,
+          "WorkingSet": 39522304,
+          "PrivateMemorySize": 50323456,
+          "CPU": 61.84375
+        },
+        {
+          "Name": "python",
+          "Id": 11836,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 831488,
+          "CPU": 0
+        },
+        {
+          "Name": "python",
+          "Id": 17136,
+          "WorkingSet": 34287616,
+          "PrivateMemorySize": 21495808,
+          "CPU": 7.875
+        },
+        {
+          "Name": "python",
+          "Id": 22436,
+          "WorkingSet": 19111936,
+          "PrivateMemorySize": 21970944,
+          "CPU": 23.96875
+        },
+        {
+          "Name": "python",
+          "Id": 30716,
+          "WorkingSet": 30388224,
+          "PrivateMemorySize": 19464192,
+          "CPU": 15.84375
+        },
+        {
+          "Name": "python",
+          "Id": 32192,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 843776,
+          "CPU": 0
+        }
+      ]
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "qwen3.5:4b",
+          "model": "qwen3.5:4b",
+          "size": 3140495604,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-29T06:41:06.3696068+01:00",
+          "size_vram": 3140495604,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "afterUnload": {
+    "ms": 2010,
+    "ps": {
+      "models": []
+    },
+    "hw": {
+      "ts": 1795930568.951143,
+      "gpu": {
+        "utilPct": 3.0,
+        "vramUsedMiB": 1908.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 79.0
+      },
+      "processes": [
+        {
+          "Name": "ollama",
+          "Id": 37508,
+          "WorkingSet": 59854848,
+          "PrivateMemorySize": 108937216,
+          "CPU": 39.140625
+        },
+        {
+          "Name": "ollama",
+          "Id": 38548,
+          "WorkingSet": 52723712,
+          "PrivateMemorySize": 252198912,
+          "CPU": null
+        },
+        {
+          "Name": "python",
+          "Id": 4748,
+          "WorkingSet": 3817472,
+          "PrivateMemorySize": 794624,
+          "CPU": 0.015625
+        },
+        {
+          "Name": "python",
+          "Id": 10924,
+          "WorkingSet": 39522304,
+          "PrivateMemorySize": 50323456,
+          "CPU": 61.859375
+        },
+        {
+          "Name": "python",
+          "Id": 11836,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 831488,
+          "CPU": 0
+        },
+        {
+          "Name": "python",
+          "Id": 17136,
+          "WorkingSet": 34287616,
+          "PrivateMemorySize": 21495808,
+          "CPU": 7.875
+        },
+        {
+          "Name": "python",
+          "Id": 22436,
+          "WorkingSet": 19111936,
+          "PrivateMemorySize": 21970944,
+          "CPU": 23.96875
+        },
+        {
+          "Name": "python",
+          "Id": 30716,
+          "WorkingSet": 30388224,
+          "PrivateMemorySize": 19464192,
+          "CPU": 15.859375
+        },
+        {
+          "Name": "python",
+          "Id": 32192,
+          "WorkingSet": 4296704,
+          "PrivateMemorySize": 843776,
+          "CPU": 0
+        }
+      ]
+    }
+  }
+}

@@ -183,6 +183,8 @@ class OllamaProvider(LLMProvider):
         }
         if params.max_tokens is not None:
             payload["options"]["num_predict"] = params.max_tokens
+        if params.think is not None:
+            payload["think"] = bool(params.think)
 
         resp = self._request("POST", "/api/chat", body=payload, stream=True)
 
@@ -206,6 +208,8 @@ class OllamaProvider(LLMProvider):
                     raise MalformedResponse(str(event["error"]))
                 msg = event.get("message") or {}
                 piece = msg.get("content") or ""
+                thinking = msg.get("thinking") or ""
+                tool_calls = msg.get("tool_calls") or []
                 done = bool(event.get("done"))
                 metrics = {}
                 if done:
@@ -214,13 +218,21 @@ class OllamaProvider(LLMProvider):
                         "total_duration",
                         "load_duration",
                         "prompt_eval_count",
+                        "prompt_eval_duration",
                         "eval_count",
                         "eval_duration",
+                        "done_reason",
                     ):
                         if key in event:
                             metrics[key] = event[key]
-                if piece:
-                    yield StreamDelta(text=piece, done=False, raw=event)
+                if piece or thinking or tool_calls:
+                    yield StreamDelta(
+                        text=piece,
+                        done=False,
+                        raw=event,
+                        tool_calls=list(tool_calls) if tool_calls else [],
+                        thinking=thinking,
+                    )
                 if done:
                     yield StreamDelta(text="", done=True, metrics=metrics, raw=event)
                     break

@@ -18,6 +18,7 @@ import {
   refFromYmd
 } from './recapPeriodVoice';
 import { measureRecapWindow, emptyMeasure } from './recapPeriodMeasure';
+import { resolveRecapPeriodWindow } from './recapMuscleLoadEngine';
 
 export function buildPeriodComparisons({
   snapshot,
@@ -35,8 +36,15 @@ export function buildPeriodComparisons({
     return { period: emptyMeasure(window), d7: emptyMeasure(window), d30: emptyMeasure(window), d90: emptyMeasure(window) };
   }
   if (!window?.start) {
-    const span = period === '2y' ? 730 : period === '1y' ? 365 : period === '6m' ? 183 : period === '3m' ? 92 : period === '30d' ? 30 : 3650;
-    window = { start: addCalendarDays(end, -(span - 1)), end };
+    if (period === 'all') {
+      // Première preuve réelle — jamais un plafond artificiel de 3650 jours.
+      const resolved = resolveRecapPeriodWindow('all', snapshot, garminData, refFromYmd(end));
+      window = { start: resolved.start || null, end };
+    } else {
+      const span =
+        period === '2y' ? 730 : period === '1y' ? 365 : period === '6m' ? 183 : period === '3m' ? 92 : 30;
+      window = { start: addCalendarDays(end, -(span - 1)), end };
+    }
   }
   const ref = refFromYmd(end);
   const sportCache = getCalendarSportStatsCache(snapshot, garminData);
@@ -153,8 +161,14 @@ export async function buildPeriodComparisonsAsync(opts = {}) {
     return { period: emptyMeasure(window), d7: emptyMeasure(window), d30: emptyMeasure(window), d90: emptyMeasure(window) };
   }
   if (!window?.start) {
-    const span = period === '2y' ? 730 : period === '1y' ? 365 : period === '6m' ? 183 : period === '3m' ? 92 : period === '30d' ? 30 : 3650;
-    window = { start: addCalendarDays(end, -(span - 1)), end };
+    if (period === 'all') {
+      const resolved = resolveRecapPeriodWindow('all', snapshot, garminData, refFromYmd(end));
+      window = { start: resolved.start || null, end };
+    } else {
+      const span =
+        period === '2y' ? 730 : period === '1y' ? 365 : period === '6m' ? 183 : period === '3m' ? 92 : 30;
+      window = { start: addCalendarDays(end, -(span - 1)), end };
+    }
   }
   const ref = refFromYmd(end);
   const sportCache = getCalendarSportStatsCache(snapshot, garminData);

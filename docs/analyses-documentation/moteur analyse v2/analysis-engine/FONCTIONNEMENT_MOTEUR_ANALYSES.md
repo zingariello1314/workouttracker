@@ -425,7 +425,7 @@ Rôle : formuler une **question** à partir de co-occurrences (ex. fréquence �
 
 - Jamais publier une hypothèse non vérifiée.  
 - Pas de LLM obligatoire / API payante.  
-- Premier parcours : `ahp-v1-organization-shift` (`p8AnalyticalHypothesisPlanner.js`).  
+- Premier parcours : `ahp-v1-organization-shift` (`p8AnalyticalHypothesisPlanner.js`) — **intégré** via `runAhpDiscoveryPass` dans `buildPeriodDiscoveryBundle` (registre `bundle.ahp`).  
 - **≠** clôture du recalcul P8 : c’est la suite exploratoire.
 
 ---

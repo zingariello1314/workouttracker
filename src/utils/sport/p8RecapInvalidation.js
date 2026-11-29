@@ -53,7 +53,9 @@ function spanDaysForPeriod(period) {
     case '2y':
       return 730;
     case 'all':
-      return 3650;
+      // Repère technique uniquement — « Toujours » n’utilise plus ce plafond
+      // comme borne d’exclusion (voir buildEightPeriodWindows).
+      return null;
     default:
       return 30;
   }
@@ -61,11 +63,25 @@ function spanDaysForPeriod(period) {
 
 /**
  * Fenêtres des 8 horizons + comparateurs (previous / habit) pour une date de fin.
+ * « all » = start null → toute observation connue jusqu’à end (spec §11.2).
  */
 export function buildEightPeriodWindows(endYmd) {
   const end = endYmd || new Date().toISOString().slice(0, 10);
   const out = {};
   for (const period of EIGHT_PERIODS) {
+    if (period === 'all') {
+      const current = { start: null, end, coversAllHistory: true };
+      out[period] = {
+        start: null,
+        end,
+        coversAllHistory: true,
+        previous: null,
+        habit: null,
+        baseline: null,
+        comparisons: []
+      };
+      continue;
+    }
     const span = spanDaysForPeriod(period);
     const start = DateHelper.addDays(end, -(span - 1));
     const current = { start, end };

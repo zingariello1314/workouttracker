@@ -23,6 +23,8 @@ class StreamDelta:
     error: str | None = None
     metrics: dict[str, Any] = field(default_factory=dict)
     raw: dict[str, Any] | None = None
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
+    thinking: str = ""
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,8 @@ class GenerationParams:
     num_ctx: int = 4096
     keep_alive: str = "5m"
     max_tokens: int | None = None
+    # Qwen3.5/Ollama : thinking optionnel (None = défaut serveur/modèle)
+    think: bool | None = None
 
 
 class LLMProvider(ABC):

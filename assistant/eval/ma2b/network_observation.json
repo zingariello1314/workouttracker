@@ -1,0 +1,178 @@
+{
+  "method": "Get-NetTCPConnection OwningProcess=ollama serve",
+  "samples": [
+    {
+      "ts": 1795930140.8412304,
+      "gpu": {
+        "utilPct": 9.0,
+        "vramUsedMiB": 6045.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 62.0
+      },
+      "processes": [
+        {
+          "Name": "ollama",
+          "Id": 37508,
+          "WorkingSet": 58454016,
+          "PrivateMemorySize": 107438080,
+          "CPU": 28.953125
+        },
+        {
+          "Name": "python",
+          "Id": 4748,
+          "WorkingSet": 3817472,
+          "PrivateMemorySize": 794624,
+          "CPU": 0.015625
+        },
+        {
+          "Name": "python",
+          "Id": 10924,
+          "WorkingSet": 39157760,
+          "PrivateMemorySize": 50290688,
+          "CPU": 60.59375
+        },
+        {
+          "Name": "python",
+          "Id": 11836,
+          "WorkingSet": 4231168,
+          "PrivateMemorySize": 856064,
+          "CPU": 0
+        },
+        {
+          "Name": "python",
+          "Id": 17136,
+          "WorkingSet": 33845248,
+          "PrivateMemorySize": 21413888,
+          "CPU": 0.65625
+        },
+        {
+          "Name": "python",
+          "Id": 22436,
+          "WorkingSet": 19116032,
+          "PrivateMemorySize": 21970944,
+          "CPU": 23.625
+        },
+        {
+          "Name": "python",
+          "Id": 30716,
+          "WorkingSet": 29773824,
+          "PrivateMemorySize": 19218432,
+          "CPU": 0.25
+        },
+        {
+          "Name": "python",
+          "Id": 32192,
+          "WorkingSet": 4202496,
+          "PrivateMemorySize": 815104,
+          "CPU": 0
+        }
+      ],
+      "tcp": [
+        {
+          "LocalAddress": "0.0.0.0",
+          "LocalPort": 57994,
+          "RemoteAddress": "0.0.0.0",
+          "RemotePort": 0,
+          "State": 100
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57994,
+          "RemoteAddress": "127.0.0.1",
+          "RemotePort": 63696,
+          "State": 5
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 11434,
+          "RemoteAddress": "0.0.0.0",
+          "RemotePort": 0,
+          "State": 2
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 11434,
+          "RemoteAddress": "127.0.0.1",
+          "RemotePort": 57990,
+          "State": 5
+        }
+      ]
+    },
+    {
+      "ts": 1795930143.37741,
+      "gpu": {
+        "utilPct": 91.0,
+        "vramUsedMiB": 6043.0,
+        "vramTotalMiB": 8188.0,
+        "tempC": 76.0
+      },
+      "processes": [
+        {
+          "Name": "ollama",
+          "Id": 37508,
+          "WorkingSet": 58454016,
+          "PrivateMemorySize": 107438080,
+          "CPU": 29
+        },
+        {
+          "Name": "python",
+          "Id": 4748,
+          "WorkingSet": 3817472,
+          "PrivateMemorySize": 794624,
+          "CPU": 0.015625
+        },
+        {
+          "Name": "python",
+          "Id": 10924,
+          "WorkingSet": 39157760,
+          "PrivateMemorySize": 50290688,
+          "CPU": 60.609375
+        },
+        {
+          "Name": "python",
+          "Id": 11836,
+          "WorkingSet": 4231168,
+          "PrivateMemorySize": 856064,
+          "CPU": 0
+        },
+        {
+          "Name": "python",
+          "Id": 17136,
+          "WorkingSet": 33849344,
+          "PrivateMemorySize": 21413888,
+          "CPU": 0.703125
+        },
+        {
+          "Name": "python",
+          "Id": 22436,
+          "WorkingSet": 19116032,
+          "PrivateMemorySize": 21970944,
+          "CPU": 23.625
+        },
+        {
+          "Name": "python",
+          "Id": 30716,
+          "WorkingSet": 29782016,
+          "PrivateMemorySize": 19218432,
+          "CPU": 0.359375
+        },
+        {
+          "Name": "python",
+          "Id": 32192,
+          "WorkingSet": 4202496,
+          "PrivateMemorySize": 815104,
+          "CPU": 0
+        }
+      ],
+      "tcp": {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 11434,
+        "RemoteAddress": "0.0.0.0",
+        "RemotePort": 0,
+        "State": 2
+      }
+    }
+  ],
+  "nonLoopbackDuringInference": [],
+  "localOnlyObserved": true
+}

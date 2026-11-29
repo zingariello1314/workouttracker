@@ -158,6 +158,7 @@ class ConversationEngine:
             top_p=self.ai.top_p,
             num_ctx=self.ai.num_ctx,
             keep_alive=self.ai.keep_alive,
+            think=getattr(self.ai, "think", False),
         )
         messages = build_messages(
             conv,

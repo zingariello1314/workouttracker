@@ -27,6 +27,7 @@ class AIConfig:
     max_history_chars: int
     generation_timeout_seconds: float
     allow_model_pull: bool  # toujours False en MA2
+    think: bool | None  # None = défaut modèle ; False recommandé pour chat courant Qwen3.5
 
     def to_dict(self) -> dict:
         return {
@@ -43,6 +44,7 @@ class AIConfig:
             "maxHistoryChars": self.max_history_chars,
             "generationTimeoutSeconds": self.generation_timeout_seconds,
             "allowModelPull": self.allow_model_pull,
+            "think": self.think,
         }
 
 
@@ -61,6 +63,7 @@ def default_ai_config() -> AIConfig:
         max_history_chars=12_000,
         generation_timeout_seconds=120.0,
         allow_model_pull=False,
+        think=False,
     )
 
 
@@ -96,6 +99,11 @@ def parse_ai_config(data: object) -> AIConfig:
     if allow_pull:
         raise AIConfigError("allowModelPull doit rester false en MA2")
     prompt_id = str(data.get("systemPromptId", base.system_prompt_id))
+    think_raw = data.get("think", base.think)
+    if think_raw is None:
+        think: bool | None = None
+    else:
+        think = bool(think_raw)
     return AIConfig(
         schema_version=int(data.get("schemaVersion", SCHEMA_VERSION)),
         provider=provider,
@@ -110,6 +118,7 @@ def parse_ai_config(data: object) -> AIConfig:
         max_history_chars=max_chars,
         generation_timeout_seconds=timeout,
         allow_model_pull=False,
+        think=think,
     )
 
 

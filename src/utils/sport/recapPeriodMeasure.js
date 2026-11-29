@@ -366,7 +366,12 @@ export function measureRecapWindow({
 
   return {
     window,
-    spanDays: inclusiveCalendarSpanDays(window.start, window.end),
+    spanDays:
+      window?.start && window?.end
+        ? inclusiveCalendarSpanDays(window.start, window.end)
+        : window?.end && !window?.start
+          ? null
+          : 0,
     totalReps,
     strengthReps,
     trainingDays,

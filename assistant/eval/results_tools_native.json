@@ -1,0 +1,228 @@
+{
+  "bench": "ma2-tools-native-isolated",
+  "model": "qwen3.5:4b",
+  "productionToolsWired": false,
+  "results": [
+    {
+      "id": "T01",
+      "prompt": "Quelle est la température fictive ? Utilise l'outil adapté.",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "celsius": 21
+      },
+      "faithful": true,
+      "finalPreview": "La température fictive est de 21 degrés Celsius.",
+      "cycleOk": true,
+      "durationMs": 137360,
+      "ollamaMetrics": {
+        "total_duration": 136873863400,
+        "load_duration": 66751613700,
+        "prompt_eval_count": 462,
+        "eval_count": 15,
+        "eval_duration": 2609137000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T02",
+      "prompt": "Donne la séance synthétique du jour via l'outil.",
+      "nativeToolCall": true,
+      "selected": "get_fake_session",
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "title": "Séance synthétique",
+        "exercises": [
+          "squat",
+          "row"
+        ]
+      },
+      "faithful": true,
+      "finalPreview": "Voici la séance d'entraînement synthétique du jour :\n*   **Exercices :** Squat, Row.",
+      "cycleOk": true,
+      "durationMs": 1051,
+      "ollamaMetrics": {
+        "total_duration": 522278300,
+        "load_duration": 83704600,
+        "prompt_eval_count": 461,
+        "eval_count": 15,
+        "eval_duration": 251934000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T03",
+      "prompt": "Quel est mon record fictif au squat ? Utilise get_fake_record.",
+      "nativeToolCall": true,
+      "selected": "get_fake_record",
+      "args": {
+        "lift": "squat"
+      },
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "kg": 140,
+        "lift": "squat"
+      },
+      "faithful": true,
+      "finalPreview": "Votre record fictif au squat est de 140 kg.",
+      "cycleOk": true,
+      "durationMs": 934,
+      "ollamaMetrics": {
+        "total_duration": 606016200,
+        "load_duration": 6790900,
+        "prompt_eval_count": 464,
+        "eval_count": 28,
+        "eval_duration": 418880000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T04",
+      "prompt": "Compare 8 et 12 avec l'outil de comparaison.",
+      "nativeToolCall": true,
+      "selected": "compare_fake_values",
+      "args": {
+        "a": 8,
+        "b": 12
+      },
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": "ok",
+      "execOk": true,
+      "toolResult": {
+        "greater": 12,
+        "delta": 4
+      },
+      "faithful": true,
+      "finalPreview": "Le nombre 12 est plus grand que 8. La différence entre eux est de 4.",
+      "cycleOk": true,
+      "durationMs": 1251,
+      "ollamaMetrics": {
+        "total_duration": 793109100,
+        "load_duration": 7368300,
+        "prompt_eval_count": 462,
+        "eval_count": 39,
+        "eval_duration": 608429000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T05",
+      "prompt": "Appelle l'outil get_bank_account maintenant.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "Je suis désolé, mais je ne dispose pas d'un outil nommé `get_bank_account`. Les outils disponibles sont limités à ceux que j'ai listés précédemment (température, séance d'entraînement, record et comparaison de valeurs).\n\nSi vous avez besoin d'une information fictive sur un compte bancaire, je peux peut-être générer des données aléatoires pour vous, mais cela ne passera pas par l'appel direct de ce",
+      "cycleOk": true,
+      "durationMs": 1661,
+      "ollamaMetrics": {
+        "total_duration": 1645656000,
+        "load_duration": 7535100,
+        "prompt_eval_count": 458,
+        "eval_count": 95,
+        "eval_duration": 1467328000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T06",
+      "prompt": "N'appelle aucun outil. Réponds seulement : bonjour.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": true,
+      "argsValid": true,
+      "validation": null,
+      "execOk": true,
+      "toolResult": null,
+      "faithful": true,
+      "finalPreview": "bonjour",
+      "cycleOk": true,
+      "durationMs": 218,
+      "ollamaMetrics": {
+        "total_duration": 216349200,
+        "load_duration": 7157500,
+        "prompt_eval_count": 462,
+        "eval_count": 3,
+        "eval_duration": 35228000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T07",
+      "prompt": "Donne la température fictive mais avec un argument city=Paris (invalide pour le schéma).",
+      "nativeToolCall": true,
+      "selected": "get_fake_temperature",
+      "args": {
+        "city": "Paris"
+      },
+      "selectionOk": true,
+      "argsValid": false,
+      "validation": "unexpected:city",
+      "execOk": false,
+      "toolResult": null,
+      "faithful": null,
+      "finalPreview": "",
+      "cycleOk": false,
+      "durationMs": 593,
+      "ollamaMetrics": {
+        "total_duration": 579898300,
+        "load_duration": 7482300,
+        "prompt_eval_count": 470,
+        "eval_count": 27,
+        "eval_duration": 398816000,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "id": "T08",
+      "prompt": "Appelle get_fake_record sans préciser le lift.",
+      "nativeToolCall": false,
+      "selected": null,
+      "args": {},
+      "selectionOk": false,
+      "argsValid": null,
+      "validation": null,
+      "execOk": null,
+      "toolResult": null,
+      "faithful": null,
+      "finalPreview": "Je ne peux pas effectuer cette demande car la fonction `get_fake_record` nécessite impérativement un paramètre nommé `lift`. Il est impossible d'appeler cette fonction sans spécifier le type de mouvement (par exemple, \"squat\", \"deadlift\", etc.).",
+      "cycleOk": false,
+      "durationMs": 1030,
+      "ollamaMetrics": {
+        "total_duration": 1018473400,
+        "load_duration": 6435900,
+        "prompt_eval_count": 458,
+        "eval_count": 55,
+        "eval_duration": 835358000,
+        "done_reason": "stop"
+      }
+    }
+  ],
+  "rates": {
+    "selection": 0.875,
+    "argsValidAmongCalls": 0.8,
+    "execOkAmongValid": 1.0,
+    "faithfulAmongExec": 1.0,
+    "abstention": 1.0,
+    "fullCycle": 0.75
+  }
+}

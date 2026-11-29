@@ -1,0 +1,76 @@
+{
+  "steps": [],
+  "cancelResponse": {
+    "protocol": "momentum.assistant.v1",
+    "protocolVersion": 1,
+    "compatible": [
+      1
+    ],
+    "requestId": "f1641f14f2494ea6acc51c98729121e4",
+    "sessionId": null,
+    "conversationId": "180c48ba58874ffdb018f052e17ae693",
+    "type": "cancel",
+    "timestamp": "2026-11-29T05:36:04.626871+00:00",
+    "ok": true,
+    "result": {
+      "cancelled": true,
+      "requestId": "87ae4e26923043e688945c0cd898045e"
+    },
+    "error": null
+  },
+  "charsBeforeCancelJoin": 377,
+  "terminalAfterCancel": "cancel",
+  "ollamaPsBeforeCancel": {
+    "models": [
+      {
+        "name": "qwen3.5:4b",
+        "model": "qwen3.5:4b",
+        "size": 3140495604,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "4.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-29T06:41:03.0813888+01:00",
+        "size_vram": 3140495604,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "ollamaPsAfterJoin": {
+    "models": [
+      {
+        "name": "qwen3.5:4b",
+        "model": "qwen3.5:4b",
+        "size": 3140495604,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "4.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-29T06:41:04.6351124+01:00",
+        "size_vram": 3140495604,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "serviceReadyAfter": "text.done",
+  "recoveryMs": 184,
+  "recoveryText": "OK",
+  "cancelJoinWaitMs": 195,
+  "note": "Arrêt Ollama runner non garanti si le processus continue après cancel HTTP client/service."
+}

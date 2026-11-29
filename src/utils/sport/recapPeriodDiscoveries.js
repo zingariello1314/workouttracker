@@ -72,6 +72,7 @@ import { detectDiscoveries } from './recapPeriodDetectDiscoveries';
 import { composeStructuralProgramDiscoveries } from './structuralProgramDiscoveries';
 import { assessHistoricalPlans } from './plannedVsPerformedAssessment';
 import { parisTodayYmd } from './recapTemporalContracts';
+import { runAhpDiscoveryPass } from './p8AnalyticalHypothesisPlanner';
 import {
   accessibleDiscoveryCatalog,
   selectPeriodDiscoveriesWithTrace,
@@ -378,8 +379,35 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       metrics: card.metrics
     })
   );
+  const detectedRaw = measure('detectDiscoveries', () => detectDiscoveries(comparisons, extras));
+  // AnalyticalHypothesisPlanner — après détecteurs classiques, avant admission P6.
+  // Propose des questions vérifiées ; rejette redondance / faits insuffisants / indétermination.
+  const ahpPass = measure('ahpOrganizationShift', () =>
+    runAhpDiscoveryPass({
+      comparisons,
+      discoveries: detectedRaw,
+      programChanged: Boolean(opts.programChanged),
+      concurrentInterpretations: Boolean(opts.ahpConcurrentInterpretations),
+      voiceNature: comparisons.voice?.key === 'week' ? 'now' : 'trend'
+    })
+  );
+  const ahpRaw = (ahpPass.discoveries || []).map((card) =>
+    discovery({
+      kind: card.kind,
+      nature: card.nature,
+      family: card.family,
+      title: card.title,
+      body: card.body,
+      evidence: card.evidence,
+      weights: card.weights,
+      metrics: card.metrics,
+      phenomenonId: card.phenomenonId,
+      lineage: card.lineage
+    })
+  );
   const rawAll = [
-    ...measure('detectDiscoveries', () => detectDiscoveries(comparisons, extras)),
+    ...detectedRaw,
+    ...ahpRaw,
     ...structuralRaw,
     ...measure('rewriteSleep', () => rewriteSleepDiscoveries(sleepRaw, allNights)),
     ...measure('threads', () =>
@@ -841,6 +869,15 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       discoveryRelations: p7Pack?.discoveryRelations || null
     },
     structuralGraph: structuralPack?.graph || null,
+    /** AnalyticalHypothesisPlanner — registre d’investigation (même si 0 carte publiée). */
+    ahp: {
+      schema: ahpPass?.schema || null,
+      pathId: ahpPass?.pathId || null,
+      status: ahpPass?.status || null,
+      meta: ahpPass?.meta || null,
+      investigations: ahpPass?.investigations || [],
+      candidateCount: (ahpPass?.discoveries || []).length
+    },
     packRole: 'pipeline',
     /** E0 : limites méthodologiques (ex. plan sans snapshot) — contexte, pas cartes principales. */
     reliabilityNotes: traced.reliabilityNotes || [],
