@@ -1,0 +1,124 @@
+{
+  "schema": "momentum.m3AhpPipelineTrace.v1",
+  "window": {
+    "start": "2026-06-10",
+    "end": "2026-12-09"
+  },
+  "factsMeta": {
+    "ran": true,
+    "strengthDays": 5,
+    "resistanceRiseCount": 2,
+    "formatFactsSource": null
+  },
+  "verified": {
+    "decision": "accepted",
+    "reason": "relation_verifiee_sur_faits",
+    "publishable": true,
+    "editorialDecision": "new_admissible",
+    "analyticalVerdict": "supported",
+    "title": "Curl marteau : charge en hausse à format comparable",
+    "kind": "ahp_resistance_same_format",
+    "phenomenonId": null,
+    "progressionDimension": "load",
+    "loadBefore": 7,
+    "loadAfter": 8
+  },
+  "pipeline": {
+    "allCount": 24,
+    "selectedCount": 11,
+    "droppedCount": 16,
+    "accessibleCount": 23,
+    "ahpInAll": [
+      {
+        "id": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "kind": "ahp_resistance_same_format",
+        "title": "Curl marteau : charge en hausse à format comparable",
+        "disposition": null,
+        "collapsedInto": null,
+        "phenomenonId": "ahp:ahp-v1-resistance-same-format:ahp_resistance_same_format",
+        "claimId": null,
+        "progressionDimension": "load",
+        "loadBefore": 7,
+        "loadAfter": 8,
+        "selectionReason": null
+      }
+    ],
+    "ahpInSelected": [],
+    "ahpInDropped": [
+      {
+        "reason": "phenomenon_collapse",
+        "id": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "kind": "ahp_resistance_same_format",
+        "title": "Curl marteau : charge en hausse à format comparable",
+        "disposition": null,
+        "collapsedInto": null,
+        "phenomenonId": "ex:204|other|none",
+        "claimId": null,
+        "progressionDimension": "load",
+        "loadBefore": 7,
+        "loadAfter": 8,
+        "selectionReason": null
+      }
+    ],
+    "ahpAccessible": [
+      {
+        "id": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "kind": "ahp_resistance_same_format",
+        "title": "Curl marteau: charge en hausse à format comparable",
+        "disposition": "demoted_priority",
+        "collapsedInto": null,
+        "phenomenonId": "ex:204|ahp_resistance_same_format|text:curl marteau : charge en hausse à format comparable|sur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (23 juillet 2026 → 28 juillet 2026). le total de ",
+        "claimId": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "progressionDimension": "load",
+        "loadBefore": 7,
+        "loadAfter": 8,
+        "selectionReason": null
+      }
+    ],
+    "dispositions": [
+      {
+        "id": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "detectorKind": "ahp_resistance_same_format",
+        "phenomenonId": "ex:204|ahp_resistance_same_format|text:curl marteau : charge en hausse à format comparable|sur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (23 juillet 2026 → 28 juillet 2026). le total de ",
+        "occurrenceId": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "title": "Curl marteau: charge en hausse à format comparable",
+        "kind": "ahp_resistance_same_format",
+        "subjectKey": "ex:204",
+        "disposition": "published",
+        "reason": "demoted_priority",
+        "collapsedInto": null,
+        "equivalence": null,
+        "fusionLineage": null,
+        "lineage": null
+      }
+    ],
+    "priorityTitles": [
+      "Curl marteau revient après 92 jours",
+      "Les biceps portent une part nette de ces six mois",
+      "Curl marteau: volume par séance stable",
+      "La structure de la période se lit dans les ratios, pas seulement dans le total",
+      "Reprise et niveau habituel le même jour",
+      "La structure du travail de la période se lit dans les parts classifiables",
+      "Une interruption de 91 jours entre deux séances de renforcement",
+      "Curl marteau: plus grosse part du volume",
+      "Le mardi concentre plus souvent les séances de renforcement",
+      "Les deux moitiés de ces six mois n'ont pas le même volume",
+      "Le 18 août 2026, tu as dépassé 100 répétitions cumulées"
+    ],
+    "reserveTitles": [
+      "Limites du compte musculaire sur cette fenêtre",
+      "Mardi: davantage de répétitions",
+      "Jours habituellement actifs",
+      "Ces derniers mois: le volume repose sur peu de journées",
+      "Curl marteau: la charge monte sans changer le format",
+      "Historique de révisions de programme indisponible",
+      "Curl marteau: le plus souvent présent",
+      "Les biceps portent 37,2 % du volume de ces derniers mois",
+      "Aucune course n’est enregistrée cette période",
+      "Suivi de plan: preuve historique indisponible",
+      "Curl marteau: charge en hausse à format comparable",
+      "Curl marteau: la charge change à volume tenu"
+    ]
+  },
+  "verdict": "AHP accessible dans catalogue (priorité ou réserve)"
+}

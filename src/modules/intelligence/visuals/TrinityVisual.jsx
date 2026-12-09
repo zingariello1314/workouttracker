@@ -7,7 +7,6 @@ import SpectreMesh from './spectre/SpectreMesh.jsx';
 import ConstellationMesh from './constellation/ConstellationMesh.jsx';
 import { mergeFluxParams } from './flux/presets.js';
 import { resolveQuality } from './quality.js';
-import { describePointPolicy } from './points/softPointMaterial.js';
 
 function DemandOrbit() {
   const invalidate = useThree((s) => s.invalidate);
@@ -19,8 +18,6 @@ function DemandOrbit() {
       rotateSpeed={0.55}
       minDistance={2.0}
       maxDistance={5.5}
-      enableDamping
-      dampingFactor={0.08}
       onChange={() => invalidate()}
       onEnd={() => invalidate()}
     />
@@ -43,9 +40,10 @@ function SceneContent({
   connections,
   density,
   brightness,
-  layer,
-  particleScale,
+  showFilaments,
   showParticles,
+  particlePixelSize,
+  renderMode,
 }) {
   if (representation === 'spectre') {
     return (
@@ -53,7 +51,7 @@ function SceneContent({
         density={density}
         brightness={brightness}
         quality={quality}
-        particleScale={particleScale}
+        particlePixelSize={particlePixelSize}
       />
     );
   }
@@ -68,17 +66,18 @@ function SceneContent({
   }
   return (
     <FluxMesh
-      params={params}
+      params={{ ...params, particlePixelSize }}
       quality={quality}
-      layer={layer}
-      particleScale={particleScale}
+      showFilaments={showFilaments}
       showParticles={showParticles}
+      particlePixelSize={particlePixelSize}
+      renderMode={renderMode}
     />
   );
 }
 
 /**
- * Représentation Trinity — frameloop demand partout (Lab inclus).
+ * Représentation Trinity — frameloop demand partout (y compris Lab interactif).
  */
 export default function TrinityVisual({
   representation = 'flux',
@@ -88,6 +87,9 @@ export default function TrinityVisual({
   interactive = false,
   className = '',
   'aria-label': ariaLabel = 'Représentation Trinity',
+  debugLayer = null,
+  /** true uniquement dans le Laboratoire — évite fuite isolation → Accueil / Workspace */
+  applyLabDiagnostics = false,
 }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -96,17 +98,22 @@ export default function TrinityVisual({
   const quality = uiPrefs.fluxQuality || params.quality || 'balanced';
   const q = resolveQuality(quality);
   const density = uiPrefs.labDensity ?? params.density ?? 0.75;
-  const brightness = uiPrefs.labBrightness ?? params.brightness ?? 0.92;
+  const brightness = Math.min(0.95, uiPrefs.labBrightness ?? params.brightness ?? 0.88);
   const connections = uiPrefs.labConnections ?? 0.55;
-  const layer = uiPrefs.fluxLayer || 'full';
-  const showParticles = uiPrefs.fluxShowParticles !== false;
-  const particleScale = uiPrefs.fluxParticleScale ?? 1;
+  const particlePixelSize = uiPrefs.particlePixelSize ?? q.pointSizePx ?? 2;
+  const renderMode = uiPrefs.fluxRenderMode || 'lines';
+
+  // Isolation couches = outil Lab temporaire ; Accueil/Workspace restent en composition normale
+  const layer =
+    debugLayer ||
+    (applyLabDiagnostics ? uiPrefs.fluxDebugLayer || 'full' : 'full');
+  const showFilaments = layer === 'full' || layer === 'filaments' || layer === 'filaments+particles';
+  const showParticles =
+    (layer === 'full' || layer === 'particles' || layer === 'filaments+particles') &&
+    uiPrefs.showParticles !== false;
 
   useEffect(() => {
     setReady(webglAvailable());
-    if (typeof window !== 'undefined') {
-      window.__MI_POINT_POLICY__ = describePointPolicy();
-    }
   }, []);
 
   if (!ready || failed) {
@@ -149,18 +156,20 @@ export default function TrinityVisual({
   }
 
   const dprCap = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, q.dpr);
+  const styleW = typeof width === 'number' ? `${width}px` : width;
+  const styleH = typeof height === 'number' ? `${height}px` : height;
 
   return (
     <div
       className={`mi-trinity-visual ${className}`}
-      style={{ width, height }}
+      style={{ width: styleW, height: styleH }}
       role="img"
       aria-label={ariaLabel}
       data-rep={representation}
       data-layer={layer}
     >
       <Canvas
-        key={`trinity-${representation}-${layer}-${showParticles}`}
+        key={`trinity-${representation}`}
         frameloop="demand"
         dpr={dprCap}
         gl={{
@@ -171,7 +180,7 @@ export default function TrinityVisual({
         }}
         camera={{ position: [0.4, 0.22, 2.75], fov: 34, near: 0.1, far: 40 }}
         onCreated={({ gl, invalidate }) => {
-          gl.setClearColor(0x0a0910, 1);
+          gl.setClearColor(0x0c0b12, 1);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 0.95;
           gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -187,7 +196,7 @@ export default function TrinityVisual({
         }}
       >
         <ambientLight intensity={0.28} />
-        <directionalLight position={[2.8, 2.0, 2.2]} intensity={0.48} color="#F4F0FA" />
+        <directionalLight position={[2.8, 2.0, 2.2]} intensity={0.7} color="#F4F0FA" />
         <directionalLight position={[-2.2, -0.8, -1.6]} intensity={0.22} color="#9678FF" />
         <pointLight position={[0.5, 0.7, 1.3]} intensity={0.28} color="#FFAB61" distance={7} />
         <Suspense fallback={null}>
@@ -198,9 +207,10 @@ export default function TrinityVisual({
             connections={connections}
             density={density}
             brightness={brightness}
-            layer={layer}
-            particleScale={particleScale}
-            showParticles={showParticles}
+            showFilaments={showFilaments}
+            showParticles={showParticles && layer !== 'filaments'}
+            particlePixelSize={particlePixelSize}
+            renderMode={renderMode}
           />
         </Suspense>
         {interactive ? <DemandOrbit /> : null}

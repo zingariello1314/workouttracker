@@ -139,18 +139,40 @@ function continuityFrom(narrowLabel, narrow, wideLabel, wide) {
   };
 }
 
+function normMoveName(name) {
+  return String(name || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/\s+/g, ' ');
+}
+
 function repertoireFrom(period, previous) {
   const now = new Map((period?.exercises || []).map((e) => [String(e.id), e]));
   const before = new Map((previous?.exercises || []).map((e) => [String(e.id), e]));
+  // Même geste sous un autre storageId = encore présent dans la fenêtre (pas une sortie).
+  const nowNames = new Set(
+    [...now.values()].map((ex) => normMoveName(ex.name)).filter(Boolean)
+  );
   let entered = null;
   now.forEach((ex) => {
     if (before.has(String(ex.id))) return;
-    if (!entered || ex.reps > entered.reps) entered = { name: ex.name, reps: ex.reps };
+    if (!entered || ex.reps > entered.reps) entered = { name: ex.name, reps: ex.reps, id: String(ex.id) };
   });
   let exited = null;
   before.forEach((ex) => {
     if (now.has(String(ex.id))) return;
-    if (!exited || ex.reps > exited.reps) exited = { name: ex.name, reps: ex.reps };
+    const nm = normMoveName(ex.name);
+    if (nm && nowNames.has(nm)) return;
+    if (!exited || ex.reps > exited.reps) {
+      exited = {
+        name: ex.name,
+        reps: ex.reps,
+        id: String(ex.id),
+        assertionScope: 'occurrence_or_name'
+      };
+    }
   });
   if (!entered && !exited) return null;
   return { entered, exited };

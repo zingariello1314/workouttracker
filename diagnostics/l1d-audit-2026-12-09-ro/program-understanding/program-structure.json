@@ -1,0 +1,825 @@
+{
+  "schema": "momentum.programSessionGraph.v1",
+  "available": true,
+  "source": "active_program_schedule",
+  "note": "Structure programmée — distincte de la pratique reconstruite. Muscles = banque, pas intitulés libres.",
+  "templateCount": 6,
+  "templates": [
+    {
+      "dayKey": "lundi",
+      "name": "Street Workout + Endurance fondamentale",
+      "focus": "dos / core / contrôle/ cardio",
+      "exerciseCount": 11,
+      "strengthExerciseCount": 10,
+      "plannedReps": 384,
+      "plannedSets": 32,
+      "exerciseKeys": [
+        "name:tractions pronation",
+        "name:tractions supination",
+        "name:hyperextension",
+        "name:tractions australiennes prise large pronation",
+        "name:tractions australiennes prise serree supination",
+        "name:dips",
+        "name:pompes declinees",
+        "name:pompes inclinees",
+        "name:releves de genoux a la barre",
+        "name:releves de genoux aux paralleles"
+      ],
+      "cardioKeys": [
+        "cardio:course endurance fondamentale"
+      ],
+      "muscleKeys": [
+        "back",
+        "biceps",
+        "chest",
+        "core",
+        "shoulders",
+        "triceps",
+        "quads",
+        "glutes",
+        "hamstrings"
+      ],
+      "muscleProfile": {
+        "muscleKeys": [
+          "back",
+          "biceps",
+          "chest",
+          "core",
+          "shoulders",
+          "triceps",
+          "quads",
+          "glutes",
+          "hamstrings"
+        ],
+        "dominant": [
+          "back",
+          "biceps",
+          "chest"
+        ],
+        "dominantLabels": [
+          "dos",
+          "biceps",
+          "pectoraux"
+        ],
+        "unknownExerciseCount": 0,
+        "modalities": {
+          "strength_reps": 10,
+          "isometric": 0,
+          "cardio": 1,
+          "complementary": 0
+        }
+      },
+      "modalities": {
+        "strength_reps": 10,
+        "isometric": 0,
+        "cardio": 1,
+        "complementary": 0
+      }
+    },
+    {
+      "dayKey": "mardi",
+      "name": "Biceps / Pectoraux / Jambes",
+      "focus": "Biceps / Pectoraux / Haut du torse / Jambes",
+      "exerciseCount": 9,
+      "strengthExerciseCount": 9,
+      "plannedReps": 436,
+      "plannedSets": 34,
+      "exerciseKeys": [
+        "name:developpe couche incline aux halteres",
+        "name:pompes declinees",
+        "name:curl assis dos cale",
+        "name:curl marteau",
+        "name:curl zottman",
+        "name:curl concentration",
+        "name:mollets debout",
+        "name:wall sit",
+        "name:squat halteres"
+      ],
+      "cardioKeys": [],
+      "muscleKeys": [
+        "biceps",
+        "chest",
+        "calves",
+        "quads",
+        "forearms",
+        "triceps",
+        "shoulders",
+        "glutes"
+      ],
+      "muscleProfile": {
+        "muscleKeys": [
+          "biceps",
+          "chest",
+          "calves",
+          "quads",
+          "forearms",
+          "triceps",
+          "shoulders",
+          "glutes"
+        ],
+        "dominant": [
+          "biceps",
+          "chest",
+          "calves"
+        ],
+        "dominantLabels": [
+          "biceps",
+          "pectoraux",
+          "mollets"
+        ],
+        "unknownExerciseCount": 0,
+        "modalities": {
+          "strength_reps": 8,
+          "isometric": 1,
+          "cardio": 0,
+          "complementary": 0
+        }
+      },
+      "modalities": {
+        "strength_reps": 8,
+        "isometric": 1,
+        "cardio": 0,
+        "complementary": 0
+      }
+    },
+    {
+      "dayKey": "mercredi",
+      "name": "Pectoraux / Triceps / Épaules",
+      "focus": "Pectoraux / Triceps / Épaules",
+      "exerciseCount": 9,
+      "strengthExerciseCount": 9,
+      "plannedReps": 424,
+      "plannedSets": 35,
+      "exerciseKeys": [
+        "name:pompes pseudo planche",
+        "name:developpe arnold",
+        "name:elevations laterales",
+        "name:bent arm lateral dumbbell raise",
+        "name:face pull",
+        "name:extension triceps debout avec haltere",
+        "name:kickbacks triceps",
+        "name:single arm dumbbell lying triceps extension",
+        "name:side lying single arm dumbbell triceps extension"
+      ],
+      "cardioKeys": [],
+      "muscleKeys": [
+        "shoulders",
+        "triceps",
+        "back",
+        "chest",
+        "core"
+      ],
+      "muscleProfile": {
+        "muscleKeys": [
+          "shoulders",
+          "triceps",
+          "back",
+          "chest",
+          "core"
+        ],
+        "dominant": [
+          "shoulders",
+          "triceps",
+          "back"
+        ],
+        "dominantLabels": [
+          "épaules",
+          "triceps",
+          "dos"
+        ],
+        "unknownExerciseCount": 0,
+        "modalities": {
+          "strength_reps": 8,
+          "isometric": 1,
+          "cardio": 0,
+          "complementary": 0
+        }
+      },
+      "modalities": {
+        "strength_reps": 8,
+        "isometric": 1,
+        "cardio": 0,
+        "complementary": 0
+      }
+    },
+    {
+      "dayKey": "vendredi",
+      "name": "Street Workout + Cardio",
+      "focus": "dos / core / contrôle/ cardio",
+      "exerciseCount": 10,
+      "strengthExerciseCount": 9,
+      "plannedReps": 359,
+      "plannedSets": 32,
+      "exerciseKeys": [
+        "name:tractions pronation",
+        "name:tractions supination",
+        "name:hyperextension",
+        "name:tractions australiennes prise pronation",
+        "name:tractions australiennes prise serree supination",
+        "name:dips",
+        "name:pompes declinees",
+        "name:releves de genoux a la barre",
+        "name:releves de genoux aux paralleles"
+      ],
+      "cardioKeys": [
+        "cardio:course endurance fondamentale"
+      ],
+      "muscleKeys": [
+        "back",
+        "biceps",
+        "core",
+        "chest",
+        "quads",
+        "shoulders",
+        "triceps",
+        "glutes",
+        "hamstrings"
+      ],
+      "muscleProfile": {
+        "muscleKeys": [
+          "back",
+          "biceps",
+          "core",
+          "chest",
+          "quads",
+          "shoulders",
+          "triceps",
+          "glutes",
+          "hamstrings"
+        ],
+        "dominant": [
+          "back",
+          "biceps",
+          "core"
+        ],
+        "dominantLabels": [
+          "dos",
+          "biceps",
+          "tronc"
+        ],
+        "unknownExerciseCount": 0,
+        "modalities": {
+          "strength_reps": 9,
+          "isometric": 0,
+          "cardio": 1,
+          "complementary": 0
+        }
+      },
+      "modalities": {
+        "strength_reps": 9,
+        "isometric": 0,
+        "cardio": 1,
+        "complementary": 0
+      }
+    },
+    {
+      "dayKey": "samedi",
+      "name": "Pecs - Biceps - Jambes",
+      "focus": "Biceps / Pectoraux / Haut du torse / Jambes",
+      "exerciseCount": 9,
+      "strengthExerciseCount": 9,
+      "plannedReps": 436,
+      "plannedSets": 34,
+      "exerciseKeys": [
+        "name:developpe couche incline aux halteres",
+        "name:pompes inclinees",
+        "name:curl assis dos cale",
+        "name:curl marteau",
+        "name:curl zottman",
+        "name:curl concentration",
+        "name:mollets debout",
+        "name:wall sit",
+        "name:squat halteres"
+      ],
+      "cardioKeys": [],
+      "muscleKeys": [
+        "biceps",
+        "chest",
+        "calves",
+        "quads",
+        "forearms",
+        "triceps",
+        "shoulders",
+        "glutes"
+      ],
+      "muscleProfile": {
+        "muscleKeys": [
+          "biceps",
+          "chest",
+          "calves",
+          "quads",
+          "forearms",
+          "triceps",
+          "shoulders",
+          "glutes"
+        ],
+        "dominant": [
+          "biceps",
+          "chest",
+          "calves"
+        ],
+        "dominantLabels": [
+          "biceps",
+          "pectoraux",
+          "mollets"
+        ],
+        "unknownExerciseCount": 0,
+        "modalities": {
+          "strength_reps": 8,
+          "isometric": 1,
+          "cardio": 0,
+          "complementary": 0
+        }
+      },
+      "modalities": {
+        "strength_reps": 8,
+        "isometric": 1,
+        "cardio": 0,
+        "complementary": 0
+      }
+    },
+    {
+      "dayKey": "dimanche",
+      "name": "Triceps- Épaules",
+      "focus": "Pectoraux / Triceps / Épaules",
+      "exerciseCount": 9,
+      "strengthExerciseCount": 9,
+      "plannedReps": 418,
+      "plannedSets": 35,
+      "exerciseKeys": [
+        "name:pompes pseudo planche",
+        "name:developpe arnold",
+        "name:elevations laterales",
+        "name:bent arm lateral dumbbell raise",
+        "name:face pull",
+        "name:extension triceps debout avec haltere",
+        "name:kickbacks triceps",
+        "name:single arm dumbbell lying triceps extension",
+        "name:side lying single arm dumbbell triceps extension"
+      ],
+      "cardioKeys": [],
+      "muscleKeys": [
+        "shoulders",
+        "triceps",
+        "back",
+        "chest",
+        "core"
+      ],
+      "muscleProfile": {
+        "muscleKeys": [
+          "shoulders",
+          "triceps",
+          "back",
+          "chest",
+          "core"
+        ],
+        "dominant": [
+          "shoulders",
+          "triceps",
+          "back"
+        ],
+        "dominantLabels": [
+          "épaules",
+          "triceps",
+          "dos"
+        ],
+        "unknownExerciseCount": 0,
+        "modalities": {
+          "strength_reps": 8,
+          "isometric": 1,
+          "cardio": 0,
+          "complementary": 0
+        }
+      },
+      "modalities": {
+        "strength_reps": 8,
+        "isometric": 1,
+        "cardio": 0,
+        "complementary": 0
+      }
+    }
+  ],
+  "relations": [
+    {
+      "type": "shared_movement",
+      "confidence": 0.35,
+      "left": {
+        "dayKey": "lundi",
+        "name": "Street Workout + Endurance fondamentale"
+      },
+      "right": {
+        "dayKey": "mardi",
+        "name": "Biceps / Pectoraux / Jambes"
+      },
+      "proof": {
+        "exerciseSimilarity": 0.056,
+        "muscleSimilarity": 0.545,
+        "muscleKeysCompared": {
+          "left": [
+            "back",
+            "biceps",
+            "chest",
+            "core",
+            "shoulders",
+            "triceps",
+            "quads",
+            "glutes",
+            "hamstrings"
+          ],
+          "right": [
+            "biceps",
+            "chest",
+            "calves",
+            "quads",
+            "forearms",
+            "triceps",
+            "shoulders",
+            "glutes"
+          ]
+        },
+        "sharedMoves": [
+          "name:pompes declinees"
+        ],
+        "onlyLeft": [
+          "name:tractions pronation",
+          "name:tractions supination",
+          "name:hyperextension",
+          "name:tractions australiennes prise large pronation",
+          "name:tractions australiennes prise serree supination",
+          "name:dips",
+          "name:pompes inclinees",
+          "name:releves de genoux a la barre",
+          "name:releves de genoux aux paralleles"
+        ],
+        "onlyRight": [
+          "name:developpe couche incline aux halteres",
+          "name:curl assis dos cale",
+          "name:curl marteau",
+          "name:curl zottman",
+          "name:curl concentration",
+          "name:mollets debout",
+          "name:wall sit",
+          "name:squat halteres"
+        ],
+        "volumeDelta": {
+          "a": 384,
+          "b": 436,
+          "delta": -52
+        },
+        "note": "muscleSimilarity exclut les catégories d’activité (street_workout, muscu, cardio)"
+      },
+      "certainty": "low"
+    },
+    {
+      "type": "session_variant",
+      "confidence": 0.741,
+      "left": {
+        "dayKey": "lundi",
+        "name": "Street Workout + Endurance fondamentale"
+      },
+      "right": {
+        "dayKey": "vendredi",
+        "name": "Street Workout + Cardio"
+      },
+      "proof": {
+        "exerciseSimilarity": 0.727,
+        "muscleSimilarity": 1,
+        "muscleKeysCompared": {
+          "left": [
+            "back",
+            "biceps",
+            "chest",
+            "core",
+            "shoulders",
+            "triceps",
+            "quads",
+            "glutes",
+            "hamstrings"
+          ],
+          "right": [
+            "back",
+            "biceps",
+            "core",
+            "chest",
+            "quads",
+            "shoulders",
+            "triceps",
+            "glutes",
+            "hamstrings"
+          ]
+        },
+        "sharedMoves": [
+          "name:tractions pronation",
+          "name:tractions supination",
+          "name:hyperextension",
+          "name:tractions australiennes prise serree supination",
+          "name:dips",
+          "name:pompes declinees",
+          "name:releves de genoux a la barre",
+          "name:releves de genoux aux paralleles"
+        ],
+        "onlyLeft": [
+          "name:tractions australiennes prise large pronation",
+          "name:pompes inclinees"
+        ],
+        "onlyRight": [
+          "name:tractions australiennes prise pronation"
+        ],
+        "volumeDelta": {
+          "a": 384,
+          "b": 359,
+          "delta": 25
+        },
+        "note": "muscleSimilarity exclut les catégories d’activité (street_workout, muscu, cardio)"
+      },
+      "certainty": "medium"
+    },
+    {
+      "type": "shared_movement",
+      "confidence": 0.35,
+      "left": {
+        "dayKey": "lundi",
+        "name": "Street Workout + Endurance fondamentale"
+      },
+      "right": {
+        "dayKey": "samedi",
+        "name": "Pecs - Biceps - Jambes"
+      },
+      "proof": {
+        "exerciseSimilarity": 0.056,
+        "muscleSimilarity": 0.545,
+        "muscleKeysCompared": {
+          "left": [
+            "back",
+            "biceps",
+            "chest",
+            "core",
+            "shoulders",
+            "triceps",
+            "quads",
+            "glutes",
+            "hamstrings"
+          ],
+          "right": [
+            "biceps",
+            "chest",
+            "calves",
+            "quads",
+            "forearms",
+            "triceps",
+            "shoulders",
+            "glutes"
+          ]
+        },
+        "sharedMoves": [
+          "name:pompes inclinees"
+        ],
+        "onlyLeft": [
+          "name:tractions pronation",
+          "name:tractions supination",
+          "name:hyperextension",
+          "name:tractions australiennes prise large pronation",
+          "name:tractions australiennes prise serree supination",
+          "name:dips",
+          "name:pompes declinees",
+          "name:releves de genoux a la barre",
+          "name:releves de genoux aux paralleles"
+        ],
+        "onlyRight": [
+          "name:developpe couche incline aux halteres",
+          "name:curl assis dos cale",
+          "name:curl marteau",
+          "name:curl zottman",
+          "name:curl concentration",
+          "name:mollets debout",
+          "name:wall sit",
+          "name:squat halteres"
+        ],
+        "volumeDelta": {
+          "a": 384,
+          "b": 436,
+          "delta": -52
+        },
+        "note": "muscleSimilarity exclut les catégories d’activité (street_workout, muscu, cardio)"
+      },
+      "certainty": "low"
+    },
+    {
+      "type": "shared_movement",
+      "confidence": 0.35,
+      "left": {
+        "dayKey": "mardi",
+        "name": "Biceps / Pectoraux / Jambes"
+      },
+      "right": {
+        "dayKey": "vendredi",
+        "name": "Street Workout + Cardio"
+      },
+      "proof": {
+        "exerciseSimilarity": 0.059,
+        "muscleSimilarity": 0.545,
+        "muscleKeysCompared": {
+          "left": [
+            "biceps",
+            "chest",
+            "calves",
+            "quads",
+            "forearms",
+            "triceps",
+            "shoulders",
+            "glutes"
+          ],
+          "right": [
+            "back",
+            "biceps",
+            "core",
+            "chest",
+            "quads",
+            "shoulders",
+            "triceps",
+            "glutes",
+            "hamstrings"
+          ]
+        },
+        "sharedMoves": [
+          "name:pompes declinees"
+        ],
+        "onlyLeft": [
+          "name:developpe couche incline aux halteres",
+          "name:curl assis dos cale",
+          "name:curl marteau",
+          "name:curl zottman",
+          "name:curl concentration",
+          "name:mollets debout",
+          "name:wall sit",
+          "name:squat halteres"
+        ],
+        "onlyRight": [
+          "name:tractions pronation",
+          "name:tractions supination",
+          "name:hyperextension",
+          "name:tractions australiennes prise pronation",
+          "name:tractions australiennes prise serree supination",
+          "name:dips",
+          "name:releves de genoux a la barre",
+          "name:releves de genoux aux paralleles"
+        ],
+        "volumeDelta": {
+          "a": 436,
+          "b": 359,
+          "delta": 77
+        },
+        "note": "muscleSimilarity exclut les catégories d’activité (street_workout, muscu, cardio)"
+      },
+      "certainty": "low"
+    },
+    {
+      "type": "similar_session",
+      "confidence": 0.8,
+      "left": {
+        "dayKey": "mardi",
+        "name": "Biceps / Pectoraux / Jambes"
+      },
+      "right": {
+        "dayKey": "samedi",
+        "name": "Pecs - Biceps - Jambes"
+      },
+      "proof": {
+        "exerciseSimilarity": 0.8,
+        "muscleSimilarity": 1,
+        "muscleKeysCompared": {
+          "left": [
+            "biceps",
+            "chest",
+            "calves",
+            "quads",
+            "forearms",
+            "triceps",
+            "shoulders",
+            "glutes"
+          ],
+          "right": [
+            "biceps",
+            "chest",
+            "calves",
+            "quads",
+            "forearms",
+            "triceps",
+            "shoulders",
+            "glutes"
+          ]
+        },
+        "sharedMoves": [
+          "name:developpe couche incline aux halteres",
+          "name:curl assis dos cale",
+          "name:curl marteau",
+          "name:curl zottman",
+          "name:curl concentration",
+          "name:mollets debout",
+          "name:wall sit",
+          "name:squat halteres"
+        ],
+        "onlyLeft": [
+          "name:pompes declinees"
+        ],
+        "onlyRight": [
+          "name:pompes inclinees"
+        ],
+        "volumeDelta": {
+          "a": 436,
+          "b": 436,
+          "delta": 0
+        },
+        "note": "muscleSimilarity exclut les catégories d’activité (street_workout, muscu, cardio)"
+      },
+      "certainty": "high"
+    },
+    {
+      "type": "similar_session",
+      "confidence": 1,
+      "left": {
+        "dayKey": "mercredi",
+        "name": "Pectoraux / Triceps / Épaules"
+      },
+      "right": {
+        "dayKey": "dimanche",
+        "name": "Triceps- Épaules"
+      },
+      "proof": {
+        "exerciseSimilarity": 1,
+        "muscleSimilarity": 1,
+        "muscleKeysCompared": {
+          "left": [
+            "shoulders",
+            "triceps",
+            "back",
+            "chest",
+            "core"
+          ],
+          "right": [
+            "shoulders",
+            "triceps",
+            "back",
+            "chest",
+            "core"
+          ]
+        },
+        "sharedMoves": [
+          "name:pompes pseudo planche",
+          "name:developpe arnold",
+          "name:elevations laterales",
+          "name:bent arm lateral dumbbell raise",
+          "name:face pull",
+          "name:extension triceps debout avec haltere",
+          "name:kickbacks triceps",
+          "name:single arm dumbbell lying triceps extension",
+          "name:side lying single arm dumbbell triceps extension"
+        ],
+        "onlyLeft": [],
+        "onlyRight": [],
+        "volumeDelta": {
+          "a": 424,
+          "b": 418,
+          "delta": 6
+        },
+        "note": "muscleSimilarity exclut les catégories d’activité (street_workout, muscu, cardio)"
+      },
+      "certainty": "high"
+    }
+  ],
+  "families": [
+    {
+      "familyId": "sessionFamily:1",
+      "members": [
+        "lundi",
+        "vendredi"
+      ],
+      "size": 2,
+      "relationTypes": [
+        "session_variant"
+      ]
+    },
+    {
+      "familyId": "sessionFamily:2",
+      "members": [
+        "mardi",
+        "samedi"
+      ],
+      "size": 2,
+      "relationTypes": [
+        "similar_session"
+      ]
+    },
+    {
+      "familyId": "sessionFamily:3",
+      "members": [
+        "mercredi",
+        "dimanche"
+      ],
+      "size": 2,
+      "relationTypes": [
+        "similar_session"
+      ]
+    }
+  ]
+}

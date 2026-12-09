@@ -256,6 +256,7 @@ export function assessHistoricalPlans(snapshot, window, today) {
       const provenance = planProvenanceOf(plan);
       const planned = (plan?.exercises || []).map((exercise) => ({
         id: String(exercise.storageId || exercise.id || exercise.originalId),
+        name: exercise.name || null,
         series: exercise.series || null,
         plannedReps: Number.isFinite(Number(exercise.plannedReps))
           ? Number(exercise.plannedReps)
@@ -272,11 +273,29 @@ export function assessHistoricalPlans(snapshot, window, today) {
         if (source?.originalId) ids.push(String(source.originalId));
         if (source?.storageId) ids.push(String(source.storageId));
         let reps = 0;
+        let bestKey = null;
         ids.forEach((id) => {
-          reps = Math.max(reps, repsFor(snapshot, date, id));
+          const current = repsFor(snapshot, date, id);
+          if (current > reps) {
+            reps = current;
+            bestKey = `${date}_${id}`;
+          }
         });
         seen.add(item.id);
-        performed.push({ id: item.id, reps, setsRecorded: false });
+        const setLog = bestKey ? snapshot?.exerciseSetLogs?.[bestKey] : null;
+        const setCount = Array.isArray(setLog?.sets) ? setLog.sets.length : null;
+        const weightKg =
+          bestKey && Number.isFinite(Number(snapshot?.exerciseWeights?.[bestKey]))
+            ? Number(snapshot.exerciseWeights[bestKey])
+            : null;
+        performed.push({
+          id: item.id,
+          name: item.name || source?.name || null,
+          reps,
+          setsRecorded: setCount != null,
+          setCount,
+          weightKg
+        });
       });
       Object.keys(snapshot?.reps || {}).forEach((key) => {
         if (!key.startsWith(`${date}_`)) return;

@@ -1,0 +1,263 @@
+{
+  "kind": "ma3c-verification-host-security-matrix",
+  "generatedAt": "2026-12-09T21:27:24.849Z",
+  "base": "http://127.0.0.1:8000",
+  "tokenProvided": true,
+  "coversStop": true,
+  "note": "Loopback/Origin/CORS ≠ authentification. Bearer Momentum obligatoire.",
+  "rows": [
+    {
+      "id": 1,
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 43,
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 2,
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 5,
+      "detail": "Token invalide",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 3,
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 403,
+      "observed": 403,
+      "pass": true,
+      "ms": 4,
+      "detail": "origine non autorisée",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 4,
+      "route": "/api/v1/assistant-host/start",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 2,
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 5,
+      "route": "/api/v1/assistant-host/start",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 3,
+      "detail": "Token invalide",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 6,
+      "route": "/api/v1/assistant-host/start",
+      "method": "POST",
+      "expect": 403,
+      "observed": 403,
+      "pass": true,
+      "ms": 3,
+      "detail": "origine non autorisée",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 7,
+      "route": "/api/v1/assistant-host/stop",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 3,
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 8,
+      "route": "/api/v1/assistant-host/stop",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 3,
+      "detail": "Token invalide",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 9,
+      "route": "/api/v1/assistant-host/stop",
+      "method": "POST",
+      "expect": 403,
+      "observed": 403,
+      "pass": true,
+      "ms": 3,
+      "detail": "origine non autorisée",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 10,
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 3,
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 11,
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 3,
+      "detail": "Token invalide",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 12,
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": 403,
+      "observed": 403,
+      "pass": true,
+      "ms": 2,
+      "detail": "origine non autorisée",
+      "masterTokenExposed": false,
+      "bodySampleKeys": [
+        "detail"
+      ]
+    },
+    {
+      "id": 13,
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "ms": 3511,
+      "detail": null,
+      "masterTokenExposed": false,
+      "okField": true,
+      "bodySampleKeys": [
+        "ok",
+        "assistant",
+        "ollama",
+        "masterTokenExposed",
+        "diagnosis"
+      ]
+    },
+    {
+      "id": 14,
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "ms": 6,
+      "detail": null,
+      "masterTokenExposed": false,
+      "okField": true,
+      "bodySampleKeys": [
+        "ok",
+        "code",
+        "expiresInSeconds",
+        "masterTokenExposed"
+      ]
+    },
+    {
+      "id": 15,
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "ms": 2791,
+      "detail": null,
+      "masterTokenExposed": false,
+      "okField": true,
+      "bodySampleKeys": [
+        "ok",
+        "assistant",
+        "ollama",
+        "masterTokenExposed",
+        "diagnosis"
+      ]
+    },
+    {
+      "id": 16,
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": "some_429_or_all_200_under_limit",
+      "observed": [
+        200,
+        429,
+        429,
+        429,
+        200,
+        429,
+        200,
+        200,
+        200,
+        200,
+        200,
+        429
+      ],
+      "pass": true,
+      "rateLimited": true,
+      "masterTokenExposed": false,
+      "note": "12 appels concurrents"
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "fail": 0,
+    "anyMasterLeak": false
+  }
+}

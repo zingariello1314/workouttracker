@@ -1,0 +1,12 @@
+{
+  "kind": "ma3c-verification-ui-host-start",
+  "generatedAt": "2026-12-09T18:57:39.476Z",
+  "via": "browser fetch POST /api/v1/assistant-host/start with Momentum Bearer (not master)",
+  "observed": {
+    "status": 200,
+    "ok": true,
+    "ollama": true,
+    "assistant": true
+  },
+  "note": "Bouton UI avait échoué avant car access token expiré sans refresh dans assistantHostClient — correctif refresh ajouté."
+}

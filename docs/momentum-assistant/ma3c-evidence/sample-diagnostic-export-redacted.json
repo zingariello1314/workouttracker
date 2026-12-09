@@ -1,0 +1,40 @@
+{
+  "kind": "ma3c-system-diagnostic-export",
+  "exportedAt": "2026-12-09T05:45:00.000Z",
+  "representation": "flux",
+  "availability": "paired",
+  "assistantAlive": true,
+  "ollamaAlive": true,
+  "provider": {
+    "available": true,
+    "modelConfigured": "qwen3.5:4b",
+    "models": ["qwen3.5:4b"]
+  },
+  "hostDiagnosis": {
+    "ollama": "listening",
+    "assistant": "alive"
+  },
+  "fluxRebuild": {
+    "pathIntegrations": 1,
+    "bufferBakes": 1,
+    "pathCacheHits": 3,
+    "bufferCacheHits": 3
+  },
+  "softDebug": {
+    "mode": "flux",
+    "instances": 158
+  },
+  "activeRepDiag": null,
+  "excluded": [
+    "masterToken",
+    "sessionToken",
+    "pairCode",
+    "conversations",
+    "personalData"
+  ],
+  "verification": {
+    "containsSecrets": false,
+    "containsPairCodes": false,
+    "containsConversationText": false
+  }
+}

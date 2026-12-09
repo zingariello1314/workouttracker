@@ -1,0 +1,59 @@
+{
+  "profile": "playwright-isolated-l1e",
+  "url": "http://localhost:3015/",
+  "personalChrome": false,
+  "startedAt": "2026-12-09T00:54:19.949Z",
+  "steps": {
+    "fixture": {
+      "ok": true,
+      "prescription": "4×12",
+      "dayKey": "mercredi"
+    },
+    "afterAutofillCheck": {
+      "reps": "48",
+      "setCount": 4,
+      "setReps": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "method": "prescription"
+    },
+    "afterRemoveSets": {
+      "reps": "24",
+      "setCount": 2,
+      "setReps": [
+        12,
+        12
+      ],
+      "sum": 24,
+      "method": "manual"
+    },
+    "afterSave": {
+      "reps": "24",
+      "setCount": 2,
+      "setReps": [
+        12,
+        12
+      ],
+      "sum": 24,
+      "method": "manual",
+      "source": "persisted"
+    },
+    "afterReload": {
+      "reps": "24",
+      "setCount": 2,
+      "setReps": [
+        12,
+        12
+      ],
+      "sum": 24,
+      "method": "manual"
+    }
+  },
+  "blockers": [],
+  "userId": "8aca69ef-dcc8-4d08-8824-102ca392bb54",
+  "username": "l1e_mxff0z78",
+  "finishedAt": "2026-12-09T00:56:33.387Z"
+}

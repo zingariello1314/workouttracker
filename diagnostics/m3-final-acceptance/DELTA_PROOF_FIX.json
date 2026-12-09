@@ -1,0 +1,237 @@
+{
+  "claimSamples": {
+    "disc_ms_km": {
+      "statement": "10 km cumulés en course",
+      "op": "threshold_crossed",
+      "v": 12.5,
+      "ref": 10,
+      "unit": "km",
+      "observed": [
+        {
+          "id": "value",
+          "value": 12.5,
+          "unit": "km"
+        },
+        {
+          "id": "km",
+          "value": 12.5,
+          "unit": "km"
+        },
+        {
+          "id": "cumulKm",
+          "value": 12.5,
+          "unit": "km"
+        },
+        {
+          "id": "threshold",
+          "value": 10,
+          "unit": "km"
+        }
+      ],
+      "status": "supported",
+      "lim": []
+    },
+    "disc_ms_pr": {
+      "statement": "Meilleure série observée: 12 dips",
+      "op": "increase",
+      "v": 12,
+      "ref": 10,
+      "unit": "reps",
+      "observed": [
+        {
+          "id": "value",
+          "value": 12,
+          "unit": "reps"
+        },
+        {
+          "id": "repsNow",
+          "value": 12,
+          "unit": "reps"
+        },
+        {
+          "id": "repsThen",
+          "value": 10,
+          "unit": "reps"
+        },
+        {
+          "id": "peakReps",
+          "value": 12,
+          "unit": "reps"
+        }
+      ],
+      "status": "supported",
+      "lim": []
+    },
+    "disc_ms_sessions": {
+      "statement": "100e séance enregistrée",
+      "op": "threshold_crossed",
+      "v": 100,
+      "ref": 100,
+      "unit": "sessions",
+      "observed": [
+        {
+          "id": "value",
+          "value": 100,
+          "unit": "sessions"
+        },
+        {
+          "id": "totalReps",
+          "value": 29490,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionCount",
+          "value": 100,
+          "unit": "sessions"
+        },
+        {
+          "id": "threshold",
+          "value": 100,
+          "unit": "sessions"
+        }
+      ],
+      "status": "supported",
+      "lim": []
+    },
+    "disc_ms_cumul": {
+      "statement": "Le 16 octobre 2026, tu as dépassé 25 000 répétitions cumulées",
+      "op": "threshold_crossed",
+      "v": 25022,
+      "ref": 25000,
+      "unit": "reps",
+      "observed": [
+        {
+          "id": "value",
+          "value": 25022,
+          "unit": "reps"
+        },
+        {
+          "id": "totalReps",
+          "value": 25022,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionCount",
+          "value": 86,
+          "unit": "sessions"
+        },
+        {
+          "id": "threshold",
+          "value": 25000,
+          "unit": "reps"
+        }
+      ],
+      "status": "supported",
+      "lim": []
+    },
+    "disc_ms_hours": "MISSING"
+  },
+  "fingerprints": {
+    "summaryCalculation": {
+      "digest": "a58e35de",
+      "nameMapSize": 119
+    },
+    "layers": {
+      "calculationData": {
+        "digest": "a58e35de",
+        "nameMapSize": 119,
+        "role": "empreinte des sources ayant réellement permis le calcul P6"
+      },
+      "auditEnvironment": {
+        "digest": "a58e35de",
+        "nameMapSize": 119,
+        "role": "empreinte restampée dans ANALYTICAL_AUDIT (doit inclure nameMap si snapshot le porte)"
+      },
+      "periodExportEnvironment": {
+        "digest": "a58e35de",
+        "nameMapSize": 119,
+        "totalReps": 37727,
+        "role": "empreinte des sources attachées au dossier période",
+        "emptySourcesWarning": null
+      }
+    },
+    "auditLive": {
+      "digest": "a58e35de",
+      "nameMapSize": 119
+    },
+    "period7d": {
+      "digest": "a58e35de",
+      "totalReps": 37727,
+      "nameMapSize": 119
+    },
+    "prevPackDigest": "a58e35de"
+  },
+  "conservation": {
+    "beforeCards": 300,
+    "afterCards": 299,
+    "sameTextById": 281,
+    "titleDiffById": 4,
+    "bodyDiffById": 6,
+    "missingInAfter": 11,
+    "extraInAfter": 10,
+    "claimsBefore": 759,
+    "claimsAfter": 758,
+    "titleKeySameBody": 289,
+    "titleKeyBodyDiff": 4,
+    "titleKeyMissing": 5,
+    "titleKeyCountBefore": 298,
+    "titleKeyCountAfter": 297,
+    "sampleIdDiffs": [
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+        "beforeTitle": "Face pull: volume compatible avec une série supplémentaire",
+        "afterTitle": "Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+        "bodyChanged": false
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+        "beforeTitle": "Élévations latérales: volume compatible avec une série supplémentaire",
+        "afterTitle": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+        "bodyChanged": false
+      },
+      {
+        "id": "disc_emergence|ex:703294235|fact:emergence|703294235|stable_format",
+        "beforeTitle": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+        "afterTitle": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+        "bodyChanged": true
+      },
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+        "beforeTitle": "Face pull: volume compatible avec une série supplémentaire",
+        "afterTitle": "Face pull: volume compatible avec une série supplémentaire",
+        "bodyChanged": true
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+        "beforeTitle": "Élévations latérales: volume compatible avec une série supplémentaire",
+        "afterTitle": "Élévations latérales: volume compatible avec une série supplémentaire",
+        "bodyChanged": true
+      },
+      {
+        "id": "disc_exercise_progress|ex:105|dates:2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-30|stable_format",
+        "beforeTitle": "Pompes inclinées: volume par séance stable",
+        "afterTitle": "Pompes inclinées: fréquence et volume par séance évoluent ensemble",
+        "bodyChanged": true
+      },
+      {
+        "id": "disc_exercise_progress|ex:309|dates:2026-06-17,2026-06-24,2026-07-22,2026-07-30,2026-08-27|same_sets_more_reps",
+        "beforeTitle": "Pompes diamant lentes: davantage de répétitions par séance",
+        "afterTitle": "Pompes diamant lentes: fréquence et volume par séance évoluent ensemble",
+        "bodyChanged": true
+      },
+      {
+        "id": "disc_emergence|ex:504|fact:emergence|504|fewer_sets_same_reps",
+        "beforeTitle": "Pompes déclinées: plusieurs séances récentes sous le niveau habituel",
+        "afterTitle": "Pompes déclinées: plusieurs séances récentes sous le niveau habituel",
+        "bodyChanged": true
+      }
+    ]
+  },
+  "integrity": {
+    "schemaOk": true,
+    "integrityOk": true,
+    "cardCount": 758,
+    "claimCount": 758,
+    "semanticFails": 0
+  }
+}

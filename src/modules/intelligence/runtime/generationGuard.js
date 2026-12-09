@@ -40,7 +40,7 @@ export function createGenerationGuard() {
         return { accepted: false, reason: 'stale_generation' };
       }
       const buf = state.buffers.get(generationId) || { text: '', status: 'streaming' };
-      if (buf.status === 'cancelled' || buf.status === 'done') {
+      if (buf.status === 'cancelled' || buf.status === 'done' || buf.status === 'error') {
         return { accepted: false, reason: `terminal_${buf.status}` };
       }
       buf.text += fragment || '';

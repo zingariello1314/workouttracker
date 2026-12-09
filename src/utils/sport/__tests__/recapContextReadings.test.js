@@ -39,7 +39,7 @@ describe('lecture d’un mouvement', () => {
     });
     expect(body).toMatch(/5,0 %|5\.0 %|60/);
     expect(body).toMatch(/34 jours/);
-    expect(body).toMatch(/même muscle principal/i);
+    expect(body).toMatch(/zone musculaire primaire|même muscle/i);
     expect(body).toMatch(/point de départ|volume du retour/);
   });
 

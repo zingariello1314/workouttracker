@@ -15,6 +15,7 @@ import {
   readLifecyclePreferences,
   writeLifecyclePreferences,
 } from '../runtime/lifecyclePreferences';
+import { useOptionalAssistantRuntime } from '../runtime/AssistantRuntimeContext';
 
 const SECTIONS = [
   { id: 'overview', label: 'Général' },
@@ -29,15 +30,6 @@ const SECTIONS = [
   { id: 'diagnostics', label: 'Diagnostics' },
   { id: 'exports', label: 'Exports' },
   { id: 'privacy', label: 'Confidentialité' },
-];
-
-const TECH_METRICS = [
-  { id: 'service', label: 'Service Assistant', value: null, hint: 'Non interrogé en continu' },
-  { id: 'model', label: 'Modèle', value: null, hint: 'Installé ≠ chargé' },
-  { id: 'vram', label: 'VRAM', value: null, hint: 'Non mesuré ici' },
-  { id: 'cpu', label: 'CPU', value: null, hint: 'Non mesuré ici' },
-  { id: 'gpu', label: 'GPU', value: null, hint: 'Partagé fonds + Ollama' },
-  { id: 'latency', label: 'Latence', value: null, hint: 'Non mesuré' },
 ];
 
 function PrepControl({ label, hint, children }) {
@@ -60,10 +52,125 @@ export default function SystemSpace({
   onReplayIntro,
   onOpenSyncLab,
 }) {
+  const runtime = useOptionalAssistantRuntime();
   const section = uiPrefs.systemSection || 'overview';
   const [trinityPrefs, setTrinityPrefs] = useState(() => readTrinityPreferences(userId));
   const [life, setLife] = useState(() => readLifecyclePreferences());
   const hidden = new Set(uiPrefs.hiddenTechMetrics || []);
+  const providerResult = runtime?.provider?.json?.result || {};
+  const modelLabel =
+    providerResult.modelConfigured ||
+    providerResult.model ||
+    runtime?.health?.json?.result?.model ||
+    null;
+  const assistantAlive = Boolean(runtime?.hostStatus?.assistant?.result?.alive);
+  const ollamaAlive = Boolean(runtime?.hostStatus?.ollama?.result?.alive);
+  const measuredAt = runtime?.hostStatus ? new Date().toISOString() : null;
+
+  const techMetrics = [
+    {
+      id: 'service',
+      label: 'Service Assistant',
+      value: assistantAlive ? 'disponible' : runtime?.hostStatus ? 'arrêté' : null,
+      hint: 'Source · pont hôte / superviseur · unité état',
+    },
+    {
+      id: 'ollama',
+      label: 'Ollama portable',
+      value: ollamaAlive ? 'écoute :11434' : runtime?.hostStatus ? 'arrêté' : null,
+      hint: 'Source · ollama_portable status · pas un modèle chargé',
+    },
+    {
+      id: 'model',
+      label: 'Modèle',
+      value: modelLabel || (providerResult.available === false ? 'configuré / indisponible' : null),
+      hint: 'Installé ≠ chargé en VRAM · source /v1/provider',
+    },
+    {
+      id: 'provider',
+      label: 'Provider',
+      value:
+        providerResult.available === true
+          ? 'disponible'
+          : providerResult.available === false
+            ? 'indisponible'
+            : null,
+      hint: 'Source · /v1/provider · horodatage à l’interrogation',
+    },
+    {
+      id: 'vram',
+      label: 'VRAM',
+      value: null,
+      hint: 'Non mesuré ici (pas de polling nvidia-smi)',
+    },
+    {
+      id: 'cpu',
+      label: 'CPU',
+      value: null,
+      hint: 'Non mesuré ici',
+    },
+    {
+      id: 'gpu',
+      label: 'GPU',
+      value: null,
+      hint: 'Partagé fonds Momentum + Ollama — non attribué',
+    },
+    {
+      id: 'latency',
+      label: 'Latence',
+      value:
+        providerResult.metrics?.lastGeneration?.elapsedMs != null
+          ? `${providerResult.metrics.lastGeneration.elapsedMs} ms`
+          : null,
+      hint: 'Source · /v1/provider metrics.lastGeneration.elapsedMs · dernière génération serveur',
+    },
+    {
+      id: 'generations',
+      label: 'Générations',
+      value:
+        providerResult.metrics?.generations != null
+          ? String(providerResult.metrics.generations)
+          : null,
+      hint: 'Source · compteur moteur depuis démarrage processus',
+    },
+    {
+      id: 'cancellations',
+      label: 'Annulations',
+      value:
+        providerResult.metrics?.cancellations != null
+          ? String(providerResult.metrics.cancellations)
+          : null,
+      hint: 'Source · compteur moteur · abort runner Ollama non prouvé',
+    },
+  ];
+
+  const exportDiagnostic = () => {
+    const payload = {
+      kind: 'ma3c-system-diagnostic-export',
+      exportedAt: new Date().toISOString(),
+      representation: uiPrefs.labRepresentation || null,
+      availability: runtime?.availability || null,
+      assistantAlive,
+      ollamaAlive,
+      provider: {
+        available: providerResult.available ?? null,
+        modelConfigured: providerResult.modelConfigured ?? null,
+        models: providerResult.capabilities?.models || [],
+      },
+      hostDiagnosis: runtime?.hostStatus?.diagnosis || null,
+      fluxRebuild: typeof window !== 'undefined' ? window.__MI_FLUX_REBUILD_STATS__ || null : null,
+      softDebug: typeof window !== 'undefined' ? window.__MI_SOFT_PARTICLE_DEBUG__ || null : null,
+      activeRepDiag: typeof window !== 'undefined' ? window.__MI_ACTIVE_REP_DIAG__ || null : null,
+      excluded: ['masterToken', 'sessionToken', 'pairCode', 'conversations', 'personalData'],
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ma3c-diagnostic-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   useEffect(() => {
     setTrinityPrefs(readTrinityPreferences(userId));
@@ -119,13 +226,16 @@ export default function SystemSpace({
       {section === 'overview' && (
         <div>
           <div className="mi-sys-grid">
-            {TECH_METRICS.filter((m) => !hidden.has(m.id)).map((m) => (
+            {techMetrics.filter((m) => !hidden.has(m.id)).map((m) => (
               <div key={m.id} className="mi-metric">
                 <div className="mi-metric-label">{m.label}</div>
                 <div className={`mi-metric-value ${m.value == null ? 'is-na' : 'mi-mono'}`}>
                   {m.value == null ? '—' : m.value}
                 </div>
                 <div className="mi-meta">{m.hint}</div>
+                {measuredAt && m.value != null ? (
+                  <div className="mi-meta mi-mono">fresheur · interrogation runtime</div>
+                ) : null}
               </div>
             ))}
           </div>
@@ -133,7 +243,7 @@ export default function SystemSpace({
             Affichage des cases
           </p>
           <div className="mi-link-row">
-            {TECH_METRICS.map((m) => (
+            {techMetrics.map((m) => (
               <label key={m.id} className="mi-meta" style={{ display: 'flex', gap: '0.35rem' }}>
                 <input
                   type="checkbox"
@@ -145,7 +255,16 @@ export default function SystemSpace({
             ))}
           </div>
           <div style={{ marginTop: '1.25rem' }}>
-            <MiStatusPill status="pending" label="Service — non interrogé en boucle depuis l’UI" />
+            <MiStatusPill
+              status={
+                runtime?.availability?.status === 'ready'
+                  ? 'ok'
+                  : runtime?.availability?.status === 'error'
+                    ? 'error'
+                    : 'pending'
+              }
+              label={runtime?.availability?.label || 'Service — état non interrogé'}
+            />
           </div>
         </div>
       )}
@@ -153,8 +272,8 @@ export default function SystemSpace({
       {section === 'lifecycle' && (
         <div className="mi-sys-stack">
           <p className="mi-lead">
-            Préférences locales de cycle de vie. Les actions start/stop depuis l’UI restent
-            non opérationnelles tant que MA3-C ne les raccorde pas.
+            Préférences locales et actions via le pont hôte Momentum (loopback, opérations
+            prédéfinies). Le navigateur ne reçoit jamais le jeton maître.
           </p>
           <PrepControl label="Activation générale" hint="Préférence locale enregistrée">
             <label className="mi-meta" style={{ display: 'flex', gap: '0.4rem' }}>
@@ -166,28 +285,54 @@ export default function SystemSpace({
               Assistant activé (préférence)
             </label>
           </PrepControl>
-          <PrepControl label="Démarrage" hint="UI préparée — pas d’exécution automatique">
+          <PrepControl label="Démarrage" hint="with_windows toujours refusé sans autorisation">
             <select
               className="mi-select"
               value={life.startMode || 'manual'}
-              onChange={(e) => patchLife({ startMode: e.target.value })}
-              disabled
-              title="Raccordement MA3-C"
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v === 'with_windows') return;
+                patchLife({ startMode: v });
+              }}
             >
               <option value="manual">Manuel</option>
               <option value="on_open">À l’ouverture de Momentum</option>
-              <option value="with_windows">Avec Windows</option>
+              <option value="with_windows" disabled>
+                Avec Windows (non autorisé)
+              </option>
             </select>
-            <p className="mi-meta">Contrôle désactivé volontairement (non raccordé).</p>
           </PrepControl>
-          <PrepControl label="Résidence / préchargement" hint="Non opérationnel">
-            <button type="button" className="mi-btn" disabled>
+          <PrepControl label="Résidence" hint={runtime?.availability?.label || 'État hôte'}>
+            <button
+              type="button"
+              className="mi-btn"
+              disabled={!!runtime?.busy}
+              onClick={() => runtime?.startService()}
+            >
               Démarrer le service
             </button>
-            <button type="button" className="mi-btn mi-btn--ghost" disabled>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              disabled={!!runtime?.busy}
+              onClick={() => runtime?.stopService()}
+            >
               Arrêter le service
             </button>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              disabled={!!runtime?.busy}
+              onClick={() => runtime?.refresh()}
+            >
+              Actualiser
+            </button>
           </PrepControl>
+          {runtime?.lastError ? (
+            <p className="mi-empty-quiet" role="alert">
+              {String(runtime.lastError)}
+            </p>
+          ) : null}
         </div>
       )}
 
@@ -197,24 +342,26 @@ export default function SystemSpace({
             <p className="mi-kicker">Distinction</p>
             <ul className="mi-env-list">
               <li>
-                <span className="mi-env-label">Installé</span>
-                <span className="mi-env-value">— (non interrogé)</span>
-              </li>
-              <li>
-                <span className="mi-env-label">Sélectionné</span>
-                <span className="mi-env-value">—</span>
+                <span className="mi-env-label">Installé / sélectionné</span>
+                <span className="mi-env-value mi-mono">{modelLabel || '—'}</span>
               </li>
               <li>
                 <span className="mi-env-label">Chargé</span>
-                <span className="mi-env-value">—</span>
+                <span className="mi-env-value">
+                  {runtime?.sessionPresent && runtime?.availability?.status === 'ready'
+                    ? 'Service prêt (résidence selon keep_alive Ollama)'
+                    : 'Non confirmé'}
+                </span>
               </li>
               <li>
                 <span className="mi-env-label">Disponible</span>
-                <span className="mi-env-value">dépend du service</span>
+                <span className="mi-env-value">
+                  {runtime?.sessionPresent ? 'session navigateur' : 'connexion Trinity requise'}
+                </span>
               </li>
             </ul>
             <p className="mi-empty-quiet" style={{ marginTop: '0.75rem' }}>
-              Aucun téléchargement de modèle depuis cette interface.
+              Aucun téléchargement de modèle depuis cette interface. Référence : Qwen 3.5 4B.
             </p>
           </div>
         </div>
@@ -238,15 +385,29 @@ export default function SystemSpace({
 
       {section === 'connections' && (
         <div className="mi-sys-stack">
-          <MiEmptyState title="Connexions" phase="MA3-A / MA3-C">
+          <MiEmptyState title="Connexions" phase="MA3-C">
             <p>
-              Appairage navigateur préparé côté moteur. Cette vue n’affiche pas de jeton et ne
-              lance pas de pairing automatique.
+              Session navigateur {runtime?.sessionPresent ? 'présente' : 'absente'}. Aucun jeton
+              maître n’est affiché ici.
             </p>
           </MiEmptyState>
-          <button type="button" className="mi-btn" disabled>
+          <button
+            type="button"
+            className="mi-btn"
+            onClick={() => runtime?.setPairOpen(true)}
+            disabled={!!runtime?.busy}
+          >
             Lancer un appairage
           </button>
+          {runtime?.sessionPresent ? (
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() => runtime?.revokeSession()}
+            >
+              Révoquer la session
+            </button>
+          ) : null}
         </div>
       )}
 
@@ -266,12 +427,38 @@ export default function SystemSpace({
       )}
 
       {section === 'resources' && (
-        <MiEmptyState title="Ressources matérielles" phase="MA3-C">
-          <p>
-            CPU, RAM, GPU, VRAM, latence et température ne sont pas inventés. Aucune collecte
-            permanente depuis cette page.
-          </p>
-        </MiEmptyState>
+        <div className="mi-sys-stack">
+          <MiEmptyState title="Ressources matérielles" phase="MA3-C">
+            <p>
+              CPU / RAM / GPU / VRAM / température : non collectés en continu ici (évite
+              nvidia-smi permanent). États assistant/Ollama via pont hôte.
+            </p>
+          </MiEmptyState>
+          <ul className="mi-env-list">
+            <li>
+              <span className="mi-env-label">Assistant PID</span>
+              <span className="mi-env-value mi-mono">
+                {runtime?.hostStatus?.assistant?.result?.pid ?? '—'}
+              </span>
+            </li>
+            <li>
+              <span className="mi-env-label">Ollama PID</span>
+              <span className="mi-env-value mi-mono">
+                {runtime?.hostStatus?.ollama?.result?.pid ?? '—'}
+              </span>
+            </li>
+            <li>
+              <span className="mi-env-label">Provider</span>
+              <span className="mi-env-value">
+                {providerResult.available === true
+                  ? 'disponible'
+                  : providerResult.available === false
+                    ? 'indisponible'
+                    : '—'}
+              </span>
+            </li>
+          </ul>
+        </div>
       )}
 
       {section === 'audio' && (
@@ -281,13 +468,37 @@ export default function SystemSpace({
       )}
 
       {section === 'logs' && (
-        <MiEmptyState title="Journaux" phase="MA3-C">
-          <p>Les journaux techniques seront consultables ici sans secrets ni données personnelles.</p>
-        </MiEmptyState>
+        <div className="mi-sys-stack">
+          <MiEmptyState title="Journaux" phase="MA3-C">
+            <p>Événements observés (sans secrets ni raisonnement modèle).</p>
+          </MiEmptyState>
+          <ul className="mi-empty-quiet" style={{ paddingLeft: '1.1rem' }}>
+            <li>Assistant · {assistantAlive ? 'démarré' : 'arrêté'}</li>
+            <li>Ollama · {ollamaAlive ? 'démarré' : 'arrêté'}</li>
+            <li>Session navigateur · {runtime?.sessionPresent ? 'présente' : 'absente'}</li>
+            <li>Disponibilité UI · {runtime?.availability?.label || '—'}</li>
+          </ul>
+        </div>
       )}
 
       {section === 'diagnostics' && (
         <div className="mi-sys-stack">
+          <div className="mi-surface--module mi-panel">
+            <p className="mi-kicker">Graphiques MI-ART</p>
+            <p className="mi-meta">
+              Rep active ·{' '}
+              <span className="mi-mono">
+                {typeof window !== 'undefined' ? window.__MI_ACTIVE_REP_DIAG__ || '—' : '—'}
+              </span>
+            </p>
+            <button
+              type="button"
+              className="mi-btn mi-btn--ghost"
+              onClick={() => runtime?.refresh?.()}
+            >
+              Actualiser états hôte
+            </button>
+          </div>
           <div className="mi-surface--module mi-panel">
             <p className="mi-kicker">Didacticiel TRINITY</p>
             <div className="mi-link-row">
@@ -324,15 +535,17 @@ export default function SystemSpace({
       )}
 
       {section === 'exports' && (
-        <MiEmptyState title="Exports" phase="MA3-C">
-          <p>
-            Exports diagnostic sans secrets. Bouton désactivé tant que le pipeline d’export n’est
-            pas raccordé.
-          </p>
-          <button type="button" className="mi-btn" disabled style={{ marginTop: '0.75rem' }}>
+        <div className="mi-sys-stack">
+          <MiEmptyState title="Exports" phase="MA3-C">
+            <p>
+              Export technique expurgé : pas de jeton maître, session, code d’appairage ni
+              conversations.
+            </p>
+          </MiEmptyState>
+          <button type="button" className="mi-btn" onClick={exportDiagnostic}>
             Exporter un diagnostic
           </button>
-        </MiEmptyState>
+        </div>
       )}
 
       {section === 'privacy' && (
@@ -340,8 +553,10 @@ export default function SystemSpace({
           <p className="mi-kicker">Confidentialité</p>
           <ul className="mi-empty-quiet" style={{ paddingLeft: '1.1rem' }}>
             <li>Préférences MI locales (localStorage scopé utilisateur).</li>
+            <li>Travaux persistants : SQLite dédié Momentum Assistant, contenus protégés DPAPI Windows.</li>
+            <li>Jeton maître hors navigateur ; sessions appairées révocables.</li>
             <li>Pas de sync cloud des préférences artistiques sans décision explicite.</li>
-            <li>Pas d’accès aux données sportives depuis MA3-B.</li>
+            <li>Pas d’accès aux données sportives depuis MA3 bis.</li>
             <li>Didacticiel indépendant du moteur.</li>
           </ul>
         </div>

@@ -1,0 +1,1820 @@
+{
+  "schema": "momentum.m3QualLivePostCorrections.compact.v1",
+  "generatedAt": "2026-12-09T19:54:59.946Z",
+  "repoRevision": "0411784e",
+  "expectedDigest": "52cff6af",
+  "replayFingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "digestMatch": false,
+  "digestGapNote": "LIVE_INPUTS pack digest 52cff6af; fingerprint reconstruit a58e35de (challenges backup) / a2125959 (sans). nameMapDigest a51a5bdf OK. Ne pas comparer aux snapshots 8e2da9fb/8498d04b.",
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "cardCount": 759,
+  "claimCount": 759,
+  "elapsedMs": 169963,
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-09",
+        "end": "2026-12-09"
+      },
+      "ms": 18481,
+      "all": 14,
+      "selected": 6,
+      "accessible": 14,
+      "priority": 6,
+      "reserve": 8
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-03",
+        "end": "2026-12-09"
+      },
+      "ms": 20273,
+      "all": 65,
+      "selected": 11,
+      "accessible": 64,
+      "priority": 11,
+      "reserve": 53
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-10",
+        "end": "2026-12-09"
+      },
+      "ms": 27788,
+      "all": 108,
+      "selected": 11,
+      "accessible": 104,
+      "priority": 11,
+      "reserve": 93
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-09",
+        "end": "2026-12-09"
+      },
+      "ms": 26824,
+      "all": 116,
+      "selected": 11,
+      "accessible": 114,
+      "priority": 11,
+      "reserve": 103
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-10",
+        "end": "2026-12-09"
+      },
+      "ms": 18801,
+      "all": 119,
+      "selected": 11,
+      "accessible": 115,
+      "priority": 11,
+      "reserve": 104
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-10",
+        "end": "2026-12-09"
+      },
+      "ms": 18350,
+      "all": 122,
+      "selected": 11,
+      "accessible": 118,
+      "priority": 11,
+      "reserve": 107
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-10",
+        "end": "2026-12-09"
+      },
+      "ms": 19979,
+      "all": 116,
+      "selected": 11,
+      "accessible": 114,
+      "priority": 11,
+      "reserve": 103
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-09"
+      },
+      "ms": 18183,
+      "all": 118,
+      "selected": 11,
+      "accessible": 116,
+      "priority": 11,
+      "reserve": 105
+    }
+  },
+  "schemaOk": true,
+  "integrityOk": true,
+  "semanticSportingChecks": {
+    "pass": 0,
+    "fail": 0,
+    "skip": 759,
+    "cards": 759,
+    "rows": 759
+  },
+  "games": {
+    "A": {
+      "pass": true,
+      "counters": {
+        "missingClaims": 0,
+        "fusedSourcesRepublished": 0,
+        "unpairedDensities": 0,
+        "inventedCauses": 0,
+        "factualConflicts": 0,
+        "identityMerges": 0
+      },
+      "note": "exécuté sur insights 7d"
+    },
+    "B": {
+      "pass": true,
+      "counters": {
+        "referenceHits": 11,
+        "superficialOnly": 0,
+        "incorrectAttractive": 0
+      },
+      "note": "exécuté sur insights 7d"
+    },
+    "C": {
+      "pass": true,
+      "counters": {
+        "exactDuplicatesAccessible": 0,
+        "fusedSourcesAccessible": 0,
+        "admissiblePreserved": true,
+        "horizonConfusion": 0
+      },
+      "caseIds": [
+        "C-1"
+      ],
+      "note": "ne pas assimiler à C-2 si absent des cases"
+    }
+  },
+  "semanticCompareClasses": {
+    "conclusion_identique": 163,
+    "texte_seulement_modifie": 108,
+    "conclusion_enrichie": 67,
+    "conclusion_remplacee": 0,
+    "conclusion_sortie_legitimement": 12,
+    "conclusion_devenue_invalide": 0,
+    "conclusion_absente_sans_justification": 75
+  },
+  "priority7dBeforeGate": [
+    {
+      "kind": "disc_composed_relative_concentration",
+      "title": "Concentration relative au-delà du volume général",
+      "disposition": null
+    },
+    {
+      "kind": "disc_th_concentration_now",
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours",
+      "disposition": null
+    },
+    {
+      "kind": "disc_th_rhythm_trajectory",
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "disposition": null
+    },
+    {
+      "kind": "disc_volume_shape",
+      "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+      "disposition": null
+    },
+    {
+      "kind": "disc_session_family_structure",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "disposition": null
+    },
+    {
+      "kind": "disc_sleep_week",
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits",
+      "disposition": null
+    },
+    {
+      "kind": "disc_muscle_exposure_shift",
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente",
+      "disposition": null
+    },
+    {
+      "kind": "disc_session_family_variant",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "disposition": null
+    },
+    {
+      "kind": "disc_th_composition_now",
+      "title": "Les biceps portent une part nette de ces 7 jours",
+      "disposition": null
+    },
+    {
+      "kind": "disc_p7_practice_projection",
+      "title": "Scénario: continuité de pratique si le rythme tient",
+      "disposition": null
+    },
+    {
+      "kind": "disc_p7_recovery_context",
+      "title": "Exposition musculaire: rythme en évolution",
+      "disposition": null
+    }
+  ],
+  "priority7dAfterGate": [
+    {
+      "kind": "disc_composed_relative_concentration",
+      "title": "Concentration relative au-delà du volume général"
+    },
+    {
+      "kind": "disc_th_concentration_now",
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours"
+    },
+    {
+      "kind": "disc_th_rhythm_trajectory",
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant"
+    },
+    {
+      "kind": "disc_volume_shape",
+      "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude"
+    },
+    {
+      "kind": "disc_session_family_structure",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées"
+    },
+    {
+      "kind": "disc_sleep_week",
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits"
+    },
+    {
+      "kind": "disc_muscle_exposure_shift",
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente"
+    },
+    {
+      "kind": "disc_session_family_variant",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun"
+    },
+    {
+      "kind": "disc_th_composition_now",
+      "title": "Les biceps portent une part nette de ces 7 jours"
+    },
+    {
+      "kind": "disc_p7_practice_projection",
+      "title": "Scénario: continuité de pratique si le rythme tient"
+    },
+    {
+      "kind": "disc_p7_recovery_context",
+      "title": "Exposition musculaire: rythme en évolution"
+    }
+  ],
+  "pseudoPlancheDemoted": true,
+  "reservePseudo": [
+    {
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "disposition": "demoted_priority"
+    }
+  ],
+  "mechanisms": {
+    "facePull": {
+      "name": "Face pull",
+      "shape": "net_rise",
+      "earlyMean": 45,
+      "lateMean": 60,
+      "mech": "more_sets_same_reps",
+      "authority": "mixed",
+      "before": {
+        "setCount": 3,
+        "perSet": 15,
+        "volume": 45,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-07-30",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "legacy_unknown"
+          },
+          {
+            "date": "2026-08-20",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-08-27",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-09-30",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 15,
+        "volume": 60,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-10-14",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-11",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-18",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-12-02",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Face pull : le volume par séance progresse",
+      "composedTitle": "Face pull : volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle : le journal montre une organisation du travail reproduite. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes (autour de 44 répétitions par séance) et Tractions supination (autour de 20 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique."
+    },
+    "elevations": {
+      "name": "Élévations latérales",
+      "shape": "net_rise",
+      "earlyMean": 45,
+      "lateMean": 60,
+      "mech": "more_sets_same_reps",
+      "authority": "mixed",
+      "before": {
+        "setCount": 3,
+        "perSet": 15,
+        "volume": 45,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-07-30",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "legacy_unknown"
+          },
+          {
+            "date": "2026-08-20",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-08-27",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-09-30",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 15,
+        "volume": 60,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-10-14",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-11",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-18",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-12-02",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Élévations latérales : le volume par séance progresse",
+      "composedTitle": "Élévations latérales : volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle : le journal montre une organisation du travail reproduite. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique."
+    },
+    "hyperMonday": {
+      "name": "Hyperextension",
+      "shape": "repeated_recent_exceptions",
+      "earlyMean": 48,
+      "lateMean": 32,
+      "mech": "stable_format",
+      "authority": "documented_reconstructed",
+      "before": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 3,
+        "sample": [
+          {
+            "date": "2026-10-19",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-10-26",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-02",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 3,
+        "sample": [
+          {
+            "date": "2026-11-09",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-16",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-23",
+            "scheme": "2×12",
+            "total": 24,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "composedTitle": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "body": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. Volume sans tendance early→late claire, avec variabilité entre séances. 2 séance(s) n’ont qu’un total — la structure de séries n’est pas connue partout."
+    },
+    "hyperFriday": {
+      "name": "Hyperextension",
+      "shape": "plateau",
+      "earlyMean": 48,
+      "lateMean": 48,
+      "mech": "stable_format",
+      "authority": "documented_reconstructed",
+      "before": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-10-02",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-10-16",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-10-30",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-06",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-11-13",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-20",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-27",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-12-04",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Hyperextension : niveau récemment stable",
+      "composedTitle": "Hyperextension : volume par séance stable",
+      "body": "Le volume par séance de Hyperextension reste autour de ≈48 répétitions, avec peu de variation d’une séance à l’autre. Le format de séries observé est resté identique (4 × 12). Le volume par séance reste récemment stable."
+    }
+  },
+  "chronologiesFocus": {
+    "Élévations latérales::304": {
+      "sessionCount": 17,
+      "focusRows": [
+        {
+          "date": "2026-07-15",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 15,
+          "level": "B_manual",
+          "sets": [
+            5,
+            5,
+            5
+          ],
+          "sum": 15,
+          "method": "manual_or_unset",
+          "scheme": "3×5"
+        },
+        {
+          "date": "2026-07-16",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "B_manual",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "manual_or_unset",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-22",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "D_contradiction",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": null,
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-09-30",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-12-02",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        }
+      ]
+    },
+    "Face pull::306": {
+      "sessionCount": 17,
+      "focusRows": [
+        {
+          "date": "2026-07-15",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 15,
+          "level": "D_contradiction",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": null,
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-16",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "B_manual",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "manual_or_unset",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-22",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "D_contradiction",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": null,
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-09-30",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-12-02",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        }
+      ]
+    },
+    "Pompes pseudo-planche::302": {
+      "sessionCount": 12,
+      "focusRows": [
+        {
+          "date": "2026-07-16",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "B_manual",
+          "sets": [
+            10,
+            10,
+            10
+          ],
+          "sum": 30,
+          "method": "manual_or_unset",
+          "scheme": "3×10"
+        },
+        {
+          "date": "2026-07-22",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "B_manual",
+          "sets": [
+            10,
+            10,
+            10
+          ],
+          "sum": 30,
+          "method": "manual_or_unset",
+          "scheme": "3×10"
+        },
+        {
+          "date": "2026-09-30",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        },
+        {
+          "date": "2026-12-02",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        }
+      ]
+    },
+    "Hyperextension::703294235": {
+      "sessionCount": 10,
+      "focusRows": [
+        {
+          "date": "2026-11-23",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 24,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "habit",
+          "scheme": "2×12"
+        },
+        {
+          "date": "2026-11-30",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "D_contradiction",
+          "sets": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "habit",
+          "scheme": "2×12"
+        },
+        {
+          "date": "2026-12-07",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 24,
+          "level": "D_contradiction",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        }
+      ]
+    },
+    "Hyperextension::1979012181": {
+      "sessionCount": 8,
+      "focusRows": []
+    }
+  },
+  "publishedSamples": {
+    "facePull3m": {
+      "id": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "role": "priority",
+      "order": 4,
+      "period": "3m",
+      "kind": "disc_freq_progress_low",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Le retour s’observe sur plusieurs séances de la période. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé. Cette lecture s’appuie aussi sur 3 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "evidence": "low · 5 j · net_rise",
+      "family": "program_freq_progress",
+      "disposition": "promoted_over_legacy",
+      "collapsedInto": null,
+      "hierarchyLink": null,
+      "parentId": null,
+      "childIds": null,
+      "phenomenonId": "ex:306|freq_progress_low|text:face pull : volume compatible avec une série supplémentaire|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+      "claimId": "3m|ex:306|freq_progress_low|text:face pull : volume compatible avec une série supplémentaire|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e|win:2026-09-09:2026-12-09|pop:recorded_activity",
+      "phenomenonClaimId": "ex:306|freq_progress_low|text:face pull : volume compatible avec une série supplémentaire|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+      "population": {
+        "id": "recorded_activity",
+        "label": null
+      },
+      "limitations": [],
+      "observedValues": [
+        {
+          "id": "recentReps",
+          "value": 300,
+          "unit": "reps"
+        },
+        {
+          "id": "windowTotalReps",
+          "value": 300,
+          "unit": "reps"
+        },
+        {
+          "id": "prevWindowTotalReps",
+          "value": 391,
+          "unit": "reps"
+        },
+        {
+          "id": "windowMeanPerSession",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "arcEarlyMean",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "arcLateMean",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-07-30",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-08-20",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-08-27",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-09-30",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-14",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-11",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-18",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-12-02",
+          "value": 60,
+          "unit": "reps"
+        }
+      ],
+      "sharedFacts": null,
+      "memory": null,
+      "metrics": {
+        "windowMeanPerSession": null,
+        "arcEarlyMean": null,
+        "arcLateMean": null,
+        "windowStart": null,
+        "windowEnd": null,
+        "totalReps": null,
+        "relativeConcentration": null,
+        "exerciseId": "306",
+        "exerciseName": "Face pull",
+        "name": "Face pull",
+        "date": null,
+        "returnDate": null,
+        "peakDate": null,
+        "dates": [
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "confirmationDates": null,
+        "gapDays": null,
+        "mechanism": null,
+        "thesis": null,
+        "composition": null,
+        "population": null,
+        "prevReps": 391,
+        "currentReps": null,
+        "episodeId": null,
+        "phenomenonId": null,
+        "conclusionScope": null,
+        "coverageComparability": null,
+        "contributionRegistry": null,
+        "sharedFacts": null,
+        "factRegistry": null,
+        "memory": null,
+        "producer": null,
+        "narrativeAuthority": null,
+        "readingMode": null,
+        "selectionMarginal": {
+          "intrinsic": 137,
+          "overlap": 0,
+          "partialOverlap": 0,
+          "value": 137,
+          "collapsedInto": null,
+          "overlapReason": null,
+          "partialCollapsedInto": null,
+          "partialReason": null
+        }
+      },
+      "selectionReason": "p6_priority",
+      "rival": null
+    },
+    "elevations6m": {
+      "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "role": "reserve",
+      "order": 32,
+      "period": "6m",
+      "kind": "disc_exercise_progress",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série.",
+      "evidence": "14 séances · hausse nette · 33.3 % · 3×15→4×15",
+      "family": "exercise_progress",
+      "disposition": "autonomous",
+      "collapsedInto": null,
+      "hierarchyLink": null,
+      "parentId": null,
+      "childIds": null,
+      "phenomenonId": "ex:304|exercise_progress|text:élévations latérales : volume compatible avec une série supplémentaire|sur 8 séances, le volume moyen de répétitions enregistré pour élévations latérales passe d’environ 45 à 60 répétitions p",
+      "claimId": "6m|ex:304|exercise_progress|text:élévations latérales : volume compatible avec une série supplémentaire|sur 8 séances, le volume moyen de répétitions enregistré pour élévations latérales passe d’environ 45 à 60 répétitions p|win:2026-06-10:2026-12-09|pop:recorded_activity",
+      "phenomenonClaimId": "ex:304|exercise_progress|text:élévations latérales : volume compatible avec une série supplémentaire|sur 8 séances, le volume moyen de répétitions enregistré pour élévations latérales passe d’environ 45 à 60 répétitions p",
+      "population": {
+        "id": "recorded_activity",
+        "label": null
+      },
+      "limitations": [],
+      "observedValues": [
+        {
+          "id": "recentReps",
+          "value": 690,
+          "unit": "reps"
+        },
+        {
+          "id": "windowTotalReps",
+          "value": 690,
+          "unit": "reps"
+        },
+        {
+          "id": "prevWindowTotalReps",
+          "value": 135,
+          "unit": "reps"
+        },
+        {
+          "id": "windowMeanPerSession",
+          "value": 49.3,
+          "unit": "reps"
+        },
+        {
+          "id": "arcEarlyMean",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "arcLateMean",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-07-30",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-08-20",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-08-27",
+          "value": 45,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-09-30",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-14",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-11",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-18",
+          "value": 60,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-12-02",
+          "value": 60,
+          "unit": "reps"
+        }
+      ],
+      "sharedFacts": null,
+      "memory": null,
+      "metrics": {
+        "windowMeanPerSession": null,
+        "arcEarlyMean": null,
+        "arcLateMean": null,
+        "windowStart": null,
+        "windowEnd": null,
+        "totalReps": null,
+        "relativeConcentration": null,
+        "exerciseId": "304",
+        "exerciseName": "Élévations latérales",
+        "name": "Élévations latérales",
+        "date": null,
+        "returnDate": null,
+        "peakDate": null,
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "confirmationDates": null,
+        "gapDays": null,
+        "mechanism": null,
+        "thesis": null,
+        "composition": "slot_matched_trajectory",
+        "population": null,
+        "prevReps": 135,
+        "currentReps": null,
+        "episodeId": null,
+        "phenomenonId": null,
+        "conclusionScope": null,
+        "coverageComparability": null,
+        "contributionRegistry": null,
+        "sharedFacts": null,
+        "factRegistry": null,
+        "memory": null,
+        "producer": null,
+        "narrativeAuthority": null,
+        "readingMode": null,
+        "selectionMarginal": {
+          "intrinsic": 118,
+          "overlap": 0,
+          "partialOverlap": 0,
+          "value": 118,
+          "collapsedInto": null,
+          "overlapReason": null,
+          "partialCollapsedInto": null,
+          "partialReason": null
+        }
+      },
+      "selectionReason": "p6_reserve",
+      "rival": null
+    },
+    "hyper7dVsHabit": {
+      "id": "disc_vs_habit|ex:703294235|dates:2026-09-28,2026-10-12,2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-23,2026-11-30,2026-12-07|aspect:default",
+      "role": "reserve",
+      "order": 20,
+      "period": "7d",
+      "kind": "disc_vs_habit",
+      "title": "Hyperextension: ces 7 jours sont en retrait de ton niveau habituel",
+      "body": "Tes séances de hyperextension se situent habituellement à 48 répétitions. Les 24 répétitions du 7 décembre 2026 placent cette séance environ 50,0 % en dessous de ton niveau habituel. Sur ces 7 jours, tu as accumulé 24 répétitions de ce mouvement (1 séance). Ce n'est pas un record: c'est un écart à ce que tu reproduis d'habitude.",
+      "evidence": "24 vs habituel 48 · −50,0 %",
+      "family": "vs_habit",
+      "disposition": "autonomous",
+      "collapsedInto": null,
+      "hierarchyLink": null,
+      "parentId": null,
+      "childIds": null,
+      "phenomenonId": "ex:703294235|vs_habit|text:hyperextension : ces 7 jours sont en retrait de ton niveau habituel|tes séances de hyperextension se situent habituellement à 48 répétitions. les 24 répétitions du 7 décembre 2026 placent ",
+      "claimId": "7d|ex:703294235|vs_habit|text:hyperextension : ces 7 jours sont en retrait de ton niveau habituel|tes séances de hyperextension se situent habituellement à 48 répétitions. les 24 répétitions du 7 décembre 2026 placent |win:2026-12-03:2026-12-09|pop:recorded_activity",
+      "phenomenonClaimId": "ex:703294235|vs_habit|text:hyperextension : ces 7 jours sont en retrait de ton niveau habituel|tes séances de hyperextension se situent habituellement à 48 répétitions. les 24 répétitions du 7 décembre 2026 placent ",
+      "population": {
+        "id": "recorded_activity",
+        "label": null
+      },
+      "limitations": [],
+      "observedValues": [
+        {
+          "id": "sessionReps:2026-09-28",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-12",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-19",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-26",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-02",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-09",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-16",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-23",
+          "value": 24,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-30",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-12-07",
+          "value": 24,
+          "unit": "reps"
+        }
+      ],
+      "sharedFacts": null,
+      "memory": null,
+      "metrics": {
+        "windowMeanPerSession": null,
+        "arcEarlyMean": null,
+        "arcLateMean": null,
+        "windowStart": null,
+        "windowEnd": null,
+        "totalReps": null,
+        "relativeConcentration": null,
+        "exerciseId": "703294235",
+        "exerciseName": "Hyperextension",
+        "name": "Hyperextension",
+        "date": null,
+        "returnDate": null,
+        "peakDate": null,
+        "dates": [
+          "2026-09-28",
+          "2026-10-12",
+          "2026-10-19",
+          "2026-10-26",
+          "2026-11-02",
+          "2026-11-09",
+          "2026-11-16",
+          "2026-11-23"
+        ],
+        "confirmationDates": null,
+        "gapDays": null,
+        "mechanism": null,
+        "thesis": null,
+        "composition": null,
+        "population": null,
+        "prevReps": null,
+        "currentReps": 24,
+        "episodeId": null,
+        "phenomenonId": null,
+        "conclusionScope": null,
+        "coverageComparability": null,
+        "contributionRegistry": null,
+        "sharedFacts": null,
+        "factRegistry": null,
+        "memory": null,
+        "producer": null,
+        "narrativeAuthority": null,
+        "readingMode": null,
+        "selectionMarginal": {
+          "intrinsic": 36,
+          "overlap": 0,
+          "partialOverlap": 0,
+          "value": 36,
+          "collapsedInto": null,
+          "overlapReason": null,
+          "partialCollapsedInto": null,
+          "partialReason": null
+        }
+      },
+      "selectionReason": "p6_reserve",
+      "rival": null
+    },
+    "pseudo7d": {
+      "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "role": "priority",
+      "order": 6,
+      "period": "7d",
+      "kind": "disc_structural_memory",
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — mercredi: 3×12; dimanche: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+      "evidence": "3 séances · plateau · 0 % · 3×12→3×12 · mixed",
+      "family": "structural_memory",
+      "disposition": "promoted_over_legacy",
+      "collapsedInto": null,
+      "hierarchyLink": null,
+      "parentId": null,
+      "childIds": null,
+      "phenomenonId": "ex:302|structural_memory|text:pompes pseudo-planche : suivi hors de ces 7 jours|pompes pseudo-planche compte 0 répétitions dans ces 7 jours. le contexte des 30 jours place cette part à 17,9 % de ton t",
+      "claimId": "7d|ex:302|structural_memory|text:pompes pseudo-planche : suivi hors de ces 7 jours|pompes pseudo-planche compte 0 répétitions dans ces 7 jours. le contexte des 30 jours place cette part à 17,9 % de ton t|win:2026-12-03:2026-12-09|pop:recorded_activity",
+      "phenomenonClaimId": "ex:302|structural_memory|text:pompes pseudo-planche : suivi hors de ces 7 jours|pompes pseudo-planche compte 0 répétitions dans ces 7 jours. le contexte des 30 jours place cette part à 17,9 % de ton t",
+      "population": {
+        "id": "recorded_activity",
+        "label": null
+      },
+      "limitations": [
+        "program_variant_confounder"
+      ],
+      "observedValues": [
+        {
+          "id": "recentReps",
+          "value": 108,
+          "unit": "reps"
+        },
+        {
+          "id": "windowTotalReps",
+          "value": 108,
+          "unit": "reps"
+        },
+        {
+          "id": "prevWindowTotalReps",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "windowMeanPerSession",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "arcEarlyMean",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "arcLateMean",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "recentReps",
+          "value": 108,
+          "unit": "reps"
+        },
+        {
+          "id": "prevReps",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionCount",
+          "value": 3,
+          "unit": "sessions"
+        },
+        {
+          "id": "nowShare",
+          "value": 17.880794701986755,
+          "unit": "ratio"
+        },
+        {
+          "id": "thenShare",
+          "value": 4.37956204379562,
+          "unit": "ratio"
+        },
+        {
+          "id": "sessionReps:2026-11-11",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-18",
+          "value": 36,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-12-02",
+          "value": 36,
+          "unit": "reps"
+        }
+      ],
+      "sharedFacts": null,
+      "memory": null,
+      "metrics": {
+        "windowMeanPerSession": null,
+        "arcEarlyMean": null,
+        "arcLateMean": null,
+        "windowStart": null,
+        "windowEnd": null,
+        "totalReps": null,
+        "relativeConcentration": null,
+        "exerciseId": "302",
+        "exerciseName": "Pompes pseudo-planche",
+        "name": "Pompes pseudo-planche",
+        "date": null,
+        "returnDate": null,
+        "peakDate": null,
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "confirmationDates": null,
+        "gapDays": null,
+        "mechanism": null,
+        "thesis": null,
+        "composition": "program_prescription_compare",
+        "population": null,
+        "prevReps": 36,
+        "currentReps": null,
+        "episodeId": null,
+        "phenomenonId": null,
+        "conclusionScope": null,
+        "coverageComparability": null,
+        "contributionRegistry": null,
+        "sharedFacts": null,
+        "factRegistry": null,
+        "memory": null,
+        "producer": null,
+        "narrativeAuthority": null,
+        "readingMode": null,
+        "selectionMarginal": {
+          "intrinsic": 120,
+          "overlap": 0,
+          "partialOverlap": 0,
+          "value": 120,
+          "collapsedInto": null,
+          "overlapReason": null,
+          "partialCollapsedInto": null,
+          "partialReason": null
+        }
+      },
+      "selectionReason": "p6_priority",
+      "rival": null
+    },
+    "curl7d": [
+      {
+        "id": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+        "role": "reserve",
+        "order": 32,
+        "period": "7d",
+        "kind": "disc_repertoire_stability",
+        "title": "Le répertoire tient le même niveau",
+        "body": "11 mouvements conservent leur niveau. Cette stabilité du répertoire rassemble des maintiens qui, pris un par un, répètent la même conclusion. Références conservées : Tractions supination (dernière apparition le 7 décembre 2026): le niveau historique se maintient (2026-12-07) · Développé couché incliné aux haltères (dernière apparition le 8 décembre 2026): le niveau historique se maintient (2026-12-08) · Curl concentration (dernière apparition le 8 décembre 2026): le niveau historique se maintient (2026-12-08) · Tractions supination (dernière apparition le 4 décembre 2026): le niveau historique se maintient (2026-12-04) · Hyperextension: le niveau historique se maintient (2026-12-04) · Développé couché incliné aux haltères (dernière apparition le 6 décembre 2026): le niveau historique se maintient (2026-12-06) · Pompes inclinées: le niveau historique se maintient (2026-12-06) · Curl assis dos calé: le niveau historique se maintient (2026-12-06) · Curl Zottman: le niveau historique se maintient (2026-12-06) · Curl marteau (dernière apparition le 6 décembre 2026): le niveau historique se maintient (2026-12-06) · Curl concentration (dernière apparition le 6 décembre 2026): le niveau historique se maintient (2026-12-06).",
+        "evidence": "2026-12-07 · 2026-12-08 · 2026-12-08 · 2026-12-04 · 2026-12-04 · 2026-12-06 · 2026-12-06 · 2026-12-06 · 2026-12-06 · 2026-12-06 · 2026-12-06",
+        "family": "format_consolidation",
+        "disposition": "consolidated",
+        "collapsedInto": null,
+        "hierarchyLink": null,
+        "parentId": null,
+        "childIds": null,
+        "phenomenonId": "ex:1993865426|format_consolidation|15,15",
+        "claimId": "7d|ex:1993865426|format_consolidation|15,15|win:2026-12-03:2026-12-09|pop:recorded_activity",
+        "phenomenonClaimId": "ex:1993865426|format_consolidation|15,15",
+        "population": {
+          "id": "recorded_activity",
+          "label": null
+        },
+        "limitations": [],
+        "observedValues": [
+          {
+            "id": "level",
+            "value": 15,
+            "unit": "reps"
+          },
+          {
+            "id": "returnReps",
+            "value": 15,
+            "unit": "reps"
+          },
+          {
+            "id": "supportCount",
+            "value": 10,
+            "unit": "sessions"
+          },
+          {
+            "id": "level",
+            "value": 15,
+            "unit": "reps"
+          },
+          {
+            "id": "supportCount",
+            "value": 10,
+            "unit": "sessions"
+          }
+        ],
+        "sharedFacts": null,
+        "memory": null,
+        "metrics": {
+          "windowMeanPerSession": null,
+          "arcEarlyMean": null,
+          "arcLateMean": null,
+          "windowStart": null,
+          "windowEnd": null,
+          "totalReps": null,
+          "relativeConcentration": null,
+          "exerciseId": "1993865426",
+          "exerciseName": "Tractions supination",
+          "name": "Tractions supination",
+          "date": "2026-12-07",
+          "returnDate": "2026-12-07",
+          "peakDate": null,
+          "dates": [
+            "2026-12-07"
+          ],
+          "confirmationDates": null,
+          "gapDays": null,
+          "mechanism": "historical_maintenance",
+          "thesis": null,
+          "composition": null,
+          "population": null,
+          "prevReps": null,
+          "currentReps": 15,
+          "episodeId": null,
+          "phenomenonId": "format-consolidation:1993865426:15",
+          "conclusionScope": null,
+          "coverageComparability": null,
+          "contributionRegistry": null,
+          "sharedFacts": null,
+          "factRegistry": null,
+          "memory": null,
+          "producer": null,
+          "narrativeAuthority": null,
+          "readingMode": null,
+          "selectionMarginal": {
+            "intrinsic": 6,
+            "overlap": 0,
+            "partialOverlap": 0,
+            "value": 6,
+            "collapsedInto": null,
+            "overlapReason": null,
+            "partialCollapsedInto": null,
+            "partialReason": null
+          }
+        },
+        "selectionReason": "p6_reserve",
+        "rival": null
+      },
+      {
+        "id": "disc_format_consolidation|ex:2038578021|gap:2026-12-08|null|historical_maintenance",
+        "role": "reserve",
+        "order": 45,
+        "period": "7d",
+        "kind": "disc_format_consolidation",
+        "title": "Curl concentration (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+        "body": "Cette trajectoire (enregistrement distinct) s’appuie notamment sur les séances du 8 décembre 2026. Sur ces 7 jours, curl concentration maintient son niveau historique autour de 36 répétitions. Le niveau s'appuie sur 7 séances de l'historique. La fenêtre en contient 1 séance. Une séance de plus ne crée pas un nouveau phénomène. Contexte de séance probable: mardi (chevauchement 67 %).",
+        "evidence": "2026-12-08",
+        "family": "format_consolidation",
+        "disposition": "deepening_of_collective",
+        "collapsedInto": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+        "hierarchyLink": {
+          "ok": true,
+          "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+          "childId": "disc_format_consolidation|ex:2038578021|2026-12-08",
+          "relation": "repertoire_stability_support",
+          "reason": "redirected_parent_id_alias",
+          "proof": {
+            "groupingKind": "collective_support_not_interchangeable",
+            "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+            "childId": "disc_format_consolidation|ex:2038578021|2026-12-08",
+            "groupKey": "stable:format_level",
+            "metricId": "format_level",
+            "operator": "stable",
+            "subjectId": "2038578021",
+            "childMovement": "2038578021",
+            "childFormat": null,
+            "childConclusion": "Curl concentration (ligne vue jusqu’au 8 décembre 2026): le niveau historique se maintient",
+            "via": "narrative_coherence_consolidate",
+            "redirectedFrom": "disc_format_consolidation|ex:1993865426|2026-12-07",
+            "redirectedTo": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance"
+          }
+        },
+        "parentId": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+        "childIds": null,
+        "phenomenonId": "ex:2038578021|format_consolidation|36,36",
+        "claimId": "7d|ex:2038578021|format_consolidation|36,36|win:2026-12-03:2026-12-09|pop:recorded_activity",
+        "phenomenonClaimId": "ex:2038578021|format_consolidation|36,36",
+        "population": {
+          "id": "recorded_activity",
+          "label": null
+        },
+        "limitations": [],
+        "observedValues": [
+          {
+            "id": "level",
+            "value": 36,
+            "unit": "reps"
+          },
+          {
+            "id": "returnReps",
+            "value": 36,
+            "unit": "reps"
+          },
+          {
+            "id": "supportCount",
+            "value": 7,
+            "unit": "sessions"
+          },
+          {
+            "id": "level",
+            "value": 36,
+            "unit": "reps"
+          },
+          {
+            "id": "supportCount",
+            "value": 7,
+            "unit": "sessions"
+          }
+        ],
+        "sharedFacts": null,
+        "memory": null,
+        "metrics": {
+          "windowMeanPerSession": null,
+          "arcEarlyMean": null,
+          "arcLateMean": null,
+          "windowStart": null,
+          "windowEnd": null,
+          "totalReps": null,
+          "relativeConcentration": null,
+          "exerciseId": "2038578021",
+          "exerciseName": "Curl concentration",
+          "name": "Curl concentration",
+          "date": "2026-12-08",
+          "returnDate": "2026-12-08",
+          "peakDate": null,
+          "dates": [
+            "2026-12-08"
+          ],
+          "confirmationDates": null,
+          "gapDays": null,
+          "mechanism": "historical_maintenance",
+          "thesis": null,
+          "composition": "slot_matched_trajectory",
+          "population": null,
+          "prevReps": null,
+          "currentReps": 36,
+          "episodeId": null,
+          "phenomenonId": "format-consolidation:2038578021:36",
+          "conclusionScope": null,
+          "coverageComparability": null,
+          "contributionRegistry": null,
+          "sharedFacts": null,
+          "factRegistry": null,
+          "memory": null,
+          "producer": null,
+          "narrativeAuthority": null,
+          "readingMode": null,
+          "selectionMarginal": null
+        },
+        "selectionReason": "verified_hierarchy_deepening",
+        "rival": null
+      },
+      {
+        "id": "disc_format_consolidation|ex:1343403170|gap:2026-12-06|null|historical_maintenance",
+        "role": "reserve",
+        "order": 53,
+        "period": "7d",
+        "kind": "disc_format_consolidation",
+        "title": "Curl concentration (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+        "body": "Cette trajectoire (enregistrement distinct) s’appuie notamment sur les séances du 6 décembre 2026. Sur ces 7 jours, curl concentration maintient son niveau historique autour de 36 répétitions. Le niveau s'appuie sur 6 séances de l'historique. La fenêtre en contient 1 séance. Une séance de plus ne crée pas un nouveau phénomène. Contexte de séance probable: mardi (chevauchement 67 %).",
+        "evidence": "2026-12-06",
+        "family": "format_consolidation",
+        "disposition": "deepening_of_collective",
+        "collapsedInto": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+        "hierarchyLink": {
+          "ok": true,
+          "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+          "childId": "disc_format_consolidation|ex:1343403170|2026-12-06",
+          "relation": "repertoire_stability_support",
+          "reason": "redirected_parent_id_alias",
+          "proof": {
+            "groupingKind": "collective_support_not_interchangeable",
+            "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+            "childId": "disc_format_consolidation|ex:1343403170|2026-12-06",
+            "groupKey": "stable:format_level",
+            "metricId": "format_level",
+            "operator": "stable",
+            "subjectId": "1343403170",
+            "childMovement": "1343403170",
+            "childFormat": null,
+            "childConclusion": "Curl concentration (ligne vue jusqu’au 6 décembre 2026): le niveau historique se maintient",
+            "via": "narrative_coherence_consolidate",
+            "redirectedFrom": "disc_format_consolidation|ex:1993865426|2026-12-07",
+            "redirectedTo": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance"
+          }
+        },
+        "parentId": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+        "childIds": null,
+        "phenomenonId": "ex:1343403170|format_consolidation|36,36",
+        "claimId": "7d|ex:1343403170|format_consolidation|36,36|win:2026-12-03:2026-12-09|pop:recorded_activity",
+        "phenomenonClaimId": "ex:1343403170|format_consolidation|36,36",
+        "population": {
+          "id": "recorded_activity",
+          "label": null
+        },
+        "limitations": [],
+        "observedValues": [
+          {
+            "id": "level",
+            "value": 36,
+            "unit": "reps"
+          },
+          {
+            "id": "returnReps",
+            "value": 36,
+            "unit": "reps"
+          },
+          {
+            "id": "supportCount",
+            "value": 6,
+            "unit": "sessions"
+          },
+          {
+            "id": "level",
+            "value": 36,
+            "unit": "reps"
+          },
+          {
+            "id": "supportCount",
+            "value": 6,
+            "unit": "sessions"
+          }
+        ],
+        "sharedFacts": null,
+        "memory": null,
+        "metrics": {
+          "windowMeanPerSession": null,
+          "arcEarlyMean": null,
+          "arcLateMean": null,
+          "windowStart": null,
+          "windowEnd": null,
+          "totalReps": null,
+          "relativeConcentration": null,
+          "exerciseId": "1343403170",
+          "exerciseName": "Curl concentration",
+          "name": "Curl concentration",
+          "date": "2026-12-06",
+          "returnDate": "2026-12-06",
+          "peakDate": null,
+          "dates": [
+            "2026-12-06"
+          ],
+          "confirmationDates": null,
+          "gapDays": null,
+          "mechanism": "historical_maintenance",
+          "thesis": null,
+          "composition": "slot_matched_trajectory",
+          "population": null,
+          "prevReps": null,
+          "currentReps": 36,
+          "episodeId": null,
+          "phenomenonId": "format-consolidation:1343403170:36",
+          "conclusionScope": null,
+          "coverageComparability": null,
+          "contributionRegistry": null,
+          "sharedFacts": null,
+          "factRegistry": null,
+          "memory": null,
+          "producer": null,
+          "narrativeAuthority": null,
+          "readingMode": null,
+          "selectionMarginal": null
+        },
+        "selectionReason": "verified_hierarchy_deepening",
+        "rival": null
+      }
+    ]
+  },
+  "underexploration": {
+    "relation": "session_x_cycle",
+    "question": "Les séances se complètent-elles réellement ?",
+    "applicability": "in_scope",
+    "status": "never_tested",
+    "methodExecuted": null,
+    "candidatesExamined": 0,
+    "hypothesesPlausible": [],
+    "conclusions": [],
+    "abstentionReason": "no_producer_or_trigger_in_window",
+    "pass4Touches": 0,
+    "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+  },
+  "verdictAxes": {
+    "exactitude": "GO_TECH_PARTIAL_QUAL",
+    "mecanismes": "GO_WITH_QUALIFICATION",
+    "profondeur": "PARTIAL",
+    "pertinence": "PARTIAL_EDITORIAL_IMPROVED",
+    "temporalite": "GO_PSEUDO_DEMOTE",
+    "edition": "OPEN_HUMAN"
+  },
+  "mission3": "OPEN_UNTIL_HUMAN_VALIDATION"
+}

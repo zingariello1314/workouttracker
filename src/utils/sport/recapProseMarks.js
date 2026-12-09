@@ -17,13 +17,15 @@ export const RECAP_VALUE_UNITS =
 
 /**
  * Réécrit les dates paddées jj/mm[/aaaa] en long français.
- * Évite de toucher aux ratios du type « 2,7 / 5 ».
+ * Évite de toucher aux ratios du type « 2,7 / 5 » ou « 11/12 » (fraction),
+ * qui ne sont pas des dates sans année ni contexte « le/du/au ».
  */
 export function expandSlashDatesInProse(text) {
   return String(text || '').replace(
-    /\b(\d{2})\s*\/\s*(\d{2})(?:\s*\/\s*(\d{2,4}))?\b/g,
-    (full, dd, mm, yy) => {
-      if (!MONTHS_OK.has(mm)) return full;
+    /(?:\b(le|du|au|en|depuis|jusqu['’]au)\s+)?\b(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?\b/gi,
+    (full, dateCue, dd, mm, yy) => {
+      const mmPad = String(mm).padStart(2, '0');
+      if (!MONTHS_OK.has(mmPad)) return full;
       const day = Number(dd);
       const month = Number(mm);
       if (day < 1 || day > 31) return full;
@@ -32,13 +34,16 @@ export function expandSlashDatesInProse(text) {
         year = Number(yy);
         if (year < 100) year += 2000;
       }
+      // Fraction statistique (11/12, 5/11) : pas d’année et pas de repère calendaire.
+      if (!year && !dateCue) return full;
       const date = new Date(year || 2000, month - 1, day);
       if (Number.isNaN(date.getTime()) || date.getDate() !== day) return full;
-      return date.toLocaleDateString('fr-FR', {
+      const formatted = date.toLocaleDateString('fr-FR', {
         day: 'numeric',
         month: 'long',
         ...(year ? { year: 'numeric' } : {})
       });
+      return dateCue ? `${dateCue} ${formatted}` : formatted;
     }
   );
 }

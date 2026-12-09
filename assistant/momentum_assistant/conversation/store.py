@@ -32,6 +32,9 @@ class Conversation:
     active_request_id: str | None = None
     # Empreinte session (sha256 tronquée) ou "master" — cloisonnement MA3-A verify
     owner_key: str | None = None
+    # Identité durable Momentum (MA3 bis) — reprise après nouvel appairage
+    owner_id: str | None = None
+    work_id: str | None = None
 
     def public(self) -> dict[str, Any]:
         return {
@@ -41,7 +44,9 @@ class Conversation:
             "state": self.state,
             "messageCount": len(self.messages),
             "activeRequestId": self.active_request_id,
-            "owned": bool(self.owner_key),
+            "owned": bool(self.owner_key or self.owner_id),
+            "workId": self.work_id,
+            "durableOwner": bool(self.owner_id),
             "messages": [
                 {
                     "id": m.id,
@@ -62,17 +67,30 @@ class ConversationStore:
         self._lock = threading.RLock()
         self._items: dict[str, Conversation] = {}
 
-    def create(self, *, owner_key: str | None = None) -> Conversation:
+    def create(
+        self,
+        *,
+        owner_key: str | None = None,
+        owner_id: str | None = None,
+        work_id: str | None = None,
+        conversation_id: str | None = None,
+    ) -> Conversation:
         now = time.time()
         conv = Conversation(
-            id=uuid.uuid4().hex,
+            id=conversation_id or uuid.uuid4().hex,
             created_at=now,
             updated_at=now,
             owner_key=owner_key,
+            owner_id=owner_id,
+            work_id=work_id,
         )
         with self._lock:
             self._items[conv.id] = conv
         return conv
+
+    def put(self, conv: Conversation) -> None:
+        with self._lock:
+            self._items[conv.id] = conv
 
     def get(self, conversation_id: str) -> Conversation | None:
         with self._lock:

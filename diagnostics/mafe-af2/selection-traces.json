@@ -1,0 +1,2499 @@
+{
+  "generatedAt": "2026-12-09T22:35:12.505Z",
+  "lot": "AF2",
+  "thresholds": {
+    "EXECUTION_LOW": 4,
+    "EXECUTION_HIGH": 8,
+    "EFFORT_HIGH": 8,
+    "EFFORT_LOW": 4,
+    "EXPERIENCE_LOW": 3,
+    "EXPERIENCE_HIGH": 8,
+    "ENERGY_LOW": 3,
+    "ENERGY_HIGH": 8,
+    "PERSONAL_LOW": 4,
+    "PERSONAL_HIGH": 8,
+    "CONCENTRATION_LOW": 4,
+    "MIN_RELEVANCE": 35,
+    "BUDGET_DEFAULT": 2,
+    "BUDGET_MAX": 3,
+    "MAX_DEPTH": 3
+  },
+  "decisionReasons": {
+    "SELECTED": "selected",
+    "RETAINED_FOR_STABILITY": "retained_for_stability",
+    "INELIGIBLE": "ineligible",
+    "DISABLED": "disabled",
+    "ALREADY_ANSWERED": "already_answered",
+    "ALREADY_COVERED": "already_covered",
+    "INSUFFICIENT_EVIDENCE": "insufficient_evidence",
+    "LOW_RELEVANCE": "low_relevance",
+    "REDUNDANT": "redundant",
+    "BUDGET_EXCEEDED": "budget_exceeded",
+    "DEPTH_EXCEEDED": "depth_exceeded",
+    "EXPLICITLY_DISABLED": "explicitly_disabled",
+    "SOFT_PREFERENCE_DEFERRED": "soft_preference_deferred"
+  },
+  "redundancyGroups": [
+    {
+      "id": "satisfaction_cluster",
+      "members": [
+        "main_satisfaction",
+        "pride_level",
+        "personal_rating"
+      ],
+      "note": "Proximité satisfaction / fierté / note perso — pas d’équivalence universelle"
+    },
+    {
+      "id": "regret_improve",
+      "members": [
+        "main_regret",
+        "improve_next"
+      ],
+      "note": "Regret vs intention d’amélioration"
+    },
+    {
+      "id": "limiter_cluster",
+      "members": [
+        "primary_limiter",
+        "technique_limiter",
+        "effort_demand_reason"
+      ],
+      "note": "Facteurs limitants / causes d’effort"
+    },
+    {
+      "id": "fatigue_timing",
+      "members": [
+        "premature_fatigue",
+        "difficulty_moment"
+      ],
+      "note": "Fatigue prématurée vs moment de difficulté"
+    },
+    {
+      "id": "technique_detail",
+      "members": [
+        "technique_sacrificed",
+        "technique_maintained",
+        "technical_aspects"
+      ],
+      "note": "Nuances techniques"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "A1_ordinary_satisfied",
+      "group": "A",
+      "labelFr": "Séance ordinaire satisfaisante — aucun besoin",
+      "inputSummary": {
+        "answerKeys": [
+          "experience",
+          "execution_quality",
+          "effort",
+          "energy_before",
+          "pain_presence",
+          "personal_rating"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [],
+        "coverageTags": [
+          "pain_absent"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 0
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": []
+    },
+    {
+      "id": "B1_low_execution_unknown_cause",
+      "group": "B",
+      "labelFr": "Exécution faible, cause inconnue",
+      "inputSummary": {
+        "answerKeys": [
+          "execution_quality"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 54,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "technique_sacrificed",
+            "decision": "redundant",
+            "relevance": 52,
+            "exclusions": [
+              "family:B_technique"
+            ]
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 54,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "redundant",
+          "exclusions": [
+            "family:B_technique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2_low_execution_known_cause",
+      "group": "B",
+      "labelFr": "Exécution faible, cause déjà connue",
+      "inputSummary": {
+        "answerKeys": [
+          "execution_quality",
+          "technique_limiter"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [
+          {
+            "id": "technique_sacrificed",
+            "decision": "already_covered"
+          }
+        ],
+        "needs": [
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [
+          "limiter_known",
+          "technique_limiter_known"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 0
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "complete",
+          "relevance": 0,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": null,
+          "decision": "already_covered",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "B3_low_execution_high_effort",
+      "group": "B",
+      "labelFr": "Exécution faible + effort élevé",
+      "inputSummary": {
+        "answerKeys": [
+          "execution_quality",
+          "effort"
+        ],
+        "budget": 3,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 74,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=3",
+              "effort=9"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "redundant",
+            "relevance": 72,
+            "exclusions": [
+              "limiter_cluster"
+            ]
+          },
+          {
+            "id": "technique_sacrificed",
+            "decision": "redundant",
+            "relevance": 52,
+            "exclusions": [
+              "family:B_technique"
+            ]
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "strong",
+            "evidence": [
+              "execution_quality=3",
+              "effort=9"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          },
+          {
+            "id": "effort_demand_reason",
+            "strength": "strong",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ]
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 3,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "strong",
+          "evidence": [
+            "execution_quality=3",
+            "effort=9"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 74,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "redundant",
+          "exclusions": [
+            "family:B_technique"
+          ]
+        },
+        {
+          "id": "effort_demand_reason",
+          "needId": "effort_demand_reason",
+          "semanticNeeds": [
+            "effort_demand_reason"
+          ],
+          "trigger": "effort_demand_reason",
+          "triggerStrength": "strong",
+          "evidence": [
+            "effort=9"
+          ],
+          "limits": [
+            "Effort élevé ≠ problème."
+          ],
+          "eligibility": {
+            "questionId": "effort_demand_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "low",
+          "family": "C_performance",
+          "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
+          "justificationFr": "Tu as évalué l’effort comme élevé.",
+          "decision": "redundant",
+          "exclusions": [
+            "limiter_cluster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B5_high_execution_high_effort",
+      "group": "B",
+      "labelFr": "Exécution élevée + effort élevé",
+      "inputSummary": {
+        "answerKeys": [
+          "execution_quality",
+          "effort"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "selected",
+            "relevance": 72,
+            "trigger": "effort_demand_reason",
+            "justificationFr": "Tu as évalué l’effort comme élevé.",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ],
+            "family": "C_performance"
+          },
+          {
+            "id": "technique_maintained",
+            "decision": "selected",
+            "relevance": 40,
+            "trigger": "technique_maintained_to_end",
+            "justificationFr": "Proposées d’après : execution_quality=9, effort=9.",
+            "evidence": [
+              "execution_quality=9",
+              "effort=9"
+            ],
+            "limits": [
+              "Pas systématique — valeur informative à confirmer."
+            ],
+            "family": "B_technique"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_maintained_to_end",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=9",
+              "effort=9"
+            ],
+            "limits": [
+              "Pas systématique — valeur informative à confirmer."
+            ]
+          },
+          {
+            "id": "effort_demand_reason",
+            "strength": "strong",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ]
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 2
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_maintained",
+          "needId": "technique_maintained_to_end",
+          "semanticNeeds": [
+            "technique_maintained_to_end"
+          ],
+          "trigger": "technique_maintained_to_end",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=9",
+            "effort=9"
+          ],
+          "limits": [
+            "Pas systématique — valeur informative à confirmer."
+          ],
+          "eligibility": {
+            "questionId": "technique_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 40,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu réussi à conserver la qualité de ton exécution jusqu’à la fin ?",
+          "justificationFr": "Proposées d’après : execution_quality=9, effort=9.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "effort_demand_reason",
+          "needId": "effort_demand_reason",
+          "semanticNeeds": [
+            "effort_demand_reason"
+          ],
+          "trigger": "effort_demand_reason",
+          "triggerStrength": "strong",
+          "evidence": [
+            "effort=9"
+          ],
+          "limits": [
+            "Effort élevé ≠ problème."
+          ],
+          "eligibility": {
+            "questionId": "effort_demand_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "low",
+          "family": "C_performance",
+          "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
+          "justificationFr": "Tu as évalué l’effort comme élevé.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "B6_localized_exercise_difficulty",
+      "group": "B",
+      "labelFr": "Difficulté localisée sur un exercice",
+      "inputSummary": {
+        "answerKeys": [],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": true
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "execution_hard_exercises",
+            "decision": "selected",
+            "relevance": 46,
+            "trigger": "technically_hard_exercises",
+            "justificationFr": "Proposées d’après : exécution faible localisée sur un exercice.",
+            "evidence": [
+              "exécution faible localisée sur un exercice"
+            ],
+            "limits": [
+              "Ne pas généraliser à toute la séance."
+            ],
+            "family": "B_technique"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technically_hard_exercises",
+            "strength": "moderate",
+            "evidence": [
+              "exécution faible localisée sur un exercice"
+            ],
+            "limits": [
+              "Ne pas généraliser à toute la séance."
+            ]
+          }
+        ],
+        "coverageTags": [
+          "execution_localized",
+          "exercise_execution_high",
+          "exercise_execution_low"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [
+            "a"
+          ],
+          "highExerciseIds": [
+            "b"
+          ]
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "execution_hard_exercises",
+          "needId": "technically_hard_exercises",
+          "semanticNeeds": [
+            "technically_hard_exercises"
+          ],
+          "trigger": "technically_hard_exercises",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "exécution faible localisée sur un exercice"
+          ],
+          "limits": [
+            "Ne pas généraliser à toute la séance."
+          ],
+          "eligibility": {
+            "questionId": "execution_hard_exercises",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 46,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Quels exercices t’ont présenté une difficulté technique ?",
+          "justificationFr": "Proposées d’après : exécution faible localisée sur un exercice.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "C1_low_energy_high_personal",
+      "group": "C",
+      "labelFr": "Énergie faible + note personnelle élevée",
+      "inputSummary": {
+        "answerKeys": [
+          "energy_before",
+          "personal_rating"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "low_energy_reason",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "low_energy_reason",
+            "justificationFr": "Ton énergie initiale était basse.",
+            "evidence": [
+              "energy_before=2"
+            ],
+            "limits": [],
+            "family": "A_initial_state"
+          },
+          {
+            "id": "main_satisfaction",
+            "decision": "selected",
+            "relevance": 40,
+            "trigger": "main_satisfaction",
+            "justificationFr": "Combinaison intéressante entre ton état et ta note personnelle.",
+            "evidence": [
+              "energy_before=2",
+              "personal_rating=9"
+            ],
+            "limits": [
+              "Combinaison cohérente possible — pas une contradiction."
+            ],
+            "family": "G_bilan"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "low_energy_reason",
+            "strength": "moderate",
+            "evidence": [
+              "energy_before=2"
+            ],
+            "limits": []
+          },
+          {
+            "id": "main_satisfaction",
+            "strength": "contextual",
+            "evidence": [
+              "energy_before=2",
+              "personal_rating=9"
+            ],
+            "limits": [
+              "Combinaison cohérente possible — pas une contradiction."
+            ]
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 2
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "low_energy_reason",
+          "needId": "low_energy_reason",
+          "semanticNeeds": [
+            "low_energy_reason"
+          ],
+          "trigger": "low_energy_reason",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "energy_before=2"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "low_energy_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "A_initial_state",
+          "promptFr": "Avais-tu identifié une raison particulière à ce manque d’énergie ?",
+          "justificationFr": "Ton énergie initiale était basse.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "main_satisfaction",
+          "needId": "main_satisfaction",
+          "semanticNeeds": [
+            "main_satisfaction"
+          ],
+          "trigger": "main_satisfaction",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "energy_before=2",
+            "personal_rating=9"
+          ],
+          "limits": [
+            "Combinaison cohérente possible — pas une contradiction."
+          ],
+          "eligibility": {
+            "questionId": "main_satisfaction",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 40,
+          "cost": "low",
+          "family": "G_bilan",
+          "promptFr": "Quelle a été ta principale satisfaction ?",
+          "justificationFr": "Combinaison intéressante entre ton état et ta note personnelle.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "C3_low_experience_high_personal",
+      "group": "C",
+      "labelFr": "Expérience faible + note personnelle élevée",
+      "inputSummary": {
+        "answerKeys": [
+          "experience",
+          "personal_rating"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "main_satisfaction",
+            "decision": "selected",
+            "relevance": 40,
+            "trigger": "main_satisfaction",
+            "justificationFr": "Combinaison intéressante entre ton état et ta note personnelle.",
+            "evidence": [
+              "experience=2",
+              "personal_rating=9"
+            ],
+            "limits": [],
+            "family": "G_bilan"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "main_satisfaction",
+            "strength": "contextual",
+            "evidence": [
+              "experience=2",
+              "personal_rating=9"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "main_satisfaction",
+          "needId": "main_satisfaction",
+          "semanticNeeds": [
+            "main_satisfaction"
+          ],
+          "trigger": "main_satisfaction",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "experience=2",
+            "personal_rating=9"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "main_satisfaction",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 40,
+          "cost": "low",
+          "family": "G_bilan",
+          "promptFr": "Quelle a été ta principale satisfaction ?",
+          "justificationFr": "Combinaison intéressante entre ton état et ta note personnelle.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "C4_high_experience_low_personal",
+      "group": "C",
+      "labelFr": "Expérience élevée + note personnelle faible",
+      "inputSummary": {
+        "answerKeys": [
+          "experience",
+          "personal_rating"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "main_regret",
+            "decision": "selected",
+            "relevance": 40,
+            "trigger": "main_regret",
+            "justificationFr": "Écart possible entre ressenti et bilan personnel.",
+            "evidence": [
+              "experience=9",
+              "personal_rating=3"
+            ],
+            "limits": [
+              "Séance agréable peut ne pas répondre aux attentes."
+            ],
+            "family": "G_bilan"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "main_regret",
+            "strength": "contextual",
+            "evidence": [
+              "experience=9",
+              "personal_rating=3"
+            ],
+            "limits": [
+              "Séance agréable peut ne pas répondre aux attentes."
+            ]
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "main_regret",
+          "needId": "main_regret",
+          "semanticNeeds": [
+            "main_regret"
+          ],
+          "trigger": "main_regret",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "experience=9",
+            "personal_rating=3"
+          ],
+          "limits": [
+            "Séance agréable peut ne pas répondre aux attentes."
+          ],
+          "eligibility": {
+            "questionId": "main_regret",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 40,
+          "cost": "low",
+          "family": "G_bilan",
+          "promptFr": "Quel a été ton principal regret ?",
+          "justificationFr": "Écart possible entre ressenti et bilan personnel.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "C6_low_concentration_low_execution",
+      "group": "C",
+      "labelFr": "Concentration faible + exécution faible",
+      "inputSummary": {
+        "answerKeys": [
+          "concentration_quality",
+          "execution_quality"
+        ],
+        "budget": 3,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 54,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "concentration_maintained",
+            "justificationFr": "Proposées d’après : concentration_quality=3, execution_quality=3.",
+            "evidence": [
+              "concentration_quality=3",
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ],
+            "family": "D_mental"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "technique_sacrificed",
+            "decision": "redundant",
+            "relevance": 52,
+            "exclusions": [
+              "family:B_technique"
+            ]
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "moderate",
+            "evidence": [
+              "concentration_quality=3",
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
+          }
+        ],
+        "coverageTags": [
+          "concentration_assessed"
+        ],
+        "budget": {
+          "cap": 3,
+          "used": 2
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 54,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "redundant",
+          "exclusions": [
+            "family:B_technique"
+          ]
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "concentration_quality=3",
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : concentration_quality=3, execution_quality=3.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "D1_pain_absent",
+      "group": "D",
+      "labelFr": "Douleur absente",
+      "inputSummary": {
+        "answerKeys": [
+          "pain_presence"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [],
+        "coverageTags": [
+          "pain_absent"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 0
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": []
+    },
+    {
+      "id": "D3_pain_yes_no_detail",
+      "group": "D",
+      "labelFr": "Douleur déclarée sans précision",
+      "inputSummary": {
+        "answerKeys": [
+          "pain_presence"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "pain_intensity",
+            "decision": "selected",
+            "relevance": 72,
+            "trigger": "pain_intensity",
+            "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": [
+              "Pas de diagnostic médical."
+            ],
+            "family": "F_pain"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "pain_effect",
+            "decision": "redundant",
+            "relevance": 52,
+            "exclusions": [
+              "family:F_pain"
+            ]
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "pain_intensity",
+            "strength": "strong",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": [
+              "Pas de diagnostic médical."
+            ]
+          },
+          {
+            "id": "pain_effect_on_session",
+            "strength": "moderate",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [
+          "pain_declared"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "pain_intensity",
+          "needId": "pain_intensity",
+          "semanticNeeds": [
+            "pain_intensity"
+          ],
+          "trigger": "pain_intensity",
+          "triggerStrength": "strong",
+          "evidence": [
+            "pain_presence=yes"
+          ],
+          "limits": [
+            "Pas de diagnostic médical."
+          ],
+          "eligibility": {
+            "questionId": "pain_intensity",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "low",
+          "family": "F_pain",
+          "promptFr": "Quelle était l’intensité de cette gêne ?",
+          "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "pain_effect",
+          "needId": "pain_effect_on_session",
+          "semanticNeeds": [
+            "pain_effect_on_session"
+          ],
+          "trigger": "pain_effect_on_session",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "pain_presence=yes"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "pain_effect",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "F_pain",
+          "promptFr": "Quel effet a eu cette gêne sur ton exécution ?",
+          "justificationFr": "Proposées d’après : pain_presence=yes.",
+          "decision": "redundant",
+          "exclusions": [
+            "family:F_pain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D5_pain_cancelled",
+      "group": "D",
+      "labelFr": "Douleur déclarée puis annulée (patch inapplicable)",
+      "inputSummary": {
+        "answerKeys": [
+          "pain_presence",
+          "pain_intensity",
+          "pain_region"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [],
+        "coverageTags": [
+          "pain_absent"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 0
+        },
+        "inapplicablePatch": {
+          "pain_intensity": {
+            "state": "not_applicable",
+            "value": null,
+            "previous": {
+              "state": "answered",
+              "value": 5
+            }
+          },
+          "pain_region": {
+            "state": "not_applicable",
+            "value": null,
+            "previous": {
+              "state": "answered",
+              "value": "shoulder"
+            }
+          }
+        },
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": []
+    },
+    {
+      "id": "D6_voluntary_adaptation",
+      "group": "D",
+      "labelFr": "Adaptation volontaire",
+      "inputSummary": {
+        "answerKeys": [
+          "session_partial_status"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "adaptation_reason",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "adaptation_reason",
+            "justificationFr": "Tu as indiqué une adaptation de séance.",
+            "evidence": [
+              "adaptation déclarée"
+            ],
+            "limits": [
+              "Adaptation ≠ échec."
+            ],
+            "family": "E_session_shape"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "adaptation_reason",
+            "strength": "moderate",
+            "evidence": [
+              "adaptation déclarée"
+            ],
+            "limits": [
+              "Adaptation ≠ échec."
+            ]
+          }
+        ],
+        "coverageTags": [
+          "session_adapted"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "adaptation_reason",
+          "needId": "adaptation_reason",
+          "semanticNeeds": [
+            "adaptation_reason"
+          ],
+          "trigger": "adaptation_reason",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "adaptation déclarée"
+          ],
+          "limits": [
+            "Adaptation ≠ échec."
+          ],
+          "eligibility": {
+            "questionId": "adaptation_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "E_session_shape",
+          "promptFr": "Pourquoi as-tu adapté ta séance ?",
+          "justificationFr": "Tu as indiqué une adaptation de séance.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "E_partial_vs_plan",
+      "group": "E",
+      "labelFr": "Séance partielle vs plan connu",
+      "inputSummary": {
+        "answerKeys": [],
+        "budget": 2,
+        "hasSport": true,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "session_partial_status",
+            "decision": "selected",
+            "relevance": 72,
+            "trigger": "partial_session_status",
+            "justificationFr": "Question proposée à partir du programme enregistré.",
+            "evidence": [
+              "planned=5",
+              "recorded=2"
+            ],
+            "limits": [
+              "Ne signifie pas séance définitivement incomplète."
+            ],
+            "family": "E_session_shape"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "partial_session_status",
+            "strength": "strong",
+            "evidence": [
+              "planned=5",
+              "recorded=2"
+            ],
+            "limits": [
+              "Ne signifie pas séance définitivement incomplète."
+            ]
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "session_partial_status",
+          "needId": "partial_session_status",
+          "semanticNeeds": [
+            "partial_session_status"
+          ],
+          "trigger": "partial_session_status",
+          "triggerStrength": "strong",
+          "evidence": [
+            "planned=5",
+            "recorded=2"
+          ],
+          "limits": [
+            "Ne signifie pas séance définitivement incomplète."
+          ],
+          "eligibility": {
+            "questionId": "session_partial_status",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "medium",
+          "family": "E_session_shape",
+          "promptFr": "Tu n’as pas encore enregistré tous les exercices prévus. Comptes-tu poursuivre ?",
+          "justificationFr": "Question proposée à partir du programme enregistré.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "E_budget_pressure",
+      "group": "E",
+      "labelFr": "Pression budget — plusieurs besoins, cap 1",
+      "inputSummary": {
+        "answerKeys": [
+          "effort",
+          "energy_before",
+          "experience",
+          "execution_quality"
+        ],
+        "budget": 1,
+        "hasSport": true,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 74,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=3",
+              "effort=9"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "budget_exceeded",
+            "relevance": 72,
+            "exclusions": []
+          },
+          {
+            "id": "session_partial_status",
+            "decision": "budget_exceeded",
+            "relevance": 72,
+            "exclusions": []
+          },
+          {
+            "id": "low_energy_reason",
+            "decision": "budget_exceeded",
+            "relevance": 52,
+            "exclusions": []
+          },
+          {
+            "id": "technique_sacrificed",
+            "decision": "budget_exceeded",
+            "relevance": 52,
+            "exclusions": []
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "strong",
+            "evidence": [
+              "execution_quality=3",
+              "effort=9"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          },
+          {
+            "id": "effort_demand_reason",
+            "strength": "strong",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ]
+          },
+          {
+            "id": "low_energy_reason",
+            "strength": "moderate",
+            "evidence": [
+              "energy_before=2"
+            ],
+            "limits": []
+          },
+          {
+            "id": "partial_session_status",
+            "strength": "strong",
+            "evidence": [
+              "planned=5",
+              "recorded=2"
+            ],
+            "limits": [
+              "Ne signifie pas séance définitivement incomplète."
+            ]
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 1,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "strong",
+          "evidence": [
+            "execution_quality=3",
+            "effort=9"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 74,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "effort_demand_reason",
+          "needId": "effort_demand_reason",
+          "semanticNeeds": [
+            "effort_demand_reason"
+          ],
+          "trigger": "effort_demand_reason",
+          "triggerStrength": "strong",
+          "evidence": [
+            "effort=9"
+          ],
+          "limits": [
+            "Effort élevé ≠ problème."
+          ],
+          "eligibility": {
+            "questionId": "effort_demand_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "low",
+          "family": "C_performance",
+          "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
+          "justificationFr": "Tu as évalué l’effort comme élevé.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "low_energy_reason",
+          "needId": "low_energy_reason",
+          "semanticNeeds": [
+            "low_energy_reason"
+          ],
+          "trigger": "low_energy_reason",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "energy_before=2"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "low_energy_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "A_initial_state",
+          "promptFr": "Avais-tu identifié une raison particulière à ce manque d’énergie ?",
+          "justificationFr": "Ton énergie initiale était basse.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "session_partial_status",
+          "needId": "partial_session_status",
+          "semanticNeeds": [
+            "partial_session_status"
+          ],
+          "trigger": "partial_session_status",
+          "triggerStrength": "strong",
+          "evidence": [
+            "planned=5",
+            "recorded=2"
+          ],
+          "limits": [
+            "Ne signifie pas séance définitivement incomplète."
+          ],
+          "eligibility": {
+            "questionId": "session_partial_status",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "medium",
+          "family": "E_session_shape",
+          "promptFr": "Tu n’as pas encore enregistré tous les exercices prévus. Comptes-tu poursuivre ?",
+          "justificationFr": "Question proposée à partir du programme enregistré.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "Q1_held_back_positive",
+      "group": "QUAL",
+      "labelFr": "Séance positive sans signal — ne rien demander",
+      "inputSummary": {
+        "answerKeys": [
+          "experience",
+          "execution_quality",
+          "effort",
+          "energy_before",
+          "pain_presence",
+          "personal_rating"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [],
+        "coverageTags": [
+          "pain_absent"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 0
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": []
+    },
+    {
+      "id": "Q2_mixed_signals",
+      "group": "QUAL",
+      "labelFr": "Signaux mixtes exécution/effort/énergie",
+      "inputSummary": {
+        "answerKeys": [
+          "execution_quality",
+          "effort",
+          "energy_before",
+          "experience",
+          "personal_rating"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 74,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=4",
+              "effort=8"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          },
+          {
+            "id": "low_energy_reason",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "low_energy_reason",
+            "justificationFr": "Ton énergie initiale était basse.",
+            "evidence": [
+              "energy_before=3"
+            ],
+            "limits": [],
+            "family": "A_initial_state"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "redundant",
+            "relevance": 72,
+            "exclusions": [
+              "limiter_cluster"
+            ]
+          },
+          {
+            "id": "technique_sacrificed",
+            "decision": "budget_exceeded",
+            "relevance": 52,
+            "exclusions": []
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "strong",
+            "evidence": [
+              "execution_quality=4",
+              "effort=8"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=4"
+            ],
+            "limits": []
+          },
+          {
+            "id": "effort_demand_reason",
+            "strength": "strong",
+            "evidence": [
+              "effort=8"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ]
+          },
+          {
+            "id": "low_energy_reason",
+            "strength": "moderate",
+            "evidence": [
+              "energy_before=3"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 2
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "strong",
+          "evidence": [
+            "execution_quality=4",
+            "effort=8"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 74,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=4"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=4.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "effort_demand_reason",
+          "needId": "effort_demand_reason",
+          "semanticNeeds": [
+            "effort_demand_reason"
+          ],
+          "trigger": "effort_demand_reason",
+          "triggerStrength": "strong",
+          "evidence": [
+            "effort=8"
+          ],
+          "limits": [
+            "Effort élevé ≠ problème."
+          ],
+          "eligibility": {
+            "questionId": "effort_demand_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "low",
+          "family": "C_performance",
+          "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
+          "justificationFr": "Tu as évalué l’effort comme élevé.",
+          "decision": "redundant",
+          "exclusions": [
+            "limiter_cluster"
+          ]
+        },
+        {
+          "id": "low_energy_reason",
+          "needId": "low_energy_reason",
+          "semanticNeeds": [
+            "low_energy_reason"
+          ],
+          "trigger": "low_energy_reason",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "energy_before=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "low_energy_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "A_initial_state",
+          "promptFr": "Avais-tu identifié une raison particulière à ce manque d’énergie ?",
+          "justificationFr": "Ton énergie initiale était basse.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "Q3_pain_and_adaptation_independent",
+      "group": "QUAL",
+      "labelFr": "Douleur + adaptation — ne pas lier automatiquement",
+      "inputSummary": {
+        "answerKeys": [
+          "pain_presence",
+          "session_partial_status"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "pain_intensity",
+            "decision": "selected",
+            "relevance": 72,
+            "trigger": "pain_intensity",
+            "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": [
+              "Pas de diagnostic médical."
+            ],
+            "family": "F_pain"
+          },
+          {
+            "id": "adaptation_reason",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "adaptation_reason",
+            "justificationFr": "Tu as indiqué une adaptation de séance.",
+            "evidence": [
+              "adaptation déclarée"
+            ],
+            "limits": [
+              "Adaptation ≠ échec."
+            ],
+            "family": "E_session_shape"
+          }
+        ],
+        "rejected": [
+          {
+            "id": "pain_effect",
+            "decision": "budget_exceeded",
+            "relevance": 52,
+            "exclusions": []
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "pain_intensity",
+            "strength": "strong",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": [
+              "Pas de diagnostic médical."
+            ]
+          },
+          {
+            "id": "pain_effect_on_session",
+            "strength": "moderate",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": []
+          },
+          {
+            "id": "adaptation_reason",
+            "strength": "moderate",
+            "evidence": [
+              "adaptation déclarée"
+            ],
+            "limits": [
+              "Adaptation ≠ échec."
+            ]
+          }
+        ],
+        "coverageTags": [
+          "pain_declared",
+          "session_adapted"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 2
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "pain_intensity",
+          "needId": "pain_intensity",
+          "semanticNeeds": [
+            "pain_intensity"
+          ],
+          "trigger": "pain_intensity",
+          "triggerStrength": "strong",
+          "evidence": [
+            "pain_presence=yes"
+          ],
+          "limits": [
+            "Pas de diagnostic médical."
+          ],
+          "eligibility": {
+            "questionId": "pain_intensity",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 72,
+          "cost": "low",
+          "family": "F_pain",
+          "promptFr": "Quelle était l’intensité de cette gêne ?",
+          "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "pain_effect",
+          "needId": "pain_effect_on_session",
+          "semanticNeeds": [
+            "pain_effect_on_session"
+          ],
+          "trigger": "pain_effect_on_session",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "pain_presence=yes"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "pain_effect",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "F_pain",
+          "promptFr": "Quel effet a eu cette gêne sur ton exécution ?",
+          "justificationFr": "Proposées d’après : pain_presence=yes.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "adaptation_reason",
+          "needId": "adaptation_reason",
+          "semanticNeeds": [
+            "adaptation_reason"
+          ],
+          "trigger": "adaptation_reason",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "adaptation déclarée"
+          ],
+          "limits": [
+            "Adaptation ≠ échec."
+          ],
+          "eligibility": {
+            "questionId": "adaptation_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "E_session_shape",
+          "promptFr": "Pourquoi as-tu adapté ta séance ?",
+          "justificationFr": "Tu as indiqué une adaptation de séance.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "Q4_intent_missed",
+      "group": "QUAL",
+      "labelFr": "Objectif non atteint",
+      "inputSummary": {
+        "answerKeys": [
+          "session_intent",
+          "intent_attained"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "intent_blocker",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "intent_blocker",
+            "justificationFr": "Proposées d’après : intent=force, attained=no.",
+            "evidence": [
+              "intent=force",
+              "attained=no"
+            ],
+            "limits": [],
+            "family": "E_session_shape"
+          }
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "intent_blocker",
+            "strength": "moderate",
+            "evidence": [
+              "intent=force",
+              "attained=no"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [],
+        "budget": {
+          "cap": 2,
+          "used": 1
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "intent_blocker",
+          "needId": "intent_blocker",
+          "semanticNeeds": [
+            "intent_blocker"
+          ],
+          "trigger": "intent_blocker",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "intent=force",
+            "attained=no"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "intent_blocker",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "relevance": 52,
+          "cost": "low",
+          "family": "E_session_shape",
+          "promptFr": "Qu’est-ce qui t’a empêché d’atteindre pleinement cet objectif ?",
+          "justificationFr": "Proposées d’après : intent=force, attained=no.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    }
+  ]
+}

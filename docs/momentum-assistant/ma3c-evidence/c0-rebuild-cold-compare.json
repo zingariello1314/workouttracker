@@ -1,0 +1,83 @@
+{
+  "kind": "ma3c-c0-rebuild-cold-compare",
+  "generatedAt": "2026-12-09T05:37:50.518Z",
+  "environment": "Node (path+bake only, no GPU)",
+  "quality": "balanced",
+  "shape": "vortex",
+  "vsMiArtBench": {
+    "miArt20DensityTicksMs": 991.3,
+    "miArtNote": "Banc MI-ART : 20 changements densité — conditions historiques distinctes",
+    "ma3c10TicksMs": 637.7096,
+    "notDirectlyComparable": true,
+    "differences": [
+      "nombre de ticks (10 vs 20)",
+      "plage de densités",
+      "état cache / ordre d’exécution",
+      "charge machine concurrente",
+      "horodatage et révision code"
+    ]
+  },
+  "rows": {
+    "everyTick10": {
+      "label": "10_density_ticks_coldish",
+      "densities": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.95
+      ],
+      "ms": 637.7096,
+      "stats": {
+        "pathIntegrations": 10,
+        "bufferBakes": 10,
+        "pathCacheHits": 0,
+        "bufferCacheHits": 0,
+        "lastPathMs": 78.1,
+        "lastBakeMs": 5.7,
+        "lastClassify": "path-integration"
+      },
+      "filaments": 874,
+      "particles": 209
+    },
+    "singleCold": {
+      "label": "single_commit_cold_new_seed",
+      "densities": [
+        0.95
+      ],
+      "ms": 0.07819999999992433,
+      "stats": {
+        "pathIntegrations": 0,
+        "bufferBakes": 0,
+        "pathCacheHits": 1,
+        "bufferCacheHits": 1,
+        "lastPathMs": null,
+        "lastBakeMs": null,
+        "lastClassify": "path-cache-hit"
+      },
+      "filaments": 874,
+      "particles": 209
+    },
+    "singleTrulyCold": {
+      "label": "single_commit_truly_cold_seed999001",
+      "ms": 79.69590000000005,
+      "stats": {
+        "pathIntegrations": 1,
+        "bufferBakes": 1,
+        "pathCacheHits": 0,
+        "bufferCacheHits": 0,
+        "lastPathMs": 76,
+        "lastBakeMs": 3.7,
+        "lastClassify": "path-integration"
+      },
+      "filaments": 874,
+      "particles": 209
+    }
+  },
+  "geometryRangeEffect": "UI Lab commit-on-release → un rebuild final au lieu de N rebuilds pendant le drag"
+}

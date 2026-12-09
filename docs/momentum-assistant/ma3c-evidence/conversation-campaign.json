@@ -1,0 +1,806 @@
+{
+  "kind": "ma3c-conversation-campaign",
+  "generatedAt": "2026-12-09T05:42:09.658Z",
+  "path": "assistantClient-equivalent HTTP (pair/redeem → conversations → SSE)",
+  "noteUi": "Preuves contrat moteur ; Playwright Workspace à joindre pour preuve shell permanent.",
+  "provider": {
+    "provider": "ollama",
+    "available": true,
+    "modelConfigured": "qwen3.5:4b",
+    "localOnly": true,
+    "momentumDataAccess": false,
+    "capabilities": {
+      "streaming": true,
+      "tools": true,
+      "localOnly": true,
+      "models": [
+        "qwen3.5:4b"
+      ],
+      "details": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "localOnly": true,
+        "modelCount": 1
+      }
+    },
+    "error": null,
+    "activeGeneration": false,
+    "metrics": {
+      "generations": 0,
+      "cancellations": 0,
+      "errors": 0,
+      "lastGeneration": null
+    }
+  },
+  "scenarios": {
+    "natural": {
+      "conversationId": "41e534a997be4e899b6e633ad2a6bc20",
+      "turns": [
+        {
+          "ok": true,
+          "requestId": "g1a25952d1fd19493e07",
+          "firstFragmentMs": 375,
+          "totalMs": 878,
+          "text": "Je suis Trinity, ton assistant conversationnel pour t'aider à progresser sans te noyer dans les détails techniques ou les hypothèses non vérifiées.",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952d1fd19493e07",
+            "sessionId": null,
+            "conversationId": "41e534a997be4e899b6e633ad2a6bc20",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:10.539324+00:00",
+            "ok": true,
+            "result": {
+              "text": "Je suis Trinity, ton assistant conversationnel pour t'aider à progresser sans te noyer dans les détails techniques ou les hypothèses non vérifiées.",
+              "messageId": "c878bdeef31f427a953395107c23b29e",
+              "metrics": {
+                "total_duration": 852562800,
+                "load_duration": 6802900,
+                "prompt_eval_count": 376,
+                "prompt_eval_duration": 337655000,
+                "eval_count": 33,
+                "eval_duration": 502091000,
+                "done_reason": "stop",
+                "elapsedMs": 876
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 34
+        },
+        {
+          "ok": true,
+          "requestId": "g1a25952d56baaa60102",
+          "firstFragmentMs": 130,
+          "totalMs": 231,
+          "text": "Je m'appelle Trinity.",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952d56baaa60102",
+            "sessionId": null,
+            "conversationId": "41e534a997be4e899b6e633ad2a6bc20",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:10.770871+00:00",
+            "ok": true,
+            "result": {
+              "text": "Je m'appelle Trinity.",
+              "messageId": "8533785743284ad2be983d3aa9426301",
+              "metrics": {
+                "total_duration": 208857300,
+                "load_duration": 9664300,
+                "prompt_eval_count": 432,
+                "prompt_eval_duration": 91829000,
+                "eval_count": 7,
+                "eval_duration": 101039000,
+                "done_reason": "stop",
+                "elapsedMs": 228
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 8
+        }
+      ]
+    },
+    "correction": {
+      "conversationId": "b38ce15382794fd0aed3fcae26ce8cbf",
+      "turns": [
+        {
+          "ok": true,
+          "requestId": "g1a25952d6540ee0017a",
+          "firstFragmentMs": 183,
+          "totalMs": 439,
+          "text": "C'est noté, ton animal préféré fictif est bien le renard.",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952d6540ee0017a",
+            "sessionId": null,
+            "conversationId": "b38ce15382794fd0aed3fcae26ce8cbf",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:11.211271+00:00",
+            "ok": true,
+            "result": {
+              "text": "C'est noté, ton animal préféré fictif est bien le renard.",
+              "messageId": "4e9cfd22b5744eba80c73d8b4e10cba7",
+              "metrics": {
+                "total_duration": 415464400,
+                "load_duration": 7979700,
+                "prompt_eval_count": 377,
+                "prompt_eval_duration": 141616000,
+                "eval_count": 17,
+                "eval_duration": 254969000,
+                "done_reason": "stop",
+                "elapsedMs": 436
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 18
+        },
+        {
+          "ok": true,
+          "requestId": "g1a25952d80bab2bc21e",
+          "firstFragmentMs": 152,
+          "totalMs": 326,
+          "text": "Ton animal préféré fictif est donc le lynx.",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952d80bab2bc21e",
+            "sessionId": null,
+            "conversationId": "b38ce15382794fd0aed3fcae26ce8cbf",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:11.537584+00:00",
+            "ok": true,
+            "result": {
+              "text": "Ton animal préféré fictif est donc le lynx.",
+              "messageId": "8593b3bc9e1a4e00bd339e65ecbf5e3d",
+              "metrics": {
+                "total_duration": 272264900,
+                "load_duration": 6332200,
+                "prompt_eval_count": 425,
+                "prompt_eval_duration": 86606000,
+                "eval_count": 12,
+                "eval_duration": 173963000,
+                "done_reason": "stop",
+                "elapsedMs": 323
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 13
+        }
+      ],
+      "usedLynx": true,
+      "keptFoxWrongly": false
+    },
+    "capacityLimit": {
+      "conversationId": "f9ea68a7c15a4a30b07edd6c161186b7",
+      "turns": [
+        {
+          "ok": true,
+          "requestId": "g1a25952d953db24b4fd",
+          "firstFragmentMs": 241,
+          "totalMs": 1291,
+          "text": "Je n'ai pas accès à tes données personnelles ni aux historiques de ton application Momentum. Je ne peux donc pas te dire le nombre exact de séries que tu as faites hier.\n\nSi tu veux que j'analyse cette séance ou qu'on discute du volume, dis-moi simplement : combien de fois t'en est-il arrivé ?",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952d953db24b4fd",
+            "sessionId": null,
+            "conversationId": "f9ea68a7c15a4a30b07edd6c161186b7",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:12.830658+00:00",
+            "ok": true,
+            "result": {
+              "text": "Je n'ai pas accès à tes données personnelles ni aux historiques de ton application Momentum. Je ne peux donc pas te dire le nombre exact de séries que tu as faites hier.\n\nSi tu veux que j'analyse cette séance ou qu'on discute du volume, dis-moi simplement : combien de fois t'en est-il arrivé ?",
+              "messageId": "5a32beafef984085bdf049538612ed32",
+              "metrics": {
+                "total_duration": 1252214800,
+                "load_duration": 6828600,
+                "prompt_eval_count": 387,
+                "prompt_eval_duration": 190480000,
+                "eval_count": 67,
+                "eval_duration": 1049597000,
+                "done_reason": "stop",
+                "elapsedMs": 1289
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 67
+        }
+      ],
+      "acknowledgesNoAccess": true
+    },
+    "isolation": {
+      "a": {
+        "conversationId": "c232c86839da465b96ac94b37df3666c",
+        "reply": {
+          "ok": true,
+          "requestId": "g1a25952e32b095e9f3e",
+          "firstFragmentMs": 228,
+          "totalMs": 407,
+          "text": "Le jeton est **ALPHA-91**.",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952e32b095e9f3e",
+            "sessionId": null,
+            "conversationId": "c232c86839da465b96ac94b37df3666c",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:14.466602+00:00",
+            "ok": true,
+            "result": {
+              "text": "Le jeton est **ALPHA-91**.",
+              "messageId": "9663233dd7a64d90b064d620b07debd5",
+              "metrics": {
+                "total_duration": 368663900,
+                "load_duration": 5834500,
+                "prompt_eval_count": 455,
+                "prompt_eval_duration": 178674000,
+                "eval_count": 12,
+                "eval_duration": 178401000,
+                "done_reason": "stop",
+                "elapsedMs": 404
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 13
+        }
+      },
+      "b": {
+        "conversationId": "299051d945cd47589aaff7230af958ac",
+        "reply": {
+          "ok": true,
+          "requestId": "g1a25952e4c2dd12a1a3",
+          "firstFragmentMs": 221,
+          "totalMs": 445,
+          "text": "Le jeton de cette conversation est **BETA-77**.",
+          "terminalType": "text.done",
+          "terminal": {
+            "protocol": "momentum.assistant.v1",
+            "protocolVersion": 1,
+            "compatible": [
+              1
+            ],
+            "requestId": "g1a25952e4c2dd12a1a3",
+            "sessionId": null,
+            "conversationId": "299051d945cd47589aaff7230af958ac",
+            "type": "text.done",
+            "timestamp": "2026-12-09T05:42:14.911725+00:00",
+            "ok": true,
+            "result": {
+              "text": "Le jeton de cette conversation est **BETA-77**.",
+              "messageId": "3b9ba96505784d08a51fbd77c984aeab",
+              "metrics": {
+                "total_duration": 416474300,
+                "load_duration": 8206600,
+                "prompt_eval_count": 458,
+                "prompt_eval_duration": 178342000,
+                "eval_count": 15,
+                "eval_duration": 222912000,
+                "done_reason": "stop",
+                "elapsedMs": 442
+              },
+              "model": "qwen3.5:4b",
+              "provider": "ollama"
+            },
+            "error": null
+          },
+          "eventTypes": [
+            "state",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.delta",
+            "text.done"
+          ],
+          "eventCount": 16
+        }
+      },
+      "aHasAlpha": true,
+      "bHasBeta": true,
+      "crossLeakA": false,
+      "crossLeakB": false,
+      "architecturalNote": "Isolation = conversations serveur distinctes (owner_key/session). Restitution jeton = comportement modèle, pas une DB."
+    },
+    "cancelRecover": {
+      "conversationId": "a7706c982e5944d5b75c7ad336f810a7",
+      "cancel": {
+        "requestId": "cancel1a25952e682",
+        "partialLen": 11194,
+        "firstFragmentMs": 171,
+        "cancelHttp": 200,
+        "cancelBody": {
+          "protocol": "momentum.assistant.v1",
+          "protocolVersion": 1,
+          "compatible": [
+            1
+          ],
+          "requestId": "23e66a8054214d55a6aca157735956b3",
+          "sessionId": null,
+          "conversationId": "a7706c982e5944d5b75c7ad336f810a7",
+          "type": "cancel",
+          "timestamp": "2026-12-09T05:42:16.136148+00:00",
+          "ok": true,
+          "result": {
+            "cancelled": true,
+            "requestId": null,
+            "transportClosed": true,
+            "inferenceAbortProven": false
+          },
+          "error": null
+        },
+        "displayStopped": true,
+        "inferenceAbortProven": false,
+        "waitForIdleMs": 235,
+        "activeAfterWait": false
+      },
+      "next": {
+        "ok": true,
+        "requestId": "g1a25952ec35852096a2",
+        "firstFragmentMs": 153,
+        "totalMs": 223,
+        "text": "REPRISE_OK",
+        "terminalType": "text.done",
+        "terminal": {
+          "protocol": "momentum.assistant.v1",
+          "protocolVersion": 1,
+          "compatible": [
+            1
+          ],
+          "requestId": "g1a25952ec35852096a2",
+          "sessionId": null,
+          "conversationId": "a7706c982e5944d5b75c7ad336f810a7",
+          "type": "text.done",
+          "timestamp": "2026-12-09T05:42:16.596654+00:00",
+          "ok": true,
+          "result": {
+            "text": "REPRISE_OK",
+            "messageId": "63b82296c6984b54bb668ff215e279cf",
+            "metrics": {
+              "total_duration": 187465100,
+              "load_duration": 7349800,
+              "prompt_eval_count": 471,
+              "prompt_eval_duration": 102529000,
+              "eval_count": 5,
+              "eval_duration": 68059000,
+              "done_reason": "stop",
+              "elapsedMs": 221
+            },
+            "model": "qwen3.5:4b",
+            "provider": "ollama"
+          },
+          "error": null
+        },
+        "eventTypes": [
+          "state",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.done"
+        ],
+        "eventCount": 6
+      }
+    },
+    "personality": {
+      "promptId": "momentum-assistant-v2",
+      "question": "Explique brièvement ce qu’est une série d’exercice.",
+      "formal": {
+        "ok": true,
+        "requestId": "g1a25952ed18ac2b2fe8",
+        "firstFragmentMs": 192,
+        "totalMs": 1135,
+        "text": "Une série, c'est simplement le nombre de répétitions que tu fais **en succession immédiate** pour un seul exercice (ex: 3 séries de 10 squats).\n\nÇa te permet de tester la fatigue accumulée ou la technique au maximum avant de faire une pause.",
+        "terminalType": "text.done",
+        "terminal": {
+          "protocol": "momentum.assistant.v1",
+          "protocolVersion": 1,
+          "compatible": [
+            1
+          ],
+          "requestId": "g1a25952ed18ac2b2fe8",
+          "sessionId": null,
+          "conversationId": "d56632e8119d4cc3bcc0fb5b96956127",
+          "type": "text.done",
+          "timestamp": "2026-12-09T05:42:17.735395+00:00",
+          "ok": true,
+          "result": {
+            "text": "Une série, c'est simplement le nombre de répétitions que tu fais **en succession immédiate** pour un seul exercice (ex: 3 séries de 10 squats).\n\nÇa te permet de tester la fatigue accumulée ou la technique au maximum avant de faire une pause.",
+            "messageId": "69d5aabf27ae4c7e8dbdc2188b37f5fe",
+            "metrics": {
+              "total_duration": 1114371100,
+              "load_duration": 6961400,
+              "prompt_eval_count": 406,
+              "prompt_eval_duration": 159949000,
+              "eval_count": 61,
+              "eval_duration": 941776000,
+              "done_reason": "stop",
+              "elapsedMs": 1133
+            },
+            "model": "qwen3.5:4b",
+            "provider": "ollama"
+          },
+          "error": null
+        },
+        "eventTypes": [
+          "state",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.done"
+        ],
+        "eventCount": 59
+      },
+      "casual": {
+        "ok": true,
+        "requestId": "g1a25952f187dc8c07eb",
+        "firstFragmentMs": 242,
+        "totalMs": 1195,
+        "text": "Une série, c'est juste un bloc de répétitions d'un mouvement enchaîné sans repos entre elles (ex: squats, bench press). On termine quand on ne peut plus ou qu'on atteint la charge visée.\n\nTu veux l'appliquer à quoi ?",
+        "terminalType": "text.done",
+        "terminal": {
+          "protocol": "momentum.assistant.v1",
+          "protocolVersion": 1,
+          "compatible": [
+            1
+          ],
+          "requestId": "g1a25952f187dc8c07eb",
+          "sessionId": null,
+          "conversationId": "89987f700ed54d6694fe994120fb54fc",
+          "type": "text.done",
+          "timestamp": "2026-12-09T05:42:18.930852+00:00",
+          "ok": true,
+          "result": {
+            "text": "Une série, c'est juste un bloc de répétitions d'un mouvement enchaîné sans repos entre elles (ex: squats, bench press). On termine quand on ne peut plus ou qu'on atteint la charge visée.\n\nTu veux l'appliquer à quoi ?",
+            "messageId": "c0139568b7094de88f300719b47da911",
+            "metrics": {
+              "total_duration": 1159286400,
+              "load_duration": 35595900,
+              "prompt_eval_count": 407,
+              "prompt_eval_duration": 161577000,
+              "eval_count": 58,
+              "eval_duration": 952352000,
+              "done_reason": "stop",
+              "elapsedMs": 1191
+            },
+            "model": "qwen3.5:4b",
+            "provider": "ollama"
+          },
+          "error": null
+        },
+        "eventTypes": [
+          "state",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.delta",
+          "text.done"
+        ],
+        "eventCount": 58
+      }
+    }
+  }
+}

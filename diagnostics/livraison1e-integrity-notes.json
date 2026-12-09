@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-09T00:57:00.000Z",
+  "verdict": "PARTIAL",
+  "productUrl": "http://localhost:3001/",
+  "playwrightUrl": "http://localhost:3015/",
+  "snapshots": {
+    "auditAssembledAt": "2026-12-09T00:08:17.959Z",
+    "sportBackupExport": "2026-12-09 ~00:27",
+    "note": "Ne pas traiter audit 00:08 et backup 00:27 comme un seul état"
+  },
+  "rootCauseToday": {
+    "check": "buildSetLogFromPrescription → reps+setLogs prescription",
+    "totalEditBug": "updateLocalReps patched reps only — left prescription setLogs",
+    "panelBug": "ExerciseSetDetailPanel padded to prescription setCount — no remove",
+    "fix": "reconcileRepsTotalEdit + panel add/remove + manual inference"
+  },
+  "hyperextension_2026-12-07": {
+    "reps": 24,
+    "setsSum": 48,
+    "method": "prescription",
+    "class": "autofill_prescription_retained_after_total_edit",
+    "doNotRewriteRepsTo48": true
+  },
+  "hyperextension_2026-11-30": {
+    "reps": 48,
+    "setsSum": 24,
+    "method": "habit",
+    "status": "UNRESOLVED_AS_OF"
+  },
+  "bentArm": "UNRESOLVED_AS_OF",
+  "divergences76": {
+    "comparable": 645,
+    "count": 76,
+    "artifact": "diagnostics/l1e-76-classification.json"
+  },
+  "playwrightTodayA": {
+    "ok": true,
+    "report": "diagnostics/l1e-autofill-today-ui-report.json",
+    "path": "48 prescription → 24 manual 2×12 → save → reload"
+  },
+  "notDone": [
+    "calendar E2E B-H",
+    "P6 audit reassembly",
+    "games A/B/C live",
+    "AHP inspectable UI",
+    "P8 republication complete",
+    "eight horizons counters"
+  ]
+}

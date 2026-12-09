@@ -105,14 +105,38 @@ export function validateQuestionAnswer(questionId, cell, context = {}) {
       return { ok: false, state: ANSWER_STATES.NOT_ANSWERED, value: [], error: 'invalid_multi' };
     }
     const allowed = optionValues(question);
+    const sessionExerciseIds = Array.isArray(context.allowedExerciseIds)
+      ? new Set(context.allowedExerciseIds.map(String))
+      : null;
+    const fromSession = question.optionsFromSessionExercises === true;
+    const exclusive = Array.isArray(question.exclusiveValues)
+      ? question.exclusiveValues
+      : [];
+
     const cleaned = [];
     for (const item of value) {
-      if (allowed && allowed.has(item)) cleaned.push(item);
+      if (allowed && allowed.has(item)) {
+        cleaned.push(item);
+        continue;
+      }
+      if (fromSession && sessionExerciseIds && sessionExerciseIds.has(String(item))) {
+        cleaned.push(String(item));
+      }
     }
-    if (!cleaned.length) {
+
+    // « Aucun » / « unknown » exclusifs des autres sélections
+    const hitExclusive = cleaned.filter((v) => exclusive.includes(v));
+    let finalValues = cleaned;
+    if (hitExclusive.length > 0) {
+      // Conserve uniquement le premier exclusif si d’autres valeurs coexistent
+      const nonEx = cleaned.filter((v) => !exclusive.includes(v));
+      finalValues = nonEx.length > 0 ? nonEx : [hitExclusive[0]];
+    }
+
+    if (!finalValues.length) {
       return { ok: true, state: ANSWER_STATES.NOT_ANSWERED, value: [] };
     }
-    return { ok: true, state: ANSWER_STATES.ANSWERED, value: cleaned };
+    return { ok: true, state: ANSWER_STATES.ANSWERED, value: finalValues };
   }
 
   if (question.type === 'text') {

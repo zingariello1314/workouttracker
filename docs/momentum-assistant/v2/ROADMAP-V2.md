@@ -3,15 +3,21 @@
 Historique MA0–MA2 : conserver les documents et verdicts d’origine (`docs/momentum-assistant/00-VISION.md`, `10-ROADMAP.md`, clôtures MA1/MA2/MA2-C).  
 Cette roadmap V2 **ne réécrit pas** ces anciens verdicts.
 
-| Phase | Objet | Statut au 2026-11-29 |
+| Phase | Objet | Statut au 2026-12-09 |
 |-------|-------|----------------------|
 | MA0 | Audit et conception | Clôturé |
 | MA1 | Socle technique indépendant | Clôturé |
 | MA2 | Intelligence conversationnelle locale | Clôture **conditionnelle** |
 | **MA3-A** | Fondations d’intégration | Clôture **conditionnelle** + vérif navigateur |
-| **MA3-B** | Sept espaces et identité visuelle | **En cours / objet de cette phase** |
-| MA3-C | Raccordement fonctionnel et consolidation | Verrouillé |
+| **MA3-B** | Sept espaces et identité visuelle | Clôture conditionnelle (UI) ; DA fondateur **ouverte** |
+| **MA3-C** | Raccordement fonctionnel et consolidation | **Ouverte** (autorisée 2026-12-09) |
 | MA3 bis | Travaux et investigations persistantes | Verrouillé |
+
+### Règle MA3-C+
+
+L’avancement technique **n’est plus** conditionné par une validation artistique définitive.  
+Voir `FRONTEND-INTEGRATION-RULES-V2.md` (F0–F3) et `ARTISTIC-RESERVES-REGISTER.md`.  
+Référence branchée : état réel du dépôt **incluant MI-ART v3.1**, pas MA3-B seule.
 | MA4 | Passerelle de données et outils Momentum | Verrouillé |
 | MA5 | Intelligence analytique conversationnelle | Verrouillé |
 | MA5 bis | Intelligence éditoriale et réponses enrichies | Verrouillé |

@@ -32,6 +32,39 @@ def _ps_exe(pid: int) -> str | None:
         return None
 
 
+def _ps_command_line(pid: int) -> str | None:
+    try:
+        ps = f'(Get-CimInstance Win32_Process -Filter "ProcessId={pid}").CommandLine'
+        out = subprocess.check_output(
+            ["powershell", "-NoProfile", "-Command", ps], text=True, timeout=10
+        ).strip()
+        return out or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _owned_process(pid: int, exe: str | None, expected: str | None) -> bool | None:
+    """True / False / None (inconnu).
+
+    Sous Windows, un venv peut apparaître comme le python de base (ExecutablePath).
+    On accepte alors un CommandLine contenant `momentum_assistant`.
+    """
+    if not pid:
+        return None
+    if exe and expected:
+        try:
+            if Path(exe).resolve() == Path(expected).resolve():
+                return True
+        except OSError:
+            pass
+    cmdline = _ps_command_line(int(pid))
+    if cmdline and "momentum_assistant" in cmdline.replace("\\", "/"):
+        return True
+    if exe and expected:
+        return False
+    return None
+
+
 def _alive(pid: int) -> bool:
     try:
         out = subprocess.check_output(
@@ -55,9 +88,7 @@ def status(home: Path | None = None) -> dict[str, Any]:
     pid = rt.get("pid")
     exe = _ps_exe(int(pid)) if pid else None
     expected = sys.executable
-    owned = None
-    if exe and expected:
-        owned = Path(exe).resolve() == Path(expected).resolve()
+    owned = _owned_process(int(pid), exe, expected) if pid else None
     lock_rec = None
     try:
         lock_rec = lockmod.read_lock(lock_path(home))
@@ -74,6 +105,7 @@ def status(home: Path | None = None) -> dict[str, Any]:
         "pid": pid,
         "alive": bool(pid and _alive(int(pid))),
         "executablePath": exe,
+        "commandLineHint": (_ps_command_line(int(pid)) or "")[:180] if pid else None,
         "expectedPython": expected,
         "ownedByMomentumAssistant": owned,
         "runtime": rt,

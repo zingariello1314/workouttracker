@@ -233,8 +233,14 @@ export function validateCardClaimConsistency(card, claim) {
   // Déduplique les N cités (title/body/statement répètent souvent la même phrase).
   const body = `${card.title || ''} ${card.body || ''} ${claim?.statement || ''}`;
   const sessionMentions = [
-    ...new Set([...body.matchAll(/sur\s+(\d+)\s+séances?/gi)].map((m) => Number(m[1])))
-  ];
+    ...new Set(
+      [
+        ...body.matchAll(/sur\s+(\d+)\s+séances?/gi),
+        ...body.matchAll(/représentent\s+(\d+)\s+(?:séances?|journées?(?:\s+de\s+renforcement)?)/gi),
+        ...body.matchAll(/(\d+)\s+séances?\s*[,·]/gi)
+      ].map((m) => Number(m[1]))
+    )
+  ].filter((n) => Number.isFinite(n) && n > 0);
   if (
     population.distinctFromArc &&
     Number.isFinite(Number(population.sessionCount)) &&

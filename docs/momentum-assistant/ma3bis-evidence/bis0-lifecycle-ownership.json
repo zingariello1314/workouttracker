@@ -1,0 +1,425 @@
+{
+  "kind": "ma3bis0-lifecycle-ownership",
+  "generatedAt": "2026-12-09T22:12:27.104133+00:00",
+  "steps": [
+    {
+      "t": "2026-12-09T22:12:32.714007+00:00",
+      "step": "ensure_stopped",
+      "action": "stop",
+      "returncode": 0,
+      "result": {
+        "stopped": true,
+        "alreadyStopped": true,
+        "ownedAliveAfter": false,
+        "httpReadyAfter": false,
+        "ownershipClass": "absent"
+      },
+      "stderr": null
+    },
+    {
+      "t": "2026-12-09T22:12:37.418197+00:00",
+      "step": "pre_status",
+      "action": "status",
+      "returncode": 0,
+      "result": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": null,
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": null,
+        "ownershipClass": "absent",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 35240,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2000-01-01T00:00:00+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": null
+      },
+      "stderr": null
+    },
+    {
+      "t": "2026-12-09T22:12:49.868445+00:00",
+      "step": "start_owned",
+      "action": "start",
+      "returncode": 0,
+      "result": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 46856,
+        "alive": true,
+        "ownedAlive": true,
+        "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "ownershipClass": "tracked_owned",
+        "processes": [
+          {
+            "pid": 46856,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:12:41.6816520Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "ownedProcesses": [
+          {
+            "pid": 46856,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:12:41.6816520Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 46856,
+        "httpReady": true,
+        "meta": {
+          "pid": 46856,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-09T22:12:41.688693+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": true,
+        "refuseStopReason": null
+      },
+      "stderr": null
+    },
+    {
+      "t": "2026-12-09T22:12:53.840316+00:00",
+      "step": "status_after_start",
+      "action": "status",
+      "returncode": 0,
+      "result": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 46856,
+        "alive": true,
+        "ownedAlive": true,
+        "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "ownershipClass": "tracked_owned",
+        "processes": [
+          {
+            "pid": 46856,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:12:41.6816520Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "ownedProcesses": [
+          {
+            "pid": 46856,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:12:41.6816520Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 46856,
+        "httpReady": true,
+        "meta": {
+          "pid": 46856,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-09T22:12:41.688693+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": true,
+        "refuseStopReason": null
+      },
+      "stderr": null,
+      "processes": [
+        {
+          "ProcessId": 46856,
+          "ExecutablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "CommandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve"
+        }
+      ],
+      "port11434": true
+    },
+    {
+      "t": "2026-12-09T22:12:53.840930+00:00",
+      "step": "start_owned_verify",
+      "ok": true
+    },
+    {
+      "t": "2026-12-09T22:13:01.215267+00:00",
+      "step": "stop_owned",
+      "action": "stop",
+      "returncode": 0,
+      "result": {
+        "stopped": true,
+        "pid": 46856,
+        "kills": [
+          {
+            "pid": 46856,
+            "returncode": 0,
+            "stdout": "OpÃƒÂ©ration rÃƒÂ©ussieÃ‚Â : le processus de PID 46856 (processus enfant de PID 50920) a ÃƒÂ©tÃƒÂ©\narrÃƒÂªtÃƒÂ©.",
+            "stderr": ""
+          }
+        ],
+        "ownedAliveAfter": false,
+        "httpReadyAfter": false,
+        "port11434ListenerPid": null,
+        "remaining": {
+          "owned": [],
+          "untrackedPortable": [],
+          "foreign": []
+        },
+        "ownershipClassAfter": "absent"
+      },
+      "stderr": null
+    },
+    {
+      "t": "2026-12-09T22:13:08.106909+00:00",
+      "step": "stop_owned_verify",
+      "ok": true,
+      "processes": [],
+      "port11434": false,
+      "status": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": null,
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": null,
+        "ownershipClass": "absent",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 46856,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-09T22:12:41.688693+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": null
+      }
+    },
+    {
+      "t": "2026-12-09T22:13:18.874593+00:00",
+      "step": "foreign_pid_refusal",
+      "ok": true,
+      "explorerPid": 13200,
+      "status": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 13200,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": "C:\\WINDOWS\\Explorer.EXE",
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": false,
+        "ownershipClass": "foreign",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": true,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 46856,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-09T22:12:41.688693+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": "foreign_instance"
+      },
+      "stop": {
+        "action": "stop",
+        "returncode": 3,
+        "result": null,
+        "stderr": "REFUS stop: foreign_instance â€” Momentum n'arrÃªte pas une instance non propriÃ©taire.\n{\n  \"pidFile\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\instance\\\\ollama-serve.pid\",\n  \"pid\": 13200,\n  \"alive\": false,\n  \"ownedAlive\": false,\n  \"executablePath\": \"C:\\\\WINDOWS\\\\Explorer.EXE\",\n  \"expectedBin\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n  \"ownedByMomentumAssistant\": false,\n  \"ownershipClass\": \"foreign\",\n  \"processes\": [],\n  \"ownedProcesses\": [],\n  \"untrackedPortableProcesses\": [],\n  \"foreignProcesses\": [],\n  \"pidFilePointsToNonOwned\": true,\n  \"port11434ListenerPid\": null,\n  \"httpReady\": false,\n  \"meta\": {\n    \"pid\": 46856,\n    \"executable\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n    \"startedAt\": \"2026-12-09T22:12:41.688693+00:00\",\n    \"modelsDir\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\models\",\n    \"host\": \"127.0.0.1:11434\",\n    \"noCloud\": true,\n    \"owner\": \"MomentumAssistant\"\n  },\n  \"canStopOwned\": false,\n  \"refuseStopReason\": \"foreign_instance\"\n}"
+      },
+      "explorerStillAlive": true
+    },
+    {
+      "t": "2026-12-09T22:13:32.911521+00:00",
+      "step": "start_for_manual_class",
+      "action": "start",
+      "returncode": 0,
+      "result": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 29188,
+        "alive": true,
+        "ownedAlive": true,
+        "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "ownershipClass": "tracked_owned",
+        "processes": [
+          {
+            "pid": 29188,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:13:23.0928800Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "ownedProcesses": [
+          {
+            "pid": 29188,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:13:23.0928800Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 29188,
+        "httpReady": true,
+        "meta": {
+          "pid": 29188,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-09T22:13:23.098165+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": true,
+        "refuseStopReason": null
+      },
+      "stderr": null
+    },
+    {
+      "t": "2026-12-09T22:13:38.209733+00:00",
+      "step": "manual_portable_refusal",
+      "ok": true,
+      "status": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": false,
+        "ownershipClass": "path_only_untracked",
+        "processes": [
+          {
+            "pid": 29188,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:13:23.0928800Z",
+            "ownershipClass": "path_only_untracked"
+          }
+        ],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [
+          {
+            "pid": 29188,
+            "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-09T22:13:23.0928800Z",
+            "ownershipClass": "path_only_untracked"
+          }
+        ],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 29188,
+        "httpReady": true,
+        "meta": {
+          "pid": 29188,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2000-01-01T00:00:00+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": "path_only_untracked_no_instance_proof"
+      },
+      "stop": {
+        "action": "stop",
+        "returncode": 3,
+        "result": null,
+        "stderr": "REFUS stop: path_only_untracked_no_instance_proof â€” Momentum n'arrÃªte pas une instance non propriÃ©taire.\n{\n  \"pidFile\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\instance\\\\ollama-serve.pid\",\n  \"pid\": null,\n  \"alive\": false,\n  \"ownedAlive\": false,\n  \"executablePath\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n  \"expectedBin\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n  \"ownedByMomentumAssistant\": false,\n  \"ownershipClass\": \"path_only_untracked\",\n  \"processes\": [\n    {\n      \"pid\": 29188,\n      \"executablePath\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n      \"commandLine\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe serve\",\n      \"creationDateUtc\": \"2026-12-09T22:13:23.0928800Z\",\n      \"ownershipClass\": \"path_only_untracked\"\n    }\n  ],\n  \"ownedProcesses\": [],\n  \"untrackedPortableProcesses\": [\n    {\n      \"pid\": 29188,\n      \"executablePath\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n      \"commandLine\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe serve\",\n      \"creationDateUtc\": \"2026-12-09T22:13:23.0928800Z\",\n      \"ownershipClass\": \"path_only_untracked\"\n    }\n  ],\n  \"foreignProcesses\": [],\n  \"pidFilePointsToNonOwned\": false,\n  \"port11434ListenerPid\": 29188,\n  \"httpReady\": true,\n  \"meta\": {\n    \"pid\": 29188,\n    \"executable\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\n    \"startedAt\": \"2000-01-01T00:00:00+00:00\",\n    \"modelsDir\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\models\",\n    \"host\": \"127.0.0.1:11434\",\n    \"noCloud\": true,\n    \"owner\": \"MomentumAssistant\"\n  },\n  \"canStopOwned\": false,\n  \"refuseStopReason\": \"path_only_untracked_no_instance_proof\"\n}"
+      },
+      "processesLeft": [
+        {
+          "ProcessId": 29188,
+          "ExecutablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "CommandLine": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve"
+        }
+      ],
+      "note": "Refus correct : instance portable sans preuve d'ownership"
+    },
+    {
+      "t": "2026-12-09T22:13:44.894153+00:00",
+      "step": "cleanup_owned_stop",
+      "action": "stop",
+      "returncode": 0,
+      "result": {
+        "stopped": true,
+        "pid": 29188,
+        "kills": [
+          {
+            "pid": 29188,
+            "returncode": 0,
+            "stdout": "OpÃƒÂ©ration rÃƒÂ©ussieÃ‚Â : le processus de PID 29188 (processus enfant de PID 30536) a ÃƒÂ©tÃƒÂ©\narrÃƒÂªtÃƒÂ©.",
+            "stderr": ""
+          }
+        ],
+        "ownedAliveAfter": false,
+        "httpReadyAfter": false,
+        "port11434ListenerPid": null,
+        "remaining": {
+          "owned": [],
+          "untrackedPortable": [],
+          "foreign": []
+        },
+        "ownershipClassAfter": "absent"
+      },
+      "stderr": null
+    }
+  ],
+  "verdict": {
+    "startOwnedOk": true,
+    "stopOwnedOk": true,
+    "foreignRefusalOk": true,
+    "manualPortableRefusalOk": true,
+    "finalOwnedAbsent": true
+  },
+  "ok": true,
+  "finishedAt": "2026-12-09T22:13:46.537094+00:00"
+}

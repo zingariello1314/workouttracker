@@ -1,0 +1,260 @@
+{
+  "schema": "momentum.l1fP6Reassembly.v1",
+  "generatedAt": "2026-12-09T02:12:56.302Z",
+  "sourceLiveInputs": "diagnostics/l1d-audit-2026-12-09-ro/replay/LIVE_INPUTS.json",
+  "archiveIntact": "diagnostics/l1d-audit-2026-12-09-ro/",
+  "expectedDigest": "ecc502e6",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 877,
+    "checkedKeys": 883,
+    "weightKeys": 620,
+    "setLogKeys": 668,
+    "durationKeys": 0,
+    "gtgSyncDays": 6,
+    "challengeKeys": 0,
+    "programId": "default-program",
+    "garminSleepDays": 414,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37395,
+    "digest": "57b08762",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-07_703294235",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "end": "2026-12-09",
+  "first": "2026-01-05",
+  "elapsedMs": 93438,
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-09",
+        "end": "2026-12-09"
+      },
+      "ms": 6551,
+      "all": 14,
+      "selected": 6,
+      "accessible": 14,
+      "priority": 6,
+      "reserve": 8
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-03",
+        "end": "2026-12-09"
+      },
+      "ms": 7581,
+      "all": 55,
+      "selected": 11,
+      "accessible": 45,
+      "priority": 11,
+      "reserve": 34
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-10",
+        "end": "2026-12-09"
+      },
+      "ms": 10647,
+      "all": 104,
+      "selected": 11,
+      "accessible": 89,
+      "priority": 11,
+      "reserve": 78
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-09",
+        "end": "2026-12-09"
+      },
+      "ms": 11897,
+      "all": 112,
+      "selected": 11,
+      "accessible": 99,
+      "priority": 11,
+      "reserve": 88
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-10",
+        "end": "2026-12-09"
+      },
+      "ms": 13243,
+      "all": 126,
+      "selected": 11,
+      "accessible": 110,
+      "priority": 11,
+      "reserve": 99
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-10",
+        "end": "2026-12-09"
+      },
+      "ms": 13810,
+      "all": 129,
+      "selected": 11,
+      "accessible": 113,
+      "priority": 11,
+      "reserve": 102
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-10",
+        "end": "2026-12-09"
+      },
+      "ms": 15296,
+      "all": 123,
+      "selected": 11,
+      "accessible": 109,
+      "priority": 11,
+      "reserve": 98
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-09"
+      },
+      "ms": 13677,
+      "all": 125,
+      "selected": 11,
+      "accessible": 111,
+      "priority": 11,
+      "reserve": 100
+    }
+  },
+  "schemaValidation": null,
+  "integrityValidation": null,
+  "cardCount": 690,
+  "claimCount": 690,
+  "schemaOk": true,
+  "integrityOk": true,
+  "divergences": [],
+  "divergenceCount": 0,
+  "games": {
+    "A": {
+      "pass": true,
+      "counters": {
+        "missingClaims": 0,
+        "fusedSourcesRepublished": 0,
+        "unpairedDensities": 0,
+        "inventedCauses": 0,
+        "factualConflicts": 0,
+        "identityMerges": 0
+      }
+    },
+    "B": {
+      "pass": true,
+      "counters": {
+        "referenceHits": 11,
+        "superficialOnly": 0,
+        "incorrectAttractive": 0
+      }
+    },
+    "C": {
+      "pass": false,
+      "counters": {
+        "exactDuplicatesAccessible": 0,
+        "fusedSourcesAccessible": 0,
+        "admissiblePreserved": false,
+        "horizonConfusion": 0
+      },
+      "cases": [
+        {
+          "id": "C-1",
+          "game": "C",
+          "referenceData": {
+            "period": "live",
+            "expectedAccessible": 45,
+            "publishedAccessible": 45,
+            "registryRows": 45,
+            "lostSilent": [],
+            "unexplainedIds": [],
+            "unexplainedCount": 0,
+            "anomalyAudit": [],
+            "textualDuplicates": 0,
+            "publicationAuthority": "p6",
+            "idReconciled": true,
+            "admissiblePreserved": true,
+            "note": null
+          },
+          "expected": {
+            "admissiblePreserved": true,
+            "exactDuplicatesAccessible": 0,
+            "fusedSourcesAccessible": 0
+          },
+          "obtained": {
+            "period": "live",
+            "expectedAccessible": 45,
+            "publishedAccessible": 45,
+            "registryRows": 45,
+            "lostSilent": [],
+            "unexplainedIds": [],
+            "unexplainedCount": 0,
+            "anomalyAudit": [],
+            "textualDuplicates": 0,
+            "publicationAuthority": "p6",
+            "idReconciled": true,
+            "admissiblePreserved": true,
+            "note": null
+          },
+          "status": "pass",
+          "justification": "cas individuel conforme",
+          "delta": null,
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "humanBlindPerformed": false,
+          "referenceKind": "synthetic"
+        },
+        {
+          "id": "C-2",
+          "game": "C",
+          "referenceData": {
+            "period": "live",
+            "issue": "parent_absorbs_many_without_proofs",
+            "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+            "absorbedCount": 8,
+            "withProof": 0
+          },
+          "expected": {
+            "admissiblePreserved": true,
+            "exactDuplicatesAccessible": 0,
+            "fusedSourcesAccessible": 0
+          },
+          "obtained": {
+            "period": "live",
+            "issue": "parent_absorbs_many_without_proofs",
+            "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+            "absorbedCount": 8,
+            "withProof": 0
+          },
+          "status": "fail",
+          "justification": "qualité collective : parent_absorbs_many_without_proofs",
+          "delta": {
+            "issue": "parent_absorbs_many_without_proofs",
+            "absorbedCount": 8,
+            "withProof": 0,
+            "lostSilent": []
+          },
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "humanBlindPerformed": false,
+          "referenceKind": "synthetic"
+        }
+      ]
+    }
+  },
+  "archiveCompare": {
+    "archiveCards": 0,
+    "newCards": 0,
+    "changedCount": 0,
+    "changedSample": []
+  }
+}

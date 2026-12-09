@@ -1,0 +1,78 @@
+{
+  "phase": "MA3-bis",
+  "generatedAt": "2026-12-09T22:45:00.000Z",
+  "head": "0411784e8ad84d7dd3e4b45ec0d41906fee742b6",
+  "openingFingerprint": "docs/momentum-assistant/ma3bis-evidence/OPENING-FINGERPRINT.json",
+  "gates": {
+    "T0": {
+      "verdict": "GO",
+      "notes": "Lifecycle ownership fixed; host stop owned ok; security 17/17; Sport deferred non-blocking"
+    },
+    "T1": {
+      "verdict": "GO",
+      "notes": "SQLite WorksStore schema v1; single source of truth documented"
+    },
+    "T2": {
+      "verdict": "GO conditionnel",
+      "notes": "Durable owner via host pair; DPAPI at rest; lock-screen full invalidation not fully Chromium-proven"
+    },
+    "T3": {
+      "verdict": "GO",
+      "notes": "Two works survive assistant restart; messages reloaded; no cross-contamination"
+    },
+    "T4": {
+      "verdict": "GO conditionnel",
+      "notes": "History exact after restart; Qwen follow-up refused word-codes (prompt softened); storage fidelity demonstrated"
+    },
+    "T5": {
+      "verdict": "GO",
+      "notes": "list/search/rename/pin/archive/delete/export APIs + Workspace F1 wiring"
+    },
+    "T6": {
+      "verdict": "GO conditionnel",
+      "notes": "uncertain-on-startup; isolation; write-fail synthetic partial; multi-tab not Chromium-proven"
+    },
+    "T7": {
+      "verdict": "GO conditionnel",
+      "notes": "F0/F1 reuse Workspace/Accueil/System; no F3; Chromium UI campaign incomplete this pass"
+    },
+    "T8": {
+      "verdict": "GO",
+      "notes": "Synthetic bench up to 25k messages; list/search ms-scale"
+    },
+    "T9": {
+      "verdict": "GO",
+      "notes": "MA4 prep note + artifact stubs; R-MA2-04 still mandatory"
+    }
+  },
+  "evidenceFiles": [
+    "ma3bis-evidence/OPENING-FINGERPRINT.json",
+    "ma3bis-evidence/bis0-lifecycle-ownership.json",
+    "ma3bis-evidence/bis0-host-stop-owned.json",
+    "ma3bis-evidence/bis0-persistence-security.json",
+    "ma3bis-evidence/bis0-state-coherence.md",
+    "ma3bis-evidence/bis0-sport-cohabitation.json",
+    "ma3bis-evidence/bis-persistence-campaign-abc.json",
+    "ma3bis-evidence/bis-perf-synthetic.json"
+  ],
+  "syntheticWorks": {
+    "workA": "cef19969080644d599c97edbc895c974",
+    "workB": "59841ffd5e104e14819de2907f9ed683",
+    "conversationA": "c665c836cd8a4dd2b79f60f7c17d126a",
+    "conversationB": "e7d929725a66480c8b860264906a23f0",
+    "codes": { "A": "ALPHA-1365ae", "B": "BETA-6365f8" },
+    "afterRestart": {
+      "foundBoth": true,
+      "crossContamination": false,
+      "messagesReloaded": true
+    }
+  },
+  "globalVerdict": "GO conditionnel",
+  "blockingUnresolved": [],
+  "nonBlockingResiduals": [
+    "Sport cohabitation Chromium deferred",
+    "Qwen word-code follow-up quality",
+    "Full lock-screen privacy Chromium",
+    "Multi-tab concurrency Chromium"
+  ]
+}

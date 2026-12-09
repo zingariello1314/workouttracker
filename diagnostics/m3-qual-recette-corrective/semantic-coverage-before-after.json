@@ -1,0 +1,419 @@
+{
+  "delta": {
+    "before": {
+      "pass": 5,
+      "fail": 0,
+      "skip": 0,
+      "not_applicable": 6707,
+      "missing_fields": 878,
+      "cards": 759,
+      "rows": 7590,
+      "executed": 5,
+      "applicable": 883
+    },
+    "after": {
+      "pass": 60,
+      "fail": 21,
+      "skip": 0,
+      "not_applicable": 6950,
+      "missing_fields": 559,
+      "cards": 759,
+      "rows": 7590,
+      "executed": 81,
+      "applicable": 640
+    },
+    "deltaExecuted": 76,
+    "deltaMissing": -319,
+    "deltaApplicable": -243,
+    "deltaPass": 55,
+    "deltaFail": 21
+  },
+  "coverageByRule": {
+    "return_title_without_window_event": {
+      "applicable": 14,
+      "executed": 14,
+      "pass": 14,
+      "fail": 0,
+      "not_applicable": 745,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "session_count_chacune_mismatch": {
+      "applicable": 1,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 758,
+      "missing_fields": 1,
+      "skip": 0
+    },
+    "reconstructed_presented_as_manual": {
+      "applicable": 0,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 759,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "format_stable_vs_more_sets": {
+      "applicable": 3,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 756,
+      "missing_fields": 3,
+      "skip": 0
+    },
+    "mean_times_n_vs_total": {
+      "applicable": 423,
+      "executed": 22,
+      "pass": 1,
+      "fail": 21,
+      "not_applicable": 336,
+      "missing_fields": 401,
+      "skip": 0
+    },
+    "format_claim_without_admissible_sets": {
+      "applicable": 92,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 667,
+      "missing_fields": 92,
+      "skip": 0
+    },
+    "incompatible_weight_modes": {
+      "applicable": 39,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 720,
+      "missing_fields": 39,
+      "skip": 0
+    },
+    "progression_without_comparator": {
+      "applicable": 40,
+      "executed": 40,
+      "pass": 40,
+      "fail": 0,
+      "not_applicable": 719,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "exceptions_as_durable_trend": {
+      "applicable": 5,
+      "executed": 5,
+      "pass": 5,
+      "fail": 0,
+      "not_applicable": 754,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "occurrence_movement_confusion": {
+      "applicable": 23,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 736,
+      "missing_fields": 23,
+      "skip": 0
+    }
+  },
+  "fails": [
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "today",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "7d",
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "7d",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "30d",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "30d",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "30d",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 180,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "3m",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "3m",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "3m",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 180,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "6m",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "6m",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "6m",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 180,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "1y",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "1y",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "1y",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 180,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "2y",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "2y",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "2y",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 180,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "all",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 4,
+        "total": 192,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "all",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 108,
+        "expected": 0
+      }
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "all",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "mean_times_n_vs_total",
+      "status": "fail",
+      "reason": "mean_x_n_diverges_from_total",
+      "detail": {
+        "mean": 0,
+        "n": 3,
+        "total": 180,
+        "expected": 0
+      }
+    }
+  ]
+}

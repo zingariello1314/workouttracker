@@ -8,6 +8,11 @@ import {
   XAxis,
   YAxis
 } from 'recharts';
+import {
+  ANALYSIS_CHART_TOOLTIP_ITEM_STYLE,
+  ANALYSIS_CHART_TOOLTIP_LABEL_STYLE,
+  ANALYSIS_CHART_TOOLTIP_STYLE
+} from '../sport/recap/AnalysisVisualInsight';
 
 /**
  * Mini graphique ligne / aire pour FC ou stress (récap calendrier).
@@ -52,12 +57,9 @@ export default function CalendarDayMetricSparkline({
           />
           <YAxis domain={domain} tick={{ fill: '#94a3b8', fontSize: 10 }} width={36} />
           <Tooltip
-            contentStyle={{
-              background: '#0a0a0a',
-              border: '1px solid #475569',
-              borderRadius: 8,
-              fontSize: 12
-            }}
+            contentStyle={ANALYSIS_CHART_TOOLTIP_STYLE}
+            labelStyle={ANALYSIS_CHART_TOOLTIP_LABEL_STYLE}
+            itemStyle={ANALYSIS_CHART_TOOLTIP_ITEM_STYLE}
             formatter={(v) => [`${v}${unit}`, '']}
           />
           <Area

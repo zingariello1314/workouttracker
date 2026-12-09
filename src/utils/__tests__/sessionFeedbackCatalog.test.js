@@ -31,12 +31,14 @@ function cell(state, value = null) {
 }
 
 describe('sessionFeedbackCatalog', () => {
-  it('expose les quatre questions rapides avec référentiels temporels', () => {
+  it('expose le parcours rapide AF1 avec référentiels temporels', () => {
     expect(RAPID_QUESTION_IDS).toEqual([
       'experience',
+      'execution_quality',
       'effort',
       'energy_before',
-      'pain_presence'
+      'pain_presence',
+      'personal_rating'
     ]);
     expect(getQuestion('energy_after').promptFr).toMatch(/juste après la séance/);
     expect(getQuestion('energy_after').notMeasures).toContain('current_feeling_hours_later');

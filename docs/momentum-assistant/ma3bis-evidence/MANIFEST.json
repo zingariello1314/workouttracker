@@ -1,0 +1,97 @@
+[
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-CLOSURE.md",
+        "sha256":  "bc011bec6e26dc95f031a77b038a518c64ccbf770a1735fbc1f631197be8a775",
+        "bytes":  6224
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-FINAL-EVIDENCE.json",
+        "sha256":  "058780ce2db40d81b6ab9e6f5f9856b331ec428ae48c3d946fba2e5fdeb3f1ac",
+        "bytes":  2795
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-ARCHITECTURE.md",
+        "sha256":  "aa43457874543c54dceaeb302582e800e78af39ae43fdc1f7e1d3244e881faa6",
+        "bytes":  2605
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-STORAGE-CONTRACTS.md",
+        "sha256":  "fca808421510e07c343c510671872ffb8321fec684aef0d78256da39625c9cb4",
+        "bytes":  1466
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-SECURITY-REPORT.md",
+        "sha256":  "d0896813bed32866644621782485c898ad807b9723a3cb4c4cd6e84d011612ef",
+        "bytes":  2092
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-MA4-PREP.md",
+        "sha256":  "062e737f5de6b04ece9cf8bd717be110e2145dc3ee347911d557c49863f4f934",
+        "bytes":  932
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-RISK-REGISTER.md",
+        "sha256":  "b31e40c05d497a0f844270e0f3895aa1665c089182cff3ef0fa8c98273fb28f7",
+        "bytes":  1201
+    },
+    {
+        "path":  "docs/momentum-assistant/MA3-BIS-MATURITY.md",
+        "sha256":  "d3ffed91ef6921e6ccd5658e3fcd73f800d584996b742718eba64777fba9ae5a",
+        "bytes":  868
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis-campaign-ab.json",
+        "sha256":  "b461b16f17abb222f15c449acb75b4febae6a870d93b7f2e5aaee4dd5710d911",
+        "bytes":  1004
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis-perf-synthetic.json",
+        "sha256":  "d2a90e51d859a0fbc998aa9e335c5fa1478a07f199a1ebe0f5e04322365f64c5",
+        "bytes":  1665
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis-persistence-campaign-abc.json",
+        "sha256":  "8c8b0f7b52422ed27024c74965db234a867a966fe003cdd633b5e18cf96a5872",
+        "bytes":  2767
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis0-host-stop-owned.json",
+        "sha256":  "50f9a0dec9cf30ac22c18fac890afd19de7d820f1a6fd5688ccb4f6186b73bc2",
+        "bytes":  502
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis0-lifecycle-ownership.json",
+        "sha256":  "5ba6de7320526d3db09a26efd243724aa0329f2de0f1520df767edb21c35e449",
+        "bytes":  19652
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis0-persistence-security.json",
+        "sha256":  "6d02063ac70e141626c33829c6b39a4f9c212b192da496e6061e5a281160d26a",
+        "bytes":  4513
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis0-sport-cohabitation.json",
+        "sha256":  "e24d8b5d5b5107120686c9c1397df21c9242c42f593fa8d4ffc53163fb6aea80",
+        "bytes":  801
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/bis0-state-coherence.md",
+        "sha256":  "3848762073c021dd91a20dbe6a1d5a1efe82610b7c2eef4262d0c4513e5e0432",
+        "bytes":  1785
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/MANIFEST.json",
+        "sha256":  "f59de0166cd6d2e3e43feceb27b5c5f95b658c5f3055c561fca0bfec814db8d6",
+        "bytes":  647
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/OPENING-FINGERPRINT.json",
+        "sha256":  "f3cb3a1f82b814c24664a5d96a2139390261600a7ef65dcd675787f156bb7c45",
+        "bytes":  1691
+    },
+    {
+        "path":  "docs/momentum-assistant/ma3bis-evidence/screenshots/bis0-sport-00-workspace.png",
+        "sha256":  "1cb133c05b8fbfe254fb028e1bc847a6580ef69a321744c4607c9b9031746c1c",
+        "bytes":  216050
+    }
+]

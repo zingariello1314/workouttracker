@@ -1,0 +1,115 @@
+{
+  "phase": "MI-ART-v3.1",
+  "status": "in_progress_awaiting_artistic_validation",
+  "closureCommit": false,
+  "timestamp": "2026-12-08T21:28:00Z",
+  "server": "http://127.0.0.1:3001/",
+  "graphicBug": {
+    "verdict": "cause_demonstrated_and_patched",
+    "causeDemonstrated": "THREE.PointsMaterial with size≈1.5 and sizeAttenuation=true treated size as world units, producing large translucent square sprites without circular mask",
+    "hypothesisRejected": "preserveDrawingBuffer / capture artifact alone",
+    "fix": {
+      "material": "PointsMaterial",
+      "sizeAttenuation": false,
+      "pixelSizeRange": [0.8, 4.5],
+      "defaultPixelSize": 1.8,
+      "mask": "soft circular CanvasTexture alphaMap + alphaTest 0.04 + onBeforeCompile gl_PointCoord discard",
+      "blending": "NormalBlending",
+      "files": [
+        "src/modules/intelligence/visuals/points/softPointMaterial.js",
+        "src/modules/intelligence/visuals/flux/FluxMesh.jsx",
+        "src/modules/intelligence/visuals/spectre/SpectreMesh.jsx",
+        "src/modules/intelligence/visuals/constellation/ConstellationMesh.jsx",
+        "src/modules/intelligence/visuals/quality.js"
+      ]
+    },
+    "oldValues": {
+      "sizeAttenuation": true,
+      "sizeWorldApprox": 1.5,
+      "mask": "none",
+      "result": "huge translucent white squares masking filaments"
+    },
+    "newValues": {
+      "sizeAttenuation": false,
+      "pointSizePx": { "eco": 1.4, "balanced": 1.8, "high": 2.0 },
+      "particleCounts": { "eco": 80, "balanced": 160, "high": 240 },
+      "opacityScale": 0.22
+    },
+    "pixelAudit": {
+      "capture": "docs/mi-art-v31/captures/03-lab-flux-scene.png",
+      "nearWhitePct": 0.12,
+      "note": "Centre scene sampling; giant white square accumulation no longer present"
+    }
+  },
+  "layerIsolation": {
+    "controls": ["full", "filaments", "particles", "filaments+particles"],
+    "prefsKeys": ["fluxDebugLayer", "showParticles", "particlePixelSize"],
+    "labUi": "Laboratoire → Isolation des couches + Particules"
+  },
+  "preferences": {
+    "defaultRepresentation": "flux",
+    "defaultShape": "vortex",
+    "accueilShowsLabRepresentation": true,
+    "spectreVsVortexNote": "Env label SPECTRE on prior user capture is preserved labRepresentation preference, not a renderer mismatch with Vortex default",
+    "migration": {
+      "particlePixelSize": "clamped 0.8–4.5; not derived from legacy world-unit sizes",
+      "showParticles": "boolean",
+      "fluxRenderMode": ["lines", "hybrid", "tubes"]
+    }
+  },
+  "renderer": {
+    "frameloop": "demand",
+    "toneMapping": "ACESFilmicToneMapping",
+    "toneMappingExposure": 0.95,
+    "outputColorSpace": "SRGBColorSpace",
+    "dprCapFromQuality": true,
+    "labOrbitInvalidate": true
+  },
+  "geometry": {
+    "vortexUpdate": "asymmetric multi-bundle seeds + variable lobe radius (avoid coil/cylinder)",
+    "materials": ["obsidian", "silver", "iridescent", "incandescent", "spectral"],
+    "hybridPrototype": "src/modules/intelligence/visuals/flux/FluxHybridAccent.jsx (TubeGeometry subset + MeshStandardMaterial)"
+  },
+  "labLayout": {
+    "issue": "flex row placed help text beside canvas → empty space above, canvas bottom-left",
+    "fix": "flex-direction:column; dedicated .mi-lab-preview__scene with explicit height; help in __foot under scene",
+    "measured": {
+      "flexDirection": "column",
+      "sceneHeightPx": 478,
+      "helpBelowScene": true
+    }
+  },
+  "accueil": {
+    "contrast": "raised --mi-muted and secondary text colors",
+    "observeArt": "concentric optical instrument glyph",
+    "compose": "instrument field grouping mic+send",
+    "capabilityGlyphs": "rewritten understand/analyze/act/memory metaphors"
+  },
+  "performance": {
+    "sampleBuildMs": [67.6, 122.9],
+    "labFrameloop": "demand",
+    "note": "Geometry rebuild still sync on main thread for param changes; slider debouncing / worker still open"
+  },
+  "tests": {
+    "browser": "Chromium IDE browser on :3001",
+    "reload": true,
+    "accueil": true,
+    "lab": true,
+    "layerFilaments": true,
+    "webglErrorsObserved": false
+  },
+  "limitsRemaining": [
+    "Artistic silhouette still evolving (vortex less coil-like but needs more multi-angle validation)",
+    "Hybrid/tubes prototypes present but not selected as default",
+    "Specular env map studio lighting still light",
+    "No closure commit — awaiting founder artistic validation",
+    "Tutorial / SyncLab / MA engines untouched"
+  ],
+  "captures": [
+    "docs/mi-art-v31/captures/00-accueil-before-isolation.png",
+    "docs/mi-art-v31/captures/01-accueil-flux-full.png",
+    "docs/mi-art-v31/captures/02-accueil-filaments-only.png",
+    "docs/mi-art-v31/captures/03-lab-flux-scene.png",
+    "docs/mi-art-v31/captures/04-lab-flux-after-scroll.png"
+  ]
+}

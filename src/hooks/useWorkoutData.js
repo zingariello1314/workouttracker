@@ -50,6 +50,7 @@ import {
   commitCatalogFeedback,
   commitSessionFeedback
 } from '../utils/sessionFeedbackSchema.js';
+import { commitExerciseAssessments } from '../utils/sessionFeedbackExerciseAssessments.js';
 
 const workoutDataLog = logger.module('useWorkoutData');
 
@@ -63,6 +64,7 @@ const generateTestWorkoutData = () => {
     exerciseWeightPerArm: {},
     exerciseSetWeights: {},
     exerciseSetLogs: {},
+    supersededSetDetails: {},
     checkedStretches: {},
     startDate: null,
     weekVariant: 'A',
@@ -174,6 +176,7 @@ const INITIAL_WORKOUT_DATA = {
   /** Poids (kg) par série, même clé — tableau de chaînes même longueur que le nombre de séries */
   exerciseSetWeights: {},
   exerciseSetLogs: {},
+  supersededSetDetails: {},
   checkedStretches: {},
   startDate: null,
   weekVariant: 'A',
@@ -1648,7 +1651,12 @@ export const useWorkoutData = (options = {}) => {
     const payload = feedbackData && typeof feedbackData === 'object' ? feedbackData : {};
 
     let stored;
-    if (payload.useCatalogCommit && payload.catalogDraft) {
+    const hasCatalogDraft =
+      payload.catalogDraft &&
+      typeof payload.catalogDraft === 'object' &&
+      Object.keys(payload.catalogDraft).length > 0;
+
+    if (payload.useCatalogCommit && hasCatalogDraft) {
       const result = commitCatalogFeedback(previous, payload.catalogDraft, {
         date,
         sessionDate: date,
@@ -1661,14 +1669,32 @@ export const useWorkoutData = (options = {}) => {
         throw err;
       }
       stored = { ...result.stored };
+    } else if (previous) {
+      stored = { ...previous, date: previous.date || date };
     } else {
       const {
         catalogDraft: _cd,
         catalogContext: _cc,
         useCatalogCommit: _uc,
+        exerciseAssessmentsDraft: _ead,
         ...legacyFields
       } = payload;
       stored = commitSessionFeedback(previous, { ...legacyFields, date });
+    }
+
+    // Évaluations individuelles d’exercices (MAFE AF1) — hors catalogue scalaire
+    if (payload.exerciseAssessmentsDraft !== undefined) {
+      const ea = commitExerciseAssessments(
+        previous?.exerciseAssessments || stored.exerciseAssessments,
+        payload.exerciseAssessmentsDraft,
+        {
+          now: typeof payload.timestamp === 'string' ? payload.timestamp : undefined,
+          context: payload.catalogContext || {}
+        }
+      );
+      if (ea.ok && ea.stored) {
+        stored = { ...stored, exerciseAssessments: ea.stored };
+      }
     }
 
     // Métadonnées de séance (hors catalogue) — ne remplace pas les réponses

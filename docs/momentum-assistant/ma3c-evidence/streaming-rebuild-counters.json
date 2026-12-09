@@ -1,0 +1,164 @@
+{
+  "kind": "ma3c-streaming-rebuild-counters",
+  "generatedAt": "2026-12-09T05:47:16.492Z",
+  "environment": "Node path+bake counters (pas WebGL). UI window.__MI_FLUX_REBUILD_STATS__ = même source côté navigateur.",
+  "generation": {
+    "textLen": 1507,
+    "deltas": 72770,
+    "terminalType": "text.done",
+    "ms": 12940
+  },
+  "snapshots": {
+    "beforeWarm": {
+      "label": "before_any",
+      "at": "2026-12-09T05:47:03.451Z",
+      "stats": {
+        "pathIntegrations": 0,
+        "bufferBakes": 0,
+        "pathCacheHits": 0,
+        "bufferCacheHits": 0,
+        "lastPathMs": null,
+        "lastBakeMs": null,
+        "lastClassify": null
+      }
+    },
+    "afterMount": {
+      "label": "after_scene_mount_single_build",
+      "at": "2026-12-09T05:47:03.540Z",
+      "stats": {
+        "pathIntegrations": 1,
+        "bufferBakes": 1,
+        "pathCacheHits": 0,
+        "bufferCacheHits": 0,
+        "lastPathMs": 79.8,
+        "lastBakeMs": 7.2,
+        "lastClassify": "path-integration"
+      }
+    },
+    "duringSample": [
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:03.964Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:04.370Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:04.775Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:05.180Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:05.585Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:05.990Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:06.395Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      },
+      {
+        "label": "during_delta_0",
+        "at": "2026-12-09T05:47:06.802Z",
+        "stats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 79.8,
+          "lastBakeMs": 7.2,
+          "lastClassify": "path-integration"
+        }
+      }
+    ],
+    "after": {
+      "label": "after_generation",
+      "at": "2026-12-09T05:47:16.492Z",
+      "stats": {
+        "pathIntegrations": 1,
+        "bufferBakes": 1,
+        "pathCacheHits": 0,
+        "bufferCacheHits": 0,
+        "lastPathMs": 79.8,
+        "lastBakeMs": 7.2,
+        "lastClassify": "path-integration"
+      }
+    }
+  },
+  "verdict": {
+    "unjustifiedPathRebuildDuringStream": false,
+    "pathIntegrationsStable": true,
+    "bufferBakesStable": true,
+    "note": "Aucun SSE ne doit appeler buildFluxGeometry ; preuve Node = compteurs inchangés hors montage scène."
+  }
+}

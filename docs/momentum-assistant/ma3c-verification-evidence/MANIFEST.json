@@ -1,0 +1,107 @@
+[
+    {
+        "path":  "cancel-recover-retry-explanation.json",
+        "sha256":  "5e5c65414154ad173513c465a12b13c1e393bc83d5908850423150b8a713c108",
+        "bytes":  1654
+    },
+    {
+        "path":  "host-security-matrix.json",
+        "sha256":  "2ceb7d0988616ff05b0eb5c33d0fb38382f8a6ee2551c8388d0510ae989ff623",
+        "bytes":  5679
+    },
+    {
+        "path":  "lifecycle-chronology.json",
+        "sha256":  "02773b4e1f96d1790892cfe126b5aff7d26cac70910b78908f1ead4caff57ecb",
+        "bytes":  8062
+    },
+    {
+        "path":  "lifecycle-run.log",
+        "sha256":  "42b9013126da76dd6816f20d13f9383d0e3e53f22a801119ff3894c14b608c77",
+        "bytes":  2020
+    },
+    {
+        "path":  "safemarkdown-chromium.json",
+        "sha256":  "d5ac6bfc5606d31ad1224df3ab929d43451c3e03f958dc9399532e7757c8c7b8",
+        "bytes":  3415
+    },
+    {
+        "path":  "ui-host-start.json",
+        "sha256":  "eac951e66522704e42a848e41a711c6591055f37b10ff5e8228567d1d7148e55",
+        "bytes":  422
+    },
+    {
+        "path":  "workspace-chat-run.log",
+        "sha256":  "4799b0c29f7c287c74196effaa6c4c59995674c7af163e574750892833804a6f",
+        "bytes":  3726
+    },
+    {
+        "path":  "workspace-chromium-chat.json",
+        "sha256":  "738215ff6f3c58a48981b1faa6054c1819bfb3de672dd5fde73a15237275284d",
+        "bytes":  13781
+    },
+    {
+        "path":  "historical/cancel-recover-retry.json",
+        "sha256":  "c085564cc233f4dd32e6ff58497be56fe050026afd22fa1ecd5147b4f72034ba",
+        "bytes":  92
+    },
+    {
+        "path":  "historical/host-security-matrix-v1.json",
+        "sha256":  "a7a4ba45e24f4184576bcab37f5a9724b4a4b2fb8d6899ab1b2ad53ba3f6adbe",
+        "bytes":  2174
+    },
+    {
+        "path":  "historical/lifecycle-chronology.INVALID-ok-true.json",
+        "sha256":  "74f6938ec1184580f14b51ae1df2d32fcda41e2626efab8bf7179887d2233b46",
+        "bytes":  6076
+    },
+    {
+        "path":  "historical/safemarkdown-probe.json",
+        "sha256":  "ce5a1cf1ec92aa26cb084a474b94adf670eed589ec337e1d74422d5421333363",
+        "bytes":  821
+    },
+    {
+        "path":  "screenshots/00-auth-failed.png",
+        "sha256":  "73914ca79e421fed74ab13ecde4d112ab95becd85fc43f9ab34e989f661a7571",
+        "bytes":  212128
+    },
+    {
+        "path":  "screenshots/00b-mi-tab-clicked.png",
+        "sha256":  "1aebe43bed3f551b189ab35bdfdee2a0771466a0a8c58807a1f5ea511d67a7db",
+        "bytes":  8394
+    },
+    {
+        "path":  "screenshots/00c-mi-shell-missing.png",
+        "sha256":  "1aebe43bed3f551b189ab35bdfdee2a0771466a0a8c58807a1f5ea511d67a7db",
+        "bytes":  8394
+    },
+    {
+        "path":  "screenshots/00d-pair-failed.png",
+        "sha256":  "3685bdc8f6c7224734d49331e539df061dd11bc5b80f29cdebe9a8aef0c8515f",
+        "bytes":  707651
+    },
+    {
+        "path":  "screenshots/00e-workspace-missing.png",
+        "sha256":  "4f0f6a37b8268ffbe3420db7a9c1133982dffaafe01a8dcfa90095cf8cf0beeb",
+        "bytes":  917727
+    },
+    {
+        "path":  "screenshots/03-after-send.png",
+        "sha256":  "6c9933f7d84affc86332d7af3eaedf52bb4122f20a60c731741bbb12309b5be0",
+        "bytes":  539162
+    },
+    {
+        "path":  "screenshots/04-workspace-conversation.png",
+        "sha256":  "6e42b23a0ae0eaa522c57e52b53db9b5f00e8b3049ff7bb005f85ce170c4eee1",
+        "bytes":  541559
+    },
+    {
+        "path":  "screenshots/05-workspace-followup.png",
+        "sha256":  "4c132e54d92920c1611e6951e2bf6934aa548420540d8989fb4e2b747455604b",
+        "bytes":  531331
+    },
+    {
+        "path":  "screenshots/06-after-cancel-reprise.png",
+        "sha256":  "54ca6256a9e66e2708bd04f37a00cc3f56af846ff79ee5dd44c18d52e6d9d8bc",
+        "bytes":  532922
+    }
+]

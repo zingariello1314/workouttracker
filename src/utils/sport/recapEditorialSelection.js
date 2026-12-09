@@ -486,6 +486,40 @@ export function editorialValueAdjustments(d, voiceKey = 'week') {
     factors.push({ id: 'generic_emergence_or_format_without_mechanism', delta: -4 });
   }
 
+  // Suivi historique sans événement dans la fenêtre courte : contexte, pas priorité.
+  if (voiceKey === 'week' || voiceKey === 'today') {
+    const title = String(d?.title || '');
+    // Titre déjà requalifié « suivi hors… » : déclassement fort même si metrics 30j > 0.
+    if (/suivi hors de (ces|cette)/i.test(title)) {
+      delta -= 40;
+      factors.push({ id: 'historical_followup_no_window_event', delta: -40 });
+    } else {
+      const windowReps = Number(
+        m.windowTotalReps ?? m.totalReps ?? m.recentReps ?? m.windowReps ?? NaN
+      );
+      const claimsReturnOrFollow =
+        /revien(t|nent)|interruption|réapparition|reprise/i.test(
+          `${title} ${d?.body || ''}`
+        ) ||
+        kind === 'disc_structural_memory' ||
+        String(kind || '').startsWith('disc_ms_return');
+      if (claimsReturnOrFollow && Number.isFinite(windowReps) && windowReps <= 0) {
+        delta -= 40;
+        factors.push({ id: 'historical_followup_no_window_event', delta: -40 });
+      }
+    }
+  }
+
+  // Mécanismes de format documentés : remonter face aux portraits descriptifs.
+  if (
+    ce?.decomposition?.kind === 'more_sets_same_reps' ||
+    m.trajectorySetMechanism === 'more_sets_same_reps' ||
+    m.trajectoryPrimaryStory === 'repeated_recent_exceptions'
+  ) {
+    delta += 8;
+    factors.push({ id: 'explanatory_format_or_exceptions', delta: 8 });
+  }
+
   return { delta, factors, phenomenon: phen, phenomenonId: phenomenonIdentity(d) };
 }
 
@@ -707,6 +741,27 @@ export function editorialCanTake(d, selectedList, voiceKey = 'week') {
   // Les analyses transversales (répertoire, parts, concentration…) n’exigent pas d’exerciseId.
   if (requiresExerciseIdentity(d) && isUnresolvedExerciseName(d)) {
     return { ok: false, reason: 'unresolved_exercise_name' };
+  }
+
+  // Suivi historique sans événement dans la fenêtre courte : pas de priorité.
+  if (voiceKey === 'week' || voiceKey === 'today') {
+    const title = String(d?.title || '');
+    // Titre déjà requalifié « suivi hors… » ⇒ hors priorité, même si metrics portent un contexte 30j.
+    if (/suivi hors de (ces|cette)/i.test(title)) {
+      return { ok: false, reason: 'historical_followup_no_window_event' };
+    }
+    const windowReps = Number(
+      d?.metrics?.windowTotalReps ??
+        d?.metrics?.totalReps ??
+        d?.metrics?.recentReps ??
+        d?.metrics?.windowReps ??
+        NaN
+    );
+    const follow =
+      /revien(t|nent) après/i.test(title) || d?.kind === 'disc_structural_memory';
+    if (follow && Number.isFinite(windowReps) && windowReps <= 0) {
+      return { ok: false, reason: 'historical_followup_no_window_event' };
+    }
   }
 
   // Descriptifs faibles : pas de rejet dur ici — pénalité IV + abstention pack

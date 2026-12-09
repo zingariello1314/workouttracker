@@ -168,26 +168,39 @@ export function structureGameBReport(raw, { edition = analysisEditionKey() } = {
 }
 
 export function structureGameCReport(raw, { edition = analysisEditionKey() } = {}) {
-  const cases = (raw?.cases || []).map((row, index) =>
-    caseRow({
+  const cases = (raw?.cases || []).map((row, index) => {
+    // Un cas sans `issue` et avec préservation d’ids ne doit pas hériter du FAIL global
+    // (ex. C-1 conforme alors que C-2 signale une absorption sans preuves).
+    const casePass =
+      !row?.issue &&
+      row?.admissiblePreserved !== false &&
+      !(Array.isArray(row?.lostSilent) && row.lostSilent.length > 0) &&
+      !(Number(row?.unexplainedCount) > 0);
+    return caseRow({
       id: `C-${index + 1}`,
       game: EVAL_GAME.C_COLLECTIVE,
       referenceData: row,
       expected: { admissiblePreserved: true, exactDuplicatesAccessible: 0, fusedSourcesAccessible: 0 },
       obtained: row,
-      status: raw?.pass ? 'pass' : 'fail',
-      justification: 'qualité collective du paquet accessible',
-      delta: raw?.pass
+      status: casePass ? 'pass' : 'fail',
+      justification: casePass
+        ? 'cas individuel conforme'
+        : row?.issue
+          ? `qualité collective : ${row.issue}`
+          : 'qualité collective du paquet accessible',
+      delta: casePass
         ? null
         : {
-            exactDuplicatesAccessible: raw?.exactDuplicatesAccessible,
-            fusedSourcesAccessible: raw?.fusedSourcesAccessible,
-            admissiblePreserved: raw?.admissiblePreserved
+            issue: row?.issue || null,
+            admissiblePreserved: row?.admissiblePreserved,
+            absorbedCount: row?.absorbedCount ?? null,
+            withProof: row?.withProof ?? null,
+            lostSilent: row?.lostSilent || []
           },
       edition,
       referenceKind: 'synthetic'
-    })
-  );
+    });
+  });
   return {
     schema: 'momentum.evalGameReport.v1',
     game: EVAL_GAME.C_COLLECTIVE,

@@ -127,8 +127,23 @@ export default function PushupSessionsHistory({ sessions = [], onEdit, onDelete 
             const notes = String(session.notes || '').trim();
             const pipCount = sets > 0 ? Math.min(12, sets) : 0;
 
+            const openEdit = () => onEdit?.(session.id);
             return (
-              <article key={`pushups-${session.id}-${idx}`} className="ps">
+              <article
+                key={`pushups-${session.id}-${idx}`}
+                className="ps"
+                role="button"
+                tabIndex={0}
+                onClick={openEdit}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openEdit();
+                  }
+                }}
+                aria-label={`${t('endurance.session.edit')} — ${session.date || ''}`}
+                data-defis-session-id={session.id}
+              >
                 <div className="pd">
                   <span className="wd">{weekdayLabel(session.date)}</span>
                   <b className="num">{dayNumber(session.date)}</b>
@@ -189,7 +204,7 @@ export default function PushupSessionsHistory({ sessions = [], onEdit, onDelete 
                   ) : null}
                   {session.recoveredFromWorkoutMirror ? <span className="tiny">Depuis les coches</span> : null}
                 </div>
-                <div className="ra">
+                <div className="ra" onClick={(event) => event.stopPropagation()}>
                   <button
                     type="button"
                     className="ib"

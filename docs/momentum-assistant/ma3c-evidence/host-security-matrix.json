@@ -1,0 +1,99 @@
+{
+  "kind": "ma3c-host-security-matrix",
+  "generatedAt": "2026-12-09T05:34:10.815Z",
+  "base": "http://127.0.0.1:8000",
+  "tokenProvided": true,
+  "note": "Loopback seul ne suffit pas : Bearer Momentum + Origin/Host contrôlés.",
+  "rows": [
+    {
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 46,
+      "bodyKeys": [
+        "detail"
+      ],
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false
+    },
+    {
+      "route": "/api/v1/assistant-host/start",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 5,
+      "bodyKeys": [
+        "detail"
+      ],
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false
+    },
+    {
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "ms": 2,
+      "bodyKeys": [
+        "detail"
+      ],
+      "detail": "Authorization manquant",
+      "masterTokenExposed": false
+    },
+    {
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 403,
+      "observed": 403,
+      "pass": true,
+      "ms": 4,
+      "bodyKeys": [
+        "detail"
+      ],
+      "detail": "origine non autorisée",
+      "masterTokenExposed": false
+    },
+    {
+      "route": "/api/v1/assistant-host/status",
+      "method": "GET",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "ms": 4203,
+      "bodyKeys": [
+        "ok",
+        "assistant",
+        "ollama",
+        "masterTokenExposed",
+        "diagnosis"
+      ],
+      "detail": null,
+      "masterTokenExposed": false
+    },
+    {
+      "route": "/api/v1/assistant-host/pair-challenge",
+      "method": "POST",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "ms": 47,
+      "bodyKeys": [
+        "ok",
+        "code",
+        "expiresInSeconds",
+        "masterTokenExposed"
+      ],
+      "detail": null,
+      "masterTokenExposed": false
+    }
+  ],
+  "summary": {
+    "pass": 6,
+    "fail": 0,
+    "anyMasterLeak": false
+  }
+}

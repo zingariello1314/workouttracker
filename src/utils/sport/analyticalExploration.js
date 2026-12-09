@@ -368,7 +368,7 @@ export function clusterReturnEventsByEpisodeDate(rows = []) {
  * Noyau d’exploration sur un ensemble déjà filtré (un épisode / un cluster).
  * @private
  */
-function exploreCollectiveReturnFlat(rows, context = {}, sourceEvents = null) {
+export function exploreCollectiveReturnFlat(rows, context = {}, sourceEvents = null) {
   // Date d’épisode = reprise (returnDate), pas la confirmation ultérieure.
   const episodeDateOf = episodeReturnDateOf;
   const datesEarly = [...new Set(rows.map((row) => episodeDateOf(row)).filter(Boolean))].sort();
@@ -410,11 +410,14 @@ function exploreCollectiveReturnFlat(rows, context = {}, sourceEvents = null) {
     };
   }
   const dates = datesEarly;
-  const spanDays =
+  /** Étendue calendaire des dates de reprise du groupe — ≠ interruption d'un participant. */
+  const episodeSpanDays =
     dates.length >= 2
       ? Math.round((new Date(`${dates[dates.length - 1]}T12:00:00`) - new Date(`${dates[0]}T12:00:00`)) / 86400000)
       : 0;
-  const sameWindow = spanDays <= 14;
+  const regroupingThresholdDays = 14;
+  const sameWindow = episodeSpanDays <= regroupingThresholdDays;
+  const spanDays = episodeSpanDays;
   // Familles pour le lien structurel (majorité) vs inventaire complet pour la prose.
   const linkFamilies = familiesEarly;
   const families = [
@@ -534,7 +537,7 @@ function exploreCollectiveReturnFlat(rows, context = {}, sourceEvents = null) {
   const dateLabel =
     dates.length === 1
       ? `autour du ${dates[0]}`
-      : `entre le ${dates[0]} et le ${dates[dates.length - 1]} (${spanDays} jours)`;
+      : `entre le ${dates[0]} et le ${dates[dates.length - 1]} (étalement des reprises : ${episodeSpanDays} jours, seuil de regroupement ${regroupingThresholdDays} j.)`;
   let conclusion =
     coverage === COVERAGE.CONCLUDED
       ? [
@@ -549,7 +552,7 @@ function exploreCollectiveReturnFlat(rows, context = {}, sourceEvents = null) {
                   ? 'Leur retour coïncide avec une évolution documentée du programme.'
                   : null,
           gaps.length
-            ? `Les interruptions documentées vont de ${Math.min(...gaps)} à ${Math.max(...gaps)} jours.`
+            ? `Les interruptions individuelles documentées vont de ${Math.min(...gaps)} à ${Math.max(...gaps)} jours (distinctes de l’étalement des dates de retour).`
             : null,
           cadenceKnown.length
             ? `Pour ${cadenceKnown.length} d'entre eux, l'interruption dépasse nettement leur cadence habituelle (${cadenceKnown
@@ -627,7 +630,12 @@ function exploreCollectiveReturnFlat(rows, context = {}, sourceEvents = null) {
     dates,
     returnDates: dates,
     confirmationDates,
-    spanDays,
+    /** @deprecated alias de episodeSpanDays — conserver pour compat */
+    spanDays: episodeSpanDays,
+    episodeSpanDays,
+    regroupingThresholdDays,
+    participantGapMin: gaps.length ? Math.min(...gaps) : null,
+    participantGapMax: gaps.length ? Math.max(...gaps) : null,
     families,
     coOccurrenceMax: maxCoOccur,
     conclusion

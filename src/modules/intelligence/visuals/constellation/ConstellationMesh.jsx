@@ -2,14 +2,21 @@ import React, { useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { hash3 } from '../flux/noise.js';
-import { createSoftPointsMaterial } from '../points/softPointMaterial.js';
+import SoftParticleCloud, {
+  describeSoftParticleCloudPolicy,
+} from '../points/SoftParticleCloud.jsx';
 
-/** Structure ouverte — nœuds + connexions, distincte de la cartographie Dashboard */
-export default function ConstellationMesh({ density = 0.7, connections = 0.55, brightness = 0.9, seed = 91 }) {
+/** Structure ouverte — nœuds (InstancedMesh) + connexions */
+export default function ConstellationMesh({
+  density = 0.7,
+  connections = 0.55,
+  brightness = 0.9,
+  seed = 91,
+}) {
   const { invalidate } = useThree();
   const nodeCount = Math.round(28 + density * 36);
 
-  const { pointsGeo, linesGeo } = useMemo(() => {
+  const { positions, colors, linesGeo } = useMemo(() => {
     const nodes = [];
     for (let i = 0; i < nodeCount; i++) {
       const u = hash3(i, 1, 9, seed);
@@ -28,13 +35,10 @@ export default function ConstellationMesh({ density = 0.7, connections = 0.55, b
       pPos[i * 3] = nodes[i].x;
       pPos[i * 3 + 1] = nodes[i].y;
       pPos[i * 3 + 2] = nodes[i].z;
-      pCol[i * 3] = 0.85;
-      pCol[i * 3 + 1] = 0.78;
-      pCol[i * 3 + 2] = 0.95;
+      pCol[i * 3] = 0.9;
+      pCol[i * 3 + 1] = 0.82;
+      pCol[i * 3 + 2] = 0.98;
     }
-    const pointsGeo = new THREE.BufferGeometry();
-    pointsGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    pointsGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
 
     const maxDist = 0.55 + connections * 0.85;
     const pairs = [];
@@ -70,18 +74,9 @@ export default function ConstellationMesh({ density = 0.7, connections = 0.55, b
     linesGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3));
     linesGeo.setAttribute('color', new THREE.BufferAttribute(lCol, 3));
 
-    return { pointsGeo, linesGeo };
+    return { positions: pPos, colors: pCol, linesGeo };
   }, [nodeCount, connections, seed]);
 
-  const pointMat = useMemo(
-    () =>
-      createSoftPointsMaterial({
-        pixelSize: 3.2,
-        opacity: 0.7 * brightness,
-        vertexColors: true,
-      }),
-    [brightness],
-  );
   const lineMat = useMemo(
     () =>
       new THREE.LineBasicMaterial({
@@ -94,18 +89,32 @@ export default function ConstellationMesh({ density = 0.7, connections = 0.55, b
   );
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.__MI_CONSTELLATION_LAST_BUILD__ = {
+        representation: 'constellation',
+        nodes: nodeCount,
+        pointPolicy: describeSoftParticleCloudPolicy(),
+      };
+      window.__MI_ACTIVE_REP_DIAG__ = 'constellation';
+    }
     invalidate();
+    const t = requestAnimationFrame(() => invalidate());
     return () => {
-      pointsGeo.dispose();
+      cancelAnimationFrame(t);
       linesGeo.dispose();
-      pointMat.dispose();
       lineMat.dispose();
     };
-  }, [pointsGeo, linesGeo, pointMat, lineMat, invalidate]);
+  }, [linesGeo, lineMat, invalidate, nodeCount]);
 
   return (
     <group rotation={[0.15, 0.55, 0]}>
-      <points geometry={pointsGeo} material={pointMat} />
+      <SoftParticleCloud
+        positions={positions}
+        colors={colors}
+        count={nodeCount}
+        pixelSize={4.2}
+        opacity={0.88 * brightness}
+      />
       <lineSegments geometry={linesGeo} material={lineMat} />
     </group>
   );

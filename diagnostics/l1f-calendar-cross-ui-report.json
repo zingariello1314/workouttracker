@@ -1,0 +1,1417 @@
+{
+  "profile": "playwright-isolated-l1f",
+  "url": "http://localhost:3016/",
+  "personalChrome": false,
+  "calendarUi": "total-only-no-set-detail",
+  "startedAt": "2026-12-09T04:28:53.314Z",
+  "scenarios": {
+    "fixture": {
+      "ok": true,
+      "pastYmd": "2026-12-07",
+      "otherYmd": "2026-12-04",
+      "prescription": "4×12",
+      "weekdayPast": "lundi"
+    },
+    "A_createPast": {
+      "mode": "button:/Enter my workout/i",
+      "key": "2026-12-07_1063837972",
+      "afterSave": {
+        "draft": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": null
+        },
+        "persisted": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": null
+        }
+      },
+      "note": "Calendrier total-only : 24 reps sans fabrication de 2 séries manuelles"
+    },
+    "A_afterReload": {
+      "draft": {
+        "reps": "24",
+        "checked": true,
+        "setCount": 0,
+        "setReps": [],
+        "sum": 0,
+        "method": null,
+        "superseded": null
+      },
+      "persisted": {
+        "reps": "24",
+        "checked": true,
+        "setCount": 0,
+        "setReps": [],
+        "sum": 0,
+        "method": null,
+        "superseded": null
+      }
+    },
+    "B_totalEdit": {
+      "key": "2026-12-07_1063837972",
+      "state": {
+        "draft": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      },
+      "expect": "reps=24, setLog prescription strip/superseded"
+    },
+    "C_modify": {
+      "decrease": {
+        "draft": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      },
+      "increase": {
+        "draft": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "D_cancel": {
+      "before": {
+        "draft": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "draft": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "E_doubleSave": {
+      "mid": {
+        "draft": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "draft": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      },
+      "note": "deux enregistrements inline à même total — pas de gonflement"
+    },
+    "F_multi": {
+      "keyF1": "2026-12-04_1063837972",
+      "keyF2": "2026-12-04_617804893",
+      "stF1": {
+        "draft": {
+          "reps": "36",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": null
+        },
+        "persisted": {
+          "reps": "36",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": null
+        }
+      },
+      "stF2": {
+        "draft": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": null
+        },
+        "persisted": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": null
+        }
+      },
+      "pastUnchanged": {
+        "draft": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "30",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:31:37.156Z",
+            "reason": "autofill_sets_invalidated_by_total_edit",
+            "previousMethod": "prescription",
+            "previousSetsSum": 48,
+            "newTotal": 24,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "total"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cross_parcours1": {
+      "key": "2026-12-09_1063837972",
+      "dayClick": {
+        "mode": "data-testid-month",
+        "testId": "calendar-day-2026-12-09",
+        "probe": [
+          {
+            "id": "calendar-day-2026-12-01",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-02",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-03",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-04",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-05",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-06",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-07",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-08",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-09",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-10",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-11",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-12",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-13",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-14",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-15",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-16",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-17",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-18",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-19",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-20",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-21",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-22",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-23",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-24",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-25",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-26",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-27",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-28",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-29",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-30",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-31",
+            "view": "month"
+          }
+        ],
+        "editedVia": "inline-pencil"
+      },
+      "afterToday": {
+        "draft": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 2,
+          "setReps": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "manual",
+          "superseded": null
+        },
+        "persisted": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 2,
+          "setReps": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "manual",
+          "superseded": null
+        }
+      },
+      "calReadBeforeEdit": {
+        "draft": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 2,
+          "setReps": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "manual",
+          "superseded": null
+        },
+        "persisted": {
+          "reps": "24",
+          "checked": true,
+          "setCount": 2,
+          "setReps": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "manual",
+          "superseded": null
+        }
+      },
+      "afterCal": {
+        "draft": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        }
+      },
+      "backToday": {
+        "draft": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        }
+      },
+      "afterCrossReload": {
+        "draft": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "20",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        }
+      },
+      "exportProbe": {
+        "reps": "20",
+        "setCount": 0,
+        "method": null,
+        "superseded": null
+      },
+      "assertions": {
+        "calendarSawTodayTotal": 24,
+        "calendarSaved20": true,
+        "todaySees20": true,
+        "reloadSees20": true,
+        "noAutofill48": true
+      }
+    },
+    "cross_parcours2_reverse": {
+      "dayClick": {
+        "mode": "data-testid-month",
+        "testId": "calendar-day-2026-12-09",
+        "probe": [
+          {
+            "id": "calendar-day-2026-12-01",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-02",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-03",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-04",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-05",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-06",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-07",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-08",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-09",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-10",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-11",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-12",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-13",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-14",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-15",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-16",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-17",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-18",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-19",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-20",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-21",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-22",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-23",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-24",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-25",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-26",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-27",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-28",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-29",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-30",
+            "view": "month"
+          },
+          {
+            "id": "calendar-day-2026-12-31",
+            "view": "month"
+          }
+        ]
+      },
+      "afterCalRev": {
+        "draft": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        }
+      },
+      "onToday": {
+        "draft": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        }
+      },
+      "backCal": {
+        "draft": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        },
+        "persisted": {
+          "reps": "18",
+          "checked": true,
+          "setCount": 0,
+          "setReps": [],
+          "sum": 0,
+          "method": null,
+          "superseded": {
+            "at": "2026-12-09T04:32:53.616Z",
+            "reason": "manual_sets_invalidated_by_total_edit",
+            "previousMethod": "manual",
+            "previousSetsSum": 24,
+            "newTotal": 20,
+            "previousSets": [
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              },
+              {
+                "reps": 12,
+                "weight": null,
+                "weightMode": "bodyweight"
+              }
+            ]
+          }
+        }
+      },
+      "assertions": {
+        "calendarSaved18": true,
+        "todaySees18": true,
+        "noAutofill48OnOpen": true,
+        "calStill18": true
+      }
+    }
+  },
+  "blockers": [],
+  "pass": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true,
+    "cross": true,
+    "crossReverse": true
+  },
+  "userId": "6d90f93b-1570-4b6a-866a-6611eb11d7b7",
+  "username": "l1f_mxfmowbs",
+  "finishedAt": "2026-12-09T04:33:54.229Z",
+  "autofillSemantics": {
+    "prescriptionMeans": "détail proposé, pas confirmation manuelle des séries",
+    "checkPlusSaveUnmodified": "réalisation totale = prescription autofill ; method reste prescription sauf édition séries",
+    "policyL1F": "édition du total invalide le détail (strip + supersededSetDetails) sans redistribution"
+  },
+  "verdictBlocA": "PASS"
+}

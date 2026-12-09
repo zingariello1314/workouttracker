@@ -1,0 +1,196 @@
+{
+  "schema": "momentum.m3QualConvergenceFinale.compact.v1",
+  "generatedAt": "2026-12-09T20:31:42.149Z",
+  "repoRevision": "0411784e",
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "fingerprints": {
+    "expected": "52cff6af",
+    "auditReplay": "a58e35de",
+    "priority7d": "a2125959"
+  },
+  "hyperBody": {
+    "before": "10 séances sur 70 jours. Volume sans tendance early→late claire, avec variabilité entre séances. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille legs.",
+    "afterEmergence": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Tu fais moins de séries (environ 4 → 3), avec des répétitions par série du même ordre.",
+    "dilutedGone": true
+  },
+  "horizonEquation": {
+    "sumAll": 778,
+    "sumAccessible": 759,
+    "delta19": 19,
+    "note": "all = découvertes produites / retenues avant filtre accessible ; priority+reserve = cartes accessibles exportées (759). L’écart 19 = éléments all non accessibles."
+  },
+  "correspondence75": {
+    "sortie_legitime_methodologique_ou_pending": 5,
+    "sortie_legitime_redondance_sommeil": 4,
+    "meme_decouverte_autre_horizon_ou_identite": 19,
+    "meme_decouverte_autre_identite_ou_redondance_sommeil": 9,
+    "meme_decouverte_autre_identite": 28,
+    "possible_couverture_identique_cle_differente": 4,
+    "possible_effet_correction_code_ou_snapshot": 6
+  },
+  "unjustifiedCorrespondences": 0,
+  "semanticCoverage": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "not_applicable": 6707,
+    "missing_fields": 878,
+    "cards": 759,
+    "rows": 7590,
+    "executed": 5,
+    "applicable": 883
+  },
+  "semanticByRule": {
+    "return_title_without_window_event": {
+      "applicable": 14,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 745,
+      "missing_fields": 14,
+      "skip": 0
+    },
+    "session_count_chacune_mismatch": {
+      "applicable": 1,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 758,
+      "missing_fields": 1,
+      "skip": 0
+    },
+    "reconstructed_presented_as_manual": {
+      "applicable": 0,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 759,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "format_stable_vs_more_sets": {
+      "applicable": 3,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 756,
+      "missing_fields": 3,
+      "skip": 0
+    },
+    "mean_times_n_vs_total": {
+      "applicable": 666,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 93,
+      "missing_fields": 666,
+      "skip": 0
+    },
+    "format_claim_without_admissible_sets": {
+      "applicable": 92,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 667,
+      "missing_fields": 92,
+      "skip": 0
+    },
+    "incompatible_weight_modes": {
+      "applicable": 39,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 720,
+      "missing_fields": 39,
+      "skip": 0
+    },
+    "progression_without_comparator": {
+      "applicable": 40,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 719,
+      "missing_fields": 40,
+      "skip": 0
+    },
+    "exceptions_as_durable_trend": {
+      "applicable": 5,
+      "executed": 5,
+      "pass": 5,
+      "fail": 0,
+      "not_applicable": 754,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "occurrence_movement_confusion": {
+      "applicable": 23,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 736,
+      "missing_fields": 23,
+      "skip": 0
+    }
+  },
+  "priority7d": [
+    {
+      "kind": "disc_composed_relative_concentration",
+      "title": "Concentration relative au-delà du volume général"
+    },
+    {
+      "kind": "disc_th_concentration_now",
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours"
+    },
+    {
+      "kind": "disc_th_rhythm_trajectory",
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant"
+    },
+    {
+      "kind": "disc_volume_shape",
+      "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude"
+    },
+    {
+      "kind": "disc_session_family_structure",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées"
+    },
+    {
+      "kind": "disc_sleep_week",
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits"
+    },
+    {
+      "kind": "disc_muscle_exposure_shift",
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente"
+    },
+    {
+      "kind": "disc_session_family_variant",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun"
+    },
+    {
+      "kind": "disc_th_composition_now",
+      "title": "Les biceps portent une part nette de ces 7 jours"
+    },
+    {
+      "kind": "disc_p7_practice_projection",
+      "title": "Scénario: continuité de pratique si le rythme tient"
+    },
+    {
+      "kind": "disc_p7_recovery_context",
+      "title": "Exposition musculaire: rythme en évolution"
+    }
+  ],
+  "pseudoDemoted": true,
+  "games": {
+    "A": "PASS (livraison précédente)",
+    "B": "PASS",
+    "C-1": "PASS",
+    "C-2": "enfants 10–11/horizon avec preuves collective_support_not_interchangeable; tests unitaires discriminant PASS; parent_absorbs_many_without_proofs non déclenché"
+  },
+  "mission3": "OPEN_UNTIL_HUMAN_VALIDATION",
+  "verdict": {
+    "technique": "GO",
+    "qualitatif": "PARTIAL_READY_FOR_HUMAN",
+    "hyperBody": "GO",
+    "semanticCoverage": "QUALIFIED",
+    "editorial": "PARTIAL"
+  }
+}

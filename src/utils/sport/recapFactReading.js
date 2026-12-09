@@ -87,7 +87,7 @@ export function writeExerciseEvent({
   const together = companions?.length
     ? ` Le même jour, ${companions
         .map((other) => `${other.reps} répétitions de ${String(other.name).toLowerCase()}`)
-        .join(' et ')} portent sur le même muscle principal${
+        .join(' et ')} partagent une zone musculaire primaire documentée${
         companions[0]?.date
           ? (() => {
               const [y, m, d] = String(companions[0].date).split('-').map(Number);
@@ -100,7 +100,7 @@ export function writeExerciseEvent({
               })})`;
             })()
           : ''
-      }. Si la séance suivante baisse sur l'un, regarde d'abord la fatigue de l'autre.`
+      } — pas une identité musculaire stricte. Si la séance suivante baisse sur l'un, regarde d'abord la fatigue de l'autre.`
     : '';
   const pair = peer
     ? ` ${peer.name} revient aussi dans la même fenêtre (${peer.reps} répétitions), sur le même groupe. Les deux ne se lisent pas comme deux progrès séparés.`

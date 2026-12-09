@@ -1,0 +1,532 @@
+{
+  "schema": "momentum.completeAuditManifest.v1",
+  "assembledAt": "2026-12-09T18:48:34.108Z",
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "liveFingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 0,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "52cff6af",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "didNotRerunVitestSuite": true,
+  "didNotRerunP6Replay": true,
+  "publicFetch": {
+    "fetchedAt": "2026-12-09T18:48:34.110Z",
+    "missing": [
+      {
+        "key": "replay",
+        "path": "artifacts/analysis-eval/replays/p6-replay-latest.json",
+        "reason": "private_artifact_not_public"
+      },
+      {
+        "key": "games",
+        "path": "artifacts/analysis-eval/games/games-bundle-latest.json",
+        "reason": "private_artifact_not_public"
+      }
+    ]
+  },
+  "files": [
+    {
+      "name": "AUDIT_IA.md",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": "Markdown autonome pour évaluateur extérieur"
+    },
+    {
+      "name": "AUDIT_IA_concise.md",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "ANALYTICAL_AUDIT.json",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": "schema+integrity · cards=767 · claims=767 · candidates=1459 · schemaOk=true · integrityOk=true"
+    },
+    {
+      "name": "ANALYTICAL_AUDIT.validation.json",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "ANALYTICAL_REASONING_TRACE.json",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": "schema momentum.analyticalReasoningTrace.v1 · conclusions=953"
+    },
+    {
+      "name": "eight-periods/eight-periods.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": null
+    },
+    {
+      "name": "eight-periods/analyses-report.md",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "comparisons/7d_vs_30d.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "comparisons/6m_vs_1y.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "comparisons/1y_vs_2y.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "comparisons/2y_vs_all.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/p6-replay.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "absent. Lancer: set P4_REPLAY=1&& npx vitest run src/utils/sport/__tests__/p6Mission5BisReplay.test.js puis coller artifacts/analysis-eval/browser-bridge/eval-archive-inject.json via le bouton « Charger artefacts rejeu »."
+    },
+    {
+      "name": "evaluation/p6-replay-v3-baseline.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "baseline v3 absente du bridge — fichier local artifacts/analysis-eval/baselines/…"
+    },
+    {
+      "name": "evaluation/comparison-v3-v4.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "comparaison v3/v4 absente — générée par le rejeu Mission 5 bis"
+    },
+    {
+      "name": "evaluation/qualitative-blind-pack.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "paquet qualitatif aveugle absent"
+    },
+    {
+      "name": "evaluation/qualitative-blind-key.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "clé absente"
+    },
+    {
+      "name": "evaluation/game-A.json",
+      "status": "included",
+      "source": "localStorage",
+      "executedAt": "2026-12-09T00:08:19.421Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/game-B.json",
+      "status": "included",
+      "source": "localStorage",
+      "executedAt": "2026-12-09T00:08:19.422Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": "aucune comparaison humaine à l’aveugle dans cet artefact"
+    },
+    {
+      "name": "evaluation/game-C.json",
+      "status": "included",
+      "source": "localStorage",
+      "executedAt": "2026-12-09T00:08:19.422Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/live/game-A.json",
+      "status": "included",
+      "source": "live_insights_snapshot",
+      "executedAt": "2026-12-09T18:48:35.857Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": "calculé à l’export depuis les insights de la session ; ce n’est pas un rejeu vitest"
+    },
+    {
+      "name": "evaluation/live/game-B.json",
+      "status": "included",
+      "source": "live_insights_snapshot",
+      "executedAt": "2026-12-09T18:48:35.858Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": "aucune comparaison humaine à l’aveugle n’a été effectuée"
+    },
+    {
+      "name": "evaluation/live/game-C.json",
+      "status": "included",
+      "source": "live_insights_snapshot",
+      "executedAt": "2026-12-09T18:48:35.858Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": null
+    },
+    {
+      "name": "evaluation/live/games-by-period.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "jeux par horizon absents — disponibles après rejeu Mission 5 bis"
+    },
+    {
+      "name": "replay/LIVE_INPUTS.json",
+      "status": "included",
+      "source": "live_snapshot_read_only",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": "digest=52cff6af · reproductibilité=reproductible_si_sources_completes · séparés des résultats observés"
+    },
+    {
+      "name": "evaluation/dom-eight-periods.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "DOM NON_OBSERVÉ — lancer « Vérifier les 8 périodes (DOM) » puis ré-exporter le dossier complet (réutilise __momentumLastDomVerify)"
+    },
+    {
+      "name": "evaluation/publication-reconciliation.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/selection-dispositions.json",
+      "status": "included",
+      "source": "live_export",
+      "executedAt": "2026-12-09T18:48:34.016Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/evaluation-summary.md",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": null
+    },
+    {
+      "name": "program-understanding/program-structure.json",
+      "status": "included",
+      "source": "live",
+      "executedAt": null,
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "program-understanding/multidimensional-adherence.json",
+      "status": "missing",
+      "source": null,
+      "executedAt": null,
+      "edition": null,
+      "fingerprint": null,
+      "note": "vecteurs d’adhérence si calculés"
+    },
+    {
+      "name": "reasoning/underexploration-report.json",
+      "status": "included",
+      "source": "live",
+      "executedAt": null,
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "reasoning/conclusion-hierarchy.json",
+      "status": "included",
+      "source": "live",
+      "executedAt": null,
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "reasoning/p7-actionability-prep.json",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "source-data/data-coverage.json",
+      "status": "included",
+      "source": "assembled",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": "{\"version\":5,\"repKeys\":884,\"checkedKeys\":890,\"weightKeys\":625,\"setLogKeys\":674,\"durationKeys\":0,\"gtgSyncDays\":6,\"challengeKeys\":1,\"programId\":\"default-program\",\"garminSleepDays\":416,\"nameMapSize\":119,\"nameMapDigest\":\"a51a5bdf\",\"totalReps\":37727,\"digest\":\"52cff6af\",\"firstRepKey\":\"2026-01-05_101\",\"lastRepKey\":\"2026-12-08_complementary_endurance_pushups\",\"sources\":{\"weightsField\":\"exerciseWeights\",\"setLogsField\":\"exerciseSetLogs\",\"gtgField\":\"enduranceData.gtg\",\"programField\":\"context.activeProgram\",\"garminField\":\"garmin.dailyMetrics\",\"nameMapField\":\"context.nameMap\"}}",
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION15_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/DIAGNOSTIC_INTEGRITE_EXPORTS_MISSION15.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/RAPPORT_COMPARATIF_V13_V14_MISSION15.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/RAPPORT_VALIDATION_P6_MISSION15.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION14_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/DIAGNOSTIC_HIERARCHIE_ET_RAISONNEMENT_MISSION14.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/RAPPORT_COMPARATIF_V12_V13_MISSION14.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION13_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/DIAGNOSTIC_CAUSES_RACINES_MISSION13.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/RAPPORT_CLASSIFICATION_EXERCICES_MISSION13.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/RAPPORT_COMPARATIF_V11_V12_MISSION13.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/RAPPORT_COHERENCE_INTER_HORIZONS_MISSION13.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION12_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/DIAGNOSTIC_RAISONNEMENT_MISSION12.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION11_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/DIAGNOSTIC_INTELLIGENCE_ANALYTIQUE_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION10_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    },
+    {
+      "name": "evaluation/MISSION9_BILAN_P6.md",
+      "status": "included",
+      "source": "docs_fetch",
+      "executedAt": "2026-12-09T18:48:34.108Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprint": null,
+      "note": null
+    }
+  ],
+  "warnings": [
+    "evaluation/p6-replay.json: indisponible",
+    "evaluation/p6-replay-v3-baseline.json: indisponible",
+    "evaluation/comparison-v3-v4.json: indisponible",
+    "evaluation/qualitative-blind-pack.json: indisponible",
+    "evaluation/qualitative-blind-key.json: indisponible",
+    "evaluation/live/games-by-period.json: indisponible",
+    "evaluation/dom-eight-periods.json: indisponible",
+    "program-understanding/multidimensional-adherence.json: indisponible"
+  ],
+  "humanBlindComparison": {
+    "performed": false,
+    "reason": "not_performed_in_this_assembly"
+  }
+}

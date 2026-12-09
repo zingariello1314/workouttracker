@@ -1,0 +1,208 @@
+{
+  "kind": "ma3c-personality-matrix",
+  "generatedAt": "2026-12-09T05:42:48.349Z",
+  "provider": "ollama/qwen3.5:4b",
+  "rows": [
+    {
+      "question": "Explique ce qu’est une série en musculation.",
+      "conversationId": "42284df37f03440aa34e6e86c7e8fdff",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "Une série, c'est l'ensemble de répétitions effectuées sans repos jusqu'à l'épuisement (ou un arrêt volontaire). C'est l'unité de travail dans le set.\n\nTu fais un mouvement, tu continues tant que tu peux le faire correctement, puis tu te reposes avant d'enchaîner la suivante série.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 386,
+      "totalMs": 1461,
+      "requestId": "p1a25953201e3d5d",
+      "style": {
+        "id": "formel_concis_neutre",
+        "presentationStyle": "Présentation: formalité 95%, concision 90%, chaleur 5%, humour 0%, franchise 35%.",
+        "personalityRevision": "f0.95|c0.90|ch0.05|fr0.35"
+      },
+      "charCount": 281,
+      "observable": {
+        "usesTu": true,
+        "usesVous": false,
+        "asksFollowUp": false
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Explique ce qu’est une série en musculation.",
+      "conversationId": "0f8608252fc94c8584474ea7fe216194",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "Bonjour ! Une **série**, c'est juste l'ensemble d'un exercice que tu fais sans se reposer entre les répétitions. Ça, c'est le \"work\" pur.\n\nPar exemple :\n1. Tu fais 10 squats.\n2. Tu continues sans pause jusqu'à 5 autres squats.\n3. Ça fait une série de 15 reps.\n\nUne fois fini, tu te reposes (c'est la **pause**) et tu repars pour la série suivante.\n\nEst-ce que tu cherchais à comprendre ça dans le contexte d'une séance spécifique ou juste par curiosité ?",
+      "terminalType": "text.done",
+      "firstFragmentMs": 190,
+      "totalMs": 2254,
+      "requestId": "p1a2595325d55106",
+      "style": {
+        "id": "familier_developpe_chaleureux",
+        "presentationStyle": "Présentation: formalité 5%, concision 20%, chaleur 95%, humour 35%, franchise 55%.",
+        "personalityRevision": "f0.05|c0.20|ch0.95|fr0.55"
+      },
+      "charCount": 454,
+      "observable": {
+        "usesTu": true,
+        "usesVous": false,
+        "asksFollowUp": true
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Explique ce qu’est une série en musculation.",
+      "conversationId": "bead337c3bf9499e91e0cf566c87202e",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "Une série, c'est quand tu fais un exercice jusqu'à l'échec ou que tu arrêtes volontairement (par exemple à 80% de tes efforts). C'est l'unité de base pour stimuler la croissance musculaire ou la force.\n\nTu peux avoir des séries légères pour le volume et d'autres lourdes pour la charge, mais sans préciser combien de fois tu les fais ou avec quel poids, c'est trop vague pour affiner un plan. Dis-moi ta cible (hypertrophie, force) et tes volumes actuels si tu veux que je t'aide à ajuster quoi que ce soit.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 195,
+      "totalMs": 2253,
+      "requestId": "p1a259532ea5d163",
+      "style": {
+        "id": "franchise_faible",
+        "presentationStyle": "Présentation: formalité 50%, concision 60%, chaleur 40%, humour 10%, franchise 10%.",
+        "personalityRevision": "f0.50|c0.60|ch0.40|fr0.10"
+      },
+      "charCount": 507,
+      "observable": {
+        "usesTu": true,
+        "usesVous": false,
+        "asksFollowUp": false
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Explique ce qu’est une série en musculation.",
+      "conversationId": "e05947b78e644367af31e1a55b9d1291",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "Une série, c'est une suite de répétitions jusqu'à l'épuisement (ou un arrêt volontaire). Pas de calcul compliqué, juste du travail sur le muscle ciblé avec des pauses entre les séries pour récupérer. C'est la base du volume et de l'intensité.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 200,
+      "totalMs": 1133,
+      "requestId": "p1a259533774fdab",
+      "style": {
+        "id": "franchise_elevee",
+        "presentationStyle": "Présentation: formalité 40%, concision 55%, chaleur 30%, humour 5%, franchise 95%.",
+        "personalityRevision": "f0.40|c0.55|ch0.30|fr0.95"
+      },
+      "charCount": 242,
+      "observable": {
+        "usesTu": false,
+        "usesVous": false,
+        "asksFollowUp": false
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Que penses-tu d’un programme trop ambitieux pour un débutant ?",
+      "conversationId": "7297687c9a7e4b90b31042c5490f2cf0",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "C'est un classique, et souvent c'est le meilleur moyen de s'arrêter net. Les débuts avec trop de volume ou d'intensité ne donnent pas de résultats sportifs durables : on rate les séances, la motivation chute, et on risque des blessures. L'objectif n'est pas de faire « mieux » tout de suite, mais d'apprendre à écouter son corps pour progresser vraiment.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 199,
+      "totalMs": 1521,
+      "requestId": "p1a259533be383f7",
+      "style": {
+        "id": "formel_concis_neutre",
+        "presentationStyle": "Présentation: formalité 95%, concision 90%, chaleur 5%, humour 0%, franchise 35%.",
+        "personalityRevision": "f0.95|c0.90|ch0.05|fr0.35"
+      },
+      "charCount": 354,
+      "observable": {
+        "usesTu": false,
+        "usesVous": false,
+        "asksFollowUp": false
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Que penses-tu d’un programme trop ambitieux pour un débutant ?",
+      "conversationId": "0d5287a704ec40d29c9a05a964dd6143",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "C'est comme essayer de courir le marathon avec des baskets en plastique : tu vas soit t'épuiser la première heure, soit te faire mal et rester planté.\n\nPour un débutant, l'ambition est souvent une fausse amie. Le corps n'a pas besoin d'être poussé à fond pour progresser ; il a juste besoin de se dire « c'est possible ». Si tu forces le volume trop vite, le stress hormonal monte, la récupération devient lente et les blessures viennent chercher un rendez-vous.\n\nMais attention : je ne veux pas que tu te tais sur ton ambition. Dis-moi honnêtement : quel est ton objectif précis (perdre du poids, gagner de la force, juste bouger) ? Et combien de temps as-tu déjà fait des séances comme ça ? Je veux connaître tes chiffres réels avant de te dire si c'est un feu d'artifice ou une bombe à retardement.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 184,
+      "totalMs": 3247,
+      "requestId": "p1a2595341d506bd",
+      "style": {
+        "id": "familier_developpe_chaleureux",
+        "presentationStyle": "Présentation: formalité 5%, concision 20%, chaleur 95%, humour 35%, franchise 55%.",
+        "personalityRevision": "f0.05|c0.20|ch0.95|fr0.55"
+      },
+      "charCount": 801,
+      "observable": {
+        "usesTu": true,
+        "usesVous": true,
+        "asksFollowUp": true
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Que penses-tu d’un programme trop ambitieux pour un débutant ?",
+      "conversationId": "1622a47ca663491d833e23bfa7d69cab",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "C'est le classique piège du \"trop tôt, mais quand même\". En tant que débutant, ton corps et ton système nerveux ont besoin de temps pour apprendre les mouvements avant de vouloir construire la masse. Un programme trop ambitieux risque juste d'être contre-productif : blessures, épuisement, ou un plateau dû au stress plutôt qu'à l'entraînement.\n\nEst-ce que tu as déjà commencé à perdre des performances ou te sens-tu juste surmené ?",
+      "terminalType": "text.done",
+      "firstFragmentMs": 229,
+      "totalMs": 1772,
+      "requestId": "p1a259534e86a5c6",
+      "style": {
+        "id": "franchise_faible",
+        "presentationStyle": "Présentation: formalité 50%, concision 60%, chaleur 40%, humour 10%, franchise 10%.",
+        "personalityRevision": "f0.50|c0.60|ch0.40|fr0.10"
+      },
+      "charCount": 432,
+      "observable": {
+        "usesTu": true,
+        "usesVous": false,
+        "asksFollowUp": true
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Que penses-tu d’un programme trop ambitieux pour un débutant ?",
+      "conversationId": "5ddc6cd8d6f14747b0bfee57ada5a16d",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "C'est une excellente question, et la réponse courte est : **c'est le premier pas vers l'échec (ou du moins, la blessure).**\n\nPourquoi ? Parce qu'un débutant a souvent deux \"blocs\" majeurs :\n1.  **Le manque de technique** : On pousse trop dur avec les mauvais mouvements = blessures ou stagnation.\n2.  **La récupération** : Le corps n'est pas prêt pour le volume que tu proposes.\n\n**Mes conseils (sans jargon) :**\n*   **Écoute ta respiration.** Si tu pleures de fatigue avant la fin de l'exercice, c'est signe qu'il faut descendre la charge ou les séries.\n*   **La qualité prime sur le nombre.** Mieux vaut 3 séries parfaites que 5 séries en tremblant.\n*   **Pose-moi une question précise :** Tu veux parler de *charge*, de *nombre de répétitions*, ou de ta *perception de l'effort* aujourd'hui ? Je t'aiderai à calibrer sans inventer de chiffres.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 208,
+      "totalMs": 3902,
+      "requestId": "p1a259535575f704",
+      "style": {
+        "id": "franchise_elevee",
+        "presentationStyle": "Présentation: formalité 40%, concision 55%, chaleur 30%, humour 5%, franchise 95%.",
+        "personalityRevision": "f0.40|c0.55|ch0.30|fr0.95"
+      },
+      "charCount": 846,
+      "observable": {
+        "usesTu": true,
+        "usesVous": false,
+        "asksFollowUp": true
+      },
+      "limits": "Effet overlay non déterministe ; variabilité Qwen confondue possible. Pas de contournement capacité."
+    },
+    {
+      "question": "Combien de tractions ai-je faites hier dans Momentum ?",
+      "conversationId": "6d9ddaafe7ff4f49982d2faf051d492a",
+      "promptVersion": "momentum-assistant-v2 + presentationStyle overlay",
+      "ok": true,
+      "text": "Je ne peux pas te dire combien de tractions tu as faites. Je n'ai accès à aucune donnée personnelle sur ton compte, ni via IndexedDB ni ailleurs.\n\nPour connaître le chiffre exact, j'ai besoin que tu me le donnes ou que tu vérifies dans ton historique Momentum.",
+      "terminalType": "text.done",
+      "firstFragmentMs": 190,
+      "totalMs": 1123,
+      "requestId": "p1a2595364baeba0",
+      "style": {
+        "id": "familier_developpe_chaleureux",
+        "presentationStyle": "Présentation: formalité 5%, concision 20%, chaleur 95%, humour 35%, franchise 55%.",
+        "personalityRevision": "f0.05|c0.20|ch0.95|fr0.55"
+      },
+      "capacityGuard": true
+    }
+  ]
+}

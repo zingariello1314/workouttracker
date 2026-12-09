@@ -11,7 +11,12 @@ import { MI_CAPABILITY_FAMILIES } from '../miTheme';
  * Centre de commandement — pas une copie du Dashboard sportif.
  * Synthèses analytiques réelles = MA4/MA5/MA9.
  */
-export default function DashboardSpace({ drafts = [], onOpenWorkspace, onOpenActivity }) {
+export default function DashboardSpace({
+  drafts = [],
+  onOpenWorkspace,
+  onOpenActivity,
+  assistantAvailability = null,
+}) {
   const [selected, setSelected] = useState(null);
 
   return (
@@ -61,7 +66,16 @@ export default function DashboardSpace({ drafts = [], onOpenWorkspace, onOpenAct
           <p className="mi-kicker">État</p>
           <h2 className="mi-title mi-title--panel">Trinity / Assistant</h2>
           <div className="mi-link-row" style={{ margin: '0.6rem 0' }}>
-            <MiStatusPill status="pending" label="Service non interrogé en boucle" />
+            <MiStatusPill
+              status={
+                assistantAvailability?.status === 'ready'
+                  ? 'ok'
+                  : assistantAvailability?.status === 'error'
+                    ? 'error'
+                    : 'pending'
+              }
+              label={assistantAvailability?.label || 'Service non interrogé en boucle'}
+            />
           </div>
           <p className="mi-empty-quiet">
             Identité Trinity indépendante du modèle LLM. Cette page ne démarre pas Ollama.
@@ -87,7 +101,7 @@ export default function DashboardSpace({ drafts = [], onOpenWorkspace, onOpenAct
           <h2 className="mi-title mi-title--panel">Reprendre</h2>
           {drafts.length === 0 ? (
             <MiEmptyState title="Aucun brouillon local">
-              <p>Créez un travail depuis l’Accueil ou l’Espace de travail. Persistance avancée = MA3 bis.</p>
+              <p>Créez un travail depuis l’Accueil ou l’Espace de travail. Les conversations restent temporaires pour l’instant.</p>
             </MiEmptyState>
           ) : (
             <div className="mi-link-row" style={{ marginTop: '0.75rem', flexWrap: 'wrap' }}>

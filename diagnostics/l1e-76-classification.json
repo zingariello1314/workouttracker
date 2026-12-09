@@ -1,0 +1,47 @@
+{
+  "backup": "momentum-sport-backup-2026-12-09.json",
+  "exportedAtHint": "2026-12-09T00:27",
+  "comparable": 645,
+  "discordances": 76,
+  "byCause": {
+    "unlabeled_sets_below_reps": 26,
+    "unlabeled_sets_above_reps": 10,
+    "prescription_sets_below_reps_total": 21,
+    "autofill_prescription_retained_after_total_edit": 15,
+    "fatigue_fallback_mismatch": 1,
+    "habit_sets_below_reps_total": 3
+  },
+  "hyperextension": [
+    {
+      "k": "2026-11-30_703294235",
+      "total": 48,
+      "sum": 24,
+      "delta": -24,
+      "method": "habit",
+      "actualTotal": 24,
+      "setCount": 2,
+      "sets": [
+        12,
+        12
+      ],
+      "causeClass": "habit_sets_below_reps_total"
+    },
+    {
+      "k": "2026-12-07_703294235",
+      "total": 24,
+      "sum": 48,
+      "delta": 24,
+      "method": "prescription",
+      "actualTotal": 48,
+      "setCount": 4,
+      "sets": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "causeClass": "autofill_prescription_retained_after_total_edit"
+    }
+  ],
+  "note": "Aucune migration destructive — classification seule. Les nouveaux écarts sont empêchés par reconcileRepsTotalEdit."
+}

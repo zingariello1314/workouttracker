@@ -1,0 +1,64 @@
+{
+  "kind": "ma3bis-perf-synthetic",
+  "generatedAt": "2026-12-09T22:40:08.536114+00:00",
+  "note": "Banc isolé WorksStore+DPAPI ; pas de navigateur ni Ollama.",
+  "runs": [
+    {
+      "works": 10,
+      "messagesPerWork": 20,
+      "totalMessages": 200,
+      "writeSeconds": 1.123,
+      "list50Seconds": 0.0003,
+      "firstMessagesSeconds": 0.0079,
+      "searchSeconds": 0.0058,
+      "listCount": 10,
+      "searchHits": 10,
+      "firstMsgCount": 20,
+      "dbBytes": 147456,
+      "encryption": "dpapi_user"
+    },
+    {
+      "works": 100,
+      "messagesPerWork": 50,
+      "totalMessages": 5000,
+      "writeSeconds": 26.1559,
+      "list50Seconds": 0.0005,
+      "firstMessagesSeconds": 0.015,
+      "searchSeconds": 0.0234,
+      "listCount": 50,
+      "searchHits": 8,
+      "firstMsgCount": 40,
+      "dbBytes": 2924544,
+      "encryption": "dpapi_user"
+    },
+    {
+      "works": 500,
+      "messagesPerWork": 50,
+      "totalMessages": 25000,
+      "writeSeconds": 127.3248,
+      "list50Seconds": 0.0004,
+      "firstMessagesSeconds": 0.0115,
+      "searchSeconds": 0.098,
+      "listCount": 50,
+      "searchHits": 8,
+      "firstMsgCount": 40,
+      "dbBytes": 14602240,
+      "encryption": "dpapi_user"
+    },
+    {
+      "works": 1,
+      "messagesPerWork": 500,
+      "totalMessages": 500,
+      "writeSeconds": 3.2359,
+      "list50Seconds": 0.0003,
+      "firstMessagesSeconds": 0.0132,
+      "searchSeconds": 0.004,
+      "listCount": 1,
+      "searchHits": 1,
+      "firstMsgCount": 40,
+      "dbBytes": 348160,
+      "encryption": "dpapi_user"
+    }
+  ],
+  "ok": true
+}

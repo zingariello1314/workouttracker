@@ -1,0 +1,523 @@
+{
+  "generatedAt": "2026-12-08T22:41:45.514Z",
+  "fixed": {
+    "labRepresentation": "flux",
+    "fluxPreset": "obsidienne",
+    "fluxShape": "vortex",
+    "fluxMaterial": "obsidian",
+    "fluxTwist": 1.28,
+    "fluxTurbulence": 0.42,
+    "fluxElongation": 1.18,
+    "fluxAsymmetry": 0.22,
+    "fluxQuality": "balanced",
+    "fluxSeed": 1103,
+    "labDensity": 0.72,
+    "labBrightness": 0.88,
+    "labSize": 0.85,
+    "showParticles": true,
+    "particlePixelSize": 1.8,
+    "fluxDebugLayer": "full",
+    "fluxRenderMode": "lines",
+    "trinityHidden": false,
+    "labSection": "appearance"
+  },
+  "versions": {
+    "dpr": 1,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.37 Safari/537.36"
+  },
+  "boards": [
+    {
+      "name": "01-filaments-only",
+      "file": "boards/01-filaments-only.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": false
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "02-particles-only",
+      "file": "boards/02-particles-only.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": false,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "03-full-lines",
+      "file": "boards/03-full-lines.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "04-hybrid",
+      "file": "boards/04-hybrid.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "hybrid",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "05-tubes",
+      "file": "boards/05-tubes.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": false
+        },
+        "renderMode": "tubes",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "06-angle-yaw",
+      "file": "boards/06-angle-yaw.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "07-angle-pitch",
+      "file": "boards/07-angle-pitch.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "08-angle-zoom-in",
+      "file": "boards/08-angle-zoom-in.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "09-spectre",
+      "file": "boards/09-spectre.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "10-constellation",
+      "file": "boards/10-constellation.png",
+      "build": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 82.7,
+        "bakeMs": 8.4,
+        "rebuildClass": "path-integration",
+        "buildMs": 91.6,
+        "pointPolicy": {
+          "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+          "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+          "pixelSizeRange": [
+            0.8,
+            4.5
+          ],
+          "blending": "NormalBlending",
+          "sizeAttenuation": false,
+          "alphaMapChannel": "green",
+          "threeVersionExpected": "0.181.x"
+        },
+        "layers": {
+          "filaments": true,
+          "particles": true
+        },
+        "renderMode": "lines",
+        "rebuildStats": {
+          "pathIntegrations": 1,
+          "bufferBakes": 1,
+          "pathCacheHits": 0,
+          "bufferCacheHits": 0,
+          "lastPathMs": 82.7,
+          "lastBakeMs": 8.4,
+          "lastClassify": "path-integration"
+        }
+      }
+    },
+    {
+      "name": "11-accueil-ignores-isolation",
+      "file": "boards/11-accueil-ignores-isolation.png",
+      "build": null
+    }
+  ],
+  "notes": {
+    "artisticValidation": "pending_user",
+    "closureCommit": false
+  },
+  "rebuildStats": {
+    "pathIntegrations": 1,
+    "bufferBakes": 1,
+    "pathCacheHits": 0,
+    "bufferCacheHits": 0,
+    "lastPathMs": 82.7,
+    "lastBakeMs": 8.4,
+    "lastClassify": "path-integration"
+  },
+  "lastBuild": {
+    "filaments": 662,
+    "segments": 41706,
+    "vertices": 83412,
+    "particles": 115,
+    "quality": "balanced",
+    "materialId": "obsidian",
+    "shape": "vortex",
+    "pathMs": 82.7,
+    "bakeMs": 8.4,
+    "rebuildClass": "path-integration",
+    "buildMs": 91.6,
+    "pointPolicy": {
+      "causeDemonstrated": "PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares",
+      "fix": "sizeAttenuation=false (screen pixels) + soft circular map/alphaMap (G channel) + alphaTest + gl_PointCoord discard",
+      "pixelSizeRange": [
+        0.8,
+        4.5
+      ],
+      "blending": "NormalBlending",
+      "sizeAttenuation": false,
+      "alphaMapChannel": "green",
+      "threeVersionExpected": "0.181.x"
+    },
+    "layers": {
+      "filaments": true,
+      "particles": true
+    },
+    "renderMode": "lines",
+    "rebuildStats": {
+      "pathIntegrations": 1,
+      "bufferBakes": 1,
+      "pathCacheHits": 0,
+      "bufferCacheHits": 0,
+      "lastPathMs": 82.7,
+      "lastBakeMs": 8.4,
+      "lastClassify": "path-integration"
+    }
+  },
+  "accueilIgnoresLabIsolation": {
+    "labDebugLayerPref": "filaments",
+    "accueilDataLayer": "full",
+    "expected": "full",
+    "observedOk": true
+  }
+}

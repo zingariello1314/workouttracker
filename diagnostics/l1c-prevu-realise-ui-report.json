@@ -1,0 +1,160 @@
+{
+  "profile": "playwright-isolated-l1c",
+  "personalChrome": false,
+  "startedAt": "2026-12-09T00:01:48.559Z",
+  "steps": {
+    "fixtureProgram": {
+      "ok": true,
+      "prescription": "4×15",
+      "dayKey": "mercredi",
+      "activeProgramId": "l1c_prog"
+    },
+    "checkExercise": {
+      "checkedViaUi": true,
+      "storageKey": "2026-12-09_1584913206"
+    },
+    "afterUiSets10": {
+      "reps": "40",
+      "setReps": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "setSum": 40,
+      "inference": "manual",
+      "source": "persisted",
+      "prescriptionInProgram": "4×15",
+      "activeProgramId": "l1c_prog"
+    },
+    "afterReload": {
+      "reps": "40",
+      "setReps": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "calendar": {
+      "mentions40": true,
+      "mentionsCurl": false,
+      "excerpt": "MOMENTUM\nMOMENTUM\nL\nl1c_mxfd5fh7\nSE DÉCONNECTER\n🏠\nHome\n📊\nDashboard\n🏋️\nSport\n⚡\nQuests\n📖\nLearning\n🧊\nRubik's cube\n📚\nBooks\n🧠\nTikTop\n💻\nCode\n💰\nFinance\n◈\nMomentum Intelligence\n⚙️\nSettings\n🫀\nAnatomy\n🧠\nRecap\n📅\nToday\n✏️\nData Entry\n🎯\nProgram\n🚭\nQuit addictions\n🥗\nNutrition\n💪\nLibrary\n📸\nBody Tracking\n🏃\nChallenges\n🗓️\nCalendar\n📊\nCharts\n🏆\nPerformance\n📉\nAnalytics & forecasts\n⌚\nGarmin\nAller au contenu principal\n01:04:41\n01:04:41\nMERCREDI 9 DÉCEMBRE\n2026\n2026\n\nUtilisateur\n\n@l1c_mxfd5fh7\nProfil\nSYSTÈME\nActif\n🌙\nMODE\nNuit\n📡\nCONNEXION\nEn ligne\n🔋\nFOCUS\n0%\n\nSpotify\n\nNon connecté\n\nSearch for music and podcasts, browse your library, and control playback.\n\nAucun son en cours\n\nConnecte Spotify pour voir la lecture\n\n0:00 / 0:00\n\nLiez Spotify dans Paramètres pour activer ce module.\n\nCourse (Garmin"
+    },
+    "recap": {
+      "reps": "40",
+      "setSum": 40
+    },
+    "export": {
+      "ok": true,
+      "reps": "40",
+      "schema": "2.0",
+      "hasJournal": true
+    },
+    "afterUiSets12": {
+      "reps": "48",
+      "setReps": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "mutations": 1,
+      "pubTrace": [
+        {
+          "t": 1796774688346,
+          "event": "generation_superseded",
+          "runId": "g3",
+          "requestId": null,
+          "analysisEdition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "workerContract": "f70l2-shell-adaptive-v1",
+          "period": "today",
+          "windowStart": "2026-12-09",
+          "windowEnd": "2026-12-09",
+          "dataFingerprint": null,
+          "before": "mounted",
+          "after": "cancelled",
+          "ms": null,
+          "reason": "effect_cleanup",
+          "stage": null,
+          "generation": 3
+        },
+        {
+          "t": 1796774693431,
+          "event": "render_committed",
+          "runId": null,
+          "requestId": null,
+          "analysisEdition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "workerContract": "f70l2-shell-adaptive-v1",
+          "period": "today",
+          "windowStart": "2026-12-09",
+          "windowEnd": "2026-12-09",
+          "dataFingerprint": null,
+          "before": "ready",
+          "after": "react_commit",
+          "ms": null,
+          "reason": "react_commit_not_dom_proof",
+          "stage": null,
+          "generation": null
+        }
+      ]
+    },
+    "p8": {
+      "mutationEvents": 1,
+      "pubTraceTail": [
+        {
+          "t": 1796774688346,
+          "event": "generation_superseded",
+          "runId": "g3",
+          "requestId": null,
+          "analysisEdition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "workerContract": "f70l2-shell-adaptive-v1",
+          "period": "today",
+          "windowStart": "2026-12-09",
+          "windowEnd": "2026-12-09",
+          "dataFingerprint": null,
+          "before": "mounted",
+          "after": "cancelled",
+          "ms": null,
+          "reason": "effect_cleanup",
+          "stage": null,
+          "generation": 3
+        },
+        {
+          "t": 1796774693431,
+          "event": "render_committed",
+          "runId": null,
+          "requestId": null,
+          "analysisEdition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "workerContract": "f70l2-shell-adaptive-v1",
+          "period": "today",
+          "windowStart": "2026-12-09",
+          "windowEnd": "2026-12-09",
+          "dataFingerprint": null,
+          "before": "ready",
+          "after": "react_commit",
+          "ms": null,
+          "reason": "react_commit_not_dom_proof",
+          "stage": null,
+          "generation": null
+        }
+      ],
+      "note": "événements observés"
+    },
+    "isolation": {
+      "username": "5b51841a-7a97-4d6d-b1e0-94b993b045d1",
+      "foreignKeys": []
+    }
+  },
+  "blockers": [],
+  "uiPath": true,
+  "userId": "5b51841a-7a97-4d6d-b1e0-94b993b045d1",
+  "username": "l1c_mxfd5fh7",
+  "sessionDay": "2026-12-09",
+  "scheduleDayKey": "mercredi",
+  "numericExId": 1584913206,
+  "storageKeyExpected": "2026-12-09_1584913206",
+  "storageKeyResolved": "2026-12-09_1584913206",
+  "finishedAt": "2026-12-09T00:04:55.722Z",
+  "verdict": "UI_PATH_OK"
+}

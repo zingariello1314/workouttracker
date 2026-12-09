@@ -11,13 +11,23 @@ import {
   catalogAnswersFromStored
 } from '../utils/sessionFeedbackSchema';
 import { hasSignificantCatalogAnswers } from '../utils/sessionFeedbackValidate';
-import { selectConditionalQuestions } from '../utils/sessionFeedbackConditional';
+import {
+  selectFeedbackQuestions,
+  computeInapplicablePatch
+} from '../utils/sessionFeedbackSelection';
+import {
+  assessmentMapKey,
+  exerciseAssessmentsFromStored,
+  hasSignificantExerciseAssessments
+} from '../utils/sessionFeedbackExerciseAssessments';
+import { AF2_THRESHOLDS } from '../utils/sessionFeedbackSelectionConfig';
 import { useTranslation } from '../utils/translations';
 import FeedbackScaleControl from './sessionFeedback/FeedbackScaleControl';
 import FeedbackSegmentControl from './sessionFeedback/FeedbackSegmentControl';
 import FeedbackMultiSelect from './sessionFeedback/FeedbackMultiSelect';
 import FeedbackCollapsibleSection from './sessionFeedback/FeedbackCollapsibleSection';
 import SessionFeedbackSummaryBar from './sessionFeedback/SessionFeedbackSummaryBar';
+import ExerciseAssessmentPanel from './sessionFeedback/ExerciseAssessmentPanel';
 
 const EMPTY_CELL = makeAnswer(ANSWER_STATES.NOT_ANSWERED, null);
 
@@ -46,11 +56,20 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
   const [answers, setAnswers] = useState(() =>
     catalogAnswersFromStored(sessionData?.existingFeedback)
   );
+  const [assessments, setAssessments] = useState(() =>
+    exerciseAssessmentsFromStored(sessionData?.existingFeedback)
+  );
   const [dirtyKeys, setDirtyKeys] = useState(() => new Set());
+  const [assessmentsDirty, setAssessmentsDirty] = useState(false);
+  const [engagedConditionalIds, setEngagedConditionalIds] = useState([]);
   const [showDetailed, setShowDetailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [sections, setSections] = useState({
     recovery: true,
+    technique: false,
+    performance: false,
+    mental: false,
+    bilan: false,
     intent: false,
     pain: true,
     context: false,
@@ -60,11 +79,18 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
   useEffect(() => {
     if (!isOpen) return;
     setAnswers(catalogAnswersFromStored(sessionData?.existingFeedback));
+    setAssessments(exerciseAssessmentsFromStored(sessionData?.existingFeedback));
     setDirtyKeys(new Set());
+    setAssessmentsDirty(false);
+    setEngagedConditionalIds([]);
     setShowDetailed(false);
     setSaving(false);
     setSections({
       recovery: true,
+      technique: false,
+      performance: false,
+      mental: false,
+      bilan: false,
       intent: false,
       pain: true,
       context: false,
@@ -74,18 +100,69 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
 
   const sportContext = sessionData?.sportContext || null;
 
-  const conditionalSelection = useMemo(
-    () =>
-      selectConditionalQuestions({
-        sportContext,
-        answers,
-        maxPrimary: 1
-      }),
-    [sportContext, answers]
+  const exerciseOptions = useMemo(() => {
+    const list = Array.isArray(sessionData?.exercises) ? sessionData.exercises : [];
+    return list
+      .filter((ex) => ex?.id != null)
+      .map((ex) => ({
+        value: String(ex.id),
+        labelFr: ex.name || String(ex.id)
+      }));
+  }, [sessionData?.exercises]);
+
+  const allowedExerciseIds = useMemo(
+    () => exerciseOptions.map((o) => o.value),
+    [exerciseOptions]
   );
 
+  const conditionalSelection = useMemo(
+    () =>
+      selectFeedbackQuestions({
+        sportContext,
+        answers,
+        exerciseAssessments: assessments,
+        allowedExerciseIds,
+        previouslySelectedIds: engagedConditionalIds,
+        budget: AF2_THRESHOLDS.BUDGET_DEFAULT
+      }),
+    [sportContext, answers, assessments, allowedExerciseIds, engagedConditionalIds]
+  );
+
+  useEffect(() => {
+    const ids = (conditionalSelection.selected || []).map((q) => q.id);
+    if (!ids.length) return;
+    setEngagedConditionalIds((prev) => {
+      let changed = false;
+      const merged = [...prev];
+      for (const id of ids) {
+        if (!merged.includes(id)) {
+          merged.push(id);
+          changed = true;
+        }
+      }
+      return changed ? merged : prev;
+    });
+  }, [conditionalSelection.selected]);
+
   const setCell = useCallback((id, cell) => {
-    setAnswers((prev) => ({ ...prev, [id]: cell }));
+    setAnswers((prev) => {
+      const next = { ...prev, [id]: cell };
+      if (id === 'pain_presence') {
+        const patch = computeInapplicablePatch(next);
+        for (const [depId, depCell] of Object.entries(patch)) {
+          next[depId] = {
+            state: depCell.state,
+            value: null
+          };
+          setDirtyKeys((d) => {
+            const nd = new Set(d);
+            nd.add(depId);
+            return nd;
+          });
+        }
+      }
+      return next;
+    });
     setDirtyKeys((prev) => {
       const next = new Set(prev);
       next.add(id);
@@ -114,33 +191,79 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
   const showEquipmentNote =
     equipmentChanged.state === ANSWER_STATES.ANSWERED && equipmentChanged.value === 'yes';
 
-  const exerciseOptions = useMemo(() => {
-    const list = Array.isArray(sessionData?.exercises) ? sessionData.exercises : [];
-    return list
-      .filter((ex) => ex?.id != null)
-      .map((ex) => ({
-        value: String(ex.id),
-        labelFr: ex.name || String(ex.id)
-      }));
-  }, [sessionData?.exercises]);
-
-  const allowedExerciseIds = useMemo(
-    () => exerciseOptions.map((o) => o.value),
-    [exerciseOptions]
-  );
-
   const canSave = useMemo(() => {
+    const hasExisting = Boolean(sessionData?.existingFeedback);
+    if (assessmentsDirty) {
+      if (hasSignificantExerciseAssessments(assessments) || hasExisting) return true;
+    }
     if (dirtyKeys.size === 0) return false;
     const patch = {};
     for (const key of dirtyKeys) {
       patch[key] = answers[key] || EMPTY_CELL;
     }
     if (hasSignificantCatalogAnswers(patch)) return true;
-    // Effacement seul sur un feedback déjà présent
-    return Boolean(sessionData?.existingFeedback) && dirtyKeys.size > 0;
-  }, [answers, dirtyKeys, sessionData?.existingFeedback]);
+    return hasExisting && dirtyKeys.size > 0;
+  }, [answers, dirtyKeys, assessments, assessmentsDirty, sessionData?.existingFeedback]);
 
   const rapidAnswered = countAnswered(answers, RAPID_QUESTION_IDS);
+
+  /** Douleur déjà couverte par le bloc rapide dédié — pas de doublon conditionnel. */
+  const contextualQuestions = useMemo(() => {
+    const painDetailIds = new Set([
+      'pain_intensity',
+      'pain_region',
+      'pain_side',
+      'pain_onset',
+      'pain_effect',
+      'pain_exercise'
+    ]);
+    return (conditionalSelection.selected || []).filter((q) => !painDetailIds.has(q.id));
+  }, [conditionalSelection.selected]);
+
+  const exerciseMultiOptions = useMemo(() => {
+    const staticOpts = [
+      { value: 'none', labelFr: 'Aucun' },
+      { value: 'unknown', labelFr: 'Je ne sais pas' }
+    ];
+    return [...exerciseOptions, ...staticOpts];
+  }, [exerciseOptions]);
+
+  const upsertAssessmentItem = useCallback((item) => {
+    if (!item?.exerciseId) return;
+    const key = assessmentMapKey(item) || String(item.exerciseId);
+    setAssessments((prev) => ({
+      ...prev,
+      schemaVersion: prev.schemaVersion || 1,
+      items: {
+        ...(prev.items || {}),
+        [key]: { ...item, cleared: undefined }
+      }
+    }));
+    setAssessmentsDirty(true);
+  }, []);
+
+  const clearAssessmentItem = useCallback((exerciseIdOrKey) => {
+    setAssessments((prev) => {
+      const nextItems = { ...(prev.items || {}) };
+      const existing =
+        nextItems[String(exerciseIdOrKey)] ||
+        Object.values(nextItems).find(
+          (it) => it && String(it.exerciseId) === String(exerciseIdOrKey)
+        );
+      const key =
+        (existing && assessmentMapKey(existing)) ||
+        String(exerciseIdOrKey);
+      nextItems[key] = {
+        exerciseId: existing?.exerciseId || String(exerciseIdOrKey),
+        storageKey: existing?.storageKey || null,
+        occurrenceKey: existing?.occurrenceKey || null,
+        clear: true,
+        dimensions: {}
+      };
+      return { ...prev, items: nextItems };
+    });
+    setAssessmentsDirty(true);
+  }, []);
 
   const handleSave = async () => {
     if (!canSave || saving) return;
@@ -162,7 +285,15 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
       date: sessionDate,
       catalogDraft,
       catalogContext: { allowedExerciseIds },
-      useCatalogCommit: true,
+      useCatalogCommit: dirtyKeys.size > 0,
+      ...(assessmentsDirty
+        ? {
+            exerciseAssessmentsDraft: {
+              schemaVersion: assessments.schemaVersion || 1,
+              items: assessments.items || {}
+            }
+          }
+        : {}),
       sessionPayloadVersion: hasLoadSnapshot ? 3 : 2,
       sessionId: sessionData?.id || Date.now(),
       sessionDuration: sessionData?.duration ?? null,
@@ -225,7 +356,9 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
               {showDetailed ? 'Détaillé' : 'Rapide'}
-              {rapidAnswered > 0 ? ` · ${rapidAnswered}/4 rapides` : ''}
+              {rapidAnswered > 0
+                ? ` · ${rapidAnswered}/${RAPID_QUESTION_IDS.length} rapides`
+                : ''}
             </p>
           </div>
           <button
@@ -253,6 +386,12 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
                 onClear={() => clearCell('experience')}
               />
               <FeedbackScaleControl
+                questionId="execution_quality"
+                cell={cellOrEmpty(answers, 'execution_quality')}
+                onChange={(c) => setCell('execution_quality', c)}
+                onClear={() => clearCell('execution_quality')}
+              />
+              <FeedbackScaleControl
                 questionId="effort"
                 cell={cellOrEmpty(answers, 'effort')}
                 onChange={(c) => setCell('effort', c)}
@@ -271,28 +410,65 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
                 onClear={() => clearCell('pain_presence')}
                 compact
               />
+              <FeedbackScaleControl
+                questionId="personal_rating"
+                cell={cellOrEmpty(answers, 'personal_rating')}
+                onChange={(c) => setCell('personal_rating', c)}
+                onClear={() => clearCell('personal_rating')}
+              />
             </section>
 
-            {conditionalSelection.selected.map((q) => (
-              <section
-                key={q.id}
-                className="space-y-2 rounded-xl border border-teal-500/25 bg-teal-500/5 px-3 py-3"
-              >
-                {q.justificationFr && (
-                  <p className="text-[11px] text-teal-300/80">{q.justificationFr}</p>
-                )}
-                <FeedbackSegmentControl
-                  questionId={q.id}
-                  cell={cellOrEmpty(answers, q.id)}
-                  promptOverride={q.promptFr}
-                  onChange={(c) => setCell(q.id, c)}
-                  onClear={() => clearCell(q.id)}
-                />
-                {Array.isArray(q.limits) && q.limits[0] && (
-                  <p className="text-[11px] text-slate-500">{q.limits[0]}</p>
-                )}
+            {contextualQuestions.length > 0 && (
+              <section className="space-y-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-teal-400/90">
+                  Questions contextuelles
+                </h3>
+                {contextualQuestions.map((q) => {
+                  const controlType = getQuestion(q.id)?.type;
+                  return (
+                    <div
+                      key={q.id}
+                      className="space-y-2 rounded-xl border border-teal-500/25 bg-teal-500/5 px-3 py-3"
+                    >
+                      {q.justificationFr && (
+                        <p className="text-[11px] text-teal-300/80">{q.justificationFr}</p>
+                      )}
+                      {controlType === 'scale' ? (
+                        <FeedbackScaleControl
+                          questionId={q.id}
+                          cell={cellOrEmpty(answers, q.id)}
+                          onChange={(c) => setCell(q.id, c)}
+                          onClear={() => clearCell(q.id)}
+                        />
+                      ) : controlType === 'multi_enum' ? (
+                        <FeedbackMultiSelect
+                          questionId={q.id}
+                          cell={cellOrEmpty(answers, q.id)}
+                          onChange={(c) => setCell(q.id, c)}
+                          onClear={() => clearCell(q.id)}
+                          optionsOverride={
+                            getQuestion(q.id)?.optionsFromSessionExercises
+                              ? exerciseMultiOptions
+                              : null
+                          }
+                        />
+                      ) : (
+                        <FeedbackSegmentControl
+                          questionId={q.id}
+                          cell={cellOrEmpty(answers, q.id)}
+                          promptOverride={q.promptFr}
+                          onChange={(c) => setCell(q.id, c)}
+                          onClear={() => clearCell(q.id)}
+                        />
+                      )}
+                      {Array.isArray(q.limits) && q.limits[0] && (
+                        <p className="text-[11px] text-slate-500">{q.limits[0]}</p>
+                      )}
+                    </div>
+                  );
+                })}
               </section>
-            ))}
+            )}
 
             {showPainDetails && !showDetailed && (
               <section className="space-y-3 rounded-xl border border-orange-500/20 bg-orange-500/5 px-3 py-3">
@@ -374,6 +550,220 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
                 </FeedbackCollapsibleSection>
 
                 <FeedbackCollapsibleSection
+                  id="fb-technique"
+                  title="Exécution technique"
+                  open={sections.technique}
+                  onToggle={() => toggleSection('technique')}
+                >
+                  <FeedbackMultiSelect
+                    questionId="technical_aspects"
+                    cell={cellOrEmpty(answers, 'technical_aspects')}
+                    onChange={(c) => setCell('technical_aspects', c)}
+                    onClear={() => clearCell('technical_aspects')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="technique_maintained"
+                    cell={cellOrEmpty(answers, 'technique_maintained')}
+                    onChange={(c) => setCell('technique_maintained', c)}
+                    onClear={() => clearCell('technique_maintained')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="technique_sacrificed"
+                    cell={cellOrEmpty(answers, 'technique_sacrificed')}
+                    onChange={(c) => setCell('technique_sacrificed', c)}
+                    onClear={() => clearCell('technique_sacrificed')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="technique_limiter"
+                    cell={cellOrEmpty(answers, 'technique_limiter')}
+                    onChange={(c) => setCell('technique_limiter', c)}
+                    onClear={() => clearCell('technique_limiter')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="muscle_feel"
+                    cell={cellOrEmpty(answers, 'muscle_feel')}
+                    onChange={(c) => setCell('muscle_feel', c)}
+                    onClear={() => clearCell('muscle_feel')}
+                    compact
+                  />
+                  {exerciseOptions.length > 0 && (
+                    <>
+                      <FeedbackMultiSelect
+                        questionId="execution_strong_exercises"
+                        cell={cellOrEmpty(answers, 'execution_strong_exercises')}
+                        onChange={(c) => setCell('execution_strong_exercises', c)}
+                        onClear={() => clearCell('execution_strong_exercises')}
+                        optionsOverride={exerciseMultiOptions}
+                      />
+                      <FeedbackMultiSelect
+                        questionId="execution_hard_exercises"
+                        cell={cellOrEmpty(answers, 'execution_hard_exercises')}
+                        onChange={(c) => setCell('execution_hard_exercises', c)}
+                        onClear={() => clearCell('execution_hard_exercises')}
+                        optionsOverride={exerciseMultiOptions}
+                      />
+                      <FeedbackMultiSelect
+                        questionId="technique_improved_exercises"
+                        cell={cellOrEmpty(answers, 'technique_improved_exercises')}
+                        onChange={(c) => setCell('technique_improved_exercises', c)}
+                        onClear={() => clearCell('technique_improved_exercises')}
+                        optionsOverride={exerciseMultiOptions}
+                      />
+                    </>
+                  )}
+                </FeedbackCollapsibleSection>
+
+                <FeedbackCollapsibleSection
+                  id="fb-performance"
+                  title="Performance et difficulté"
+                  open={sections.performance}
+                  onToggle={() => toggleSection('performance')}
+                >
+                  <FeedbackSegmentControl
+                    questionId="effort_margin"
+                    cell={cellOrEmpty(answers, 'effort_margin')}
+                    onChange={(c) => setCell('effort_margin', c)}
+                    onClear={() => clearCell('effort_margin')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="voluntary_holdback"
+                    cell={cellOrEmpty(answers, 'voluntary_holdback')}
+                    onChange={(c) => setCell('voluntary_holdback', c)}
+                    onClear={() => clearCell('voluntary_holdback')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="performance_surprise"
+                    cell={cellOrEmpty(answers, 'performance_surprise')}
+                    onChange={(c) => setCell('performance_surprise', c)}
+                    onClear={() => clearCell('performance_surprise')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="difficulty_moment"
+                    cell={cellOrEmpty(answers, 'difficulty_moment')}
+                    onChange={(c) => setCell('difficulty_moment', c)}
+                    onClear={() => clearCell('difficulty_moment')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="premature_fatigue"
+                    cell={cellOrEmpty(answers, 'premature_fatigue')}
+                    onChange={(c) => setCell('premature_fatigue', c)}
+                    onClear={() => clearCell('premature_fatigue')}
+                    compact
+                  />
+                  {exerciseOptions.length > 0 && (
+                    <>
+                      <FeedbackMultiSelect
+                        questionId="unusual_hard_exercises"
+                        cell={cellOrEmpty(answers, 'unusual_hard_exercises')}
+                        onChange={(c) => setCell('unusual_hard_exercises', c)}
+                        onClear={() => clearCell('unusual_hard_exercises')}
+                        optionsOverride={exerciseMultiOptions}
+                      />
+                      <FeedbackMultiSelect
+                        questionId="unusual_easy_exercises"
+                        cell={cellOrEmpty(answers, 'unusual_easy_exercises')}
+                        onChange={(c) => setCell('unusual_easy_exercises', c)}
+                        onClear={() => clearCell('unusual_easy_exercises')}
+                        optionsOverride={exerciseMultiOptions}
+                      />
+                    </>
+                  )}
+                </FeedbackCollapsibleSection>
+
+                <FeedbackCollapsibleSection
+                  id="fb-mental"
+                  title="Concentration et état mental"
+                  open={sections.mental}
+                  onToggle={() => toggleSection('mental')}
+                >
+                  <FeedbackScaleControl
+                    questionId="concentration_quality"
+                    cell={cellOrEmpty(answers, 'concentration_quality')}
+                    onChange={(c) => setCell('concentration_quality', c)}
+                    onClear={() => clearCell('concentration_quality')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="concentration_maintained"
+                    cell={cellOrEmpty(answers, 'concentration_maintained')}
+                    onChange={(c) => setCell('concentration_maintained', c)}
+                    onClear={() => clearCell('concentration_maintained')}
+                    compact
+                  />
+                  <FeedbackMultiSelect
+                    questionId="focus_disruptors"
+                    cell={cellOrEmpty(answers, 'focus_disruptors')}
+                    onChange={(c) => setCell('focus_disruptors', c)}
+                    onClear={() => clearCell('focus_disruptors')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="motivation_shift"
+                    cell={cellOrEmpty(answers, 'motivation_shift')}
+                    onChange={(c) => setCell('motivation_shift', c)}
+                    onClear={() => clearCell('motivation_shift')}
+                    compact
+                  />
+                  <FeedbackSegmentControl
+                    questionId="frustration_level"
+                    cell={cellOrEmpty(answers, 'frustration_level')}
+                    onChange={(c) => setCell('frustration_level', c)}
+                    onClear={() => clearCell('frustration_level')}
+                    compact
+                  />
+                  <FeedbackScaleControl
+                    questionId="pride_level"
+                    cell={cellOrEmpty(answers, 'pride_level')}
+                    onChange={(c) => setCell('pride_level', c)}
+                    onClear={() => clearCell('pride_level')}
+                  />
+                </FeedbackCollapsibleSection>
+
+                <FeedbackCollapsibleSection
+                  id="fb-bilan"
+                  title="Bilan personnel"
+                  open={sections.bilan}
+                  onToggle={() => toggleSection('bilan')}
+                >
+                  <FeedbackSegmentControl
+                    questionId="main_satisfaction"
+                    cell={cellOrEmpty(answers, 'main_satisfaction')}
+                    onChange={(c) => setCell('main_satisfaction', c)}
+                    onClear={() => clearCell('main_satisfaction')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="main_regret"
+                    cell={cellOrEmpty(answers, 'main_regret')}
+                    onChange={(c) => setCell('main_regret', c)}
+                    onClear={() => clearCell('main_regret')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="improve_next"
+                    cell={cellOrEmpty(answers, 'improve_next')}
+                    onChange={(c) => setCell('improve_next', c)}
+                    onClear={() => clearCell('improve_next')}
+                  />
+                  <FeedbackSegmentControl
+                    questionId="want_repeat"
+                    cell={cellOrEmpty(answers, 'want_repeat')}
+                    onChange={(c) => setCell('want_repeat', c)}
+                    onClear={() => clearCell('want_repeat')}
+                    compact
+                  />
+                  <FeedbackTextField
+                    questionId="personal_learning"
+                    cell={cellOrEmpty(answers, 'personal_learning')}
+                    onChange={(c) => setCell('personal_learning', c)}
+                    onClear={() => clearCell('personal_learning')}
+                    rows={2}
+                  />
+                </FeedbackCollapsibleSection>
+
+                <FeedbackCollapsibleSection
                   id="fb-intent"
                   title="Objectif et déroulement"
                   open={sections.intent}
@@ -395,6 +785,13 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
                     />
                   )}
                 </FeedbackCollapsibleSection>
+
+                <ExerciseAssessmentPanel
+                  exercises={sessionData?.exercises || []}
+                  assessments={assessments}
+                  onChangeItem={upsertAssessmentItem}
+                  onClearItem={clearAssessmentItem}
+                />
 
                 {showPainDetails && (
                   <FeedbackCollapsibleSection

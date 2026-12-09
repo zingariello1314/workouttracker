@@ -1,10 +1,55 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import TrinityVisual from '../visuals/TrinityVisual';
 import MiUnavailable from '../components/MiUnavailable';
 import { listFluxShapes } from '../visuals/flux/field.js';
-import { listFluxPresets, resolveFluxPreset, DEFAULT_FLUX_PRESET } from '../visuals/flux/presets.js';
+import { listFluxPresets, resolveFluxPreset } from '../visuals/flux/presets.js';
 import { QUALITY_PRESETS } from '../visuals/quality.js';
 import { getMiUiDefaults } from '../preferences/miUiPreferences';
+
+/**
+ * F0 — curseurs géométrie : commit uiPrefs au relâchement / blur / clavier,
+ * pas à chaque tick (évite ~N intégrations RK2 pendant un drag).
+ */
+function GeometryRange({
+  id,
+  label,
+  value,
+  min,
+  max,
+  step,
+  formatLabel,
+  onCommit,
+}) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => {
+    setDraft(value);
+  }, [value]);
+  const shown = formatLabel ? formatLabel(draft) : draft;
+  return (
+    <>
+      <label htmlFor={id}>
+        {label} ({shown})
+      </label>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={draft}
+        onChange={(e) => setDraft(Number(e.target.value))}
+        onPointerUp={(e) => onCommit(Number(e.currentTarget.value))}
+        onPointerCancel={(e) => onCommit(Number(e.currentTarget.value))}
+        onBlur={(e) => onCommit(Number(e.currentTarget.value))}
+        onKeyUp={(e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End') {
+            onCommit(Number(e.currentTarget.value));
+          }
+        }}
+      />
+    </>
+  );
+}
 
 const SECTIONS = [
   { id: 'appearance', label: 'Apparence' },
@@ -27,12 +72,27 @@ const MATERIALS = [
   { id: 'spectral', label: 'Spectral' },
 ];
 
+const LAYERS = [
+  { id: 'full', label: 'Complet' },
+  { id: 'filaments', label: 'Filaments seuls' },
+  { id: 'particles', label: 'Particules seules' },
+  { id: 'filaments+particles', label: 'Filaments + particules' },
+];
+
+const RENDER_MODES = [
+  { id: 'lines', label: 'Lignes' },
+  { id: 'hybrid', label: 'Hybride' },
+  { id: 'tubes', label: 'Fibres' },
+];
+
 export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
   const section = uiPrefs.labSection || 'appearance';
   const set = (patch) => onUiPrefsChange?.(patch);
   const presets = useMemo(() => listFluxPresets(), []);
   const shapes = useMemo(() => listFluxShapes(), []);
-  const sizePx = Math.round(300 + (uiPrefs.labSize ?? 0.85) * 120);
+  const sceneH = Math.round(380 + (uiPrefs.labSize ?? 0.85) * 140);
+  const repLabel =
+    REPS.find((r) => r.id === uiPrefs.labRepresentation)?.label || 'Flux';
 
   const applyPreset = (id) => {
     const p = resolveFluxPreset(id);
@@ -45,7 +105,7 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
       fluxElongation: p.elongation,
       fluxAsymmetry: p.asymmetry,
       labDensity: p.density,
-      labBrightness: p.brightness,
+      labBrightness: Math.min(0.95, p.brightness),
       fluxSeed: p.seed,
       labRepresentation: 'flux',
     });
@@ -68,6 +128,10 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
       fluxAsymmetry: d.fluxAsymmetry,
       fluxQuality: d.fluxQuality,
       fluxSeed: d.fluxSeed,
+      showParticles: d.showParticles,
+      particlePixelSize: d.particlePixelSize,
+      fluxDebugLayer: d.fluxDebugLayer,
+      fluxRenderMode: d.fluxRenderMode,
     });
   };
 
@@ -100,17 +164,27 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
       {(section === 'appearance' || section === 'preview') && (
         <div className="mi-lab-layout">
           <div className="mi-lab-preview mi-surface--viz">
-            <TrinityVisual
-              representation={uiPrefs.labRepresentation}
-              uiPrefs={uiPrefs}
-              width={Math.min(420, sizePx + 40)}
-              height={sizePx}
-              interactive
-              aria-label="Prévisualisation Trinity interactive"
-            />
-            <p className="mi-meta" style={{ marginTop: '0.65rem', textAlign: 'center' }}>
-              Rotation souris · molette pour zoom (sur la scène uniquement)
-            </p>
+            <header className="mi-lab-preview__head">
+              <p className="mi-kicker">Observation</p>
+              <h2 className="mi-lab-preview__title">{repLabel}</h2>
+            </header>
+            <div className="mi-lab-preview__scene" style={{ height: sceneH }}>
+              <TrinityVisual
+                representation={uiPrefs.labRepresentation}
+                uiPrefs={uiPrefs}
+                width="100%"
+                height="100%"
+                interactive
+                applyLabDiagnostics
+                aria-label="Prévisualisation Trinity interactive"
+              />
+            </div>
+            <div className="mi-lab-preview__foot">
+              <p className="mi-meta">Rotation · molette pour zoom</p>
+              <button type="button" className="mi-btn mi-btn--ghost mi-btn--sm" onClick={resetAll}>
+                Réinitialiser
+              </button>
+            </div>
           </div>
 
           <div className="mi-lab-controls mi-surface--module">
@@ -163,47 +237,37 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
                   ))}
                 </div>
 
-                <label htmlFor="mi-lab-twist">
-                  Torsion ({Math.round((uiPrefs.fluxTwist ?? 1.2) * 100)}%)
-                </label>
-                <input
+                <GeometryRange
                   id="mi-lab-twist"
-                  type="range"
+                  label="Torsion"
                   min="0.4"
                   max="2"
                   step="0.05"
                   value={uiPrefs.fluxTwist ?? 1.2}
-                  onChange={(e) => set({ fluxTwist: Number(e.target.value), fluxPreset: 'custom' })}
+                  formatLabel={(v) => `${Math.round(v * 100)}%`}
+                  onCommit={(v) => set({ fluxTwist: v, fluxPreset: 'custom' })}
                 />
 
-                <label htmlFor="mi-lab-turb">
-                  Turbulence ({Math.round((uiPrefs.fluxTurbulence ?? 0.4) * 100)}%)
-                </label>
-                <input
+                <GeometryRange
                   id="mi-lab-turb"
-                  type="range"
+                  label="Turbulence"
                   min="0.1"
                   max="1"
                   step="0.05"
                   value={uiPrefs.fluxTurbulence ?? 0.4}
-                  onChange={(e) =>
-                    set({ fluxTurbulence: Number(e.target.value), fluxPreset: 'custom' })
-                  }
+                  formatLabel={(v) => `${Math.round(v * 100)}%`}
+                  onCommit={(v) => set({ fluxTurbulence: v, fluxPreset: 'custom' })}
                 />
 
-                <label htmlFor="mi-lab-elong">
-                  Allongement ({Math.round((uiPrefs.fluxElongation ?? 1.1) * 100)}%)
-                </label>
-                <input
+                <GeometryRange
                   id="mi-lab-elong"
-                  type="range"
+                  label="Allongement"
                   min="0.8"
                   max="1.6"
                   step="0.05"
                   value={uiPrefs.fluxElongation ?? 1.1}
-                  onChange={(e) =>
-                    set({ fluxElongation: Number(e.target.value), fluxPreset: 'custom' })
-                  }
+                  formatLabel={(v) => `${Math.round(v * 100)}%`}
+                  onCommit={(v) => set({ fluxElongation: v, fluxPreset: 'custom' })}
                 />
 
                 <p className="mi-kicker" style={{ marginTop: '0.85rem' }}>
@@ -218,6 +282,41 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
                       onClick={() => set({ fluxMaterial: m.id, fluxPreset: 'custom' })}
                     >
                       {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="mi-kicker">Technique de rendu</p>
+                <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
+                  {RENDER_MODES.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className={`mi-btn ${
+                        (uiPrefs.fluxRenderMode || 'lines') === m.id ? '' : 'mi-btn--ghost'
+                      }`}
+                      onClick={() => set({ fluxRenderMode: m.id })}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="mi-kicker">Isolation des couches (diagnostic Lab)</p>
+                <p className="mi-meta" style={{ marginBottom: '0.45rem' }}>
+                  Outil temporaire — n’altère pas l’Accueil ni l’Espace de travail.
+                </p>
+                <div className="mi-link-row" style={{ marginBottom: '0.75rem' }}>
+                  {LAYERS.map((l) => (
+                    <button
+                      key={l.id}
+                      type="button"
+                      className={`mi-btn ${
+                        (uiPrefs.fluxDebugLayer || 'full') === l.id ? '' : 'mi-btn--ghost'
+                      }`}
+                      onClick={() => set({ fluxDebugLayer: l.id })}
+                    >
+                      {l.label}
                     </button>
                   ))}
                 </div>
@@ -238,17 +337,15 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
               </>
             )}
 
-            <label htmlFor="mi-lab-density">
-              Densité ({Math.round((uiPrefs.labDensity ?? 0.7) * 100)}%)
-            </label>
-            <input
+            <GeometryRange
               id="mi-lab-density"
-              type="range"
+              label="Densité"
               min="0.2"
               max="1"
               step="0.05"
-              value={uiPrefs.labDensity}
-              onChange={(e) => set({ labDensity: Number(e.target.value) })}
+              value={uiPrefs.labDensity ?? 0.7}
+              formatLabel={(v) => `${Math.round(v * 100)}%`}
+              onCommit={(v) => set({ labDensity: v })}
             />
 
             {uiPrefs.labRepresentation === 'constellation' && (
@@ -269,7 +366,7 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
             )}
 
             <label htmlFor="mi-lab-size">
-              Taille ({Math.round(uiPrefs.labSize * 100)}%)
+              Cadre scène ({Math.round(uiPrefs.labSize * 100)}%)
             </label>
             <input
               id="mi-lab-size"
@@ -292,6 +389,33 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
               step="0.05"
               value={uiPrefs.labBrightness}
               onChange={(e) => set({ labBrightness: Number(e.target.value) })}
+            />
+
+            <p className="mi-kicker" style={{ marginTop: '0.85rem' }}>
+              Particules
+            </p>
+            <label
+              className="mi-meta"
+              style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '0.4rem' }}
+            >
+              <input
+                type="checkbox"
+                checked={uiPrefs.showParticles !== false}
+                onChange={(e) => set({ showParticles: e.target.checked })}
+              />
+              Afficher les particules
+            </label>
+            <label htmlFor="mi-lab-ppx">
+              Taille particules ({(uiPrefs.particlePixelSize ?? 2).toFixed(1)} px)
+            </label>
+            <input
+              id="mi-lab-ppx"
+              type="range"
+              min="1.2"
+              max="5.5"
+              step="0.1"
+              value={uiPrefs.particlePixelSize ?? 2.6}
+              onChange={(e) => set({ particlePixelSize: Number(e.target.value) })}
             />
 
             <div className="mi-link-row" style={{ marginTop: '1rem', flexWrap: 'wrap' }}>
@@ -376,8 +500,8 @@ export default function LabSpace({ uiPrefs, onUiPrefsChange }) {
         <div className="mi-lab-personality mi-surface--module mi-panel">
           <p className="mi-kicker">Profil Trinity</p>
           <p className="mi-lead">
-            Configuration locale réelle. Non appliquée au moteur conversationnel tant que MA3-C
-            n’est pas autorisé. Ne modifie ni faits, ni permissions.
+            Configuration locale réelle. Appliquée aux prochaines générations (style uniquement).
+            Ne modifie ni faits, ni permissions, ni capacités.
           </p>
           {(
             [

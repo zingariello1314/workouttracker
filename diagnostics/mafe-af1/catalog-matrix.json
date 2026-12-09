@@ -1,0 +1,4344 @@
+{
+  "generatedAt": "2026-12-09T21:20:13.915Z",
+  "lot": "AF1",
+  "rapidQuestionIds": [
+    "experience",
+    "execution_quality",
+    "effort",
+    "energy_before",
+    "pain_presence",
+    "personal_rating"
+  ],
+  "answerStates": {
+    "ANSWERED": "answered",
+    "NOT_ANSWERED": "not_answered",
+    "ABSENT": "absent",
+    "DECLINED": "declined",
+    "NOT_ASKED": "not_asked",
+    "NOT_APPLICABLE": "not_applicable"
+  },
+  "families": {
+    "A_INITIAL": "A_initial_state",
+    "B_TECHNIQUE": "B_technique",
+    "C_PERFORMANCE": "C_performance",
+    "D_MENTAL": "D_mental",
+    "E_SESSION_SHAPE": "E_session_shape",
+    "F_PAIN": "F_pain",
+    "G_BILAN": "G_bilan",
+    "H_CONTEXT": "H_context"
+  },
+  "presentationCountingRulesAf3": {
+    "presentationEventRequires": "exposed",
+    "collapsedSectionDoesNotCountAsExposed": true,
+    "reactRerenderDoesNotCreateEvent": true,
+    "reopenDoesNotAutoDoubleCount": true,
+    "computedCandidateNotPresentation": true
+  },
+  "exerciseAssessmentDims": {
+    "execution_quality": {
+      "id": "execution_quality",
+      "type": "scale",
+      "promptFr": "Qualité d’exécution",
+      "value": {
+        "min": 1,
+        "max": 10
+      },
+      "activationLot": "AF1"
+    },
+    "technical_difficulty": {
+      "id": "technical_difficulty",
+      "type": "enum",
+      "promptFr": "Difficulté technique ressentie",
+      "value": {
+        "options": [
+          {
+            "value": "none",
+            "labelFr": "Aucune difficulté"
+          },
+          {
+            "value": "amplitude",
+            "labelFr": "Amplitude"
+          },
+          {
+            "value": "control",
+            "labelFr": "Contrôle"
+          },
+          {
+            "value": "tempo",
+            "labelFr": "Tempo"
+          },
+          {
+            "value": "posture",
+            "labelFr": "Posture"
+          },
+          {
+            "value": "stability",
+            "labelFr": "Stabilité"
+          },
+          {
+            "value": "other",
+            "labelFr": "Autre"
+          },
+          {
+            "value": "unknown",
+            "labelFr": "Je ne sais pas"
+          }
+        ]
+      },
+      "activationLot": "AF1"
+    },
+    "limiter": {
+      "id": "limiter",
+      "type": "enum",
+      "promptFr": "Facteur limitant",
+      "value": {
+        "options": [
+          {
+            "value": "none",
+            "labelFr": "Rien de particulier"
+          },
+          {
+            "value": "strength",
+            "labelFr": "Force"
+          },
+          {
+            "value": "endurance",
+            "labelFr": "Endurance musculaire"
+          },
+          {
+            "value": "grip",
+            "labelFr": "Prise"
+          },
+          {
+            "value": "technique",
+            "labelFr": "Technique"
+          },
+          {
+            "value": "pain",
+            "labelFr": "Douleur"
+          },
+          {
+            "value": "concentration",
+            "labelFr": "Concentration"
+          },
+          {
+            "value": "other",
+            "labelFr": "Autre"
+          },
+          {
+            "value": "unknown",
+            "labelFr": "Je ne sais pas"
+          }
+        ]
+      },
+      "activationLot": "AF1"
+    },
+    "comment": {
+      "id": "comment",
+      "type": "text",
+      "promptFr": "Commentaire (facultatif)",
+      "value": {
+        "maxLength": 500
+      },
+      "activationLot": "AF1"
+    },
+    "specific_effort": {
+      "id": "specific_effort",
+      "type": "scale",
+      "promptFr": "Effort spécifique",
+      "value": {
+        "min": 0,
+        "max": 10,
+        "allowZero": true
+      },
+      "activationLot": "AF2+"
+    },
+    "muscle_feel": {
+      "id": "muscle_feel",
+      "type": "enum",
+      "promptFr": "Ressenti musculaire",
+      "value": {
+        "options": [
+          {
+            "value": "fully",
+            "labelFr": "Pleinement"
+          },
+          {
+            "value": "partial",
+            "labelFr": "Partiellement"
+          },
+          {
+            "value": "little",
+            "labelFr": "Très peu"
+          },
+          {
+            "value": "none",
+            "labelFr": "Pas du tout"
+          },
+          {
+            "value": "unknown",
+            "labelFr": "Je ne sais pas"
+          }
+        ]
+      },
+      "activationLot": "AF2+"
+    },
+    "discomfort": {
+      "id": "discomfort",
+      "type": "enum",
+      "promptFr": "Gêne sur cet exercice",
+      "value": {
+        "options": [
+          {
+            "value": "no",
+            "labelFr": "Non"
+          },
+          {
+            "value": "yes",
+            "labelFr": "Oui"
+          },
+          {
+            "value": "unknown",
+            "labelFr": "Je ne sais pas"
+          },
+          {
+            "value": "declined",
+            "labelFr": "Je préfère ne pas répondre"
+          }
+        ]
+      },
+      "activationLot": "AF2+"
+    },
+    "technique_improved": {
+      "id": "technique_improved",
+      "type": "enum",
+      "promptFr": "Amélioration technique ressentie",
+      "value": {
+        "options": [
+          {
+            "value": "yes",
+            "labelFr": "Oui"
+          },
+          {
+            "value": "no",
+            "labelFr": "Non"
+          },
+          {
+            "value": "unknown",
+            "labelFr": "Je ne sais pas"
+          }
+        ]
+      },
+      "activationLot": "AF4"
+    },
+    "unusual_difficulty": {
+      "id": "unusual_difficulty",
+      "type": "enum",
+      "promptFr": "Difficulté inhabituelle",
+      "value": {
+        "options": [
+          {
+            "value": "yes",
+            "labelFr": "Oui"
+          },
+          {
+            "value": "no",
+            "labelFr": "Non"
+          },
+          {
+            "value": "unknown",
+            "labelFr": "Je ne sais pas"
+          }
+        ]
+      },
+      "activationLot": "AF2+"
+    }
+  },
+  "specCoverage": [
+    {
+      "specId": "A1",
+      "family": "A",
+      "meaning": "Énergie avant",
+      "catalogId": "energy_before",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "A2",
+      "family": "A",
+      "meaning": "Motivation avant",
+      "catalogId": "motivation_before",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "A3",
+      "family": "A",
+      "meaning": "Sommeil (échelle 1–10 conservée)",
+      "catalogId": "sleep_prev",
+      "status": "existing_enriched"
+    },
+    {
+      "specId": "A4",
+      "family": "A",
+      "meaning": "Alimentation",
+      "catalogId": "fed_enough",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "A5",
+      "family": "A",
+      "meaning": "Hydratation",
+      "catalogId": "hydrated_enough",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "A6",
+      "family": "A",
+      "meaning": "Fatigue préalable",
+      "catalogId": "prior_fatigue_type",
+      "status": "new_reserved_later"
+    },
+    {
+      "specId": "A7",
+      "family": "A",
+      "meaning": "Raison énergie faible",
+      "catalogId": "low_energy_reason",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "B1",
+      "family": "B",
+      "meaning": "Note exécution",
+      "catalogId": "execution_quality",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B2",
+      "family": "B",
+      "meaning": "Aspects techniques",
+      "catalogId": "technical_aspects",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B3",
+      "family": "B",
+      "meaning": "Dégradation technique",
+      "catalogId": "technique_sacrificed",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B4",
+      "family": "B",
+      "meaning": "Maintien exécution",
+      "catalogId": "technique_maintained",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B5",
+      "family": "B",
+      "meaning": "Cause mauvaise exécution",
+      "catalogId": "technique_limiter",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B6",
+      "family": "B",
+      "meaning": "Ressenti musculaire",
+      "catalogId": "muscle_feel",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B7",
+      "family": "B",
+      "meaning": "Exercices bien exécutés",
+      "catalogId": "execution_strong_exercises",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B8",
+      "family": "B",
+      "meaning": "Exercices difficulté technique",
+      "catalogId": "execution_hard_exercises",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "B9",
+      "family": "B",
+      "meaning": "Amélioration technique",
+      "catalogId": "technique_improved_exercises",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C1",
+      "family": "C",
+      "meaning": "Effort perçu",
+      "catalogId": "effort",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "C2",
+      "family": "C",
+      "meaning": "Facteur limitant",
+      "catalogId": "primary_limiter",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "C3",
+      "family": "C",
+      "meaning": "Marge fin séance",
+      "catalogId": "effort_margin",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C4",
+      "family": "C",
+      "meaning": "Exercices inhabituellement difficiles",
+      "catalogId": "unusual_hard_exercises",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C5",
+      "family": "C",
+      "meaning": "Exercices inhabituellement faciles",
+      "catalogId": "unusual_easy_exercises",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C6",
+      "family": "C",
+      "meaning": "Retenue volontaire",
+      "catalogId": "voluntary_holdback",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C7",
+      "family": "C",
+      "meaning": "Surprise performances",
+      "catalogId": "performance_surprise",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C8",
+      "family": "C",
+      "meaning": "Moment difficulté",
+      "catalogId": "difficulty_moment",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "C9",
+      "family": "C",
+      "meaning": "Fatigue prématurée",
+      "catalogId": "premature_fatigue",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "D1",
+      "family": "D",
+      "meaning": "Concentration",
+      "catalogId": "concentration_quality",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "D2",
+      "family": "D",
+      "meaning": "Maintien concentration",
+      "catalogId": "concentration_maintained",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "D3",
+      "family": "D",
+      "meaning": "Facteurs perturbateurs",
+      "catalogId": "focus_disruptors",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "D4",
+      "family": "D",
+      "meaning": "Évolution motivation",
+      "catalogId": "motivation_shift",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "D5",
+      "family": "D",
+      "meaning": "Frustration",
+      "catalogId": "frustration_level",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "D6",
+      "family": "D",
+      "meaning": "Fierté",
+      "catalogId": "pride_level",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "E1",
+      "family": "E",
+      "meaning": "Intention",
+      "catalogId": "session_intent",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "E2",
+      "family": "E",
+      "meaning": "Atteinte objectif",
+      "catalogId": "intent_attained",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "E3",
+      "family": "E",
+      "meaning": "Raison objectif non atteint",
+      "catalogId": "intent_blocker",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "E4",
+      "family": "E",
+      "meaning": "Adaptation volontaire",
+      "catalogId": "session_partial_status",
+      "status": "existing_enriched",
+      "note": "partialement via partial_status/adaptation_reason"
+    },
+    {
+      "specId": "E5",
+      "family": "E",
+      "meaning": "Raison adaptation",
+      "catalogId": "adaptation_reason",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "E6",
+      "family": "E",
+      "meaning": "Temps de repos",
+      "catalogId": "rest_band",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "E7",
+      "family": "E",
+      "meaning": "Ordre des exercices",
+      "catalogId": null,
+      "status": "not_retained",
+      "justification": "Faible valeur vs coût ; report AF2 si signal contextuel"
+    },
+    {
+      "specId": "E8",
+      "family": "E",
+      "meaning": "Obstacles imprévus",
+      "catalogId": "session_obstacles",
+      "status": "new_reserved_later"
+    },
+    {
+      "specId": "E9",
+      "family": "E",
+      "meaning": "Modifications souhaitées",
+      "catalogId": "desired_modifications",
+      "status": "new_reserved_later"
+    },
+    {
+      "specId": "E10",
+      "family": "E",
+      "meaning": "Séance partielle",
+      "catalogId": "session_partial_status",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F1",
+      "family": "F",
+      "meaning": "Présence douleur",
+      "catalogId": "pain_presence",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F2",
+      "family": "F",
+      "meaning": "Intensité",
+      "catalogId": "pain_intensity",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F3",
+      "family": "F",
+      "meaning": "Localisation",
+      "catalogId": "pain_region",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F4",
+      "family": "F",
+      "meaning": "Moment apparition",
+      "catalogId": "pain_onset",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F5",
+      "family": "F",
+      "meaning": "Exercices concernés",
+      "catalogId": "pain_exercise",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F6",
+      "family": "F",
+      "meaning": "Impact exécution",
+      "catalogId": "pain_effect",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "F7",
+      "family": "F",
+      "meaning": "Caractère inhabituel",
+      "catalogId": "pain_unusual",
+      "status": "new_reserved_later"
+    },
+    {
+      "specId": "F8",
+      "family": "F",
+      "meaning": "Évolution gêne suivie",
+      "catalogId": "pain_followup_evolution",
+      "status": "new_reserved_later"
+    },
+    {
+      "specId": "G1",
+      "family": "G",
+      "meaning": "Expérience globale",
+      "catalogId": "experience",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "G2",
+      "family": "G",
+      "meaning": "Note personnelle",
+      "catalogId": "personal_rating",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "G3",
+      "family": "G",
+      "meaning": "Énergie après",
+      "catalogId": "energy_after",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "G4",
+      "family": "G",
+      "meaning": "Principale satisfaction",
+      "catalogId": "main_satisfaction",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "G5",
+      "family": "G",
+      "meaning": "Principal regret",
+      "catalogId": "main_regret",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "G6",
+      "family": "G",
+      "meaning": "Envie de refaire",
+      "catalogId": "want_repeat",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "G7",
+      "family": "G",
+      "meaning": "Apprentissage",
+      "catalogId": "personal_learning",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "G8",
+      "family": "G",
+      "meaning": "Aspect à améliorer",
+      "catalogId": "improve_next",
+      "status": "new_implemented_af1"
+    },
+    {
+      "specId": "G9",
+      "family": "G",
+      "meaning": "Notes libres",
+      "catalogId": "notes",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "H_place",
+      "family": "H",
+      "meaning": "Lieu",
+      "catalogId": "place",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "H_equip",
+      "family": "H",
+      "meaning": "Changement matériel",
+      "catalogId": "equipment_changed",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "H_partner",
+      "family": "H",
+      "meaning": "Accompagnement",
+      "catalogId": "partner",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "H_weather",
+      "family": "H",
+      "meaning": "Météo",
+      "catalogId": "weather",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "H_music",
+      "family": "H",
+      "meaning": "Musique",
+      "catalogId": "music",
+      "status": "existing_reusable"
+    },
+    {
+      "specId": "H_tags",
+      "family": "H",
+      "meaning": "Tags contexte",
+      "catalogId": "context_tags",
+      "status": "existing_reusable"
+    }
+  ],
+  "catalogQuestions": [
+    {
+      "id": "experience",
+      "family": "G_bilan",
+      "meaning": "subjective_session_experience",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "rapid",
+      "dependsOn": [],
+      "historicalField": "ressenti",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "session_experience"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": false,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "subjective_experience_declaration"
+      ],
+      "forbiddenInterpretations": [
+        "performance_score",
+        "technical_quality"
+      ],
+      "specRefs": [
+        "G1"
+      ]
+    },
+    {
+      "id": "effort",
+      "family": "C_performance",
+      "meaning": "perceived_session_effort",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 0,
+        "max": 10,
+        "allowZero": true
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "rapid",
+      "dependsOn": [],
+      "historicalField": "difficulte",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "perceived_effort"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "perceived_effort_declaration"
+      ],
+      "forbiddenInterpretations": [
+        "automatic_session_penalty",
+        "rpe_set_level"
+      ],
+      "specRefs": [
+        "C1"
+      ]
+    },
+    {
+      "id": "energy_before",
+      "family": "A_initial_state",
+      "meaning": "subjective_pre_session_energy",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "rapid",
+      "dependsOn": [],
+      "historicalField": "energieDebut",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pre_session_energy"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "subjective_pre_energy"
+      ],
+      "forbiddenInterpretations": [
+        "physiological_readiness_proof"
+      ],
+      "specRefs": [
+        "A1"
+      ]
+    },
+    {
+      "id": "pain_presence",
+      "family": "F_pain",
+      "meaning": "declared_pain_or_discomfort_presence",
+      "type": "enum",
+      "options": [
+        {
+          "value": "no",
+          "labelKey": "sessionFeedback.pain.no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "yes",
+          "labelKey": "sessionFeedback.pain.yes",
+          "labelFr": "Oui"
+        },
+        {
+          "value": "declined",
+          "labelKey": "sessionFeedback.pain.declined",
+          "labelFr": "Je préfère ne pas répondre"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "rapid",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_presence"
+      ],
+      "negativeAnswerPolicy": "always_informative",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_pain_presence"
+      ],
+      "forbiddenInterpretations": [
+        "medical_diagnosis",
+        "absence_equals_never_injured"
+      ],
+      "specRefs": [
+        "F1"
+      ]
+    },
+    {
+      "id": "pain_intensity",
+      "family": "F_pain",
+      "meaning": "declared_pain_intensity",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": "douleur",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_intensity"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": true,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "declared_pain_intensity"
+      ],
+      "forbiddenInterpretations": [
+        "clinical_severity"
+      ],
+      "specRefs": [
+        "F2"
+      ]
+    },
+    {
+      "id": "pain_region",
+      "family": "F_pain",
+      "meaning": "declared_pain_region",
+      "type": "enum",
+      "options": [
+        {
+          "value": "neck",
+          "labelKey": "sessionFeedback.pain.region.neck",
+          "labelFr": "neck"
+        },
+        {
+          "value": "shoulder",
+          "labelKey": "sessionFeedback.pain.region.shoulder",
+          "labelFr": "shoulder"
+        },
+        {
+          "value": "elbow",
+          "labelKey": "sessionFeedback.pain.region.elbow",
+          "labelFr": "elbow"
+        },
+        {
+          "value": "wrist_hand",
+          "labelKey": "sessionFeedback.pain.region.wrist_hand",
+          "labelFr": "wrist_hand"
+        },
+        {
+          "value": "upper_back",
+          "labelKey": "sessionFeedback.pain.region.upper_back",
+          "labelFr": "upper_back"
+        },
+        {
+          "value": "lower_back",
+          "labelKey": "sessionFeedback.pain.region.lower_back",
+          "labelFr": "lower_back"
+        },
+        {
+          "value": "hip",
+          "labelKey": "sessionFeedback.pain.region.hip",
+          "labelFr": "hip"
+        },
+        {
+          "value": "knee",
+          "labelKey": "sessionFeedback.pain.region.knee",
+          "labelFr": "knee"
+        },
+        {
+          "value": "ankle_foot",
+          "labelKey": "sessionFeedback.pain.region.ankle_foot",
+          "labelFr": "ankle_foot"
+        },
+        {
+          "value": "chest",
+          "labelKey": "sessionFeedback.pain.region.chest",
+          "labelFr": "chest"
+        },
+        {
+          "value": "abdomen",
+          "labelKey": "sessionFeedback.pain.region.abdomen",
+          "labelFr": "abdomen"
+        },
+        {
+          "value": "other",
+          "labelKey": "sessionFeedback.pain.region.other",
+          "labelFr": "other"
+        },
+        {
+          "value": "unspecified",
+          "labelKey": "sessionFeedback.pain.region.unspecified",
+          "labelFr": "unspecified"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_region"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [
+        "declared_pain_region"
+      ],
+      "forbiddenInterpretations": [
+        "exact_anatomy"
+      ],
+      "specRefs": [
+        "F3"
+      ]
+    },
+    {
+      "id": "pain_side",
+      "family": "F_pain",
+      "meaning": "declared_pain_side",
+      "type": "enum",
+      "options": [
+        {
+          "value": "left",
+          "labelFr": "Gauche"
+        },
+        {
+          "value": "right",
+          "labelFr": "Droit"
+        },
+        {
+          "value": "bilateral",
+          "labelFr": "Bilatéral"
+        },
+        {
+          "value": "na",
+          "labelFr": "Non applicable"
+        },
+        {
+          "value": "unspecified",
+          "labelFr": "Non précisé"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_side"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "pain_onset",
+      "family": "F_pain",
+      "meaning": "declared_pain_onset",
+      "type": "enum",
+      "options": [
+        {
+          "value": "before",
+          "labelFr": "Déjà présente avant la séance"
+        },
+        {
+          "value": "during",
+          "labelFr": "Apparue pendant la séance"
+        },
+        {
+          "value": "worsened",
+          "labelFr": "Présente auparavant et aggravée"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_onset"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "F4"
+      ]
+    },
+    {
+      "id": "pain_effect",
+      "family": "F_pain",
+      "meaning": "declared_pain_consequence",
+      "type": "enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucune modification"
+        },
+        {
+          "value": "adapted",
+          "labelFr": "Exécution adaptée"
+        },
+        {
+          "value": "reduced",
+          "labelFr": "Charge ou volume réduit"
+        },
+        {
+          "value": "stopped_exercise",
+          "labelFr": "Exercice interrompu"
+        },
+        {
+          "value": "stopped_session",
+          "labelFr": "Séance interrompue"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_effect_on_session"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "F6"
+      ]
+    },
+    {
+      "id": "pain_exercise",
+      "family": "F_pain",
+      "meaning": "declared_linked_exercise",
+      "type": "enum",
+      "options": [],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pain_related_exercise"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "F5"
+      ]
+    },
+    {
+      "id": "motivation_before",
+      "family": "A_initial_state",
+      "meaning": "pre_session_desire_to_train",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": "motivation",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "pre_session_motivation"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "A2"
+      ]
+    },
+    {
+      "id": "energy_after",
+      "family": "G_bilan",
+      "meaning": "subjective_post_session_energy",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": "energieFin",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "post_session_energy"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "G3"
+      ]
+    },
+    {
+      "id": "sleep_prev",
+      "family": "A_initial_state",
+      "meaning": "subjective_prior_night_sleep",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": "sommeil",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "subjective_prior_sleep"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [
+        "subjective_sleep_scale_1_10"
+      ],
+      "forbiddenInterpretations": [
+        "garmin_replacement",
+        "silent_scale_to_enum_migration"
+      ],
+      "specRefs": [
+        "A3"
+      ]
+    },
+    {
+      "id": "fed_enough",
+      "family": "A_initial_state",
+      "meaning": "subjective_fed_enough",
+      "type": "enum",
+      "options": [
+        {
+          "value": "fully",
+          "labelFr": "Oui, tout à fait"
+        },
+        {
+          "value": "rather_yes",
+          "labelFr": "Plutôt oui"
+        },
+        {
+          "value": "rather_no",
+          "labelFr": "Plutôt non"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "fed_enough"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "A4"
+      ]
+    },
+    {
+      "id": "hydrated_enough",
+      "family": "A_initial_state",
+      "meaning": "subjective_hydration_adequacy",
+      "type": "enum",
+      "options": [
+        {
+          "value": "fully",
+          "labelFr": "Oui, tout à fait"
+        },
+        {
+          "value": "rather_yes",
+          "labelFr": "Plutôt oui"
+        },
+        {
+          "value": "rather_no",
+          "labelFr": "Plutôt non"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "hydrated_enough"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "A5"
+      ]
+    },
+    {
+      "id": "session_intent",
+      "family": "E_session_shape",
+      "meaning": "declared_session_intent",
+      "type": "enum",
+      "options": [
+        {
+          "value": "force",
+          "labelFr": "Force"
+        },
+        {
+          "value": "volume",
+          "labelFr": "Volume / hypertrophie"
+        },
+        {
+          "value": "endurance",
+          "labelFr": "Endurance"
+        },
+        {
+          "value": "technique",
+          "labelFr": "Technique"
+        },
+        {
+          "value": "light",
+          "labelFr": "Séance légère / récupération"
+        },
+        {
+          "value": "maintain",
+          "labelFr": "Maintien"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucun objectif particulier"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "session_intent"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E1"
+      ]
+    },
+    {
+      "id": "intent_attained",
+      "family": "E_session_shape",
+      "meaning": "subjective_intent_attainment",
+      "type": "enum",
+      "options": [
+        {
+          "value": "yes",
+          "labelFr": "Oui"
+        },
+        {
+          "value": "partial",
+          "labelFr": "Partiellement"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        },
+        {
+          "value": "na",
+          "labelFr": "Non applicable"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "session_intent"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "intent_attained"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E2"
+      ]
+    },
+    {
+      "id": "primary_limiter",
+      "family": "C_performance",
+      "meaning": "declared_primary_limiter",
+      "type": "enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Rien de particulier"
+        },
+        {
+          "value": "muscle_fatigue",
+          "labelFr": "Fatigue musculaire"
+        },
+        {
+          "value": "cardio",
+          "labelFr": "Souffle / cardio"
+        },
+        {
+          "value": "technique",
+          "labelFr": "Difficulté technique"
+        },
+        {
+          "value": "low_energy",
+          "labelFr": "Manque d’énergie"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur ou gêne"
+        },
+        {
+          "value": "time",
+          "labelFr": "Manque de temps"
+        },
+        {
+          "value": "equipment",
+          "labelFr": "Matériel"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "primary_limiter"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "C2"
+      ]
+    },
+    {
+      "id": "session_partial_status",
+      "family": "E_session_shape",
+      "meaning": "declared_partial_session_status",
+      "type": "enum",
+      "options": [
+        {
+          "value": "still_in_progress",
+          "labelFr": "Oui, ma séance est encore en cours"
+        },
+        {
+          "value": "adapted",
+          "labelFr": "Non, j’ai volontairement adapté ma séance"
+        },
+        {
+          "value": "no_time",
+          "labelFr": "Non, j’ai manqué de temps"
+        },
+        {
+          "value": "fatigue",
+          "labelFr": "Non, j’étais trop fatigué"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Non, une douleur m’a gêné"
+        },
+        {
+          "value": "no_equipment",
+          "labelFr": "Non, le matériel n’était pas disponible"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "partial_session_status"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E4",
+        "E10"
+      ]
+    },
+    {
+      "id": "adaptation_reason",
+      "family": "E_session_shape",
+      "meaning": "declared_adaptation_reason",
+      "type": "enum",
+      "options": [
+        {
+          "value": "recovery",
+          "labelFr": "Récupération prévue"
+        },
+        {
+          "value": "fatigue",
+          "labelFr": "Fatigue"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur"
+        },
+        {
+          "value": "time",
+          "labelFr": "Manque de temps"
+        },
+        {
+          "value": "technique",
+          "labelFr": "Travail technique"
+        },
+        {
+          "value": "program_change",
+          "labelFr": "Changement de programme"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "declined",
+          "labelFr": "Je préfère ne pas préciser"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "adaptation_reason"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E5"
+      ]
+    },
+    {
+      "id": "effort_demand_reason",
+      "family": "C_performance",
+      "meaning": "declared_effort_demand_reason",
+      "type": "enum",
+      "options": [
+        {
+          "value": "muscle_fatigue",
+          "labelFr": "Fatigue musculaire"
+        },
+        {
+          "value": "cardio",
+          "labelFr": "Souffle / cardio"
+        },
+        {
+          "value": "technique",
+          "labelFr": "Difficulté technique"
+        },
+        {
+          "value": "general_fatigue",
+          "labelFr": "Fatigue générale"
+        },
+        {
+          "value": "low_energy",
+          "labelFr": "Manque d’énergie"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur ou gêne"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "effort_demand_reason"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "intent_blocker",
+      "family": "E_session_shape",
+      "meaning": "declared_intent_blocker",
+      "type": "enum",
+      "options": [
+        {
+          "value": "too_ambitious",
+          "labelFr": "Objectif trop ambitieux"
+        },
+        {
+          "value": "fatigue",
+          "labelFr": "Fatigue"
+        },
+        {
+          "value": "time",
+          "labelFr": "Manque de temps"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur"
+        },
+        {
+          "value": "technique",
+          "labelFr": "Difficulté technique"
+        },
+        {
+          "value": "equipment",
+          "labelFr": "Conditions matérielles"
+        },
+        {
+          "value": "priority_change",
+          "labelFr": "Changement de priorité"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "intent_blocker"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E3"
+      ]
+    },
+    {
+      "id": "dissatisfaction_reason",
+      "family": "G_bilan",
+      "meaning": "declared_dissatisfaction_reason",
+      "type": "enum",
+      "options": [
+        {
+          "value": "not_what_wanted",
+          "labelFr": "Je n’ai pas réalisé ce que je voulais"
+        },
+        {
+          "value": "low_motivation",
+          "labelFr": "Manque d’envie"
+        },
+        {
+          "value": "interrupted",
+          "labelFr": "Séance interrompue"
+        },
+        {
+          "value": "conditions",
+          "labelFr": "Conditions désagréables"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur ou gêne"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "dissatisfaction_reason"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "low_energy_reason",
+      "family": "A_initial_state",
+      "meaning": "declared_low_energy_reason",
+      "type": "enum",
+      "options": [
+        {
+          "value": "poor_sleep",
+          "labelFr": "Mauvaise nuit"
+        },
+        {
+          "value": "accumulated_fatigue",
+          "labelFr": "Fatigue accumulée ressentie"
+        },
+        {
+          "value": "underfed",
+          "labelFr": "Alimentation insuffisante ressentie"
+        },
+        {
+          "value": "low_motivation",
+          "labelFr": "Manque d’envie"
+        },
+        {
+          "value": "hard_day",
+          "labelFr": "Journée éprouvante"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucune raison particulière"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "conditional",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "low_energy_reason"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "A7"
+      ]
+    },
+    {
+      "id": "place",
+      "family": "H_context",
+      "meaning": "declared_place",
+      "type": "enum",
+      "options": [
+        {
+          "value": "home",
+          "labelFr": "Maison"
+        },
+        {
+          "value": "gym",
+          "labelFr": "Salle"
+        },
+        {
+          "value": "outdoor",
+          "labelFr": "Extérieur"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": "environnement",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "place"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "H_place"
+      ]
+    },
+    {
+      "id": "equipment_changed",
+      "family": "H_context",
+      "meaning": "declared_unusual_equipment",
+      "type": "enum",
+      "options": [
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "yes",
+          "labelFr": "Oui"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "equipment_changed"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "H_equip"
+      ]
+    },
+    {
+      "id": "equipment_changed_note",
+      "family": "H_context",
+      "meaning": "free_equipment_note",
+      "type": "text",
+      "options": null,
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [
+        "equipment_changed"
+      ],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "equipment_changed_detail"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "rest_band",
+      "family": "E_session_shape",
+      "meaning": "approximate_rest_band",
+      "type": "enum",
+      "options": [
+        {
+          "value": "lt_1",
+          "labelFr": "Moins d’une minute"
+        },
+        {
+          "value": "1_2",
+          "labelFr": "1 à 2 minutes"
+        },
+        {
+          "value": "2_3",
+          "labelFr": "2 à 3 minutes"
+        },
+        {
+          "value": "3_5",
+          "labelFr": "3 à 5 minutes"
+        },
+        {
+          "value": "gt_5",
+          "labelFr": "Plus de 5 minutes"
+        },
+        {
+          "value": "variable",
+          "labelFr": "Variable"
+        },
+        {
+          "value": "not_set",
+          "labelFr": "Non renseigné"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "rest_perception"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E6"
+      ]
+    },
+    {
+      "id": "partner",
+      "family": "H_context",
+      "meaning": "declared_partner",
+      "type": "enum",
+      "options": [
+        {
+          "value": "alone",
+          "labelFr": "Seul(e)"
+        },
+        {
+          "value": "with_someone",
+          "labelFr": "Accompagné(e)"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "training_partner"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "H_partner"
+      ]
+    },
+    {
+      "id": "context_tags",
+      "family": "H_context",
+      "meaning": "structured_context_tags",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "light_session",
+          "labelFr": "Séance volontairement allégée"
+        },
+        {
+          "value": "unusual_fatigue",
+          "labelFr": "Fatigue inhabituelle"
+        },
+        {
+          "value": "technical_difficulty",
+          "labelFr": "Difficulté technique"
+        },
+        {
+          "value": "new_equipment",
+          "labelFr": "Nouveau matériel"
+        },
+        {
+          "value": "program_changed",
+          "labelFr": "Programme modifié"
+        },
+        {
+          "value": "interrupted",
+          "labelFr": "Séance interrompue"
+        },
+        {
+          "value": "unusual_conditions",
+          "labelFr": "Conditions inhabituelles"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "context_tags"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "H_tags"
+      ]
+    },
+    {
+      "id": "notes",
+      "family": "G_bilan",
+      "meaning": "free_notes",
+      "type": "text",
+      "options": null,
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": "notes",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "free_notes"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "G9"
+      ]
+    },
+    {
+      "id": "music",
+      "family": "H_context",
+      "meaning": "music_note",
+      "type": "text",
+      "options": null,
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "secondary",
+      "dependsOn": [],
+      "historicalField": "musiquesEcoutees",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "music"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "H_music"
+      ]
+    },
+    {
+      "id": "weather",
+      "family": "H_context",
+      "meaning": "weather_note",
+      "type": "enum",
+      "options": [
+        {
+          "value": "sunny",
+          "labelFr": "Ensoleillé"
+        },
+        {
+          "value": "cloudy",
+          "labelFr": "Nuageux"
+        },
+        {
+          "value": "rainy",
+          "labelFr": "Pluvieux"
+        },
+        {
+          "value": "windy",
+          "labelFr": "Venteux"
+        },
+        {
+          "value": "cold",
+          "labelFr": "Froid"
+        },
+        {
+          "value": "hot",
+          "labelFr": "Chaud"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "secondary",
+      "dependsOn": [],
+      "historicalField": "meteo",
+      "activationLot": "existing",
+      "semanticNeeds": [
+        "weather"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "H_weather"
+      ]
+    },
+    {
+      "id": "prochain_objectif",
+      "family": "G_bilan",
+      "meaning": "legacy_next_goal",
+      "type": "text",
+      "options": null,
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": "prochainObjectif",
+      "activationLot": "future",
+      "semanticNeeds": [
+        "next_objective"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "perf_drop_voluntary",
+      "family": "C_performance",
+      "meaning": "voluntary_perf_drop",
+      "type": "enum",
+      "options": [],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF4",
+      "semanticNeeds": [
+        "perf_drop_voluntary"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "perf_rise_notice",
+      "family": "C_performance",
+      "meaning": "perf_rise_context",
+      "type": "enum",
+      "options": [],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF4",
+      "semanticNeeds": [
+        "perf_rise_notice"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": []
+    },
+    {
+      "id": "execution_quality",
+      "family": "B_technique",
+      "meaning": "subjective_execution_quality",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "rapid",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "execution_quality"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "subjective_execution_self_rating"
+      ],
+      "forbiddenInterpretations": [
+        "biomechanical_measurement",
+        "inferred_from_reps_or_load"
+      ],
+      "specRefs": [
+        "B1"
+      ]
+    },
+    {
+      "id": "personal_rating",
+      "family": "G_bilan",
+      "meaning": "user_owned_personal_session_rating",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "rapid",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "personal_session_rating"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": false,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "user_owned_global_judgment"
+      ],
+      "forbiddenInterpretations": [
+        "momentum_corrected_score",
+        "xp_input",
+        "legacy_weighted_equivalent"
+      ],
+      "specRefs": [
+        "G2"
+      ]
+    },
+    {
+      "id": "concentration_quality",
+      "family": "D_mental",
+      "meaning": "subjective_concentration",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "concentration_quality"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "subjective_concentration"
+      ],
+      "forbiddenInterpretations": [
+        "adhd_or_clinical_inference"
+      ],
+      "specRefs": [
+        "D1"
+      ]
+    },
+    {
+      "id": "technical_aspects",
+      "family": "B_technique",
+      "meaning": "declared_improvable_technical_aspects",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "amplitude",
+          "labelFr": "Amplitude"
+        },
+        {
+          "value": "control",
+          "labelFr": "Contrôle"
+        },
+        {
+          "value": "tempo",
+          "labelFr": "Tempo"
+        },
+        {
+          "value": "posture",
+          "labelFr": "Posture"
+        },
+        {
+          "value": "stability",
+          "labelFr": "Stabilité"
+        },
+        {
+          "value": "breathing",
+          "labelFr": "Respiration"
+        },
+        {
+          "value": "coordination",
+          "labelFr": "Coordination"
+        },
+        {
+          "value": "compensation",
+          "labelFr": "Compensations"
+        },
+        {
+          "value": "none",
+          "labelFr": "Rien de particulier"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "technical_aspects_improvable"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_technical_focus"
+      ],
+      "forbiddenInterpretations": [
+        "coach_diagnosis"
+      ],
+      "specRefs": [
+        "B2"
+      ]
+    },
+    {
+      "id": "technique_maintained",
+      "family": "B_technique",
+      "meaning": "declared_technique_maintained",
+      "type": "enum",
+      "options": [
+        {
+          "value": "yes",
+          "labelFr": "Oui"
+        },
+        {
+          "value": "partial",
+          "labelFr": "Partiellement"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "technique_maintained_to_end"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_technique_endurance"
+      ],
+      "forbiddenInterpretations": [
+        "proof_of_failure"
+      ],
+      "specRefs": [
+        "B4"
+      ]
+    },
+    {
+      "id": "technique_sacrificed",
+      "family": "B_technique",
+      "meaning": "declared_technique_sacrifice",
+      "type": "enum",
+      "options": [
+        {
+          "value": "never",
+          "labelFr": "Jamais"
+        },
+        {
+          "value": "occasionally",
+          "labelFr": "Occasionnellement"
+        },
+        {
+          "value": "regularly",
+          "labelFr": "Régulièrement"
+        },
+        {
+          "value": "very_often",
+          "labelFr": "Très souvent"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "technique_degradation"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_technique_sacrifice"
+      ],
+      "forbiddenInterpretations": [
+        "caused_by_effort_assumption"
+      ],
+      "specRefs": [
+        "B3"
+      ]
+    },
+    {
+      "id": "technique_limiter",
+      "family": "B_technique",
+      "meaning": "declared_technique_limiter",
+      "type": "enum",
+      "options": [
+        {
+          "value": "muscle_fatigue",
+          "labelFr": "Fatigue musculaire"
+        },
+        {
+          "value": "lack_of_strength",
+          "labelFr": "Manque de force"
+        },
+        {
+          "value": "load_too_high",
+          "labelFr": "Charge trop importante"
+        },
+        {
+          "value": "technical_difficulty",
+          "labelFr": "Difficulté technique"
+        },
+        {
+          "value": "concentration",
+          "labelFr": "Manque de concentration"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur"
+        },
+        {
+          "value": "instability",
+          "labelFr": "Instabilité"
+        },
+        {
+          "value": "none",
+          "labelFr": "Rien de particulier"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "technique_limiter_cause"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_technique_cause"
+      ],
+      "forbiddenInterpretations": [
+        "single_root_cause_proof"
+      ],
+      "specRefs": [
+        "B5"
+      ]
+    },
+    {
+      "id": "muscle_feel",
+      "family": "B_technique",
+      "meaning": "subjective_muscle_feel",
+      "type": "enum",
+      "options": [
+        {
+          "value": "fully",
+          "labelFr": "Pleinement"
+        },
+        {
+          "value": "partial",
+          "labelFr": "Partiellement"
+        },
+        {
+          "value": "little",
+          "labelFr": "Très peu"
+        },
+        {
+          "value": "none",
+          "labelFr": "Pas du tout"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "muscle_feel"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "subjective_muscle_feel"
+      ],
+      "forbiddenInterpretations": [
+        "emg_activation_proof"
+      ],
+      "specRefs": [
+        "B6"
+      ]
+    },
+    {
+      "id": "execution_strong_exercises",
+      "family": "B_technique",
+      "meaning": "declared_well_executed_exercises",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "well_executed_exercises"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "declared_strong_exercises"
+      ],
+      "forbiddenInterpretations": [
+        "objective_best_lifts"
+      ],
+      "specRefs": [
+        "B7"
+      ]
+    },
+    {
+      "id": "execution_hard_exercises",
+      "family": "B_technique",
+      "meaning": "declared_technically_hard_exercises",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "technically_hard_exercises"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_hard_exercises"
+      ],
+      "forbiddenInterpretations": [
+        "weakness_label"
+      ],
+      "specRefs": [
+        "B8"
+      ]
+    },
+    {
+      "id": "technique_improved_exercises",
+      "family": "B_technique",
+      "meaning": "declared_technique_improvement_exercises",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "technique_improvement_felt"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_technique_improvement"
+      ],
+      "forbiddenInterpretations": [
+        "proven_progression"
+      ],
+      "specRefs": [
+        "B9"
+      ]
+    },
+    {
+      "id": "unusual_hard_exercises",
+      "family": "C_performance",
+      "meaning": "declared_unusual_hard_exercises",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "unusual_hard_exercises"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_unusual_difficulty"
+      ],
+      "forbiddenInterpretations": [
+        "regression_proof"
+      ],
+      "specRefs": [
+        "C4"
+      ]
+    },
+    {
+      "id": "unusual_easy_exercises",
+      "family": "C_performance",
+      "meaning": "declared_unusual_easy_exercises",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "unusual_easy_exercises"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_unusual_ease"
+      ],
+      "forbiddenInterpretations": [
+        "undertraining_accusation"
+      ],
+      "specRefs": [
+        "C5"
+      ]
+    },
+    {
+      "id": "effort_margin",
+      "family": "C_performance",
+      "meaning": "subjective_end_margin",
+      "type": "enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucune"
+        },
+        {
+          "value": "low",
+          "labelFr": "Faible"
+        },
+        {
+          "value": "moderate",
+          "labelFr": "Modérée"
+        },
+        {
+          "value": "high",
+          "labelFr": "Importante"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "end_session_margin"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "subjective_margin"
+      ],
+      "forbiddenInterpretations": [
+        "precise_rir_measurement"
+      ],
+      "specRefs": [
+        "C3"
+      ]
+    },
+    {
+      "id": "voluntary_holdback",
+      "family": "C_performance",
+      "meaning": "declared_voluntary_holdback",
+      "type": "enum",
+      "options": [
+        {
+          "value": "yes",
+          "labelFr": "Oui"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "voluntary_holdback"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_voluntary_restraint"
+      ],
+      "forbiddenInterpretations": [
+        "laziness_inference"
+      ],
+      "specRefs": [
+        "C6"
+      ]
+    },
+    {
+      "id": "performance_surprise",
+      "family": "C_performance",
+      "meaning": "declared_performance_surprise",
+      "type": "enum",
+      "options": [
+        {
+          "value": "positive",
+          "labelFr": "Oui, positivement"
+        },
+        {
+          "value": "negative",
+          "labelFr": "Oui, négativement"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucune surprise"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "performance_surprise"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_surprise"
+      ],
+      "forbiddenInterpretations": [
+        "objective_pr"
+      ],
+      "specRefs": [
+        "C7"
+      ]
+    },
+    {
+      "id": "difficulty_moment",
+      "family": "C_performance",
+      "meaning": "declared_difficulty_moment",
+      "type": "enum",
+      "options": [
+        {
+          "value": "start",
+          "labelFr": "Début"
+        },
+        {
+          "value": "middle",
+          "labelFr": "Milieu"
+        },
+        {
+          "value": "end",
+          "labelFr": "Fin"
+        },
+        {
+          "value": "throughout",
+          "labelFr": "Tout au long"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucun moment particulier"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "difficulty_moment"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_difficulty_timing"
+      ],
+      "forbiddenInterpretations": [
+        "pacing_prescription"
+      ],
+      "specRefs": [
+        "C8"
+      ]
+    },
+    {
+      "id": "premature_fatigue",
+      "family": "C_performance",
+      "meaning": "declared_premature_fatigue",
+      "type": "enum",
+      "options": [
+        {
+          "value": "yes",
+          "labelFr": "Oui"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "premature_fatigue"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_premature_fatigue"
+      ],
+      "forbiddenInterpretations": [
+        "overtraining_diagnosis"
+      ],
+      "specRefs": [
+        "C9"
+      ]
+    },
+    {
+      "id": "concentration_maintained",
+      "family": "D_mental",
+      "meaning": "declared_concentration_maintained",
+      "type": "enum",
+      "options": [
+        {
+          "value": "throughout",
+          "labelFr": "Tout au long"
+        },
+        {
+          "value": "partial",
+          "labelFr": "Partiellement"
+        },
+        {
+          "value": "difficult",
+          "labelFr": "Difficilement"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "concentration_maintained"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_focus_duration"
+      ],
+      "forbiddenInterpretations": [
+        "clinical_attention_label"
+      ],
+      "specRefs": [
+        "D2"
+      ]
+    },
+    {
+      "id": "focus_disruptors",
+      "family": "D_mental",
+      "meaning": "declared_focus_disruptors",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "stress",
+          "labelFr": "Stress"
+        },
+        {
+          "value": "distractions",
+          "labelFr": "Distractions"
+        },
+        {
+          "value": "low_desire",
+          "labelFr": "Manque d’envie"
+        },
+        {
+          "value": "apprehension",
+          "labelFr": "Appréhension"
+        },
+        {
+          "value": "frustration",
+          "labelFr": "Frustration"
+        },
+        {
+          "value": "environment",
+          "labelFr": "Environnement"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "focus_disruptors"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_disruptors"
+      ],
+      "forbiddenInterpretations": [
+        "psychological_diagnosis"
+      ],
+      "specRefs": [
+        "D3"
+      ]
+    },
+    {
+      "id": "motivation_shift",
+      "family": "D_mental",
+      "meaning": "declared_motivation_shift",
+      "type": "enum",
+      "options": [
+        {
+          "value": "increased",
+          "labelFr": "Augmenté"
+        },
+        {
+          "value": "stable",
+          "labelFr": "Stable"
+        },
+        {
+          "value": "decreased",
+          "labelFr": "Diminué"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "motivation_shift"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_motivation_change"
+      ],
+      "forbiddenInterpretations": [
+        "burnout_label"
+      ],
+      "specRefs": [
+        "D4"
+      ]
+    },
+    {
+      "id": "frustration_level",
+      "family": "D_mental",
+      "meaning": "declared_frustration",
+      "type": "enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucune"
+        },
+        {
+          "value": "light",
+          "labelFr": "Légère"
+        },
+        {
+          "value": "moderate",
+          "labelFr": "Modérée"
+        },
+        {
+          "value": "high",
+          "labelFr": "Importante"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "frustration"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_frustration"
+      ],
+      "forbiddenInterpretations": [
+        "anger_disorder"
+      ],
+      "specRefs": [
+        "D5"
+      ]
+    },
+    {
+      "id": "pride_level",
+      "family": "D_mental",
+      "meaning": "declared_pride",
+      "type": "scale",
+      "options": null,
+      "scale": {
+        "min": 1,
+        "max": 10,
+        "allowZero": false
+      },
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "pride_in_work"
+      ],
+      "negativeAnswerPolicy": "na",
+      "followUpEligible": false,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "declared_pride"
+      ],
+      "forbiddenInterpretations": [
+        "narcissism_inference"
+      ],
+      "specRefs": [
+        "D6"
+      ]
+    },
+    {
+      "id": "main_satisfaction",
+      "family": "G_bilan",
+      "meaning": "declared_main_satisfaction",
+      "type": "enum",
+      "options": [
+        {
+          "value": "technique",
+          "labelFr": "Technique"
+        },
+        {
+          "value": "performance",
+          "labelFr": "Performance"
+        },
+        {
+          "value": "consistency",
+          "labelFr": "Régularité"
+        },
+        {
+          "value": "pushing",
+          "labelFr": "Dépassement"
+        },
+        {
+          "value": "goal",
+          "labelFr": "Objectif atteint"
+        },
+        {
+          "value": "none",
+          "labelFr": "Rien de particulier"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "main_satisfaction"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "declared_satisfaction_focus"
+      ],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "G4"
+      ]
+    },
+    {
+      "id": "main_regret",
+      "family": "G_bilan",
+      "meaning": "declared_main_regret",
+      "type": "enum",
+      "options": [
+        {
+          "value": "technique",
+          "labelFr": "Technique"
+        },
+        {
+          "value": "effort",
+          "labelFr": "Effort"
+        },
+        {
+          "value": "concentration",
+          "labelFr": "Concentration"
+        },
+        {
+          "value": "volume",
+          "labelFr": "Volume"
+        },
+        {
+          "value": "time",
+          "labelFr": "Temps"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "main_regret"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_regret"
+      ],
+      "forbiddenInterpretations": [
+        "failure_label"
+      ],
+      "specRefs": [
+        "G5"
+      ]
+    },
+    {
+      "id": "improve_next",
+      "family": "G_bilan",
+      "meaning": "declared_improve_next",
+      "type": "enum",
+      "options": [
+        {
+          "value": "technique",
+          "labelFr": "Technique"
+        },
+        {
+          "value": "strength",
+          "labelFr": "Force"
+        },
+        {
+          "value": "endurance",
+          "labelFr": "Endurance"
+        },
+        {
+          "value": "concentration",
+          "labelFr": "Concentration"
+        },
+        {
+          "value": "rest",
+          "labelFr": "Repos"
+        },
+        {
+          "value": "organization",
+          "labelFr": "Organisation"
+        },
+        {
+          "value": "none",
+          "labelFr": "Rien de particulier"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "improve_next_session"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": true,
+      "allowedInterpretations": [
+        "declared_improvement_intent"
+      ],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "G8"
+      ]
+    },
+    {
+      "id": "want_repeat",
+      "family": "G_bilan",
+      "meaning": "declared_want_repeat",
+      "type": "enum",
+      "options": [
+        {
+          "value": "same",
+          "labelFr": "À l’identique"
+        },
+        {
+          "value": "with_changes",
+          "labelFr": "Avec modifications"
+        },
+        {
+          "value": "no",
+          "labelFr": "Non"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "want_repeat_session"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": false,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "declared_repeat_preference"
+      ],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "G6"
+      ]
+    },
+    {
+      "id": "personal_learning",
+      "family": "G_bilan",
+      "meaning": "free_text_personal_learning",
+      "type": "text",
+      "options": null,
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "enabled",
+      "exposure": "detailed",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF1",
+      "semanticNeeds": [
+        "personal_learning"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": true,
+      "reactivationEligible": false,
+      "allowedInterpretations": [
+        "free_text_learning"
+      ],
+      "forbiddenInterpretations": [
+        "auto_coaching"
+      ],
+      "specRefs": [
+        "G7"
+      ]
+    },
+    {
+      "id": "prior_fatigue_type",
+      "family": "A_initial_state",
+      "meaning": "declared_prior_fatigue_type",
+      "type": "enum",
+      "options": [
+        {
+          "value": "none",
+          "labelFr": "Aucune"
+        },
+        {
+          "value": "muscular",
+          "labelFr": "Musculaire"
+        },
+        {
+          "value": "general",
+          "labelFr": "Générale"
+        },
+        {
+          "value": "mental",
+          "labelFr": "Mentale"
+        },
+        {
+          "value": "several",
+          "labelFr": "Plusieurs facteurs"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF2",
+      "semanticNeeds": [
+        "prior_fatigue_type"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "A6"
+      ]
+    },
+    {
+      "id": "session_obstacles",
+      "family": "E_session_shape",
+      "meaning": "declared_session_obstacles",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "time",
+          "labelFr": "Temps"
+        },
+        {
+          "value": "equipment",
+          "labelFr": "Matériel"
+        },
+        {
+          "value": "interruption",
+          "labelFr": "Interruption"
+        },
+        {
+          "value": "fatigue",
+          "labelFr": "Fatigue"
+        },
+        {
+          "value": "pain",
+          "labelFr": "Douleur"
+        },
+        {
+          "value": "none",
+          "labelFr": "Aucun"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF2",
+      "semanticNeeds": [
+        "session_obstacles"
+      ],
+      "negativeAnswerPolicy": "spacing_candidate",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E8"
+      ]
+    },
+    {
+      "id": "desired_modifications",
+      "family": "E_session_shape",
+      "meaning": "declared_desired_modifications",
+      "type": "multi_enum",
+      "options": [
+        {
+          "value": "volume",
+          "labelFr": "Volume"
+        },
+        {
+          "value": "load",
+          "labelFr": "Charge"
+        },
+        {
+          "value": "order",
+          "labelFr": "Ordre"
+        },
+        {
+          "value": "rest",
+          "labelFr": "Repos"
+        },
+        {
+          "value": "exercises",
+          "labelFr": "Exercices"
+        },
+        {
+          "value": "technique",
+          "labelFr": "Technique"
+        },
+        {
+          "value": "none",
+          "labelFr": "Rien"
+        },
+        {
+          "value": "other",
+          "labelFr": "Autre"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF2",
+      "semanticNeeds": [
+        "desired_modifications"
+      ],
+      "negativeAnswerPolicy": "neutral",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "E9"
+      ]
+    },
+    {
+      "id": "pain_unusual",
+      "family": "F_pain",
+      "meaning": "declared_pain_unusual",
+      "type": "enum",
+      "options": [
+        {
+          "value": "new",
+          "labelFr": "Nouvelle gêne"
+        },
+        {
+          "value": "known",
+          "labelFr": "Gêne déjà ressentie"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [
+        "pain_presence"
+      ],
+      "historicalField": null,
+      "activationLot": "AF4",
+      "semanticNeeds": [
+        "pain_unusual"
+      ],
+      "negativeAnswerPolicy": "always_informative",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "F7"
+      ]
+    },
+    {
+      "id": "pain_followup_evolution",
+      "family": "F_pain",
+      "meaning": "declared_pain_followup_evolution",
+      "type": "enum",
+      "options": [
+        {
+          "value": "gone",
+          "labelFr": "Disparue"
+        },
+        {
+          "value": "improved",
+          "labelFr": "Améliorée"
+        },
+        {
+          "value": "same",
+          "labelFr": "Identique"
+        },
+        {
+          "value": "worse",
+          "labelFr": "Aggravée"
+        },
+        {
+          "value": "unknown",
+          "labelFr": "Je ne sais pas"
+        }
+      ],
+      "scale": null,
+      "allowedStates": [
+        "answered",
+        "not_answered",
+        "absent",
+        "declined",
+        "not_asked",
+        "not_applicable"
+      ],
+      "status": "defined_disabled",
+      "exposure": "hidden_future",
+      "dependsOn": [],
+      "historicalField": null,
+      "activationLot": "AF4",
+      "semanticNeeds": [
+        "pain_followup_evolution"
+      ],
+      "negativeAnswerPolicy": "always_informative",
+      "followUpEligible": null,
+      "reactivationEligible": null,
+      "allowedInterpretations": [],
+      "forbiddenInterpretations": [],
+      "specRefs": [
+        "F8"
+      ]
+    }
+  ],
+  "counts": {
+    "catalogTotal": 69,
+    "enabled": 61,
+    "disabled": 8,
+    "specMapped": 64,
+    "specImplementedAf1": 28,
+    "specReserved": 5,
+    "notRetained": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "ma3c-softparticle-complexity",
+  "generatedAt": "2026-12-09T05:47:16.686Z",
+  "rows": {
+    "flux": {
+      "instances": 158,
+      "sphere": {
+        "widthSegments": 8,
+        "heightSegments": 6,
+        "vertsPerSphere": 63,
+        "trisPerSphere": 96
+      },
+      "totalVerticesApprox": 9954,
+      "totalTrianglesApprox": 15168,
+      "drawCallsApprox": 1,
+      "buildMs": 83.5071,
+      "rebuildStats": {
+        "pathIntegrations": 1,
+        "bufferBakes": 1,
+        "pathCacheHits": 0,
+        "bufferCacheHits": 0,
+        "lastPathMs": 73.7,
+        "lastBakeMs": 8.4,
+        "lastClassify": "path-integration"
+      },
+      "filaments": 662,
+      "note": "InstancedMesh partagé SphereGeometry — 1 draw call instances"
+    },
+    "spectre": {
+      "instances": 392,
+      "sphere": {
+        "widthSegments": 8,
+        "heightSegments": 6,
+        "vertsPerSphere": 63,
+        "trisPerSphere": 96
+      },
+      "totalVerticesApprox": 24696,
+      "totalTrianglesApprox": 37632,
+      "drawCallsApprox": 1
+    },
+    "constellation": {
+      "note": "ConstellationMesh utilise SoftParticleCloud + lignes ; compter instances nœuds selon densité Lab",
+      "sphere": {
+        "widthSegments": 8,
+        "heightSegments": 6,
+        "vertsPerSphere": 63,
+        "trisPerSphere": 96
+      }
+    },
+    "comparisonNote": "Ancien THREE.Points non comparable (gl_PointSize). Mesures GPU/VRAM navigateur à joindre séparément."
+  }
+}

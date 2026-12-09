@@ -1,0 +1,1807 @@
+{
+  "liveFingerprints": {
+    "snapshot": {
+      "version": 5,
+      "repKeys": 884,
+      "checkedKeys": 890,
+      "weightKeys": 625,
+      "setLogKeys": 674,
+      "durationKeys": 0,
+      "gtgSyncDays": 6,
+      "challengeKeys": 1,
+      "programId": "default-program",
+      "garminSleepDays": 416,
+      "nameMapSize": 119,
+      "nameMapDigest": "a51a5bdf",
+      "totalReps": 37727,
+      "digest": "52cff6af",
+      "firstRepKey": "2026-01-05_101",
+      "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+      "sources": {
+        "weightsField": "exerciseWeights",
+        "setLogsField": "exerciseSetLogs",
+        "gtgField": "enduranceData.gtg",
+        "programField": "context.activeProgram",
+        "garminField": "garmin.dailyMetrics",
+        "nameMapField": "context.nameMap"
+      }
+    },
+    "digest": "52cff6af",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    },
+    "nameMapSize": 119,
+    "engineRunDigest": "52cff6af"
+  },
+  "repsKeys": 884,
+  "setLogKeys": 674,
+  "chronologies": {
+    "Élévations latérales::304": {
+      "exerciseId": "304",
+      "name": "Élévations latérales",
+      "sessionCount": 17,
+      "rows": [
+        {
+          "date": "2026-05-13",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-05-27",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-03",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-10",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-17",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-24",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-07-15",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 15,
+          "level": "B_manual",
+          "sets": [
+            5,
+            5,
+            5
+          ],
+          "sum": 15,
+          "method": "manual_or_unset",
+          "scheme": "3×5"
+        },
+        {
+          "date": "2026-07-16",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "B_manual",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "manual_or_unset",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-22",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "D_contradiction",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": null,
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-30",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "B_manual",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "manual_or_unset",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-08-20",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "prescription",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-08-27",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 45,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "prescription",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-09-30",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-10-14",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-11-11",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-11-18",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-12-02",
+          "exerciseId": "304",
+          "name": "Élévations latérales",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        }
+      ]
+    },
+    "Face pull::306": {
+      "exerciseId": "306",
+      "name": "Face pull",
+      "sessionCount": 17,
+      "rows": [
+        {
+          "date": "2026-05-13",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-05-27",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-03",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-10",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-17",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 46,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-24",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-07-15",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 15,
+          "level": "D_contradiction",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": null,
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-16",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "B_manual",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "manual_or_unset",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-22",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "D_contradiction",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": null,
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-07-30",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "B_manual",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "manual_or_unset",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-08-20",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "prescription",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-08-27",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 45,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15
+          ],
+          "sum": 45,
+          "method": "prescription",
+          "scheme": "3×15"
+        },
+        {
+          "date": "2026-09-30",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-10-14",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-11-11",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-11-18",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        },
+        {
+          "date": "2026-12-02",
+          "exerciseId": "306",
+          "name": "Face pull",
+          "total": 60,
+          "level": "C_reconstructed",
+          "sets": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "sum": 60,
+          "method": "prescription",
+          "scheme": "4×15"
+        }
+      ]
+    },
+    "Pompes pseudo-planche::302": {
+      "exerciseId": "302",
+      "name": "Pompes pseudo-planche",
+      "sessionCount": 12,
+      "rows": [
+        {
+          "date": "2026-05-27",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 28,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-10",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-17",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-06-24",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "A_total_only",
+          "sets": null,
+          "sum": null,
+          "method": null,
+          "scheme": null
+        },
+        {
+          "date": "2026-07-16",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "B_manual",
+          "sets": [
+            10,
+            10,
+            10
+          ],
+          "sum": 30,
+          "method": "manual_or_unset",
+          "scheme": "3×10"
+        },
+        {
+          "date": "2026-07-22",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "B_manual",
+          "sets": [
+            10,
+            10,
+            10
+          ],
+          "sum": 30,
+          "method": "manual_or_unset",
+          "scheme": "3×10"
+        },
+        {
+          "date": "2026-08-27",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 30,
+          "level": "C_reconstructed",
+          "sets": [
+            10,
+            10,
+            10
+          ],
+          "sum": 30,
+          "method": "prescription",
+          "scheme": "3×10"
+        },
+        {
+          "date": "2026-09-30",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        },
+        {
+          "date": "2026-10-14",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        },
+        {
+          "date": "2026-11-11",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        },
+        {
+          "date": "2026-11-18",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        },
+        {
+          "date": "2026-12-02",
+          "exerciseId": "302",
+          "name": "Pompes pseudo-planche",
+          "total": 36,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12
+          ],
+          "sum": 36,
+          "method": "prescription",
+          "scheme": "3×12"
+        }
+      ]
+    },
+    "Hyperextension::703294235": {
+      "exerciseId": "703294235",
+      "name": "Hyperextension",
+      "sessionCount": 10,
+      "rows": [
+        {
+          "date": "2026-09-28",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-10-12",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-10-19",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-10-26",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-02",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-09",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-16",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-23",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 24,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "habit",
+          "scheme": "2×12"
+        },
+        {
+          "date": "2026-11-30",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "D_contradiction",
+          "sets": [
+            12,
+            12
+          ],
+          "sum": 24,
+          "method": "habit",
+          "scheme": "2×12"
+        },
+        {
+          "date": "2026-12-07",
+          "exerciseId": "703294235",
+          "name": "Hyperextension",
+          "total": 24,
+          "level": "D_contradiction",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        }
+      ]
+    },
+    "Hyperextension::1979012181": {
+      "exerciseId": "1979012181",
+      "name": "Hyperextension",
+      "sessionCount": 8,
+      "rows": [
+        {
+          "date": "2026-10-02",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-10-16",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-10-30",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-06",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-13",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-20",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-11-27",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        },
+        {
+          "date": "2026-12-04",
+          "exerciseId": "1979012181",
+          "name": "Hyperextension",
+          "total": 48,
+          "level": "C_reconstructed",
+          "sets": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "sum": 48,
+          "method": "prescription",
+          "scheme": "4×12"
+        }
+      ]
+    }
+  },
+  "problemCards": {
+    "facePullFormat": [
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "3m",
+        "kind": "disc_freq_progress_low",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le total change via les deux leviers à la fois: fréquence (9 → 5 séances) et volume par séance (≈43 → ≈60 reps/séance (+38,1 %)). On ne peut pas attribuer la variation à un seul facteur. Le retour s’observe sur plusieurs séances de la période. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé. Cette lecture s’appuie aussi sur 3 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "low · 5 j · net_rise",
+        "exerciseId": "306",
+        "dates": [
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "promoted_over_legacy"
+      },
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "6m",
+        "kind": "disc_freq_progress_low",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Tractions supination (autour de 15 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "low · 14 j · net_rise",
+        "exerciseId": "306",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "promoted_over_legacy"
+      },
+      {
+        "id": "disc_emergence|ex:306|fact:emergence|306|stable_format",
+        "horizon": "1y",
+        "kind": "disc_emergence",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables.",
+        "evidence": "17 séances · hausse nette · 33.3 % · 3×15→3×15 · autres mouvements stables",
+        "exerciseId": "306",
+        "dates": [
+          "2026-05-13",
+          "2026-05-27",
+          "2026-06-03",
+          "2026-06-10",
+          "2026-06-17",
+          "2026-06-24",
+          "2026-07-15",
+          "2026-07-16"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "1y",
+        "kind": "disc_freq_progress_low",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "low · 17 j · net_rise",
+        "exerciseId": "306",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      },
+      {
+        "id": "disc_emergence|ex:306|fact:emergence|306|stable_format",
+        "horizon": "2y",
+        "kind": "disc_emergence",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables.",
+        "evidence": "17 séances · hausse nette · 33.3 % · 3×15→3×15 · autres mouvements stables",
+        "exerciseId": "306",
+        "dates": [
+          "2026-05-13",
+          "2026-05-27",
+          "2026-06-03",
+          "2026-06-10",
+          "2026-06-17",
+          "2026-06-24",
+          "2026-07-15",
+          "2026-07-16"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "2y",
+        "kind": "disc_freq_progress_low",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "low · 17 j · net_rise",
+        "exerciseId": "306",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      },
+      {
+        "id": "disc_emergence|ex:306|fact:emergence|306|stable_format",
+        "horizon": "all",
+        "kind": "disc_emergence",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables.",
+        "evidence": "17 séances · hausse nette · 33.3 % · 3×15→3×15 · autres mouvements stables",
+        "exerciseId": "306",
+        "dates": [
+          "2026-05-13",
+          "2026-05-27",
+          "2026-06-03",
+          "2026-06-10",
+          "2026-06-17",
+          "2026-06-24",
+          "2026-07-15",
+          "2026-07-16"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "all",
+        "kind": "disc_freq_progress_low",
+        "title": "Face pull: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "low · 17 j · net_rise",
+        "exerciseId": "306",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      }
+    ],
+    "elevations": [
+      {
+        "id": "disc_emergence|ex:304|fact:emergence|304|aspect:default",
+        "horizon": "30d",
+        "kind": "disc_emergence",
+        "title": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+        "body": "Élévations latérales: réapparition après 28 jours. La reprise totalise 180 répétitions sur 3 séances, soit 100 % du volume moyen des séances antérieures (≈60 reps/séance). La variation du total vient surtout du nombre de séances (1 → 3), alors que le volume moyen par séance reste proche (≈60 → ≈60 reps/séance sur les fenêtres comparées). Le retour s’observe sur plusieurs séances de la période. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "3 séances · plateau · 0 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+        "horizon": "30d",
+        "kind": "disc_collective_return",
+        "title": "La réinstallation collective se poursuit",
+        "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 2 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Extension triceps debout avec haltère, Kickbacks triceps, Pompes pseudo-planche, Side-Lying Single-Arm Dumbbell Triceps Extension, Développé Arnold, Bent-Arm Lateral Dumbbell Raise, Single-Arm Dumbbell Lying Triceps Extension. Les groupes musculaires documentés pour ces mouvements : épaules, dos, triceps, pectoraux, gainage — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 14 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Extension triceps debout avec haltère…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+        "evidence": "Élévations latérales@2026-11-11 · Face pull@2026-11-11 · Extension triceps debout avec haltère@2026-11-11 · Kickbacks triceps@2026-11-11 · Pompes pseudo-planche@2026-11-11 · Side-Lying Single-Arm Dumbbell Triceps Extension@2026-11-11 · Développé Arnold@2026-11-11 · Bent-Arm Lateral Dumbbell Raise@2026-11-11",
+        "exerciseId": null,
+        "dates": [
+          "2026-11-11"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "demoted_memory_familiarity"
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "30d",
+        "kind": "disc_exercise_progress",
+        "title": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+        "body": "Sur la période, tu es passé de 1 à 3 séances, pour un volume moyen par séance qui reste proche (≈60 → ≈60 sur les fenêtres comparées). La variation du total vient surtout du nombre de séances (1 → 3), alors que le volume moyen par séance reste proche (≈60 → ≈60 reps/séance sur les fenêtres comparées). Le retour s’observe sur plusieurs séances de la période. Cette lecture s’appuie aussi sur 5 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "arc 8 (fenêtre 3) · hausse nette · 33.3 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      },
+      {
+        "id": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+        "horizon": "30d",
+        "kind": "disc_format_consolidation",
+        "title": "Élévations latérales: un ancien niveau est retrouvé",
+        "body": "Au fil des séances de ces 30 jours, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 3 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: pectoraux / Triceps / Épaules (chevauchement 100 %).",
+        "evidence": "2026-11-18 · 2026-12-02 · 2026-11-11",
+        "exerciseId": "304",
+        "dates": [
+          "2026-11-18",
+          "2026-12-02",
+          "2026-11-11"
+        ],
+        "mechanism": "resumed_former_level",
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+        "horizon": "3m",
+        "kind": "disc_collective_return",
+        "title": "La réinstallation collective se poursuit",
+        "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 2 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Extension triceps debout avec haltère, Kickbacks triceps, Pompes pseudo-planche, Side-Lying Single-Arm Dumbbell Triceps Extension, Développé Arnold, Bent-Arm Lateral Dumbbell Raise, Single-Arm Dumbbell Lying Triceps Extension. Les groupes musculaires documentés pour ces mouvements : épaules, dos, triceps, pectoraux, gainage — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 14 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Extension triceps debout avec haltère…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+        "evidence": "Élévations latérales@2026-11-11 · Face pull@2026-11-11 · Extension triceps debout avec haltère@2026-11-11 · Kickbacks triceps@2026-11-11 · Pompes pseudo-planche@2026-11-11 · Side-Lying Single-Arm Dumbbell Triceps Extension@2026-11-11 · Développé Arnold@2026-11-11 · Bent-Arm Lateral Dumbbell Raise@2026-11-11",
+        "exerciseId": null,
+        "dates": [
+          "2026-11-11"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "demoted_memory_familiarity"
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "3m",
+        "kind": "disc_exercise_progress",
+        "title": "Élévations latérales: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le total change via les deux leviers à la fois: fréquence (9 → 5 séances) et volume par séance (≈43 → ≈60 reps/séance (+38,5 %)). On ne peut pas attribuer la variation à un seul facteur. Le retour s’observe sur plusieurs séances de la période. Cette lecture s’appuie aussi sur 3 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "arc 8 (fenêtre 5) · hausse nette · 33.3 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      },
+      {
+        "id": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+        "horizon": "3m",
+        "kind": "disc_format_consolidation",
+        "title": "Élévations latérales: un ancien niveau est retrouvé",
+        "body": "Sur ce trimestre, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 3 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: pectoraux / Triceps / Épaules (chevauchement 100 %).",
+        "evidence": "2026-11-11 · 2026-11-18 · 2026-12-02",
+        "exerciseId": "304",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": "resumed_former_level",
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+        "horizon": "6m",
+        "kind": "disc_collective_return",
+        "title": "La réinstallation collective se poursuit",
+        "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 2 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Extension triceps debout avec haltère, Kickbacks triceps, Pompes pseudo-planche, Side-Lying Single-Arm Dumbbell Triceps Extension, Développé Arnold, Bent-Arm Lateral Dumbbell Raise, Single-Arm Dumbbell Lying Triceps Extension. Les groupes musculaires documentés pour ces mouvements : épaules, dos, triceps, pectoraux, gainage — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 14 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Extension triceps debout avec haltère…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+        "evidence": "Élévations latérales@2026-11-11 · Face pull@2026-11-11 · Extension triceps debout avec haltère@2026-11-11 · Kickbacks triceps@2026-11-11 · Pompes pseudo-planche@2026-11-11 · Side-Lying Single-Arm Dumbbell Triceps Extension@2026-11-11 · Développé Arnold@2026-11-11 · Bent-Arm Lateral Dumbbell Raise@2026-11-11",
+        "exerciseId": null,
+        "dates": [
+          "2026-11-11"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "demoted_memory_familiarity"
+      },
+      {
+        "id": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+        "horizon": "6m",
+        "kind": "disc_format_consolidation",
+        "title": "Élévations latérales: un ancien niveau est retrouvé",
+        "body": "À travers les phases de ces 6 mois, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 4 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: pectoraux / Triceps / Épaules (chevauchement 100 %).",
+        "evidence": "2026-10-14 · 2026-11-11 · 2026-11-18 · 2026-12-02",
+        "exerciseId": "304",
+        "dates": [
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": "resumed_former_level",
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "6m",
+        "kind": "disc_exercise_progress",
+        "title": "Élévations latérales: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "14 séances · hausse nette · 33.3 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      },
+      {
+        "id": "disc_emergence|ex:304|fact:emergence|304|same_sets_more_reps",
+        "horizon": "1y",
+        "kind": "disc_emergence",
+        "title": "Élévations latérales: un format plus volumineux se maintient",
+        "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le nombre de séries reste proche de 3; les répétitions par série augmentent (environ 5 → 15). Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+        "evidence": "17 séances · hausse nette · 33.3 % · 3×5→3×15",
+        "exerciseId": "304",
+        "dates": [
+          "2026-05-13",
+          "2026-05-27",
+          "2026-06-03",
+          "2026-06-10",
+          "2026-06-17",
+          "2026-06-24",
+          "2026-07-15",
+          "2026-07-16"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+        "horizon": "1y",
+        "kind": "disc_collective_return",
+        "title": "La réinstallation collective se poursuit",
+        "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 2 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Extension triceps debout avec haltère, Kickbacks triceps, Pompes pseudo-planche, Side-Lying Single-Arm Dumbbell Triceps Extension, Développé Arnold, Bent-Arm Lateral Dumbbell Raise, Single-Arm Dumbbell Lying Triceps Extension. Les groupes musculaires documentés pour ces mouvements : épaules, dos, triceps, pectoraux, gainage — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 14 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Extension triceps debout avec haltère…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+        "evidence": "Élévations latérales@2026-11-11 · Face pull@2026-11-11 · Extension triceps debout avec haltère@2026-11-11 · Kickbacks triceps@2026-11-11 · Pompes pseudo-planche@2026-11-11 · Side-Lying Single-Arm Dumbbell Triceps Extension@2026-11-11 · Développé Arnold@2026-11-11 · Bent-Arm Lateral Dumbbell Raise@2026-11-11",
+        "exerciseId": null,
+        "dates": [
+          "2026-11-11"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "demoted_memory_familiarity"
+      },
+      {
+        "id": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+        "horizon": "1y",
+        "kind": "disc_format_consolidation",
+        "title": "Élévations latérales: un ancien niveau est retrouvé",
+        "body": "Dans l’historique documenté de cette année, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 5 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: pectoraux / Triceps / Épaules (chevauchement 100 %).",
+        "evidence": "2026-10-14 · 2026-11-11 · 2026-09-30 · 2026-11-18 · 2026-12-02",
+        "exerciseId": "304",
+        "dates": [
+          "2026-10-14",
+          "2026-11-11",
+          "2026-09-30",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": "resumed_former_level",
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "1y",
+        "kind": "disc_exercise_progress",
+        "title": "Élévations latérales: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "17 séances · hausse nette · 33.3 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "secondary_to_structure"
+      },
+      {
+        "id": "disc_emergence|ex:304|fact:emergence|304|same_sets_more_reps",
+        "horizon": "2y",
+        "kind": "disc_emergence",
+        "title": "Élévations latérales: un format plus volumineux se maintient",
+        "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le nombre de séries reste proche de 3; les répétitions par série augmentent (environ 5 → 15). Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+        "evidence": "17 séances · hausse nette · 33.3 % · 3×5→3×15",
+        "exerciseId": "304",
+        "dates": [
+          "2026-05-13",
+          "2026-05-27",
+          "2026-06-03",
+          "2026-06-10",
+          "2026-06-17",
+          "2026-06-24",
+          "2026-07-15",
+          "2026-07-16"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+        "horizon": "2y",
+        "kind": "disc_collective_return",
+        "title": "La réinstallation collective se poursuit",
+        "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 2 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Extension triceps debout avec haltère, Kickbacks triceps, Pompes pseudo-planche, Side-Lying Single-Arm Dumbbell Triceps Extension, Développé Arnold, Bent-Arm Lateral Dumbbell Raise, Single-Arm Dumbbell Lying Triceps Extension. Les groupes musculaires documentés pour ces mouvements : épaules, dos, triceps, pectoraux, gainage — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 14 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Extension triceps debout avec haltère…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+        "evidence": "Élévations latérales@2026-11-11 · Face pull@2026-11-11 · Extension triceps debout avec haltère@2026-11-11 · Kickbacks triceps@2026-11-11 · Pompes pseudo-planche@2026-11-11 · Side-Lying Single-Arm Dumbbell Triceps Extension@2026-11-11 · Développé Arnold@2026-11-11 · Bent-Arm Lateral Dumbbell Raise@2026-11-11",
+        "exerciseId": null,
+        "dates": [
+          "2026-11-11"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "demoted_memory_familiarity"
+      },
+      {
+        "id": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+        "horizon": "2y",
+        "kind": "disc_format_consolidation",
+        "title": "Élévations latérales: un ancien niveau est retrouvé",
+        "body": "Dans l’historique documenté, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 5 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: pectoraux / Triceps / Épaules (chevauchement 100 %).",
+        "evidence": "2026-10-14 · 2026-11-11 · 2026-09-30 · 2026-11-18 · 2026-12-02",
+        "exerciseId": "304",
+        "dates": [
+          "2026-10-14",
+          "2026-11-11",
+          "2026-09-30",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": "resumed_former_level",
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "2y",
+        "kind": "disc_exercise_progress",
+        "title": "Élévations latérales: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "17 séances · hausse nette · 33.3 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "secondary_to_structure"
+      },
+      {
+        "id": "disc_emergence|ex:304|fact:emergence|304|same_sets_more_reps",
+        "horizon": "all",
+        "kind": "disc_emergence",
+        "title": "Élévations latérales: un format plus volumineux se maintient",
+        "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le nombre de séries reste proche de 3; les répétitions par série augmentent (environ 5 → 15). Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+        "evidence": "17 séances · hausse nette · 33.3 % · 3×5→3×15",
+        "exerciseId": "304",
+        "dates": [
+          "2026-05-13",
+          "2026-05-27",
+          "2026-06-03",
+          "2026-06-10",
+          "2026-06-17",
+          "2026-06-24",
+          "2026-07-15",
+          "2026-07-16"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+        "horizon": "all",
+        "kind": "disc_collective_return",
+        "title": "La réinstallation collective se poursuit",
+        "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 2 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Extension triceps debout avec haltère, Kickbacks triceps, Pompes pseudo-planche, Side-Lying Single-Arm Dumbbell Triceps Extension, Développé Arnold, Bent-Arm Lateral Dumbbell Raise, Single-Arm Dumbbell Lying Triceps Extension. Les groupes musculaires documentés pour ces mouvements : épaules, dos, triceps, pectoraux, gainage — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 14 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Extension triceps debout avec haltère…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+        "evidence": "Élévations latérales@2026-11-11 · Face pull@2026-11-11 · Extension triceps debout avec haltère@2026-11-11 · Kickbacks triceps@2026-11-11 · Pompes pseudo-planche@2026-11-11 · Side-Lying Single-Arm Dumbbell Triceps Extension@2026-11-11 · Développé Arnold@2026-11-11 · Bent-Arm Lateral Dumbbell Raise@2026-11-11",
+        "exerciseId": null,
+        "dates": [
+          "2026-11-11"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "demoted_memory_familiarity"
+      },
+      {
+        "id": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+        "horizon": "all",
+        "kind": "disc_format_consolidation",
+        "title": "Élévations latérales: un ancien niveau est retrouvé",
+        "body": "Dans l’historique documenté, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 5 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: pectoraux / Triceps / Épaules (chevauchement 100 %).",
+        "evidence": "2026-10-14 · 2026-11-11 · 2026-09-30 · 2026-11-18 · 2026-12-02",
+        "exerciseId": "304",
+        "dates": [
+          "2026-10-14",
+          "2026-11-11",
+          "2026-09-30",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": "resumed_former_level",
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "all",
+        "kind": "disc_exercise_progress",
+        "title": "Élévations latérales: volume par séance en hausse",
+        "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "17 séances · hausse nette · 33.3 %",
+        "exerciseId": "304",
+        "dates": [
+          "2026-07-30",
+          "2026-08-20",
+          "2026-08-27",
+          "2026-09-30",
+          "2026-10-14",
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "secondary_to_structure"
+      }
+    ],
+    "hyperextension": [
+      {
+        "id": "disc_emergence|ex:703294235|fact:emergence|703294235|aspect:default",
+        "horizon": "3m",
+        "kind": "disc_emergence",
+        "title": "Hyperextension: moins de répétitions par séance",
+        "body": "Sur 10 séances, le volume moyen de répétitions enregistré pour Hyperextension passe d’environ 48 à 32 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une baisse d’environ 33,3 %. Volume sans tendance early→late claire, avec variabilité entre séances. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille legs. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "10 séances · baisse nette · -33.3 % · localized",
+        "exerciseId": "703294235",
+        "dates": [
+          "2026-09-28",
+          "2026-10-12",
+          "2026-10-19",
+          "2026-10-26",
+          "2026-11-02",
+          "2026-11-09",
+          "2026-11-16",
+          "2026-11-23"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "promoted_over_legacy"
+      },
+      {
+        "id": "disc_emergence|ex:703294235|fact:emergence|703294235|aspect:default",
+        "horizon": "6m",
+        "kind": "disc_emergence",
+        "title": "Hyperextension: moins de répétitions par séance",
+        "body": "Sur 10 séances, le volume moyen de répétitions enregistré pour Hyperextension passe d’environ 48 à 32 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une baisse d’environ 33,3 %. Volume sans tendance early→late claire, avec variabilité entre séances. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille legs. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+        "evidence": "10 séances · baisse nette · -33.3 % · localized",
+        "exerciseId": "703294235",
+        "dates": [
+          "2026-09-28",
+          "2026-10-12",
+          "2026-10-19",
+          "2026-10-26",
+          "2026-11-02",
+          "2026-11-09",
+          "2026-11-16",
+          "2026-11-23"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "promoted_over_legacy"
+      }
+    ],
+    "pseudoPlanche": [
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "7d",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "autonomous"
+      },
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "30d",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche pèsent désormais 108 reps sur 3 séances des 30 derniers jours, soit 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment la tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "3m",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche totalisent 108 reps sur 3 séances des 30 derniers jours (sous-fenêtre de cette période), soit 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de cette période. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "6m",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche totalisent 108 reps sur 3 séances des 30 derniers jours (sous-fenêtre de ces derniers mois), soit 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de ces derniers mois. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "1y",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche totalisent 108 reps sur 3 séances des 30 derniers jours (sous-fenêtre de cette année), soit 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de cette année. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "2y",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche totalisent 108 reps sur 3 séances des 30 derniers jours (sous-fenêtre de ces deux années), soit 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de ces deux années. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      },
+      {
+        "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+        "horizon": "all",
+        "kind": "disc_structural_memory",
+        "title": "Pompes pseudo-planche reviennent après une interruption",
+        "body": "Pompes pseudo-planche totalisent 108 reps sur 3 séances des 30 derniers jours (sous-fenêtre de l’ensemble du suivi), soit 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de l’ensemble du suivi. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+        "evidence": "3 séances · plateau · 0 % · mixed",
+        "exerciseId": "302",
+        "dates": [
+          "2026-11-11",
+          "2026-11-18",
+          "2026-12-02"
+        ],
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "deepening_of_collective"
+      }
+    ],
+    "curlConcentration": [
+      {
+        "id": "parallel_traj|ex:1343403170+ex:2038578021|span:quarter|sess:7|cal:1yr7rcm|2",
+        "horizon": "3m",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl concentration : deux occurrences distinctes à comparer (7 séances chacune)",
+        "body": "Les occurrences de Curl concentration présentent des volumes distincts à comparer. première occurrence : 252 répétitions réalisées sur 7 séances ; seconde occurrence : 216 répétitions réalisées sur 6 séances. Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "evidence": "ex:2038578021 · ex:1343403170",
+        "exerciseId": null,
+        "dates": null,
+        "mechanism": null,
+        "earlyMean": null,
+        "lateMean": null,
+        "disposition": "consolidated"
+      }
+    ]
+  }
+}

@@ -27,14 +27,22 @@ export function makeSeeds(params, count) {
     let y;
     let z;
     if (shape === 'vortex') {
-      const ang = rnd() * Math.PI * 2;
-      // anneau autour du vide — moins de seeds au centre
-      const r = 0.32 + Math.pow(rnd(), 0.7) * 0.55;
-      const h = (rnd() - 0.5) * 1.55 * (params.elongation ?? 1.15);
-      x = Math.cos(ang) * r * (0.9 + rnd() * 0.12);
-      z = Math.sin(ang) * r * (0.82 + rnd() * 0.18);
-      y = h;
-      x += 0.1 * Math.sin(h * 1.8);
+      // 3 faisceaux asymétriques — pas un anneau uniforme
+      const bundle = i % 3;
+      const ang0 = bundle * 2.15 + rnd() * 1.4;
+      const r =
+        bundle === 0
+          ? 0.28 + Math.pow(rnd(), 0.65) * 0.62
+          : bundle === 1
+            ? 0.4 + Math.pow(rnd(), 0.8) * 0.48
+            : 0.22 + Math.pow(rnd(), 0.55) * 0.7;
+      const h = (rnd() - 0.5) * 1.65 * (params.elongation ?? 1.15);
+      const sx = bundle === 1 ? 1.18 : bundle === 2 ? 0.82 : 1.0;
+      const sz = bundle === 1 ? 0.72 : bundle === 2 ? 1.15 : 0.92;
+      x = Math.cos(ang0) * r * sx;
+      z = Math.sin(ang0) * r * sz;
+      y = h + (bundle === 2 ? 0.12 * Math.sin(ang0 * 2) : 0);
+      x += 0.14 * Math.sin(h * 1.6 + bundle) + (params.asymmetry ?? 0.2) * 0.2;
     } else if (shape === 'organisme') {
       const node = i % 4;
       const bases = [

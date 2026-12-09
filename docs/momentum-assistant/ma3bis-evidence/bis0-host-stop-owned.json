@@ -1,0 +1,19 @@
+{
+  "kind": "ma3bis0-host-stop-owned",
+  "generatedAt": "2026-12-09T22:37:24.055438+00:00",
+  "beforeDiagnosis": {
+    "assistantAlive": true,
+    "ollamaAlive": true,
+    "ollamaHttpReady": true,
+    "ollamaOwnershipClass": "tracked_owned",
+    "causeIfOllamaDown": null
+  },
+  "stopOk": true,
+  "ownedOllamaStillAlive": false,
+  "nonOwnedOllamaRemaining": false,
+  "port8791Open": false,
+  "port11434Open": false,
+  "ollamaProcessCount": 0,
+  "ollamaProcesses": [],
+  "ok": true
+}

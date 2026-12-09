@@ -1,0 +1,101 @@
+{
+  "schema": "momentum.dataCoverage.v3",
+  "note": "Quatre statuts distincts : inEngine (conclusions utilisent la source), inSnapshot (présent dans le snapshot), inFingerprint (empreinte), inExporter (passé à l’assemblage). Un fingerprint weightKeys=0 n’infirme pas des cartes de charges si inEngine=true.",
+  "liveFingerprint": {
+    "version": 5,
+    "repKeys": 877,
+    "checkedKeys": 883,
+    "weightKeys": 620,
+    "setLogKeys": 668,
+    "durationKeys": 0,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 414,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37395,
+    "digest": "ecc502e6",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-07_703294235",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "hasSnapshot": true,
+  "hasEightPeriods": true,
+  "periodCount": 8,
+  "sources": {
+    "program": {
+      "inEngine": true,
+      "inSnapshot": false,
+      "inFingerprint": false,
+      "inExporter": true,
+      "legacyBoolean": false
+    },
+    "identities": {
+      "inEngine": true,
+      "inSnapshot": true,
+      "inFingerprint": false,
+      "inExporter": true,
+      "legacyBoolean": true
+    },
+    "loads": {
+      "inEngine": true,
+      "inSnapshot": false,
+      "inFingerprint": true,
+      "inExporter": true,
+      "legacyBoolean": false
+    },
+    "sets": {
+      "inEngine": true,
+      "inSnapshot": true,
+      "inFingerprint": false,
+      "inExporter": true,
+      "legacyBoolean": true
+    },
+    "durations": {
+      "inEngine": true,
+      "inSnapshot": false,
+      "inFingerprint": false,
+      "inExporter": true,
+      "legacyBoolean": false
+    },
+    "garmin": {
+      "inEngine": true,
+      "inSnapshot": false,
+      "inFingerprint": false,
+      "inExporter": true,
+      "legacyBoolean": false
+    },
+    "sleep": {
+      "inEngine": true,
+      "inSnapshot": false,
+      "inFingerprint": false,
+      "inExporter": true,
+      "legacyBoolean": false
+    },
+    "challenges": {
+      "inEngine": true,
+      "inSnapshot": false,
+      "inFingerprint": true,
+      "inExporter": true,
+      "legacyBoolean": false
+    }
+  },
+  "fingerprintMustCover": [
+    "program",
+    "identities",
+    "loads",
+    "sets",
+    "durations",
+    "garmin",
+    "sleep",
+    "challenges"
+  ]
+}

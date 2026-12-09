@@ -1,0 +1,136 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\zinga\\Desktop\\momentum\\playwright.l1f.config.js",
+    "rootDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "diagnostics/l1f-playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/zinga/Desktop/momentum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/l1f-.*\\.spec\\.js/"
+        ],
+        "timeout": 480000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host localhost --port 3016 --strictPort",
+      "port": 3016,
+      "timeout": 120000,
+      "reuseExistingServer": false,
+      "env": {
+        "NODE_ENV": "test",
+        "VITE_AUTH_MODE": "local"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "l1f-calendar-cross-ui.spec.js",
+      "file": "l1f-calendar-cross-ui.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "L1F Calendrier + croisé",
+          "file": "l1f-calendar-cross-ui.spec.js",
+          "line": 464,
+          "column": 6,
+          "specs": [
+            {
+              "title": "A–F calendrier total-only + croisé Today↔Cal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 480000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 285711,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:50:31.934Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\l1f-calendar-cross-ui-L1F--2a694-total-only-croisé-Today↔Cal\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03d2616f1f6d01471da3-4757cc7284d400e1fe22",
+              "file": "l1f-calendar-cross-ui.spec.js",
+              "line": 465,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T03:50:29.407Z",
+    "duration": 289129.671,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

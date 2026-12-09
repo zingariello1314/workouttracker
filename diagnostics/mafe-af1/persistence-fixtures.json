@@ -1,0 +1,92 @@
+{
+  "legacyFeedback": {
+    "date": "2026-01-15",
+    "ressenti": 7,
+    "difficulte": 5,
+    "answers": {
+      "experience": {
+        "state": "answered",
+        "value": 7
+      },
+      "effort": {
+        "state": "answered",
+        "value": 5
+      }
+    }
+  },
+  "partialAf1": {
+    "date": "2026-12-09",
+    "answers": {
+      "experience": {
+        "state": "answered",
+        "value": 4
+      },
+      "execution_quality": {
+        "state": "answered",
+        "value": 9
+      },
+      "effort": {
+        "state": "answered",
+        "value": 9
+      },
+      "energy_before": {
+        "state": "answered",
+        "value": 3
+      },
+      "personal_rating": {
+        "state": "answered",
+        "value": 8
+      },
+      "pain_presence": {
+        "state": "answered",
+        "value": "no"
+      }
+    }
+  },
+  "exerciseAssessment": {
+    "schemaVersion": 1,
+    "items": {
+      "pullups": {
+        "exerciseId": "pullups",
+        "displayNameSnapshot": "Tractions",
+        "dimensions": {
+          "execution_quality": {
+            "state": "answered",
+            "value": 6
+          },
+          "technical_difficulty": {
+            "state": "answered",
+            "value": "amplitude"
+          },
+          "limiter": {
+            "state": "answered",
+            "value": "grip"
+          },
+          "comment": {
+            "state": "answered",
+            "value": "Dernières reps difficiles"
+          }
+        },
+        "provenance": "session_feedback_af1"
+      }
+    }
+  },
+  "negativeAnswer": {
+    "main_regret": {
+      "state": "answered",
+      "value": "none"
+    }
+  },
+  "unknownAnswer": {
+    "fed_enough": {
+      "state": "answered",
+      "value": "unknown"
+    }
+  },
+  "clearedAnswer": {
+    "personal_rating": {
+      "state": "not_answered",
+      "value": null
+    }
+  }
+}

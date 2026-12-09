@@ -1,0 +1,36 @@
+{
+  "schema": "momentum.m3HyperBodyConvergence.v1",
+  "beforePublishedBody": "10 séances sur 70 jours. Volume sans tendance early→late claire, avec variabilité entre séances. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille legs.",
+  "after": {
+    "emergence": {
+      "story": "repeated_recent_exceptions",
+      "titleHint": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "main": "le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.",
+      "continuity": {
+        "kind": "repeated_recent_exceptions",
+        "stance": "probable",
+        "detail": "Plusieurs séances récentes sous le niveau habituel, sans nouveau palier durable démontré"
+      },
+      "renderedTitle": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "renderedBody": "le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Le volume par séance passe d’environ 4 × 12 à environ 3 × 12 (-25 %). Au total, 432 répétitions sur la période, contre aucune sur la période précédente comparable.",
+      "narratedTitle": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "narratedBody": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Tu fais moins de séries (environ 4 → 3), avec des répétitions par série du même ordre.",
+      "dilutedGone": true
+    },
+    "progress": {
+      "story": "repeated_recent_exceptions",
+      "titleHint": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "main": "le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.",
+      "continuity": {
+        "kind": "repeated_recent_exceptions",
+        "stance": "probable",
+        "detail": "Plusieurs séances récentes sous le niveau habituel, sans nouveau palier durable démontré"
+      },
+      "renderedTitle": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "renderedBody": "le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Le nombre de séries baisse (4 → 3), les répétitions par série restent du même ordre (~12). Structures lues sur des journaux reconstruits (prescription/habitude) cohérents avec les totaux — une confiance de reconstruction ne prouve pas la réalisation série par série.",
+      "narratedTitle": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "narratedBody": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Tu fais moins de séries (environ 4 → 3), avec des répétitions par série du même ordre.",
+      "dilutedGone": true
+    }
+  }
+}

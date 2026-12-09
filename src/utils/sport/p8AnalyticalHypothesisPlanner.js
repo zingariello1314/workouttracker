@@ -659,6 +659,7 @@ export function composeCandidateQuestions({
   const hasFormat =
     [...kinds].some((k) => /format|consolidation|resistance|series/i.test(k)) ||
     Boolean(opts.formatShiftFacts);
+  const hasResistance = Boolean(opts.resistanceFacts?.rises?.length);
 
   if (gates.organizationShiftCandidate) {
     candidates.push({
@@ -698,6 +699,16 @@ export function composeCandidateQuestions({
     });
   }
 
+  // Résistance ↑ à format (séries×reps) constant — indépendant du volume total.
+  if (hasResistance) {
+    candidates.push({
+      family: 'resistance_same_format',
+      priority: 8,
+      formulate: () => formulateResistanceSameFormatQuestion(opts.resistanceFacts || {}),
+      factsBuilder: () => opts.resistanceFacts || {}
+    });
+  }
+
   if (hasReturn || opts.resumeFacts) {
     candidates.push({
       family: 'interruption_resume',
@@ -732,7 +743,9 @@ export function composeCandidateQuestions({
     });
   }
 
-  return candidates.sort((a, b) => b.priority - a.priority).slice(0, MAX_QUESTIONS_PER_PASS);
+  // Ne pas trancher ici : le budget et resourceSkipped sont gérés dans runAhpDiscoveryPass.
+  // Un slice silencieux excluait resistance/format sans trace (Livraison 1B).
+  return candidates.sort((a, b) => b.priority - a.priority);
 }
 
 export function formulateFormatRedistributionQuestion(facts = {}) {
@@ -1125,6 +1138,9 @@ function verifyByFamily(family, formulated, facts) {
   if (family === 'format_redistribution') {
     return verifyFormatRedistributionHypothesis({ question: formulated.question, facts });
   }
+  if (family === 'resistance_same_format') {
+    return verifyResistanceSameFormatHypothesis({ question: formulated.question, facts });
+  }
   if (family === 'interruption_resume') {
     return verifyInterruptionResumeHypothesis({ question: formulated.question, facts });
   }
@@ -1132,6 +1148,146 @@ function verifyByFamily(family, formulated, facts) {
     return verifyVolumeRiseMechanisms({ question: formulated.question, facts });
   }
   return verifyOrganizationShiftHypothesis({ question: formulated.question, facts });
+}
+
+export function formulateResistanceSameFormatQuestion(facts = {}) {
+  const rises = Array.isArray(facts.rises) ? facts.rises : [];
+  if (!rises.length) {
+    return {
+      schema: AHP_SCHEMA,
+      pathId: 'ahp-v1-resistance-same-format',
+      status: 'no_candidate',
+      question: null,
+      reason: 'aucune_progression_resistance_comparable',
+      publishable: false
+    };
+  }
+  const lead = rises[0];
+  return {
+    schema: AHP_SCHEMA,
+    pathId: 'ahp-v1-resistance-same-format',
+    status: 'candidate',
+    question: {
+      id: 'ahp-v1-resistance-same-format:q1',
+      text:
+        `La charge enregistrée de ${lead.name || 'cet exercice'} augmente-t-elle ` +
+        `alors que le format séries×répétitions reste comparable ?`,
+      requiredFacts: ['resistance_rise', 'same_format', 'trusted_sets'],
+      comparisonMethod: 'resistance_at_constant_format'
+    },
+    publishable: false
+  };
+}
+
+export function verifyResistanceSameFormatHypothesis({ question, facts = {} } = {}) {
+  if (!question) {
+    return {
+      decision: 'rejected',
+      reason: 'no_question',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.NOT_RUN,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE
+    };
+  }
+  const rises = Array.isArray(facts.rises) ? facts.rises : [];
+  if (!rises.length || facts.coverageOk !== true) {
+    return {
+      decision: 'rejected',
+      reason: 'faits_insuffisants',
+      publishable: false,
+      discovery: null,
+      analyticalVerdict: AHP_ANALYTICAL.UNTESTABLE,
+      editorialDecision: AHP_EDITORIAL.NOT_ADMISSIBLE,
+      question,
+      limits: ['resistance_ou_couverture']
+    };
+  }
+  if (facts.redundantWithExistingDetector === true) {
+    return {
+      decision: 'rejected',
+      reason: 'redondant_detecteur_existant',
+      publishable: false,
+      discovery: { kind: 'ahp_resistance_same_format', verified: true, metrics: facts },
+      analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+      editorialDecision: AHP_EDITORIAL.EQUIVALENT_EXISTING,
+      question
+    };
+  }
+  const lead = rises[0];
+  const loadUnit = lead.unit || 'kg';
+  const repsPerSet =
+    lead.repsPerSet != null
+      ? Math.round(lead.repsPerSet)
+      : lead.setCount
+        ? Math.round(Number(lead.reps) / Number(lead.setCount))
+        : null;
+  const formatLabel =
+    lead.setCount != null && repsPerSet != null ? `${lead.setCount}×${repsPerSet}` : null;
+  // Ne pas spread `lead` brut : `reps`/`setCount`/`delta` sans unité biaisent AnalyticalClaim
+  // (delta kg → unit reps, progressionDimension → set_count).
+  const resistanceMetrics = {
+    exerciseId: lead.exerciseId,
+    name: lead.name,
+    exerciseName: lead.name,
+    loadKg: lead.toValue,
+    weightKg: lead.toValue,
+    loadBefore: lead.fromValue,
+    loadAfter: lead.toValue,
+    fromValue: lead.fromValue,
+    toValue: lead.toValue,
+    delta: lead.delta,
+    deltaUnit: loadUnit,
+    unit: loadUnit,
+    mode: lead.mode || null,
+    progressionDimension: 'load',
+    formatSetCount: lead.setCount,
+    formatTotalReps: lead.reps,
+    repsPerSet,
+    formatLabel,
+    fromDate: lead.fromDate,
+    toDate: lead.toDate,
+    dates: [lead.fromDate, lead.toDate].filter(Boolean),
+    sourceDates: [lead.fromDate, lead.toDate].filter(Boolean),
+    rises: rises.slice(0, 5),
+    sportKnowledgeRefs: facts.sportKnowledgeRefs || [
+      { id: 'sk.load_increase_comparable_format', version: '1' }
+    ],
+    observedValues: [
+      { id: 'loadBefore', value: lead.fromValue, unit: loadUnit },
+      { id: 'loadAfter', value: lead.toValue, unit: loadUnit },
+      { id: 'delta', value: lead.delta, unit: loadUnit },
+      ...(lead.setCount != null
+        ? [{ id: 'formatSetCount', value: lead.setCount, unit: 'sets' }]
+        : []),
+      ...(lead.reps != null
+        ? [{ id: 'formatTotalReps', value: lead.reps, unit: 'reps' }]
+        : [])
+    ]
+  };
+  return {
+    decision: 'accepted',
+    reason: 'relation_verifiee_sur_faits',
+    publishable: true,
+    analyticalVerdict: AHP_ANALYTICAL.SUPPORTED,
+    editorialDecision: AHP_EDITORIAL.NEW_ADMISSIBLE,
+    discovery: {
+      kind: 'ahp_resistance_same_format',
+      pathId: 'ahp-v1-resistance-same-format',
+      title: `${lead.name || 'Exercice'} : charge en hausse à format comparable`,
+      summary:
+        `Sur un format documenté comparable (${formatLabel || 'séries×reps'}), ` +
+        `la charge passe de ${lead.fromValue} à ${lead.toValue} ${loadUnit} ` +
+        `(${lead.fromDate} → ${lead.toDate}). Le total de répétitions peut rester stable : ` +
+        `l’information porte sur la résistance, pas sur une stagnation du volume. ` +
+        `Ce n’est pas une preuve d’augmentation de force maximale ni d’hypertrophie.`,
+      metrics: resistanceMetrics,
+      verified: true,
+      source: 'AnalyticalHypothesisPlanner'
+    },
+    limits: ['pas_de_force_max_ni_hypertrophie_inferées'],
+    question
+  };
 }
 
 function cardFromAcceptedDiscovery(accepted, voiceNature = 'trend') {
@@ -1158,6 +1314,8 @@ function cardFromAcceptedDiscovery(accepted, voiceNature = 'trend') {
       `Le format de travail évolue (≈${Math.round(m.meanRepsA)} → ≈${Math.round(m.meanRepsB)} reps moyennes)` +
       (m.totalStable ? ' alors que le volume total reste proche.' : '.') +
       ' Ce n’est pas présenté comme une adaptation physiologique.';
+  } else if (kind === 'ahp_resistance_same_format') {
+    body = d.summary;
   } else if (kind === 'ahp_resume_volume_not_format' || kind === 'ahp_resume_full_return') {
     body = d.summary;
   } else if (kind === 'ahp_volume_rise_mechanism') {
@@ -1209,6 +1367,7 @@ export function runAhpDiscoveryPass({
   concurrentInterpretations = false,
   voiceNature = 'trend',
   formatShiftFacts = null,
+  resistanceFacts = null,
   resumeFacts = null,
   resumeObserved = false,
   maxQuestions = MAX_QUESTIONS_PER_PASS
@@ -1264,6 +1423,7 @@ export function runAhpDiscoveryPass({
     opts: {
       programChanged,
       formatShiftFacts,
+      resistanceFacts,
       resumeFacts,
       resumeObserved
     }

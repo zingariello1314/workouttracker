@@ -6,6 +6,11 @@ import {
   MI_UI_PREFS_EVENT,
 } from './preferences/miUiPreferences';
 import { useNavigationCache } from '../../hooks/useNavigationCache';
+import {
+  AssistantRuntimeProvider,
+  useOptionalAssistantRuntime,
+} from './runtime/AssistantRuntimeContext';
+import PairPanel from './components/PairPanel';
 import '@fontsource/syne/400.css';
 import '@fontsource/syne/600.css';
 import '@fontsource/syne/700.css';
@@ -34,15 +39,12 @@ function SpaceFallback() {
   );
 }
 
-/**
- * Shell graphique Momentum Intelligence (post-TRINITY).
- * Sous-navigation native dans l’espace contenu — pas de second shell applicatif.
- */
-export default function IntelligenceShell({
+function IntelligenceShellInner({
   userId = null,
   onReplayIntro,
   onOpenSyncLab,
 }) {
+  const runtime = useOptionalAssistantRuntime();
   const [activeSpace, setActiveSpace] = useNavigationCache(
     'intelligence.activeSpace',
     'accueil',
@@ -111,6 +113,7 @@ export default function IntelligenceShell({
   const openDashboard = useCallback(() => goSpace('dashboard'), [goSpace]);
 
   const space = SPACE_IDS.has(activeSpace) ? activeSpace : 'accueil';
+  const assistantStatus = runtime?.availability?.status || 'pending';
 
   return (
     <div className="mi-shell" data-mi-space={space}>
@@ -137,7 +140,10 @@ export default function IntelligenceShell({
             onOpenDashboard={openDashboard}
             onOpenLab={() => goSpace('lab')}
             onOpenMemory={() => goSpace('memory')}
-            assistantStatus="pending"
+            assistantStatus={assistantStatus}
+            assistantLabel={runtime?.availability?.label}
+            onOpenPairing={() => runtime?.setPairOpen(true)}
+            onStartAssistant={() => runtime?.startService()}
           />
         )}
         {space === 'dashboard' && (
@@ -148,6 +154,7 @@ export default function IntelligenceShell({
               openWorkspace('');
             }}
             onOpenActivity={() => goSpace('activity')}
+            assistantAvailability={runtime?.availability}
           />
         )}
         {space === 'workspace' && (
@@ -174,6 +181,20 @@ export default function IntelligenceShell({
           />
         )}
       </Suspense>
+
+      <PairPanel open={!!runtime?.pairOpen} onClose={() => runtime?.setPairOpen(false)} />
     </div>
+  );
+}
+
+/**
+ * Shell graphique Momentum Intelligence (post-TRINITY).
+ * Sous-navigation native dans l’espace contenu — pas de second shell applicatif.
+ */
+export default function IntelligenceShell(props) {
+  return (
+    <AssistantRuntimeProvider>
+      <IntelligenceShellInner {...props} />
+    </AssistantRuntimeProvider>
   );
 }

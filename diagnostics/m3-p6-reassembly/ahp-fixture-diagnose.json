@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "ran": true,
+    "strengthDays": 5,
+    "resistanceRiseCount": 2,
+    "formatFactsSource": null
+  },
+  "resistanceFacts": {
+    "rises": [
+      {
+        "exerciseId": "204",
+        "name": "Curl marteau",
+        "fromDate": "2026-07-23",
+        "toDate": "2026-07-28",
+        "fromValue": 7,
+        "toValue": 8,
+        "unit": "kg",
+        "mode": "total",
+        "delta": 1,
+        "setCount": 3,
+        "reps": 36
+      },
+      {
+        "exerciseId": "204",
+        "name": "Curl marteau",
+        "fromDate": "2026-08-18",
+        "toDate": "2026-09-08",
+        "fromValue": 8,
+        "toValue": 9,
+        "unit": "kg",
+        "mode": "total",
+        "delta": 1,
+        "setCount": 3,
+        "reps": 36
+      }
+    ],
+    "coverageOk": true,
+    "modalityCompatible": true,
+    "count": 2,
+    "sportKnowledgeRefs": [
+      {
+        "id": "sk.load_increase_comparable_format",
+        "version": "1"
+      }
+    ]
+  },
+  "question": {
+    "schema": "momentum.analyticalHypothesisPlanner.v1",
+    "pathId": "ahp-v1-resistance-same-format",
+    "status": "candidate",
+    "question": {
+      "id": "ahp-v1-resistance-same-format:q1",
+      "text": "La charge enregistrée de Curl marteau augmente-t-elle alors que le format séries×répétitions reste comparable ?",
+      "requiredFacts": [
+        "resistance_rise",
+        "same_format",
+        "trusted_sets"
+      ],
+      "comparisonMethod": "resistance_at_constant_format"
+    },
+    "publishable": false
+  },
+  "verified": {
+    "decision": "accepted",
+    "reason": "relation_verifiee_sur_faits",
+    "analyticalVerdict": "supported",
+    "editorialDecision": "new_admissible",
+    "publishable": true,
+    "discoveryKind": "ahp_resistance_same_format",
+    "title": "Curl marteau : charge en hausse à format comparable",
+    "progressionDimension": "load",
+    "loadBefore": 7,
+    "loadAfter": 8
+  }
+}

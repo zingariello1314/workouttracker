@@ -236,7 +236,16 @@ class AssistantService:
         try:
             self.ai_config = ensure_ai_config(self.home)
             provider = build_provider(self.ai_config)
-            self.engine = ConversationEngine(provider, self.ai_config)
+            works_store = None
+            try:
+                from .persistence.works_store import WorksStore, default_db_path
+
+                works_store = WorksStore(default_db_path(self.home))
+                self.journal.info(f"ma3bis works db={works_store.db_path}")
+            except Exception as works_exc:  # noqa: BLE001
+                self.journal.info(f"ma3bis works store indisponible: {works_exc}")
+                works_store = None
+            self.engine = ConversationEngine(provider, self.ai_config, works_store=works_store)
             self.journal.info(
                 f"ma2 provider={provider.name()} model={self.ai_config.model} "
                 f"(pas de preload au démarrage)"

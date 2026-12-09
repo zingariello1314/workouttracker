@@ -212,7 +212,11 @@ export function buildAnalyticalAudit({
   const assembledAt = new Date().toISOString();
   const edition = analysisEditionKey();
   const fingerprint = snapshot
-    ? snapshotFingerprint(snapshot, { activeProgram: activeProgram || null })
+    ? snapshotFingerprint(snapshot, {
+        activeProgram: activeProgram || snapshot?.activeProgram || null,
+        garminData: snapshot?.garminData || null,
+        nameMap: snapshot?.nameMap || snapshot?.exerciseNameMap || null
+      })
     : null;
 
   const cardRegistry = {};

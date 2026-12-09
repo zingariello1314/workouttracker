@@ -27,10 +27,168 @@ function displayMove(key) {
   return key.replace(/^id:/, '#');
 }
 
-function certaintyPhrase(certainty) {
-  if (certainty === 'high') return 'fortement apparentées';
-  if (certainty === 'medium') return 'apparentées';
-  return 'possiblement liées';
+function certaintyPhrase(certainty, { gender = 'f' } = {}) {
+  if (certainty === 'high') {
+    return gender === 'm' ? 'fortement apparentés' : 'fortement apparentées';
+  }
+  if (certainty === 'medium') {
+    return gender === 'm' ? 'apparentés' : 'apparentées';
+  }
+  return gender === 'm' ? 'possiblement liés' : 'possiblement liées';
+}
+
+function ymdFr(ymd) {
+  const [y, m, d] = String(ymd || '').split('-').map(Number);
+  if (!y || !m || !d) return String(ymd || '');
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function pickComparableRecordedDays(assessments = []) {
+  const usable = (assessments || [])
+    .filter(
+      (a) =>
+        a &&
+        !a.abstained &&
+        String(a.planProvenance || '').includes('historical') &&
+        a.date &&
+        Array.isArray(a.matches) &&
+        a.matches.length >= 2
+    )
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  if (usable.length < 2) return null;
+  for (let i = usable.length - 1; i >= 1; i -= 1) {
+    const right = usable[i];
+    for (let j = i - 1; j >= 0; j -= 1) {
+      const left = usable[j];
+      const idsA = new Set((left.matches || []).map((m) => String(m.planItemId || '')));
+      const idsB = new Set((right.matches || []).map((m) => String(m.planItemId || '')));
+      const shared = [...idsA].filter((id) => idsB.has(id) && id);
+      if (shared.length >= 2) return { left, right, shared };
+    }
+  }
+  return null;
+}
+
+function buildRecordedDaysComparisonCard(assessments = []) {
+  const pair = pickComparableRecordedDays(assessments);
+  if (!pair) return null;
+  const { left, right, shared } = pair;
+  const leftById = new Map((left.matches || []).map((m) => [String(m.planItemId || ''), m]));
+  const rightById = new Map((right.matches || []).map((m) => [String(m.planItemId || ''), m]));
+  const diffs = [];
+  let samePerformed = 0;
+  let changedPerformed = 0;
+  let onlyLeftPerformed = 0;
+  let onlyRightPerformed = 0;
+
+  shared.forEach((id) => {
+    const a = leftById.get(id);
+    const b = rightById.get(id);
+    const aDone = Number(a?.performedReps) || 0;
+    const bDone = Number(b?.performedReps) || 0;
+    if (aDone > 0 && bDone > 0) {
+      const sameReps = aDone === bDone;
+      const sameSets =
+        a?.performedSets != null && b?.performedSets != null
+          ? Number(a.performedSets) === Number(b.performedSets)
+          : null;
+      if (sameReps && (sameSets == null || sameSets)) {
+        samePerformed += 1;
+      } else {
+        changedPerformed += 1;
+        diffs.push({
+          id,
+          name: a?.name || b?.name || `mouvement #${id}`,
+          aDone,
+          bDone,
+          aSets: a?.performedSets,
+          bSets: b?.performedSets,
+          aWeight: a?.weightKg,
+          bWeight: b?.weightKg
+        });
+      }
+      return;
+    }
+    if (aDone > 0 && bDone <= 0) onlyLeftPerformed += 1;
+    else if (bDone > 0 && aDone <= 0) onlyRightPerformed += 1;
+  });
+
+  const leftAdded = (left.added || []).length;
+  const rightAdded = (right.added || []).length;
+  const completionLeft =
+    Number.isFinite(Number(left.completionRatio)) ? Math.round(Number(left.completionRatio) * 100) : null;
+  const completionRight =
+    Number.isFinite(Number(right.completionRatio)) ? Math.round(Number(right.completionRatio) * 100) : null;
+
+  const topDiffs = diffs.slice(0, 3).map((d) => {
+    const setsBit =
+      d.aSets != null && d.bSets != null ? ` (${d.aSets} séries → ${d.bSets} séries)` : '';
+    const weightBit =
+      d.aWeight != null && d.bWeight != null && d.aWeight !== d.bWeight
+        ? `, charge ${d.aWeight} kg → ${d.bWeight} kg`
+        : '';
+    return `${d.name} : ${d.aDone} → ${d.bDone} répétitions${setsBit}${weightBit}`;
+  });
+
+  const body = [
+    `Les journées du ${ymdFr(left.date)} et du ${ymdFr(right.date)} partagent ${shared.length} exercices planifiés comparables.`,
+    changedPerformed > 0
+      ? `${changedPerformed} exercice${changedPerformed > 1 ? 's' : ''} commun${
+          changedPerformed > 1 ? 's' : ''
+        } changent de réalisation (${topDiffs.join(' ; ')}).`
+      : `Les exercices communs réalisés gardent globalement le même format sur ces deux journées.`,
+    samePerformed > 0
+      ? `${samePerformed} exercice${samePerformed > 1 ? 's restent' : ' reste'} stable${
+          samePerformed > 1 ? 's' : ''
+        } à l’exécution.`
+      : null,
+    onlyLeftPerformed + onlyRightPerformed > 0
+      ? `Différences de présence à l’exécution : ${onlyLeftPerformed} seulement le ${ymdFr(
+          left.date
+        )}, ${onlyRightPerformed} seulement le ${ymdFr(right.date)}.`
+      : null,
+    completionLeft != null && completionRight != null
+      ? `Taux de réalisation planifiée : ${completionLeft} % puis ${completionRight} % (même méthode plannedVsPerformed).`
+      : null,
+    leftAdded + rightAdded > 0
+      ? `Travail hors prescription : ${leftAdded} ajout${leftAdded > 1 ? 's' : ''} le ${ymdFr(
+          left.date
+        )}, ${rightAdded} le ${ymdFr(right.date)}.`
+      : null
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return {
+    kind: 'disc_session_day_realized_comparison',
+    nature: 'trajectory',
+    family: 'program_structure',
+    title: `Deux journées proches gardent un socle commun mais pas le même format réalisé`,
+    body,
+    evidence: `${left.date} ↔ ${right.date} · ${shared.length} exercices communs`,
+    weights: { importance: 0.9, reliability: 0.9, novelty: 0.82, fit: 0.95 },
+    metrics: {
+      producer: 'structuralProgramDiscoveries',
+      source: 'plannedVsPerformedAssessment',
+      leftDate: left.date,
+      rightDate: right.date,
+      sharedExerciseCount: shared.length,
+      changedExerciseCount: changedPerformed,
+      stableExerciseCount: samePerformed,
+      onlyLeftPerformed,
+      onlyRightPerformed,
+      completionLeft,
+      completionRight,
+      observedValues: [
+        { id: 'sharedExercises', value: shared.length, unit: 'count' },
+        { id: 'changedExercises', value: changedPerformed, unit: 'count' },
+        { id: 'completionLeft', value: completionLeft, unit: 'percent' },
+        { id: 'completionRight', value: completionRight, unit: 'percent' }
+      ],
+      conclusionKey: `realized_day_compare|${left.date}|${right.date}`
+    }
+  };
 }
 
 /**
@@ -43,30 +201,38 @@ export function reasonAboutSessionFamily(composition, rel, { voiceKey = 'week' }
   const sharedCount = sharedMoves?.length || 0;
   const parts = [];
 
+  // Les intitulés de créneaux sont des repères secondaires — la thèse porte sur la structure.
   parts.push(
-    `Les créneaux « ${left.name} » et « ${right.name} » sont ${certaintyPhrase(rel.certainty)} : elles partagent ${sharedCount} mouvement${sharedCount > 1 ? 's' : ''} documenté${sharedCount > 1 ? 's' : ''} sur un socle commun.`
+    `Deux modèles de séance du programme sont ${certaintyPhrase(rel.certainty, { gender: 'm' })} : ils partagent ${sharedCount} mouvement${sharedCount > 1 ? 's' : ''} documenté${sharedCount > 1 ? 's' : ''} (identifiants / libellés d’exercices), indépendamment des noms libres « ${left.name} » et « ${right.name} ».`
   );
 
   if (complementarity === 'socle_commun_avec_variantes') {
     const leftOnly = onlyLeft.slice(0, 3).map(displayMove);
     const rightOnly = onlyRight.slice(0, 3).map(displayMove);
-    parts.push(
-      [
-        leftOnly.length
-          ? `« ${left.name} » ajoute ${leftOnly.join(', ')}${onlyLeft.length > 3 ? '…' : ''}`
-          : null,
-        rightOnly.length
-          ? `« ${right.name} » ajoute ${rightOnly.join(', ')}${onlyRight.length > 3 ? '…' : ''}`
-          : null
-      ]
-        .filter(Boolean)
-        .join(' ; ') + '.'
-    );
+    const identicalMoves = sharedCount > 0 && onlyLeft.length === 0 && onlyRight.length === 0;
+    if (identicalMoves) {
+      parts.push(
+        `Les listes d’exercices sont identiques : la différence porte sur le format prescrit (séries, répétitions ou résistance), pas sur l’ajout ou la suppression d’un mouvement.`
+      );
+    } else {
+      parts.push(
+        [
+          leftOnly.length
+            ? `Le modèle « ${left.name} » comporte en plus ${leftOnly.join(', ')}${onlyLeft.length > 3 ? '…' : ''}`
+            : null,
+          rightOnly.length
+            ? `le modèle « ${right.name} » comporte en plus ${rightOnly.join(', ')}${onlyRight.length > 3 ? '…' : ''}`
+            : null
+        ]
+          .filter(Boolean)
+          .join(' ; ') + '.'
+      );
+    }
   }
 
   if (left.plannedReps > 0 || right.plannedReps > 0) {
     parts.push(
-      `Le volume prescrit diffère : ${left.plannedReps} répétitions prévues sur « ${left.name} » contre ${right.plannedReps} sur « ${right.name} » (${left.plannedSets || '?'} vs ${right.plannedSets || '?'} séries).`
+      `Le volume prescrit diffère : ${left.plannedReps} répétitions prévues sur le premier modèle contre ${right.plannedReps} sur le second (${left.plannedSets || '?'} vs ${right.plannedSets || '?'} séries). Ce sont des prescriptions, pas des réalisations.`
     );
   }
 
@@ -75,13 +241,13 @@ export function reasonAboutSessionFamily(composition, rel, { voiceKey = 'week' }
       if (r.leftReps > 0 && r.rightReps > 0 && r.leftReps !== r.rightReps) {
         return `${r.move} (${r.leftSeries || r.leftReps + ' reps'} → ${r.rightSeries || r.rightReps + ' reps'})`;
       }
-      if (r.leftReps > 0 && !r.rightReps) return `${r.move} présent seulement sur « ${left.name} »`;
-      if (r.rightReps > 0 && !r.leftReps) return `${r.move} présent seulement sur « ${right.name} »`;
+      if (r.leftReps > 0 && !r.rightReps) return `${r.move} présent seulement sur le premier modèle`;
+      if (r.rightReps > 0 && !r.leftReps) return `${r.move} présent seulement sur le second modèle`;
       return null;
     }).filter(Boolean);
     if (examples.length) {
       parts.push(
-        `Sur le socle commun, la prescription n'est pas identique : ${examples.join(' ; ')}. Les deux séances conservent une structure apparentée tout en redistribuant le travail prévu.`
+        `Sur le socle commun, la prescription n'est pas identique : ${examples.join(' ; ')}. Les deux modèles conservent une structure apparentée tout en redistribuant le travail prévu.`
       );
     }
   }
@@ -91,21 +257,23 @@ export function reasonAboutSessionFamily(composition, rel, { voiceKey = 'week' }
     if (sum > 0) {
       const shareLeft = Math.round((sharedVolume.left / sum) * 1000) / 10;
       parts.push(
-        `Sur les mouvements communs seuls, le volume prescrit se répartit environ ${shareLeft} % / ${Math.round((1000 - shareLeft * 10) / 10)} % entre les deux créneaux.`
+        `Sur les mouvements communs seuls, le volume prescrit se répartit environ ${shareLeft} % / ${Math.round((1000 - shareLeft * 10) / 10)} % entre les deux modèles.`
       );
     }
   }
 
   parts.push(
     voiceKey === 'today' || voiceKey === 'week'
-      ? `Cette lecture décrit la structure programmée actuelle, pas encore sa réalisation sur la période.`
+      ? `Cette lecture décrit la structure programmée actuelle, pas encore sa réalisation sur la période. Les noms de créneaux restent des repères secondaires.`
       : `Sans versions historiques documentées, on ne peut pas affirmer que cette organisation était déjà celle des phases antérieures.`
   );
 
   const title =
     complementarity === 'presque_identiques'
-      ? `Deux séances du programme sont quasi interchangeables`
-      : `Deux séances apparentées redistribuent un socle commun`;
+      ? `Deux modèles de séance du programme sont quasi interchangeables`
+      : onlyLeft.length === 0 && onlyRight.length === 0
+        ? `Deux modèles de séance partagent les mêmes exercices avec des formats différents`
+        : `Deux modèles de séance apparentés redistribuent un socle commun`;
 
   return {
     title,
@@ -304,6 +472,8 @@ export function composeStructuralProgramDiscoveries({
 
   // Adhérence multidimensionnelle
   const callable = (assessments || []).filter((a) => a && !a.abstained);
+  const realizedComparison = buildRecordedDaysComparisonCard(assessments);
+  if (realizedComparison) out.push(realizedComparison);
   const latest = callable[callable.length - 1] || null;
   if (latest) {
     const vector = adherenceVectorFromAssessment(latest);

@@ -1,0 +1,64 @@
+{
+  "kind": "mi-art-v31-complement",
+  "generatedAt": "2026-12-08T22:45:00Z",
+  "artisticClosure": false,
+  "maPhaseOpened": false,
+  "versions": {
+    "three": "0.181.2",
+    "reactThreeFiber": "8.18.0",
+    "drei": "9.122.0"
+  },
+  "observed": {
+    "accueilIgnoresLabIsolation": true,
+    "playwrightBoardsPassed": true,
+    "unitTestsPassed": 7,
+    "benchFile": "MI-ART-v31-bench.json",
+    "boardsManifest": "boards-manifest.json",
+    "alphaMapChannel": "green",
+    "materialChangeSkipsPathIntegration": true
+  },
+  "inferredFromArchitecture_notE2E": [
+    "Streaming Assistant fragments do not call buildFluxGeometry",
+    "trinityHidden removes visual only; workspace conversation UI remains"
+  ],
+  "notMeasured": [
+    "GPU/VRAM counters",
+    "PerformanceObserver long tasks in prolonged UI session",
+    "Per-effect A/B captures (attenuation vs mask vs blending vs opacity alone)",
+    "DPR 2 multi-device boards"
+  ],
+  "filesChangedThisComplement": [
+    "src/modules/intelligence/visuals/TrinityVisual.jsx",
+    "src/modules/intelligence/spaces/LabSpace.jsx",
+    "src/modules/intelligence/visuals/points/softPointMaterial.js",
+    "src/modules/intelligence/visuals/flux/buildGeometry.js",
+    "src/modules/intelligence/visuals/flux/FluxMesh.jsx",
+    "src/modules/intelligence/__tests__/fluxGeometry.test.js",
+    "src/modules/intelligence/__tests__/miUiPreferences.test.js",
+    "tests/e2e/mi-art-v31-boards.spec.js",
+    "scripts/mi-art-v31-bench.mjs",
+    "docs/mi-art-v31/*"
+  ],
+  "transferToMa3c0": {
+    "title": "Flux geometry sync rebuilds on main thread",
+    "evidence": {
+      "coldBalancedMs": 64.2,
+      "coldHighMs": 133.8,
+      "slider20TicksTotalMs": 991.3,
+      "sliderAvgMs": 49.6
+    },
+    "recommendedOrder": [
+      "eliminate unnecessary rebuilds",
+      "reuse caches",
+      "batch slider changes",
+      "eco preview while dragging",
+      "final rebuild on pointerup",
+      "Web Worker only if still necessary"
+    ]
+  },
+  "residualArtisticDecisionsForUser": [
+    "Validate boards 01–11 visually",
+    "Choose default renderMode lines vs hybrid",
+    "Approve silhouette / material direction before any closure"
+  ]
+}

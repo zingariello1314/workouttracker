@@ -178,6 +178,7 @@ function rhythmIdea(dossier) {
   const up = pct > 0;
   const label = dossier.windowLabel || 'Cette fenêtre';
   const refLabel = cmp.label || 'la référence interne';
+  const refMid = String(refLabel).replace(/^Les\b/, 'les').replace(/^Le\b/, 'le');
   // Post-P6 — titre naturel : périodes, métrique normalisée, effectifs, prudence.
   const thinSample = Number(o.strengthDays) > 0 && Number(o.strengthDays) <= 2;
   const caution = thinSample
@@ -188,9 +189,9 @@ function rhythmIdea(dossier) {
     analysisType: 'anomaly',
     direction: up ? 'haut' : 'bas',
     title: up
-      ? `${label} : plus de répétitions par journée entraînée que sur ${refLabel}`
-      : `${label} : moins de répétitions par journée entraînée que sur ${refLabel}`,
-    body: `Sur ${label.toLowerCase()}, chaque journée de renforcement totalise environ ${fmtInt(o.repsPerSession)} répétitions (${fmtInt(o.strengthDays)} journée${Number(o.strengthDays) > 1 ? 's' : ''}), contre environ ${fmtInt(cmp.repsPerSession)} sur ${refLabel} (${fmtInt(cmp.strengthDays)} journées). C’est une comparaison de volume moyen par journée active — pas un total brut de périodes de longueurs différentes, ni une preuve que tu t’entraînes moins souvent.${caution}`,
+      ? `${label} : plus de répétitions par journée entraînée que sur ${refMid}`
+      : `${label} : moins de répétitions par journée entraînée que sur ${refMid}`,
+    body: `Sur ${label.toLowerCase()}, chaque journée de renforcement totalise environ ${fmtInt(o.repsPerSession)} répétitions (${fmtInt(o.strengthDays)} journée${Number(o.strengthDays) > 1 ? 's' : ''}), contre environ ${fmtInt(cmp.repsPerSession)} sur ${refMid} (${fmtInt(cmp.strengthDays)} journées). C’est une comparaison de volume moyen par journée active — pas un total brut de périodes de longueurs différentes, ni une preuve que tu t’entraînes moins souvent.${caution}`,
     factId: `rate|${dossier.voice || ''}|${cmp.label}`,
     metrics: {
       repsPerSessionNow: o.repsPerSession,
@@ -242,11 +243,12 @@ function repertoireIdea(dossier) {
   // Sans vrai libellé : ne pas publier « Exercice 1596… » (rejeté + illisible)
   if (label === 'un mouvement') return null;
   // Absence d’enregistrement ≠ exercice abandonné / performance à zéro démontrée.
+  // Périmètre : aucun enregistrement comparable de ce geste (nom) — pas une absence « globale » floue.
   return {
     role: 'evolution',
     analysisType: 'evolution',
     title: `${label} : aucune répétition enregistrée sur cette fenêtre`,
-    body: `Tu avais enregistré ${fmtInt(exit.reps)} répétitions de ${label} sur la période précédente. Aucune répétition de cet exercice n’est enregistrée sur la fenêtre actuelle. ${
+    body: `Tu avais enregistré ${fmtInt(exit.reps)} répétitions de ${label} sur la période précédente. Aucune répétition de ce geste (même libellé) n’est enregistrée sur la fenêtre actuelle — cela concerne la pratique documentée du mouvement, pas un emplacement de programme isolé. ${
       dossier.voice === 'week'
         ? `Sur une fenêtre courte, cela ne suffit pas à conclure que le mouvement a quitté ta pratique — les prochaines séances le diront.`
         : `Il faudra davantage d’observations pour savoir si ce mouvement a réellement quitté ta pratique, ou s’il s’agit seulement d’une période sans enregistrement de ce geste.`
@@ -257,6 +259,8 @@ function repertoireIdea(dossier) {
       repsThen: exit.reps,
       repsNow: 0,
       name: label,
+      exerciseId: exit.id || null,
+      assertionScope: 'movement_same_name',
       absenceKind: 'no_recorded_reps',
       notConfirmedAbandonment: true,
       observedValues: [
@@ -322,11 +326,12 @@ function compositionIdea(dossier) {
     second?.label && hasNum(second.reps)
       ? ` Derrière, ${second.label} pèsent ${fmtInt(second.reps)} répétitions.`
       : '';
+  const leadLabel = String(lead.label || '').trim();
   return {
     role: 'fact',
     analysisType: 'anomaly',
-    title: `${capFirst(lead.label)} portent une part nette de ${String(label).toLowerCase()}`,
-    body: `${fmtInt(lead.reps)} des ${fmtInt(total)} répétitions concernent ${lead.label}, soit ${fmtPct(share)}.${secondBit} Ce chiffre décrit où va le volume de ${String(label).toLowerCase()}.`,
+    title: `Les ${leadLabel} portent une part nette de ${String(label).toLowerCase()}`,
+    body: `${fmtInt(lead.reps)} des ${fmtInt(total)} répétitions concernent ${leadLabel}, soit ${fmtPct(share)}.${secondBit} Ce chiffre décrit où va le volume de ${String(label).toLowerCase()}.`,
     factId: `composition|${String(lead.label).toLowerCase()}|${dossier.voice || ''}`,
     metrics: {
       leadLabel: lead.label,

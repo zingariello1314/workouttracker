@@ -461,8 +461,10 @@ const resolveExerciseWeightPerArm = (currentData, keys, readKey) => {
 const CalendarHeatmap = ({
   workoutHistory = [],
   garminData = null,
-  /** false tant que les données Garmin ne sont pas chargées (évite le flash de couleurs). */
+  /** true une fois le chargement Garmin terminé (ready|empty|error) — pas « grille autorisée ». */
   garminDataLoaded = true,
+  /** pending|ready|empty|error — bandeau soft uniquement si pending (ou error). */
+  garminStatus = null,
   initialViewMode = 'year', // 'month', 'year', 'streaks'
   compact = false,
   /** Réduit typo / grilles / légende pour calendrier dans la sidebar (avec compact) */
@@ -2877,7 +2879,7 @@ const CalendarHeatmap = ({
 
   const [yearPack, setYearPack] = useState(() => {
     if (isSidebarEmbed || viewMode !== 'year') return EMPTY_YEAR_PACK;
-    if (variant === 'sport' && !garminDataLoaded) return EMPTY_YEAR_PACK;
+    // M3 : ne plus attendre Garmin pour peupler l’année — sinon grille vide post-reload.
     return (
       readYearPackSessionCache(
         yearPackCacheProbe({
@@ -2901,9 +2903,6 @@ const CalendarHeatmap = ({
       return undefined;
     }
     if (!paintReady) {
-      return undefined;
-    }
-    if (variant === 'sport' && !garminDataLoaded) {
       return undefined;
     }
 
@@ -3312,7 +3311,14 @@ const CalendarHeatmap = ({
   
   const weekDays = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
-  const sportGarminPending = variant === 'sport' && !garminDataLoaded;
+  // Grille toujours interactive. Bandeau soft = enrichissement Garmin encore pending
+  // (ou erreur). garminDataLoaded settled ≠ autorisation de grille.
+  const resolvedGarminStatus =
+    garminStatus || (garminDataLoaded ? 'ready' : 'pending');
+  const sportGarminPending =
+    variant === 'sport' && resolvedGarminStatus === 'pending';
+  const sportGarminError = variant === 'sport' && resolvedGarminStatus === 'error';
+  const showGarminSoftBanner = sportGarminPending || sportGarminError;
 
   return (
     <div className={isSidebarEmbed ? 'space-y-2 min-w-0' : 'space-y-6'}>
@@ -3324,6 +3330,9 @@ const CalendarHeatmap = ({
               {(isQuestsOrBooks ? ['month', 'year'] : ['month', 'year', 'streaks']).map((mode) => (
                 <button
                   key={mode}
+                  type="button"
+                  data-testid={`calendar-view-${mode}`}
+                  aria-pressed={viewMode === mode}
                   onClick={() => setViewMode(mode)}
                   className={`px-4 py-2 rounded-lg transition-all border ${
                     viewMode === mode
@@ -3599,16 +3608,29 @@ const CalendarHeatmap = ({
 
       {/* Vue mensuelle détaillée */}
       {(viewMode === 'month' || compact) && (
-        <div className={heatmapModuleShell(variant, isSidebarEmbed, 'month')}>
-          {sportGarminPending ? (
-            <div
-              className={`flex items-center justify-center rounded-lg border border-blue-500/40 bg-black/80 text-sky-400 ${
-                isSidebarEmbed ? 'h-40 text-xs' : 'h-56 text-sm'
-              }`}
+        <div
+          className={heatmapModuleShell(variant, isSidebarEmbed, 'month')}
+          data-testid="calendar-month-grid"
+          data-garmin-pending={sportGarminPending ? 'true' : 'false'}
+          data-garmin-status={variant === 'sport' ? resolvedGarminStatus : undefined}
+        >
+          {showGarminSoftBanner ? (
+            <p
+              className={`mb-2 text-center text-sky-400/90 ${isSidebarEmbed ? 'text-[10px]' : 'text-xs'}`}
+              data-testid="calendar-garmin-pending"
+              data-garmin-status={resolvedGarminStatus}
             >
-              {t('calendar.heatmap.loadingGarmin', 'Chargement des données du calendrier…')}
-            </div>
-          ) : (
+              {sportGarminError
+                ? t(
+                    'calendar.heatmap.garminUnavailable',
+                    'Données Garmin indisponibles — la grille reste utilisable.'
+                  )
+                : t(
+                    'calendar.heatmap.loadingGarminSoft',
+                    'Enrichissement Garmin en cours — la grille reste utilisable.'
+                  )}
+            </p>
+          ) : null}
           <>
           {/* En-têtes des jours */}
           <div className={`grid grid-cols-7 ${isSidebarEmbed ? 'gap-0.5 mb-1' : 'gap-2 mb-4'}`}>
@@ -3689,6 +3711,8 @@ const CalendarHeatmap = ({
               return (
               <div
                 key={index}
+                data-testid={day.isCurrentMonth ? `calendar-day-${dayDateStr}` : undefined}
+                data-date={day.isCurrentMonth ? dayDateStr : undefined}
                 onClick={() => {
                   if (!day.isCurrentMonth) return;
                   const dateStr = getDateStr(day.date);
@@ -3825,16 +3849,36 @@ const CalendarHeatmap = ({
             );
           })()}
           </>
-          )}
         </div>
       )}
 
       {/* Vue annuelle complète */}
       {!compact && viewMode === 'year' && (
-        <div className="space-y-6">
-          {sportGarminPending || yearMonths.length < 12 ? (
-            <div className="flex h-56 items-center justify-center rounded-xl border border-blue-500/40 bg-black/80 text-sm text-sky-400">
-              {t('calendar.heatmap.loadingGarmin', 'Chargement des données du calendrier…')}
+        <div
+          className="space-y-6"
+          data-testid="calendar-year-grid"
+          data-garmin-status={variant === 'sport' ? resolvedGarminStatus : undefined}
+        >
+          {showGarminSoftBanner ? (
+            <p
+              className="text-center text-xs text-sky-400/90"
+              data-testid="calendar-garmin-pending"
+              data-garmin-status={resolvedGarminStatus}
+            >
+              {sportGarminError
+                ? t(
+                    'calendar.heatmap.garminUnavailable',
+                    'Données Garmin indisponibles — la grille reste utilisable.'
+                  )
+                : t(
+                    'calendar.heatmap.loadingGarminSoft',
+                    'Enrichissement Garmin en cours — la grille reste utilisable.'
+                  )}
+            </p>
+          ) : null}
+          {yearMonths.length === 0 ? (
+            <div className="flex h-40 items-center justify-center rounded-xl border border-blue-500/40 bg-black/80 text-sm text-sky-400">
+              {t('calendar.heatmap.preparingYear', 'Préparation de la vue année…')}
             </div>
           ) : (
           <>
@@ -4134,6 +4178,9 @@ const CalendarHeatmap = ({
                         return (
                         <div
                           key={dayIndex}
+                          data-testid={day.isCurrentMonth ? `calendar-day-${yDateStr}` : undefined}
+                          data-date={day.isCurrentMonth ? yDateStr : undefined}
+                          data-calendar-view="year"
                           className={`
                             aspect-square rounded-sm transition-all text-xs relative overflow-hidden
                             ${yCell.className}

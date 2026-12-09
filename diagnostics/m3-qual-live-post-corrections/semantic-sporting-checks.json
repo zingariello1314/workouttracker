@@ -1,0 +1,2813 @@
+{
+  "schema": "momentum.semanticSportingChecks.v1",
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "skip": 759,
+    "cards": 759,
+    "rows": 759
+  },
+  "fails": [],
+  "rows": [
+    {
+      "cardId": "disc_pending_session|period:global|ep:na|aspect:default|t:la séance d'aujourd'hui n'est pas encore commenc|e:dernière séance 8 décembre 2026 ",
+      "period": "today",
+      "title": "La séance d'aujourd'hui n'est pas encore commencée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_concentration_now|dates:8 décembre 2026|fact:last-session|8 décembre 2026|aspect:default",
+      "period": "today",
+      "title": "La dernière séance pèse encore sur les 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "today",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_volume|period:global|ep:na|aspect:default|t:dans ton historique, les séances après ≥ 7 h 30 |e:≥ 7 h 30 295 · < 7 h 30 210 · n=",
+      "period": "today",
+      "title": "Dans ton historique, les séances après ≥ 7 h 30 se séparent déjà des autres",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_families_overview|3",
+      "period": "today",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_pending_context|pop:[object Object]|ep:na|aspect:default",
+      "period": "today",
+      "title": "En attendant la séance, ta semaine récente a déjà une forme",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+      "period": "today",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_ledger_limits|period:global|win:2026-12-09:2026-12-09|aspect:default",
+      "period": "today",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_revision_journal_limit|period:global|ep:na|aspect:default|t:historique de révisions de programme indisponibl|e:journal_absent",
+      "period": "today",
+      "title": "Historique de révisions de programme indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+      "period": "today",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+      "period": "today",
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+      "period": "today",
+      "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_zones|period:global|ep:na|aspect:default|t:cette séance s'inscrit dans trois zones de somme|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+      "period": "today",
+      "title": "Cette séance s'inscrit dans trois zones de sommeil déjà visibles",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_quarter|period:global|ep:na|aspect:default|t:les journées à fort volume suivent plus souvent |e:11/12 journées ≥ 300 reps après ",
+      "period": "today",
+      "title": "Les journées à fort volume suivent plus souvent de longues nuits",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_concentration_now|dates:8 décembre 2026|fact:peak|8 décembre 2026|7d|aspect:default",
+      "period": "7d",
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_volume_shape|dates:2026-12-04,2026-12-06,2026-12-07|dates:2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+      "period": "7d",
+      "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_week|period:global|ep:na|aspect:default|t:ta semaine concentre le volume derrière un petit|e:70,9 % du volume · 50,0 % des nu",
+      "period": "7d",
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_composition_now|period:global|fact:composition|biceps|7d|aspect:default",
+      "period": "7d",
+      "title": "Les biceps portent une part nette de ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_composed_relative_concentration|pop:nested_window_same_exercises|ep:na|aspect:default",
+      "period": "7d",
+      "title": "Concentration relative au-delà du volume général",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "7d",
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_rhythm_trajectory|period:activity|fact:rate|7d|Les 30 jours d'avant|aspect:default",
+      "period": "7d",
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_families_overview|3",
+      "period": "7d",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_exposure_shift|grp:triceps|win:2026-12-03:2026-12-09|aspect:default",
+      "period": "7d",
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_family|sessionFamily:1|lundi|vendredi",
+      "period": "7d",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "p7|disc_p7_practice_projection|proj.practice_continuity",
+      "period": "7d",
+      "title": "Scénario: continuité de pratique si le rythme tient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "7d",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "collective_return|return_episode|2026-10-30|p:4baf2bd8|n:9|confirmation",
+      "period": "7d",
+      "title": "La reprise collective se poursuit cette semaine",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "p7|disc_p7_recovery_context|x",
+      "period": "7d",
+      "title": "Exposition musculaire: rythme en évolution",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+      "period": "7d",
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_stimulus_mix|period:activity|ep:na|aspect:default",
+      "period": "7d",
+      "title": "La structure du travail de ces 7 jours se lit dans les parts classifiables",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_steps_level|period:global|ep:na|aspect:default|t:les pas de ces 7 jours sont au-dessus de ton niv|e:8 496 vs 5 757 pas",
+      "period": "7d",
+      "title": "Les pas de ces 7 jours sont au-dessus de ton niveau des 30 jours d'avant",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_streak|period:global|fact:rhythm|streak|3|aspect:default",
+      "period": "7d",
+      "title": "3 jours de renforcement consécutifs",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_calendar_rhythm|dates:2026-12-04,2026-12-06,2026-12-07|dates:2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+      "period": "7d",
+      "title": "Un bloc dépasse le niveau de séance de ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_base|period:global|ep:na|aspect:default|t:le socle hebdomadaire n’est pas le même que ce q|e:Pompes endurance (complémentaire",
+      "period": "7d",
+      "title": "Le socle hebdomadaire n’est pas le même que ce qui structure une séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_repertoire_journey|ex:106|fact:exit|relevés de genoux à la barre|7d|aspect:default",
+      "period": "7d",
+      "title": "Relevés de genoux à la barre: aucune répétition enregistrée sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nmercre",
+      "period": "7d",
+      "title": "La baisse de volume se lit dans la composition des familles de séances",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de ces 7 jours se lit dans les rati|e:poussée/tirage 39,0 % / 50,6 % ·",
+      "period": "7d",
+      "title": "La structure de ces 7 jours se lit dans les ratios, pas seulement dans le total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_anchor|period:global|ep:na|aspect:default|t:ces 7 jours deviennent un nouveau point d'ancrag|e:838 / 6 360 · 13,2 %",
+      "period": "7d",
+      "title": "Ces 7 jours deviennent un nouveau point d'ancrage dans ton historique",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_repertoire|period:global|ep:na|aspect:default|t:tes mouvements de référence commencent à dispose|e:Tractions australiennes — prise ",
+      "period": "7d",
+      "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:501|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "7d",
+      "title": "Tractions pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:502|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "7d",
+      "title": "Tractions australiennes — prise pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_movement_structure|period:global|win:2026-12-03:2026-12-09|aspect:default",
+      "period": "7d",
+      "title": "Volume mono: dominante tirage",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces 7 jours s'inscrivent dans une pratique déjà |e:20/30 j. · 4/7 j.",
+      "period": "7d",
+      "title": "Ces 7 jours s'inscrivent dans une pratique déjà documentée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+      "period": "7d",
+      "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_vs_habit|ex:703294235|dates:2026-09-28,2026-10-12,2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-23,2026-11-30,2026-12-07|aspect:default",
+      "period": "7d",
+      "title": "Hyperextension: ces 7 jours sont en retrait de ton niveau habituel",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_work_comparison|dates:2026-12-04,2026-12-06|dates:2026-12-04,2026-12-06|aspect:default",
+      "period": "7d",
+      "title": "Deux séances de la fenêtre n’ont pas la même nature de travail",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_family_fade|name:tractions australiennes — prise large pronation|dates:2026-10-12,2026-10-19,2026-10-26,2026-11-02|stable_format",
+      "period": "7d",
+      "title": "Tractions australiennes — prise large pronation s'efface de ta tirage",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_kcal_profile|period:global|ep:na|aspect:default|t:les kcal actives journalières ne mesurent pas la|e:4 128 kcal · 6 min chronométrées",
+      "period": "7d",
+      "title": "Les kcal actives journalières ne mesurent pas la séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_share_shift|grp:biceps|ep:na|aspect:default",
+      "period": "7d",
+      "title": "La part attribuée aux biceps a augmenté plus vite que le volume global",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_reorient|period:global|ep:na|aspect:default|t:la part attribuée aux biceps de ces 7 jours ress|e:biceps 263 sur la période, 1 044",
+      "period": "7d",
+      "title": "La part attribuée aux biceps de ces 7 jours ressort face aux 30 derniers jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "unusual_session_decomposition|period:global|d:2026-12-08|aspect:default",
+      "period": "7d",
+      "title": "La séance du 8 décembre 2026 s’écarte du profil habituel de la fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_now|period:global|ep:na|aspect:default|t:les biceps portent 31,4 % du volume de ces 7 jou|e:4 groupes · 802 reps attribuées ",
+      "period": "7d",
+      "title": "Les biceps portent 31,4 % du volume de ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_push_pull|period:activity|ep:na|aspect:default",
+      "period": "7d",
+      "title": "La poussée domine nettement le tirage de ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_no_running|period:global|ep:na|aspect:default|t:aucune course n’est enregistrée ces 7 jours|e:0 km course enregistrée",
+      "period": "7d",
+      "title": "Aucune course n’est enregistrée ces 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:503|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "7d",
+      "title": "Dips: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:202|gap:2026-12-08|null|stabilized_after_drop",
+      "period": "7d",
+      "title": "Pompes déclinées: un niveau plus bas se stabilise",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+      "period": "7d",
+      "title": "Le répertoire tient le même niveau",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:204|ret:2026-01-13>2026-06-02|resumed_former_level",
+      "period": "7d",
+      "title": "Curl marteau (dernière apparition le 8 décembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 4 jour",
+      "period": "7d",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_ledger_limits|period:global|win:2026-12-03:2026-12-09|aspect:default",
+      "period": "7d",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_revision_journal_limit|period:global|ep:na|aspect:default|t:historique de révisions de programme indisponibl|e:journal_absent",
+      "period": "7d",
+      "title": "Historique de révisions de programme indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_night|period:global|ep:na|aspect:default|t:une nuit plus longue que ton niveau récent|e:2026-12-08 · 9 h 01 vs 7 h 48 · ",
+      "period": "7d",
+      "title": "Une nuit plus longue que ton niveau récent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_volume_abstain|period:global|ep:na|aspect:default|t:sommeil et volume : données historiques insuffis|e:nHigh=10 · nLow=4 · sample=recen",
+      "period": "7d",
+      "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+      "period": "7d",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+      "period": "7d",
+      "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_zones|period:global|ep:na|aspect:default|t:cette semaine sépare trois zones de sommeil|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+      "period": "7d",
+      "title": "Cette semaine sépare trois zones de sommeil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_quarter|period:global|ep:na|aspect:default|t:les journées à fort volume suivent plus souvent |e:11/12 journées ≥ 300 reps après ",
+      "period": "7d",
+      "title": "Les journées à fort volume suivent plus souvent de longues nuits",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_rhythm_obs|period:global|ep:na|aspect:default|t:observation : le 3 décembre 2026, coucher à 6 h |e:1 nuit",
+      "period": "7d",
+      "title": "Observation: le 3 décembre 2026, coucher à 6 h 38, lever à 13 h 12, soit environ 6 h 34",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:466084426|gap:2026-12-08|null|historical_maintenance",
+      "period": "7d",
+      "title": "Développé couché incliné aux haltères (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:2038578021|gap:2026-12-08|null|historical_maintenance",
+      "period": "7d",
+      "title": "Curl concentration (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:981046524|gap:2026-12-04|null|historical_maintenance",
+      "period": "7d",
+      "title": "Tractions supination (dernière apparition le 4 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1979012181|gap:2026-12-04|null|historical_maintenance",
+      "period": "7d",
+      "title": "Hyperextension: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1488780401|gap:2026-12-06|null|historical_maintenance",
+      "period": "7d",
+      "title": "Développé couché incliné aux haltères (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1974855961|gap:2026-12-06|null|historical_maintenance",
+      "period": "7d",
+      "title": "Pompes inclinées: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:405829990|gap:2026-12-06|null|historical_maintenance",
+      "period": "7d",
+      "title": "Curl assis dos calé: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:298605878|gap:2026-12-06|null|historical_maintenance",
+      "period": "7d",
+      "title": "Curl Zottman: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1393146215|gap:2026-12-06|null|historical_maintenance",
+      "period": "7d",
+      "title": "Curl marteau (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1343403170|gap:2026-12-06|null|historical_maintenance",
+      "period": "7d",
+      "title": "Curl concentration (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return|448199957|2026-12-01",
+      "period": "30d",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_family|sessionFamily:1|lundi|vendredi",
+      "period": "30d",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "30d",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_exposure_shift|grp:quads|win:2026-11-10:2026-12-09|aspect:default",
+      "period": "30d",
+      "title": "Quadriceps: moins de jours d’exposition qu’en période précédente",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:le volume se lit dans la composition des famille|e:Principales contributions\nlundi,",
+      "period": "30d",
+      "title": "Le volume se lit dans la composition des familles de séances",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_gtg_unplanned_role|period:global|gapBucket:tiny|aspect:default",
+      "period": "30d",
+      "title": "Les passages hors planning de la fenêtre d’avant ne se sont pas prolongés",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_rhythm_trajectory|period:activity|fact:rate|30d|Les 30 jours d'avant|aspect:default",
+      "period": "30d",
+      "title": "Ces 30 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure du mois se lit dans les ratios, pas|e:poussée/tirage 55,4 % / 30,4 % ·",
+      "period": "30d",
+      "title": "La structure du mois se lit dans les ratios, pas seulement dans le total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_regime|name:ton régime d'entraînement s'est installé à 4,5 séances / semaine|gap:2026-12-09|null|aspect:default",
+      "period": "30d",
+      "title": "Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_repertoire_journey|ex:1647297599|fact:exit|squat haltères|30d|aspect:default",
+      "period": "30d",
+      "title": "Squat haltères: aucune répétition enregistrée sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:105|dates:2026-11-16,2026-11-30|stable_format",
+      "period": "30d",
+      "title": "Pompes inclinées: le total baisse surtout parce que tu t’entraînes moins souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1735485569|fact:emergence|1735485569|stable_format",
+      "period": "30d",
+      "title": "Bent-Arm Lateral Dumbbell Raise: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:306|fact:emergence|306|stable_format",
+      "period": "30d",
+      "title": "Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1599606959|fact:emergence|1599606959|stable_format",
+      "period": "30d",
+      "title": "Développé Arnold: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:304|fact:emergence|304|stable_format",
+      "period": "30d",
+      "title": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:302|fact:emergence|302|stable_format",
+      "period": "30d",
+      "title": "Pompes pseudo-planche: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:308|fact:emergence|308|stable_format",
+      "period": "30d",
+      "title": "Kickbacks triceps: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:307|fact:emergence|307|stable_format",
+      "period": "30d",
+      "title": "Extension triceps debout avec haltère: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:369862756|fact:emergence|369862756|stable_format",
+      "period": "30d",
+      "title": "Single-Arm Dumbbell Lying Triceps Extension: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+      "period": "30d",
+      "title": "La réinstallation collective se poursuit",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-11-30|null|aspect:default",
+      "period": "30d",
+      "title": "Reprise et niveau habituel le même jour",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "near_equal|2026-12-01,2026-11-11,2026-11-18",
+      "period": "30d",
+      "title": "Des journées à volume proche racontent des séances différentes",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_best_month|dates:2026-11-10,2026-11-11,2026-11-13|dates:2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30|aspect:default",
+      "period": "30d",
+      "title": "novembre 2026 (portion dans la fenêtre) concentre la part la plus productive de la période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_family_fade|name:tractions australiennes — prise large pronation|dates:2026-10-12,2026-10-19,2026-10-26,2026-11-02|stable_format",
+      "period": "30d",
+      "title": "Tractions australiennes — prise large pronation s'efface de ta tirage",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return_durable|101|2026-12-07",
+      "period": "30d",
+      "title": "La reprise de tractions pronation est devenue durable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:503|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "30d",
+      "title": "Dips: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_composition_now|period:global|fact:composition|pectoraux|30d|aspect:default",
+      "period": "30d",
+      "title": "Les pectoraux portent une part nette de ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_pushPull_journey|period:activity|fact:pushPull|30d|push|aspect:default",
+      "period": "30d",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+      "period": "30d",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return|102|2026-11-30",
+      "period": "30d",
+      "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "p7|disc_p7_practice_projection|proj.practice_continuity",
+      "period": "30d",
+      "title": "Scénario: continuité de pratique si le rythme tient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "p7|disc_p7_recovery_context|x",
+      "period": "30d",
+      "title": "Exposition musculaire: rythme en évolution",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_volume_shape|dates:2026-11-10,2026-11-11,2026-11-13|dates:2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+      "period": "30d",
+      "title": "Le volume de ces 30 jours reste proche de la période précédente",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_share_shift|grp:quads|ep:na|aspect:default",
+      "period": "30d",
+      "title": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+      "period": "30d",
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_stimulus_mix|period:activity|ep:na|aspect:default",
+      "period": "30d",
+      "title": "La structure du travail du mois se lit dans les parts classifiables",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_month|period:global|ep:na|aspect:default|t:sur le mois, le volume se sépare nettement selon|e:6 360 reps · ≥ 7 h 30 301 · < 7 ",
+      "period": "30d",
+      "title": "Sur le mois, le volume se sépare nettement selon le sommeil précédent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:448199957|fact:emergence|448199957|stable_format",
+      "period": "30d",
+      "title": "Mollets debout revient après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_calendar_rhythm|dates:2026-11-10,2026-11-11,2026-11-13|dates:2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+      "period": "30d",
+      "title": "Ces 30 jours mêlent un bloc chargé et un creux",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_progress_low|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+      "period": "30d",
+      "title": "Pompes pseudo-planche: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_progress_low|ex:306|dates:2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "period": "30d",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_now|period:global|ep:na|aspect:default|t:les pectoraux portent 18,5 % du volume de ces 30|e:4 groupes · 6 017 reps attribuée",
+      "period": "30d",
+      "title": "Les pectoraux portent 18,5 % du volume de ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_push_pull|period:activity|ep:na|aspect:default",
+      "period": "30d",
+      "title": "La poussée domine nettement le tirage du mois",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_steps_level|period:global|ep:na|aspect:default|t:les pas de ces 30 jours sont en dessous de ton n|e:6 318 vs 7 491 pas",
+      "period": "30d",
+      "title": "Les pas de ces 30 jours sont en dessous de ton niveau des 30 jours d'avant",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_steps_split|period:global|ep:na|aspect:default|t:les jours sans séance portent moins de pas que l|e:entraîné 6 876 · sans séance 1 7",
+      "period": "30d",
+      "title": "Les jours sans séance portent moins de pas que les jours entraînés",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, m",
+      "period": "30d",
+      "title": "Fréquence et charge ne coïncident pas",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "period": "30d",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+      "period": "30d",
+      "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_kcal_profile|period:global|ep:na|aspect:default|t:les kcal actives journalières ne mesurent pas la|e:13 938 kcal · 48 min chronométré",
+      "period": "30d",
+      "title": "Les kcal actives journalières ne mesurent pas la séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_weekday|period:global|fact:rhythm|weekday|2|aspect:default",
+      "period": "30d",
+      "title": "Le mardi concentre plus souvent les séances de renforcement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+      "period": "30d",
+      "title": "Le répertoire tient le même niveau",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+      "period": "30d",
+      "title": "Jours habituellement actifs",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_vs_habit|ex:703294235|dates:2026-09-28,2026-10-12,2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-23,2026-11-30,2026-12-07|aspect:default",
+      "period": "30d",
+      "title": "Hyperextension: ces 30 jours sont en retrait de ton niveau habituel",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_families_overview|3",
+      "period": "30d",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_ledger_limits|period:global|win:2026-11-10:2026-12-09|aspect:default",
+      "period": "30d",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_work_comparison|dates:2026-11-10,2026-11-11|dates:2026-11-10,2026-11-11|aspect:default",
+      "period": "30d",
+      "title": "Deux séances de la fenêtre n’ont pas la même nature de travail",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:304|dates:2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "period": "30d",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "unusual_session_decomposition|period:global|d:2026-12-01|aspect:default",
+      "period": "30d",
+      "title": "La séance du 1 décembre 2026 s’écarte du profil habituel de la fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_no_running|period:global|ep:na|aspect:default|t:aucune course n’est enregistrée ce mois|e:0 km course enregistrée",
+      "period": "30d",
+      "title": "Aucune course n’est enregistrée ce mois",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "30d",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "30d",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:501|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "30d",
+      "title": "Tractions pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:502|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "30d",
+      "title": "Tractions australiennes — prise pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:503|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "30d",
+      "title": "Dips (dernière apparition le 4 décembre 2026): un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 20 jou",
+      "period": "30d",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_revision_journal_limit|period:global|ep:na|aspect:default|t:historique de révisions de programme indisponibl|e:journal_absent",
+      "period": "30d",
+      "title": "Historique de révisions de programme indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1250363242|fact:emergence|1250363242|stable_format",
+      "period": "30d",
+      "title": "Side-Lying Single-Arm Dumbbell Triceps Extension: le total monte surtout parce que tu t’entraînes plus souvent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:302|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Pompes pseudo-planche: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Élévations latérales: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:306|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Face pull: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:307|ret:2026-10-14>2026-11-11|partial_resume",
+      "period": "30d",
+      "title": "Extension triceps debout avec haltère: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:308|ret:2026-10-14>2026-11-11|partial_resume",
+      "period": "30d",
+      "title": "Kickbacks triceps: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1599606959|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Développé Arnold: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1735485569|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Bent-Arm Lateral Dumbbell Raise: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:369862756|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Single-Arm Dumbbell Lying Triceps Extension: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1250363242|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "30d",
+      "title": "Side-Lying Single-Arm Dumbbell Triceps Extension: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:204|ret:2026-01-13>2026-06-02|resumed_former_level",
+      "period": "30d",
+      "title": "Curl marteau (dernière apparition le 8 décembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:102|ret:2026-11-02>2026-11-30|resumed_former_level",
+      "period": "30d",
+      "title": "Tractions australiennes — prise large pronation: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:103|gap:2026-11-30|null|higher_level_consolidation",
+      "period": "30d",
+      "title": "Dips (dernière apparition le 30 novembre 2026): un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:105|ret:2026-09-07>2026-10-19|resumed_former_level",
+      "period": "30d",
+      "title": "Pompes inclinées (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:106|ret:2026-01-19>2026-05-25|resumed_former_level",
+      "period": "30d",
+      "title": "Relevés de genoux à la barre (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:505|ret:2026-08-28>2026-10-16|resumed_former_level",
+      "period": "30d",
+      "title": "Relevés de genoux à la barre (dernière apparition le 27 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:506|ret:2026-07-31>2026-10-16|resumed_former_level",
+      "period": "30d",
+      "title": "Relevés de genoux aux parallèles (dernière apparition le 27 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:107|ret:2026-01-19>2026-05-25|resumed_former_level",
+      "period": "30d",
+      "title": "Relevés de genoux aux parallèles (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:202|gap:2026-12-08|null|stabilized_after_drop",
+      "period": "30d",
+      "title": "Pompes déclinées: un niveau plus bas se stabilise",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+      "period": "30d",
+      "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_zones|period:global|ep:na|aspect:default|t:le sommeil se sépare en trois zones de volume|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+      "period": "30d",
+      "title": "Le sommeil se sépare en trois zones de volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_quarter|period:global|ep:na|aspect:default|t:les journées à fort volume suivent plus souvent |e:11/12 journées ≥ 300 reps après ",
+      "period": "30d",
+      "title": "Les journées à fort volume suivent plus souvent de longues nuits",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_rhythm_habit|period:global|ep:na|aspect:default|t:rythme habituel récent : coucher autour de 6 h 2|e:16 nuits · 25 j",
+      "period": "30d",
+      "title": "Rythme habituel récent: coucher autour de 6 h 20, lever autour de 14 h 36, milieu de nuit vers 10 h 14,…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_regularity|period:global|ep:na|aspect:default|t:tes heures de coucher restent dispersées, avec u|e:IQR coucher 129 min",
+      "period": "30d",
+      "title": "Tes heures de coucher restent dispersées, avec un écart typique d'environ 129 min",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_reference|period:global|ep:na|aspect:default|t:repère général : ce placement est très tardif pa|e:placement très tardif",
+      "period": "30d",
+      "title": "Repère général: ce placement est très tardif par rapport à une plage classique de coucher (22 h 30–0 h 30)…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_weekend|period:global|ep:na|aspect:default|t:le week-end, le coucher et le lever se décalent|e:le coucher et le lever",
+      "period": "30d",
+      "title": "Le week-end, le coucher et le lever se décalent",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_tolerance|period:global|ep:na|aspect:default|t:les séances observées après un coucher plus tard|e:4 nuits tardives · 8 autres",
+      "period": "30d",
+      "title": "Les séances observées après un coucher plus tardif que ton placement récent sont associées à un volume…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1433469569|gap:2026-11-30|null|historical_maintenance",
+      "period": "30d",
+      "title": "Tractions australiennes — prise serrée supination: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:466084426|gap:2026-12-08|null|historical_maintenance",
+      "period": "30d",
+      "title": "Développé couché incliné aux haltères (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:2038578021|gap:2026-12-08|null|historical_maintenance",
+      "period": "30d",
+      "title": "Curl concentration (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:981046524|gap:2026-12-04|null|historical_maintenance",
+      "period": "30d",
+      "title": "Tractions supination (dernière apparition le 4 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1979012181|gap:2026-12-04|null|historical_maintenance",
+      "period": "30d",
+      "title": "Hyperextension: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1488780401|gap:2026-12-06|null|historical_maintenance",
+      "period": "30d",
+      "title": "Développé couché incliné aux haltères (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1974855961|gap:2026-12-06|null|historical_maintenance",
+      "period": "30d",
+      "title": "Pompes inclinées (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:405829990|gap:2026-12-06|null|historical_maintenance",
+      "period": "30d",
+      "title": "Curl assis dos calé: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:298605878|gap:2026-12-06|null|historical_maintenance",
+      "period": "30d",
+      "title": "Curl Zottman: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1393146215|gap:2026-12-06|null|historical_maintenance",
+      "period": "30d",
+      "title": "Curl marteau (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1343403170|gap:2026-12-06|null|historical_maintenance",
+      "period": "30d",
+      "title": "Curl concentration (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return|448199957|2026-12-01",
+      "period": "3m",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:703294235|fact:emergence|703294235|stable_format",
+      "period": "3m",
+      "title": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "parallel_traj|ex:105+ex:1974855961|span:quarter|sess:6|cal:1lwrnt8|2",
+      "period": "3m",
+      "title": "Pompes inclinées : deux occurrences distinctes à comparer (6 séances chacune)",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "period": "3m",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "parallel_traj|ex:1343403170+ex:2038578021|span:quarter|sess:7|cal:1yr7rcm|2",
+      "period": "3m",
+      "title": "Curl concentration : deux occurrences distinctes à comparer (7 et 6 séances)",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_progress_low|ex:302|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+      "period": "3m",
+      "title": "Pompes pseudo-planche: davantage de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_exposure_shift|grp:biceps|win:2026-09-09:2026-12-09|aspect:default",
+      "period": "3m",
+      "title": "Biceps: davantage de jours d’exposition qu’en période précédente",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_rhythm_trajectory|period:activity|fact:rate|3m|Le mois précédent dans la fenêtre|aspect:default",
+      "period": "3m",
+      "title": "Ces trois mois: moins de répétitions par journée entraînée que sur le mois précédent dans la fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_composed_volume_decomp|pop:strength_positive_reps_days|ep:na|aspect:default",
+      "period": "3m",
+      "title": "Volume en baisse, journées actives plus chargées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_pushPull_journey|period:activity|fact:pushPull|3m|push|aspect:default",
+      "period": "3m",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_continuity_journey|period:global|fact:share|les 30 derniers jours|ces trois mois|aspect:default",
+      "period": "3m",
+      "title": "les 30 derniers jours pèsent une grande part de ces trois mois",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1433469569|fact:emergence|1433469569|same_sets_fewer_reps",
+      "period": "3m",
+      "title": "Tractions australiennes — prise serrée supination: moins de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:146651247|fact:emergence|146651247|same_sets_more_reps",
+      "period": "3m",
+      "title": "Tractions australiennes — prise serrée supination: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:466084426|fact:emergence|466084426|stable_format",
+      "period": "3m",
+      "title": "Développé couché incliné aux haltères: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1979012181|fact:emergence|1979012181|stable_format",
+      "period": "3m",
+      "title": "Hyperextension: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1735485569|fact:emergence|1735485569|stable_format",
+      "period": "3m",
+      "title": "Bent-Arm Lateral Dumbbell Raise: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1488780401|fact:emergence|1488780401|stable_format",
+      "period": "3m",
+      "title": "Développé couché incliné aux haltères: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:405829990|fact:emergence|405829990|stable_format",
+      "period": "3m",
+      "title": "Curl assis dos calé: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:298605878|fact:emergence|298605878|stable_format",
+      "period": "3m",
+      "title": "Curl Zottman: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1393146215|fact:emergence|1393146215|stable_format",
+      "period": "3m",
+      "title": "Curl marteau: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:448199957|fact:emergence|448199957|stable_format",
+      "period": "3m",
+      "title": "Mollets debout: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de la période se lit dans les ratio|e:poussée/tirage 52,9 % / 29,8 % ·",
+      "period": "3m",
+      "title": "La structure de la période se lit dans les ratios, pas seulement dans le total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+      "period": "3m",
+      "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+      "period": "3m",
+      "title": "Les passages hors planning tiennent le fil des jours sans créneau coché",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_sessions|name:100e séance enregistrée|gap:2026-11-10|null|aspect:default",
+      "period": "3m",
+      "title": "100e séance enregistrée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_gtg_unplanned_now|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+      "period": "3m",
+      "title": "Certains jours, le Grease the Groove ne tient que par un passage hors planning",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:304|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "period": "3m",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return|102|2026-11-30",
+      "period": "3m",
+      "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_cumul|name:le 16 octobre 2026, tu as dépassé 25 000 répétitions cumulées|gap:2026-10-16|null|aspect:default",
+      "period": "3m",
+      "title": "Le 16 octobre 2026, tu as dépassé 25 000 répétitions cumulées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_regime|name:ton régime d'entraînement s'est installé à 4,5 séances / semaine|gap:2026-12-09|null|aspect:default",
+      "period": "3m",
+      "title": "Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-11-30|null|aspect:default",
+      "period": "3m",
+      "title": "Reprise et niveau habituel le même jour",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_quarter_arc|period:global|ep:na|aspect:default|t:le trimestre a une trajectoire interne, pas seul|e:fin 6 360 vs début 2 927",
+      "period": "3m",
+      "title": "Le trimestre a une trajectoire interne, pas seulement un total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_share_shift|grp:quads|ep:na|aspect:default",
+      "period": "3m",
+      "title": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "3m",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_challenge_format_time|period:global|ep:na|aspect:default|t:même format 5x20 de 100 répétitions, réalisé plu|e:5x20 · 100 reps · 12 séances · 1",
+      "period": "3m",
+      "title": "Même format 5x20 de 100 répétitions, réalisé plus rapidement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_reorient|period:global|ep:na|aspect:default|t:la part attribuée aux avant-bras de la période r|e:avant-bras 340 sur la période, 1",
+      "period": "3m",
+      "title": "La part attribuée aux avant-bras de la période ressort face aux 30 derniers jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:102|ret:2026-11-02>2026-11-30|resumed_former_level",
+      "period": "3m",
+      "title": "Tractions australiennes — prise large pronation: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:105|ret:2026-09-07>2026-10-19|resumed_former_level",
+      "period": "3m",
+      "title": "Pompes inclinées (dernière apparition le 19 octobre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_best_month|dates:2026-11-01,2026-11-07,2026-11-08|dates:2026-11-01,2026-11-02,2026-11-06,2026-11-07,2026-11-08,2026-11-09,2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30|aspect:default",
+      "period": "3m",
+      "title": "novembre 2026 concentre la part la plus productive de la période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+      "period": "3m",
+      "title": "La réinstallation collective se poursuit",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_zones|period:global|ep:na|aspect:default|t:le sommeil se sépare en trois zones de volume|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+      "period": "3m",
+      "title": "Le sommeil se sépare en trois zones de volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_push_pull|period:activity|ep:na|aspect:default",
+      "period": "3m",
+      "title": "La poussée domine nettement le tirage de la période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:201|dates:2026-09-15|same_sets_fewer_reps",
+      "period": "3m",
+      "title": "Pompes lestées: moins de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+      "period": "3m",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+      "period": "3m",
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+      "period": "3m",
+      "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_stimulus_mix|period:activity|ep:na|aspect:default",
+      "period": "3m",
+      "title": "La structure du travail de la période se lit dans les parts classifiables",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:2038578021|fact:emergence|2038578021|stable_format",
+      "period": "3m",
+      "title": "Curl concentration: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1974855961|fact:emergence|1974855961|stable_format",
+      "period": "3m",
+      "title": "Pompes inclinées: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1343403170|fact:emergence|1343403170|stable_format",
+      "period": "3m",
+      "title": "Curl concentration: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_repertoire|period:global|ep:na|aspect:default|t:tes mouvements de référence commencent à dispose|e:Pompes endurance (complémentaire",
+      "period": "3m",
+      "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_gap|period:global|fact:rhythm|gap|2026-10-02|2026-10-12|aspect:default",
+      "period": "3m",
+      "title": "Une interruption de 9 jours entre deux séances de renforcement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "period": "3m",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_composition_now|period:global|fact:composition|pectoraux|3m|aspect:default",
+      "period": "3m",
+      "title": "Les pectoraux portent une part nette de ces trois mois",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+      "period": "3m",
+      "title": "Fréquence et charge ne coïncident pas",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:302|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Pompes pseudo-planche: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Élévations latérales: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:306|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Face pull: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1599606959|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Développé Arnold: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1735485569|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Bent-Arm Lateral Dumbbell Raise: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:369862756|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Single-Arm Dumbbell Lying Triceps Extension: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1250363242|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "3m",
+      "title": "Side-Lying Single-Arm Dumbbell Triceps Extension: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_volume_shape|period:activity|ep:na|aspect:default",
+      "period": "3m",
+      "title": "Le trimestre a un volume et un rythme, pas seulement un total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return_durable|101|2026-12-07",
+      "period": "3m",
+      "title": "La reprise de tractions pronation est devenue durable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_families_overview|3",
+      "period": "3m",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p35_gtg_outside_classic|period:global|ep:na|aspect:default|t:gtg hors séances classiques|e:45 · 4 · 0 · 0 · 4 · 8.9 · true",
+      "period": "3m",
+      "title": "GTG hors séances classiques",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_steps_split|period:global|ep:na|aspect:default|t:les jours sans séance portent moins de pas que l|e:entraîné 6 768 · sans séance 4 8",
+      "period": "3m",
+      "title": "Les jours sans séance portent moins de pas que les jours entraînés",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_calendar_rhythm|dates:2026-09-11,2026-09-14,2026-09-15|dates:2026-09-11,2026-09-14,2026-09-15,2026-09-18,2026-09-19,2026-09-25,2026-09-28,2026-09-29,2026-09-30,2026-10-02,2026-10-12,2026-10-13,2026-10-14,2026-10-16,2026-10-17,2026-10-19,2026-10-20,2026-10-24,2026-10-26,2026-10-27,2026-10-30,2026-11-01,2026-11-02,2026-11-06,2026-11-07,2026-11-08,2026-11-09,2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+      "period": "3m",
+      "title": "Cette période mêle un bloc chargé et un creux",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_weekday|period:global|fact:rhythm|weekday|5|aspect:default",
+      "period": "3m",
+      "title": "Le vendredi concentre plus souvent les séances de renforcement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_ledger_limits|period:global|win:2026-09-09:2026-12-09|aspect:default",
+      "period": "3m",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p35_gtg_coexistence|period:global|ep:na|aspect:default|t:gtg et séances classiques|e:46 · 4 · 1 · 51",
+      "period": "3m",
+      "title": "GTG et séances classiques",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+      "period": "3m",
+      "title": "Jours habituellement actifs",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_continuity|period:global|ep:na|aspect:default|t:cette période s'inscrit dans une pratique déjà d|e:20/30 j. · 47/92 j.",
+      "period": "3m",
+      "title": "Cette période s'inscrit dans une pratique déjà documentée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "3m",
+      "title": "Dips: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:204|ret:2026-01-13>2026-06-02|resumed_former_level",
+      "period": "3m",
+      "title": "Curl marteau (dernière apparition le 8 décembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:106|ret:2026-01-19>2026-05-25|resumed_former_level",
+      "period": "3m",
+      "title": "Relevés de genoux à la barre (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:505|ret:2026-08-28>2026-10-16|resumed_former_level",
+      "period": "3m",
+      "title": "Relevés de genoux à la barre (dernière apparition le 16 octobre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:506|ret:2026-07-31>2026-10-16|resumed_former_level",
+      "period": "3m",
+      "title": "Relevés de genoux aux parallèles (dernière apparition le 16 octobre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:107|ret:2026-01-19>2026-05-25|resumed_former_level",
+      "period": "3m",
+      "title": "Relevés de genoux aux parallèles (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_revision_journal_limit|period:global|ep:na|aspect:default|t:historique de révisions de programme indisponibl|e:journal_absent",
+      "period": "3m",
+      "title": "Historique de révisions de programme indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_work_comparison|dates:2026-09-11,2026-09-15|dates:2026-09-11,2026-09-15|aspect:default",
+      "period": "3m",
+      "title": "Deux séances de la fenêtre n’ont pas la même nature de travail",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_vs_habit|ex:703294235|dates:2026-09-28,2026-10-12,2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-23,2026-11-30,2026-12-07|aspect:default",
+      "period": "3m",
+      "title": "Hyperextension: cette période est en retrait de ton niveau habituel",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "3m",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "3m",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+      "period": "3m",
+      "title": "Le répertoire tient le même niveau",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_now|period:global|ep:na|aspect:default|t:les pectoraux portent 18,1 % du volume de cette |e:4 groupes · 14 344 reps attribué",
+      "period": "3m",
+      "title": "Les pectoraux portent 18,1 % du volume de cette période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "unusual_session_decomposition|period:global|d:2026-10-13|aspect:default",
+      "period": "3m",
+      "title": "La séance du 13 octobre 2026 s’écarte du profil habituel de la fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_no_running|period:global|ep:na|aspect:default|t:aucune course n’est enregistrée cette période|e:0 km course enregistrée",
+      "period": "3m",
+      "title": "Aucune course n’est enregistrée cette période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 51 jou",
+      "period": "3m",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:103|gap:2026-11-30|null|higher_level_consolidation",
+      "period": "3m",
+      "title": "Dips (dernière apparition le 30 novembre 2026): un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:501|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "3m",
+      "title": "Tractions pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:502|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "3m",
+      "title": "Tractions australiennes — prise pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:503|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "3m",
+      "title": "Dips (dernière apparition le 4 décembre 2026): un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:105|dates:2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-30|stable_format",
+      "period": "3m",
+      "title": "Pompes inclinées: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:307|ret:2026-10-14>2026-11-11|partial_resume",
+      "period": "3m",
+      "title": "Extension triceps debout avec haltère: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:308|ret:2026-10-14>2026-11-11|partial_resume",
+      "period": "3m",
+      "title": "Kickbacks triceps: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:201|ret:2026-08-25>2026-09-15|partial_resume",
+      "period": "3m",
+      "title": "Pompes lestées: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:202|gap:2026-12-08|null|stabilized_after_drop",
+      "period": "3m",
+      "title": "Pompes déclinées: un niveau plus bas se stabilise",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_quarter|period:global|ep:na|aspect:default|t:les journées à fort volume suivent plus souvent |e:11/12 journées ≥ 300 reps après ",
+      "period": "3m",
+      "title": "Les journées à fort volume suivent plus souvent de longues nuits",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_rhythm_habit|period:global|ep:na|aspect:default|t:rythme habituel récent : coucher autour de 5 h 3|e:42 nuits · 90 j",
+      "period": "3m",
+      "title": "Rythme habituel récent: coucher autour de 5 h 34, lever autour de 14 h 21, milieu de nuit vers 9 h 56,…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_regularity|period:global|ep:na|aspect:default|t:tes heures de coucher restent dispersées, avec u|e:IQR coucher 142 min",
+      "period": "3m",
+      "title": "Tes heures de coucher restent dispersées, avec un écart typique d'environ 142 min",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_reference|period:global|ep:na|aspect:default|t:repère général : ce placement est très tardif pa|e:placement très tardif",
+      "period": "3m",
+      "title": "Repère général: ce placement est très tardif par rapport à une plage classique de coucher (22 h 30–0 h 30)…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_drift|period:global|ep:na|aspect:default|t:le coucher se décale (~73 min)|e:73 min",
+      "period": "3m",
+      "title": "Le coucher se décale (~73 min)",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1433469569|gap:2026-11-30|null|historical_maintenance",
+      "period": "3m",
+      "title": "Tractions australiennes — prise serrée supination: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:466084426|gap:2026-12-08|null|historical_maintenance",
+      "period": "3m",
+      "title": "Développé couché incliné aux haltères (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:2038578021|gap:2026-12-08|null|historical_maintenance",
+      "period": "3m",
+      "title": "Curl concentration (dernière apparition le 8 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:981046524|gap:2026-12-04|null|historical_maintenance",
+      "period": "3m",
+      "title": "Tractions supination (dernière apparition le 4 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1979012181|gap:2026-12-04|null|historical_maintenance",
+      "period": "3m",
+      "title": "Hyperextension: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1488780401|gap:2026-12-06|null|historical_maintenance",
+      "period": "3m",
+      "title": "Développé couché incliné aux haltères (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1974855961|gap:2026-12-06|null|historical_maintenance",
+      "period": "3m",
+      "title": "Pompes inclinées (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:405829990|gap:2026-12-06|null|historical_maintenance",
+      "period": "3m",
+      "title": "Curl assis dos calé: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:298605878|gap:2026-12-06|null|historical_maintenance",
+      "period": "3m",
+      "title": "Curl Zottman: le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1393146215|gap:2026-12-06|null|historical_maintenance",
+      "period": "3m",
+      "title": "Curl marteau (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1343403170|gap:2026-12-06|null|historical_maintenance",
+      "period": "3m",
+      "title": "Curl concentration (dernière apparition le 6 décembre 2026): le niveau historique se maintient",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return|448199957|2026-12-01",
+      "period": "6m",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_gtg_unplanned_now|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+      "period": "6m",
+      "title": "Certains jours, le Grease the Groove ne tient que par un passage hors planning",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:703294235|fact:emergence|703294235|stable_format",
+      "period": "6m",
+      "title": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "period": "6m",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+      "period": "6m",
+      "title": "Pompes pseudo-planche: davantage de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de la période se lit dans les ratio|e:poussée/tirage 55,5 % / 27,4 % ·",
+      "period": "6m",
+      "title": "La structure de la période se lit dans les ratios, pas seulement dans le total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+      "period": "6m",
+      "title": "Les passages hors planning tiennent le fil des jours sans créneau coché",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_composed_volume_decomp|pop:strength_positive_reps_days|ep:na|aspect:default",
+      "period": "6m",
+      "title": "Le volume suit surtout ta fréquence",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 360 vs début 2 927",
+      "period": "6m",
+      "title": "Les trois derniers mois ont une trajectoire interne",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+      "period": "6m",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_sessions|name:50e séance enregistrée|gap:2026-07-27|null|aspect:default",
+      "period": "6m",
+      "title": "50e séance enregistrée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1433469569|fact:emergence|1433469569|same_sets_fewer_reps",
+      "period": "6m",
+      "title": "Tractions australiennes — prise serrée supination: moins de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:146651247|fact:emergence|146651247|same_sets_more_reps",
+      "period": "6m",
+      "title": "Tractions australiennes — prise serrée supination: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:466084426|fact:emergence|466084426|stable_format",
+      "period": "6m",
+      "title": "Développé couché incliné aux haltères: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1979012181|fact:emergence|1979012181|stable_format",
+      "period": "6m",
+      "title": "Hyperextension: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1735485569|fact:emergence|1735485569|stable_format",
+      "period": "6m",
+      "title": "Bent-Arm Lateral Dumbbell Raise: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1488780401|fact:emergence|1488780401|stable_format",
+      "period": "6m",
+      "title": "Développé couché incliné aux haltères: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1974855961|fact:emergence|1974855961|stable_format",
+      "period": "6m",
+      "title": "Pompes inclinées: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:2038578021|fact:emergence|2038578021|stable_format",
+      "period": "6m",
+      "title": "Curl concentration: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:405829990|fact:emergence|405829990|stable_format",
+      "period": "6m",
+      "title": "Curl assis dos calé: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:298605878|fact:emergence|298605878|stable_format",
+      "period": "6m",
+      "title": "Curl Zottman: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:1393146215|fact:emergence|1393146215|stable_format",
+      "period": "6m",
+      "title": "Curl marteau: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_emergence|ex:448199957|fact:emergence|448199957|stable_format",
+      "period": "6m",
+      "title": "Mollets debout: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return|102|2026-11-30",
+      "period": "6m",
+      "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "pr_reps:103:12",
+      "period": "6m",
+      "title": "Meilleure série observée: 12 dips",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_cumul|name:le 2 juillet 2026, tu as dépassé 10 000 répétitions cumulées|gap:2026-07-02|null|aspect:default",
+      "period": "6m",
+      "title": "Le 2 juillet 2026, tu as dépassé 10 000 répétitions cumulées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_regime|name:ton régime d'entraînement s'est installé à 4,5 séances / semaine|gap:2026-12-09|null|aspect:default",
+      "period": "6m",
+      "title": "Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-11-30|null|aspect:default",
+      "period": "6m",
+      "title": "Reprise et niveau habituel le même jour",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_share_shift|grp:quads|ep:na|aspect:default",
+      "period": "6m",
+      "title": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "6m",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_reorient|period:global|ep:na|aspect:default|t:la part attribuée aux biceps de la période resso|e:biceps 3 697 sur la période, 1 0",
+      "period": "6m",
+      "title": "La part attribuée aux biceps de la période ressort face aux 30 derniers jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:102|ret:2026-11-02>2026-11-30|resumed_former_level",
+      "period": "6m",
+      "title": "Tractions australiennes — prise large pronation: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:105|ret:2026-09-07>2026-10-19|resumed_former_level",
+      "period": "6m",
+      "title": "Pompes inclinées (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+      "period": "6m",
+      "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_best_month|dates:2026-11-01,2026-11-07,2026-11-08|dates:2026-11-01,2026-11-02,2026-11-06,2026-11-07,2026-11-08,2026-11-09,2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30|aspect:default",
+      "period": "6m",
+      "title": "novembre 2026 concentre la part la plus productive de la période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "collective_return|return_episode|2026-11-11|p:9a959cbd|n:9|return",
+      "period": "6m",
+      "title": "La réinstallation collective se poursuit",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_zones|period:global|ep:na|aspect:default|t:le sommeil se sépare en trois zones de volume|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+      "period": "6m",
+      "title": "Le sommeil se sépare en trois zones de volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_family_fade|name:tractions australiennes — prise serrée supination|dates:2026-10-12,2026-10-19,2026-10-26,2026-11-02,2026-11-09|same_sets_fewer_reps",
+      "period": "6m",
+      "title": "Tractions australiennes — prise serrée supination s'efface de ta tirage",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_challenge_format_time|period:global|ep:na|aspect:default|t:même format 5x20 de 100 répétitions, réalisé plu|e:5x20 · 100 reps · 14 séances · 1",
+      "period": "6m",
+      "title": "Même format 5x20 de 100 répétitions, réalisé plus rapidement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return_run|name:tu reprends la course après 33 jours|gap:2026-07-27|null|aspect:default",
+      "period": "6m",
+      "title": "Tu reprends la course après 33 jours",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_push_pull|period:activity|ep:na|aspect:default",
+      "period": "6m",
+      "title": "La poussée domine nettement le tirage de la période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:105|dates:2026-08-31,2026-09-07,2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-30|stable_format",
+      "period": "6m",
+      "title": "Pompes inclinées: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+      "period": "6m",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:201|dates:2026-06-23,2026-07-07,2026-07-14,2026-07-28,2026-08-12,2026-08-18,2026-08-25,2026-09-15|same_sets_fewer_reps",
+      "period": "6m",
+      "title": "Pompes lestées — dernière apparition le 15 septembre 2026: presque deux fois moins de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+      "period": "6m",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+      "period": "6m",
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+      "period": "6m",
+      "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_stimulus_mix|period:activity|ep:na|aspect:default",
+      "period": "6m",
+      "title": "La structure du travail de la période se lit dans les parts classifiables",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "near_equal|2026-08-09,2026-10-17,2026-10-13",
+      "period": "6m",
+      "title": "Des journées à volume proche racontent des séances différentes",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_cardio_strength|period:global|ep:na|aspect:default|t:course et renforcement divergent sur la période|e:24,9 km · 32 247 reps",
+      "period": "6m",
+      "title": "Course et renforcement divergent sur la période",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_repertoire|period:global|ep:na|aspect:default|t:tes mouvements de référence commencent à dispose|e:Pompes endurance (complémentaire",
+      "period": "6m",
+      "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:309|dates:2026-06-17,2026-06-24,2026-07-22,2026-07-30,2026-08-27|same_sets_more_reps",
+      "period": "6m",
+      "title": "Pompes diamant lentes: davantage de répétitions par séance",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_gap|period:global|fact:rhythm|gap|2026-10-02|2026-10-12|aspect:default",
+      "period": "6m",
+      "title": "Une interruption de 9 jours entre deux séances de renforcement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "period": "6m",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+      "period": "6m",
+      "title": "Fréquence et charge ne coïncident pas",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:302|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Pompes pseudo-planche: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:304|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Élévations latérales: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:306|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Face pull: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1599606959|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Développé Arnold: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1735485569|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Bent-Arm Lateral Dumbbell Raise: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:369862756|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Single-Arm Dumbbell Lying Triceps Extension: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1250363242|ret:2026-10-14>2026-11-11|resumed_former_level",
+      "period": "6m",
+      "title": "Side-Lying Single-Arm Dumbbell Triceps Extension: un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_volume_shape|period:activity|ep:na|aspect:default",
+      "period": "6m",
+      "title": "Ces six mois ont un volume et un rythme, pas seulement un total",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_ms_return_durable|101|2026-12-07",
+      "period": "6m",
+      "title": "La reprise de tractions pronation est devenue durable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_families_overview|3",
+      "period": "6m",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p35_gtg_outside_classic|period:global|ep:na|aspect:default|t:gtg hors séances classiques|e:82 · 5 · 0 · 0 · 5 · 6.1 · true",
+      "period": "6m",
+      "title": "GTG hors séances classiques",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "period": "6m",
+      "title": "Dips: volume par séance stable",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_calendar_rhythm|dates:2026-06-10,2026-06-12,2026-06-13|dates:2026-06-10,2026-06-12,2026-06-13,2026-06-14,2026-06-15,2026-06-17,2026-06-18,2026-06-19,2026-06-20,2026-06-23,2026-06-24,2026-06-26,2026-06-27,2026-06-29,2026-07-02,2026-07-05,2026-07-06,2026-07-07,2026-07-09,2026-07-10,2026-07-11,2026-07-13,2026-07-14,2026-07-15,2026-07-16,2026-07-17,2026-07-18,2026-07-22,2026-07-23,2026-07-25,2026-07-27,2026-07-28,2026-07-30,2026-07-31,2026-08-01,2026-08-02,2026-08-03,2026-08-07,2026-08-08,2026-08-09,2026-08-10,2026-08-11,2026-08-12,2026-08-14,2026-08-17,2026-08-18,2026-08-20,2026-08-25,2026-08-27,2026-08-28,2026-08-31,2026-09-03,2026-09-06,2026-09-07,2026-09-11,2026-09-14,2026-09-15,2026-09-18,2026-09-19,2026-09-25,2026-09-28,2026-09-29,2026-09-30,2026-10-02,2026-10-12,2026-10-13,2026-10-14,2026-10-16,2026-10-17,2026-10-19,2026-10-20,2026-10-24,2026-10-26,2026-10-27,2026-10-30,2026-11-01,2026-11-02,2026-11-06,2026-11-07,2026-11-08,2026-11-09,2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+      "period": "6m",
+      "title": "Ces derniers mois mêlent un bloc chargé et un creux",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_rhythm_weekday|period:global|fact:rhythm|weekday|1|aspect:default",
+      "period": "6m",
+      "title": "Le lundi concentre plus souvent les séances de renforcement",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_ledger_limits|period:global|win:2026-06-10:2026-12-09|aspect:default",
+      "period": "6m",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p35_gtg_coexistence|period:global|ep:na|aspect:default|t:gtg et séances classiques|e:100 · 5 · 1 · 106",
+      "period": "6m",
+      "title": "GTG et séances classiques",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+      "period": "6m",
+      "title": "Jours habituellement actifs",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces derniers mois s'inscrivent dans une pratique|e:20/30 j. · 101/183 j.",
+      "period": "6m",
+      "title": "Ces derniers mois s'inscrivent dans une pratique déjà documentée",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:301|ret:2026-06-24>2026-07-16|resumed_former_level",
+      "period": "6m",
+      "title": "Pompes déclinées (dernière apparition le 22 juillet 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:204|ret:2026-01-13>2026-06-02|resumed_former_level",
+      "period": "6m",
+      "title": "Curl marteau (dernière apparition le 8 décembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:106|ret:2026-01-19>2026-05-25|resumed_former_level",
+      "period": "6m",
+      "title": "Relevés de genoux à la barre (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:505|ret:2026-08-28>2026-10-16|resumed_former_level",
+      "period": "6m",
+      "title": "Relevés de genoux à la barre (dernière apparition le 27 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:506|ret:2026-07-31>2026-10-16|resumed_former_level",
+      "period": "6m",
+      "title": "Relevés de genoux aux parallèles (dernière apparition le 27 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:107|ret:2026-01-19>2026-05-25|resumed_former_level",
+      "period": "6m",
+      "title": "Relevés de genoux aux parallèles (dernière apparition le 30 novembre 2026): un ancien niveau est retrouvé",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_program_revision_journal_limit|period:global|ep:na|aspect:default|t:historique de révisions de programme indisponibl|e:journal_absent",
+      "period": "6m",
+      "title": "Historique de révisions de programme indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "session_work_comparison|dates:2026-06-10,2026-06-14|dates:2026-06-10,2026-06-14|aspect:default",
+      "period": "6m",
+      "title": "Deux séances de la fenêtre n’ont pas la même nature de travail",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_vs_habit|ex:703294235|dates:2026-09-28,2026-10-12,2026-10-19,2026-10-26,2026-11-02,2026-11-09,2026-11-16,2026-11-23,2026-11-30,2026-12-07|aspect:default",
+      "period": "6m",
+      "title": "Hyperextension: ces derniers mois sont en retrait de ton niveau habituel",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "6m",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_structural_memory|ex:1735485569|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+      "period": "6m",
+      "title": "Bent-Arm Lateral Dumbbell Raise revient après une interruption",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:1993865426|gap:2026-12-07|null|historical_maintenance",
+      "period": "6m",
+      "title": "Le répertoire tient le même niveau",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_muscle_now|period:global|ep:na|aspect:default|t:les pectoraux portent 16,6 % du volume de ces de|e:4 groupes · 26 086 reps attribué",
+      "period": "6m",
+      "title": "Les pectoraux portent 16,6 % du volume de ces derniers mois",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 106 jo",
+      "period": "6m",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:103|gap:2026-11-30|null|higher_level_consolidation",
+      "period": "6m",
+      "title": "Dips (dernière apparition le 30 novembre 2026): un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:201|ret:2026-08-25>2026-09-15|partial_resume",
+      "period": "6m",
+      "title": "Pompes lestées: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:501|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "6m",
+      "title": "Tractions pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:502|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "6m",
+      "title": "Tractions australiennes — prise pronation: un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:503|gap:2026-12-04|null|higher_level_consolidation",
+      "period": "6m",
+      "title": "Dips (dernière apparition le 4 décembre 2026): un niveau plus haut se répète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:603|gap:2026-08-08|null|load_variation",
+      "period": "6m",
+      "title": "Curl concentration assis: la charge change à volume tenu",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:604|gap:2026-08-08|null|load_variation",
+      "period": "6m",
+      "title": "Curl marteau (dernière apparition le 8 août 2026): la charge change à volume tenu",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:605|gap:2026-08-08|null|load_variation",
+      "period": "6m",
+      "title": "Curl Zottman (dernière apparition le 8 août 2026): la charge change à volume tenu",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:307|ret:2026-10-14>2026-11-11|partial_resume",
+      "period": "6m",
+      "title": "Extension triceps debout avec haltère: la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:308|ret:2026-10-14>2026-11-11|partial_resume",
+      "period": "6m",
+      "title": "Kickbacks triceps (dernière apparition le 2 décembre 2026): la reprise reste incomplète",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:202|gap:2026-12-08|null|stabilized_after_drop",
+      "period": "6m",
+      "title": "Pompes déclinées (dernière apparition le 8 décembre 2026): un niveau plus bas se stabilise",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_format_consolidation|ex:708|gap:2026-08-09|null|load_variation",
+      "period": "6m",
+      "title": "Kickbacks triceps (dernière apparition le 9 août 2026): la charge change à volume tenu",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_quarter|period:global|ep:na|aspect:default|t:les journées à fort volume suivent plus souvent |e:15/19 journées ≥ 300 reps après ",
+      "period": "6m",
+      "title": "Les journées à fort volume suivent plus souvent de longues nuits",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_rhythm_habit|period:global|ep:na|aspect:default|t:rythme habituel récent : coucher autour de 5 h 0|e:79 nuits · 180 j",
+      "period": "6m",
+      "title": "Rythme habituel récent: coucher autour de 5 h 04, lever autour de 13 h 40, milieu de nuit vers 9 h 07,…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_regularity|period:global|ep:na|aspect:default|t:tes heures de coucher restent dispersées, avec u|e:IQR coucher 215 min",
+      "period": "6m",
+      "title": "Tes heures de coucher restent dispersées, avec un écart typique d'environ 215 min",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_reference|period:global|ep:na|aspect:default|t:repère général : ce placement est très tardif pa|e:placement très tardif",
+      "period": "6m",
+      "title": "Repère général: ce placement est très tardif par rapport à une plage classique de coucher (22 h 30–0 h 30)…",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    },
+    {
+      "cardId": "disc_sleep_drift|period:global|ep:na|aspect:default|t:coucher et lever se décalent (~85 min)|e:85 min",
+      "period": "6m",
+      "title": "Coucher et lever se décalent (~85 min)",
+      "id": "no_targeted_rule",
+      "status": "skip"
+    }
+  ]
+}

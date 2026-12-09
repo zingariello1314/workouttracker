@@ -2318,6 +2318,15 @@ const WorkoutProvider = ({ children }) => {
       setSportObjectivePrefs,
       setActiveTab,
       flushPendingSaveNow,
+      /** Persist explicite du brouillon séance (équivalent bouton Enregistrer). */
+      saveExerciseChanges,
+      /** État programme (séparé du blob workout) — requis pour Today. */
+      getActiveProgram: () => activeProgram,
+      getPrograms: () => programs,
+      setPrograms,
+      setActiveProgram,
+      persistProgramsPartial,
+      activateProgram,
       getPubTrace: () =>
         Array.isArray(window.__f70iPub) ? window.__f70iPub.slice(-80) : [],
       clearPubTrace: () => {
@@ -2337,7 +2346,14 @@ const WorkoutProvider = ({ children }) => {
     updateData,
     getCurrentData,
     setSportObjectivePrefs,
-    flushPendingSaveNow
+    flushPendingSaveNow,
+    saveExerciseChanges,
+    activeProgram,
+    programs,
+    setPrograms,
+    setActiveProgram,
+    persistProgramsPartial,
+    activateProgram
   ]);
 
   // S'assurer que contextValue est toujours défini avant de rendre

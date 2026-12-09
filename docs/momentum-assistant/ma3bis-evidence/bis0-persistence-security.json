@@ -1,0 +1,180 @@
+{
+  "kind": "ma3bis0-persistence-security",
+  "generatedAt": "2026-12-09T22:34:38.078493+00:00",
+  "note": "Aucun code d'appairage ni jeton n'est exporté en clair.",
+  "totals": {
+    "rows": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "ok": true,
+  "rows": [
+    {
+      "label": "host_status_no_auth",
+      "method": "GET",
+      "url": "/api/v1/assistant-host/status",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": "Authorization manquant"
+    },
+    {
+      "label": "host_status_bad_auth",
+      "method": "GET",
+      "url": "/api/v1/assistant-host/status",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": "Token invalide"
+    },
+    {
+      "label": "host_status_ok",
+      "method": "GET",
+      "url": "/api/v1/assistant-host/status",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": null
+    },
+    {
+      "label": "no_master_token_in_host_status",
+      "pass": true,
+      "masterTokenExposed": false
+    },
+    {
+      "label": "pair_challenge",
+      "method": "POST",
+      "url": "/api/v1/assistant-host/pair-challenge",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": null
+    },
+    {
+      "label": "pair_code_shape",
+      "pass": true,
+      "codeLen": 6,
+      "codeExportedInClear": false
+    },
+    {
+      "label": "pair_redeem",
+      "method": "POST",
+      "url": "/assistant/v1/pair/redeem",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": null
+    },
+    {
+      "label": "session_issued",
+      "pass": true,
+      "sessionExportedInClear": false
+    },
+    {
+      "label": "session_health_ok",
+      "method": "GET",
+      "url": "/assistant/v1/health",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": null
+    },
+    {
+      "label": "session_revoke",
+      "method": "POST",
+      "url": "/assistant/v1/pair/revoke",
+      "expect": 200,
+      "observed": 200,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": null
+    },
+    {
+      "label": "session_health_after_revoke",
+      "method": "GET",
+      "url": "/assistant/v1/health",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": {
+        "code": "unauthorized",
+        "message": "jeton absent ou invalide",
+        "retryable": false
+      }
+    },
+    {
+      "label": "session2_issued",
+      "pass": true,
+      "sessionExportedInClear": false
+    },
+    {
+      "label": "create_conversation",
+      "method": "POST",
+      "url": "/assistant/v1/conversations",
+      "expect": 201,
+      "observed": 201,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": null
+    },
+    {
+      "label": "foreign_read_conversation",
+      "method": "GET",
+      "url": "/assistant/v1/conversations/04710f737b1e41d2a2e5f7c4d25ccfca",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": {
+        "code": "unauthorized",
+        "message": "jeton absent ou invalide",
+        "retryable": false
+      }
+    },
+    {
+      "label": "foreign_session_token",
+      "method": "GET",
+      "url": "/assistant/v1/health",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": {
+        "code": "unauthorized",
+        "message": "jeton absent ou invalide",
+        "retryable": false
+      }
+    },
+    {
+      "label": "create_conv_no_session",
+      "method": "POST",
+      "url": "/assistant/v1/conversations",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": {
+        "code": "unauthorized",
+        "message": "jeton absent ou invalide",
+        "retryable": false
+      }
+    },
+    {
+      "label": "host_stop_auth_required",
+      "method": "POST",
+      "url": "/api/v1/assistant-host/stop",
+      "expect": 401,
+      "observed": 401,
+      "pass": true,
+      "masterTokenExposed": false,
+      "detail": "Authorization manquant"
+    }
+  ]
+}

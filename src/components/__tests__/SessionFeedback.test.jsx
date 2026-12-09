@@ -127,8 +127,8 @@ describe('SessionFeedback UI', () => {
         }}
       />
     );
-    expect(screen.getByText(/2\/4 rapides/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: '9', pressed: true })).toBeTruthy();
+    expect(screen.getByText(/2\/6 rapides/)).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: '9', pressed: true }).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: '0', pressed: true })).toBeTruthy();
   });
 

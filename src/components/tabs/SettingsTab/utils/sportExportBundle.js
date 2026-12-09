@@ -67,8 +67,14 @@ export function sanitizeUserProfileForExport(user) {
  * @param {object|null} activeProgram
  * @param {string|number} exerciseId
  */
-export function resolveExerciseNameFromPrograms(programs, activeProgram, exerciseId) {
+export function resolveExerciseNameFromPrograms(programs, activeProgram, exerciseId, workoutData = null) {
+  const idStr = String(exerciseId);
   const searchId = typeof exerciseId === 'string' ? parseInt(exerciseId, 10) : exerciseId;
+
+  // Priorité : libellé déjà documenté sur l’observation / snapshot d’affichage.
+  const display = workoutData?.exerciseDisplayNames?.[idStr];
+  if (display && !/^Exercice\s+#?\d+/i.test(String(display))) return String(display);
+
   const allPrograms = [];
   if (Array.isArray(programs)) allPrograms.push(...programs);
   if (activeProgram && !allPrograms.some((p) => p?.id === activeProgram.id)) {
@@ -79,8 +85,15 @@ export function resolveExerciseNameFromPrograms(programs, activeProgram, exercis
     if (!Array.isArray(list)) return null;
     for (const ex of list) {
       const numeric = typeof ex.id === 'number' ? ex.id : parseInt(String(ex.id), 10);
-      if (numeric === searchId || String(ex.id) === String(exerciseId)) {
-        return ex.name || ex.nom || String(exerciseId);
+      const storageId = ex.storageId != null ? String(ex.storageId) : null;
+      if (
+        numeric === searchId ||
+        String(ex.id) === idStr ||
+        (storageId && storageId === idStr) ||
+        String(ex.originalId || '') === idStr
+      ) {
+        const nm = ex.name || ex.nom;
+        if (nm && !/^Exercice\s+#?\d+/i.test(String(nm))) return nm;
       }
     }
     return null;
@@ -99,14 +112,24 @@ export function resolveExerciseNameFromPrograms(programs, activeProgram, exercis
     }
   }
 
+  // Snapshots historiques de journée (programme du jour) — ne pas réécrire avec un nom courant flou.
+  const snaps = workoutData?.dayPlanSnapshots || workoutData?.p33DayPlanSnapshots || {};
+  for (const snap of Object.values(snaps)) {
+    const found =
+      searchInList(snap?.exercises) ||
+      searchInList(snap?.planned) ||
+      searchInList(snap?.items);
+    if (found) return found;
+  }
+
   for (const day of Object.values(workoutProgram)) {
     const list = day?.exercices || day?.exercises;
     if (!Array.isArray(list)) continue;
-    const hit = list.find((ex) => ex.id === searchId || String(ex.id) === String(exerciseId));
+    const hit = list.find((ex) => ex.id === searchId || String(ex.id) === idStr);
     if (hit?.name) return hit.name;
   }
 
-  const dbHit = findExerciseInDatabase(String(exerciseId));
+  const dbHit = findExerciseInDatabase(idStr);
   return dbHit?.name || `Exercice #${exerciseId}`;
 }
 
@@ -258,7 +281,7 @@ export function buildSportDailyJournal(workoutData, programCtx = {}) {
     day.exercises.push({
       key,
       exerciseId: parsed.exerciseId,
-      name: resolveExerciseNameFromPrograms(programs, activeProgram, parsed.exerciseId),
+      name: resolveExerciseNameFromPrograms(programs, activeProgram, parsed.exerciseId, workoutData),
       weekVariant: parsed.weekVariant,
       reps: hasReps ? Number.parseInt(String(repsVal), 10) || String(repsVal) : null,
       checked: isChecked,
@@ -361,7 +384,7 @@ export function buildDailyLiftVolumeDetail(workoutData, programCtx = {}) {
     byDate[dateStr].exercises.push({
       key,
       exerciseId: parsed?.exerciseId ?? null,
-      name: resolveExerciseNameFromPrograms(programs, activeProgram, parsed?.exerciseId),
+      name: resolveExerciseNameFromPrograms(programs, activeProgram, parsed?.exerciseId, workoutData),
       reps: parseInt(String(repsVal), 10) || 0,
       weightKg: workoutData.exerciseWeights?.[key] ?? null,
       weightPerArm: workoutData.exerciseWeightPerArm?.[key] === true,

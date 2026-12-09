@@ -32,9 +32,11 @@ const DEFAULTS = Object.freeze({
   fluxAsymmetry: 0.22,
   fluxQuality: 'balanced',
   fluxSeed: 1103,
-  fluxLayer: 'full',
-  fluxShowParticles: true,
-  fluxParticleScale: 1,
+  /* Particules / isolation couches (MI-ART v3.1) */
+  showParticles: true,
+  particlePixelSize: 2.6,
+  fluxDebugLayer: 'full',
+  fluxRenderMode: 'lines',
   /* Personnalité — config locale (non appliquée au moteur tant que MA3-C) */
   personality: Object.freeze({
     franchise: 0.55,
@@ -44,7 +46,8 @@ const DEFAULTS = Object.freeze({
     concision: 0.5,
     profondeur: 0.55,
   }),
-  personalityAppliedNote: 'Configuration enregistrée localement — non raccordée au moteur.',
+  personalityAppliedNote:
+    'Configuration enregistrée localement — appliquée aux prochaines générations (style uniquement).',
 });
 
 const FLUX_SHAPES = new Set(['entrelacs', 'vortex', 'organisme']);
@@ -114,18 +117,17 @@ function normalize(raw) {
   if (typeof raw.fluxSeed === 'number' && Number.isFinite(raw.fluxSeed)) {
     base.fluxSeed = raw.fluxSeed >>> 0;
   }
-  if (['full', 'filaments', 'particles'].includes(raw.fluxLayer)) {
-    base.fluxLayer = raw.fluxLayer;
+
+  if (typeof raw.showParticles === 'boolean') base.showParticles = raw.showParticles;
+  /* Migration : anciennes tailles monde / densités ne doivent PAS devenir pixelSize */
+  if (typeof raw.particlePixelSize === 'number' && Number.isFinite(raw.particlePixelSize)) {
+    base.particlePixelSize = Math.min(5.5, Math.max(1.2, raw.particlePixelSize));
   }
-  if (typeof raw.fluxShowParticles === 'boolean') {
-    base.fluxShowParticles = raw.fluxShowParticles;
+  if (['full', 'filaments', 'particles', 'filaments+particles'].includes(raw.fluxDebugLayer)) {
+    base.fluxDebugLayer = raw.fluxDebugLayer;
   }
-  if (typeof raw.fluxParticleScale === 'number' && Number.isFinite(raw.fluxParticleScale)) {
-    base.fluxParticleScale = Math.min(1.8, Math.max(0.35, raw.fluxParticleScale));
-  }
-  /* Migration : anciennes pointSize monde (≈0.5–3) ne doivent pas influencer le pixel size */
-  if (typeof raw.labSize === 'number' && raw.labSize > 1) {
-    base.labSize = clamp01(raw.labSize / 2);
+  if (['lines', 'hybrid', 'tubes'].includes(raw.fluxRenderMode)) {
+    base.fluxRenderMode = raw.fluxRenderMode;
   }
 
   if (raw.personality && typeof raw.personality === 'object') {

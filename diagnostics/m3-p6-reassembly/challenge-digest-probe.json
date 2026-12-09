@@ -1,0 +1,43 @@
+{
+  "expected": "ecc502e6",
+  "liveSourcesChallenges": null,
+  "variants": [
+    {
+      "label": "array-backup",
+      "digest": "8498d04b",
+      "challengeKeys": 1,
+      "match": false
+    },
+    {
+      "label": "objById-backup",
+      "digest": "94bdf2f5",
+      "challengeKeys": 1,
+      "match": false
+    },
+    {
+      "label": "null",
+      "digest": "57b08762",
+      "challengeKeys": 0,
+      "match": false
+    },
+    {
+      "label": "emptyObj",
+      "digest": "57b08762",
+      "challengeKeys": 0,
+      "match": false
+    },
+    {
+      "label": "idOnlyTrue",
+      "digest": "f181d62b",
+      "challengeKeys": 1,
+      "match": false
+    },
+    {
+      "label": "arrayNoProgress",
+      "digest": "ac06b3d0",
+      "challengeKeys": 1,
+      "match": false
+    }
+  ],
+  "conclusion": "Aucune variante du défi backup ne reproduit ecc502e6 — le payload exact fingerprinted n’est pas dans LIVE_INPUTS (null) ni identifiable dans le backup 00:27. challengeKeys compte (=1) est restaurable ; digest bit-identique non."
+}

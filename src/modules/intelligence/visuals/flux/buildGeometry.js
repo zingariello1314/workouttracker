@@ -1,16 +1,50 @@
 /**
  * Construit BufferGeometry (LineSegments + Points) à partir des streamlines.
  * Cache borné, déterministe.
+ * Intégration des trajectoires séparée du bake matière (évite rebuild RK2 au seul changement de palette).
  */
 
 import * as THREE from 'three';
 import { makeSeeds, integrateStreamline } from './integrate.js';
 import { QUALITY_PRESETS } from '../quality.js';
 
-const cache = new Map();
+const pathCache = new Map();
+const bufferCache = new Map();
 const CACHE_MAX = 24;
 
-function cacheKey(params, quality) {
+const rebuildStats = {
+  pathIntegrations: 0,
+  bufferBakes: 0,
+  pathCacheHits: 0,
+  bufferCacheHits: 0,
+  lastPathMs: null,
+  lastBakeMs: null,
+  lastClassify: null,
+};
+
+export function getFluxRebuildStats() {
+  return { ...rebuildStats };
+}
+
+export function resetFluxRebuildStats() {
+  rebuildStats.pathIntegrations = 0;
+  rebuildStats.bufferBakes = 0;
+  rebuildStats.pathCacheHits = 0;
+  rebuildStats.bufferCacheHits = 0;
+  rebuildStats.lastPathMs = null;
+  rebuildStats.lastBakeMs = null;
+  rebuildStats.lastClassify = null;
+}
+
+/** Classification pour MA3-C.0 — quels réglages forcent quelle catégorie de travail. */
+export const FLUX_PARAM_CLASSES = {
+  geometry: ['shape', 'seed', 'twist', 'turbulence', 'elongation', 'asymmetry', 'density', 'quality'],
+  materialBake: ['material'],
+  uniformsOnly: ['brightness', 'particlePixelSize', 'showParticles', 'fluxDebugLayer', 'fluxRenderMode'],
+  cameraOnly: ['labSize', 'orbit', 'zoom'],
+};
+
+function pathCacheKey(params, quality) {
   const q = QUALITY_PRESETS[quality] || QUALITY_PRESETS.balanced;
   return [
     params.shape,
@@ -26,48 +60,51 @@ function cacheKey(params, quality) {
   ].join('|');
 }
 
-function trimCache() {
-  while (cache.size > CACHE_MAX) {
-    const first = cache.keys().next().value;
-    const entry = cache.get(first);
+function trimMaps() {
+  while (pathCache.size > CACHE_MAX) {
+    pathCache.delete(pathCache.keys().next().value);
+  }
+  while (bufferCache.size > CACHE_MAX) {
+    const first = bufferCache.keys().next().value;
+    const entry = bufferCache.get(first);
     entry?.lineGeo?.dispose();
     entry?.pointsGeo?.dispose();
-    cache.delete(first);
+    bufferCache.delete(first);
   }
 }
 
-/** Palette matière → RGB linéaires pour vertex colors */
+/** Palette matière → RGB (zones minérales majoritaires + accents expressifs) */
 export function materialColors(materialId) {
   const mats = {
     silver: {
-      core: [0.82, 0.86, 0.92],
-      mid: [0.55, 0.58, 0.64],
-      tip: [0.95, 0.96, 0.98],
-      glow: [0.9, 0.72, 0.45],
+      core: [0.68, 0.71, 0.77],
+      mid: [0.42, 0.38, 0.45],
+      tip: [0.9, 0.88, 0.95],
+      glow: [1.0, 0.7, 0.42],
     },
     iridescent: {
-      core: [0.55, 0.72, 0.95],
-      mid: [0.72, 0.55, 0.9],
-      tip: [0.85, 0.9, 0.98],
-      glow: [0.9, 0.65, 0.85],
+      core: [0.55, 0.44, 1.0],
+      mid: [0.22, 0.14, 0.44],
+      tip: [0.9, 0.88, 0.95],
+      glow: [1.0, 0.9, 0.78],
     },
     incandescent: {
-      core: [0.72, 0.74, 0.78],
-      mid: [0.95, 0.55, 0.28],
-      tip: [0.98, 0.92, 0.85],
-      glow: [1.0, 0.55, 0.22],
+      core: [0.21, 0.19, 0.22],
+      mid: [0.79, 0.47, 0.27],
+      tip: [1.0, 0.94, 0.85],
+      glow: [1.0, 0.53, 0.32],
     },
     spectral: {
-      core: [0.58, 0.48, 0.95],
-      mid: [0.45, 0.55, 0.9],
-      tip: [0.92, 0.9, 0.98],
-      glow: [0.75, 0.55, 1.0],
+      core: [0.32, 0.27, 0.65],
+      mid: [0.33, 0.5, 1.0],
+      tip: [0.78, 0.7, 1.0],
+      glow: [0.52, 0.88, 0.94],
     },
     obsidian: {
-      core: [0.45, 0.4, 0.55],
-      mid: [0.7, 0.55, 0.95],
-      tip: [0.95, 0.9, 0.85],
-      glow: [1.0, 0.67, 0.38],
+      core: [0.32, 0.28, 0.4],
+      mid: [0.55, 0.44, 0.95],
+      tip: [0.9, 0.88, 0.95],
+      glow: [1.0, 0.7, 0.42],
     },
   };
   return mats[materialId] || mats.obsidian;
@@ -78,44 +115,62 @@ function colorAt(progress, family, depth, cols) {
   const a = family === 0 ? cols.core : family === 1 ? cols.mid : cols.glow;
   const b = t < 0.5 ? cols.mid : cols.tip;
   const mix = t < 0.5 ? t * 2 : (t - 0.5) * 2;
-  // atténuation extrémités + profondeur
   const tipFade = 0.28 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, t)));
-  const depthFade = 0.55 + 0.4 * (1 - Math.min(1, Math.abs(depth) * 0.55));
-  // Éviter surexposition : plafond < 1
-  const inten = Math.min(0.92, tipFade * depthFade);
+  const depthFade = 0.55 + 0.35 * (1 - Math.min(1, Math.abs(depth) * 0.6));
+  const inten = Math.min(0.95, tipFade * depthFade);
   return [
-    Math.min(0.95, (a[0] + (b[0] - a[0]) * mix) * inten),
-    Math.min(0.95, (a[1] + (b[1] - a[1]) * mix) * inten),
-    Math.min(0.95, (a[2] + (b[2] - a[2]) * mix) * inten),
+    Math.min(0.98, (a[0] + (b[0] - a[0]) * mix) * inten),
+    Math.min(0.98, (a[1] + (b[1] - a[1]) * mix) * inten),
+    Math.min(0.98, (a[2] + (b[2] - a[2]) * mix) * inten),
   ];
 }
 
-/**
- * @returns {{ lineGeo: THREE.BufferGeometry, pointsGeo: THREE.BufferGeometry, stats: object }}
- */
-export function buildFluxGeometry(params, quality = 'balanced', materialId = 'obsidian') {
-  const key = `${cacheKey(params, quality)}|${materialId}`;
-  if (cache.has(key)) return cache.get(key);
+function integratePaths(params, quality) {
+  const key = pathCacheKey(params, quality);
+  if (pathCache.has(key)) {
+    rebuildStats.pathCacheHits += 1;
+    rebuildStats.lastClassify = 'path-cache-hit';
+    return pathCache.get(key);
+  }
 
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
   const q = QUALITY_PRESETS[quality] || QUALITY_PRESETS.balanced;
   const density = Math.max(0.15, Math.min(1, params.density ?? 0.72));
   const filamentCount = Math.round(q.filaments * density);
-  const steps = q.steps;
-  const stepSize = q.stepSize;
-  const cols = materialColors(materialId);
-
   const seeds = makeSeeds(params, filamentCount);
   const paths = [];
-  let totalPts = 0;
   for (const seed of seeds) {
-    const path = integrateStreamline(seed, params, stepSize, steps);
-    if (path.count >= 3) {
-      paths.push(path);
-      totalPts += path.count;
-    }
+    const path = integrateStreamline(seed, params, q.stepSize, q.steps);
+    if (path.count >= 3) paths.push(path);
+  }
+  const t1 = typeof performance !== 'undefined' ? performance.now() : t0;
+  const entry = {
+    key,
+    paths,
+    density,
+    quality,
+    pathMs: Math.round((t1 - t0) * 10) / 10,
+  };
+  pathCache.set(key, entry);
+  rebuildStats.pathIntegrations += 1;
+  rebuildStats.lastPathMs = entry.pathMs;
+  rebuildStats.lastClassify = 'path-integration';
+  trimMaps();
+  return entry;
+}
+
+function bakeBuffers(pathEntry, materialId) {
+  const bufKey = `${pathEntry.key}|${materialId}`;
+  if (bufferCache.has(bufKey)) {
+    rebuildStats.bufferCacheHits += 1;
+    return bufferCache.get(bufKey);
   }
 
-  // LineSegments: (n-1)*2 vertices per path
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+  const q = QUALITY_PRESETS[pathEntry.quality] || QUALITY_PRESETS.balanced;
+  const cols = materialColors(materialId);
+  const { paths, density } = pathEntry;
+
   let segVerts = 0;
   for (const p of paths) segVerts += Math.max(0, p.count - 1) * 2;
 
@@ -127,13 +182,10 @@ export function buildFluxGeometry(params, quality = 'balanced', materialId = 'ob
     for (let i = 0; i < path.count - 1; i++) {
       for (let k = 0; k < 2; k++) {
         const idx = i + k;
-        const px = path.positions[idx * 3];
-        const py = path.positions[idx * 3 + 1];
-        const pz = path.positions[idx * 3 + 2];
-        positions[wi * 3] = px;
-        positions[wi * 3 + 1] = py;
-        positions[wi * 3 + 2] = pz;
-        const c = colorAt(path.progress[idx], path.family, pz, cols);
+        positions[wi * 3] = path.positions[idx * 3];
+        positions[wi * 3 + 1] = path.positions[idx * 3 + 1];
+        positions[wi * 3 + 2] = path.positions[idx * 3 + 2];
+        const c = colorAt(path.progress[idx], path.family, path.positions[idx * 3 + 2], cols);
         colors[wi * 3] = c[0];
         colors[wi * 3 + 1] = c[1];
         colors[wi * 3 + 2] = c[2];
@@ -146,7 +198,6 @@ export function buildFluxGeometry(params, quality = 'balanced', materialId = 'ob
   lineGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   lineGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-  // particules secondaires (sous-échantillon des trajectoires)
   const pointTarget = Math.round(q.particles * density);
   const pPos = new Float32Array(pointTarget * 3);
   const pCol = new Float32Array(pointTarget * 3);
@@ -160,9 +211,10 @@ export function buildFluxGeometry(params, quality = 'balanced', materialId = 'ob
       pPos[pi * 3 + 1] = path.positions[i * 3 + 1];
       pPos[pi * 3 + 2] = path.positions[i * 3 + 2];
       const c = colorAt(path.progress[i], path.family, path.positions[i * 3 + 2], cols);
-      pCol[pi * 3] = Math.min(1, c[0] * 1.15);
-      pCol[pi * 3 + 1] = Math.min(1, c[1] * 1.1);
-      pCol[pi * 3 + 2] = Math.min(1, c[2] * 1.05);
+      // Accent légèrement plus clair que les filaments (lisibilité particule)
+      pCol[pi * 3] = Math.min(1, c[0] * 1.08 + 0.06);
+      pCol[pi * 3 + 1] = Math.min(1, c[1] * 1.05 + 0.05);
+      pCol[pi * 3 + 2] = Math.min(1, c[2] * 1.1 + 0.08);
       pi += 1;
     }
   }
@@ -171,26 +223,46 @@ export function buildFluxGeometry(params, quality = 'balanced', materialId = 'ob
   pointsGeo.setAttribute('position', new THREE.BufferAttribute(pPos.subarray(0, pi * 3), 3));
   pointsGeo.setAttribute('color', new THREE.BufferAttribute(pCol.subarray(0, pi * 3), 3));
 
+  const t1 = typeof performance !== 'undefined' ? performance.now() : t0;
+  const bakeMs = Math.round((t1 - t0) * 10) / 10;
+  rebuildStats.bufferBakes += 1;
+  rebuildStats.lastBakeMs = bakeMs;
+  if (rebuildStats.lastClassify !== 'path-integration') {
+    rebuildStats.lastClassify = 'material-bake-only';
+  }
+
   const stats = {
     filaments: paths.length,
     segments: segVerts / 2,
     vertices: segVerts,
     particles: pi,
-    quality,
+    quality: pathEntry.quality,
     materialId,
-    shape: params.shape,
+    shape: pathEntry.key.split('|')[0],
+    pathMs: pathEntry.pathMs,
+    bakeMs,
+    rebuildClass: rebuildStats.lastClassify,
   };
 
   const entry = { lineGeo, pointsGeo, stats };
-  cache.set(key, entry);
-  trimCache();
+  bufferCache.set(bufKey, entry);
+  trimMaps();
   return entry;
 }
 
+/**
+ * @returns {{ lineGeo: THREE.BufferGeometry, pointsGeo: THREE.BufferGeometry, stats: object }}
+ */
+export function buildFluxGeometry(params, quality = 'balanced', materialId = 'obsidian') {
+  const paths = integratePaths(params, quality);
+  return bakeBuffers(paths, materialId || 'obsidian');
+}
+
 export function clearFluxGeometryCache() {
-  for (const entry of cache.values()) {
+  for (const entry of bufferCache.values()) {
     entry.lineGeo?.dispose();
     entry.pointsGeo?.dispose();
   }
-  cache.clear();
+  bufferCache.clear();
+  pathCache.clear();
 }

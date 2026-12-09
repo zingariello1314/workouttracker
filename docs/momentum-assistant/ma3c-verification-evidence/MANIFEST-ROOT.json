@@ -1,0 +1,17 @@
+[
+    {
+        "path":  "MA3C-VERIFICATION-CLOSURE.md",
+        "sha256":  "5ba47160623fec24daef318067c42ac342ed3c740243e74a4e3445d8679ba4e6",
+        "bytes":  5135
+    },
+    {
+        "path":  "MA3C-VERIFICATION-EVIDENCE.json",
+        "sha256":  "e6d4d40440c2c084e871e3d81f5a1b591e2485b5f555a7bdb881c78a9684078e",
+        "bytes":  4429
+    },
+    {
+        "path":  "MA3-BIS-PREP.md",
+        "sha256":  "9bb16ff15d9d442f77b1d172aecd3e89303d595a568a04201307a0966c392271",
+        "bytes":  2940
+    }
+]

@@ -6,6 +6,12 @@ import { useAuth } from '../../context/AuthContext';
 import { useWorkoutStats } from '../../hooks/useWorkoutStats';
 import { useGarminData } from '../../hooks/useGarminData';
 import { peekGarminAllDataCache, subscribeGarminAllDataCache } from '../../hooks/garminDataLoad';
+import {
+  GARMIN_CALENDAR_STATUS,
+  garminDataLoadedFromStatus,
+  isGarminCalendarSettled,
+  nextGarminCalendarStatus
+} from '../../utils/garminCalendarLoadStatus';
 import CalendarHeatmap from '../CalendarHeatmap';
 import Card, { CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { getDateStr, addCalendarDays } from '../../utils/dateUtils';
@@ -100,38 +106,52 @@ const CalendarTab = () => {
   // Utiliser getCurrentData() pour inclure les données temporaires non sauvegardées
   const currentData = getCurrentData();
   
-  // PHASE 5.3 : Charger données Garmin (attendre le chargement pour éviter le flash de couleurs)
+  // PHASE 5.3 : Garmin enrichit les couleurs — n’autorise PAS la grille (toujours utilisable).
+  // Contrat : pending | ready | empty | error — jamais de timeout qui ment « chargé ».
   const { loadAllData, dbReady } = useGarminData();
   const garminPeek = peekGarminAllDataCache();
   const [garminData, setGarminData] = useState(garminPeek);
-  const [garminDataLoaded, setGarminDataLoaded] = useState(() => garminPeek != null);
+  const [garminStatus, setGarminStatus] = useState(() =>
+    nextGarminCalendarStatus(null, 'init', garminPeek)
+  );
+  const garminDataLoaded = garminDataLoadedFromStatus(garminStatus);
 
   useEffect(() => {
     return subscribeGarminAllDataCache((data) => {
       setGarminData(data);
-      setGarminDataLoaded(true);
+      setGarminStatus((prev) => nextGarminCalendarStatus(prev, 'cache_notify', data));
     });
   }, []);
 
   useEffect(() => {
-    if (!dbReady) return undefined;
     let cancelled = false;
+    if (!dbReady) {
+      // Attendre IndexedDB. loadAllData(!dbReady) renverrait EMPTY et fausserait « empty ».
+      setGarminStatus((prev) => nextGarminCalendarStatus(prev, 'db_not_ready'));
+      return () => {
+        cancelled = true;
+      };
+    }
     const cached = peekGarminAllDataCache();
     if (cached) {
       setGarminData(cached);
-      setGarminDataLoaded(true);
+      setGarminStatus((prev) => nextGarminCalendarStatus(prev, 'peek', cached));
+    } else {
+      setGarminStatus((prev) =>
+        isGarminCalendarSettled(prev) ? prev : GARMIN_CALENDAR_STATUS.PENDING
+      );
     }
     loadAllData()
       .then((data) => {
         if (cancelled) return;
         setGarminData(data);
-        setGarminDataLoaded(true);
+        setGarminStatus((prev) => nextGarminCalendarStatus(prev, 'load_ok', data));
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('[CalendarTab] Error loading Garmin data:', err);
         if (!cancelled) {
           setGarminData(null);
-          setGarminDataLoaded(true);
+          setGarminStatus((prev) => nextGarminCalendarStatus(prev, 'load_error'));
         }
       });
     return () => {
@@ -509,6 +529,7 @@ const CalendarTab = () => {
         workoutHistory={workoutHistory}
         garminData={garminData}
         garminDataLoaded={garminDataLoaded}
+        garminStatus={garminStatus}
         championDayDate={yearDayBadges.championDate ?? championForYear?.date ?? null}
         championDetail={championForYear}
         calendarDayBadges={yearDayBadges}

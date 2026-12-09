@@ -1,0 +1,199 @@
+{
+  "kind": "mi-art-v31-bench",
+  "generatedAt": "2026-12-08T22:39:07.684Z",
+  "note": "Mesures Node (intégration + bake buffers). Pas GPU/VRAM. Hybride/tubes exclus (TubeGeometry navigateur).",
+  "paramClasses": {
+    "geometry": [
+      "shape",
+      "seed",
+      "twist",
+      "turbulence",
+      "elongation",
+      "asymmetry",
+      "density",
+      "quality"
+    ],
+    "materialBake": [
+      "material"
+    ],
+    "uniformsOnly": [
+      "brightness",
+      "particlePixelSize",
+      "showParticles",
+      "fluxDebugLayer",
+      "fluxRenderMode"
+    ],
+    "cameraOnly": [
+      "labSize",
+      "orbit",
+      "zoom"
+    ]
+  },
+  "rows": [
+    {
+      "label": "cold-path-eco",
+      "ms": 33.4,
+      "stats": {
+        "filaments": 302,
+        "segments": 12382,
+        "vertices": 24764,
+        "particles": 58,
+        "quality": "eco",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 28.3,
+        "bakeMs": 4.6,
+        "rebuildClass": "path-integration"
+      }
+    },
+    {
+      "label": "cache-hit-eco",
+      "ms": 0,
+      "stats": {
+        "filaments": 302,
+        "segments": 12382,
+        "vertices": 24764,
+        "particles": 58,
+        "quality": "eco",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 28.3,
+        "bakeMs": 4.6,
+        "rebuildClass": "path-integration"
+      }
+    },
+    {
+      "label": "material-only-eco",
+      "ms": 1.4,
+      "stats": {
+        "filaments": 302,
+        "segments": 12382,
+        "vertices": 24764,
+        "particles": 58,
+        "quality": "eco",
+        "materialId": "spectral",
+        "shape": "vortex",
+        "pathMs": 28.3,
+        "bakeMs": 1.4,
+        "rebuildClass": "material-bake-only"
+      }
+    },
+    {
+      "label": "cold-path-balanced",
+      "ms": 64.2,
+      "stats": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 61.2,
+        "bakeMs": 3,
+        "rebuildClass": "path-integration"
+      }
+    },
+    {
+      "label": "cache-hit-balanced",
+      "ms": 0,
+      "stats": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 61.2,
+        "bakeMs": 3,
+        "rebuildClass": "path-integration"
+      }
+    },
+    {
+      "label": "material-only-balanced",
+      "ms": 4.7,
+      "stats": {
+        "filaments": 662,
+        "segments": 41706,
+        "vertices": 83412,
+        "particles": 115,
+        "quality": "balanced",
+        "materialId": "spectral",
+        "shape": "vortex",
+        "pathMs": 61.2,
+        "bakeMs": 4.7,
+        "rebuildClass": "material-bake-only"
+      }
+    },
+    {
+      "label": "cold-path-high",
+      "ms": 133.8,
+      "stats": {
+        "filaments": 1066,
+        "segments": 88478,
+        "vertices": 176956,
+        "particles": 173,
+        "quality": "high",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 126.4,
+        "bakeMs": 7.3,
+        "rebuildClass": "path-integration"
+      }
+    },
+    {
+      "label": "cache-hit-high",
+      "ms": 0.1,
+      "stats": {
+        "filaments": 1066,
+        "segments": 88478,
+        "vertices": 176956,
+        "particles": 173,
+        "quality": "high",
+        "materialId": "obsidian",
+        "shape": "vortex",
+        "pathMs": 126.4,
+        "bakeMs": 7.3,
+        "rebuildClass": "path-integration"
+      }
+    },
+    {
+      "label": "material-only-high",
+      "ms": 7.8,
+      "stats": {
+        "filaments": 1066,
+        "segments": 88478,
+        "vertices": 176956,
+        "particles": 173,
+        "quality": "high",
+        "materialId": "spectral",
+        "shape": "vortex",
+        "pathMs": 126.4,
+        "bakeMs": 7.8,
+        "rebuildClass": "material-bake-only"
+      }
+    }
+  ],
+  "sliderContinuous": {
+    "samples": 20,
+    "totalMs": 991.3,
+    "avgMs": 49.6,
+    "rebuildStats": {
+      "pathIntegrations": 20,
+      "bufferBakes": 20,
+      "pathCacheHits": 0,
+      "bufferCacheHits": 0,
+      "lastPathMs": 65.2,
+      "lastBakeMs": 3.7,
+      "lastClassify": "path-integration"
+    },
+    "risk": "Chaque tick de densité force une path-integration sync sur le thread principal"
+  },
+  "transferToMa3c0": [
+    "Debounce / preview eco pendant drag curseur",
+    "Reconstruction définitive au pointerup",
+    "Web Worker si long tasks > 50ms persistantes en interaction réelle",
+    "Streaming LLM ne doit jamais appeler buildFluxGeometry"
+  ]
+}

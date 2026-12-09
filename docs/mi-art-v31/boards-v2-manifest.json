@@ -1,0 +1,454 @@
+{
+  "generatedAt": "2026-12-08T23:28:32.235Z",
+  "supersedesVisibilityOf": "boards/ (originaux conservés)",
+  "fixed": {
+    "labRepresentation": "flux",
+    "fluxPreset": "obsidienne",
+    "fluxShape": "vortex",
+    "fluxMaterial": "obsidian",
+    "fluxTwist": 1.28,
+    "fluxTurbulence": 0.42,
+    "fluxElongation": 1.18,
+    "fluxAsymmetry": 0.22,
+    "fluxQuality": "balanced",
+    "fluxSeed": 1103,
+    "labDensity": 0.72,
+    "labBrightness": 0.88,
+    "labSize": 0.85,
+    "showParticles": true,
+    "particlePixelSize": 3,
+    "fluxDebugLayer": "full",
+    "fluxRenderMode": "lines",
+    "trinityHidden": false,
+    "labSection": "appearance"
+  },
+  "anomalyFixes": [
+    "soft points: removed map+alphaMap double multiply",
+    "raised opacity and pixel size",
+    "Spectre: denser core fill + brighter colors + more particles",
+    "diagnostics attributed per representation",
+    "SoftParticleCloud: vertexColors false + setColorAt (SphereGeometry has no color attr; vertexColors true painted black spheres)"
+  ],
+  "boards": [
+    {
+      "name": "01-filaments-only",
+      "file": "boards-v2/01-filaments-only.png",
+      "diag": {
+        "activeDiag": "flux",
+        "dataRep": "flux",
+        "expectedRep": "flux",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 158,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": {
+          "filaments": 662,
+          "segments": 41706,
+          "vertices": 83412,
+          "particles": 158,
+          "quality": "balanced",
+          "materialId": "obsidian",
+          "shape": "vortex",
+          "pathMs": 84.8,
+          "bakeMs": 11.4,
+          "rebuildClass": "path-integration",
+          "buildMs": 96.7,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "layers": {
+            "filaments": true,
+            "particles": false
+          },
+          "renderMode": "lines",
+          "rebuildStats": {
+            "pathIntegrations": 1,
+            "bufferBakes": 1,
+            "pathCacheHits": 0,
+            "bufferCacheHits": 0,
+            "lastPathMs": 84.8,
+            "lastBakeMs": 11.4,
+            "lastClassify": "path-integration"
+          },
+          "particlePixelSize": 3
+        },
+        "spectre": null,
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "02-particles-only",
+      "file": "boards-v2/02-particles-only.png",
+      "diag": {
+        "activeDiag": "flux",
+        "dataRep": "flux",
+        "expectedRep": "flux",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 158,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": {
+          "filaments": 662,
+          "segments": 41706,
+          "vertices": 83412,
+          "particles": 158,
+          "quality": "balanced",
+          "materialId": "obsidian",
+          "shape": "vortex",
+          "pathMs": 84.8,
+          "bakeMs": 11.4,
+          "rebuildClass": "path-integration",
+          "buildMs": 96.7,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "layers": {
+            "filaments": false,
+            "particles": true
+          },
+          "renderMode": "lines",
+          "rebuildStats": {
+            "pathIntegrations": 1,
+            "bufferBakes": 1,
+            "pathCacheHits": 0,
+            "bufferCacheHits": 0,
+            "lastPathMs": 84.8,
+            "lastBakeMs": 11.4,
+            "lastClassify": "path-integration"
+          },
+          "particlePixelSize": 3
+        },
+        "spectre": null,
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "03-full-lines",
+      "file": "boards-v2/03-full-lines.png",
+      "diag": {
+        "activeDiag": "flux",
+        "dataRep": "flux",
+        "expectedRep": "flux",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 158,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": {
+          "filaments": 662,
+          "segments": 41706,
+          "vertices": 83412,
+          "particles": 158,
+          "quality": "balanced",
+          "materialId": "obsidian",
+          "shape": "vortex",
+          "pathMs": 84.8,
+          "bakeMs": 11.4,
+          "rebuildClass": "path-integration",
+          "buildMs": 96.7,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "layers": {
+            "filaments": true,
+            "particles": true
+          },
+          "renderMode": "lines",
+          "rebuildStats": {
+            "pathIntegrations": 1,
+            "bufferBakes": 1,
+            "pathCacheHits": 0,
+            "bufferCacheHits": 0,
+            "lastPathMs": 84.8,
+            "lastBakeMs": 11.4,
+            "lastClassify": "path-integration"
+          },
+          "particlePixelSize": 3
+        },
+        "spectre": null,
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "04-hybrid",
+      "file": "boards-v2/04-hybrid.png",
+      "diag": {
+        "activeDiag": "flux",
+        "dataRep": "flux",
+        "expectedRep": "flux",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 158,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": {
+          "filaments": 662,
+          "segments": 41706,
+          "vertices": 83412,
+          "particles": 158,
+          "quality": "balanced",
+          "materialId": "obsidian",
+          "shape": "vortex",
+          "pathMs": 84.8,
+          "bakeMs": 11.4,
+          "rebuildClass": "path-integration",
+          "buildMs": 96.7,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "layers": {
+            "filaments": true,
+            "particles": true
+          },
+          "renderMode": "hybrid",
+          "rebuildStats": {
+            "pathIntegrations": 1,
+            "bufferBakes": 1,
+            "pathCacheHits": 0,
+            "bufferCacheHits": 0,
+            "lastPathMs": 84.8,
+            "lastBakeMs": 11.4,
+            "lastClassify": "path-integration"
+          },
+          "particlePixelSize": 3
+        },
+        "spectre": null,
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "05-tubes",
+      "file": "boards-v2/05-tubes.png",
+      "diag": {
+        "activeDiag": "flux",
+        "dataRep": "flux",
+        "expectedRep": "flux",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 158,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": {
+          "filaments": 662,
+          "segments": 41706,
+          "vertices": 83412,
+          "particles": 158,
+          "quality": "balanced",
+          "materialId": "obsidian",
+          "shape": "vortex",
+          "pathMs": 84.8,
+          "bakeMs": 11.4,
+          "rebuildClass": "path-integration",
+          "buildMs": 96.7,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "layers": {
+            "filaments": true,
+            "particles": false
+          },
+          "renderMode": "tubes",
+          "rebuildStats": {
+            "pathIntegrations": 1,
+            "bufferBakes": 1,
+            "pathCacheHits": 0,
+            "bufferCacheHits": 0,
+            "lastPathMs": 84.8,
+            "lastBakeMs": 11.4,
+            "lastClassify": "path-integration"
+          },
+          "particlePixelSize": 3
+        },
+        "spectre": null,
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "06-angle-yaw",
+      "file": "boards-v2/06-angle-yaw.png",
+      "diag": {
+        "activeDiag": "flux",
+        "dataRep": "flux",
+        "expectedRep": "flux",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 158,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": {
+          "filaments": 662,
+          "segments": 41706,
+          "vertices": 83412,
+          "particles": 158,
+          "quality": "balanced",
+          "materialId": "obsidian",
+          "shape": "vortex",
+          "pathMs": 84.8,
+          "bakeMs": 11.4,
+          "rebuildClass": "path-integration",
+          "buildMs": 96.7,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "layers": {
+            "filaments": true,
+            "particles": true
+          },
+          "renderMode": "lines",
+          "rebuildStats": {
+            "pathIntegrations": 1,
+            "bufferBakes": 1,
+            "pathCacheHits": 0,
+            "bufferCacheHits": 0,
+            "lastPathMs": 84.8,
+            "lastBakeMs": 11.4,
+            "lastClassify": "path-integration"
+          },
+          "particlePixelSize": 3
+        },
+        "spectre": null,
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "09-spectre",
+      "file": "boards-v2/09-spectre.png",
+      "diag": {
+        "activeDiag": "spectre",
+        "dataRep": "spectre",
+        "expectedRep": "spectre",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 403,
+          "radius": 0.014,
+          "canvasH": 499,
+          "pixelSize": 3,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": null,
+        "spectre": {
+          "representation": "spectre",
+          "particles": 403,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          },
+          "pixelSize": 3,
+          "opacity": 0.7040000000000001
+        },
+        "constellation": null,
+        "misattributedFluxOnNonFlux": false
+      }
+    },
+    {
+      "name": "10-constellation",
+      "file": "boards-v2/10-constellation.png",
+      "diag": {
+        "activeDiag": "constellation",
+        "dataRep": "constellation",
+        "expectedRep": "constellation",
+        "attributionOk": true,
+        "softDebug": {
+          "n": 54,
+          "radius": 0.016498758486426582,
+          "canvasH": 499,
+          "pixelSize": 4.2,
+          "vertexColors": false,
+          "instanceColor": true
+        },
+        "flux": null,
+        "spectre": null,
+        "constellation": {
+          "representation": "constellation",
+          "nodes": 54,
+          "pointPolicy": {
+            "causeDemonstrated": "PointsMaterial sizeAttenuation=true → huge squares; after pixel sizing, ALIASED_POINT_SIZE_RANGE≈1 made Points nearly invisible on Windows/ANGLE",
+            "fix": "InstancedMesh SphereGeometry sized from CSS pixels via FOV/distance (no gl_PointSize)",
+            "replaces": "THREE.Points / gl_PointSize"
+          }
+        },
+        "misattributedFluxOnNonFlux": false
+      }
+    }
+  ],
+  "visibilityAudit": {
+    "02-particles-only": {
+      "lit": 2558,
+      "total": 67125,
+      "pct": 3.81,
+      "w": 537,
+      "h": 500
+    },
+    "03-full-lines": {
+      "lit": 42867,
+      "total": 67125,
+      "pct": 63.86,
+      "w": 537,
+      "h": 500
+    },
+    "09-spectre": {
+      "lit": 6577,
+      "total": 67125,
+      "pct": 9.8,
+      "w": 537,
+      "h": 500
+    },
+    "10-constellation": {
+      "lit": 10260,
+      "total": 67125,
+      "pct": 15.28,
+      "w": 537,
+      "h": 500
+    }
+  },
+  "notes": {
+    "artisticValidation": "pending_user",
+    "closureCommit": false
+  }
+}

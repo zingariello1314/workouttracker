@@ -12,6 +12,10 @@
 | AD-V2-06 | Sessions révoquées à la rotation du jeton maître | Séparation master/session |
 | AD-V2-07 | Préférences lifecycle en localStorage dédié, hors sync distante | Confidentialité |
 | AD-V2-08 | Prototypes 7 espaces conservés ; DA non figée en MA3-A | MA3-B |
+| AD-V2-09 | Avancement technique **indépendant** de la validation artistique définitive | MA3-C ouverture |
+| AD-V2-10 | Classification frontend F0–F3 ; F3 interdit en MA3-C | MA3-C |
+| AD-V2-11 | Cycle de vie UI via pont hôte Momentum (`/api/v1/assistant-host/*`) — opérations prédéfinies uniquement ; jeton maître jamais au navigateur | MA3-C.1 |
+| AD-V2-12 | Référence MA3-C = dépôt branché + MI-ART v3.1 ; ne pas revenir à MA3-B nu | MA3-C |
 
 ## Décisions reportées
 

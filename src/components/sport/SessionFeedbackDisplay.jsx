@@ -100,7 +100,10 @@ const SessionFeedbackDisplay = ({ feedback, date }) => {
         {weightedScore10 != null && (
           <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-950/25 px-3 py-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-amber-200/90">
-              {t('sessionFeedback.weightedOverall', 'Note globale (pondérée)')}
+              {t(
+                'sessionFeedback.weightedOverallLegacy',
+                'Ancienne note composite (historique)'
+              )}
             </span>
             <div className="mt-1 text-lg font-bold tabular-nums text-amber-100">
               {weightedScore10}
@@ -109,9 +112,31 @@ const SessionFeedbackDisplay = ({ feedback, date }) => {
             <p className="mt-1 text-[11px] text-slate-400 leading-snug">
               {t(
                 'sessionFeedback.weightedOverallHint',
-                'Ressenti et difficulté comptent plus ; sommeil, hydratation et nutrition sont des facteurs secondaires ; la douleur réduit la note.'
+                'Formule legacy à partir des champs historiques. Ce n’est pas la note personnelle ni une évaluation Momentum MAFE.'
               )}
             </p>
+          </div>
+        )}
+
+        {(feedback?.answers?.personal_rating?.state === 'answered' ||
+          feedback?.answers?.execution_quality?.state === 'answered') && (
+          <div className="mb-4 rounded-lg border border-teal-500/30 bg-teal-950/20 px-3 py-2 space-y-1">
+            {feedback.answers?.personal_rating?.state === 'answered' && (
+              <p className="text-sm text-teal-100">
+                Note personnelle :{' '}
+                <span className="font-semibold tabular-nums">
+                  {feedback.answers.personal_rating.value}/10
+                </span>
+              </p>
+            )}
+            {feedback.answers?.execution_quality?.state === 'answered' && (
+              <p className="text-sm text-teal-100/90">
+                Exécution :{' '}
+                <span className="font-semibold tabular-nums">
+                  {feedback.answers.execution_quality.value}/10
+                </span>
+              </p>
+            )}
           </div>
         )}
 

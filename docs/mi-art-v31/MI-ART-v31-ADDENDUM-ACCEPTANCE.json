@@ -1,0 +1,60 @@
+{
+  "kind": "mi-art-v31-addendum-acceptance",
+  "generatedAt": "2026-12-09T02:14:00.000Z",
+  "ma3cOpened": false,
+  "artisticValidation": "pending_user",
+  "closureCommit": false,
+  "technicalCorrectionsAccepted": [
+    "no_oversized_square_sprites",
+    "flux_particles_visible",
+    "spectre_render_restored",
+    "constellation_nodes_visible",
+    "soft_particle_cloud_pipeline",
+    "path_cache_vs_material_bake",
+    "lab_diagnostics_isolation",
+    "per_representation_diagnostics"
+  ],
+  "externalComparison": {
+    "old_filaments_vs_full_pixel_delta": 3,
+    "new_filaments_vs_full_pixel_delta": 10957,
+    "filaments_only_identical_before_after": true,
+    "spectre_effective_visual_contribution": true
+  },
+  "referenceForFutureMa3c": "MI-ART-v3.1-branched-state",
+  "notReference": "MA3-B-alone",
+  "mandatoryRefs": [
+    "MI-ART-v31-REPORT.md",
+    "MI-ART-v31-COMPLEMENT.md",
+    "MI-ART-v31-VERIFICATION-CONTRADICTOIRE.md",
+    "MI-ART-v31-bench.json",
+    "boards-v2-manifest.json",
+    "MI-ART-v31-SHARE-v2.zip",
+    "docs/momentum-assistant/MA3-C.0-RISK-flux-rebuild.md",
+    "docs/momentum-assistant/MA3-C-ADDENDUM-MI-ART-v31.md"
+  ],
+  "historicalProofsPreserved": [
+    "MI-ART-v31-SHARE.zip",
+    "boards/",
+    "captures/",
+    "boards-manifest.json",
+    "MA3A-*",
+    "MA3B-*"
+  ],
+  "restitutionChecklistWhenMa3cAuthorized": [
+    "new_graphics_component_cartography",
+    "soft_particle_cloud_real_params",
+    "complexity_per_representation",
+    "size_calibration_results",
+    "rebuild_traces_during_interaction",
+    "long_tasks_before_after",
+    "rebuild_counters_during_streaming",
+    "gpu_vram_measures",
+    "resource_release_proofs",
+    "lab_accueil_workspace_isolation",
+    "particle_non_regression_tests",
+    "current_captures_three_reps",
+    "captures_hidden_reps",
+    "residual_risks",
+    "open_artistic_decisions"
+  ]
+}

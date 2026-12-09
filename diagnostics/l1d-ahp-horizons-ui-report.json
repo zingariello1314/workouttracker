@@ -1,0 +1,143 @@
+{
+  "profile": "playwright-isolated-l1d",
+  "url": "http://localhost:3014/",
+  "productUrlNote": "Observation manuelle produit: http://localhost:3001/ (pas 127.0.0.1)",
+  "personalChrome": false,
+  "startedAt": "2026-12-09T00:36:03.793Z",
+  "steps": {
+    "seed": {
+      "ok": true,
+      "keys": [
+        "2026-07-23_204",
+        "2026-07-28_204",
+        "2026-12-09_204"
+      ],
+      "loads": {
+        "2026-07-23_204": 7,
+        "2026-07-28_204": 8,
+        "2026-12-09_204": 8
+      },
+      "format": "3×12"
+    },
+    "horizon6m": {
+      "ready": true,
+      "analysisStatus": "ready",
+      "period": "6m",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprintDigest": null,
+      "cardCount": 0,
+      "ahpTitles": [],
+      "ahpSample": [],
+      "bodyHasCurl": true
+    },
+    "inspection": {
+      "ok": false,
+      "note": "modal inspecteur non ouverte — claim lu via état export"
+    },
+    "eightHorizons": {
+      "status": "observed",
+      "refused": false,
+      "reason": null,
+      "periods": [
+        {
+          "period": "today",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "7d",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "30d",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "3m",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "6m",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "1y",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "2y",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        },
+        {
+          "period": "all",
+          "ready": true,
+          "cardCount": null,
+          "provenance": null,
+          "edition": null,
+          "fingerprintDigest": null
+        }
+      ]
+    },
+    "p8Mutation": {
+      "done": false,
+      "status": "loading",
+      "period": "6m",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprintDigest": null,
+      "lastEvents": [
+        "render_committed",
+        "cache_miss_recompute",
+        "clear_publishable",
+        "render_committed"
+      ],
+      "afterCards": [],
+      "note": "Mutation synthétique 8→9 kg ; preuve DOM = état analyse ready + trace pub, pas seul react_commit"
+    }
+  },
+  "blockers": [
+    {
+      "step": "period_6m_click",
+      "detail": "bouton 6 mois introuvable — fallback evaluate"
+    }
+  ],
+  "userId": "14335d2d-b7e7-4341-9619-9ca72427bc64",
+  "username": "l1d_mxfedhbp",
+  "finishedAt": "2026-12-09T00:38:18.350Z",
+  "periodsExpected": [
+    "today",
+    "7d",
+    "30d",
+    "3m",
+    "6m",
+    "1y",
+    "2y",
+    "all"
+  ]
+}

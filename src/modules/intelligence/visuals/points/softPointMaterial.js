@@ -1,73 +1,105 @@
 /**
  * Points WebGL = carrés par défaut.
- * Cause MI-ART v3.1 : PointsMaterial size≈1.5 + sizeAttenuation=true
- * → taille en UNITÉS MONDE → carrés géants translucides.
  *
- * Correction : taille en pixels (sizeAttenuation=false) + masque circulaire soft.
+ * Cause MI-ART v3.1 : sizeAttenuation=true + size monde → grands carrés.
+ *
+ * Fix v3.1-vis :
+ *  - sizeAttenuation=false (pixels bornés)
+ *  - masque circulaire via gl_PointCoord (pas de map/alphaMap cumulés)
+ *  - NormalBlending, opacités lisibles
  */
 
 import * as THREE from 'three';
 
-let cachedMap = null;
+const PIXEL_MIN = 1.6;
+const PIXEL_MAX = 6;
 
-/** Texture alpha circulaire douce (réutilisable). */
-export function getSoftCircleMap() {
-  if (cachedMap) return cachedMap;
-  if (typeof document === 'undefined') return null;
-  const size = 64;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(0.35, 'rgba(255,255,255,0.85)');
-  g.addColorStop(0.7, 'rgba(255,255,255,0.25)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, size, size);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.NoColorSpace;
-  tex.needsUpdate = true;
-  cachedMap = tex;
-  return tex;
+function clampPixel(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return 2.8;
+  return Math.max(PIXEL_MIN, Math.min(PIXEL_MAX, v));
 }
 
 /**
  * @param {object} opts
- * @param {number} opts.pixelSize — taille apparente ~1–3 px CSS
+ * @param {number} opts.pixelSize
  * @param {number} opts.opacity
  * @param {boolean} [opts.vertexColors]
  */
 export function createSoftPointsMaterial({
-  pixelSize = 2,
-  opacity = 0.45,
+  pixelSize = 2.8,
+  opacity = 0.7,
   vertexColors = true,
 } = {}) {
-  const map = getSoftCircleMap();
+  const px = clampPixel(pixelSize);
   const m = new THREE.PointsMaterial({
-    size: Math.max(0.8, Math.min(4.5, pixelSize)),
-    sizeAttenuation: false, // pixels, pas unités monde
-    map: map || undefined,
-    alphaMap: map || undefined,
+    size: px,
+    sizeAttenuation: false,
     transparent: true,
-    opacity,
+    opacity: Math.max(0.2, Math.min(0.95, opacity)),
     depthWrite: false,
     depthTest: true,
-    vertexColors,
+    vertexColors: Boolean(vertexColors),
     blending: THREE.NormalBlending,
-    alphaTest: 0.02,
+    toneMapped: false,
   });
-  if (map) m.map = map;
+
+  m.onBeforeCompile = (shader) => {
+    // Injecter tôt : avant le shading, après clipping
+    if (shader.fragmentShader.includes('mi_soft_point_mask')) return;
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <clipping_planes_fragment>',
+      `#include <clipping_planes_fragment>
+      // mi_soft_point_mask
+      {
+        vec2 __p = gl_PointCoord - vec2(0.5);
+        float __r = length(__p);
+        float __mask = 1.0 - smoothstep(0.20, 0.50, __r);
+        if (__mask <= 0.001) discard;
+        diffuseColor.a *= __mask;
+      }`,
+    );
+  };
+  m.customProgramCacheKey = () => 'mi-soft-points-v3-glpointcoord';
+  m.userData.softPoints = true;
+  m.userData.pixelSize = px;
+  m.userData.mask = 'gl_PointCoord';
+  m.needsUpdate = true;
   return m;
 }
 
-/** Expose diagnostic pour le rapport. */
+export function getSoftCircleMap() {
+  return null;
+}
+
+export function setSoftPointPixelSize(material, pixelSize) {
+  if (!material) return;
+  const px = clampPixel(pixelSize);
+  material.size = px;
+  material.userData.pixelSize = px;
+  material.needsUpdate = true;
+}
+
+export function disposeSoftPointsMaterial(material) {
+  if (!material) return;
+  material.dispose();
+}
+
+export function disposeSoftCircleMap() {
+  /* no shared texture in v3-glpointcoord */
+}
+
 export function describePointPolicy() {
   return {
-    causeFixed: 'PointsMaterial size with sizeAttenuation=true treated as world units → huge squares',
-    fix: 'sizeAttenuation=false (CSS pixels) + soft circular alpha map + alphaTest',
-    pixelSizeRange: [0.8, 4.5],
+    causeDemonstrated:
+      'PointsMaterial size with sizeAttenuation=true treated as world units → huge translucent squares',
+    fix: 'sizeAttenuation=false + gl_PointCoord circular discard (no map/alphaMap)',
+    visibilityFixV3:
+      'Dropped map+alphaMap path that zeroed alpha; pure gl_PointCoord mask; higher opacity/size',
+    pixelSizeRange: [PIXEL_MIN, PIXEL_MAX],
     blending: 'NormalBlending',
+    sizeAttenuation: false,
+    alphaMapChannel: 'n/a',
+    threeVersionExpected: '0.181.x',
   };
 }

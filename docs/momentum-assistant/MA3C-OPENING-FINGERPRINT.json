@@ -1,0 +1,38 @@
+{
+  "kind": "ma3c-opening-fingerprint",
+  "generatedAt": "2026-12-09T03:20:00.000Z",
+  "ma3cAuthorized": true,
+  "ma3bisAuthorized": false,
+  "ma4Authorized": false,
+  "closureCommitAuthorized": false,
+  "gitHead": "495a8804b4e58a501bf0d4aa6d5b008e25e0bd14",
+  "note": "SHA seul insuffisant — arbre de travail contient MI-ART v3.1 + travaux sport/analytique non commités. Ne pas reset/stash destructif.",
+  "referenceBaseline": "branched-MI-including-MI-ART-v31-not-MA3B-alone",
+  "significantIntelligencePaths": [
+    "src/modules/intelligence/IntelligenceShell.jsx",
+    "src/modules/intelligence/IntelligenceTab.jsx",
+    "src/modules/intelligence/spaces/AccueilSpace.jsx",
+    "src/modules/intelligence/spaces/WorkspaceSpace.jsx",
+    "src/modules/intelligence/spaces/SystemSpace.jsx",
+    "src/modules/intelligence/spaces/LabSpace.jsx",
+    "src/modules/intelligence/runtime/assistantClient.js",
+    "src/modules/intelligence/runtime/generationGuard.js",
+    "src/modules/intelligence/runtime/lifecyclePreferences.js",
+    "src/modules/intelligence/runtime/Ma3aDevBridge.jsx",
+    "src/modules/intelligence/visuals/points/SoftParticleCloud.jsx",
+    "src/modules/intelligence/visuals/flux/buildGeometry.js",
+    "src/modules/intelligence/visuals/TrinityVisual.jsx",
+    "assistant/momentum_assistant/server.py",
+    "assistant/momentum_assistant/supervisor.py",
+    "assistant/momentum_assistant/conversation/engine.py",
+    "docs/mi-art-v31/",
+    "docs/momentum-assistant/MA3-C-ADDENDUM-MI-ART-v31.md"
+  ],
+  "parallelWorkPreserved": [
+    "sport/analysis engines",
+    "diagnostics/l1*",
+    "TRINITY tutorial + SyncLab",
+    "sidebar/shell/backgrounds"
+  ],
+  "frontendClassPolicy": "docs/momentum-assistant/v2/FRONTEND-INTEGRATION-RULES-V2.md"
+}

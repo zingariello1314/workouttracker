@@ -14,12 +14,14 @@
 
 import {
   ANSWER_STATES,
+  CATALOG_ANSWER_KEYS,
   ENVIRONNEMENT_TO_PLACE,
   METEO_TO_WEATHER,
   PLACE_TO_ENVIRONNEMENT,
   REST_BAND_TO_TEMPS_REPOS,
   WEATHER_TO_METEO
 } from './sessionFeedbackCatalog.js';
+import { mergeExerciseAssessmentItems } from './sessionFeedbackExerciseAssessments.js';
 import {
   assessAnswerConsistency,
   hasSignificantCatalogAnswers,
@@ -127,41 +129,6 @@ export function formStateFromStored(raw) {
   return base;
 }
 
-const CATALOG_ANSWER_KEYS = [
-  'experience',
-  'effort',
-  'energy_before',
-  'pain_presence',
-  'pain_intensity',
-  'pain_region',
-  'pain_side',
-  'pain_onset',
-  'pain_effect',
-  'pain_exercise',
-  'motivation_before',
-  'energy_after',
-  'sleep_prev',
-  'fed_enough',
-  'hydrated_enough',
-  'session_intent',
-  'intent_attained',
-  'primary_limiter',
-  'session_partial_status',
-  'adaptation_reason',
-  'effort_demand_reason',
-  'intent_blocker',
-  'dissatisfaction_reason',
-  'low_energy_reason',
-  'place',
-  'equipment_changed',
-  'equipment_changed_note',
-  'rest_band',
-  'partner',
-  'context_tags',
-  'notes',
-  'music',
-  'weather'
-];
 
 function deriveAnswers(record, previousAnswers) {
   const prev = isPlainObject(previousAnswers) ? previousAnswers : {};
@@ -714,6 +681,20 @@ function unionFeedback(winner, loser) {
   const out = { ...l, ...w };
   if (isPlainObject(l.answers) || isPlainObject(w.answers)) {
     out.answers = { ...(isPlainObject(l.answers) ? l.answers : {}), ...(isPlainObject(w.answers) ? w.answers : {}) };
+  }
+  // exerciseAssessments : merge anti-résurrection (tombstones)
+  if (isPlainObject(l.exerciseAssessments) || isPlainObject(w.exerciseAssessments)) {
+    const li = isPlainObject(l.exerciseAssessments?.items) ? l.exerciseAssessments.items : {};
+    const wi = isPlainObject(w.exerciseAssessments?.items) ? w.exerciseAssessments.items : {};
+    out.exerciseAssessments = {
+      schemaVersion:
+        w.exerciseAssessments?.schemaVersion ||
+        l.exerciseAssessments?.schemaVersion ||
+        1,
+      items: mergeExerciseAssessmentItems(wi, li),
+      updatedAt:
+        w.exerciseAssessments?.updatedAt || l.exerciseAssessments?.updatedAt || null
+    };
   }
   return out;
 }

@@ -1,0 +1,314 @@
+{
+  "period": "7d",
+  "totalCards": 46,
+  "byDisp": {
+    "promoted_over_legacy": 7,
+    "autonomous": 26,
+    "deepening_of_collective": 2,
+    "demoted_memory_familiarity": 1,
+    "consolidated": 1,
+    "secondary_autonomous": 3,
+    "demoted_sleep_redundancy": 6
+  },
+  "kindTop": [
+    [
+      "disc_structural_memory",
+      2
+    ],
+    [
+      "disc_th_concentration_now",
+      1
+    ],
+    [
+      "disc_volume_shape",
+      1
+    ],
+    [
+      "disc_sleep_night",
+      1
+    ],
+    [
+      "disc_th_composition_now",
+      1
+    ],
+    [
+      "disc_composed_relative_concentration",
+      1
+    ],
+    [
+      "disc_th_rhythm_trajectory",
+      1
+    ],
+    [
+      "disc_session_family_structure",
+      1
+    ],
+    [
+      "disc_muscle_exposure_shift",
+      1
+    ],
+    [
+      "disc_session_family_variant",
+      1
+    ],
+    [
+      "disc_p7_practice_projection",
+      1
+    ],
+    [
+      "disc_collective_return",
+      1
+    ],
+    [
+      "disc_p7_recovery_context",
+      1
+    ],
+    [
+      "disc_sleep_architecture",
+      1
+    ],
+    [
+      "disc_stimulus_mix",
+      1
+    ]
+  ],
+  "flagged": [
+    {
+      "id": "disc_volume_shape|dates:2026-12-04,2026-12-06,2026-12-07|dates:2026-12-04,2026-12-06,2026-12-07|aspect:default",
+      "kind": "disc_volume_shape",
+      "title": "Peu de journées portent le volume",
+      "disposition": "promoted_over_legacy",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "3 séances, 506 répétitions et aucune durée de séance de renforcement enregistrée sur cette fenêtre (d’autres durées peuvent exister hors de cette population), soit environ 169 répétitions par séance. Sur les journées déj"
+    },
+    {
+      "id": "disc_th_composition_now|period:global|fact:composition|biceps|7d|aspect:default",
+      "kind": "disc_th_composition_now",
+      "title": "Biceps portent une part nette de ces 7 jours",
+      "disposition": "promoted_over_legacy",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "151 des 506 répétitions concernent biceps, soit 29,8 %. Derrière, dos pèsent 143 répétitions. Ce chiffre décrit où va le volume de ces 7 jours."
+    },
+    {
+      "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+      "kind": "disc_structural_memory",
+      "title": "Pompes pseudo-planche reviennent après une interruption",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. La comparaison longue n'est pas "
+    },
+    {
+      "id": "disc_th_rhythm_trajectory|period:activity|fact:rate|7d|Les 30 jours d'avant|aspect:default",
+      "kind": "disc_th_rhythm_trajectory",
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur Les 30 jours d'avant",
+      "disposition": "promoted_over_legacy",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Sur ces 7 jours, chaque journée de renforcement totalise environ 169 répétitions (3 journées), contre environ 370 sur Les 30 jours d'avant (17 journées). C’est une comparaison de volume moyen par journée active — pas un "
+    },
+    {
+      "id": "session_families_overview|3",
+      "kind": "disc_session_family_structure",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "disposition": "promoted_over_legacy",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait apparaître 3 familles: famille 1 (dominante dos, biceps, pectoraux, tronc · composante aérobie; créneaux r"
+    },
+    {
+      "id": "session_family|sessionFamily:1|lundi|vendredi",
+      "kind": "disc_session_family_variant",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect",
+        "program_structure"
+      ],
+      "body": "Deux modèles de séance du programme sont apparentées: ils partagent 8 mouvements documentés (identifiants / libellés d’exercices), indépendamment des noms libres « Street Workout + Endurance fondamentale » et « Street Wo"
+    },
+    {
+      "id": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|aspect:default",
+      "kind": "disc_structural_memory",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "disposition": "deepening_of_collective",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Hyperextension compte 48 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. La comparaison longue n'est pas l'"
+    },
+    {
+      "id": "disc_steps_level|period:global|ep:na|aspect:default|t:les pas de ces 7 jours sont au-dessus de ton niv|e:8 496 vs 5 757 pas",
+      "kind": "disc_steps_level",
+      "title": "Les pas de ces 7 jours sont au-dessus de ton niveau des 30 jours d'avant",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Les jours avec un compte de pas exploitable se situent autour de 8 496 pas (médiane, 5 jours — les jours à 0 technique ou sans synchronisation sont exclus). Sur les 30 jours d'avant, la médiane est 5 757 pas (27 jours), "
+    },
+    {
+      "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces 7 jours s'inscrivent dans une pratique déjà |e:19/30 j. · 3/7 j.",
+      "kind": "disc_freq_continuity",
+      "title": "Ces 7 jours s'inscrivent dans une pratique déjà documentée",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "La période se lit avec 19 jours entraînés sur les 30 derniers jours et 3 jours sur les 7 derniers jours, soit une fréquence d'environ 63 % des jours sur 30 jours contre environ 43 % sur ces 7 jours. Ces 7 jours ne sont d"
+    },
+    {
+      "id": "disc_family_fade|name:tractions australiennes — prise large pronation|dates:2026-10-12,2026-10-19,2026-10-26,2026-11-02|aspect:default",
+      "kind": "disc_family_fade",
+      "title": "Tractions australiennes — prise large pronation s'efface de ta tirage",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Tractions australiennes — prise large pronation représentaient 15,1 % de ta tirage sur les 30 jours d'avant (192 reps), contre 4,1 % sur les 30 jours récents (48 reps). Cela concerne la part de ce mouvement dans une répa"
+    },
+    {
+      "id": "disc_muscle_reorient|period:global|ep:na|aspect:default|t:la part attribuée aux dos de ces 7 jours ressort|e:dos 143 sur la période, 785 sur ",
+      "kind": "disc_muscle_reorient",
+      "title": "La part attribuée aux dos de ces 7 jours ressort face aux 30 derniers jours",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Les dos représentent ces 7 jours 143 répétitions attribuées, soit 18,2 % des 785 répétitions attribuées à ce groupe sur les 30 derniers jours. Cette part reste intérieure au mois de référence. Le contraste est notable av"
+    },
+    {
+      "id": "disc_muscle_share_shift|grp:biceps|ep:na|aspect:default",
+      "kind": "disc_muscle_share_shift",
+      "title": "La part attribuée aux biceps a augmenté plus vite que le volume global",
+      "disposition": "autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Les biceps représentent actuellement 31,5 % du volume musculaire attribué (indicatif), contre 13,4 % sur les 30 jours précédents. Sa part a donc augmenté de 135,7 % relativement. Le volume brut de ces 7 jours n'est pas c"
+    },
+    {
+      "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+      "kind": "disc_plan_data_insufficient",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "disposition": "secondary_autonomous",
+      "issues": [
+        "absence_as_discovery"
+      ],
+      "body": "Aucun jour de cette fenêtre n’a de plan figé: un taux d’adhérence au programme prévu ne peut pas être calculé. 0 jour documentent seulement le réalisé. Les expositions et trajectoires restent lisibles à part."
+    },
+    {
+      "id": "disc_muscle_ledger_limits|period:global|win:2026-12-03:2026-12-09|aspect:default",
+      "kind": "disc_muscle_ledger_limits",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "disposition": "secondary_autonomous",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Aucun jour de plan figé suffisant (0): aucune affirmation sur les groupes musculaires « prévus » historiques. 30 % des reps sont multi-principales (exposition possible, volume non isolé par muscle)."
+    },
+    {
+      "id": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:11/12 ≥ 300 · 5/11 < 250",
+      "kind": "disc_sleep_assoc",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "disposition": "demoted_sleep_redundancy",
+      "issues": [
+        "prose_defect"
+      ],
+      "body": "Sur 12 séances dépassant 300 reps, 11 ont été précédées d'au moins 7 h 30 de sommeil (91,7 %). Parmi les 11 séances sous 250 reps, 6 ont aussi suivi une nuit ≥ 7 h 30 (54,5 %), tandis que 5 ont suivi une nuit plus courte"
+    }
+  ],
+  "programCard": {
+    "id": "session_families_overview|3",
+    "role": "priority",
+    "order": 8,
+    "period": "7d",
+    "kind": "disc_session_family_structure",
+    "title": "Ton programme s'organise en 3 familles de séances apparentées",
+    "body": "Le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait apparaître 3 familles: famille 1 (dominante dos, biceps, pectoraux, tronc · composante aérobie; créneaux repères « Street Workout + Endurance fondamentale / Street Workout + Cardio »); famille 2 (dominante biceps, pectoraux, mollets, quadriceps · composante isométrique; créneaux repères « Biceps / Pectoraux / Jambes / Pecs - Biceps - Jambes »); famille 3 (dominante épaules, triceps, dos, pectoraux · composante isométrique; créneaux repères « Pectoraux / Triceps / Épaules / Triceps- Épaules »). Chaque famille partage un socle de mouvements, avec des variantes de volume ou de composition d'un créneau à l'autre. En pratique, une variation de répétitions sur un mouvement commun peut venir du passage entre deux variantes de la même famille, pas d'un changement de capacité. Les lectures d'adhérence, de reprise ou de progression doivent donc comparer des créneaux compatibles avant de conclure. Ressemblance ≠ identité: les volumes et les exercices exclusifs distinguent les variantes.",
+    "evidence": "lundi+vendredi · mardi+samedi · mercredi+dimanche",
+    "family": "program_structure",
+    "disposition": "promoted_over_legacy",
+    "collapsedInto": null,
+    "hierarchyLink": null,
+    "parentId": null,
+    "childIds": null,
+    "phenomenonId": "pop:programmed_structure|session_family_structure|text:ton programme s'organise en 3 familles de séances apparentées|le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait appara",
+    "claimId": "7d|pop:programmed_structure|session_family_structure|text:ton programme s'organise en 3 familles de séances apparentées|le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait appara|win:2026-12-03:2026-12-09|pop:programmed_structure",
+    "phenomenonClaimId": "pop:programmed_structure|session_family_structure|text:ton programme s'organise en 3 familles de séances apparentées|le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait appara",
+    "population": {
+      "id": "programmed_structure",
+      "label": null
+    },
+    "limitations": [],
+    "observedValues": [
+      {
+        "id": "familyCount",
+        "value": 3,
+        "unit": "count"
+      },
+      {
+        "id": "relatedSlots",
+        "value": 6,
+        "unit": "count"
+      }
+    ],
+    "sharedFacts": null,
+    "memory": null,
+    "metrics": {
+      "windowMeanPerSession": null,
+      "arcEarlyMean": null,
+      "arcLateMean": null,
+      "windowStart": "2026-12-03",
+      "windowEnd": "2026-12-09",
+      "totalReps": null,
+      "relativeConcentration": null,
+      "exerciseId": null,
+      "exerciseName": null,
+      "name": null,
+      "date": null,
+      "returnDate": null,
+      "peakDate": null,
+      "dates": null,
+      "confirmationDates": null,
+      "gapDays": null,
+      "mechanism": null,
+      "thesis": null,
+      "composition": null,
+      "population": "programmed_structure",
+      "prevReps": null,
+      "currentReps": null,
+      "episodeId": null,
+      "phenomenonId": null,
+      "conclusionScope": null,
+      "coverageComparability": null,
+      "contributionRegistry": null,
+      "sharedFacts": null,
+      "factRegistry": null,
+      "memory": null,
+      "producer": "sessionStructureGraph",
+      "narrativeAuthority": null,
+      "readingMode": null,
+      "selectionMarginal": {
+        "intrinsic": 76,
+        "overlap": 0,
+        "partialOverlap": 0,
+        "value": 76,
+        "collapsedInto": null,
+        "overlapReason": null,
+        "partialCollapsedInto": null,
+        "partialReason": null
+      }
+    },
+    "selectionReason": "p6_priority",
+    "rival": null
+  },
+  "notes": "Echantillon 7d archive 09/12 — complementary=demoted_priority/autonomous selon dispositions"
+}

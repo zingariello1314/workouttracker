@@ -136,6 +136,10 @@ function dropReason(card, voiceKey) {
     return 'title-missing';
   }
   if (/^[\d.,\s~]+%?\s*$/i.test(title.trim())) return 'title-is-metric-only';
+  // Identifiant technique présenté comme nom — hors surfaces utilisateur.
+  if (/Exercice\s+#?\d{4,}/.test(title)) {
+    return 'unresolved-exercise-id';
+  }
   if (/dans la période/i.test(title) && /Aucune séance|Détail des séries absent/i.test(text)) {
     return 'empty-window-trajectory';
   }
@@ -276,8 +280,19 @@ function rewrite(card, voiceKey) {
     .replace(/poussée identifiée/gi, 'mouvements de poussée (pectoraux, épaules, triceps)')
     .replace(/exposition poussée nettement supérieure à l'exposition tirage/gi, 'plus de travail en poussée qu’en tirage')
     .replace(/Répartition identifiée\s*:/gi, 'Répartition :')
+    .replace(/\btrajectoires parallèles\b/gi, 'historiques distincts au même rythme')
+    .replace(/\bréf\.\s*antérieure\b/gi, 'période antérieure')
+    .replace(/\btotal fenêtre\b/gi, 'total sur la période')
+    .replace(/,\s*Δ\s*\+(\d+)/g, ', soit $1 de plus')
+    .replace(/,\s*Δ\s*\-(\d+)/g, ', soit $1 de moins')
+    .replace(/Δ\s*\+(\d+)/g, 'soit $1 de plus')
+    .replace(/Δ\s*\-(\d+)/g, 'soit $1 de moins')
+    .replace(/Δ\s*(\d+)/g, 'écart de $1')
     .replace(/\s+/g, ' ')
     .trim();
+  title = title
+    .replace(/\btrajectoires parallèles\b/gi, 'historiques distincts au même rythme')
+    .replace(/\(~?\d+\s*séances\)/gi, (m) => m.replace('~', 'environ ').replace('(', '(environ ').replace('environ environ', 'environ'));
 
   if (kind === 'disc_push_pull' || /^disc_th_pushPull_/.test(kind)) {
     if (!/haut du corps|stimulus|expose|travail en/i.test(body) && /reps/i.test(body)) {

@@ -1,0 +1,102 @@
+{
+  "kind": "ma3bis-persistence-campaign-abc",
+  "generatedAt": "2026-12-09T22:35:58.036046+00:00",
+  "steps": [
+    {
+      "t": "2026-12-09T22:35:58.253463+00:00",
+      "step": "paired",
+      "durableBound": true
+    },
+    {
+      "t": "2026-12-09T22:35:58.338620+00:00",
+      "step": "create_two_works",
+      "ok": true,
+      "id1": "c665c836cd8a4dd2b79f60f7c17d126a",
+      "id2": "e7d929725a66480c8b860264906a23f0",
+      "w1": "cef19969080644d599c97edbc895c974",
+      "w2": "59841ffd5e104e14819de2907f9ed683"
+    },
+    {
+      "t": "2026-12-09T22:36:00.692364+00:00",
+      "step": "seed_messages",
+      "ok": true,
+      "codeA": "ALPHA-1365ae",
+      "codeB": "BETA-6365f8",
+      "len1": 202,
+      "len2": 250
+    },
+    {
+      "t": "2026-12-09T22:36:01.445161+00:00",
+      "step": "list_before_restart",
+      "ok": true,
+      "count": 5
+    },
+    {
+      "t": "2026-12-09T22:36:21.309240+00:00",
+      "step": "assistant_restarted"
+    },
+    {
+      "t": "2026-12-09T22:36:21.678305+00:00",
+      "step": "list_after_restart",
+      "ok": true,
+      "count": 5,
+      "foundW1": true,
+      "foundW2": true
+    },
+    {
+      "t": "2026-12-09T22:36:22.883543+00:00",
+      "step": "messages_after_restart",
+      "ok": true,
+      "msgs1": 2,
+      "msgs2": 2,
+      "hasA_in1": true,
+      "hasB_in2": true,
+      "crossContamination": false
+    },
+    {
+      "t": "2026-12-09T22:36:24.331792+00:00",
+      "step": "followup_context",
+      "ok": false,
+      "text1": "Je ne connais pas ce mot-code. Je n'ai aucune mémoire personnelle ni accès à vos données privées.",
+      "text2": "Je ne peux pas vous fournir ce mot-code. Je n'ai aucun accès à vos informations personnelles ou à vos mots de passe pour",
+      "note": "Qualité modèle vs exactitude historique : ok si le code apparaît; refus Qwen ≠ échec stockage"
+    },
+    {
+      "t": "2026-12-09T22:36:24.334333+00:00",
+      "step": "isolation_foreign_list",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "t": "2026-12-09T22:36:25.767429+00:00",
+      "step": "cancel_or_complete_status",
+      "ok": true,
+      "statuses": [
+        "complete"
+      ],
+      "partialLen": 218
+    },
+    {
+      "t": "2026-12-09T22:36:25.780481+00:00",
+      "step": "search_title_or_content",
+      "ok": true,
+      "hits": 2
+    },
+    {
+      "t": "2026-12-09T22:36:26.052549+00:00",
+      "step": "export_work",
+      "ok": true,
+      "messageCount": 4
+    }
+  ],
+  "verdict": {
+    "A_persistence": true,
+    "A_followup": false,
+    "B_isolation": true,
+    "C_status": true,
+    "search": true,
+    "export": true
+  },
+  "ok": true,
+  "okBlocking": true
+}

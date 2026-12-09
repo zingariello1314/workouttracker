@@ -1,7 +1,8 @@
-"""Appairage navigateur — code temporaire à usage unique (MA3-A).
+"""Appairage navigateur — code temporaire à usage unique (MA3-A / MA3 bis).
 
 Le jeton maître reste dans le fichier ACL local (CLI / superviseur).
 Le navigateur reçoit uniquement un jeton de session distinct après redeem.
+L'identité durable (compte Momentum) est liée au challenge par le pont hôte authentifié.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ class PairChallenge:
     created_at: float
     expires_at: float
     consumed: bool = False
+    durable_owner_id: str | None = None
 
 
 @dataclass
@@ -28,6 +30,7 @@ class BrowserSession:
     origin: str
     revoked: bool = False
     label: str = "browser"
+    durable_owner_id: str | None = None
 
 
 class PairingStore:
@@ -50,7 +53,7 @@ class PairingStore:
         self.max_attempts = max_attempts_per_window
         self.attempt_window_s = attempt_window_s
 
-    def create_challenge(self) -> dict:
+    def create_challenge(self, *, durable_owner_id: str | None = None) -> dict:
         with self._lock:
             now = time.time()
             code = f"{secrets.randbelow(1_000_000):06d}"
@@ -58,11 +61,13 @@ class PairingStore:
                 code=code,
                 created_at=now,
                 expires_at=now + self.code_ttl_s,
+                durable_owner_id=str(durable_owner_id) if durable_owner_id else None,
             )
             return {
                 "code": code,
                 "expiresInSeconds": int(self.code_ttl_s),
                 "expiresAt": self._challenge.expires_at,
+                "durableOwnerBound": bool(durable_owner_id),
             }
 
     def _prune_attempts(self, now: float) -> None:
@@ -95,6 +100,7 @@ class PairingStore:
                 created_at=now,
                 expires_at=now + self.session_ttl_s,
                 origin=origin,
+                durable_owner_id=ch.durable_owner_id,
             )
             self._sessions[token] = session
             return {
@@ -103,6 +109,7 @@ class PairingStore:
                 "expiresAt": session.expires_at,
                 "origin": origin,
                 "kind": "browser_session",
+                "durableOwnerBound": bool(session.durable_owner_id),
             }, None
 
     def validate_session(self, token: str, *, origin: str | None) -> bool:
@@ -115,6 +122,19 @@ class PairingStore:
             if origin and sess.origin != origin:
                 return False
             return True
+
+    def get_session(self, token: str) -> BrowserSession | None:
+        with self._lock:
+            sess = self._sessions.get(token)
+            if sess is None or sess.revoked:
+                return None
+            if time.time() > sess.expires_at:
+                return None
+            return sess
+
+    def durable_owner_id(self, token: str) -> str | None:
+        sess = self.get_session(token)
+        return sess.durable_owner_id if sess else None
 
     def revoke(self, token: str) -> bool:
         with self._lock:
@@ -146,6 +166,7 @@ class PairingStore:
                         "revoked": sess.revoked,
                         "expired": now > sess.expires_at,
                         "label": sess.label,
+                        "durableOwnerBound": bool(sess.durable_owner_id),
                     }
                 )
             return out

@@ -40,6 +40,9 @@ export default function FeedbackScaleControl({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium text-white leading-snug">{question.promptFr}</p>
+          {question.helpFr && (
+            <p className="mt-1 text-[11px] leading-snug text-slate-500">{question.helpFr}</p>
+          )}
           {selected != null && (
             <p className="mt-1 text-xs text-teal-300/90 tabular-nums">
               {selected}

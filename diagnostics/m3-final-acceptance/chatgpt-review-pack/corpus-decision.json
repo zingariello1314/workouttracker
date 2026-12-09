@@ -1,0 +1,430 @@
+{
+  "facePull30": [
+    {
+      "period": "30d",
+      "kind": "disc_freq_progress_low",
+      "title": "Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+      "body": "Sur la période, tu es passé de 1 à 3 séances, pour un volume moyen par séance qui reste proche (≈60 → ≈60 sur les fenêtres comparées). La variation du total vient surtout du nombre de séances (1 → 3), alors que le volume moyen par séance reste proche (≈60 → ≈60 reps/séance sur les fenêtres comparées). Le retour s’observe sur plusieurs séances de la période. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé. Cette lecture s’appuie aussi sur 5 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "disposition": "promoted_over_legacy",
+      "evidence": "low · 3 j · net_rise",
+      "metrics": {}
+    },
+    {
+      "period": "30d",
+      "kind": "disc_emergence",
+      "title": "Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+      "body": "Face pull: réapparition après 28 jours. La reprise totalise 180 répétitions sur 3 séances, soit 100 % du volume moyen des séances antérieures (≈60 reps/séance). Format habituel environ 4 × 15, reprise en environ 4 × 15. La variation du total vient surtout du nombre de séances (1 → 3), alors que le volume moyen par séance reste proche (≈60 → ≈60 reps/séance sur les fenêtres comparées). Le retour s’observe sur plusieurs séances de la période. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "disposition": "deepening_of_collective",
+      "evidence": "3 séances · plateau · 0 % · 4×15→4×15 · mixed",
+      "metrics": {}
+    },
+    {
+      "period": "30d",
+      "kind": "disc_format_consolidation",
+      "title": "Face pull: un ancien niveau est retrouvé",
+      "body": "Au fil des séances de ces 30 jours, face pull retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 3 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: mercredi (chevauchement 100 %).",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-11-18 · 2026-12-02 · 2026-11-11",
+      "metrics": {}
+    }
+  ],
+  "facePull3m": [
+    {
+      "period": "3m",
+      "kind": "disc_freq_progress_low",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le total change via les deux leviers à la fois: fréquence (9 → 5 séances) et volume par séance (≈43 → ≈60). On ne peut pas attribuer la variation à un seul facteur. Le retour s’observe sur plusieurs séances de la période. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé. Cette lecture s’appuie aussi sur 3 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "disposition": "promoted_over_legacy",
+      "evidence": "low · 5 j · net_rise",
+      "metrics": {}
+    },
+    {
+      "period": "3m",
+      "kind": "disc_format_consolidation",
+      "title": "Face pull: un ancien niveau est retrouvé",
+      "body": "Sur ce trimestre, face pull retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 3 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: mercredi (chevauchement 100 %).",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-11-11 · 2026-11-18 · 2026-12-02",
+      "metrics": {}
+    }
+  ],
+  "facePull6m": [
+    {
+      "period": "6m",
+      "kind": "disc_freq_progress_low",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Tractions supination (autour de 15 répétitions par séance) restent stables.",
+      "disposition": "promoted_over_legacy",
+      "evidence": "low · 14 j · net_rise",
+      "metrics": {}
+    },
+    {
+      "period": "6m",
+      "kind": "disc_format_consolidation",
+      "title": "Face pull: un ancien niveau est retrouvé",
+      "body": "À travers les phases de ces 6 mois, face pull retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 4 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: mercredi (chevauchement 100 %).",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-10-14 · 2026-11-11 · 2026-11-18 · 2026-12-02",
+      "metrics": {}
+    }
+  ],
+  "elev30": [
+    {
+      "period": "30d",
+      "kind": "disc_emergence",
+      "title": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+      "body": "Élévations latérales: réapparition après 28 jours. La reprise totalise 180 répétitions sur 3 séances, soit 100 % du volume moyen des séances antérieures (≈60 reps/séance). Format habituel environ 4 × 15, reprise en environ 4 × 15. La variation du total vient surtout du nombre de séances (1 → 3), alors que le volume moyen par séance reste proche (≈60 → ≈60 reps/séance sur les fenêtres comparées). Le retour s’observe sur plusieurs séances de la période. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "disposition": "deepening_of_collective",
+      "evidence": "3 séances · plateau · 0 % · 4×15→4×15",
+      "metrics": {}
+    },
+    {
+      "period": "30d",
+      "kind": "disc_exercise_progress",
+      "title": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+      "body": "Sur la période, tu es passé de 1 à 3 séances, pour un volume moyen par séance qui reste proche (≈60 → ≈60 sur les fenêtres comparées). La variation du total vient surtout du nombre de séances (1 → 3), alors que le volume moyen par séance reste proche (≈60 → ≈60 reps/séance sur les fenêtres comparées). Le retour s’observe sur plusieurs séances de la période. Cette lecture s’appuie aussi sur 5 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "disposition": "autonomous",
+      "evidence": "arc 8 (fenêtre 3) · hausse nette · 33.3 % · 3×15→4×15",
+      "metrics": {}
+    },
+    {
+      "period": "30d",
+      "kind": "disc_format_consolidation",
+      "title": "Élévations latérales: un ancien niveau est retrouvé",
+      "body": "Au fil des séances de ces 30 jours, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 3 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: mercredi (chevauchement 100 %).",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-11-18 · 2026-12-02 · 2026-11-11",
+      "metrics": {}
+    }
+  ],
+  "elev3m": [
+    {
+      "period": "3m",
+      "kind": "disc_exercise_progress",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Le total change via les deux leviers à la fois: fréquence (9 → 5 séances) et volume par séance (≈43 → ≈60). On ne peut pas attribuer la variation à un seul facteur. Le retour s’observe sur plusieurs séances de la période. Cette lecture s’appuie aussi sur 3 séances antérieures pour situer l’évolution. Maintenir ce niveau sur les prochaines séances dira s’il se stabilise.",
+      "disposition": "autonomous",
+      "evidence": "arc 8 (fenêtre 5) · hausse nette · 33.3 % · 3×15→4×15",
+      "metrics": {}
+    },
+    {
+      "period": "3m",
+      "kind": "disc_format_consolidation",
+      "title": "Élévations latérales: un ancien niveau est retrouvé",
+      "body": "Sur ce trimestre, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 3 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: mercredi (chevauchement 100 %).",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-11-11 · 2026-11-18 · 2026-12-02",
+      "metrics": {}
+    }
+  ],
+  "elev6m": [
+    {
+      "period": "6m",
+      "kind": "disc_exercise_progress",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série.",
+      "disposition": "autonomous",
+      "evidence": "14 séances · hausse nette · 33.3 % · 3×15→4×15",
+      "metrics": {}
+    },
+    {
+      "period": "6m",
+      "kind": "disc_format_consolidation",
+      "title": "Élévations latérales: un ancien niveau est retrouvé",
+      "body": "À travers les phases de ces 6 mois, élévations latérales retrouve un ancien niveau autour de 60 répétitions. Le niveau s'appuie sur 5 séances de l'historique. La fenêtre en contient 4 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 45 répétitions, pas une autre comparaison de la trajectoire. Ce n'est pas une performance isolée. L'historique montre 28 jours sans cette séance, entre le 14 octobre 2026 et le 11 novembre 2026. Contexte de séance probable: mercredi (chevauchement 100 %).",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-10-14 · 2026-11-11 · 2026-11-18 · 2026-12-02",
+      "metrics": {}
+    }
+  ],
+  "hyper7d": [
+    {
+      "period": "7d",
+      "kind": "disc_structural_memory",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "body": "Hyperextension compte 48 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment les jambes.",
+      "disposition": "deepening_of_collective",
+      "evidence": "4 séances · plateau · 0 % · 4×12→4×12",
+      "metrics": {}
+    },
+    {
+      "period": "7d",
+      "kind": "disc_vs_habit",
+      "title": "Hyperextension: ces 7 jours sont en retrait de ton niveau habituel",
+      "body": "Tes séances de hyperextension se situent habituellement à 48 répétitions. Les 24 répétitions du 7 décembre 2026 placent cette séance environ 50,0 % en dessous de ton niveau habituel. Sur ces 7 jours, tu as accumulé 24 répétitions de ce mouvement (1 séance). Ce n'est pas un record: c'est un écart à ce que tu reproduis d'habitude.",
+      "disposition": "autonomous",
+      "evidence": "24 vs habituel 48 · −50,0 %",
+      "metrics": {}
+    },
+    {
+      "period": "7d",
+      "kind": "disc_format_consolidation",
+      "title": "Hyperextension: le niveau historique se maintient",
+      "body": "Sur ces 7 jours, hyperextension maintient son niveau historique autour de 48 répétitions. Le niveau s'appuie sur 8 séances de l'historique. La fenêtre en contient 1 séance. Une séance de plus ne crée pas un nouveau phénomène.",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-12-04",
+      "metrics": {}
+    }
+  ],
+  "hyper3m": [
+    {
+      "period": "3m",
+      "kind": "disc_emergence",
+      "title": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+      "body": "Le niveau habituel d’Hyperextension reste autour de ≈48 répétitions par séance. 2 réalisations récentes s’établissent à ≈24 (dernière: 24). La moyenne des 3 dernières séances de l’arc (≈32) mélange encore ces exceptions avec des séances habituelles, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Cette trajectoire (enregistrement distinct) s’arrête au 7 décembre 2026 — créneau typique: lundi; une autre ligne porte le même nom sans être fusionnée. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille jambes.",
+      "disposition": "promoted_over_legacy",
+      "evidence": "10 séances · repeated recent exceptions · -33.3 % · 4×12→4×12 · localized",
+      "metrics": {}
+    },
+    {
+      "period": "3m",
+      "kind": "disc_emergence",
+      "title": "Hyperextension: volume par séance stable",
+      "body": "Hyperextension apparaît sur 8 séances réparties sur 63 jours — première présence connue dans l’historique disponible. Le format de séries observé est resté identique (4 × 12). Le volume par séance reste récemment stable. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé.",
+      "disposition": "family_cap_reserve",
+      "evidence": "8 séances · plateau · 0 % · 4×12→4×12 · mixed",
+      "metrics": {}
+    },
+    {
+      "period": "3m",
+      "kind": "disc_structural_memory",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "body": "Hyperextension totalisent 192 reps sur 4 séances des 30 derniers jours (sous-fenêtre de cette période), soit 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de cette période. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment les jambes.",
+      "disposition": "autonomous",
+      "evidence": "4 séances · plateau · 0 % · 4×12→4×12",
+      "metrics": {}
+    },
+    {
+      "period": "3m",
+      "kind": "disc_vs_habit",
+      "title": "Hyperextension: cette période est en retrait de ton niveau habituel",
+      "body": "Tes séances de hyperextension se situent habituellement à 48 répétitions. Les 24 répétitions du 7 décembre 2026 placent cette séance environ 50,0 % en dessous de ton niveau habituel. Sur cette période, tu as accumulé 432 répétitions de ce mouvement (10 séances). Ce n'est pas un record: c'est un écart à ce que tu reproduis d'habitude.",
+      "disposition": "autonomous",
+      "evidence": "24 vs habituel 48 · −50,0 %",
+      "metrics": {}
+    },
+    {
+      "period": "3m",
+      "kind": "disc_format_consolidation",
+      "title": "Hyperextension: le niveau historique se maintient",
+      "body": "Sur ce trimestre, hyperextension maintient son niveau historique autour de 48 répétitions. Le niveau s'appuie sur 8 séances de l'historique. La fenêtre en contient 4 séances. Une séance de plus ne crée pas un nouveau phénomène.",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-11-13 · 2026-11-20 · 2026-11-27 · 2026-12-04",
+      "metrics": {}
+    }
+  ],
+  "hyper6m": [
+    {
+      "period": "6m",
+      "kind": "disc_emergence",
+      "title": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+      "body": "Le niveau habituel d’Hyperextension reste autour de ≈48 répétitions par séance. 2 réalisations récentes s’établissent à ≈24 (dernière: 24). La moyenne des 3 dernières séances de l’arc (≈32) mélange encore ces exceptions avec des séances habituelles, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé. Cette trajectoire (enregistrement distinct) s’arrête au 7 décembre 2026 — créneau typique: lundi; une autre ligne porte le même nom sans être fusionnée. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille jambes.",
+      "disposition": "promoted_over_legacy",
+      "evidence": "10 séances · repeated recent exceptions · -33.3 % · 4×12→4×12 · localized",
+      "metrics": {}
+    },
+    {
+      "period": "6m",
+      "kind": "disc_emergence",
+      "title": "Hyperextension: volume par séance stable",
+      "body": "Hyperextension apparaît sur 8 séances réparties sur 63 jours — première présence connue dans l’historique disponible. Le format de séries observé est resté identique (4 × 12). Le volume par séance reste récemment stable. Les autres mouvements comparables ne permettent pas d’isoler clairement si le signal est local ou partagé.",
+      "disposition": "family_cap_reserve",
+      "evidence": "8 séances · plateau · 0 % · 4×12→4×12 · mixed",
+      "metrics": {}
+    },
+    {
+      "period": "6m",
+      "kind": "disc_structural_memory",
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "body": "Hyperextension totalisent 192 reps sur 4 séances des 30 derniers jours (sous-fenêtre de ces derniers mois), soit 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. Ce n’est pas le volume cumulé de ces derniers mois. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment les jambes.",
+      "disposition": "autonomous",
+      "evidence": "4 séances · plateau · 0 % · 4×12→4×12",
+      "metrics": {}
+    },
+    {
+      "period": "6m",
+      "kind": "disc_vs_habit",
+      "title": "Hyperextension: ces derniers mois sont en retrait de ton niveau habituel",
+      "body": "Tes séances de hyperextension se situent habituellement à 48 répétitions. Les 24 répétitions du 7 décembre 2026 placent cette séance environ 50,0 % en dessous de ton niveau habituel. Sur ces derniers mois, tu as accumulé 432 répétitions de ce mouvement (10 séances). Ce n'est pas un record: c'est un écart à ce que tu reproduis d'habitude.",
+      "disposition": "autonomous",
+      "evidence": "24 vs habituel 48 · −50,0 %",
+      "metrics": {}
+    },
+    {
+      "period": "6m",
+      "kind": "disc_format_consolidation",
+      "title": "Hyperextension: le niveau historique se maintient",
+      "body": "À travers les phases de ces 6 mois, hyperextension maintient son niveau historique autour de 48 répétitions. Le niveau s'appuie sur 8 séances de l'historique. La fenêtre en contient 2 séances. Une séance de plus ne crée pas un nouveau phénomène.",
+      "disposition": "deepening_of_collective",
+      "evidence": "2026-11-27 · 2026-12-04",
+      "metrics": {}
+    }
+  ],
+  "pseudo7d": [
+    {
+      "period": "7d",
+      "kind": "disc_structural_memory",
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — mercredi: 3×12; dimanche: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes.",
+      "disposition": "historical_followup_context",
+      "evidence": "3 séances · plateau · 0 % · 3×12→3×12 · mixed",
+      "metrics": {}
+    }
+  ],
+  "sleep7d": [
+    {
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits",
+      "body": "Les nuits d'au moins 7 h 30 précèdent 523 des 738 reps de la semaine, soit 70,9 % du volume, alors qu'elles représentent 50,0 % des nuits observées. Soit environ 174 reps par nuit suffisamment dormie, contre 215 après une nuit plus courte. Association descriptive observée: ce n’est pas une preuve que le sommeil cause le volume ou la performance.",
+      "disposition": "autonomous"
+    }
+  ],
+  "triceps7d": [
+    {
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente",
+      "body": "Sur deux fenêtres comparables de 4+ jours d’activité (26 novembre 2026→2 décembre 2026 puis 3 décembre 2026→9 décembre 2026), les jours d’exposition primaire aux triceps passent de 6 à 2 (soit 4 de moins). Les reps mono associées vont de 338 à 0 (soit 338 de moins). Il s’agit de jours enregistrés avec exposition, pas d’une preuve de hausse ou baisse de stimulation musculaire.",
+      "kind": "disc_muscle_exposure_shift",
+      "disposition": "promoted_over_legacy"
+    }
+  ],
+  "priority7d": [
+    {
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours",
+      "kind": "disc_th_concentration_now",
+      "disposition": "promoted_over_legacy",
+      "body": "Le 8 décembre 2026 concentre 332 répétitions, soit 39,6 % des 838 répétitions de ces 7 jours. Les exercices de ce jour: 100 Pompes endurance (complémentaire), 48 Développé couché incliné aux haltères, 40 Pompes déclinées, 36 Curl assis dos calé. Cela décrit la répartition de cette fenêtre.",
+      "evidence": "concentration"
+    },
+    {
+      "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+      "kind": "disc_volume_shape",
+      "disposition": "promoted_over_legacy",
+      "body": "4 séances, 838 répétitions et 6 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions), soit environ 210 répétitions par séance. Tu es actuellement autour de 4 séances par semaine (fenêtre encore ouverte). Les séances restent longues (6 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions)). Ce qui change, c’est le nombre de journées, pas la durée de chacune. Ces 7 jours portent 13,2 % des 6 360 reps des 30 derniers jours: la semaine ne résume pas le mois.",
+      "evidence": ""
+    },
+    {
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits",
+      "kind": "disc_sleep_week",
+      "disposition": "autonomous",
+      "body": "Les nuits d'au moins 7 h 30 précèdent 523 des 738 reps de la semaine, soit 70,9 % du volume, alors qu'elles représentent 50,0 % des nuits observées. Soit environ 174 reps par nuit suffisamment dormie, contre 215 après une nuit plus courte. Association descriptive observée: ce n’est pas une preuve que le sommeil cause le volume ou la performance.",
+      "evidence": "70,9 % du volume · 50,0 % des nuits"
+    },
+    {
+      "title": "Les biceps portent une part nette de ces 7 jours",
+      "kind": "disc_th_composition_now",
+      "disposition": "promoted_over_legacy",
+      "body": "263 des 838 répétitions concernent biceps, soit 31,4 %. Derrière, pectoraux pèsent 190 répétitions. Ce chiffre décrit où va le volume de ces 7 jours.",
+      "evidence": "composition"
+    },
+    {
+      "title": "Exposition musculaire: rythme en évolution",
+      "kind": "disc_p7_recovery_context",
+      "disposition": "promoted_over_legacy",
+      "body": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.1 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique. Intervalle calendaire ≠ récupération physiologique. Groupes distincts sur jours consécutifs ≠ même sollicitation.",
+      "evidence": "Biceps · frequency_changing · écart 1 j."
+    },
+    {
+      "title": "Concentration relative au-delà du volume général",
+      "kind": "disc_composed_relative_concentration",
+      "disposition": "autonomous",
+      "body": "Les 48 tractions australiennes — prise pronation ces 7 jours représentent environ 33,3 % de tout ton volume de 30 jours sur ce mouvement (144 reps). Les 48 développé couché incliné aux haltères ces 7 jours représentent environ 33,3 % de tout ton volume de 30 jours sur ce mouvement (144 reps). Les 40 pompes inclinées ces 7 jours représentent environ 33,3 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Tractions australiennes — prise pronation, développé couché incliné aux haltères, pompes inclinées totalisent 136 répétitions sur 7 jours — environ 33,3 % de leur propre volume sur 30 jours (136 / 408 reps de ces mouvements sur 30 jours). Sur le même calendrier, 7 jours ne portent qu’environ 13,2 % du volume total de 30 jours (838 / 6 360 reps totales). Rapport des parts ≈2,53×: ces mouvements sont surreprésentés ici par rapport à leur historique, sans que les deux pourcentages partagent le même dénominateur — pas une preuve que tout le volume de 7 jours soit atypique. Lecture limitée à Tractions australiennes — prise pronation, développé couché incliné aux haltères, pompes inclinées — pas une généralisation à tout le volume de ces 7 jours.",
+      "evidence": "Tractions australiennes — prise pronation 33,3 % · Développé couché incliné aux haltères 33,3 % · Pompes inclinées 33,3 %"
+    },
+    {
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "kind": "disc_th_rhythm_trajectory",
+      "disposition": "promoted_over_legacy",
+      "body": "Sur ces 7 jours, chaque journée de renforcement totalise environ 210 répétitions (4 journées), contre environ 370 sur les 30 jours d'avant (17 journées). C’est une comparaison de volume moyen par journée active — pas un total brut de périodes de longueurs différentes, ni une preuve que tu t’entraînes moins souvent.",
+      "evidence": "rhythm"
+    },
+    {
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "kind": "disc_session_family_structure",
+      "disposition": "promoted_over_legacy",
+      "body": "Le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait apparaître 3 familles: famille 1 (dominante dos, biceps, pectoraux, tronc · composante aérobie; créneaux repères « lundi / vendredi »); famille 2 (dominante biceps, pectoraux, mollets, quadriceps · composante isométrique; créneaux repères « mardi / samedi »); famille 3 (dominante épaules, triceps, dos, pectoraux · composante isométrique; créneaux repères « mercredi / dimanche »). Chaque famille partage un socle de mouvements, avec des variantes de volume ou de composition d'un créneau à l'autre. En pratique, une variation de répétitions sur un mouvement commun peut venir du passage entre deux variantes de la même famille, pas d'un changement de capacité. Les lectures d'adhérence, de reprise ou de progression doivent donc comparer des créneaux compatibles avant de conclure. Ressemblance ≠ identité: les volumes et les exercices exclusifs distinguent les variantes.",
+      "evidence": "lundi+vendredi · mardi+samedi · mercredi+dimanche"
+    },
+    {
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente",
+      "kind": "disc_muscle_exposure_shift",
+      "disposition": "promoted_over_legacy",
+      "body": "Sur deux fenêtres comparables de 4+ jours d’activité (26 novembre 2026→2 décembre 2026 puis 3 décembre 2026→9 décembre 2026), les jours d’exposition primaire aux triceps passent de 6 à 2 (soit 4 de moins). Les reps mono associées vont de 338 à 0 (soit 338 de moins). Il s’agit de jours enregistrés avec exposition, pas d’une preuve de hausse ou baisse de stimulation musculaire.",
+      "evidence": "triceps 6→2 j · mono 338→0 · cmp=solid"
+    },
+    {
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "kind": "disc_session_family_variant",
+      "disposition": "autonomous",
+      "body": "Deux modèles de séance du programme sont apparentés: ils partagent 8 mouvements documentés (identifiants / libellés d’exercices), indépendamment des noms libres « lundi » et « vendredi ». Le modèle « lundi » comporte en plus tractions australiennes prise large pronation, pompes inclinees; le modèle « vendredi » comporte en plus tractions australiennes prise pronation. Le volume prescrit diffère: 384 répétitions prévues sur le premier modèle contre 359 sur le second (32 vs 32 séries). Ce sont des prescriptions, pas des réalisations. Sur le socle commun, la prescription n'est pas identique: tractions australiennes — prise serrée supination (3×15 → 3×10); pompes déclinées (3×12 → 5×10). Les deux modèles conservent une structure apparentée tout en redistribuant le travail prévu. Sur les mouvements communs seuls, le volume prescrit se répartit environ 50,1 % / 50 % entre les deux modèles. Cette lecture décrit la structure programmée actuelle, pas encore sa réalisation sur la période. Les noms de créneaux restent des repères secondaires.",
+      "evidence": "lundi/vendredi · socle commun avec variantes"
+    },
+    {
+      "title": "Scénario: continuité de pratique si le rythme tient",
+      "kind": "disc_p7_practice_projection",
+      "disposition": "promoted_over_legacy",
+      "body": "Si tu maintiens environ 3,8 séances enregistrées par semaine pendant 21 jours, le scénario arithmétique donne ≈11,4 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables. Hypothèses: maintien d’environ 3,8 séances/semaine; couverture d’enregistrement comparable. Scénario déterministe sous hypothèse de maintien du rythme. Pas de fourchette statistique artificielle.",
+      "evidence": "horizon 21 j · ≈11,4 journées"
+    }
+  ],
+  "reserveTop7d": [
+    {
+      "title": "Hyperextension: 4 séances sur ces 30 jours",
+      "kind": "disc_structural_memory",
+      "disposition": "deepening_of_collective",
+      "body": "Hyperextension pèsent désormais 192 reps sur 4 séances des 30 derniers jours, soit 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment les jambes."
+    },
+    {
+      "title": "La reprise collective se poursuit cette semaine",
+      "kind": "disc_collective_return",
+      "disposition": "demoted_memory_familiarity",
+      "body": "La reprise commencée le 2026-10-30 après environ 2 semaines d’interruption individuelle (médiane) avait déjà été confirmée (2026-11-06, 2026-11-13…) ; elle se poursuit le 2026-12-04 : Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles, Tractions pronation, Tractions australiennes — prise serrée supination, Hyperextension, Tractions supination. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads, fessiers, hamstrings — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Tractions australiennes — prise pronation, Dips, Pompes déclinées…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Ce n’est pas une première confirmation : l’épisode était déjà documenté avant cette fenêtre."
+    },
+    {
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "kind": "disc_structural_memory",
+      "disposition": "historical_followup_context",
+      "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — mercredi: 3×12; dimanche: 3×10. Une baisse de répétitions peut donc refléter le passage d’une variante à l’autre, sans démontrer un recul de capacité. Sans appariement séance↔créneau ni série de volumes par variante, les hypothèses restent ouvertes."
+    },
+    {
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "kind": "disc_sleep_architecture",
+      "disposition": "autonomous",
+      "body": "Les séances dépassant 300 reps sont précédées de nuits à 9 h 06 vs 8 h de sommeil, 1 h 12 de REM contre 55 min. L’écart observé ne porte pas seulement sur la durée totale: rEM, éveil et recharge nocturne covarient aussi avec le volume du lendemain, sans preuve que l’architecture soit la cause. Le sommeil profond reste beaucoup plus stable (autour de 1 h 08)."
+    },
+    {
+      "title": "La structure du travail de ces 7 jours se lit dans les parts classifiables",
+      "kind": "disc_stimulus_mix",
+      "disposition": "autonomous",
+      "body": "Ces 7 jours répartissent 838 reps identifiées ainsi: 57,0 % de mouvements polyarticulaires contre 43,0 % d'isolation, 100,0 % de travail classé force contre 0,0 % d'endurance musculaire (sur le volume classifiable), 11,5 % de volume lesté, le reste au poids du corps, 14,1 % de tirage/poussée vertical contre 43,0 % d'horizontal. Ces parts décrivent le type de stimulus classifiable, pas une nature inventée pour les défis."
+    },
+    {
+      "title": "Les pas de ces 7 jours sont au-dessus de ton niveau des 30 jours d'avant",
+      "kind": "disc_steps_level",
+      "disposition": "autonomous",
+      "body": "Les jours avec un compte de pas exploitable se situent autour de 8 496 pas (médiane, 7 jours — les jours à 0 technique ou sans synchronisation sont exclus). Sur les 30 jours d'avant, la médiane est 5 757 pas (27 jours), soit environ 48 % de plus. Ce n'est pas une séance: c'est le déplacement quotidien, à côté de l'entraînement. Un zéro Garmin n'est pas traité comme « tu n'as pas marché »."
+    },
+    {
+      "title": "3 jours de renforcement consécutifs",
+      "kind": "disc_rhythm_streak",
+      "disposition": "autonomous",
+      "body": "Sur la période, la plus longue série de journées avec répétitions de renforcement atteint 3 jours calendaires d’affilée (4 jours actifs au total, soit ≈4 / semaine). Ce n’est pas le rythme moyen: c’est le pic de continuité observé."
+    },
+    {
+      "title": "Un bloc dépasse le niveau de séance de ces 7 jours",
+      "kind": "disc_calendar_rhythm",
+      "disposition": "autonomous",
+      "body": "Le 8 décembre 2026, la charge dépasse ton niveau de séance de la fenêtre (médiane 224 répétitions, pic 332). Sur 6 jours (sur 6 journées clôturées de la fenêtre de 7 jours; le jour en cours sans séance enregistrée n’est pas compté comme un creux), 4 ont une séance enregistrée et 2 n'en ont pas. Le pic vaut environ 1,5 fois la médiane de séance de la fenêtre: la médiane décrit l’habitude, le pic un point haut."
+    },
+    {
+      "title": "Le socle hebdomadaire n’est pas le même que ce qui structure une séance",
+      "kind": "disc_exercise_base",
+      "disposition": "autonomous",
+      "body": "Les mouvements les plus répétés ces 7 jours (pompes endurance (complémentaire) 100, hyperextension 48, tractions australiennes — prise pronation 48) forment le socle de la semaine. La séance du 8 décembre 2026 peut raconter autre chose: 100 pompes endurance (complémentaire), 48 développé couché incliné aux haltères, 40 pompes déclinées. On distingue donc les exercices que tu reproduis souvent de ceux qui structurent une séance dense — ce n'est pas le même signal."
+    },
+    {
+      "title": "Relevés de genoux à la barre: aucune répétition enregistrée sur cette fenêtre",
+      "kind": "disc_th_repertoire_journey",
+      "disposition": "autonomous",
+      "body": "Tu avais enregistré 300 répétitions de Relevés de genoux à la barre sur la période précédente. Aucune répétition de ce geste (même libellé) n’est enregistrée sur la fenêtre actuelle — cela concerne la pratique documentée du mouvement, pas un emplacement de programme isolé. Il faudra davantage d’observations pour savoir si ce mouvement a réellement quitté ta pratique, ou s’il s’agit seulement d’une période sans enregistrement de ce geste."
+    }
+  ]
+}

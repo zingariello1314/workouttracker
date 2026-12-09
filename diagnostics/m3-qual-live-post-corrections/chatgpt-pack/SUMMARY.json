@@ -1,0 +1,232 @@
+{
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "expectedDigest": "52cff6af",
+  "digestMatch": false,
+  "cardCount": 759,
+  "games": {
+    "A": {
+      "pass": true,
+      "counters": {
+        "missingClaims": 0,
+        "fusedSourcesRepublished": 0,
+        "unpairedDensities": 0,
+        "inventedCauses": 0,
+        "factualConflicts": 0,
+        "identityMerges": 0
+      },
+      "note": "exécuté sur insights 7d"
+    },
+    "B": {
+      "pass": true,
+      "counters": {
+        "referenceHits": 11,
+        "superficialOnly": 0,
+        "incorrectAttractive": 0
+      },
+      "note": "exécuté sur insights 7d"
+    },
+    "C": {
+      "pass": true,
+      "counters": {
+        "exactDuplicatesAccessible": 0,
+        "fusedSourcesAccessible": 0,
+        "admissiblePreserved": true,
+        "horizonConfusion": 0
+      },
+      "caseIds": [
+        "C-1"
+      ],
+      "note": "ne pas assimiler à C-2 si absent des cases"
+    }
+  },
+  "semanticCompareClasses": {
+    "conclusion_identique": 163,
+    "texte_seulement_modifie": 108,
+    "conclusion_enrichie": 67,
+    "conclusion_remplacee": 0,
+    "conclusion_sortie_legitimement": 12,
+    "conclusion_devenue_invalide": 0,
+    "conclusion_absente_sans_justification": 75
+  },
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-09",
+        "end": "2026-12-09"
+      },
+      "ms": 18481,
+      "all": 14,
+      "selected": 6,
+      "accessible": 14,
+      "priority": 6,
+      "reserve": 8
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-03",
+        "end": "2026-12-09"
+      },
+      "ms": 20273,
+      "all": 65,
+      "selected": 11,
+      "accessible": 64,
+      "priority": 11,
+      "reserve": 53
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-10",
+        "end": "2026-12-09"
+      },
+      "ms": 27788,
+      "all": 108,
+      "selected": 11,
+      "accessible": 104,
+      "priority": 11,
+      "reserve": 93
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-09",
+        "end": "2026-12-09"
+      },
+      "ms": 26824,
+      "all": 116,
+      "selected": 11,
+      "accessible": 114,
+      "priority": 11,
+      "reserve": 103
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-10",
+        "end": "2026-12-09"
+      },
+      "ms": 18801,
+      "all": 119,
+      "selected": 11,
+      "accessible": 115,
+      "priority": 11,
+      "reserve": 104
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-10",
+        "end": "2026-12-09"
+      },
+      "ms": 18350,
+      "all": 122,
+      "selected": 11,
+      "accessible": 118,
+      "priority": 11,
+      "reserve": 107
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-10",
+        "end": "2026-12-09"
+      },
+      "ms": 19979,
+      "all": 116,
+      "selected": 11,
+      "accessible": 114,
+      "priority": 11,
+      "reserve": 103
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-09"
+      },
+      "ms": 18183,
+      "all": 118,
+      "selected": 11,
+      "accessible": 116,
+      "priority": 11,
+      "reserve": 105
+    }
+  },
+  "priority7dRefresh": {
+    "generatedAt": "2026-12-09T19:53:15.997Z",
+    "fingerprint": "a2125959",
+    "note": "Après gate selectCollectively historical_followup_context",
+    "priority": [
+      {
+        "kind": "disc_composed_relative_concentration",
+        "title": "Concentration relative au-delà du volume général"
+      },
+      {
+        "kind": "disc_th_concentration_now",
+        "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours"
+      },
+      {
+        "kind": "disc_th_rhythm_trajectory",
+        "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant"
+      },
+      {
+        "kind": "disc_volume_shape",
+        "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude"
+      },
+      {
+        "kind": "disc_session_family_structure",
+        "title": "Ton programme s'organise en 3 familles de séances apparentées"
+      },
+      {
+        "kind": "disc_sleep_week",
+        "title": "Ta semaine concentre le volume derrière un petit nombre de nuits"
+      },
+      {
+        "kind": "disc_muscle_exposure_shift",
+        "title": "Triceps: moins de jours d’exposition qu’en période précédente"
+      },
+      {
+        "kind": "disc_session_family_variant",
+        "title": "Deux modèles de séance apparentés redistribuent un socle commun"
+      },
+      {
+        "kind": "disc_th_composition_now",
+        "title": "Les biceps portent une part nette de ces 7 jours"
+      },
+      {
+        "kind": "disc_p7_practice_projection",
+        "title": "Scénario: continuité de pratique si le rythme tient"
+      },
+      {
+        "kind": "disc_p7_recovery_context",
+        "title": "Exposition musculaire: rythme en évolution"
+      }
+    ],
+    "pseudoInPriority": [],
+    "reservePseudo": [
+      {
+        "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+        "disposition": "demoted_priority"
+      }
+    ]
+  }
+}

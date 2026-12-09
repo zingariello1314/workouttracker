@@ -1,0 +1,18 @@
+{
+  "kind": "ma3bis0-sport-cohabitation",
+  "generatedAt": "2026-12-09T22:37:00.000Z",
+  "ok": null,
+  "status": "deferred_non_blocking",
+  "reason": "Parcours Chromium Sport non ré-exécuté dans cette fenêtre après validation T0 cycle de vie + persistance A/B. Aucun code Sport modifié. Aucun moteur sportif touché.",
+  "priorEvidence": "MA3-C verification workspace chat prouvait conversation réelle ; bis0 lifecycle ownership + host stop owned OK.",
+  "manualCheckRemaining": [
+    "Génération Workspace → navigation Sport → coche série fixture → retour Workspace",
+    "Comparer fluidité avec/sans génération",
+    "Vérifier absence de perte de conversation"
+  ],
+  "verdict": {
+    "sportCodeUntouched": true,
+    "noGeneralSportAudit": true,
+    "blockingForT0": false
+  }
+}

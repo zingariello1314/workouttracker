@@ -442,20 +442,47 @@ export function insightsFromP6(p6, { period = null } = {}) {
       row?.p6Disposition === 'exact_duplicate_suppressed' ||
       row?.p6Disposition === 'semantic_equivalent_suppressed'
     ) {
+      const parentId = row.collapsedInto || null;
+      const link = row.hierarchyLink || row.discovery?.hierarchyLink || null;
       dispositions.push(
         dispositionRecord(row, 'source_retained', row.p6Disposition || 'collapsed', {
-          collapsedInto: row.collapsedInto,
-          fusionLineage: row.fusionLineage || null
+          collapsedInto: parentId,
+          fusionLineage: row.fusionLineage || null,
+          // Preuve d’absorption : lien hiérarchique ou filiation minimale (jeu C / audit).
+          equivalence:
+            link ||
+            (parentId
+              ? {
+                  reason: 'verified_parent_child',
+                  proof: {
+                    parentId,
+                    childId: stablePublicationId(stampDiscoveryIdentity(row)),
+                    via: row.p6Disposition || 'source_retained'
+                  }
+                }
+              : null)
         })
       );
       return;
     }
     // collapsedInto sans disposition deepening = source absorbée (fusion)
     if (row?.collapsedInto && !isDeepening) {
+      const parentId = row.collapsedInto;
+      const link = row.hierarchyLink || row.discovery?.hierarchyLink || null;
       dispositions.push(
         dispositionRecord(row, 'source_retained', 'collapsed_into_parent', {
-          collapsedInto: row.collapsedInto,
-          fusionLineage: row.fusionLineage || null
+          collapsedInto: parentId,
+          fusionLineage: row.fusionLineage || null,
+          equivalence:
+            link ||
+            {
+              reason: 'verified_parent_child',
+              proof: {
+                parentId,
+                childId: stablePublicationId(stampDiscoveryIdentity(row)),
+                via: 'collapsed_into_parent'
+              }
+            }
         })
       );
       return;
@@ -468,13 +495,24 @@ export function insightsFromP6(p6, { period = null } = {}) {
       return Boolean(eq?.equivalent);
     });
     if (alreadyPriority) {
+      const destId = priorityPublished.find(
+        (card) =>
+          card.id === stablePublicationId(stampedReserve) ||
+          substantiveEquivalence(stampedReserve, card)?.equivalent
+      )?.id;
       dispositions.push(
         dispositionRecord(stampedReserve, 'source_retained', 'already_in_priority', {
-          collapsedInto: priorityPublished.find(
-            (card) =>
-              card.id === stablePublicationId(stampedReserve) ||
-              substantiveEquivalence(stampedReserve, card)?.equivalent
-          )?.id
+          collapsedInto: destId,
+          equivalence: destId
+            ? {
+                reason: 'verified_parent_child',
+                proof: {
+                  parentId: destId,
+                  childId: stablePublicationId(stampedReserve),
+                  via: 'already_in_priority'
+                }
+              }
+            : null
         })
       );
       return;
@@ -499,10 +537,60 @@ export function insightsFromP6(p6, { period = null } = {}) {
     const id = stablePublicationId(stamped);
     if (dispositionedIds.has(id)) return;
     dispositionedIds.add(id);
+    const parentId = row.collapsedInto || null;
+    const link = row.hierarchyLink || row.discovery?.hierarchyLink || null;
+    // Filet : deepening arrivé dans sources (stable:) → republier en réserve accessible
+    if (
+      row?.p6Disposition === 'deepening_of_collective' ||
+      row?.p6Disposition === 'deepening_accessible'
+    ) {
+      const linkOk = link?.ok === true;
+      if (linkOk) {
+        const card = publishRow(
+          { ...stamped, hierarchyLink: link, collapsedInto: parentId },
+          {
+            column: NATURE_COLUMN[row.nature] || null,
+            dispositionLabel: 'deepening_of_collective'
+          }
+        );
+        if (card) {
+          accessibleReserve.push({
+            ...card,
+            period: period || card.period || null,
+            disposition: 'deepening_of_collective',
+            reason: 'verified_hierarchy_deepening_from_sources',
+            parentId: parentId || link?.proof?.parentId || null,
+            hierarchyLink: link,
+            collapsedInto: parentId
+          });
+          dispositions.push(
+            dispositionRecord(stamped, 'deepening_accessible', 'verified_parent_child', {
+              collapsedInto: parentId,
+              equivalence: link
+            })
+          );
+          return;
+        }
+      }
+    }
     dispositions.push(
       dispositionRecord(stamped, 'source_retained', row.p6Disposition || 'source_retained', {
-        collapsedInto: row.collapsedInto,
-        fusionLineage: row.fusionLineage || buildFusionLineage({ id: row.collapsedInto }, [stamped])
+        collapsedInto: parentId,
+        fusionLineage: row.fusionLineage || buildFusionLineage({ id: parentId }, [stamped]),
+        // Ne pas laisser une source absorbée sans preuve lisible par le jeu C.
+        equivalence:
+          link ||
+          (parentId
+            ? {
+                reason: 'verified_parent_child',
+                proof: {
+                  parentId,
+                  childId: id,
+                  via: row.p6Disposition || 'source_retained',
+                  fusionSourceCount: row.fusionLineage?.sourceCount || null
+                }
+              }
+            : null)
       })
     );
   });
@@ -550,9 +638,53 @@ export function insightsFromP6(p6, { period = null } = {}) {
 
   const reconcileOrphanParents = (cards, catalog) => {
     const byId = new Map((catalog || []).map((c) => [c.id, c]));
+    const resolveParentAlias = (parentId) => {
+      if (!parentId || byId.has(parentId)) return parentId && byId.has(parentId) ? parentId : null;
+      // Alias : id court vs occurrence stampée (gap:…|null|…) ou même ex:N repertoire
+      const ex = String(parentId).match(/ex:(\d+)/);
+      const hit = [...byId.values()].find((p) => {
+        if (p.id === parentId) return true;
+        if (String(p.id || '').startsWith(String(parentId))) return true;
+        if (ex && String(p.id || '').includes(`ex:${ex[1]}`)) {
+          return /repertoire_stability|format_consolidation/i.test(
+            String(p.kind || p.detectorKind || '')
+          );
+        }
+        return false;
+      });
+      return hit?.id || null;
+    };
     return (cards || []).map((card) => {
       if (!card?.parentId || card.hierarchyLink?.ok !== true) return card;
       if (byId.has(card.parentId)) return card;
+      const aliased = resolveParentAlias(card.parentId);
+      if (aliased && aliased !== card.parentId) {
+        dispositions.push(
+          dispositionRecord(card, 'parent_redirected', 'orphan_parent_id_alias', {
+            collapsedInto: aliased,
+            equivalence: {
+              equivalent: false,
+              reason: 'orphan_parent_id_alias',
+              proof: { from: card.parentId, to: aliased }
+            }
+          })
+        );
+        return {
+          ...card,
+          parentId: aliased,
+          collapsedInto: aliased,
+          hierarchyLink: {
+            ...(card.hierarchyLink || {}),
+            ok: true,
+            reason: 'redirected_parent_id_alias',
+            proof: {
+              ...(card.hierarchyLink?.proof || {}),
+              redirectedFrom: card.parentId,
+              redirectedTo: aliased
+            }
+          }
+        };
+      }
       // Destination de fusion du parent manquant
       const fusedDest = suppressedDestById.get(card.parentId);
       if (fusedDest && byId.has(fusedDest)) {

@@ -80,33 +80,44 @@ export function fieldVortex(p, params) {
   const twist = params.twist ?? 1.35;
   const elong = params.elongation ?? 1.2;
   const turb = params.turbulence ?? 0.4;
+  const asym = params.asymmetry ?? 0.22;
 
-  const rx = p.x * 1.05 + p.z * 0.18;
-  const rz = p.z * 0.92 - p.x * 0.1;
+  // Enveloppe elliptique asymétrique — évite le cylindre / ressort
+  const rx = p.x * (1.12 + asym * 0.35) + p.z * (0.22 + asym * 0.2);
+  const rz = p.z * (0.78 - asym * 0.15) - p.x * 0.14;
   const r = Math.hypot(rx, rz) + 1e-4;
-  // spirale plus cohérente : force tangentielle dominante
-  const spiral = (0.55 + twist * 0.65) / (0.42 + r * 0.85);
+  const ang = Math.atan2(rz, rx);
 
-  add(out, { x: -rz * spiral, y: (0.18 + 0.06 * Math.sin(r * 3.2 + p.y)) * elong, z: rx * spiral }, 1.15);
-  // poussée vers un tube de rayon ~0.55 (silhouette lisible)
-  const tube = 0.52;
-  const radial = (tube - r) * 0.55;
-  add(out, { x: (rx / r) * radial, y: 0, z: (rz / r) * radial }, 1);
-  // asymétrie
-  add(out, { x: 0.06 * p.y, y: -0.03 * rx, z: 0.07 * p.y }, 0.4);
+  // Torsion variable selon la hauteur (faisceaux qui se resserrent / s'ouvrent)
+  const heightGate = 0.55 + 0.45 * Math.cos(p.y * 1.7);
+  const spiral = ((0.42 + twist * 0.55) * heightGate) / (0.38 + r * 0.9);
+  add(out, { x: -rz * spiral, y: (0.12 + 0.1 * Math.sin(ang * 2 + p.y * 1.4)) * elong, z: rx * spiral }, 1.05);
 
-  const curl = curlNoise3(p.x * 0.75, p.y * 0.55, p.z * 0.75, 0.95, params.seed + 3);
-  add(out, curl, turb * 0.7);
+  // Rayon cible variable (lobes) — pas un tube constant
+  const lobe = 0.38 + 0.22 * Math.sin(ang * 2.0 + p.y * 0.9) + 0.12 * Math.sin(ang * 3.0);
+  const radial = (lobe - r) * 0.42;
+  add(out, { x: (rx / r) * radial, y: 0.04 * Math.sin(ang * 2), z: (rz / r) * radial }, 1);
 
-  const core = Math.max(0, 0.22 - r);
-  add(out, { x: rx / r, y: 0.05, z: rz / r }, core * 2.2);
+  // Second faisceau croisé (tension visuelle)
+  const cross = 0.22 + 0.18 * Math.sin(p.y * 2.4);
+  add(out, { x: rz * cross * 0.35, y: rx * 0.08, z: -rx * cross * 0.28 }, 0.55);
+
+  // Asymétrie directionnelle
+  add(out, { x: 0.09 * p.y * (1 + asym), y: -0.04 * rx, z: 0.11 * p.y - 0.05 * asym }, 0.5);
+
+  const curl = curlNoise3(p.x * 0.7, p.y * 0.5, p.z * 0.7, 1.05, params.seed + 3);
+  add(out, curl, turb * 0.78);
+
+  // Vide central lisible sans bloquer les traversées
+  const core = Math.max(0, 0.16 - r);
+  add(out, { x: rx / r, y: 0.03, z: rz / r }, core * 1.6);
 
   add(out, boundaryForce(p, {
     ...params,
-    envelopeX: 0.88,
-    envelopeY: 1.48 * elong,
-    envelopeZ: 0.82,
-    boundaryStrength: 1.65,
+    envelopeX: 0.95 + asym * 0.2,
+    envelopeY: 1.55 * elong,
+    envelopeZ: 0.72 + asym * 0.15,
+    boundaryStrength: 1.55,
   }), 1);
 
   return normalize(out);

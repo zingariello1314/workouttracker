@@ -100,9 +100,17 @@ export function composeCollectiveReturnReading({
   const confPrior = confDates.filter((d) => windowStart && d < windowStart);
   // Mission 35 — ancrer la prose sur la confirmation de la fenêtre, pas la première historique.
   const confCited = confInWindow[0] || confDates[0] || null;
+  const participantGaps = moves
+    .map((m) => Number(m.gapDays))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  const gapMedian =
+    participantGaps.length > 0
+      ? [...participantGaps].sort((a, b) => a - b)[Math.floor((participantGaps.length - 1) / 2)]
+      : null;
+  // Interruption typique des participants — jamais confondre avec spanDays (étalement des reprises).
   const weeksLabel =
-    moves[0]?.gapDays != null
-      ? `après environ ${Math.round(Number(moves[0].gapDays) / 7)} semaines d’interruption`
+    gapMedian != null
+      ? `après environ ${Math.round(gapMedian / 7)} semaines d’interruption individuelle (médiane)`
       : null;
 
   const fromMoves = moves.flatMap((m) =>
@@ -163,11 +171,17 @@ export function composeCollectiveReturnReading({
           .join(' ')
       : 'Les formats antérieurs ne sont pas tous documentés : la lecture reste limitée à la simultanéité et au lien structurel.';
 
-  const gaps = moves
-    .map((m) => Number(m.gapDays))
-    .filter((n) => Number.isFinite(n) && n > 0);
+  const gaps = participantGaps;
+  const spanBit =
+    Number.isFinite(Number(spanDays)) && Number(spanDays) >= 0
+      ? Number(spanDays) === 0
+        ? `Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement.`
+        : `Les dates de reprise s’étalent sur ${Math.round(Number(spanDays))} jour${
+            Number(spanDays) === 1 ? '' : 's'
+          } — cette étendue calendaire du groupe n’est pas la durée d’interruption de chaque mouvement.`
+      : null;
   const gapBit = gaps.length
-    ? `Les interruptions documentées vont de ${Math.min(...gaps)} à ${Math.max(...gaps)} jours.`
+    ? `Les interruptions individuelles documentées vont de ${Math.min(...gaps)} à ${Math.max(...gaps)} jours.`
     : null;
 
   const moveList = `${proseMoves
@@ -205,7 +219,33 @@ export function composeCollectiveReturnReading({
         ? `Les séances ultérieures (${confDates.join(', ')}) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.`
         : 'Une seule date de retour est documentée : la confirmation sur les séances suivantes reste à observer.';
 
-  const conclusion = [lead, familyBit, gapBit, formatBit, confirmationBit, baseConclusion ? null : null]
+  const otherSlotMoves = moves.filter(
+    (m) => Array.isArray(m.otherOccurrenceDates) && m.otherOccurrenceDates.length > 0
+  );
+  const otherSlotBit = otherSlotMoves.length
+    ? `Plusieurs mouvements avaient déjà une occurrence comparable dans un autre créneau du cycle (${otherSlotMoves
+        .slice(0, 4)
+        .map(
+          (m) =>
+            `${moveDisplayName(m) || 'mouvement'} : ${(m.otherOccurrenceDates || []).slice(0, 2).join(', ')}`
+        )
+        .join(' ; ')}${
+        otherSlotMoves.length > 4 ? '…' : ''
+      }) : l’interruption d’un emplacement${
+        gapMedian != null ? ` (médiane ≈ ${Math.round(gapMedian)} j.)` : ''
+      } n’équivaut pas à une absence générale du geste.`
+    : null;
+
+  const conclusion = [
+    lead,
+    familyBit,
+    gapBit,
+    spanBit,
+    otherSlotBit,
+    formatBit,
+    confirmationBit,
+    baseConclusion ? null : null
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -217,6 +257,8 @@ export function composeCollectiveReturnReading({
     stats: {
       moveCount: moves.length,
       spanDays,
+      episodeSpanDays: Number.isFinite(Number(spanDays)) ? Number(spanDays) : null,
+      regroupingThresholdDays: 14,
       returnDate,
       confirmationDates: confDates,
       fullRecoveryCount: full.length,
@@ -225,7 +267,10 @@ export function composeCollectiveReturnReading({
       referenceKind: 'last_before_gap',
       levelsDocumented: withLevels.length,
       gapMin: gaps.length ? Math.min(...gaps) : null,
-      gapMax: gaps.length ? Math.max(...gaps) : null
+      gapMax: gaps.length ? Math.max(...gaps) : null,
+      participantGapMin: gaps.length ? Math.min(...gaps) : null,
+      participantGapMax: gaps.length ? Math.max(...gaps) : null,
+      participantGapMedian: gapMedian
     }
   };
 }

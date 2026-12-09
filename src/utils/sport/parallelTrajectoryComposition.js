@@ -11,6 +11,227 @@ import {
   resolvePrimaryWindowSessionPopulation,
   validateSumMeanSampleConsistency
 } from './recapMetricContract';
+import { ASSERTION_SCOPE, KINSHIP_CONFIDENCE, attachAssertionScope } from './movementIdentity';
+import { getDayPlanSnapshot } from '../calendarDayPlanSnapshot';
+
+/**
+ * Lit la prescription historique depuis calendarDayPlanSnapshots pour un storageId.
+ * Ne reconstruit pas un plan courant ; abstient si snapshot absent.
+ */
+export function resolvePrescriptionFromDayPlanSnapshots(snapshot, exerciseId, dates = []) {
+  const id = String(exerciseId || '').replace(/^ex:/, '');
+  if (!snapshot?.calendarDayPlanSnapshots || !id) {
+    return { prescription: null, planProvenance: null, eligible: false, reason: 'no_snapshot_or_id' };
+  }
+  const found = [];
+  for (const date of dates || []) {
+    const day = getDayPlanSnapshot(snapshot, date);
+    if (!day?.exercises?.length) continue;
+    const hit = day.exercises.find((ex) => String(ex.storageId || ex.id) === id);
+    const series = String(hit?.series || '').trim();
+    if (series) {
+      found.push({
+        date,
+        series,
+        planProvenance: day.capturedAt ? 'historical_snapshot' : 'day_plan_snapshot'
+      });
+    }
+  }
+  if (!found.length) {
+    return { prescription: null, planProvenance: null, eligible: false, reason: 'series_absent_in_snapshots' };
+  }
+  const unique = [...new Set(found.map((f) => f.series))];
+  if (unique.length !== 1) {
+    return {
+      prescription: null,
+      planProvenance: null,
+      eligible: false,
+      reason: 'conflicting_prescriptions',
+      samples: found
+    };
+  }
+  return {
+    prescription: unique[0],
+    planProvenance: found[0].planProvenance,
+    eligible: true,
+    reason: null,
+    samples: found
+  };
+}
+
+/** Enrichit les metrics membres avec la Rx snapshot si absente (raccordement pipeline). */
+export function attachPrescriptionFromSnapshotsToMembers(members = [], snapshot = null) {
+  if (!snapshot) return members || [];
+  return (members || []).map((m) => {
+    const discovery = m?.discovery || m;
+    const metrics = discovery?.metrics || {};
+    if (metrics.prescription || metrics.series || metrics.plannedSeries) return m;
+    const exerciseId = metrics.exerciseId || metrics.storageId || String(subjectKey(discovery)).replace(/^ex:/, '');
+    const dates = Array.isArray(metrics.dates) ? metrics.dates : [];
+    const resolved = resolvePrescriptionFromDayPlanSnapshots(snapshot, exerciseId, dates);
+    if (!resolved.eligible) return m;
+    const nextMetrics = {
+      ...metrics,
+      prescription: resolved.prescription,
+      series: resolved.prescription,
+      planProvenance: resolved.planProvenance
+    };
+    if (m.discovery) {
+      return { ...m, discovery: { ...m.discovery, metrics: nextMetrics } };
+    }
+    return { ...m, metrics: nextMetrics };
+  });
+}
+
+/** Prescription commune lue sur les metrics des membres — jamais inventée. */
+function extractSharedProgramContext(members = [], snapshot = null) {
+  const enriched = attachPrescriptionFromSnapshotsToMembers(members, snapshot);
+  const rows = (enriched || []).map((m) => {
+    const metrics = m?.discovery?.metrics || m?.metrics || {};
+    const prescription =
+      metrics.prescription ||
+      metrics.series ||
+      metrics.plannedSeries ||
+      metrics.planSeries ||
+      null;
+    const planProvenance = metrics.planProvenance || null;
+    return { prescription: prescription ? String(prescription).trim() : null, planProvenance };
+  });
+  const withRx = rows.filter((r) => r.prescription);
+  const unique = [...new Set(withRx.map((r) => r.prescription))];
+  if (unique.length === 1 && withRx.length >= 2) {
+    const provenances = [...new Set(withRx.map((r) => r.planProvenance).filter(Boolean))];
+    return {
+      eligible: true,
+      sharedPrescription: unique[0],
+      planProvenance: provenances[0] || 'member_metrics',
+      members: enriched,
+      sportKnowledgeRefs: [
+        { id: 'sk.adaptive_regularity_tolerance', version: '1' },
+        { id: 'sk.outlier_session_not_trend', version: '1' }
+      ]
+    };
+  }
+  return {
+    eligible: false,
+    sharedPrescription: null,
+    planProvenance: null,
+    members: enriched,
+    sportKnowledgeRefs: []
+  };
+}
+
+/** Analyse séance-par-séance lorsque les totaux par date sont fournis. */
+function analyzeSessionPairGaps(members = [], sharedPrescription = null) {
+  const plannedReps = (() => {
+    const m = String(sharedPrescription || '').match(/(\d+)\s*[×x]\s*(\d+)/i);
+    if (!m) return null;
+    const n = Number(m[1]) * Number(m[2]);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  })();
+
+  const bySubject = (members || []).map((m) => {
+    const metrics = m?.discovery?.metrics || m?.metrics || {};
+    const sessions = Array.isArray(metrics.sessionTotals)
+      ? metrics.sessionTotals
+      : Array.isArray(metrics.dates) && metrics.totalReps != null
+        ? null
+        : null;
+    const detail = Array.isArray(metrics.sessionTotals)
+      ? metrics.sessionTotals
+          .map((s) => ({
+            date: s.date,
+            reps: Number(s.reps),
+            plannedReps: s.plannedReps != null ? Number(s.plannedReps) : plannedReps
+          }))
+          .filter((s) => s.date && Number.isFinite(s.reps))
+      : [];
+    return {
+      subject: subjectKey(m.discovery || m),
+      exerciseId: metrics.exerciseId || null,
+      name: metrics.name || metrics.exerciseName || null,
+      sessions: detail,
+      shortenedSessionEvent: metrics.shortenedSessionEvent || null
+    };
+  });
+
+  const allSessions = bySubject.flatMap((t) =>
+    t.sessions.map((s) => ({ ...s, subject: t.subject, event: t.shortenedSessionEvent }))
+  );
+  const shortSessions = allSessions.filter(
+    (s) =>
+      plannedReps != null &&
+      Number.isFinite(s.reps) &&
+      s.reps > 0 &&
+      s.reps < plannedReps * 0.7
+  );
+  const documentedShort = shortSessions.filter((s) => {
+    const ev = s.event;
+    return ev && ev.documented === true && (!ev.date || ev.date === s.date);
+  });
+
+  const weekdayPairs = countMondayFridayCyclePairs(bySubject);
+
+  return {
+    plannedReps,
+    trajectories: bySubject,
+    shortSessions,
+    documentedShortenedSessions: documentedShort,
+    repeatedShortfall: shortSessions.length >= 2,
+    canExplainShortened:
+      documentedShort.length === 1 &&
+      shortSessions.length === 1 &&
+      documentedShort[0].date === shortSessions[0].date,
+    weekdayPairs
+  };
+}
+
+/**
+ * Paires lundi→vendredi dans la fenêtre (lundi apparié au vendredi suivant ≤6 j).
+ * Ex. : lun 9/16/23 + ven 13/20/27 = 3 paires ; lun 30 non apparié.
+ */
+function countMondayFridayCyclePairs(trajectories = []) {
+  const all = (trajectories || []).flatMap((t) =>
+    (t.sessions || []).map((s) => ({
+      date: s.date,
+      reps: s.reps,
+      subject: t.subject,
+      dow: new Date(`${s.date}T12:00:00`).getDay()
+    }))
+  );
+  const mondays = all
+    .filter((s) => s.dow === 1)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const fridays = all
+    .filter((s) => s.dow === 5)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const usedFri = new Set();
+  const pairs = [];
+  const unpairedMondays = [];
+  for (const mon of mondays) {
+    const fri = fridays.find((f) => {
+      if (usedFri.has(f.date)) return false;
+      if (f.date <= mon.date) return false;
+      const ms =
+        new Date(`${f.date}T12:00:00`).getTime() - new Date(`${mon.date}T12:00:00`).getTime();
+      const days = ms / (24 * 3600 * 1000);
+      return days > 0 && days <= 6;
+    });
+    if (fri) {
+      usedFri.add(fri.date);
+      pairs.push({ monday: mon.date, friday: fri.date });
+    } else {
+      unpairedMondays.push(mon.date);
+    }
+  }
+  const unpairedFridays = fridays.filter((f) => !usedFri.has(f.date)).map((f) => f.date);
+  return {
+    completePairs: pairs,
+    completePairCount: pairs.length,
+    unpairedMondays,
+    unpairedFridays
+  };
+}
 
 function cleanTitle(row) {
   return String(row?.discovery?.title || row?.title || '')
@@ -124,7 +345,17 @@ function sessionFingerprint(row) {
   const m = d?.metrics || {};
   // Mission 30 — effectif lié aux totaux de fenêtre, pas à la longueur de l’arc.
   const population = resolvePrimaryWindowSessionPopulation(m);
-  const dates = population.dates;
+  const sessionTotalDates = Array.isArray(m.sessionTotals)
+    ? m.sessionTotals.map((s) => String(s?.date || '').slice(0, 10)).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x))
+    : [];
+  const dates =
+    population.dates?.length > 0
+      ? population.dates
+      : sessionTotalDates.length > 0
+        ? [...new Set(sessionTotalDates)].sort()
+        : Array.isArray(m.dates)
+          ? m.dates.map((x) => String(x).slice(0, 10)).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x))
+          : [];
   const reps = extractWindowTotalReps(d, m);
   const prev = extractPrevReps(d, m);
   const meanPerSession = extractPerSessionMean(d, m);
@@ -324,7 +555,10 @@ function collectSourceEvents(members) {
 /**
  * Compose une lecture structurelle informative et marque les membres comme approfondissements.
  */
-export function applyParallelTrajectoryComposition(rows = [], { voiceKey = null, window = null } = {}) {
+export function applyParallelTrajectoryComposition(
+  rows = [],
+  { voiceKey = null, window = null, snapshot = null } = {}
+) {
   const working = [...(rows || [])];
   const clusters = findParallelTrajectoryClusters(working);
   const composed = [];
@@ -430,26 +664,60 @@ export function applyParallelTrajectoryComposition(rows = [], { voiceKey = null,
     const deltas = trajectories.map((t) => t.delta).filter((n) => n != null);
     const allRising = deltas.length >= 2 && deltas.every((d) => d > 0);
 
+    const programCtx = extractSharedProgramContext(members, snapshot);
+    const sessionAnalysis = analyzeSessionPairGaps(
+      programCtx.members || members,
+      programCtx.sharedPrescription
+    );
+
+    const weekdayHint = (dateStr) => {
+      if (!dateStr) return '';
+      try {
+        const d = new Date(`${dateStr}T12:00:00`);
+        const day = d.getDay();
+        if (day === 1) return 'lundi';
+        if (day === 5) return 'vendredi';
+        return '';
+      } catch {
+        return '';
+      }
+    };
+
     const trajBits = trajectories
       .slice(0, 4)
       .map((t, idx) => {
-        const label = trajectories.length === 2 ? (idx === 0 ? 'première trajectoire' : 'seconde trajectoire') : `trajectoire ${idx + 1}`;
+        const wd =
+          weekdayHint((t.dates || [])[0]) ||
+          weekdayHint(sessionAnalysis.trajectories?.[idx]?.sessions?.[0]?.date);
+        const label =
+          trajectories.length === 2
+            ? wd
+              ? `occurrence du ${wd}`
+              : idx === 0
+                ? 'première occurrence'
+                : 'seconde occurrence'
+            : wd
+              ? `occurrence ${wd}`
+              : `occurrence ${idx + 1}`;
         let recent;
         let prev = '';
         if (t.recentReps != null) {
-          recent = `${t.recentReps} répétitions (total fenêtre)`;
-          if (t.prevReps != null) {
-            prev = ` (réf. antérieure ${t.prevReps}${t.delta != null ? `, Δ${t.delta > 0 ? '+' : ''}${t.delta}` : ''})`;
+          recent = `${t.recentReps} répétitions réalisées`;
+          // Ne citer « auparavant » que si le comparateur apporte une info distincte.
+          if (
+            t.prevReps != null &&
+            t.delta != null &&
+            t.delta !== 0 &&
+            Number(t.prevReps) !== Number(t.recentReps)
+          ) {
+            const deltaBit =
+              t.delta > 0
+                ? `, soit ${t.delta} de plus qu’auparavant`
+                : `, soit ${Math.abs(t.delta)} de moins qu’auparavant`;
+            prev = ` (${t.prevReps} auparavant${deltaBit})`;
           }
         } else if (t.meanPerSession != null) {
-          recent = `≈${t.meanPerSession} répétitions/séance`;
-          if (t.prevMeanPerSession != null) {
-            prev = ` (réf. antérieure ≈${t.prevMeanPerSession}/séance${
-              t.delta != null ? `, Δ${t.delta > 0 ? '+' : ''}${t.delta}` : ''
-            })`;
-          } else {
-            prev = ' (comparateur total antérieur absent — pas de delta de volume de fenêtre)';
-          }
+          recent = `${t.meanPerSession} répétitions par séance en moyenne`;
         } else {
           recent = 'volume récent non chiffré';
         }
@@ -459,36 +727,133 @@ export function applyParallelTrajectoryComposition(rows = [], { voiceKey = null,
       .join(' ; ');
 
     const aspect = parallelPhenomenonAspect(fingerprints, obsSpan);
-    const title = `${name} : ${uniqueSubjects.length} trajectoires parallèles${
-      meanSessions != null ? ` (~${meanSessions} séances)` : ''
-    }`;
+    const totals = trajectories.map((t) => t.recentReps).filter((n) => Number.isFinite(n));
+    const exactTotalsBit =
+      totals.length >= 2 ? `${totals.map((n) => Math.round(n)).join(' et ')} répétitions` : null;
+    const sessionCountsDistinct =
+      sessionCounts.length >= 2 && new Set(sessionCounts.map((n) => Math.round(n))).size > 1;
+    const sessionBit = sessionCountsDistinct
+      ? ` (${sessionCounts.map((n) => Math.round(n)).join(' et ')} séances)`
+      : meanSessions != null
+        ? ` (${Math.round(meanSessions)} séances chacune)`
+        : '';
+
+    let title;
+    if (programCtx.eligible && sessionAnalysis.canExplainShortened) {
+      title = `${name} : régularité de programme préservée malgré une séance écourtée`;
+    } else if (programCtx.eligible && sessionAnalysis.shortSessions.length === 1) {
+      title = `${name} : réalisation proche sur deux créneaux, un écart ponctuel non expliqué`;
+    } else if (programCtx.eligible && nearRange) {
+      title = `${name} : réalisation régulière sur deux créneaux du programme${sessionBit}`;
+    } else if (uniqueSubjects.length === 2) {
+      title = `${name} : deux occurrences distinctes à comparer${sessionBit}`;
+    } else {
+      title = `${name} : ${uniqueSubjects.length} occurrences distinctes à comparer${sessionBit}`;
+    }
+
     const volumeUnitLabel =
-      volumeBasis === 'per_session_mean' ? 'répétitions/séance' : 'répétitions (total fenêtre)';
-    const nTraj =
-      uniqueSubjects.length === 2 ? 'Deux' : uniqueSubjects.length === 3 ? 'Trois' : `${uniqueSubjects.length}`;
+      volumeBasis === 'per_session_mean' ? 'répétitions par séance' : 'répétitions sur la période';
     const ofName = /^[AEIOUÀÂÄÉÈÊËÎÏÔÖÙÛÜYaeiouàâäéèêëîïôöùûüy]/i.test(String(name || ''))
       ? `d’${name}`
       : `de ${name}`;
-    const proximityBit =
-      tightlyConverged && meanReps != null
-        ? `${nTraj} trajectoires distinctes ${ofName} convergent vers environ ${meanReps} ${volumeUnitLabel} chacune sur la fenêtre d’observation (${obsStart} → ${obsEnd}).`
-        : nearRange && meanReps != null
-          ? `${nTraj} trajectoires distinctes ${ofName} se situent dans une fourchette proche (≈${meanReps} ${volumeUnitLabel} ; écart max ≈${Math.round(
-              (volumeSpreadRatio - 1) * 100
-            )} %) sur la fenêtre d’observation (${obsStart} → ${obsEnd}).`
-          : `${nTraj} trajectoires distinctes ${ofName} présentent un rythme comparable.`;
+
+    let proximityBit;
+    if (programCtx.eligible && exactTotalsBit) {
+      proximityBit = `Sur la période ${obsStart} → ${obsEnd}, les deux créneaux ${ofName} totalisent ${exactTotalsBit}${
+        sessionAnalysis.plannedReps != null
+          ? ` (prescription commune ${programCtx.sharedPrescription} = ${sessionAnalysis.plannedReps} reps/séance)`
+          : programCtx.sharedPrescription
+            ? ` (prescription commune ${programCtx.sharedPrescription})`
+            : ''
+      }.`;
+    } else if (tightlyConverged && meanReps != null) {
+      proximityBit = `Les deux créneaux ${ofName} totalisent chacun environ ${meanReps} ${volumeUnitLabel} entre le ${obsStart} et le ${obsEnd}.`;
+    } else if (nearRange && meanReps != null) {
+      proximityBit = `Les deux créneaux ${ofName} restent proches (${exactTotalsBit || `≈ ${meanReps} ${volumeUnitLabel}`} ; écart maximal d’environ ${Math.round(
+        (volumeSpreadRatio - 1) * 100
+      )} %) entre le ${obsStart} et le ${obsEnd}.`;
+    } else {
+      proximityBit = `Les occurrences ${ofName} présentent des volumes distincts à comparer.`;
+    }
+
+    const programBit = programCtx.eligible
+      ? `La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre les deux emplacements.`
+      : null;
+    let exceptionBit = null;
+    if (programCtx.eligible && sessionAnalysis.canExplainShortened) {
+      const short = sessionAnalysis.documentedShortenedSessions[0];
+      const delta =
+        sessionAnalysis.plannedReps != null
+          ? sessionAnalysis.plannedReps - short.reps
+          : null;
+      exceptionBit =
+        `La séance du ${short.date} est documentée comme écourtée ` +
+        `(${short.reps} répétitions contre ${sessionAnalysis.plannedReps} prescrites` +
+        (delta != null ? `, soit ${delta} de moins` : '') +
+        `) : cet écart ponctuel explique la différence de volume entre les créneaux, ` +
+        `sans invalider la régularité des autres séances observées.`;
+    } else if (
+      programCtx.eligible &&
+      sessionAnalysis.shortSessions.length === 1 &&
+      !sessionAnalysis.canExplainShortened
+    ) {
+      const short = sessionAnalysis.shortSessions[0];
+      exceptionBit =
+        `Le ${short.date}, ${short.reps} répétitions seulement sont enregistrées ` +
+        `pour une prescription ${programCtx.sharedPrescription}` +
+        (sessionAnalysis.plannedReps != null ? ` (${sessionAnalysis.plannedReps})` : '') +
+        ` ; aucune justification n’est disponible — on ne peut pas affirmer une séance volontairement écourtée, ni en déduire une baisse de capacité.`;
+    } else if (programCtx.eligible && sessionAnalysis.repeatedShortfall) {
+      exceptionBit =
+        `Plusieurs séances restent sous la prescription commune : l’écart n’est pas réduit à une exception unique.`;
+    } else if (programCtx.eligible) {
+      exceptionBit =
+        `Un écart de volume entre créneaux n’implique pas une séance écourtée tant qu’un événement spécifique n’est pas démontré.`;
+    }
+
+    const pairBit = (() => {
+      const wp = sessionAnalysis.weekdayPairs;
+      if (wp && Number.isFinite(wp.completePairCount) && wp.completePairCount > 0) {
+        const n = wp.completePairCount;
+        const head =
+          n === 1
+            ? 'Une paire lundi–vendredi entièrement observée'
+            : n === 3
+              ? 'Trois paires lundi–vendredi entièrement observées'
+              : `${n} paires lundi–vendredi entièrement observées`;
+        const unpairedMon = (wp.unpairedMondays || [])[0];
+        const unpairedFri = (wp.unpairedFridays || [])[0];
+        const unpaired = unpairedMon
+          ? ` Le lundi ${unpairedMon} n’est pas apparié à un vendredi dans cette fenêtre.`
+          : unpairedFri
+            ? ` Le vendredi ${unpairedFri} n’est pas apparié à un lundi dans cette fenêtre.`
+            : '';
+        return `${head}.${unpaired}`;
+      }
+      const left = sessionAnalysis.trajectories?.[0]?.sessions || [];
+      const right = sessionAnalysis.trajectories?.[1]?.sessions || [];
+      if (left.length < 2 || right.length < 2) return null;
+      const paired = Math.min(left.length, right.length);
+      const unpaired =
+        left.length !== right.length
+          ? ` La dernière séance d’un créneau (${left.length > right.length ? left[left.length - 1]?.date : right[right.length - 1]?.date}) n’a pas de paire complète dans cette fenêtre.`
+          : '';
+      return `Parmi les séances observées, ${paired} paire${paired > 1 ? 's' : ''} de créneaux sont comparables.${unpaired}`;
+    })();
+
     const body = [
       proximityBit,
       trajBits ? `${trajBits}.` : null,
-      allRising
-        ? 'Chaque trajectoire progresse par rapport à sa propre référence antérieure.'
-        : !converged && meanReps != null
-          ? `Volume typique ≈${meanReps} ${volumeUnitLabel} par trajectoire.`
-          : null,
+      programBit,
+      pairBit,
+      exceptionBit,
+      allRising && !programCtx.eligible
+        ? 'Chacun progresse par rapport à sa propre période antérieure.'
+        : null,
       temporalMismatch
-        ? `Cette lecture s’appuie sur une fenêtre d’observation récente (${obsStart} → ${obsEnd}) ; elle ne constitue pas à elle seule le récit de l’horizon long.`
-        : 'Les enregistrements restent distincts ; la lecture utile est structurelle, pas deux priorités redondantes.',
-      'Preuves individuelles conservées en approfondissement.'
+        ? `Cette lecture s’appuie sur une fenêtre récente (${obsStart} → ${obsEnd}) ; elle ne résume pas à elle seule un horizon plus long.`
+        : 'Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires.',
+      'Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.'
     ]
       .filter(Boolean)
       .join(' ');
@@ -505,7 +870,8 @@ export function applyParallelTrajectoryComposition(rows = [], { voiceKey = null,
         ...members.map((r) => Number(r.discovery?.informativeValue ?? r.informativeValue) || 40),
         70
       ) + (temporalMismatch ? 0 : 8),
-      metrics: {
+      metrics: attachAssertionScope(
+        {
         producer: 'parallelTrajectoryComposition',
         parallelSubjects: uniqueSubjects,
         memberFingerprints: fingerprints,
@@ -517,6 +883,21 @@ export function applyParallelTrajectoryComposition(rows = [], { voiceKey = null,
         narrativeAuthority: 'composition',
         thesis: 'parallel_storage_trajectories',
         exerciseId: null,
+        prescription: programCtx.sharedPrescription || null,
+        planProvenance: programCtx.planProvenance || null,
+        sportKnowledgeRefs: programCtx.sportKnowledgeRefs || [],
+        sessionAnalysis: {
+          plannedReps: sessionAnalysis.plannedReps,
+          shortSessionDates: sessionAnalysis.shortSessions.map((s) => s.date),
+          documentedShortened: sessionAnalysis.canExplainShortened,
+          repeatedShortfall: sessionAnalysis.repeatedShortfall,
+          weekdayPairs: sessionAnalysis.weekdayPairs || null,
+          trajectories: sessionAnalysis.trajectories.map((t) => ({
+            subject: t.subject,
+            exerciseId: t.exerciseId,
+            sessions: t.sessions
+          }))
+        },
         // Sujet = trajectoires réelles, pas period_activity
         subjectKey: `parallel:${uniqueSubjects.slice().sort().join('+')}`,
         name,
@@ -564,6 +945,15 @@ export function applyParallelTrajectoryComposition(rows = [], { voiceKey = null,
         // Mission 27 — identité de phénomène inclut dimension/épisode, pas seulement les sujets
         conclusionKey: `parallel_traj|${uniqueSubjects.slice().sort().join('+')}|${aspect}|${uniqueSubjects.length}`
       },
+        {
+          assertionScope: ASSERTION_SCOPE.MOVEMENT_SAME_NAME_UNCONFIRMED,
+          kinshipConfidence: KINSHIP_CONFIDENCE.NAME_ONLY,
+          storageIds: uniqueSubjects,
+          related: true,
+          equivalenceEstablished: false,
+          merged: false
+        }
+      ),
       drafting: { authority: 'composition' },
       childIds: [],
       hierarchyChildren: []

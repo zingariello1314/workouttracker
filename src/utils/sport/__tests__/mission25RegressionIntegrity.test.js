@@ -93,7 +93,9 @@ describe('Mission 25 — stabilité parallèles / compteurs', () => {
     expect(parallel.claim).toBeTruthy();
     const card = publishableP6Card(parallel, { disposition: 'priority' });
     expect(card?.claim).toBeTruthy();
-    expect(card?.title).toMatch(/trajectoires parallèles|créneaux parallèles/i);
+    expect(card?.title).toMatch(
+      /historiques distincts|trajectoires parallèles|créneaux parallèles|même rythme/i
+    );
   });
 
   it('injection d’erreur après composition → pas de pack P6 valide silencieux', () => {

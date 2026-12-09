@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import MiStatusPill from '../components/MiStatusPill';
 import CapabilityGlyph from '../components/CapabilityGlyph';
 import TrinityVisual from '../visuals/TrinityVisual';
 import { MI_CAPABILITY_FAMILIES, MI_STARTERS } from '../miTheme';
+import { useOptionalAssistantRuntime } from '../runtime/AssistantRuntimeContext';
 
 function formatRelative(ts) {
   if (!ts) return '';
@@ -23,16 +24,61 @@ export default function AccueilSpace({
   onOpenMemory,
   onUiPrefsChange,
   assistantStatus = 'pending',
+  assistantLabel = null,
+  onOpenPairing,
+  onStartAssistant,
   uiPrefs = {},
 }) {
   const [draft, setDraft] = useState('');
+  const [remoteWorks, setRemoteWorks] = useState([]);
+  const runtime = useOptionalAssistantRuntime();
   const drafts = uiPrefs.drafts || [];
 
+  useEffect(() => {
+    let cancelled = false;
+    const client = runtime?.client;
+    if (!client?.listWorks || !runtime?.sessionPresent) {
+      setRemoteWorks([]);
+      return undefined;
+    }
+    client
+      .listWorks()
+      .then((out) => {
+        if (cancelled) return;
+        const items = out?.json?.result?.items || [];
+        setRemoteWorks(Array.isArray(items) ? items : []);
+      })
+      .catch(() => {
+        if (!cancelled) setRemoteWorks([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [runtime?.client, runtime?.sessionPresent, runtime?.hostStatus]);
+
   const recent = useMemo(() => {
-    return [...drafts]
+    const fromWorks = (remoteWorks || []).map((w) => ({
+      id: w.primaryConversationId || w.id,
+      workId: w.id,
+      title: w.title || 'Sans titre',
+      updatedAt: typeof w.updatedAt === 'number' ? w.updatedAt * 1000 : w.updatedAt,
+      messages: [{ role: 'assistant' }],
+      persistent: true,
+      pinned: Boolean(w.pinned),
+    }));
+    const local = (drafts || []).map((d) => ({ ...d, persistent: Boolean(d.remoteConversationId) }));
+    const merged = [...fromWorks, ...local];
+    const seen = new Set();
+    return merged
+      .filter((d) => {
+        const key = d.workId || d.id;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
       .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
       .slice(0, 5);
-  }, [drafts]);
+  }, [drafts, remoteWorks]);
 
   const start = () => {
     const text = draft.trim();
@@ -77,7 +123,11 @@ export default function AccueilSpace({
                     >
                       <span className="mi-work-item__title">{d.title || 'Sans titre'}</span>
                       <span className="mi-work-item__meta mi-mono">
-                        {d.messages?.length ? 'Conversation' : 'Brouillon'}
+                        {d.persistent
+                          ? 'Travail'
+                          : d.messages?.length
+                            ? 'Conversation'
+                            : 'Brouillon'}
                         {d.updatedAt ? ` · ${formatRelative(d.updatedAt)}` : ''}
                       </span>
                     </button>
@@ -145,43 +195,66 @@ export default function AccueilSpace({
             <p className="mi-brand-question">Que souhaitez-vous comprendre aujourd’hui ?</p>
             <div className="mi-link-row mi-accueil-status">
               <MiStatusPill
-                status={assistantStatus === 'ok' ? 'ok' : 'pending'}
+                status={
+                  assistantStatus === 'ready' || assistantStatus === 'ok'
+                    ? 'ok'
+                    : assistantStatus === 'error'
+                      ? 'error'
+                      : 'pending'
+                }
                 label={
-                  assistantStatus === 'ok'
-                    ? 'Service Assistant joignable'
-                    : 'En attente de connexion'
+                  assistantLabel ||
+                  (assistantStatus === 'ready' || assistantStatus === 'ok'
+                    ? 'Trinity disponible'
+                    : assistantStatus === 'waiting'
+                      ? 'Appairage requis'
+                      : assistantStatus === 'offline'
+                        ? 'Trinity arrêtée'
+                        : 'En attente de connexion')
                 }
               />
+              {assistantStatus === 'offline' || assistantStatus === 'pending' ? (
+                <button type="button" className="mi-btn mi-btn--ghost" onClick={() => onStartAssistant?.()}>
+                  Démarrer
+                </button>
+              ) : null}
+              {assistantStatus === 'waiting' || assistantStatus === 'offline' ? (
+                <button type="button" className="mi-btn mi-btn--ghost" onClick={() => onOpenPairing?.()}>
+                  Appairer
+                </button>
+              ) : null}
             </div>
           </div>
 
-          <div className="mi-compose mi-compose--hero">
-            <textarea
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  start();
-                }
-              }}
-              rows={2}
-              placeholder="Écrivez votre question… (ouvre l’Espace de travail)"
-              aria-label="Démarrer une conversation"
-            />
-            <div className="mi-compose__actions">
-              <button type="button" className="mi-btn mi-btn--primary" onClick={start}>
-                Envoyer
-              </button>
-              <button
-                type="button"
-                className="mi-btn mi-btn--ghost"
-                disabled
-                title="Microphone — non raccordé"
-                aria-label="Microphone indisponible"
-              >
-                Mic
-              </button>
+          <div className="mi-compose mi-compose--hero mi-compose--instrument">
+            <div className="mi-compose__field">
+              <textarea
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    start();
+                  }
+                }}
+                rows={2}
+                placeholder="Écrivez votre question… (ouvre l’Espace de travail)"
+                aria-label="Démarrer une conversation"
+              />
+              <div className="mi-compose__actions">
+                <button
+                  type="button"
+                  className="mi-btn mi-btn--ghost mi-compose__mic"
+                  disabled
+                  title="Microphone — non raccordé"
+                  aria-label="Microphone indisponible"
+                >
+                  Mic
+                </button>
+                <button type="button" className="mi-btn mi-btn--primary" onClick={start}>
+                  Envoyer
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -193,14 +266,20 @@ export default function AccueilSpace({
             <h2 className="mi-title mi-title--panel">Centre d’observation</h2>
             <div className="mi-observe-art" aria-hidden>
               <svg viewBox="0 0 160 72" width="100%" height="72">
-                <rect x="4" y="8" width="152" height="56" rx="2" fill="none" stroke="rgba(150,120,255,0.25)" />
+                <circle cx="80" cy="36" r="28" fill="none" stroke="rgba(150,120,255,0.22)" strokeWidth="1" />
+                <circle cx="80" cy="36" r="18" fill="none" stroke="rgba(196,201,208,0.28)" strokeWidth="0.9" />
+                <circle cx="80" cy="36" r="9" fill="none" stroke="rgba(255,171,97,0.4)" strokeWidth="1" />
+                <circle cx="80" cy="36" r="2.2" fill="rgba(244,240,250,0.55)" />
                 <path
-                  d="M12 52 L36 28 L58 40 L82 18 L108 44 L148 22"
-                  fill="none"
-                  stroke="rgba(196,201,208,0.45)"
-                  strokeWidth="1.1"
+                  d="M80 8 V14 M80 58 V64 M52 36 H58 M102 36 H108"
+                  stroke="rgba(196,201,208,0.35)"
+                  strokeWidth="0.85"
                 />
-                <circle cx="82" cy="18" r="2.5" fill="rgba(255,171,97,0.7)" />
+                <path
+                  d="M62 22 L70 30 M98 22 L90 30 M62 50 L70 42 M98 50 L90 42"
+                  stroke="rgba(150,120,255,0.3)"
+                  strokeWidth="0.75"
+                />
               </svg>
             </div>
             <div className="mi-empty-state">
@@ -218,7 +297,12 @@ export default function AccueilSpace({
               <li>
                 <span className="mi-env-label">Assistant</span>
                 <span className="mi-env-value">
-                  {assistantStatus === 'ok' ? 'Joignable' : 'En attente'}
+                  {assistantLabel ||
+                    (assistantStatus === 'ready' || assistantStatus === 'ok'
+                      ? 'Joignable'
+                      : assistantStatus === 'offline'
+                        ? 'Arrêtée'
+                        : 'En attente')}
                 </span>
               </li>
               <li>

@@ -59,7 +59,7 @@ export function describeStepReadings({
       title: up
         ? `Les pas de ${thisPeriod} sont au-dessus de ton niveau des 30 jours d'avant`
         : `Les pas de ${thisPeriod} sont en dessous de ton niveau des 30 jours d'avant`,
-      body: `Les jours avec un compte de pas se situent autour de ${fmt(nowMed)} pas (médiane, ${current.length} jours). Sur les 30 jours d'avant, la médiane est ${fmt(priorMed)} pas (${prior.length} jours), soit environ ${Math.abs(Math.round(delta))} % ${up ? 'de plus' : 'de moins'}. Ce n'est pas une séance : c'est le déplacement quotidien, à côté de l'entraînement.`,
+      body: `Les jours avec un compte de pas exploitable se situent autour de ${fmt(nowMed)} pas (médiane, ${current.length} jours — les jours à 0 technique ou sans synchronisation sont exclus). Sur les 30 jours d'avant, la médiane est ${fmt(priorMed)} pas (${prior.length} jours), soit environ ${Math.abs(Math.round(delta))} % ${up ? 'de plus' : 'de moins'}. Ce n'est pas une séance : c'est le déplacement quotidien, à côté de l'entraînement. Un zéro Garmin n'est pas traité comme « tu n'as pas marché ».`,
       evidence: `${fmt(nowMed)} vs ${fmt(priorMed)} pas`
     });
   }

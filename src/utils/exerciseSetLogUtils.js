@@ -213,51 +213,106 @@ export function getOrBuildExerciseSetLog(workoutData, storageKey, exercise) {
 }
 
 /**
+ * Cohérence reps ↔ somme des séries (sans migration destructive).
+ * @returns {{ status: 'ok'|'missing_sets'|'contradiction'|'empty', repsTotal: number, setsSum: number|null, method: string|null, setCount: number|null }}
+ */
+export function classifyRepsSetLogConsistency(workoutData, storageKey) {
+  const repsTotal = Math.max(0, Math.floor(Number(workoutData?.reps?.[storageKey]) || 0));
+  const raw = workoutData?.exerciseSetLogs?.[storageKey];
+  if (!raw || !Array.isArray(raw.sets) || raw.sets.length === 0) {
+    return {
+      status: repsTotal > 0 ? 'missing_sets' : 'empty',
+      repsTotal,
+      setsSum: null,
+      method: null,
+      setCount: null
+    };
+  }
+  const setsSum = raw.sets.reduce(
+    (sum, set) => sum + Math.max(0, Math.floor(Number(set?.reps) || 0)),
+    0
+  );
+  const method = raw.inference?.method || null;
+  return {
+    status: setsSum === repsTotal ? 'ok' : 'contradiction',
+    repsTotal,
+    setsSum,
+    method,
+    setCount: raw.sets.length
+  };
+}
+
+function isUserValidatedSetLog(existing) {
+  const method = existing?.inference?.method;
+  return method === SET_INFERENCE_METHOD.MANUAL;
+}
+
+/**
+ * Édition du total réalisé (Aujourd’hui / Calendrier) — L1F.
+ *
+ * Politique :
+ * - Sans log : le total fait autorité ; aucune décomposition inventée.
+ * - Log dont la somme = nouveau total : inchangé.
+ * - Autofill / prescription / habit / legacy contradictoire : strip du détail
+ *   (non fiable) ; le total validé gagne.
+ * - Log **manuel** contradictoire : **ne redistribue jamais** silencieusement.
+ *   Le total validé gagne ; l’ancien détail est retiré de l’observation active
+ *   et archivé en métadonnée non authoritative (`supersededSetDetail`) pour
+ *   traçabilité — pas une preuve de format pour la nouvelle réalisation.
+ */
+export function reconcileRepsTotalEdit(workoutData, storageKey, exercise, newRepsTotal) {
+  const total = Math.max(0, Math.floor(Number(newRepsTotal) || 0));
+  const withReps = {
+    ...workoutData,
+    reps: {
+      ...(workoutData?.reps || {}),
+      [storageKey]: total > 0 ? String(total) : ''
+    }
+  };
+  const existing = normalizeExerciseSetLog(workoutData?.exerciseSetLogs?.[storageKey]);
+  if (!existing?.sets?.length) {
+    return withReps;
+  }
+
+  const oldSum = existing.sets.reduce((sum, set) => sum + Math.max(0, set.reps), 0);
+  if (oldSum === total) {
+    return withReps;
+  }
+
+  const stripped = stripExerciseSetLogForKeys(withReps, [storageKey]);
+  const wasManual = isUserValidatedSetLog(existing);
+  // Archive explicite (non consommée comme observation structurée fiable).
+  const superseded = {
+    ...(stripped.supersededSetDetails && typeof stripped.supersededSetDetails === 'object'
+      ? stripped.supersededSetDetails
+      : {}),
+    [storageKey]: {
+      at: new Date().toISOString(),
+      reason: wasManual
+        ? 'manual_sets_invalidated_by_total_edit'
+        : 'autofill_sets_invalidated_by_total_edit',
+      previousMethod: existing.inference?.method || null,
+      previousSetsSum: oldSum,
+      newTotal: total,
+      previousSets: existing.sets.map((s) => ({
+        reps: s.reps,
+        weight: s.weight ?? null,
+        weightMode: s.weightMode || null
+      }))
+    }
+  };
+  return {
+    ...stripped,
+    supersededSetDetails: superseded
+  };
+}
+
+/**
  * Met à jour le total reps dans exerciseSetLogs (redistribue ou dérive depuis legacy).
+ * Délègue à reconcileRepsTotalEdit pour respecter autofill ≠ réalisation.
  */
 export function syncExerciseSetLogTotalReps(workoutData, storageKey, exercise, newRepsTotal) {
-  const total = Math.max(0, Math.floor(Number(newRepsTotal) || 0));
-  const perArm = workoutData?.exerciseWeightPerArm?.[storageKey] === true;
-  const existing = normalizeExerciseSetLog(workoutData?.exerciseSetLogs?.[storageKey]);
-
-  if (existing?.inference?.method === SET_INFERENCE_METHOD.MANUAL) {
-    const oldTotal = existing.sets.reduce((sum, set) => sum + Math.max(0, set.reps), 0);
-    let sets = existing.sets.map((set) => {
-      if (oldTotal <= 0) {
-        const each = Math.floor(total / existing.sets.length);
-        return { ...set, reps: each };
-      }
-      return {
-        ...set,
-        reps: Math.max(0, Math.round((set.reps * total) / oldTotal))
-      };
-    });
-    let sum = sets.reduce((s, set) => s + set.reps, 0);
-    let i = sets.length - 1;
-    while (sum < total && i >= 0) {
-      sets[i] = { ...sets[i], reps: sets[i].reps + 1 };
-      sum += 1;
-      i -= 1;
-    }
-    while (sum > total && i >= 0) {
-      if (sets[i].reps > 0) {
-        sets[i] = { ...sets[i], reps: sets[i].reps - 1 };
-        sum -= 1;
-      }
-      i -= 1;
-    }
-    return applyExerciseSetLog(workoutData, storageKey, sets, { perArm });
-  }
-
-  const built = buildSetLogFromPrescription(exercise, {
-    totalReps: total,
-    workoutData,
-    storageKey
-  });
-  if (!built?.sets?.length) {
-    return workoutData;
-  }
-  return applyExerciseSetLog(workoutData, storageKey, built.sets, { perArm, inferenceMeta: built.inference, weightInference: built.weightInference });
+  return reconcileRepsTotalEdit(workoutData, storageKey, exercise, newRepsTotal);
 }
 
 /**

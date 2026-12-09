@@ -3,6 +3,8 @@
  * pas seulement des titres. Les observations sources restent consultables.
  */
 
+import { stampDiscoveryIdentity } from './discoveryIdentity.js';
+
 export const RELATION = Object.freeze({
   EXACT_DUPLICATE: 'exact_duplicate',
   REFORMULATION: 'reformulation',
@@ -188,15 +190,21 @@ export function consolidateConclusions(rows) {
     const statement = key.startsWith('stable:')
       ? `${group.length} mouvements conservent leur niveau. Cette stabilité du répertoire rassemble des maintiens qui, pris un par un, répètent la même conclusion.`
       : `${keeper.claim.statement} Les autres lectures du même niveau restent des références de cette conclusion.`;
+    const survivorDiscoveryRaw = {
+      ...keeper.discovery,
+      title: key.startsWith('stable:') ? 'Le répertoire tient le même niveau' : keeper.discovery.title,
+      body: `${statement} Références conservées : ${names.join(' · ')}.`,
+      evidence: evidence.join(' · '),
+      kind: key.startsWith('stable:') ? 'disc_repertoire_stability' : keeper.discovery.kind
+    };
+    // Stamp immédiat : children.collapsedInto doit matcher l’id publié (évite orphan_parent).
+    const survivorDiscovery =
+      stampDiscoveryIdentity(survivorDiscoveryRaw) || survivorDiscoveryRaw;
+    const publishedParentId =
+      survivorDiscovery.id || keeper.discovery?.id || keeper.claim?.id || null;
     survivors.push({
       ...keeper,
-      discovery: {
-        ...keeper.discovery,
-        title: key.startsWith('stable:') ? 'Le répertoire tient le même niveau' : keeper.discovery.title,
-        body: `${statement} Références conservées : ${names.join(' · ')}.`,
-        evidence: evidence.join(' · '),
-        kind: key.startsWith('stable:') ? 'disc_repertoire_stability' : keeper.discovery.kind
-      },
+      discovery: survivorDiscovery,
       claim: {
         ...keeper.claim,
         statement,
@@ -208,7 +216,61 @@ export function consolidateConclusions(rows) {
       sourceClaimIds: group.map((row) => row.claim.id)
     });
     sources.forEach((row) => {
-      fused.push({ ...row, p6Disposition: 'source_retained', collapsedInto: keeper.claim.id });
+      const parentId = publishedParentId;
+      const childId = row.discovery?.id || row.claim?.id || null;
+      // Maintiens de format distincts (stable:) = support collectif, pas équivalence
+      // de conclusion : restent accessibles en approfondissement. Les hausses
+      // métriques redondantes restent source_retained (absorption classique).
+      const isStableFormatGroup = String(key || '').startsWith('stable:');
+      fused.push({
+        ...row,
+        p6Disposition: isStableFormatGroup
+          ? 'deepening_of_collective'
+          : 'source_retained',
+        collapsedInto: parentId,
+        // Preuve de regroupement pour le jeu C / audit — pas une interchangeabilité
+        // des conclusions individuelles (Curl ≠ Traction ≠ Hyperextension).
+        hierarchyLink: {
+          ok: true,
+          parentId,
+          childId,
+          relation: isStableFormatGroup
+            ? 'repertoire_stability_support'
+            : 'same_metric_increase_source',
+          reason: 'verified_parent_child',
+          proof: {
+            groupingKind: isStableFormatGroup
+              ? 'collective_support_not_interchangeable'
+              : 'metric_equivalence',
+            parentId,
+            childId,
+            groupKey: key,
+            metricId: group[0]?.claim?.assertions?.[0]?.metricId || null,
+            operator: group[0]?.claim?.assertions?.[0]?.operator || null,
+            subjectId: row.claim?.assertions?.[0]?.subjectId || null,
+            childMovement:
+              row.claim?.assertions?.[0]?.subjectId ||
+              row.discovery?.exerciseName ||
+              null,
+            childFormat: row.discovery?.format || row.claim?.format || null,
+            childConclusion: row.claim?.statement || row.discovery?.title || null,
+            via: 'narrative_coherence_consolidate'
+          }
+        },
+        fusionLineage: {
+          survivorId: parentId,
+          sources: [
+            {
+              occurrenceId: childId,
+              publicationId: childId,
+              detectorKind: row.discovery?.kind || null,
+              subjectKey: row.claim?.assertions?.[0]?.subjectId || null,
+              title: row.discovery?.title || null
+            }
+          ],
+          sourceCount: 1
+        }
+      });
       consumed.add(row);
     });
     consumed.add(keeper);

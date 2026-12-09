@@ -76,3 +76,4 @@ artifacts/analysis-eval/**/zip/
 artifacts/analysis-eval/**/eight-periods/
 **/ANALYTICAL_REASONING_TRACE.json
 **/eight-periods.json
+**/eight-period-export.json

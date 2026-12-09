@@ -1,7 +1,13 @@
 /**
  * Catalogue central des questions Feedback (logique métier, sans React).
  * Identifiants stables ; l’UI et Mobile consomment ce fichier.
+ *
+ * MAFE AF1 : dimensions d’autoévaluation + questions enrichies.
+ * Métadonnées AF2/AF3 via sessionFeedbackMafeMeta (fusion getQuestion).
  */
+
+import { AF1_CATALOG_QUESTIONS } from './sessionFeedbackCatalogAf1Questions.js';
+import { getMafeMeta } from './sessionFeedbackMafeMeta.js';
 
 export const ANSWER_STATES = Object.freeze({
   ANSWERED: 'answered',
@@ -11,6 +17,18 @@ export const ANSWER_STATES = Object.freeze({
   NOT_ASKED: 'not_asked',
   NOT_APPLICABLE: 'not_applicable'
 });
+
+/**
+ * Contrats sémantiques ANSWER_STATES (AF1 — pas de 2e machine d’états) :
+ * - answered : valeur positive / numérique / enum choisi (y compris « unknown » / « none » en value)
+ * - absent : absence explicitement déclarée sans valeur utile (ex. douleur absente historique)
+ * - declined : refus de répondre
+ * - not_answered : cellule vide / ignorée / effacée
+ * - not_asked : jamais présentée (ou future désactivée)
+ * - not_applicable : devenue inapplicable (AF2 recalcul)
+ * « Je ne sais pas » = answered + value `unknown` (libellé selon question).
+ * « Aucun / rien » = answered + value `none` (information réelle, pas vide).
+ */
 
 export const QUESTION_TIERS = Object.freeze({
   RAPID: 'rapid',
@@ -283,10 +301,19 @@ export const SESSION_FEEDBACK_QUESTIONS = Object.freeze({
     type: 'scale',
     promptKey: 'sessionFeedback.q.sleepPrev',
     promptFr: 'Comment as-tu dormi la nuit précédant cette séance ?',
+    helpFr:
+      'Échelle subjective 1–10 (historique Momentum). Distincte des données Garmin éventuelles.',
     temporalRef: 'night_before_session',
     measures: 'subjective_prior_night_sleep',
     notMeasures: ['garmin_duration_as_same_signal'],
     value: { min: 1, max: 10 },
+    anchors: [
+      { min: 1, max: 2, labelFr: 'Très mauvaise' },
+      { min: 3, max: 4, labelFr: 'Mauvaise' },
+      { min: 5, max: 6, labelFr: 'Correcte' },
+      { min: 7, max: 8, labelFr: 'Bonne' },
+      { min: 9, max: 10, labelFr: 'Excellente' }
+    ],
     historicalField: 'sommeil',
     enabled: true
   },
@@ -734,15 +761,22 @@ export const SESSION_FEEDBACK_QUESTIONS = Object.freeze({
     notMeasures: [],
     value: { options: [] },
     enabled: false
-  }
+  },
+  ...AF1_CATALOG_QUESTIONS
 });
 
+/** Ordre UI rapide AF1 — note personnelle en conclusion du parcours (rendu séparé). */
 export const RAPID_QUESTION_IDS = Object.freeze([
   'experience',
+  'execution_quality',
   'effort',
   'energy_before',
-  'pain_presence'
+  'pain_presence',
+  'personal_rating'
 ]);
+
+/** Clés catalogue pour commit / restore — dérivées, évite la dérive. */
+export const CATALOG_ANSWER_KEYS = Object.freeze(Object.keys(SESSION_FEEDBACK_QUESTIONS));
 
 /** Questions conditionnelles actives (v1) — hors comparaisons historiques. */
 export const ACTIVE_CONDITIONAL_IDS = Object.freeze([
@@ -806,16 +840,40 @@ export const REST_BAND_TO_TEMPS_REPOS = Object.freeze({
   not_set: ''
 });
 
+function withMafeMeta(question) {
+  if (!question) return null;
+  const meta = getMafeMeta(question.id);
+  if (!meta) return question;
+  return {
+    ...question,
+    ...meta,
+    // La définition catalogue prime sur les collisions de clés métier
+    id: question.id,
+    tier: question.tier,
+    type: question.type,
+    promptFr: question.promptFr,
+    value: question.value,
+    enabled: question.enabled,
+    dependsOn: question.dependsOn,
+    exclusiveValues: question.exclusiveValues ?? meta.exclusiveValues,
+    optionsFromSessionExercises:
+      question.optionsFromSessionExercises ?? meta.optionsFromSessionExercises,
+    helpFr: question.helpFr ?? meta.helpFr
+  };
+}
+
 export function getQuestion(id) {
-  return SESSION_FEEDBACK_QUESTIONS[id] || null;
+  return withMafeMeta(SESSION_FEEDBACK_QUESTIONS[id] || null);
 }
 
 export function listQuestions({ tier = null, enabledOnly = true } = {}) {
-  return Object.values(SESSION_FEEDBACK_QUESTIONS).filter((q) => {
-    if (enabledOnly && q.enabled === false) return false;
-    if (tier && q.tier !== tier) return false;
-    return true;
-  });
+  return Object.values(SESSION_FEEDBACK_QUESTIONS)
+    .filter((q) => {
+      if (enabledOnly && q.enabled === false) return false;
+      if (tier && q.tier !== tier) return false;
+      return true;
+    })
+    .map((q) => withMafeMeta(q));
 }
 
 /**

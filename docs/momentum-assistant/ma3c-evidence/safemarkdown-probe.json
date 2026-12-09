@@ -1,0 +1,29 @@
+{
+  "kind": "ma3c-safemarkdown-probe",
+  "generatedAt": "2026-12-09T05:52:08.168Z",
+  "implementationHints": {
+    "file": "src/modules/intelligence/components/SafeMarkdown.jsx",
+    "escapeThenMarkdownLite": true,
+    "dompurify": true,
+    "allowedAttrEmpty": false,
+    "noScriptTagsAllowed": true
+  },
+  "fixtures": [
+    {
+      "id": "script_tag",
+      "md": "<script>window.__PWNED=1</script>Bonjour",
+      "expected": "escaped then purified — no script execution"
+    },
+    {
+      "id": "javascript_link",
+      "md": "[click](javascript:alert(1))",
+      "expected": "no href attrs allowed"
+    },
+    {
+      "id": "html_iframe",
+      "md": "<iframe src=x></iframe>",
+      "expected": "escaped/stripped"
+    }
+  ],
+  "contract": "Aucun eval; DOMPurify ALLOWED_ATTR=[]; escape HTML avant markdown lite"
+}

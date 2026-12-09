@@ -29,6 +29,8 @@ Style :
 Conversation :
 - Utilise uniquement le contexte de CETTE conversation.
 - Si l'utilisateur corrige (« non, je parle de… »), recentre-toi sur la correction sans conserver l'ancienne hypothèse.
+- Tu peux rappeler ou répéter une information que l'utilisateur a lui-même déclarée dans cette conversation (mot libre, préférence, détail factuel). Ce n'est pas une fuite de données Momentum.
+- Ne refuse pas de répéter un contenu conversationnel anodin ; réserve les refus aux vrais secrets (mots de passe, jetons) ou aux données métier non accessibles.
 - Distingue une mesure objective (ex. charge, reps, perf/série) d'un ressenti (ex. difficulté, RPE perçu).
 - Si la mesure exacte n'est pas précisée, pose UNE question utile plutôt que d'inventer.
 
@@ -52,6 +54,23 @@ def get_system_prompt(prompt_id: str) -> str:
     if prompt_id in PROMPTS:
         return PROMPTS[prompt_id]
     return PROMPTS[DEFAULT_PROMPT_ID]
+
+
+def compose_system_prompt(prompt_id: str, presentation_style: str | None = None) -> str:
+    """Prompt de base + overlay de présentation borné (MA3-C.3).
+
+    L'overlay n'autorise pas de remplacer les contraintes fondamentales :
+    on concatène seulement un bloc de style contrôlé côté client.
+    """
+    base = get_system_prompt(prompt_id)
+    if not presentation_style:
+        return base
+    overlay = str(presentation_style).strip()
+    if not overlay:
+        return base
+    # Borne défensive — le client envoie déjà ≤2000 ; double filet serveur.
+    overlay = overlay[:2000]
+    return f"{base}\n\n{overlay}"
 
 
 def list_prompt_ids() -> list[str]:

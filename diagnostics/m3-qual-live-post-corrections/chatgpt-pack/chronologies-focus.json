@@ -1,0 +1,284 @@
+{
+  "Élévations latérales::304": {
+    "sessionCount": 17,
+    "focusRows": [
+      {
+        "date": "2026-07-15",
+        "exerciseId": "304",
+        "name": "Élévations latérales",
+        "total": 15,
+        "level": "B_manual",
+        "sets": [
+          5,
+          5,
+          5
+        ],
+        "sum": 15,
+        "method": "manual_or_unset",
+        "scheme": "3×5"
+      },
+      {
+        "date": "2026-07-16",
+        "exerciseId": "304",
+        "name": "Élévations latérales",
+        "total": 45,
+        "level": "B_manual",
+        "sets": [
+          15,
+          15,
+          15
+        ],
+        "sum": 45,
+        "method": "manual_or_unset",
+        "scheme": "3×15"
+      },
+      {
+        "date": "2026-07-22",
+        "exerciseId": "304",
+        "name": "Élévations latérales",
+        "total": 60,
+        "level": "D_contradiction",
+        "sets": [
+          15,
+          15,
+          15
+        ],
+        "sum": 45,
+        "method": null,
+        "scheme": "3×15"
+      },
+      {
+        "date": "2026-09-30",
+        "exerciseId": "304",
+        "name": "Élévations latérales",
+        "total": 60,
+        "level": "C_reconstructed",
+        "sets": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "sum": 60,
+        "method": "prescription",
+        "scheme": "4×15"
+      },
+      {
+        "date": "2026-12-02",
+        "exerciseId": "304",
+        "name": "Élévations latérales",
+        "total": 60,
+        "level": "C_reconstructed",
+        "sets": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "sum": 60,
+        "method": "prescription",
+        "scheme": "4×15"
+      }
+    ]
+  },
+  "Face pull::306": {
+    "sessionCount": 17,
+    "focusRows": [
+      {
+        "date": "2026-07-15",
+        "exerciseId": "306",
+        "name": "Face pull",
+        "total": 15,
+        "level": "D_contradiction",
+        "sets": [
+          15,
+          15,
+          15
+        ],
+        "sum": 45,
+        "method": null,
+        "scheme": "3×15"
+      },
+      {
+        "date": "2026-07-16",
+        "exerciseId": "306",
+        "name": "Face pull",
+        "total": 45,
+        "level": "B_manual",
+        "sets": [
+          15,
+          15,
+          15
+        ],
+        "sum": 45,
+        "method": "manual_or_unset",
+        "scheme": "3×15"
+      },
+      {
+        "date": "2026-07-22",
+        "exerciseId": "306",
+        "name": "Face pull",
+        "total": 60,
+        "level": "D_contradiction",
+        "sets": [
+          15,
+          15,
+          15
+        ],
+        "sum": 45,
+        "method": null,
+        "scheme": "3×15"
+      },
+      {
+        "date": "2026-09-30",
+        "exerciseId": "306",
+        "name": "Face pull",
+        "total": 60,
+        "level": "C_reconstructed",
+        "sets": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "sum": 60,
+        "method": "prescription",
+        "scheme": "4×15"
+      },
+      {
+        "date": "2026-12-02",
+        "exerciseId": "306",
+        "name": "Face pull",
+        "total": 60,
+        "level": "C_reconstructed",
+        "sets": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "sum": 60,
+        "method": "prescription",
+        "scheme": "4×15"
+      }
+    ]
+  },
+  "Pompes pseudo-planche::302": {
+    "sessionCount": 12,
+    "focusRows": [
+      {
+        "date": "2026-07-16",
+        "exerciseId": "302",
+        "name": "Pompes pseudo-planche",
+        "total": 30,
+        "level": "B_manual",
+        "sets": [
+          10,
+          10,
+          10
+        ],
+        "sum": 30,
+        "method": "manual_or_unset",
+        "scheme": "3×10"
+      },
+      {
+        "date": "2026-07-22",
+        "exerciseId": "302",
+        "name": "Pompes pseudo-planche",
+        "total": 30,
+        "level": "B_manual",
+        "sets": [
+          10,
+          10,
+          10
+        ],
+        "sum": 30,
+        "method": "manual_or_unset",
+        "scheme": "3×10"
+      },
+      {
+        "date": "2026-09-30",
+        "exerciseId": "302",
+        "name": "Pompes pseudo-planche",
+        "total": 36,
+        "level": "C_reconstructed",
+        "sets": [
+          12,
+          12,
+          12
+        ],
+        "sum": 36,
+        "method": "prescription",
+        "scheme": "3×12"
+      },
+      {
+        "date": "2026-12-02",
+        "exerciseId": "302",
+        "name": "Pompes pseudo-planche",
+        "total": 36,
+        "level": "C_reconstructed",
+        "sets": [
+          12,
+          12,
+          12
+        ],
+        "sum": 36,
+        "method": "prescription",
+        "scheme": "3×12"
+      }
+    ]
+  },
+  "Hyperextension::703294235": {
+    "sessionCount": 10,
+    "focusRows": [
+      {
+        "date": "2026-11-23",
+        "exerciseId": "703294235",
+        "name": "Hyperextension",
+        "total": 24,
+        "level": "C_reconstructed",
+        "sets": [
+          12,
+          12
+        ],
+        "sum": 24,
+        "method": "habit",
+        "scheme": "2×12"
+      },
+      {
+        "date": "2026-11-30",
+        "exerciseId": "703294235",
+        "name": "Hyperextension",
+        "total": 48,
+        "level": "D_contradiction",
+        "sets": [
+          12,
+          12
+        ],
+        "sum": 24,
+        "method": "habit",
+        "scheme": "2×12"
+      },
+      {
+        "date": "2026-12-07",
+        "exerciseId": "703294235",
+        "name": "Hyperextension",
+        "total": 24,
+        "level": "D_contradiction",
+        "sets": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "sum": 48,
+        "method": "prescription",
+        "scheme": "4×12"
+      }
+    ]
+  },
+  "Hyperextension::1979012181": {
+    "sessionCount": 8,
+    "focusRows": []
+  }
+}

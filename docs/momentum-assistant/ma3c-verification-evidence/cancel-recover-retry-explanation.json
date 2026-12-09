@@ -1,0 +1,32 @@
+{
+  "kind": "ma3c-verification-cancel-recover-retry-explanation",
+  "generatedAt": "2026-12-09T21:30:00.000Z",
+  "historicalFile": "historical/cancel-recover-retry.json",
+  "observedHistorical": {
+    "ok": false,
+    "terminalType": "error",
+    "ms": 3,
+    "cancelStatus": 200
+  },
+  "rootCause": {
+    "code": "busy",
+    "mechanism": "ConversationEngine._gen_lock held; cancel set Event without always releasing lock when client abandoned the generator (yield inside finally + GeneratorExit).",
+    "why3ms": "Nouvelle génération refusée immédiatement (busy) — pas une génération Ollama",
+    "when": "Tentative antérieure à abort_active puis à la correction GeneratorExit/no-yield-in-finally"
+  },
+  "correctionsApplied": {
+    "abort_active": "assistant/momentum_assistant/providers/ollama_http.py — fermeture transport",
+    "cancel_calls_abort": "assistant/momentum_assistant/conversation/engine.py — cancel → abort_active",
+    "gen_lock_release": "engine.py — plus de yield dans finally; stream.close() dans server.py après BrokenPipe; GeneratorExit marque cancelled et libère le verrou",
+    "draftsRef": "WorkspaceSpace.jsx — draftsRef aligné avant patchDraft (messages visibles)"
+  },
+  "workspaceChromiumObserved": {
+    "file": "workspace-chromium-chat.json",
+    "cancel_clicked": true,
+    "cancel_stable": true,
+    "reprise_ok": true,
+    "inferenceAbortProven": false
+  },
+  "status": "historical_failure_then_fixed; workspace cancel+reprise démontrés",
+  "stillOpen": "Garantie stricte abort runner GPU non prouvée; multi-timing cancel (avant premier fragment / perte connexion) partiellement couverts"
+}

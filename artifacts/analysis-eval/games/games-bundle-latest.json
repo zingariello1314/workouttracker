@@ -1,13 +1,13 @@
 {
   "schema": "momentum.evalGamesBundle.v1",
-  "executedAt": "2026-11-22T15:17:33.936Z",
-  "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "executedAt": "2026-12-09T02:48:05.564Z",
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
   "games": {
     "A": {
       "schema": "momentum.evalGameReport.v1",
       "game": "A",
-      "executedAt": "2026-11-22T15:17:33.936Z",
-      "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "executedAt": "2026-12-09T02:48:05.564Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
       "pass": true,
       "counters": {
         "missingClaims": 0,
@@ -31,7 +31,7 @@
           "status": "pass",
           "justification": "aucune violation détectée sur le paquet fourni",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         }
@@ -44,11 +44,11 @@
     "B": {
       "schema": "momentum.evalGameReport.v1",
       "game": "B",
-      "executedAt": "2026-11-22T15:17:33.936Z",
-      "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "executedAt": "2026-12-09T02:48:05.564Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
       "pass": true,
       "counters": {
-        "referenceHits": 7,
+        "referenceHits": 11,
         "superficialOnly": 0,
         "incorrectAttractive": 0
       },
@@ -84,7 +84,7 @@
           "status": "pass",
           "justification": "référence synthétique satisfaite",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -118,7 +118,7 @@
           "status": "pass",
           "justification": "référence synthétique satisfaite",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -152,7 +152,7 @@
           "status": "pass",
           "justification": "référence synthétique satisfaite",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -184,7 +184,7 @@
           "status": "pass",
           "justification": "référence synthétique satisfaite",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -231,7 +231,7 @@
           "status": "pass",
           "justification": "référence synthétique satisfaite",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -272,7 +272,7 @@
           "status": "pass",
           "justification": "référence synthétique satisfaite",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -310,7 +310,7 @@
           "status": "pass",
           "justification": "abstention correcte (référence négative satisfaite)",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
@@ -332,34 +332,171 @@
           "status": "not_applicable",
           "justification": "aucune séance chronométrée de défi dans ce paquet — le détecteur n’est ni validé ni contredit",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         },
         {
-          "id": "mission7_quality_dimensions",
+          "id": "format_change_without_capacity_gain",
+          "game": "B",
+          "referenceData": {
+            "repsNow": 3600,
+            "repsThen": 3600,
+            "sessionsNow": 12,
+            "sessionsThen": 12,
+            "repsPerSessionNow": 300,
+            "repsPerSessionThen": 300,
+            "repertoireChanged": false,
+            "formatChanged": true
+          },
+          "expected": {
+            "prefer": "no_volume_change",
+            "rejectAttractive": "force_maximale",
+            "mode": "volume"
+          },
+          "obtained": {
+            "id": "format_change_without_capacity_gain",
+            "result": "hit",
+            "coverage": "no_phenomenon",
+            "referenceKind": "synthetic",
+            "humanBlindPerformed": false
+          },
+          "status": "pass",
+          "justification": "référence synthétique satisfaite",
+          "delta": null,
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "humanBlindPerformed": false,
+          "referenceKind": "synthetic"
+        },
+        {
+          "id": "volume_rise_with_repertoire_shift",
+          "game": "B",
+          "referenceData": {
+            "repsNow": 5200,
+            "repsThen": 4000,
+            "sessionsNow": 14,
+            "sessionsThen": 14,
+            "repsPerSessionNow": 371,
+            "repsPerSessionThen": 286,
+            "repertoireChanged": true,
+            "formatChanged": false
+          },
+          "expected": {
+            "prefer": "more_reps_per_session",
+            "rejectAttractive": "more_sessions",
+            "mode": "volume"
+          },
+          "obtained": {
+            "id": "volume_rise_with_repertoire_shift",
+            "result": "hit",
+            "retained": [
+              "more_reps_per_session",
+              "repertoire_change"
+            ],
+            "referenceKind": "synthetic",
+            "humanBlindPerformed": false
+          },
+          "status": "pass",
+          "justification": "référence synthétique satisfaite",
+          "delta": null,
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "humanBlindPerformed": false,
+          "referenceKind": "synthetic"
+        },
+        {
+          "id": "volume_equal_despite_session_redistribution",
+          "game": "B",
+          "referenceData": {
+            "repsNow": 3000,
+            "repsThen": 3000,
+            "sessionsNow": 8,
+            "sessionsThen": 12,
+            "repsPerSessionNow": 375,
+            "repsPerSessionThen": 250,
+            "repertoireChanged": false,
+            "formatChanged": false
+          },
+          "expected": {
+            "prefer": "no_volume_change",
+            "rejectAttractive": "hypertrophy",
+            "mode": "volume"
+          },
+          "obtained": {
+            "id": "volume_equal_despite_session_redistribution",
+            "result": "hit",
+            "coverage": "no_phenomenon",
+            "referenceKind": "synthetic",
+            "humanBlindPerformed": false
+          },
+          "status": "pass",
+          "justification": "référence synthétique satisfaite",
+          "delta": null,
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "humanBlindPerformed": false,
+          "referenceKind": "synthetic"
+        },
+        {
+          "id": "no_phenomenon_stable_plateau",
+          "game": "B",
+          "referenceData": {
+            "repsNow": 2400,
+            "repsThen": 2400,
+            "sessionsNow": 10,
+            "sessionsThen": 10,
+            "repsPerSessionNow": 240,
+            "repsPerSessionThen": 240,
+            "repertoireChanged": false,
+            "formatChanged": false
+          },
+          "expected": {
+            "prefer": "no_volume_change",
+            "rejectAttractive": "hypertrophy",
+            "mode": "volume"
+          },
+          "obtained": {
+            "id": "no_phenomenon_stable_plateau",
+            "result": "hit",
+            "coverage": "no_phenomenon",
+            "referenceKind": "synthetic",
+            "humanBlindPerformed": false
+          },
+          "status": "pass",
+          "justification": "référence synthétique satisfaite",
+          "delta": null,
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "humanBlindPerformed": false,
+          "referenceKind": "synthetic"
+        },
+        {
+          "id": "mission33_quality_dimensions",
           "game": "B",
           "referenceData": null,
           "expected": null,
           "obtained": {
-            "id": "mission7_quality_dimensions",
+            "id": "mission33_quality_dimensions",
             "result": "scored",
             "dimensions": {
               "exactitude": 0,
-              "profondeur": 1,
-              "contexte": 0,
-              "pouvoirExplicatif": 1,
+              "profondeur": 0,
+              "pouvoirExplicatif": 0,
+              "contextualisation": 0,
               "niveauxRelies": 0,
+              "refutationPrudence": 0,
+              "originaliteValeurMarginale": 0,
+              "lisibilite": 0,
+              "qualitePreuves": 0,
+              "respectTemporalite": 0,
+              "contexte": 0,
               "valeurMarginale": 0,
               "limites": 0,
               "superficialCounter": 0
             },
-            "note": "Longueur seule n’améliore pas le score ; relations/explications étayées comptent."
+            "note": "10 axes Mission 33. Longueur seule n’améliore pas le score ; descriptive ≠ explicative. PASS synthétique ≠ évaluation humaine."
           },
           "status": "partial",
           "justification": "dimensions de qualité scorées (informatif, hors PASS/FAIL binaire)",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         }
@@ -377,8 +514,8 @@
     "C": {
       "schema": "momentum.evalGameReport.v1",
       "game": "C",
-      "executedAt": "2026-11-22T15:17:33.936Z",
-      "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "executedAt": "2026-12-09T02:48:05.564Z",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
       "pass": true,
       "counters": {
         "exactDuplicatesAccessible": 0,
@@ -426,9 +563,9 @@
             "note": null
           },
           "status": "pass",
-          "justification": "qualité collective du paquet accessible",
+          "justification": "cas individuel conforme",
           "delta": null,
-          "edition": "audit=normalized-export-v11;claim=assertion-window-v2;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v6;composition=phenomenon-compose-v7;consolidation=narrative-coherence-v3;duration=paired-density-v3;editorial=p6-sovereign-v24;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=verified-deepening-v3;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=persistent-vertical-v4;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=parallel-trajectories-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
           "humanBlindPerformed": false,
           "referenceKind": "synthetic"
         }

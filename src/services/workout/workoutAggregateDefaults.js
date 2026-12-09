@@ -16,6 +16,8 @@ export function createEmptyWorkoutAggregate() {
     exerciseSetWeights: {},
     /** Log structuré reps/charge par série — clé = même schéma que reps */
     exerciseSetLogs: {},
+    /** Détail séries invalidé par édition du total (non authoritative — L1F) */
+    supersededSetDetails: {},
     checkedStretches: {},
     startDate: null,
     weekVariant: 'A',

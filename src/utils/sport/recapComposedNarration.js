@@ -130,21 +130,36 @@ export function titleFromComposedEvidence(composed, { name } = {}) {
   const story = composed.primaryPhenomenon?.primaryStory;
   const peers = composed.comparators?.verdict;
   const dir = resolveVolumeDirection(composed);
+  const attrM = composed.volumeAttribution?.metrics;
 
+  // 1) Fréquence pure (moyenne ≈ stable) — prioritaire sur un format historique.
+  // Ne pas laisser more_sets maintenu écraser une thèse fréquentielle de fenêtre.
+  if (attrib === 'frequency_driven_total_rise' && attrM?.prevSessionCount != null && attrM?.windowSessionCount != null) {
+    return `${label} : le total monte surtout parce que tu t’entraînes plus souvent`;
+  }
+  if (attrib === 'frequency_driven_total_decline' && attrM?.prevSessionCount != null && attrM?.windowSessionCount != null) {
+    return `${label} : le total baisse surtout parce que tu t’entraînes moins souvent`;
+  }
+
+  // 2) Format / consolidation (Cas B : moyenne↑ avec séries documentées — ex. 3m Face pull)
   if (cont === 'consolidated_format' || (mech === 'more_sets_same_reps' && composed.decomposition?.maintained)) {
+    const auth = composed.decomposition?.authority;
+    if (auth && auth !== 'manual') {
+      return `${label} : volume compatible avec une série supplémentaire`;
+    }
     return `${label} : un format plus volumineux se maintient`;
   }
   if (cont === 'punctual_format_spike') {
     return `${label} : une séance plus chargée, sans consolidation`;
   }
 
-  // Attribution fréquence : uniquement si métriques de séances présentes
-  const attrM = composed.volumeAttribution?.metrics;
-  if (attrib === 'frequency_driven_total_rise' && attrM?.prevSessionCount != null && attrM?.windowSessionCount != null) {
-    return `${label} : le total monte surtout parce que tu t’entraînes plus souvent`;
-  }
-  if (attrib === 'frequency_driven_total_decline' && attrM?.prevSessionCount != null && attrM?.windowSessionCount != null) {
-    return `${label} : le total baisse surtout parce que tu t’entraînes moins souvent`;
+  // 3) Combiné fréquence + densité — seulement si aucun format consolidé n’explique déjà
+  if (
+    (attrib === 'combined_frequency_and_density_rise' || attrib === 'combined_frequency_and_density_decline') &&
+    attrM?.prevSessionCount != null &&
+    attrM?.windowSessionCount != null
+  ) {
+    return `${label} : fréquence et volume par séance évoluent ensemble`;
   }
 
   if (
@@ -170,6 +185,9 @@ export function titleFromComposedEvidence(composed, { name } = {}) {
   // Outlier / baisse ponctuelle avant tout libellé « confirmé »
   if (cont === 'isolated_outlier' || story === 'outlier_driven') {
     return `${label} : une séance atypique, pas encore une tendance`;
+  }
+  if (story === 'repeated_recent_exceptions') {
+    return `${label} : plusieurs séances récentes sous le niveau habituel`;
   }
 
   // Recul / hausse : « confirmé » réservé à continuity.confirmed_decline
@@ -249,7 +267,63 @@ function buildObservation(composed, name, lexicon, discovery = {}) {
     attribMetrics.perSessionPct != null &&
     Math.abs(Number(attribMetrics.perSessionPct)) <= 12;
 
-  // Préservation F3 : chronologie creux/reprise / outlier déjà rédigée dans le fait principal
+  // Exceptions récentes : exiger la thèse de niveau habituel (pas un constat d’installation seul).
+  // Ne pas citer lateMean comme niveau des exceptions (populations distinctes).
+  if (story === 'repeated_recent_exceptions' || cont === 'repeated_recent_exceptions') {
+    if (
+      main &&
+      /niveau habituel|réalisations? récentes|séances récentes|nouveau niveau durable|palier installé/i.test(
+        main
+      ) &&
+      !/descendent vers ≈\d+ en moyenne d’arc/i.test(main)
+    ) {
+      return main;
+    }
+    const phen = composed.primaryPhenomenon || {};
+    const shape = composed.shape || {};
+    const habitual = phen.earlyMean ?? shape.precedingPlateauMedian ?? shape.earlyMean;
+    const exceptionMean =
+      phen.recentExceptionMean ?? shape.recentExceptionMean ?? null;
+    const lateMean = phen.lateMean ?? shape.lateMean;
+    const lateN = phen.lateArcHalfCount ?? shape.lateArcHalfCount ?? null;
+    const last = phen.lastPerformance ?? shape.lastPerformance ?? null;
+    const nLow =
+      phen.declineSessionCount ??
+      shape.declineSessionCount ??
+      phen.recentExceptionValues?.length ??
+      shape.recentExceptionValues?.length ??
+      0;
+    const label = name && name !== 'un mouvement' ? name : 'ce mouvement';
+    if (habitual != null && (exceptionMean != null || lateMean != null)) {
+      const excBit =
+        exceptionMean != null
+          ? `${nLow > 0 ? nLow : 'Plusieurs'} réalisation${nLow === 1 ? '' : 's'} récente${
+              nLow === 1 ? '' : 's'
+            } s’établissent à ≈${formatFrNumber(exceptionMean, 0)}${
+              last != null ? ` (dernière : ${formatFrNumber(last, 0)})` : ''
+            }`
+          : `Plusieurs séances récentes sous ce niveau`;
+      const lateBit =
+        lateMean != null &&
+        exceptionMean != null &&
+        lateN != null &&
+        Math.abs(Number(lateMean) - Number(exceptionMean)) > 0.5
+          ? `. La moyenne des ${lateN} dernières séances de l’arc (≈${formatFrNumber(
+              lateMean,
+              0
+            )}) mélange encore ces exceptions avec des séances habituelles`
+          : '';
+      const deLab = /^[aeiouyhàâäéèêëïîôùûüAEIOUYH]/i.test(label)
+        ? `d’${label}`
+        : `de ${label}`;
+      return `Le niveau habituel ${deLab} reste autour de ≈${formatFrNumber(
+        habitual,
+        0
+      )} répétitions par séance. ${excBit}${lateBit}, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé`;
+    }
+  }
+
+  // Préservation F3 : chronologie creux/reprise / outlier déjà rédigée
   if (
     main &&
     (cont === 'decline_then_recovery' ||
@@ -257,7 +331,7 @@ function buildObservation(composed, name, lexicon, discovery = {}) {
       story === 'recovered' ||
       story === 'partial_recovery' ||
       story === 'outlier_driven' ||
-      /creux|revenu|dernière séance|arc|baisse ponctuelle|séance hors norme|séance atypique|sans permettre de conclure/i.test(
+      /creux|revenu|dernière séance|arc|baisse ponctuelle|séance hors norme|séance atypique|sans permettre de conclure|niveau habituel/i.test(
         main
       ))
   ) {
@@ -286,10 +360,12 @@ function buildObservation(composed, name, lexicon, discovery = {}) {
     if (main && !/passe d’environ.*à.*répétitions par séance/i.test(main)) return main;
   }
 
-  // Ne pas raconter early→late comme tendance quand le phénomène central est une séance atypique.
+  // Ne pas raconter early→late comme tendance quand le phénomène central est une séance atypique
+  // ou des exceptions récentes sous un niveau habituel toujours majoritaire.
   if (
     cont === 'isolated_outlier' ||
     story === 'outlier_driven' ||
+    story === 'repeated_recent_exceptions' ||
     composed?.shape?.terminalPunctualDrop ||
     composed?.shape?.terminalPunctualRise
   ) {
@@ -345,6 +421,18 @@ function buildMechanism(composed, dir) {
       return `La variation du total vient surtout du nombre de séances (${m.prevSessionCount} → ${m.windowSessionCount}), ${per}`;
     }
   }
+  if (attrib?.kind?.startsWith('combined_frequency_and_density_') && attrib.metrics) {
+    const m = attrib.metrics;
+    const freqBit =
+      m.prevSessionCount != null && m.windowSessionCount != null
+        ? `fréquence (${m.prevSessionCount} → ${m.windowSessionCount} séances)`
+        : 'fréquence';
+    const densBit =
+      m.prevMeanPerSession != null && m.meanPerSession != null
+        ? `volume par séance (≈${formatFrNumber(m.prevMeanPerSession, 0)} → ≈${formatFrNumber(m.meanPerSession, 0)})`
+        : 'volume par séance';
+    return `Le total change via les deux leviers à la fois : ${freqBit} et ${densBit}. On ne peut pas attribuer la variation à un seul facteur`;
+  }
 
   if (!dec || dec.available === false) {
     if (attrib?.detail && !/fenêtre|contrat|primaryWindow/i.test(attrib.detail)) {
@@ -369,20 +457,68 @@ function buildMechanism(composed, dir) {
       before.setCount > 0
         ? Math.round(((after.setCount - before.setCount) / before.setCount) * 1000) / 10
         : null;
-    const base = `Le format passe de ${before.setCount} × ${before.perSet} à ${after.setCount} × ${after.perSet}${
-      deltaPct != null ? `, soit une hausse d’environ ${formatFrNumber(deltaPct)} % des répétitions par séance` : ''
-    }`;
+    const auth = dec.authority;
+    const qualified = auth && auth !== 'manual';
+    const base = qualified
+      ? `Les détails disponibles correspondent à des structures ${before.setCount} × ${before.perSet} puis ${after.setCount} × ${after.perSet}${
+          deltaPct != null ? ` (hausse d’environ ${formatFrNumber(deltaPct)} % du volume par séance)` : ''
+        }`
+      : `Le format passe de ${before.setCount} × ${before.perSet} à ${after.setCount} × ${after.perSet}${
+          deltaPct != null ? `, soit une hausse d’environ ${formatFrNumber(deltaPct)} % des répétitions par séance` : ''
+        }`;
+    if (qualified) {
+      return maintained
+        ? `${base}. Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série`
+        : base;
+    }
     return maintained
       ? `${base}. Ce nouveau format a ensuite été reproduit sur les séances suivantes`
       : base;
   }
   if (kind === 'fewer_sets_same_reps' && before && after) {
+    const story = composed.primaryPhenomenon?.primaryStory;
+    const cont = composed.continuity?.kind;
+    // Exceptions / outlier : ne pas transformer un total bas en affirmation de séries perdues.
+    if (
+      story === 'repeated_recent_exceptions' ||
+      story === 'outlier_driven' ||
+      cont === 'repeated_recent_exceptions' ||
+      cont === 'isolated_outlier'
+    ) {
+      return null;
+    }
+    const auth = dec.authority;
+    if (auth && auth !== 'manual') {
+      return null;
+    }
     return `Tu fais moins de séries (environ ${before.setCount} → ${after.setCount}), avec des répétitions par série du même ordre`;
   }
 
   if (kind === 'stable_format' && before && after) {
     const same =
       before.setCount === after.setCount && Number(before.perSet) === Number(after.perSet);
+    const story = composed.primaryPhenomenon?.primaryStory;
+    // Les exceptions récentes / outliers ne s’expliquent pas par « format stable ».
+    if (
+      story === 'repeated_recent_exceptions' ||
+      story === 'outlier_driven' ||
+      composed.continuity?.kind === 'isolated_outlier'
+    ) {
+      return null;
+    }
+    // Ne pas affirmer un format stable si l’autorité n’est que partielle / reconstruite
+    // et que le volume change : préférer le détail du mécanisme ou s’abstenir.
+    if (
+      dir &&
+      dir.direction !== 'flat' &&
+      same &&
+      dec.authority &&
+      dec.authority !== 'manual' &&
+      Number(before.volume) > 0 &&
+      Math.abs(Number(after.volume) - Number(before.volume)) / Number(before.volume) >= 0.12
+    ) {
+      return null;
+    }
     // Moyenne qui bouge + format stable : clarifier les deux lectures
     if (dir && dir.direction !== 'flat' && same) {
       return `Sur les séances où les séries sont détaillées, le format reste identique (${before.setCount} × ${before.perSet}) : l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées`;
@@ -431,6 +567,9 @@ function buildContinuityNote(composed) {
       return 'Le retour s’observe sur plusieurs séances de la période';
     case 'isolated_outlier':
       return 'Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés';
+    case 'repeated_recent_exceptions':
+      // Thèse déjà dans le constat L1 — ne pas diluer avec une fluctuation générique.
+      return null;
     case 'directional_change':
       return null;
     case 'single_introduction':
@@ -527,6 +666,7 @@ const HARD_CONSISTENCY = new Set([
   'title_up_vs_values_down',
   'frequency_claim_without_session_counts',
   'frequency_title_without_frequency_in_body',
+  'format_title_vs_frequency_body',
   'tautological_format_comparison',
   'consolidation_vs_punctual_spike',
   'durable_return_vs_punctual',
@@ -557,6 +697,14 @@ export function assertNarrationConsistency({ title, body, composed } = {}) {
     if (!/\d+\s*.*\d+\s*séances/i.test(b) && !/de \d+ à \d+ séances/i.test(b)) {
       issues.push('frequency_title_without_frequency_in_body');
     }
+  }
+  // Titre format vs corps fréquence (défaut Face pull / Élévations 30j)
+  if (
+    /série supplémentaire|format plus volumineux/i.test(t) &&
+    /nombre de séances|plus souvent|volume moyen par séance qui reste proche/i.test(b) &&
+    !/\d+\s*×\s*\d+/.test(b)
+  ) {
+    issues.push('format_title_vs_frequency_body');
   }
   if (/comme \d+\s*×\s*\d+/i.test(b)) {
     issues.push('tautological_format_comparison');
@@ -652,10 +800,13 @@ export function narrateFromComposedEvidence(composed, discovery = {}, { getExerc
   const implication = buildImplication(composed);
   let limit = buildLimit(composed);
 
-  // Outlier : ne pas répéter la prudence (constat + continuity + limit séries).
+  // Outlier / exceptions récentes : ne pas diluer le constat avec une note générique.
   const outlierCase =
     composed.continuity?.kind === 'isolated_outlier' ||
     composed.primaryPhenomenon?.primaryStory === 'outlier_driven';
+  const exceptionsCase =
+    composed.continuity?.kind === 'repeated_recent_exceptions' ||
+    composed.primaryPhenomenon?.primaryStory === 'repeated_recent_exceptions';
   if (outlierCase) {
     const constatAlreadyCautious =
       constat &&
@@ -667,6 +818,18 @@ export function narrateFromComposedEvidence(composed, discovery = {}, { getExerc
       (constatAlreadyCautious || !mechanism)
     ) {
       limit = null;
+    }
+  }
+  if (exceptionsCase) {
+    if (continuity && /sans tendance early|variabilité entre séances/i.test(continuity)) {
+      continuity = null;
+    }
+    if (
+      constat &&
+      /niveau habituel|séances récentes|nouveau niveau durable/i.test(constat) &&
+      continuity
+    ) {
+      continuity = null;
     }
   }
 

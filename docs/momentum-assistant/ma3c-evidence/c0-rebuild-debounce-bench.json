@@ -1,0 +1,30 @@
+{
+  "kind": "ma3c-c0-rebuild-debounce-bench",
+  "generatedAt": "2026-12-09T03:40:57.519Z",
+  "note": "Simule 10 ticks densité vs 1 commit final (stratégie Lab GeometryRange).",
+  "ticks10": {
+    "ms": 2519.6464,
+    "stats": {
+      "pathIntegrations": 10,
+      "bufferBakes": 10,
+      "pathCacheHits": 0,
+      "bufferCacheHits": 0,
+      "lastPathMs": 332.9,
+      "lastBakeMs": 7.1,
+      "lastClassify": "path-integration"
+    }
+  },
+  "commitOnce": {
+    "ms": 0.12329999999974461,
+    "stats": {
+      "pathIntegrations": 0,
+      "bufferBakes": 0,
+      "pathCacheHits": 1,
+      "bufferCacheHits": 1,
+      "lastPathMs": null,
+      "lastBakeMs": null,
+      "lastClassify": "path-cache-hit"
+    }
+  },
+  "pathIntegrationsSavedEstimate": 10
+}

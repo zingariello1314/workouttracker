@@ -1,0 +1,152 @@
+{
+  "schema": "momentum.m3HorizonCounterEquation.v1",
+  "sumAll": 778,
+  "sumPriorityPlusReserve": 759,
+  "sumAccessible": 759,
+  "sumSelected": 83,
+  "deltaAllMinusPriRes": 19,
+  "note": "all = découvertes produites / retenues avant filtre accessible ; priority+reserve = cartes accessibles exportées (759). L’écart 19 = éléments all non accessibles.",
+  "byPeriod": {
+    "today": {
+      "all": 14,
+      "selected": 6,
+      "accessible": 14,
+      "priority": 6,
+      "reserve": 8,
+      "priorityPlusReserve": 14,
+      "gapAllMinusPriorityReserve": 0,
+      "gapAllMinusAccessible": 0,
+      "candidates": 24,
+      "dispositionCounts": {
+        "published": 14
+      },
+      "reading": "all == priority+reserve"
+    },
+    "7d": {
+      "all": 65,
+      "selected": 11,
+      "accessible": 64,
+      "priority": 11,
+      "reserve": 53,
+      "priorityPlusReserve": 64,
+      "gapAllMinusPriorityReserve": 1,
+      "gapAllMinusAccessible": 1,
+      "candidates": 116,
+      "dispositionCounts": {
+        "published": 64,
+        "deepening_accessible": 15,
+        "source_retained": 1,
+        "parent_redirected": 10
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    },
+    "30d": {
+      "all": 108,
+      "selected": 11,
+      "accessible": 104,
+      "priority": 11,
+      "reserve": 93,
+      "priorityPlusReserve": 104,
+      "gapAllMinusPriorityReserve": 4,
+      "gapAllMinusAccessible": 4,
+      "candidates": 192,
+      "dispositionCounts": {
+        "published": 104,
+        "deepening_accessible": 31,
+        "source_retained": 4,
+        "parent_redirected": 11
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    },
+    "3m": {
+      "all": 116,
+      "selected": 11,
+      "accessible": 114,
+      "priority": 11,
+      "reserve": 103,
+      "priorityPlusReserve": 114,
+      "gapAllMinusPriorityReserve": 2,
+      "gapAllMinusAccessible": 2,
+      "candidates": 203,
+      "dispositionCounts": {
+        "published": 114,
+        "deepening_accessible": 27,
+        "source_retained": 4,
+        "parent_redirected": 11
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    },
+    "6m": {
+      "all": 119,
+      "selected": 11,
+      "accessible": 115,
+      "priority": 11,
+      "reserve": 104,
+      "priorityPlusReserve": 115,
+      "gapAllMinusPriorityReserve": 4,
+      "gapAllMinusAccessible": 4,
+      "candidates": 211,
+      "dispositionCounts": {
+        "published": 115,
+        "deepening_accessible": 23,
+        "source_retained": 4,
+        "parent_redirected": 11
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    },
+    "1y": {
+      "all": 122,
+      "selected": 11,
+      "accessible": 118,
+      "priority": 11,
+      "reserve": 107,
+      "priorityPlusReserve": 118,
+      "gapAllMinusPriorityReserve": 4,
+      "gapAllMinusAccessible": 4,
+      "candidates": 219,
+      "dispositionCounts": {
+        "published": 118,
+        "deepening_accessible": 20,
+        "source_retained": 4,
+        "parent_redirected": 11
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    },
+    "2y": {
+      "all": 116,
+      "selected": 11,
+      "accessible": 114,
+      "priority": 11,
+      "reserve": 103,
+      "priorityPlusReserve": 114,
+      "gapAllMinusPriorityReserve": 2,
+      "gapAllMinusAccessible": 2,
+      "candidates": 205,
+      "dispositionCounts": {
+        "published": 114,
+        "deepening_accessible": 20,
+        "source_retained": 2,
+        "parent_redirected": 11
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    },
+    "all": {
+      "all": 118,
+      "selected": 11,
+      "accessible": 116,
+      "priority": 11,
+      "reserve": 105,
+      "priorityPlusReserve": 116,
+      "gapAllMinusPriorityReserve": 2,
+      "gapAllMinusAccessible": 2,
+      "candidates": 209,
+      "dispositionCounts": {
+        "published": 116,
+        "deepening_accessible": 20,
+        "source_retained": 2,
+        "parent_redirected": 11
+      },
+      "reading": "all inclut des produits non accessibles (rejetés / remplacés / non publiés) ; priority+reserve = catalogue accessible"
+    }
+  }
+}

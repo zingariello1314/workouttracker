@@ -214,10 +214,12 @@ export function detectDiscoveries(cmp, extras = {}) {
         : wd
           ? ` ${wd.charAt(0).toUpperCase()}${wd.slice(1)} n'est pas encore commencé.`
           : '';
+    const weekStrengthDays =
+      Number(d7?.strengthDays) > 0 ? Number(d7.strengthDays) : Number(d7?.trainingDays) || 0;
     const weekBit =
-      d7?.trainingDays >= 1
-        ? ` Autour de toi, les 7 derniers jours totalisent déjà ${fmtInt(d7.totalReps)} reps en ${d7.trainingDays} séance${d7.trainingDays > 1 ? 's' : ''}${
-            d7.repsPerSession != null ? ` (≈${fmtInt(d7.repsPerSession)} reps/séance)` : ''
+      weekStrengthDays >= 1
+        ? ` Autour de toi, les 7 derniers jours totalisent déjà ${fmtInt(d7.totalReps)} reps en ${weekStrengthDays} journée${weekStrengthDays > 1 ? 's' : ''} de renforcement${
+            d7.repsPerSession != null ? ` (≈${fmtInt(d7.repsPerSession)} reps/journée)` : ''
           }.`
         : '';
     const sleepBit =
@@ -264,12 +266,24 @@ export function detectDiscoveries(cmp, extras = {}) {
       })
     );
     const ctxSrc = isToday ? d7 : d30;
-    if (ctxSrc && ctxSrc.trainingDays >= 2 && ctxSrc.totalReps >= 80) {
+    // F2 : trainingDays = union calendrier ; strengthDays = jours à reps > 0.
+    // repsPerSession / minutesPerSession divisent par strengthDays (sessionDays).
+    // Ne jamais annoncer trainingDays comme effectif de la moyenne reps/séance.
+    const ctxStrengthDays =
+      Number(ctxSrc?.strengthDays) > 0
+        ? Number(ctxSrc.strengthDays)
+        : Number(ctxSrc?.trainingDays) || 0;
+    const ctxCalendarDays = Number(ctxSrc?.trainingDays) || ctxStrengthDays;
+    if (ctxSrc && ctxStrengthDays >= 2 && ctxSrc.totalReps >= 80) {
       const per =
         ctxSrc.repsPerSession != null
           ? `, soit environ ${fmtInt(ctxSrc.repsPerSession)} reps${
               ctxSrc.minutesPerSession ? ` et ${formatDurationFr(ctxSrc.minutesPerSession)}` : ''
-            } par séance`
+            } par journée de renforcement`
+          : '';
+      const calendarBit =
+        ctxCalendarDays !== ctxStrengthDays
+          ? ` (${ctxCalendarDays} journées entraînées au calendrier, dont ${ctxStrengthDays} avec répétitions de renforcement)`
           : '';
       out.push(
         discovery({
@@ -279,23 +293,45 @@ export function detectDiscoveries(cmp, extras = {}) {
           title: isToday
             ? "En attendant la séance, ta semaine récente a déjà une forme"
             : `Le rythme autour ${v.ofPeriod} reste lisible`,
-          body: `${isToday ? 'Les 7 derniers jours' : 'Les 30 derniers jours'} représentent ${ctxSrc.trainingDays} séance${ctxSrc.trainingDays > 1 ? 's' : ''}, ${fmtInt(ctxSrc.totalReps)} répétitions et ${describeActivityDuration(ctxSrc)}${per}.${periodPortraitTail(ctxSrc, {
+          body: `${isToday ? 'Les 7 derniers jours' : 'Les 30 derniers jours'} représentent ${ctxStrengthDays} journée${ctxStrengthDays > 1 ? 's' : ''} de renforcement${calendarBit}, ${fmtInt(ctxSrc.totalReps)} répétitions et ${describeActivityDuration(ctxSrc)}${per}.${periodPortraitTail(ctxSrc, {
             ...v,
             thisPeriod: isToday ? 'cette semaine récente' : 'ces 30 jours',
             ofPeriod: isToday ? 'de la semaine récente' : 'du mois récent'
           })} Ce n'est pas un substitut d'aujourd'hui : c'est ce qui se construit pendant que la séance du jour n'est pas encore faite.`,
-          evidence: `${ctxSrc.trainingDays} séances · ${fmtInt(ctxSrc.totalReps)} reps`,
+          evidence: `${ctxStrengthDays} j. renforcement · ${fmtInt(ctxSrc.totalReps)} reps`,
           weights: { importance: 0.88, reliability: 0.9, novelty: 0.84, fit: 1 },
           metrics: {
             findingKind: 'pending_context',
-            windowSessionCount: ctxSrc.trainingDays,
+            sessionCount: ctxStrengthDays,
+            windowSessionCount: ctxStrengthDays,
+            strengthDays: ctxStrengthDays,
+            trainingDays: ctxCalendarDays,
             recentReps: ctxSrc.totalReps,
             windowMeanPerSession: ctxSrc.repsPerSession ?? null,
+            population: {
+              id: 'strength_days',
+              label: 'journées avec répétitions de renforcement',
+              sessionCount: ctxStrengthDays,
+              calendarTrainingDays: ctxCalendarDays
+            },
+            metricFacts: {
+              windowMeanPerSession: {
+                sampleSize: ctxStrengthDays,
+                populationId: 'strength_days'
+              },
+              recentReps: {
+                sampleSize: ctxStrengthDays,
+                populationId: 'strength_days'
+              }
+            },
             observedValues: [
-              { id: 'sessionCount', value: ctxSrc.trainingDays, unit: 'sessions' },
+              { id: 'sessionCount', value: ctxStrengthDays, unit: 'sessions' },
               { id: 'totalReps', value: ctxSrc.totalReps, unit: 'reps' },
               ...(ctxSrc.repsPerSession != null
                 ? [{ id: 'meanPerSession', value: ctxSrc.repsPerSession, unit: 'reps' }]
+                : []),
+              ...(ctxCalendarDays !== ctxStrengthDays
+                ? [{ id: 'calendarTrainingDays', value: ctxCalendarDays, unit: 'days' }]
                 : [])
             ]
           }
@@ -2634,10 +2670,19 @@ export function detectDiscoveries(cmp, extras = {}) {
     } else {
       body = legacyBody;
     }
-    const title =
+    // Invariant temporel : sur 7 jours, un titre de retour exige un événement dans la fenêtre.
+    let title =
       rendered.usedTrajectory && traj?.findings?.titleHint && traj.installation?.kind === 'installed'
         ? `${structLead.name} s'installe dans ta ${structLead.family}`
         : rendered.title || legacyTitle;
+    if (isWeek && Number(weekReps) <= 0) {
+      const claimsReturnOrInstall = /revien(t|nent)|réapparition|reprise|s'installe/i.test(
+        String(title || '')
+      );
+      if (claimsReturnOrInstall || /entre dans|devient structurel/i.test(String(title || ''))) {
+        title = `${structLead.name} : suivi hors de ces 7 jours`;
+      }
+    }
     out.push(
       discovery({
         kind: 'disc_structural_memory',
@@ -2668,9 +2713,12 @@ export function detectDiscoveries(cmp, extras = {}) {
           // Mission 29 — autorité population structurale (d30/prev30), après traj
           recentReps: Number.isFinite(Number(structLead.nowReps)) ? Number(structLead.nowReps) : null,
           prevReps: Number.isFinite(Number(structLead.thenReps)) ? Number(structLead.thenReps) : null,
-          windowTotalReps: Number.isFinite(Number(structLead.nowReps))
-            ? Number(structLead.nowReps)
-            : null,
+          // Sur 7j : total de la fenêtre affichée (pas le contexte 30j) pour la priorisation.
+          windowTotalReps: isWeek
+            ? Number(weekReps) || 0
+            : Number.isFinite(Number(structLead.nowReps))
+              ? Number(structLead.nowReps)
+              : null,
           sessionCount: Number.isFinite(Number(structLead.nowDays)) ? Number(structLead.nowDays) : null,
           prevSessionCount: Number.isFinite(Number(structLead.thenDays))
             ? Number(structLead.thenDays)
@@ -3532,6 +3580,32 @@ export function detectDiscoveries(cmp, extras = {}) {
             confirmationDates: collective.confirmationDates || [],
             readingMode,
             spanDays: collective.spanDays,
+            episodeSpanDays:
+              collective.episodeSpanDays ?? collective.spanDays ?? composed.stats?.episodeSpanDays ?? null,
+            regroupingThresholdDays:
+              collective.regroupingThresholdDays ?? composed.stats?.regroupingThresholdDays ?? 14,
+            participantGapMin:
+              collective.participantGapMin ?? composed.stats?.participantGapMin ?? composed.stats?.gapMin ?? null,
+            participantGapMax:
+              collective.participantGapMax ?? composed.stats?.participantGapMax ?? composed.stats?.gapMax ?? null,
+            participantGapMedian: composed.stats?.participantGapMedian ?? null,
+            collective: {
+              episodeSpanDays:
+                collective.episodeSpanDays ?? collective.spanDays ?? composed.stats?.episodeSpanDays ?? null,
+              regroupingThresholdDays:
+                collective.regroupingThresholdDays ?? composed.stats?.regroupingThresholdDays ?? 14,
+              participantGapMin:
+                collective.participantGapMin ??
+                composed.stats?.participantGapMin ??
+                composed.stats?.gapMin ??
+                null,
+              participantGapMax:
+                collective.participantGapMax ??
+                composed.stats?.participantGapMax ??
+                composed.stats?.gapMax ??
+                null,
+              participantGapMedian: composed.stats?.participantGapMedian ?? null
+            },
             exploration: collective,
             composition: composed,
             narrativeAuthority: 'composition',
@@ -3990,16 +4064,19 @@ export function appendMilestoneDiscoveries(out, extras, v) {
           dates,
           sessions,
           daysDetail: dates.map((d) => ({ date: d })),
-          threshold: m.threshold != null ? m.threshold : undefined,
+          threshold: m.threshold != null ? m.threshold : m.metrics?.threshold,
+          thresholdUnit: m.thresholdUnit || m.unit || m.metrics?.thresholdUnit || m.metrics?.unit || undefined,
           exerciseId: m.exerciseId || m.metrics?.exerciseId || undefined,
           exerciseName: m.exerciseName || null,
-          gapDays: m.gap ?? m.metrics?.gapDays ?? null,
-          habitMedianGap: m.habitMedianGap ?? null,
-          habitIntervalRatio: m.ratio ?? null,
-          returnReps: m.returnReps ?? null,
-          priorAvg: m.priorAvg ?? null,
-          vsPriorPct: m.vsPriorPct ?? null,
-          unit: m.unit || null,
+          gapDays: m.gap ?? m.metrics?.gapDays ?? undefined,
+          habitMedianGap: m.habitMedianGap ?? undefined,
+          habitIntervalRatio: m.ratio ?? undefined,
+          ...(m.returnReps != null ? { returnReps: m.returnReps } : {}),
+          ...(m.priorAvg != null ? { priorAvg: m.priorAvg } : {}),
+          ...(m.vsPriorPct != null ? { vsPriorPct: m.vsPriorPct } : {}),
+          ...(m.metrics?.value != null ? { value: m.metrics.value } : {}),
+          ...(m.metrics?.referenceValue != null ? { referenceValue: m.metrics.referenceValue } : {}),
+          unit: m.unit || m.metrics?.unit || null,
           mates: m.mates || [],
           factId: m.exerciseId ? `ms|${m.kind}|${m.exerciseId}` : undefined,
           name: m.exerciseName || m.title,

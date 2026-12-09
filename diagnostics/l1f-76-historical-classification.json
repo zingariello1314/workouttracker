@@ -1,0 +1,52 @@
+{
+  "schema": "momentum.l1fHistoricalClassification.v1",
+  "source": "diagnostics/l1e-76-classification.json",
+  "policy": {
+    "massMigration": false,
+    "preserveUnresolved": true,
+    "newIncoherencePrevention": "reconcileRepsTotalEdit strips divergent setLogs (manual or autofill) into supersededSetDetails; analyses must use readTrustedSessionSets"
+  },
+  "comparable": 645,
+  "discordances": 76,
+  "byCauseClass": {
+    "unlabeled_sets_below_reps": 26,
+    "unlabeled_sets_above_reps": 10,
+    "prescription_sets_below_reps_total": 21,
+    "autofill_prescription_retained_after_total_edit": 15,
+    "fatigue_fallback_mismatch": 1,
+    "habit_sets_below_reps_total": 3
+  },
+  "note": "76 cas = classification de patterns, PAS 76 causes individuelles démontrées une à une.",
+  "hyperextension": {
+    "2026-12-07": {
+      "reps": 24,
+      "setLogSum": 48,
+      "method": "prescription",
+      "status": "CAUSE_DEMONSTREE_L1E",
+      "cause": "Aujourd’hui: édition du total laissant le journal prescription 4×12",
+      "fixL1F": "reconcileRepsTotalEdit strip + superseded"
+    },
+    "2026-11-30": {
+      "reps": 48,
+      "setLogSum": 24,
+      "method": "habit",
+      "status": "UNRESOLVED_AS_OF",
+      "note": "Vérité historique non établie — ne pas migrer"
+    }
+  },
+  "bentArm": {
+    "status": "UNRESOLVED_AS_OF",
+    "keys": [
+      "2026-11-08_805924395",
+      "2026-11-18_1250363242",
+      "2026-11-29_805924395"
+    ],
+    "note": "inference.method=prescription n’est pas une preuve de réalisation manuelle. Identités distinctes conservées."
+  },
+  "guaranteesAgainstNewIncoherence": [
+    "manual + total divergent → pas de redistribution proportionnelle silencieuse",
+    "autofill/prescription + total divergent → strip setLogs + archive supersededSetDetails",
+    "Calendrier total-only: syncExerciseSetLogTotalReps délègue à reconcileRepsTotalEdit",
+    "supersededSetDetails persisté (SESSION_MAP_FIELDS + INITIAL_WORKOUT_DATA)"
+  ]
+}

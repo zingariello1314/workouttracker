@@ -1,0 +1,282 @@
+{
+  "schema": "momentum.underexplorationReport.v3",
+  "voiceKey": "week",
+  "underExplored": [],
+  "impossible": [
+    {
+      "kind": "disc_volume_shape",
+      "id": "disc_volume_shape|dates:2026-12-04,2026-12-06,2026-12-07|dates:2026-12-04,2026-12-06,2026-12-07|aspect:default",
+      "title": "Peu de journées portent le volume",
+      "reason": "no_data",
+      "class": "hypothesis_indemonstrable"
+    }
+  ],
+  "unusedRelations": [],
+  "abstentions": [],
+  "pass4Decisions": [],
+  "coverageMatrix": {
+    "schema": "momentum.underexplorationCoverageMatrix.v1",
+    "rows": [
+      {
+        "relation": "exercise_x_session",
+        "question": "Le format dépend-il du contexte de séance ?",
+        "applicability": "in_scope",
+        "status": "tested_with_candidate",
+        "methodExecuted": "kinds:disc_session_family_structure,disc_session_family_variant",
+        "candidatesExamined": 2,
+        "hypothesesPlausible": [
+          "Ton programme s'organise en 3 familles de séances apparentées",
+          "Deux modèles de séance apparentés redistribuent un socle commun"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "session_x_variant",
+        "question": "Comment la variante redistribue-t-elle le travail ?",
+        "applicability": "in_scope",
+        "status": "tested_with_candidate",
+        "methodExecuted": "kinds:disc_session_family_variant",
+        "candidatesExamined": 1,
+        "hypothesesPlausible": [
+          "Deux modèles de séance apparentés redistribuent un socle commun"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "session_x_cycle",
+        "question": "Les séances se complètent-elles réellement ?",
+        "applicability": "in_scope",
+        "status": "never_tested",
+        "methodExecuted": null,
+        "candidatesExamined": 0,
+        "hypothesesPlausible": [],
+        "conclusions": [],
+        "abstentionReason": "no_producer_or_trigger_in_window",
+        "pass4Touches": 0,
+        "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "question": "Le rythme et la composition se maintiennent-ils ?",
+        "applicability": "in_scope",
+        "status": "tested_with_candidate",
+        "methodExecuted": "kinds:disc_program_family_volume_decomposition,disc_th_rhythm_trajectory,disc_th_composition_now",
+        "candidatesExamined": 3,
+        "hypothesesPlausible": [
+          "La baisse de volume se lit dans la composition des familles de séances",
+          "Ces 7 jours: moins de répétitions par journée entraînée que sur Les 30 jours d'avant",
+          "Biceps portent une part nette de ces 7 jours"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "question": "Quelles composantes du programme sont exécutées ou omises ?",
+        "applicability": "in_scope",
+        "status": "candidate_kind_present_not_elevated",
+        "methodExecuted": "kinds:disc_program_practice",
+        "candidatesExamined": 1,
+        "hypothesesPlausible": [
+          "Le programme prouvé et la séance réalisée ne se confondent pas"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+        "applicability": "in_scope",
+        "status": "candidate_kind_present_not_elevated",
+        "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_composed_relative_concentration,disc_muscle_share_shift,disc_ratio_structure,disc_th_concentration_now",
+        "candidatesExamined": 9,
+        "hypothesesPlausible": [
+          "Les biceps portent 29,8 % du volume de ces 7 jours",
+          "La part attribuée aux dos de ces 7 jours ressort face aux 30 derniers jours",
+          "Concentration relative au-delà du volume général"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "frequency_x_volume",
+        "question": "Le volume change-t-il par fréquence ou contenu ?",
+        "applicability": "in_scope",
+        "status": "tested_with_candidate",
+        "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory",
+        "candidatesExamined": 4,
+        "hypothesesPlausible": [
+          "Peu de journées portent le volume",
+          "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+          "La baisse de volume se lit dans la composition des familles de séances"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "question": "Les conditions d’exécution restent-elles comparables ?",
+        "applicability": "in_scope",
+        "status": "never_tested",
+        "methodExecuted": null,
+        "candidatesExamined": 0,
+        "hypothesesPlausible": [],
+        "conclusions": [],
+        "abstentionReason": "no_producer_or_trigger_in_window",
+        "pass4Touches": 0,
+        "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+      },
+      {
+        "relation": "interruption_x_return",
+        "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+        "applicability": "in_scope",
+        "status": "tested_with_candidate",
+        "methodExecuted": "kinds:disc_collective_return",
+        "candidatesExamined": 1,
+        "hypothesesPlausible": [
+          "La reprise collective se poursuit cette semaine"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "sleep_x_activity",
+        "question": "Existe-t-il une association documentée sur des populations appariées ?",
+        "applicability": "in_scope",
+        "status": "candidate_kind_present_not_elevated",
+        "methodExecuted": "kinds:disc_sleep_night,disc_sleep_architecture",
+        "candidatesExamined": 2,
+        "hypothesesPlausible": [
+          "Une nuit plus longue que ton niveau récent",
+          "La continuité du sommeil accompagne tes journées à fort volume"
+        ],
+        "conclusions": [],
+        "abstentionReason": null,
+        "pass4Touches": 0,
+        "limits": null
+      },
+      {
+        "relation": "challenge_x_program",
+        "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+        "applicability": "conditional",
+        "status": "applicability_data_dependent",
+        "methodExecuted": null,
+        "candidatesExamined": 0,
+        "hypothesesPlausible": [],
+        "conclusions": [],
+        "abstentionReason": "requires_paired_population",
+        "pass4Touches": 0,
+        "limits": null
+      }
+    ],
+    "summary": {
+      "neverTested": 2,
+      "testedWithCandidate": 5,
+      "testedNonConclusive": 0,
+      "dataPresentNotElevated": 0,
+      "examinedAbstained": 0
+    }
+  },
+  "lifecycleLanes": {
+    "data_unavailable": 1,
+    "relation_not_applicable": 0,
+    "applicable_never_executed": 2,
+    "explored_no_conclusion": 0,
+    "hypothesis_rejected_insufficient_proof": 0,
+    "conclusion_produced": 5,
+    "validated_not_selected": 3,
+    "published": 0
+  },
+  "potentialCrossings": [
+    {
+      "id": "exercise_x_session",
+      "question": "Le format dépend-il du contexte de séance ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "session_x_variant",
+      "question": "Comment la variante redistribue-t-elle le travail ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "session_x_cycle",
+      "question": "Les séances se complètent-elles réellement ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "cycle_x_cycle",
+      "question": "Le rythme et la composition se maintiennent-ils ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "prescribed_x_realized",
+      "question": "Quelles composantes du programme sont exécutées ou omises ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "exercise_x_muscle",
+      "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "frequency_x_volume",
+      "question": "Le volume change-t-il par fréquence ou contenu ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "load_x_sets_x_reps",
+      "question": "Les conditions d’exécution restent-elles comparables ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "interruption_x_return",
+      "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "sleep_x_activity",
+      "question": "Existe-t-il une association documentée sur des populations appariées ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    },
+    {
+      "id": "challenge_x_program",
+      "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+      "note": "Croisement potentiel — ne pas inférer exécution sans methodExecuted"
+    }
+  ],
+  "summary": {
+    "opportunityUnused": 0,
+    "indemonstrable": 1,
+    "relationsNotElevated": 0,
+    "reexploreActions": 0,
+    "coverageNeverTested": 2,
+    "coverageTested": 5,
+    "lifecycle": {
+      "data_unavailable": 1,
+      "relation_not_applicable": 0,
+      "applicable_never_executed": 2,
+      "explored_no_conclusion": 0,
+      "hypothesis_rejected_insufficient_proof": 0,
+      "conclusion_produced": 5,
+      "validated_not_selected": 3,
+      "published": 0
+    }
+  },
+  "limit": "Une occasion non exploitée ≠ une hypothèse fausse. Une hypothèse indemonstrable ≠ une omission de qualité. tested_non_conclusive ≠ never_tested. Absence de candidat ≠ relation correctement explorée."
+}

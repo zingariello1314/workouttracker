@@ -79,6 +79,22 @@ export function createAssistantClient(options = {}) {
       return api('GET', '/v1/capabilities');
     },
 
+    async status() {
+      return api('GET', '/v1/status');
+    },
+
+    async provider() {
+      return api('GET', '/v1/provider');
+    },
+
+    async diagnostics() {
+      return api('GET', '/v1/diagnostics');
+    },
+
+    async getConversation(conversationId) {
+      return api('GET', `/v1/conversations/${conversationId}`);
+    },
+
     async redeemPairCode(code) {
       const res = await fetch(`${baseUrl}/v1/pair/redeem`, {
         method: 'POST',
@@ -103,11 +119,55 @@ export function createAssistantClient(options = {}) {
       return api('POST', '/v1/conversations', {});
     },
 
+    async listWorks() {
+      return api('GET', '/v1/works');
+    },
+
+    async getWork(workId) {
+      return api('GET', `/v1/works/${workId}`);
+    },
+
+    async searchWorks(q) {
+      return api('POST', '/v1/works/search', { q: String(q || '') });
+    },
+
+    async updateWork(workId, patch) {
+      return api('POST', `/v1/works/${workId}`, patch || {});
+    },
+
+    async deleteWork(workId) {
+      return api('POST', `/v1/works/${workId}`, { action: 'delete' });
+    },
+
+    async exportWork(workId) {
+      return api('GET', `/v1/works/${workId}/export`);
+    },
+
+    async listWorks() {
+      return api('GET', '/v1/works');
+    },
+
+    async getWork(workId) {
+      return api('GET', `/v1/works/${workId}`);
+    },
+
+    async searchWorks(q) {
+      return api('POST', '/v1/works/search', { q: String(q || '') });
+    },
+
+    async updateWork(workId, patch) {
+      return api('POST', `/v1/works/${workId}`, patch || {});
+    },
+
+    async deleteWork(workId) {
+      return api('POST', `/v1/works/${workId}`, { action: 'delete' });
+    },
+
     /**
      * Streaming SSE avec garde anti-fragments tardifs.
      * @param {string} conversationId
      * @param {string} text
-     * @param {{ onDelta?: (p: {accepted:boolean, text?:string, fragment?:string, reason?:string}) => void, onTerminal?: (ev: object) => void, batchMs?: number }} handlers
+     * @param {{ onDelta?: (p: {accepted:boolean, text?:string, fragment?:string, reason?:string}) => void, onTerminal?: (ev: object) => void, batchMs?: number, presentationStyle?: string, personalityRevision?: string }} handlers
      */
     async sendMessage(conversationId, text, handlers = {}) {
       const generationId = newId();
@@ -122,6 +182,17 @@ export function createAssistantClient(options = {}) {
         handlers.onDelta?.({ ...applied, fragment: frag, generationId });
       };
 
+      const body = {
+        text,
+        requestId: generationId,
+      };
+      if (typeof handlers.presentationStyle === 'string' && handlers.presentationStyle.trim()) {
+        body.presentationStyle = handlers.presentationStyle.slice(0, 2000);
+      }
+      if (typeof handlers.personalityRevision === 'string') {
+        body.personalityRevision = handlers.personalityRevision.slice(0, 200);
+      }
+
       const res = await fetch(`${baseUrl}/v1/conversations/${conversationId}/messages`, {
         method: 'POST',
         headers: {
@@ -129,7 +200,7 @@ export function createAssistantClient(options = {}) {
           'Content-Type': 'application/json',
           Accept: 'text/event-stream',
         },
-        body: JSON.stringify({ text, requestId: generationId }),
+        body: JSON.stringify(body),
       });
 
       if (!res.ok || !res.body) {

@@ -1,0 +1,37 @@
+[
+  {
+    "horizon": "1y",
+    "kind": "disc_emergence",
+    "title": "Face pull: volume par séance en hausse",
+    "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La traj",
+    "exerciseId": "306"
+  },
+  {
+    "horizon": "1y",
+    "kind": "disc_exercise_progress",
+    "title": "Élévations latérales: volume par séance en hausse",
+    "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+    "exerciseId": "304"
+  },
+  {
+    "horizon": "3m",
+    "kind": "disc_emergence",
+    "title": "Hyperextension: moins de répétitions par séance",
+    "body": "Sur 10 séances, le volume moyen de répétitions enregistré pour Hyperextension passe d’environ 48 à 32 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une baisse d’environ 33,3 %. Volume sans tendance early→late claire, avec variabilité entre séances. Le recul reste localisé: mollets debout (autour de 100 répétitions par séance) restent du même ordre. Ce n’est donc pas une baisse générale de la famille legs. Sans détail de séries fiable, on lit le volume par ",
+    "exerciseId": "703294235"
+  },
+  {
+    "horizon": "7d",
+    "kind": "disc_structural_memory",
+    "title": "Pompes pseudo-planche reviennent après une interruption",
+    "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée; répéter ce volume sur les prochaines séances dira s'il structure vraiment Le tronc. Prescriptions documentées du programme actuel — Pectoraux / Triceps / Épaules: 3×12; triceps- Épaules: 3×10. Une baisse de répétitions p",
+    "exerciseId": "302"
+  },
+  {
+    "horizon": "3m",
+    "kind": "disc_composed_parallel_trajectories",
+    "title": "Curl concentration : deux occurrences distinctes à comparer (7 séances chacune)",
+    "body": "Les occurrences de Curl concentration présentent des volumes distincts à comparer. première occurrence : 252 répétitions réalisées sur 7 séances ; seconde occurrence : 216 répétitions réalisées sur 6 séances. Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+    "exerciseId": null
+  }
+]

@@ -19,8 +19,11 @@ import { analysisEditionKey } from '../analysisEdition';
 import { claimFromDiscovery } from '../analyticalClaim';
 
 describe('Mission 8 — raisonnement et filiation', () => {
-  it('édition ≥ v7 (Mission 8 fondations toujours actives)', () => {
-    expect(analysisEditionKey()).toMatch(/editorial=p6-sovereign-v(?:[789]|[1-9]\d*)/);
+  it('édition analytique courante (fondations Mission 8 toujours actives)', () => {
+    // p6-sovereign-v* → p8-open-v* : contrat éditorial évolué légitimement (test obsolète mis à jour).
+    expect(analysisEditionKey()).toMatch(
+      /editorial=(?:p6-sovereign-v(?:[789]|[1-9]\d*)|p8-open-v\d+)/
+    );
     expect(analysisEditionKey()).toMatch(/program=structural-(?:reasoning|execution|context)-v\d+/);
   });
 
@@ -136,6 +139,52 @@ describe('Mission 8 — raisonnement et filiation', () => {
     expect(card.body).toMatch(/ne sont pas interchangeables|couverture/i);
   });
 
+  it('compare deux journées réalisées proches sans s’appuyer sur les noms de créneaux', () => {
+    const days = [
+      buildMultidimensionalAdherence({
+        date: '2026-11-24',
+        planProvenance: PLAN_PROVENANCE.HISTORICAL,
+        dayStatus: 'closed',
+        sessionStatus: 'finished',
+        planned: [
+          { id: 'a', name: 'Tractions pronation', series: '4x6', plannedReps: 24, muscleGroup: 'dos' },
+          { id: 'b', name: 'Dips', series: '4x10', plannedReps: 40, muscleGroup: 'pectoraux' },
+          { id: 'c', name: 'Pompes déclinées', series: '3x12', plannedReps: 36, muscleGroup: 'pectoraux' }
+        ],
+        performed: [
+          { id: 'a', reps: 24, setsRecorded: true, setCount: 4, weightKg: 0 },
+          { id: 'b', reps: 36, setsRecorded: true, setCount: 4, weightKg: 0 },
+          { id: 'c', reps: 36, setsRecorded: true, setCount: 3, weightKg: 0 }
+        ]
+      }).assessment,
+      buildMultidimensionalAdherence({
+        date: '2026-11-29',
+        planProvenance: PLAN_PROVENANCE.HISTORICAL,
+        dayStatus: 'closed',
+        sessionStatus: 'finished',
+        planned: [
+          { id: 'a', name: 'Tractions pronation', series: '4x6', plannedReps: 24, muscleGroup: 'dos' },
+          { id: 'b', name: 'Dips', series: '5x8', plannedReps: 40, muscleGroup: 'pectoraux' },
+          { id: 'c', name: 'Pompes déclinées', series: '3x12', plannedReps: 36, muscleGroup: 'pectoraux' }
+        ],
+        performed: [
+          { id: 'a', reps: 24, setsRecorded: true, setCount: 4, weightKg: 0 },
+          { id: 'b', reps: 40, setsRecorded: true, setCount: 5, weightKg: 0 },
+          { id: 'c', reps: 30, setsRecorded: true, setCount: 3, weightKg: 0 }
+        ]
+      }).assessment
+    ];
+    const { discoveries } = composeStructuralProgramDiscoveries({
+      voiceKey: 'week',
+      assessments: days
+    });
+    const card = discoveries.find((d) => d.kind === 'disc_session_day_realized_comparison');
+    expect(card).toBeTruthy();
+    expect(card.body).toMatch(/journées du|réalisation|plannedVsPerformed/i);
+    expect(card.body).toMatch(/Tractions|Dips|Pompes|exercice/i);
+    expect(card.metrics?.changedExerciseCount).toBeGreaterThanOrEqual(1);
+  });
+
   it('retour collectif : simultanéité seule ≠ transformation liée', () => {
     const shallow = exploreCollectiveReturn([
       { name: 'A', date: '2026-11-10', exerciseId: 1, gapDays: 21 },
@@ -211,6 +260,44 @@ describe('Mission 8 — raisonnement et filiation', () => {
     expect(selected.priority.length).toBeLessThan(PRIORITY_COLUMN_BUDGET);
     expect(selected.priority.some((r) => r.discovery.kind === 'disc_session_family_structure')).toBe(true);
     expect(selected.reserve.length).toBeGreaterThan(10);
+  });
+
+  it('ne priorise pas un suivi hors fenêtre (titre requalifié)', () => {
+    const follow = {
+      discovery: {
+        kind: 'disc_structural_memory',
+        title: 'Pompes pseudo-planche: suivi hors de ces 7 jours',
+        body: 'Contexte historique hors fenêtre.',
+        informativeValue: 95,
+        weights: { importance: 0.95 },
+        metrics: { windowTotalReps: 0, recentReps: 120 }
+      },
+      claim: {
+        id: 'pseudo',
+        assertions: [{ subjectId: 'ex:302', metricId: 'reps', operator: 'present' }]
+      },
+      wasPriority: false
+    };
+    const peer = {
+      discovery: {
+        kind: 'disc_th_concentration_now',
+        title: 'Concentration nette sur ces 7 jours',
+        body: 'Observation de fenêtre.',
+        informativeValue: 70,
+        weights: { importance: 0.7 }
+      },
+      claim: {
+        id: 'conc',
+        assertions: [{ subjectId: 'period:7d', metricId: 'share', operator: 'high' }]
+      },
+      wasPriority: false
+    };
+    const out = selectCollectively([follow, peer], { voiceKey: 'week' });
+    expect(out.priority.some((r) => /suivi hors/i.test(r.discovery?.title || ''))).toBe(false);
+    expect(out.reserve.some((r) => /suivi hors/i.test(r.discovery?.title || ''))).toBe(true);
+    expect(
+      out.reserve.find((r) => /suivi hors/i.test(r.discovery?.title || ''))?.p6Disposition
+    ).toBe('historical_followup_context');
   });
 
   it('réconciliation multi-alias : disposition occurrence explique phénomène texte', () => {

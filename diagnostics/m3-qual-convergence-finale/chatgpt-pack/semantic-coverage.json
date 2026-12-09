@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "not_applicable": 6707,
+    "missing_fields": 878,
+    "cards": 759,
+    "rows": 7590,
+    "executed": 5,
+    "applicable": 883
+  },
+  "coverageByRule": {
+    "return_title_without_window_event": {
+      "applicable": 14,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 745,
+      "missing_fields": 14,
+      "skip": 0
+    },
+    "session_count_chacune_mismatch": {
+      "applicable": 1,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 758,
+      "missing_fields": 1,
+      "skip": 0
+    },
+    "reconstructed_presented_as_manual": {
+      "applicable": 0,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 759,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "format_stable_vs_more_sets": {
+      "applicable": 3,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 756,
+      "missing_fields": 3,
+      "skip": 0
+    },
+    "mean_times_n_vs_total": {
+      "applicable": 666,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 93,
+      "missing_fields": 666,
+      "skip": 0
+    },
+    "format_claim_without_admissible_sets": {
+      "applicable": 92,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 667,
+      "missing_fields": 92,
+      "skip": 0
+    },
+    "incompatible_weight_modes": {
+      "applicable": 39,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 720,
+      "missing_fields": 39,
+      "skip": 0
+    },
+    "progression_without_comparator": {
+      "applicable": 40,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 719,
+      "missing_fields": 40,
+      "skip": 0
+    },
+    "exceptions_as_durable_trend": {
+      "applicable": 5,
+      "executed": 5,
+      "pass": 5,
+      "fail": 0,
+      "not_applicable": 754,
+      "missing_fields": 0,
+      "skip": 0
+    },
+    "occurrence_movement_confusion": {
+      "applicable": 23,
+      "executed": 0,
+      "pass": 0,
+      "fail": 0,
+      "not_applicable": 736,
+      "missing_fields": 23,
+      "skip": 0
+    }
+  },
+  "fails": []
+}

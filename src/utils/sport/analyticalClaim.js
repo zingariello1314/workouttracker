@@ -88,6 +88,13 @@ function subjectOf(discovery) {
   return { type: 'period', key: 'period_activity' };
 }
 
+/** Number(null) === 0 — ne jamais traiter null/'' comme une mesure. */
+function finiteNum(value) {
+  if (value == null || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
 function observedValuesOf(metrics) {
   const values = [];
   const push = (id, value, unit) => {
@@ -107,6 +114,10 @@ function observedValuesOf(metrics) {
   push('sessionsThen', metrics.sessionsThen, 'sessions');
   push('minutes', metrics.minutes ?? metrics.durationMinutes, 'minutes');
   push('loadKg', metrics.loadKg ?? metrics.weightKg, 'kg');
+  push('loadBefore', metrics.loadBefore ?? metrics.fromValue, metrics.unit || 'kg');
+  push('loadAfter', metrics.loadAfter ?? metrics.toValue, metrics.unit || 'kg');
+  push('formatSetCount', metrics.formatSetCount, 'sets');
+  push('formatTotalReps', metrics.formatTotalReps, 'reps');
   push('gapDays', metrics.gapDays ?? metrics.gap, 'days');
   push('returnReps', metrics.returnReps, 'reps');
   push('priorAvg', metrics.priorAvg, 'reps');
@@ -137,12 +148,33 @@ function observedValuesOf(metrics) {
   push('blockBReps', metrics.blockBReps, 'reps');
   push('windowReps', metrics.windowReps, 'reps');
   push('ratio', metrics.ratio, 'ratio');
-  push('threshold', metrics.threshold, metrics.thresholdUnit || 'hours');
+  push('km', metrics.km ?? metrics.cumulKm, 'km');
+  push('cumulKm', metrics.cumulKm, 'km');
+  // Ne pas confondre metrics.sessions (liste d'événements) avec un compteur.
+  push(
+    'sessionCount',
+    metrics.sessionCount ??
+      (typeof metrics.sessions === 'number' ? metrics.sessions : null),
+    'sessions'
+  );
+  push('cumulHours', metrics.cumulHours, 'hours');
+  push(
+    'threshold',
+    metrics.threshold,
+    metrics.thresholdUnit || metrics.unit || null
+  );
   push('highN', metrics.highN, 'sessions');
   push('lowN', metrics.lowN, 'sessions');
   push('highVol', metrics.highVol, 'reps');
   push('lowVol', metrics.lowVol, 'reps');
-  push('delta', metrics.delta, metrics.deltaUnit || 'reps');
+  push(
+    'delta',
+    metrics.delta,
+    metrics.deltaUnit ||
+      (metrics.progressionDimension === 'LOAD' || metrics.loadKg != null || metrics.loadBefore != null
+        ? metrics.unit || 'kg'
+        : 'reps')
+  );
   push('deltaPct', metrics.deltaPct, 'percent');
   push('highMin', metrics.highMin, 'minutes');
   push('lowMin', metrics.lowMin, 'minutes');
@@ -290,12 +322,104 @@ function progressionDimensionOf(metrics, mechanism) {
   if (mechanism === 'time_at_same_format' || metrics.formatConstant === true) {
     return PROGRESSION_DIMENSION.TIME_AT_SAME_FORMAT;
   }
-  if (metrics.loadKg != null || metrics.weightKg != null) return PROGRESSION_DIMENSION.LOAD;
+  if (
+    metrics.loadKg != null ||
+    metrics.weightKg != null ||
+    metrics.loadBefore != null ||
+    metrics.loadAfter != null ||
+    metrics.deltaUnit === 'kg'
+  ) {
+    return PROGRESSION_DIMENSION.LOAD;
+  }
   if (metrics.repsPerSetNow != null || metrics.repsPerSet != null) return PROGRESSION_DIMENSION.REPS_PER_SET;
-  if (metrics.setsNow != null || metrics.setCount != null) return PROGRESSION_DIMENSION.SET_COUNT;
+  // formatSetCount = contexte de format, pas la dimension de progression.
+  if (metrics.setsNow != null || (metrics.setCount != null && metrics.formatSetCount == null)) {
+    return PROGRESSION_DIMENSION.SET_COUNT;
+  }
   if (metrics.sessionsNow != null || metrics.sessionCount != null) return PROGRESSION_DIMENSION.SESSION_COUNT;
   if (metrics.repsPerSessionNow != null) return PROGRESSION_DIMENSION.REPS_PER_SESSION;
   if (metrics.repertoireChanged != null) return PROGRESSION_DIMENSION.REPERTOIRE;
+  return null;
+}
+
+function milestoneAssertionHints(kind, metrics) {
+  if (kind === 'disc_ms_km' || metrics.type === 'CUMUL_KM') {
+    const threshold = finiteNum(metrics.threshold);
+    const observed = finiteNum(metrics.value ?? metrics.cumulKm ?? metrics.km);
+    return {
+      operator: observed != null || threshold != null ? 'threshold_crossed' : 'documentary_present',
+      metricId: 'cumul_run_km',
+      value: observed ?? threshold,
+      referenceValue: threshold,
+      unit: 'km',
+      channel: 'endurance',
+      progressionDimension: null
+    };
+  }
+  if (kind === 'disc_ms_sessions' || metrics.type === 'CUMUL_SESSIONS') {
+    const threshold = finiteNum(metrics.threshold);
+    const observed = finiteNum(metrics.value ?? metrics.sessionCount ?? metrics.sessions);
+    return {
+      operator: observed != null || threshold != null ? 'threshold_crossed' : 'documentary_present',
+      metricId: 'cumul_sessions',
+      value: observed ?? threshold,
+      referenceValue: threshold,
+      unit: 'sessions',
+      channel: 'strength',
+      progressionDimension: PROGRESSION_DIMENSION.SESSION_COUNT
+    };
+  }
+  if (kind === 'disc_ms_cumul' || metrics.type === 'CUMUL_REPS') {
+    const threshold = finiteNum(metrics.threshold);
+    const observed = finiteNum(metrics.value ?? metrics.totalReps ?? metrics.cumulReps);
+    return {
+      operator: observed != null || threshold != null ? 'threshold_crossed' : 'documentary_present',
+      metricId: 'cumul_reps',
+      value: observed ?? threshold,
+      referenceValue: threshold,
+      unit: 'reps',
+      channel: 'strength',
+      progressionDimension: PROGRESSION_DIMENSION.REPS_PER_SESSION
+    };
+  }
+  if (kind === 'disc_ms_hours' || metrics.type === 'CUMUL_HOURS') {
+    const threshold = finiteNum(metrics.threshold);
+    const observed = finiteNum(metrics.value ?? metrics.cumulHours ?? metrics.hours);
+    return {
+      operator: observed != null || threshold != null ? 'threshold_crossed' : 'documentary_present',
+      metricId: 'cumul_training_hours',
+      value: observed ?? threshold,
+      referenceValue: threshold,
+      unit: 'hours',
+      channel: 'strength',
+      progressionDimension: PROGRESSION_DIMENSION.TIME_AT_SAME_FORMAT
+    };
+  }
+  if (kind === 'disc_ms_pr' || metrics.type === 'PR_REPS') {
+    const value = finiteNum(metrics.value ?? metrics.repsNow ?? metrics.peakReps ?? metrics.returnReps);
+    const referenceValue = finiteNum(metrics.referenceValue ?? metrics.repsThen ?? metrics.priorAvg);
+    return {
+      operator: value != null ? 'increase' : 'documentary_present',
+      metricId: metrics.metricId || 'best_set_reps',
+      value,
+      referenceValue,
+      unit: 'reps',
+      channel: 'strength',
+      progressionDimension: PROGRESSION_DIMENSION.REPS_PER_SET
+    };
+  }
+  if (kind === 'disc_ms_pr_consolidated' || metrics.type === 'PR_CONSOLIDATED') {
+    const value = finiteNum(metrics.value ?? metrics.level ?? metrics.peakReps);
+    return {
+      operator: value != null ? 'stable' : 'documentary_present',
+      metricId: 'consolidated_set_reps',
+      value,
+      referenceValue: value,
+      unit: 'reps',
+      channel: 'strength',
+      progressionDimension: PROGRESSION_DIMENSION.REPS_PER_SET
+    };
+  }
   return null;
 }
 
@@ -305,7 +429,22 @@ function assertionFrom(discovery, window) {
   const kind = String(discovery?.kind || '');
   let operator = 'present';
   let metricId = metrics.metricId || null;
-  if (mechanism === 'historical_maintenance') {
+  let unitOverride = null;
+  let channelOverride = null;
+  let valueOverride = undefined;
+  let referenceOverride = undefined;
+  let dimensionOverride = undefined;
+
+  const milestone = milestoneAssertionHints(kind, metrics);
+  if (milestone) {
+    operator = metrics.operator || milestone.operator;
+    metricId = metrics.metricId || milestone.metricId;
+    unitOverride = metrics.unit || milestone.unit;
+    channelOverride = milestone.channel;
+    valueOverride = milestone.value;
+    referenceOverride = milestone.referenceValue;
+    dimensionOverride = milestone.progressionDimension;
+  } else if (mechanism === 'historical_maintenance') {
     operator = 'stable';
     metricId = 'format_level';
   } else if (
@@ -321,9 +460,9 @@ function assertionFrom(discovery, window) {
   } else if (metrics.operator) {
     operator = metrics.operator;
     metricId = metrics.metricId || metricId;
-  } else if (Number.isFinite(Number(metrics.repsNow)) && Number.isFinite(Number(metrics.repsThen))) {
-    const now = Number(metrics.repsNow);
-    const then = Number(metrics.repsThen);
+  } else if (finiteNum(metrics.repsNow) != null && finiteNum(metrics.repsThen) != null) {
+    const now = finiteNum(metrics.repsNow);
+    const then = finiteNum(metrics.repsThen);
     operator = now > then ? 'increase' : now < then ? 'decrease' : 'stable';
     metricId = 'volume_reps';
   } else if (/near_equal|session_compare/i.test(kind)) {
@@ -333,46 +472,69 @@ function assertionFrom(discovery, window) {
     operator = 'ratio';
     metricId = 'push_pull_reps';
   } else if (/disc_ms_return|disc_emergence/i.test(kind)) {
-    operator = Number.isFinite(Number(metrics.gapDays)) ? 'resume_after_gap' : 'present';
+    operator = finiteNum(metrics.gapDays) != null ? 'resume_after_gap' : 'present';
     metricId = 'exercise_return';
   } else if (/sleep/i.test(kind)) {
     operator = 'associate';
     metricId = metrics.metricId || 'sleep_association';
   }
   if (!metricId) metricId = kind || 'observation';
-  const value = Number.isFinite(Number(metrics.value))
-    ? Number(metrics.value)
-    : Number.isFinite(Number(metrics.level))
-      ? Number(metrics.level)
-      : Number.isFinite(Number(metrics.repsNow))
-        ? Number(metrics.repsNow)
-        : Number.isFinite(Number(metrics.pushReps))
-          ? Number(metrics.pushReps)
-          : Number.isFinite(Number(metrics.returnReps))
-            ? Number(metrics.returnReps)
-            : null;
-  const referenceValue = Number.isFinite(Number(metrics.referenceValue))
-    ? Number(metrics.referenceValue)
-    : Number.isFinite(Number(metrics.repsThen))
-      ? Number(metrics.repsThen)
-      : Number.isFinite(Number(metrics.pullReps))
-        ? Number(metrics.pullReps)
-        : Number.isFinite(Number(metrics.priorAvg))
-          ? Number(metrics.priorAvg)
-          : null;
-  const observedValues = observedValuesOf(metrics);
-  const dimension = progressionDimensionOf(metrics, mechanism);
+
+  const value =
+    valueOverride !== undefined
+      ? valueOverride
+      : finiteNum(metrics.value) ??
+        finiteNum(metrics.level) ??
+        finiteNum(metrics.repsNow) ??
+        finiteNum(metrics.pushReps) ??
+        finiteNum(metrics.returnReps);
+  const referenceValue =
+    referenceOverride !== undefined
+      ? referenceOverride
+      : finiteNum(metrics.referenceValue) ??
+        finiteNum(metrics.repsThen) ??
+        finiteNum(metrics.pullReps) ??
+        finiteNum(metrics.priorAvg);
+
+  // Présence documentaire : pas de zéro silencieux ni d'unité reps par défaut.
+  if (operator === 'documentary_present') {
+    unitOverride = metrics.unit || unitOverride || null;
+  }
+
+  const observedValues = observedValuesOf({
+    ...metrics,
+    ...(unitOverride ? { unit: unitOverride } : {}),
+    ...(metrics.threshold != null && unitOverride && !metrics.thresholdUnit
+      ? { thresholdUnit: unitOverride }
+      : {})
+  });
+  const dimension =
+    dimensionOverride !== undefined
+      ? dimensionOverride
+      : progressionDimensionOf(metrics, mechanism);
+
+  let unit = unitOverride;
+  if (unit == null) {
+    if (metrics.unit) unit = metrics.unit;
+    else if (String(metricId).includes('time')) unit = 'minutes';
+    else if (operator === 'documentary_present' || (value == null && observedValues.length === 0))
+      unit = null;
+    else unit = 'reps';
+  }
+
   return {
     subjectId: subjectOf(discovery).key,
     metricId,
     windowId: window?.start && window?.end ? `${window.start}:${window.end}` : null,
     comparatorWindowId: metrics.comparatorWindowId || null,
     populationId: metrics.population || 'recorded_activity',
-    channel: String(discovery?.kind || '').includes('sleep') ? 'sleep' : 'strength',
+    channel:
+      channelOverride ||
+      (String(discovery?.kind || '').includes('sleep') ? 'sleep' : 'strength'),
     operator,
     value,
     referenceValue,
-    unit: metrics.unit || (metricId.includes('time') ? 'minutes' : 'reps'),
+    unit,
     comparisonMethod: metrics.comparisonMethod || 'recorded_comparison',
     observationUnit: 'session',
     referencePolicyId: metrics.referencePolicyId || 'same_population_named',
@@ -397,8 +559,18 @@ export function claimFromDiscovery(discovery, window = null) {
     ...(Array.isArray(stamped.limitations) ? stamped.limitations : [])
   ].filter(Boolean);
   // Limite documentaire / non numérique : légitime sans chiffres
-  if (metrics.documentaryOnly || metrics.nonNumericProof) {
+  if (
+    metrics.documentaryOnly ||
+    metrics.nonNumericProof ||
+    assertion.operator === 'documentary_present'
+  ) {
     limitations.push('non_numeric_documentary_proof');
+  }
+  if (
+    assertion.operator === 'documentary_present' &&
+    (assertion.value == null || assertion.observedValues.length === 0)
+  ) {
+    limitations.push('numeric_proof_absent');
   }
   const allowed = [];
   if (hasThesis) allowed.push(statement);
@@ -424,12 +596,16 @@ export function claimFromDiscovery(discovery, window = null) {
       id: assertion.populationId,
       label: metrics.populationLabel || null
     },
+    assertionScope: metrics.assertionScope || null,
+    kinshipConfidence: metrics.kinshipConfidence || null,
+    siblingStorageIds: metrics.siblingStorageIds || null,
     scope: {
       start: window?.start || metrics.windowStart || null,
       end: window?.end || metrics.windowEnd || null,
       channel: assertion.channel,
       phenomenonPeriod: metrics.phenomenonPeriod || null,
-      referencePeriod: metrics.referencePeriod || metrics.comparatorWindowId || null
+      referencePeriod: metrics.referencePeriod || metrics.comparatorWindowId || null,
+      assertionScope: metrics.assertionScope || null
     },
     horizon: null,
     metric: assertion.metricId,

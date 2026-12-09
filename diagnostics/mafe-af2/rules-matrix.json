@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-09T22:35:12.505Z",
+  "pipeline": [
+    "normalize_context",
+    "eligibility",
+    "semantic_needs",
+    "candidates",
+    "coverage",
+    "relevance",
+    "redundancy",
+    "budget",
+    "stability",
+    "publish",
+    "explain_trace"
+  ],
+  "needToQuestion": {
+    "technique_limiter_cause": "technique_limiter",
+    "technique_degradation": "technique_sacrificed",
+    "technique_maintained_to_end": "technique_maintained",
+    "technically_hard_exercises": "execution_hard_exercises",
+    "effort_demand_reason": "effort_demand_reason",
+    "low_energy_reason": "low_energy_reason",
+    "dissatisfaction_reason": "dissatisfaction_reason",
+    "main_satisfaction": "main_satisfaction",
+    "main_regret": "main_regret",
+    "concentration_maintained": "concentration_maintained",
+    "pain_intensity": "pain_intensity",
+    "pain_effect_on_session": "pain_effect",
+    "partial_session_status": "session_partial_status",
+    "adaptation_reason": "adaptation_reason",
+    "intent_blocker": "intent_blocker"
+  },
+  "thresholds": {
+    "EXECUTION_LOW": 4,
+    "EXECUTION_HIGH": 8,
+    "EFFORT_HIGH": 8,
+    "EFFORT_LOW": 4,
+    "EXPERIENCE_LOW": 3,
+    "EXPERIENCE_HIGH": 8,
+    "ENERGY_LOW": 3,
+    "ENERGY_HIGH": 8,
+    "PERSONAL_LOW": 4,
+    "PERSONAL_HIGH": 8,
+    "CONCENTRATION_LOW": 4,
+    "MIN_RELEVANCE": 35,
+    "BUDGET_DEFAULT": 2,
+    "BUDGET_MAX": 3,
+    "MAX_DEPTH": 3
+  },
+  "af3HooksPrepared": {
+    "resolvePreference": "allow|soft_reduce|hard_block",
+    "relevanceAdjust": "number delta",
+    "presentationMemory": "null in AF2"
+  },
+  "knownGaps": [
+    "Énergie élevée + note perso faible : pas de besoin dédié (hors main_regret expérience)",
+    "Concentration faible + exécution élevée : pas de déclencheur (évite relation abusive)",
+    "Douleur UI rapide dédiée : filtrée du bandeau « Questions contextuelles » pour éviter doublon"
+  ]
+}

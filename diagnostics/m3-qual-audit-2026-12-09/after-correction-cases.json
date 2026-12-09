@@ -1,0 +1,293 @@
+{
+  "digest": "52cff6af",
+  "cases": {
+    "304": {
+      "name": "Élévations latérales",
+      "shape": "net_rise",
+      "earlyMean": 45,
+      "lateMean": 60,
+      "mech": "more_sets_same_reps",
+      "authority": "mixed",
+      "before": {
+        "setCount": 3,
+        "perSet": 15,
+        "volume": 45,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-07-30",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "legacy_unknown"
+          },
+          {
+            "date": "2026-08-20",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-08-27",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-09-30",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 15,
+        "volume": 60,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-10-14",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-11",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-18",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-12-02",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Élévations latérales : le volume par séance progresse",
+      "composedTitle": "Élévations latérales : volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Élévations latérales passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle : le journal montre une organisation du travail reproduite. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique."
+    },
+    "306": {
+      "name": "Face pull",
+      "shape": "net_rise",
+      "earlyMean": 45,
+      "lateMean": 60,
+      "mech": "more_sets_same_reps",
+      "authority": "mixed",
+      "before": {
+        "setCount": 3,
+        "perSet": 15,
+        "volume": 45,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-07-30",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "legacy_unknown"
+          },
+          {
+            "date": "2026-08-20",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-08-27",
+            "scheme": "3×15",
+            "total": 45,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-09-30",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 15,
+        "volume": 60,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-10-14",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-11",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-18",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-12-02",
+            "scheme": "4×15",
+            "total": 60,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Face pull : le volume par séance progresse",
+      "composedTitle": "Face pull : volume compatible avec une série supplémentaire",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle : le journal montre une organisation du travail reproduite. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes (autour de 44 répétitions par séance) et Tractions supination (autour de 20 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique."
+    },
+    "703294235": {
+      "name": "Hyperextension",
+      "shape": "repeated_recent_exceptions",
+      "earlyMean": 48,
+      "lateMean": 32,
+      "mech": "stable_format",
+      "authority": "documented_reconstructed",
+      "before": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 3,
+        "sample": [
+          {
+            "date": "2026-10-19",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-10-26",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-02",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 3,
+        "sample": [
+          {
+            "date": "2026-11-09",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-16",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-23",
+            "scheme": "2×12",
+            "total": 24,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "composedTitle": "Hyperextension : plusieurs séances récentes sous le niveau habituel",
+      "body": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24), ce qui tire la moyenne récente sans démontrer à lui seul un nouveau niveau durable. Volume sans tendance early→late claire, avec variabilité entre séances. 2 séance(s) n’ont qu’un total — la structure de séries n’est pas connue partout."
+    },
+    "1979012181": {
+      "name": "Hyperextension",
+      "shape": "plateau",
+      "earlyMean": 48,
+      "lateMean": 48,
+      "mech": "stable_format",
+      "authority": "documented_reconstructed",
+      "before": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-10-02",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-10-16",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-10-30",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-06",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "after": {
+        "setCount": 4,
+        "perSet": 12,
+        "volume": 48,
+        "n": 4,
+        "sample": [
+          {
+            "date": "2026-11-13",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-20",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-11-27",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          },
+          {
+            "date": "2026-12-04",
+            "scheme": "4×12",
+            "total": 48,
+            "authority": "documented_reconstructed"
+          }
+        ]
+      },
+      "titleHint": "Hyperextension : niveau récemment stable",
+      "composedTitle": "Hyperextension : volume par séance stable",
+      "body": "Le volume par séance de Hyperextension reste autour de ≈48 répétitions, avec peu de variation d’une séance à l’autre. Le format de séries observé est resté identique (4 × 12). Le volume par séance reste récemment stable."
+    }
+  }
+}

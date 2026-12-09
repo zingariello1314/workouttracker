@@ -1,0 +1,96 @@
+{
+    "generatedAt":  "2026-12-09T05:53:34.8731286Z",
+    "files":  [
+                  {
+                      "path":  "ma3c-evidence/c0-rebuild-cold-compare.json",
+                      "sha256":  "47120F7029286520310F98D31FD906B23E2E494301C1D72F28D9D783B0566502",
+                      "bytes":  2138
+                  },
+                  {
+                      "path":  "ma3c-evidence/c0-rebuild-debounce-bench.json",
+                      "sha256":  "05CEEF1793E2D456470D31663F19FCA3268E67A3C7E0089E94FC3381500117AB",
+                      "bytes":  755
+                  },
+                  {
+                      "path":  "ma3c-evidence/c5-campaign-A-L.json",
+                      "sha256":  "DB7D8D8CFAABFAE568A378A67CA5C9CAEC1FEBA302AD5D38352341040A95C151",
+                      "bytes":  3703
+                  },
+                  {
+                      "path":  "ma3c-evidence/cancel-recover-retry.json",
+                      "sha256":  "C085564CC233F4DD32E6FF58497BE56FE050026AFD22FA1ECD5147B4F72034BA",
+                      "bytes":  92
+                  },
+                  {
+                      "path":  "ma3c-evidence/conversation-campaign-run.log",
+                      "sha256":  "AA4D286118897E74B6CCB98B95450238A48806FC2E18CC20DEB74E9A0EEAEFA1",
+                      "bytes":  582
+                  },
+                  {
+                      "path":  "ma3c-evidence/conversation-campaign.json",
+                      "sha256":  "76E61AAFF860421893926CB9F4DEF2765C46C2FC73CEC45FD4534204121B7850",
+                      "bytes":  25484
+                  },
+                  {
+                      "path":  "ma3c-evidence/host-security-matrix.json",
+                      "sha256":  "A7A4BA45E24F4184576BCAB37F5A9724B4A4B2FB8D6899AB1B2AD53BA3F6ADBE",
+                      "bytes":  2174
+                  },
+                  {
+                      "path":  "ma3c-evidence/lifecycle-chronology.json",
+                      "sha256":  "74F6938EC1184580F14B51AE1DF2D32FCDA41E2626EFAB8BF7179887D2233B46",
+                      "bytes":  6076
+                  },
+                  {
+                      "path":  "ma3c-evidence/lifecycle-run.log",
+                      "sha256":  "DAFAD81602958484CE13B822F7E018ABF999BB004D39AD4D15FEF8968B6EDF0E",
+                      "bytes":  1912
+                  },
+                  {
+                      "path":  "ma3c-evidence/ollama-unavailability-diagnosis.json",
+                      "sha256":  "C833ADD5F193144E0778A947C70E32B4A9F15B49E0D7233778250B2755942E1D",
+                      "bytes":  1209
+                  },
+                  {
+                      "path":  "ma3c-evidence/personality-matrix.json",
+                      "sha256":  "D4F33753F66CCA67E641F12302574FEEBDECDCCBADBA043E5625393135193C9E",
+                      "bytes":  12227
+                  },
+                  {
+                      "path":  "ma3c-evidence/safemarkdown-probe.json",
+                      "sha256":  "CE5A1CF1EC92AA26CB084A474B94ADF670EED589EC337E1D74422D5421333363",
+                      "bytes":  821
+                  },
+                  {
+                      "path":  "ma3c-evidence/sample-diagnostic-export-redacted.json",
+                      "sha256":  "74F9E06251CFB10D3D803E93CEEAB71E877F852621A06B110EBCDFCA448156D3",
+                      "bytes":  834
+                  },
+                  {
+                      "path":  "ma3c-evidence/softparticle-complexity.json",
+                      "sha256":  "6FB074CF8A9CE054119F35BBAAD13801064839F54C2E94E5ED8ABD77C19BDB60",
+                      "bytes":  1474
+                  },
+                  {
+                      "path":  "ma3c-evidence/streaming-rebuild-counters.json",
+                      "sha256":  "FCAB29F93C535B37F654D14413DA74B99B83B1E840483B65A6C617E1C9DCFC92",
+                      "bytes":  4444
+                  },
+                  {
+                      "path":  "ma3c-evidence/screenshots/ma3c-accueil.png",
+                      "sha256":  "CB131E95D746ED02643A6E1A28C493623FD869946D1C1616083660E676DC24F9",
+                      "bytes":  794481
+                  },
+                  {
+                      "path":  "ma3c-evidence/screenshots/ma3c-systeme.png",
+                      "sha256":  "EFE24E1D1EB9F4E666CBEF3E91D9775535A60C88B3CF9D1B387CACB40A4CAECE",
+                      "bytes":  721024
+                  },
+                  {
+                      "path":  "ma3c-evidence/screenshots/ma3c-workspace.png",
+                      "sha256":  "E90DE04A18CA04EAC444BC8C4E344B52A685E3D0DF2EF3491F16A1C3640A6E27",
+                      "bytes":  496070
+                  }
+              ],
+    "kind":  "ma3c-evidence-archive-manifest"
+}

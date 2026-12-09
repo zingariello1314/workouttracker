@@ -1,0 +1,271 @@
+{
+  "kind": "ma3c-verification-lifecycle-chronology",
+  "generatedAt": "2026-12-09T18:54:00.212Z",
+  "productionAligned": true,
+  "ollamaEntry": "assistant/scripts/ollama_portable.py",
+  "invalidPriorProof": "ma3c-verification-evidence/historical/lifecycle-chronology.INVALID-ok-true.json",
+  "rootCausePriorFailure": "ModuleNotFoundError: scripts importaient momentum_assistant.ollama_portable (inexistant). Production utilise scripts/ollama_portable.py via subprocess.",
+  "ok": true,
+  "failed": false,
+  "events": [
+    {
+      "t": "2026-12-09T18:53:32.149Z",
+      "step": "begin",
+      "productionOllamaEntry": "C:\\Users\\zinga\\Desktop\\momentum\\assistant\\scripts\\ollama_portable.py",
+      "note": "Ne pas importer momentum_assistant.ollama_portable (module inexistant)",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 3,
+          "open": true
+        },
+        "8000": {
+          "ok": true,
+          "ms": 3,
+          "open": true
+        },
+        "8791": {
+          "ok": false,
+          "ms": 932,
+          "open": false
+        },
+        "11434": {
+          "ok": true,
+          "ms": 3,
+          "open": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-09T18:53:32.150Z",
+      "step": "assistant_stop_begin"
+    },
+    {
+      "t": "2026-12-09T18:53:35.295Z",
+      "step": "assistant_stop_end",
+      "code": 6,
+      "stdout": "",
+      "stderr": "service injoignable: <urlopen error [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée>",
+      "ms": 2531,
+      "ok": true,
+      "alreadyStoppedAccepted": true
+    },
+    {
+      "t": "2026-12-09T18:53:35.295Z",
+      "step": "ollama_stop_begin"
+    },
+    {
+      "t": "2026-12-09T18:53:36.771Z",
+      "step": "ollama_stop_end",
+      "code": 0,
+      "stdout": "Op�ration r�ussie�: le processus de PID 29128 (processus enfant de PID 47828) a �t�\r\narr�t�.\r\n{\"stopped\": true, \"pid\": 29128}",
+      "stderr": "",
+      "ms": 1476,
+      "parsed": {
+        "raw": "Op�ration r�ussie�: le processus de PID 29128 (processus enfant de PID 47828) a �t�\r\narr�t�.\r\n{\"stopped\": true, \"pid\": 29128}"
+      },
+      "ok": true
+    },
+    {
+      "t": "2026-12-09T18:53:38.717Z",
+      "step": "ports_trinity_stopped",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 2,
+          "open": true
+        },
+        "8000": {
+          "ok": true,
+          "ms": 2,
+          "open": true
+        },
+        "8791": {
+          "ok": false,
+          "ms": 939,
+          "open": false
+        },
+        "11434": {
+          "ok": false,
+          "ms": 939,
+          "open": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-09T18:53:38.717Z",
+      "step": "ollama_start_begin"
+    },
+    {
+      "t": "2026-12-09T18:53:48.023Z",
+      "step": "ollama_start_end",
+      "code": 0,
+      "stdout": "{\r\n  \"pidFile\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\instance\\\\ollama-serve.pid\",\r\n  \"pid\": 27664,\r\n  \"alive\": true,\r\n  \"executablePath\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\r\n  \"expectedBin\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\r\n  \"ownedByMomentumAssistant\": true,\r\n  \"meta\": {\r\n    \"pid\": 27664,\r\n    \"executable\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\ollama\\\\bin\\\\ollama.exe\",\r\n    \"startedAt\": \"2026-12-09T18:53:38.887694+00:00\",\r\n    \"modelsDir\": \"C:\\\\Users\\\\zinga\\\\AppData\\\\Local\\\\MomentumAssistant\\\\models\",\r\n    \"host\": \"127.0.0.1:11434\",\r\n    \"noCloud\": true,\r\n    \"owner\": \"MomentumAssistant\"\r\n  }\r\n}",
+      "stderr": "",
+      "ms": 9306,
+      "parsed": {
+        "pidFile": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 27664,
+        "alive": true,
+        "executablePath": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "meta": {
+          "pid": 27664,
+          "executable": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-09T18:53:38.887694+00:00",
+          "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        }
+      },
+      "ok": true,
+      "alreadyRunning": false
+    },
+    {
+      "t": "2026-12-09T18:53:48.024Z",
+      "step": "ollama_listen",
+      "ok": true,
+      "ms": 1,
+      "open": true
+    },
+    {
+      "t": "2026-12-09T18:53:48.025Z",
+      "step": "assistant_start_detached"
+    },
+    {
+      "t": "2026-12-09T18:53:48.033Z",
+      "step": "assistant_start_pid",
+      "pid": 21260
+    },
+    {
+      "t": "2026-12-09T18:53:48.654Z",
+      "step": "assistant_listen",
+      "ok": true,
+      "ms": 621,
+      "open": true
+    },
+    {
+      "t": "2026-12-09T18:53:48.663Z",
+      "step": "pair_challenge",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-09T18:53:48.665Z",
+      "step": "pair_redeem",
+      "status": 200,
+      "hasSession": true
+    },
+    {
+      "t": "2026-12-09T18:53:49.023Z",
+      "step": "provider",
+      "status": 200,
+      "available": true,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "t": "2026-12-09T18:53:55.892Z",
+      "step": "generation",
+      "text": "START_OK",
+      "terminalType": "text.done",
+      "ms": 6867
+    },
+    {
+      "t": "2026-12-09T18:53:55.892Z",
+      "step": "unload_begin"
+    },
+    {
+      "t": "2026-12-09T18:53:56.169Z",
+      "step": "unload_end",
+      "code": 0,
+      "stdout": "unloaded",
+      "stderr": "",
+      "ms": 277,
+      "ok": true
+    },
+    {
+      "t": "2026-12-09T18:53:56.169Z",
+      "step": "assistant_stop_final_begin"
+    },
+    {
+      "t": "2026-12-09T18:53:56.965Z",
+      "step": "assistant_stop_final",
+      "code": 0,
+      "stdout": "arrêté",
+      "stderr": "",
+      "ms": 796,
+      "ok": true
+    },
+    {
+      "t": "2026-12-09T18:53:56.965Z",
+      "step": "ollama_stop_final_begin"
+    },
+    {
+      "t": "2026-12-09T18:53:58.267Z",
+      "step": "ollama_stop_final",
+      "code": 0,
+      "stdout": "Op�ration r�ussie�: le processus de PID 27664 (processus enfant de PID 32400) a �t�\r\narr�t�.\r\n{\"stopped\": true, \"pid\": 27664}",
+      "stderr": "",
+      "ms": 1302,
+      "parsed": {
+        "raw": "Op�ration r�ussie�: le processus de PID 27664 (processus enfant de PID 32400) a �t�\r\narr�t�.\r\n{\"stopped\": true, \"pid\": 27664}"
+      },
+      "ok": true
+    },
+    {
+      "t": "2026-12-09T18:54:00.212Z",
+      "step": "ports_after_full_stop",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 2,
+          "open": true
+        },
+        "8000": {
+          "ok": true,
+          "ms": 2,
+          "open": true
+        },
+        "8791": {
+          "ok": false,
+          "ms": 935,
+          "open": false
+        },
+        "11434": {
+          "ok": false,
+          "ms": 935,
+          "open": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-09T18:54:00.212Z",
+      "step": "end_no_auto_restore",
+      "note": "Services Trinity laissés arrêtés après preuve d’arrêt. Restauration = parcours UI ou pont hôte.",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 2,
+          "open": true
+        },
+        "8000": {
+          "ok": true,
+          "ms": 2,
+          "open": true
+        },
+        "8791": {
+          "ok": false,
+          "ms": 935,
+          "open": false
+        },
+        "11434": {
+          "ok": false,
+          "ms": 935,
+          "open": false
+        }
+      }
+    }
+  ]
+}

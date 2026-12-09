@@ -1,0 +1,863 @@
+{
+  "schema": "momentum.m3EditionDiffDossier.v1",
+  "source": "diagnostics\\m3-p6-reassembly\\semantic-compare.json",
+  "expectedUnexplained": 34,
+  "rowsAnalyzed": 34,
+  "snapshotsDistinct": true,
+  "digestNote": "Le digest ecc502e6 de l’archive initiale n’est pas reproduit bit-à-bit depuis LIVE_INPUTS ; les deux snapshots restent explicitement distincts.",
+  "byClass": {
+    "meme_conclusion_sous_autre_cle": 24,
+    "perte_ou_incomparabilite_non_tranchee": 10
+  },
+  "cases": [
+    {
+      "horizon": "today",
+      "oldIdentity": "period:global|pending_context|text:en attendant la séance, ta semaine récente a déjà une forme|les 7 derniers jours représentent 4 séances, 506 répétitions et 1 h 46 de séances hors course enregistrées, soit environ",
+      "phenomenon": "pending_context",
+      "centralConclusion": "En attendant la séance, ta semaine récente a déjà une forme",
+      "sourceProofs": "4 séances · 506 reps",
+      "presenceUnderOtherId": {
+        "id": "disc_pending_context|pop:[object Object]|ep:na|aspect:default",
+        "kind": "disc_pending_context",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "today",
+      "oldIdentity": "period:global|sleep_intensity|text:le sommeil se lit aussi sur la densité de séance, pas seulement le volume|après les nuits d'au moins 7 h 30, tu réalises en moyenne 346 reps par heure, contre 317 après une nuit sous 7 h (écart ",
+      "phenomenon": "sleep_intensity",
+      "centralConclusion": "Le sommeil se lit aussi sur la densité de séance, pas seulement le volume",
+      "sourceProofs": "346 vs 317 reps/h",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "demoted_sleep_redundancy",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "demoted_sleep_redundancy",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "pop:programmed_structure|session_family_variant|text:deux modèles de séance apparentés redistribuent un socle commun|deux modèles de séance du programme sont apparentées : ils partagent 8 mouvements documentés (identifiants / libellés d’",
+      "phenomenon": "session_family_variant",
+      "centralConclusion": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "sourceProofs": "lundi/vendredi · socle commun avec variantes",
+      "presenceUnderOtherId": {
+        "id": "session_family|sessionFamily:1|lundi|vendredi",
+        "kind": "disc_session_family_variant",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "period:global|sleep_architecture|text:la continuité du sommeil accompagne tes journées à fort volume|les séances dépassant 300 reps sont précédées de nuits à 8 h 48 vs 7 h 48 de sommeil, 1 h 17 de rem contre 59 min. l’éca",
+      "phenomenon": "sleep_architecture",
+      "centralConclusion": "La continuité du sommeil accompagne tes journées à fort volume",
+      "sourceProofs": "8 h 48 vs 7 h 48 de sommeil · 1 h 17 de REM contre 59 min",
+      "presenceUnderOtherId": {
+        "id": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 7 h 48 de sommeil · 1 ",
+        "kind": "disc_sleep_architecture",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "7d",
+      "oldIdentity": "period:global|program_family_volume_decomposition|text:la baisse de volume se lit dans la composition des familles de séances|le volume classique diminue (2166 → 506). les journées de renforcement classique passent de 6 à 3. pectoraux, tric",
+      "phenomenon": "program_family_volume_decomposition",
+      "centralConclusion": "La baisse de volume se lit dans la composition des familles de séances",
+      "sourceProofs": "Principales contributions\nPectoraux, Triceps (et 2 autres variantes) : −850 reps\nStreet Workout et Endurance fondamentale, Street Workout et Cardio : −537 reps\nBiceps, Pectoraux (et 2 autres variantes) : −332 reps",
+      "presenceUnderOtherId": {
+        "id": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nlundi,",
+        "kind": "disc_program_family_volume_decomposition",
+        "disposition": "promoted_over_legacy"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "dates:2026-12-08|program_practice|text:le programme prouvé et la séance réalisée ne se confondent pas|1 jour avec un plan historiquement prouvé.",
+      "phenomenon": "program_practice",
+      "centralConclusion": "Le programme prouvé et la séance réalisée ne se confondent pas",
+      "sourceProofs": "2026-12-08 0/0",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "period:global|sleep_assoc|text:autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil|sur 12 séances dépassant 300 reps, 11 ont été précédées d'au moins 7 h 30 de sommeil (91,7 %). parmi les 11 séances s",
+      "phenomenon": "sleep_assoc",
+      "centralConclusion": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "sourceProofs": "11/12 ≥ 300 · 5/11 < 250",
+      "presenceUnderOtherId": {
+        "id": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/18 < 250",
+        "kind": "disc_sleep_assoc",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "period:global|sleep_family|text:après une nuit courte, poussée et tirage ne conservent pas le même volume relatif|après une nuit de moins de 7 h, tes séances de poussée conservent 65,0 % de leur volume habituel, tandis que tes séances",
+      "phenomenon": "sleep_family",
+      "centralConclusion": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "sourceProofs": "poussée 65,0 % · tirage 102,9 %",
+      "presenceUnderOtherId": {
+        "id": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 66,5 % · tirage 99,3 %",
+        "kind": "disc_sleep_family",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "demoted_sleep_redundancy",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "demoted_sleep_redundancy",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "7d",
+      "oldIdentity": "period:global|sleep_zones|text:cette semaine sépare deux zones de sommeil|dans tes séances documentées, deux zones ont assez de nuits : au-dessus de 8 h, 17 nuits et environ 316 répétitions le l",
+      "phenomenon": "sleep_zones",
+      "centralConclusion": "Cette semaine sépare deux zones de sommeil",
+      "sourceProofs": "≥ 8 h n=17 · < 7 h 30 n=6",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "demoted_sleep_redundancy",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "demoted_sleep_redundancy",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "period:global|program_family_volume_decomposition|text:la baisse de volume se lit dans la composition des familles de séances|le volume classique diminue (5688 → 5428). les journées de renforcement classique passent de 17 à 19. street worko",
+      "phenomenon": "program_family_volume_decomposition",
+      "centralConclusion": "La baisse de volume se lit dans la composition des familles de séances",
+      "sourceProofs": "Principales contributions\nStreet Workout et Endurance fondamentale, Street Workout et Cardio : −844 reps\nPectoraux, Triceps (et 2 autres variantes) : +434 reps\nBiceps, Pectoraux (et 2 autres variantes) : +120 reps",
+      "presenceUnderOtherId": {
+        "id": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nlundi,",
+        "kind": "disc_program_family_volume_decomposition",
+        "disposition": "promoted_over_legacy"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "promoted_over_legacy",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "promoted_over_legacy",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 9 jours ",
+      "phenomenon": "plan_data_insufficient",
+      "centralConclusion": "Suivi de plan: preuve historique indisponible",
+      "sourceProofs": "aucun jour de plan figé · 9 jours de réalisé seul",
+      "presenceUnderOtherId": {
+        "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 124 jo",
+        "kind": "disc_plan_data_insufficient",
+        "disposition": "secondary_autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "secondary_autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "secondary_autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "30d",
+      "oldIdentity": "period:global|sleep_zones|text:le sommeil se sépare en deux zones de volume|sur les 30 jours, deux zones ont assez de nuits : au-dessus de 8 h, 17 nuits et environ 316 répétitions le lendemain ; s",
+      "phenomenon": "sleep_zones",
+      "centralConclusion": "Le sommeil se sépare en deux zones de volume",
+      "sourceProofs": "≥ 8 h n=17 · < 7 h 30 n=6",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "demoted_sleep_redundancy",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "demoted_sleep_redundancy",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "name:100 heures d'entraînement cumulées|ms_hours|text:100 heures d'entraînement cumulées|il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. ce n'est pas seulement plus de répétitions : c",
+      "phenomenon": "ms_hours",
+      "centralConclusion": "100 heures d'entraînement cumulées",
+      "sourceProofs": "100 h · 112 séances",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "6m",
+      "oldIdentity": "name:250 km cumulés en course|ms_km|text:250 km cumulés en course|le 27 septembre 2026, tu as franchi 250 km cumulés en course. le jalon se lit avec tes 90 sorties enregistrées, pas seul",
+      "phenomenon": "ms_km",
+      "centralConclusion": "250 km cumulés en course",
+      "sourceProofs": "250 km",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "3m",
+      "oldIdentity": "pop:recorded_activity|near_equal_sessions|text:des journées à volume proche racontent des séances différentes|des journées à volume proche (536, 536, 524 répétitions) diffèrent par 17 octobre 2026: 104 min ; 13 octobre 2026: 165 m",
+      "phenomenon": "near_equal_sessions",
+      "centralConclusion": "Des journées à volume proche racontent des séances différentes",
+      "sourceProofs": "2026-10-17: 104 min ; 2026-10-13: 165 min ; 2026-09-30: 67 min",
+      "presenceUnderOtherId": {
+        "id": "near_equal|2026-08-09,2026-10-17,2026-10-13",
+        "kind": "disc_near_equal_sessions",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "3m",
+      "oldIdentity": "period:global|freq_continuity|text:cette période s'inscrit dans une pratique déjà documentée|la période se lit avec 20 jours entraînés sur les 30 derniers jours et 50 jours sur les 92 derniers jours, soit une fréq",
+      "phenomenon": "freq_continuity",
+      "centralConclusion": "Cette période s'inscrit dans une pratique déjà documentée",
+      "sourceProofs": "20/30 j. · 50/92 j.",
+      "presenceUnderOtherId": {
+        "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:cette période s'inscrit dans une pratique déjà d|e:19/30 j. · 46/92 j.",
+        "kind": "disc_freq_continuity",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "3m",
+      "oldIdentity": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 40 jours",
+      "phenomenon": "plan_data_insufficient",
+      "centralConclusion": "Suivi de plan: preuve historique indisponible",
+      "sourceProofs": "aucun jour de plan figé · 40 jours de réalisé seul",
+      "presenceUnderOtherId": {
+        "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 124 jo",
+        "kind": "disc_plan_data_insufficient",
+        "disposition": "secondary_autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "secondary_autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "secondary_autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|composed_load_phase|text:phase collective d’augmentation de charge|5 hausses de charge sur 4 exercices distincts (changements observés 28 juillet 2026–1 août 2026) : curl marteau (7 → 8 k",
+      "phenomenon": "composed_load_phase",
+      "centralConclusion": "Phase collective d’augmentation de charge",
+      "sourceProofs": "Curl marteau 7→8 · Curl Zottman 5→6 · Développé militaire unilatéral 7→8 · Oiseaux 3→4 · Curl marteau 7→8",
+      "presenceUnderOtherId": {
+        "id": "disc_composed_load_phase|period:global|ep:na|aspect:default|t:phase collective d’augmentation de charge|e:Curl marteau 7→8 · Curl Zottman ",
+        "kind": "disc_composed_load_phase",
+        "disposition": "promoted_over_cap"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "promoted_over_cap",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "promoted_over_cap",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "6m",
+      "oldIdentity": "period:global|freq_continuity|text:ces derniers mois s'inscrivent dans une pratique déjà documentée|la période se lit avec 20 jours entraînés sur les 30 derniers jours et 104 jours sur les 183 derniers jours, soit une fr",
+      "phenomenon": "freq_continuity",
+      "centralConclusion": "Ces derniers mois s'inscrivent dans une pratique déjà documentée",
+      "sourceProofs": "20/30 j. · 104/183 j.",
+      "presenceUnderOtherId": {
+        "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces derniers mois s'inscrivent dans une pratique|e:19/30 j. · 100/183 j.",
+        "kind": "disc_freq_continuity",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "6m",
+      "oldIdentity": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 95 jours",
+      "phenomenon": "plan_data_insufficient",
+      "centralConclusion": "Suivi de plan: preuve historique indisponible",
+      "sourceProofs": "aucun jour de plan figé · 95 jours de réalisé seul",
+      "presenceUnderOtherId": {
+        "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 124 jo",
+        "kind": "disc_plan_data_insufficient",
+        "disposition": "secondary_autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "secondary_autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "secondary_autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|monthly_volume_arc|text:octobre 2026 revient près du niveau de juin 2026|juin 2026 : 6 947 reps en 22 jours entraînés (≈316 / jour actif) → septembre 2026 : 3 704 reps en 13 jours (≈285 / jour ",
+      "phenomenon": "monthly_volume_arc",
+      "centralConclusion": "octobre 2026 revient près du niveau de juin 2026",
+      "sourceProofs": "juin 2026 6 947 → septembre 2026 3 704 → novembre 2026 6 915",
+      "presenceUnderOtherId": {
+        "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+        "kind": "disc_monthly_volume_arc",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "1y",
+      "oldIdentity": "name:50 km cumulés en course|ms_km|text:50 km cumulés en course|le 17 mars 2026, tu as franchi 50 km cumulés en course. le jalon se lit avec tes 26 sorties enregistrées, pas seulement ",
+      "phenomenon": "ms_km",
+      "centralConclusion": "50 km cumulés en course",
+      "sourceProofs": "59,2 km",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "name:objectif atteint : 10 tractions|ms_goal|text:objectif atteint : 10 tractions|le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. ce n'est plus u",
+      "phenomenon": "ms_goal",
+      "centralConclusion": "Objectif atteint: 10 tractions",
+      "sourceProofs": "20 reps · objectif 10",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "1y",
+      "oldIdentity": "period:global|sleep_cardio|text:tes sorties course changent avec le sommeil, pas seulement tes reps|après les nuits d'au moins 7 h 30, tes sorties atteignent en moyenne 3,3 km, contre 1,2 km lorsque le sommeil passe sous",
+      "phenomenon": "sleep_cardio",
+      "centralConclusion": "Tes sorties course changent avec le sommeil, pas seulement tes reps",
+      "sourceProofs": "3,3 km · 1,2 km",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "1y",
+      "oldIdentity": "period:global|freq_continuity|text:cette année s'inscrit dans une pratique déjà documentée|la période se lit avec 20 jours entraînés sur les 30 derniers jours et 165 jours sur les 365 derniers jours, soit une fr",
+      "phenomenon": "freq_continuity",
+      "centralConclusion": "Cette année s'inscrit dans une pratique déjà documentée",
+      "sourceProofs": "20/30 j. · 165/365 j.",
+      "presenceUnderOtherId": {
+        "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:cette année s'inscrit dans une pratique déjà doc|e:19/30 j. · 130/365 j.",
+        "kind": "disc_freq_continuity",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 114 jour",
+      "phenomenon": "plan_data_insufficient",
+      "centralConclusion": "Suivi de plan: preuve historique indisponible",
+      "sourceProofs": "aucun jour de plan figé · 114 jours de réalisé seul",
+      "presenceUnderOtherId": {
+        "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 124 jo",
+        "kind": "disc_plan_data_insufficient",
+        "disposition": "secondary_autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "secondary_autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "secondary_autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "name:10 km cumulés en course|ms_km|text:10 km cumulés en course|le 5 novembre 2025, tu as franchi 10 km cumulés en course. le jalon se lit avec tes 5 sorties enregistrées, pas seulemen",
+      "phenomenon": "ms_km",
+      "centralConclusion": "10 km cumulés en course",
+      "sourceProofs": "18,9 km",
+      "presenceUnderOtherId": {
+        "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+        "kind": "disc_ms_km",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|sleep_cardio|text:tes sorties course changent avec le sommeil, pas seulement tes reps|après les nuits d'au moins 7 h 30, tes sorties atteignent en moyenne 4,2 km, contre 1,2 km lorsque le sommeil passe sous",
+      "phenomenon": "sleep_cardio",
+      "centralConclusion": "Tes sorties course changent avec le sommeil, pas seulement tes reps",
+      "sourceProofs": "4,2 km · 1,2 km",
+      "presenceUnderOtherId": null,
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "perte_ou_incomparabilite_non_tranchee",
+      "note": "Absente du rejeu sous cette clé ; sans entrées LIVE_INPUTS bit-identiques, perte injustifiée non démontrable."
+    },
+    {
+      "horizon": "2y",
+      "oldIdentity": "period:global|freq_continuity|text:ces deux années s'inscrivent dans une pratique déjà documentée|la période se lit avec 20 jours entraînés sur les 30 derniers jours et 178 jours sur les 730 derniers jours, soit une fr",
+      "phenomenon": "freq_continuity",
+      "centralConclusion": "Ces deux années s'inscrivent dans une pratique déjà documentée",
+      "sourceProofs": "20/30 j. · 178/730 j.",
+      "presenceUnderOtherId": {
+        "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces deux années s'inscrivent dans une pratique d|e:19/30 j. · 130/730 j.",
+        "kind": "disc_freq_continuity",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|muscle_movement_structure|text:volume mono : dominante poussée|du 20 octobre 2025 au 9 décembre 2026, le volume mono-principal compte 11 448 reps de poussée et 6 942 de tirage (plus 7",
+      "phenomenon": "muscle_movement_structure",
+      "centralConclusion": "Volume mono: dominante poussée",
+      "sourceProofs": "push 11448 · pull 6942 · multi 12200",
+      "presenceUnderOtherId": {
+        "id": "disc_muscle_movement_structure|period:global|win:2026-01-05:2026-12-09|aspect:default",
+        "kind": "disc_muscle_movement_structure",
+        "disposition": "promoted_over_legacy"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "promoted_over_legacy",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "promoted_over_legacy",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|p36_freq_vs_volume_weekday|text:fréquence et charge ne coïncident pas|tu t’entraînes plus régulièrement le lundi et le vendredi (45 % des occurrences éligibles enregistrées), mais tes séance",
+      "phenomenon": "p36_freq_vs_volume_weekday",
+      "centralConclusion": "Fréquence et charge ne coïncident pas",
+      "sourceProofs": "true · per_active_day · lundi, vendredi · mercredi · 45 · 397.8 · 426 · 14 · repeated_habit · 279.7 · 335.64 · Fréquence d’activité ≠ quantité par séance active",
+      "presenceUnderOtherId": {
+        "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+        "kind": "disc_p36_freq_vs_volume_weekday",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|p35_gtg_outside_classic|1.7",
+      "phenomenon": "autonomous",
+      "centralConclusion": "GTG hors séances classiques",
+      "sourceProofs": "297 · 5 · 0 · 0 · 5 · 1.7 · true",
+      "presenceUnderOtherId": {
+        "id": "disc_p35_gtg_outside_classic|period:global|ep:na|aspect:default|t:gtg hors séances classiques|e:220 · 5 · 0 · 0 · 5 · 2.3 · true",
+        "kind": "disc_p35_gtg_outside_classic",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|p36_weekday_regularity|text:jours habituellement actifs|sur cette période, lundi, vendredi présentent des fréquences d’entraînement classique enregistré proches (environ 45 % d",
+      "phenomenon": "p36_weekday_regularity",
+      "centralConclusion": "Jours habituellement actifs",
+      "sourceProofs": null,
+      "presenceUnderOtherId": {
+        "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+        "kind": "disc_p36_weekday_regularity",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    },
+    {
+      "horizon": "all",
+      "oldIdentity": "period:global|freq_continuity|text:l’ensemble du suivi s'inscrit dans une pratique déjà documentée|la période se lit avec 20 jours entraînés sur les 30 derniers jours et 178 jours sur les 416 derniers jours, soit une fr",
+      "phenomenon": "freq_continuity",
+      "centralConclusion": "L’ensemble du suivi s'inscrit dans une pratique déjà documentée",
+      "sourceProofs": "20/30 j. · 178/416 j.",
+      "presenceUnderOtherId": {
+        "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:l’ensemble du suivi s'inscrit dans une pratique |e:19/30 j. · 130/339 j.",
+        "kind": "disc_freq_continuity",
+        "disposition": "autonomous"
+      },
+      "dataDiff": {
+        "beforeDigest": "archive-l1d-ecc502e6",
+        "afterDigest": "m3-rejeu",
+        "note": "digest archive ≠ rejeu — ne justifie pas automatiquement chaque disparition"
+      },
+      "editionDiff": {
+        "beforeDisposition": "autonomous",
+        "afterDisposition": null
+      },
+      "classificationDiff": "conclusion_absente_sans_justification",
+      "collectiveAbsorption": false,
+      "admissibility": "autonomous",
+      "correspondenceVerdict": "meme_conclusion_sous_autre_cle",
+      "note": "Titre identique retrouvé dans le registre après sous une autre identité."
+    }
+  ],
+  "limits": [
+    "Pas d’équivalence inventée pour réduire le compteur.",
+    "Une différence de digest n’est pas une justification automatique de toutes les disparitions.",
+    "Contrôle des pertes éditoriales poursuivi uniquement sur données effectivement comparables."
+  ]
+}

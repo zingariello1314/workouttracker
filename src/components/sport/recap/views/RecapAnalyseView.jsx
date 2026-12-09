@@ -632,6 +632,7 @@ export default function RecapAnalyseView({
               key={card.key}
               className={`k ${motifClass(card, card.cls)}`}
               data-analyse-card="true"
+              data-testid={`analysis-card-${card.id || card.key || 'priority'}`}
               data-role="priority"
               data-card-id={card.id || card.key}
               data-title={card.title || ''}
@@ -652,6 +653,7 @@ export default function RecapAnalyseView({
                       setInspectCard(card);
                     }}
                     data-analyse-inspect="true"
+                    data-testid={`analysis-inspection-open-${card.id || card.key || 'card'}`}
                   >
                     Inspecter
                   </button>
@@ -671,6 +673,7 @@ export default function RecapAnalyseView({
               key={item.id || item.title}
               className={`k ${item.cls || ''}`}
               data-analyse-card="accessible"
+              data-testid={`analysis-card-reserve-${item.id || item.key || 'card'}`}
               data-role={item.dataRole || 'reserve'}
               data-card-id={item.id || ''}
               data-title={item.title || ''}
@@ -691,6 +694,7 @@ export default function RecapAnalyseView({
                       setInspectCard(item);
                     }}
                     data-analyse-inspect="true"
+                    data-testid={`analysis-inspection-open-${item.id || item.key || 'reserve'}`}
                   >
                     Inspecter
                   </button>
@@ -707,7 +711,12 @@ export default function RecapAnalyseView({
       {!waitingInsights && family === 'all' && reserveCards.length ? (
         <section data-analyse-section="reserve">
           <p className="emp">
-            {visible.length + reserveCards.length} conclusions admissibles, dont {visible.length} mises en avant.
+            <strong>À retenir :</strong> {visible.length} découverte{visible.length > 1 ? 's' : ''} mise
+            {visible.length > 1 ? 's' : ''} en avant.
+            {' '}
+            <strong>Explorer toutes les analyses :</strong> {visible.length + reserveCards.length} conclusions
+            admissibles au total ({reserveCards.length} complémentaires distinctes — exactes et distinctes, pas
+            toutes prioritaires).
           </p>
           <div className="igrid">
             {reserveCards.map((item) => (
@@ -715,6 +724,7 @@ export default function RecapAnalyseView({
                 key={item.id || item.title}
                 className={`k ${item.cls || ''}`}
                 data-analyse-card="accessible"
+                data-testid={`analysis-card-reserve-${item.id || item.key || 'card'}`}
                 data-role={item.dataRole || 'reserve'}
                 data-card-id={item.id || ''}
                 data-title={item.title || ''}
@@ -735,6 +745,7 @@ export default function RecapAnalyseView({
                         setInspectCard(item);
                       }}
                       data-analyse-inspect="true"
+                      data-testid={`analysis-inspection-open-${item.id || item.key || 'reserve'}`}
                     >
                       Inspecter
                     </button>

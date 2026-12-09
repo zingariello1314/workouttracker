@@ -1,0 +1,228 @@
+{
+  "result": {
+    "type": "object",
+    "value": {
+      "30d": {
+        "affichees": [
+          "Affichée (run actuel)selected_for_displayRelevés de genoux aux parallèles revient après un long silenceIl y a 2 semaines, tu as enregistré ta première séance depuis 42 jours sur relevés de genoux aux parallèles. L'écart dépasse 6 fois ton intervalle habituel. Avec 40 répétitions, tu reviens à 100 % de ton volume moyen ",
+          "Affichée (run actuel)selected_for_displayLa reprise de dips est devenue durableLa reprise de dips est devenue durable: 20 séances en 159 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.disc_ms_return_durable1 preuve",
+          "Affichée (run actuel)selected_for_displayexercise_specific_abandonmentCircuit abdos est régulièrement laissé de côté alors que le reste de la séance est davantage réalisé (~0 % de coches). Ce n'est probablement pas un problème général d'adhérence, mais un bloc mal placé, trop lourd, ou peu utile à tes yeux.exercise_spe",
+          "Affichée (run actuel)selected_for_displayCertains jours, le Grease the Groove ne tient que par un passage hors planning9 passages hors planning, 57 reps, sont entrés dans le journal de la fenêtre. Cela fait environ 6 reps par série. Les 9 séries restent dans la zone facile du protocole. Ça sert encore le Grease the Gro",
+          "Affichée (run actuel)selected_for_displayLe repère de pompes a monté depuis le début du Grease the GrooveIl est passé de 20 reps le 2 septembre 2026 à 25 le 6 octobre 2026. Ça couvre la pratique depuis le 2 septembre 2026, pas seulement la fenêtre affichée. Les passages hors planning portent 80 % des reps de pompes sur",
+          "Affichée (run actuel)selected_for_displayGTG et séances classiquesSur 14 jours avec activité enregistrée (séance classique hors sync GTG et/ou GTG), 10 sont exclusivement classiques, 3 exclusivement GTG, et 1 combine les deux. Parmi tes jours GTG actifs, 25 % coïncident aussi avec une séance classique. 3 jours GTG sans",
+          "Affichée (run actuel)selected_for_displayRelevés de genoux à la barre revient après une interruptionRelevés de genoux à la barre: Réapparition après 35 jours. Le volume par séance passe d’environ 3 × 20 à environ 3 × 20 (0 %), et ce format se maintient sur les séances suivantes. Ces 180 répétitions font 72,3 % des 249 ",
+          "Affichée (run actuel)selected_for_displayRythme habituel récent : coucher autour de 4 h 40, lever autour de 13 h 53, milieu de nuit vers 9 h 01,…Rythme habituel récent: coucher autour de 4 h 40, lever autour de 13 h 53, milieu de nuit vers 9 h 01, pour une durée autour de 8 h 47. La durée et le placement sont deux lect",
+          "Affichée (run actuel)selected_for_displayLe volume du mois dépasse la période précédenteCes 30 jours totalisent 4 103 répétitions en 14 jours de renforcement, soit environ 293 répétitions et 50 min par séance, contre 3 747 reps en 14 jours de renforcement sur les 30 jours d'avant (+9,5 %, fréquence 0,0 %, 293 vs 268 re",
+          "Affichée (run actuel)selected_for_displayPompes déclinées : recul et exposition faible coïncidentPompes déclinées combine un recul net avec seulement 3 jours d’exposition (≈ 0.72/sem., volume 120 reps). Les niveaux comparés par la trajectoire P0 passent d’environ 52 à 40 répétitions (arc d’interprétation incluant des s",
+          "Affichée (run actuel)selected_for_displayJours habituellement actifsSur cette période, lundi, mardi présentent des fréquences d’entraînement classique enregistré proches (environ 75 % des occurrences éligibles). Aucun jour unique ne se démarque assez pour être présenté comme « le » jour régulier. L’absence d’enregistre",
+          "Affichée (run actuel)selected_for_displayCes 30 jours s'inscrit dans une pratique déjà documentéeLa période se lit avec 12 jours entraînés sur les 30 derniers jours et 11 jours sur les 29 derniers jours, soit une fréquence d'environ 40 % des jours sur 30 jours contre environ 38 % sur ces 30 jours. Ces 30 jours n'est do"
+        ],
+        "afficheesCount": 13,
+        "headings": [
+          {
+            "b": "Le retour n'est pas seulement calendaire : tu retrouves immédiatement 100 % de ton volume habituel. L'interruption n'a pas effacé le niveau, elle l'a seulement interrompu.",
+            "t": "Reprise et niveau habituel le même jour"
+          },
+          {
+            "b": "Meilleure série observée : 12 tractions australiennes — prise serrée supination. Ce n'est pas un record déclaré : c'est le plafond d'une série réellement saisie (précédent 10).",
+            "t": "Meilleure série observée : 12 tractions australiennes — prise serrée supination"
+          },
+          {
+            "b": "Pompes (endurance) : 500 ce mois sur 500 en 30 jours. Relevés de genoux à la barre : 180 ce mois sur 180 en 30 jours. Dips : 168 ce mois sur 168 en 30 jours. Ces volumes permettent de ne plus analyser uniquement ton entraînement comme un en",
+            "t": "Tes mouvements de référence commencent à disposer d’un historique assez fourni"
+          },
+          {
+            "b": "Sur les 8 dernières séances (dont 3 avant la fenêtre sélectionnée, 5 dedans), Pompes déclinées est passé par un creux (≈10 (2026-10-01)) puis la dernière séance est revenue à ≈36 répétitions, proche du départ de l’arc (≈27.3). La moyenne de",
+            "t": "Pompes déclinées : recul puis retour au niveau de départ"
+          },
+          {
+            "b": "Sur les 8 dernières séances (dont 3 avant la fenêtre sélectionnée, 5 dedans), Pompes déclinées est passé par un creux (≈10 (2026-10-01)) puis la dernière séance est revenue à ≈36 répétitions, proche du départ de l’arc (≈27.3). La moyenne de",
+            "t": "Pompes déclinées : recul puis retour au niveau de départ"
+          },
+          {
+            "b": "Tractions australiennes — prise serrée supination n’apparaît que sur 3 jours d’exposition (3 classiques) — rythme ≈ 0.72/semaine — avec un volume de 126 répétitions. Les niveaux comparés par la trajectoire P0 passent d’environ 35 à 45 répét",
+            "t": "Tractions australiennes — prise serrée supination : progression malgré une exposition faible"
+          },
+          {
+            "b": "Tractions australiennes — prise serrée supination n’apparaît que sur 3 jours d’exposition (3 classiques) — rythme ≈ 0.72/semaine — avec un volume de 126 répétitions. Les niveaux comparés par la trajectoire P0 passent d’environ 35 à 45 répét",
+            "t": "Tractions australiennes — prise serrée supination : progression malgré une exposition faible"
+          },
+          {
+            "b": "Il y a 2 semaines, tu as enregistré ta première séance depuis 42 jours sur relevés de genoux aux parallèles. L'écart dépasse 6 fois ton intervalle habituel. Avec 40 répétitions, tu reviens à 100 % de ton volume moyen avant l'interruption. F",
+            "t": "Tu reprends Relevés de genoux aux parallèles après 42 jours d'absence"
+          },
+          {
+            "b": "La reprise de dips est devenue durable : 20 séances en 159 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour : c'est la continuité qui s'installe.",
+            "t": "La reprise de dips est devenue durable"
+          },
+          {
+            "b": "Tu pratiquais Pompes déclinées régulièrement (retour habituel ~tous les 7 j., 8 séances), puis plus rien depuis 101 jours (dernière fois le 22 juillet 2026). Tu n'as pas arrêté la famille: Pompes déclinées est encore là. La prochaine séance",
+            "t": "Pompes déclinées a été remplacé, pas abandonné au hasard"
+          },
+          {
+            "b": "Ton niveau habituel sur Relevés de genoux aux parallèles reste autour de 40 reps depuis 120 jours (6 séances dans cette bande). L'exposition continue, mais la performance maximale n'évolue plus clairement. Ce n'est pas une régression: c'est",
+            "t": "Plateau — Relevés de genoux aux parallèles"
+          },
+          {
+            "b": "La meilleure série observée de Pompes pseudo-planche est de 12 reps, le 30 septembre 2026, il y a 31 j. Sur 5 séances avec des séries saisies, le niveau de série habituel reste autour de 10 reps. Ce n'est pas le total de la séance, et ce n'",
+            "t": "Ta meilleure série de 12 reps reste éloignée de la série que tu reproduis"
+          }
+        ],
+        "p36Hits": [
+          "Affichée (run actuel)selected_for_displayLe volume du mois dépasse la période précédenteCes 30 jours totalisent 4 103 répétitions en 14 jours de renforcement, soit environ 293 répétitions et 50 min par séance, contre 3 747 reps en 14 jours de renforcement sur les 30 jours d'avant (+9,5 %, fréquence 0,0 %, 293 vs 268 re",
+          "Affichée (run actuel)selected_for_displayJours habituellement actifsSur cette période, lundi, mardi présentent des fréquences d’entraînement classique enregistré proches (environ 75 % des occurrences éligibles). Aucun jour unique ne se démarque assez pour être présenté comme « le » jour régulier. L’absence d’enregistre",
+          "Affichée (run actuel)selected_for_displayCes 30 jours s'inscrit dans une pratique déjà documentéeLa période se lit avec 12 jours entraînés sur les 30 derniers jours et 11 jours sur les 29 derniers jours, soit une fréquence d'environ 40 % des jours sur 30 jours contre environ 38 % sur ces 30 jours. Ces 30 jours n'est do"
+        ],
+        "period": "30d",
+        "selectValue": "30d"
+      },
+      "3m": {
+        "affichees": [
+          "Affichée (run actuel)selected_for_displayTractions australiennes — prise serrée supination s'installe dans ton entraînementTractions australiennes — prise serrée supination apparaît sur 4 séances réparties sur 28 jours — première présence connue dans l’historique disponible. Le volume par séance passe d’environ 3 × 15 ",
+          "Affichée (run actuel)selected_for_displayRelevés de genoux aux parallèles revient après une interruptionRelevés de genoux aux parallèles: Réapparition après 49 jours. Le volume par séance passe d’environ 2 × 20 à environ 2 × 20 (0 %), et ce format se maintient sur les séances suivantes. Ces 240 répétitions font 37,2 % ",
+          "Affichée (run actuel)selected_for_displayPompes déclinées revient après une interruptionPompes déclinées: Réapparition après 86 jours. Le volume par séance passe d’environ 4 × 15 à environ 4 × 10 (-33.3 %), et ce format se maintient sur les séances suivantes. Ces 280 répétitions font 12,8 % des 2 181 répétitions de pec",
+          "Affichée (run actuel)selected_for_displayMollets debout : format repris, pas encore installéMollets debout apparaît sur 2 séances réparties sur 14 jours — première présence connue dans l’historique disponible. C’est une répétition du format, pas encore une installation durable dans le programme. Le volume par séance pa",
+          "Affichée (run actuel)selected_for_displaySquat haltères : format repris, pas encore installéSquat haltères apparaît sur 2 séances réparties sur 14 jours — première présence connue dans l’historique disponible. C’est une répétition du format, pas encore une installation durable dans le programme. Le volume par séance pa",
+          "Affichée (run actuel)selected_for_displayDéveloppé couché incliné aux haltères s'installe dans ton entraînementDéveloppé couché incliné aux haltères apparaît sur 4 séances réparties sur 28 jours — première présence connue dans l’historique disponible. Le volume par séance passe d’environ 4 × 12 à environ 4 × 12 (0 %), ",
+          "Affichée (run actuel)selected_for_displayRelevés de genoux aux parallèles revient après un long silenceIl y a 2 semaines, tu as enregistré ta première séance depuis 42 jours sur relevés de genoux aux parallèles. L'écart dépasse 6 fois ton intervalle habituel. Avec 40 répétitions, tu reviens à 100 % de ton volume moyen ",
+          "Affichée (run actuel)selected_for_displayLa reprise de dips est devenue durableLa reprise de dips est devenue durable: 20 séances en 159 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.disc_ms_return_durable1 preuve",
+          "Affichée (run actuel)selected_for_displayexercise_specific_abandonmentCircuit abdos est régulièrement laissé de côté alors que le reste de la séance est davantage réalisé (~0 % de coches). Ce n'est probablement pas un problème général d'adhérence, mais un bloc mal placé, trop lourd, ou peu utile à tes yeux.exercise_spe",
+          "Affichée (run actuel)selected_for_displayIl y a 2 semaines, tu as dépassé 25 000 répétitions cumuléesIl y a 2 semaines, tu as dépassé 25 000 répétitions cumulées depuis ta première saisie, le 5 janvier 2026, soit 284 jours de parcours. Elles ont été réalisées en 87 séances, soit une moyenne de 287 reps par séance. Ça r",
+          "Affichée (run actuel)selected_for_displayLe trimestre a une trajectoire interne, pas seulement un totalLes 30 derniers jours totalisent 4 348 reps en 12 jours, contre 5 078 reps en 16 jours au début du trimestre (−14,4 %, fréquence −25,0 %). Le long terme ici répond à « quelle trajectoire se construit », pas à une deux",
+          "Affichée (run actuel)selected_for_displayLe trimestre a un volume et un rythme, pas seulement un totalCette période totalise 13 039 répétitions en 41 jours entraînés, soit environ 290 reps par séance. Ton rythme comparable sur 28 jours est de 2,8 séances/semaine, contre 3,3 sur les 28 jours d'avant — ce n'est pas le ta"
+        ],
+        "afficheesCount": 20,
+        "headings": [
+          {
+            "b": "Hyperextension apparaît sur 4 séances réparties sur 28 jours — première présence connue dans l’historique disponible. Le volume par séance passe d’environ 4 × 12 à environ 4 × 12 (0 %), et ce format se maintient sur les séances suivantes. A",
+            "t": "Hyperextension s'installe dans ton entraînement"
+          },
+          {
+            "b": "Hyperextension apparaît sur 3 séances réparties sur 28 jours — première présence connue dans l’historique disponible. Le volume par séance passe d’environ 4 × 12 à environ 4 × 12 (0 %), et ce format se maintient sur les séances suivantes. A",
+            "t": "Hyperextension s'installe dans ton entraînement"
+          },
+          {
+            "b": "Sur deux fenêtres comparables de 45+ jours d’activité (2026-05-03→2026-08-01 puis 2026-08-02→2026-10-31), les jours d’exposition primaire aux triceps passent de 32 à 40 (Δ +8). Les reps mono associées vont de 1 056 à 686 (Δ -370). Il s’agit",
+            "t": "Triceps : davantage de jours d’exposition qu’en période précédente"
+          },
+          {
+            "b": "Aucun jour snapshot suffisant (0) : aucune affirmation sur les groupes musculaires « prévus » historiques. 34 % des reps sont multi-principales (exposition possible, volume non isolé par muscle). 132 s isométriques hors total de reps.",
+            "t": "Limites du compte musculaire sur cette fenêtre"
+          },
+          {
+            "b": "2 181 reps attribuées à les pectoraux sur 13 039 reps de la fenêtre, contre 1 715 pour les épaules, 1 607 pour les triceps, 1 533 pour le dos, auxquels s'ajoutent 645 reps de gainage/tronc. Ce n'est pas le pic d'un seul exercice : plusieurs",
+            "t": "Les pectoraux porte 16,7 % du volume de cette période"
+          },
+          {
+            "b": "Les épaules représentent cette période 1 715 reps attribuées (répartition indicative), contre 474 sur les 30 derniers jours. À elle seule, cette période concentre environ 361,8 % de l’exposition attribuée épaules du dernier mois. Lecture de",
+            "t": "La part attribuée aux épaules de la période ressort face aux 30 derniers jours"
+          },
+          {
+            "b": "Les gainage/tronc représentent actuellement 6,2 % du volume musculaire attribué (indicatif), contre 4,5 % sur les 30 jours précédents. Sa part a donc augmenté de 39,9 % relativement, alors que le volume global est +248,0 %. Lecture de struc",
+            "t": "La part attribuée aux gainage/tronc a augmenté plus vite que le volume global"
+          },
+          {
+            "b": "Cette période totalise environ 1 533 reps attribuées dos contre 3 788 reps pectoraux + triceps (et 5 503 en comptant aussi les épaules de poussée). La composition attribuée du haut du corps penche nettement poussée plutôt que tirage. Les 30",
+            "t": "La poussée domine nettement le tirage de la période"
+          },
+          {
+            "b": "Cette période répartit 13 039 reps identifiées ainsi : 75,1 % de mouvements polyarticulaires contre 24,9 % d'isolation, 90,0 % de travail de force contre 10,0 % d'endurance musculaire, 8,4 % de volume lesté, le reste au poids du corps, 14,6",
+            "t": "Le mix force / endurance / poly de la période se lit dans les parts, pas dans le total"
+          },
+          {
+            "b": "Pompes déclinées : Réapparition après 86 jours. Le volume par séance passe d’environ 4 × 15 à environ 4 × 10 (-33.3 %), et ce format se maintient sur les séances suivantes. Ces 280 répétitions font 12,8 % des 2 181 répétitions de pectoraux ",
+            "t": "Pompes déclinées revient après une interruption"
+          },
+          {
+            "b": "Relevés de genoux aux parallèles : Réapparition après 49 jours. Le volume par séance passe d’environ 2 × 20 à environ 2 × 20 (0 %), et ce format se maintient sur les séances suivantes. Ces 240 répétitions font 37,2 % des 645 répétitions de ",
+            "t": "Relevés de genoux aux parallèles revient après une interruption"
+          },
+          {
+            "b": "Mollets debout apparaît sur 2 séances réparties sur 14 jours — première présence connue dans l’historique disponible. C’est une répétition du format, pas encore une installation durable dans le programme. Le volume par séance passe d’enviro",
+            "t": "Mollets debout : format repris, pas encore installé"
+          }
+        ],
+        "p36Hits": [
+          "Affichée (run actuel)selected_for_displayLe trimestre a une trajectoire interne, pas seulement un totalLes 30 derniers jours totalisent 4 348 reps en 12 jours, contre 5 078 reps en 16 jours au début du trimestre (−14,4 %, fréquence −25,0 %). Le long terme ici répond à « quelle trajectoire se construit », pas à une deux",
+          "Affichée (run actuel)selected_for_displayJours habituellement actifsSur cette période, lundi, vendredi présentent des fréquences d’entraînement classique enregistré proches (environ 76,9 % des occurrences éligibles). Aucun jour unique ne se démarque assez pour être présenté comme « le » jour régulier. L’absence d’enreg",
+          "Affichée (run actuel)selected_for_displayCette période s'inscrit dans une pratique déjà documentéeLa période se lit avec 12 jours entraînés sur les 30 derniers jours et 41 jours sur les 91 derniers jours, soit une fréquence d'environ 40 % des jours sur 30 jours contre environ 45 % sur cette période. Cette période n'est"
+        ],
+        "period": "3m",
+        "selectValue": "3m"
+      },
+      "7d": {
+        "affichees": [
+          "Affichée (run actuel)selected_for_display3 mouvements concentrent une part importante de ton travail récentLes 60 relevés de genoux à la barre ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Les 40 relevés de genoux aux parallèles ces 7 jours représentent environ 50,0",
+          "Affichée (run actuel)selected_for_displayMeilleure série observée : 12 tractions australiennes — prise serrée supinationMeilleure série observée: 12 tractions australiennes — prise serrée supination. Ce n'est pas un record déclaré: c'est le plafond d'une série réellement saisie (précédent 10).disc_ms_pr1 preuve",
+          "Affichée (run actuel)selected_for_display3 séances de relevés de genoux à la barre depuis le retourDepuis la reprise de relevés de genoux à la barre le 12 octobre 2026, tu as enchaîné 3 séances en 19 jours. L'interruption de 35 jours n'est plus l'événement: c'est la suite qui se construit.disc_ms_return_durable1 preuve",
+          "Affichée (run actuel)selected_for_displayPompes déclinées revient après 28 joursCe mouvement n’avait plus été enregistré depuis 28 jours. Son retour est assez net pour être une reprise, pas encore une nouvelle habitude.span_exercise_returnsans preuve exposée",
+          "Affichée (run actuel)selected_for_displayPompes déclinées revient après une interruptionPompes déclinées: Réapparition après 28 jours. Le volume par séance passe d’environ 5 × 10 à environ 5 × 10 (0 %). Ces 36 répétitions font 16,1 % des 223 répétitions de pectoraux de la période.disc_emergence1 preuve",
+          "Affichée (run actuel)selected_for_displayVolume mono : dominante tirageDu 2026-10-26 au 2026-10-31, le volume mono-principal compte 196 reps de poussée et 340 de tirage (plus 0 pour le bas du corps). Ratio push/pull ≈ 0,58. Classification explicite; pas de norme 50/50. 503 reps multi-principales restent hors de ce rati",
+          "Affichée (run actuel)selected_for_displayUne nuit plus courte que ton niveau récentLa nuit associée, tu as dormi 7 h 42, contre 8 h 42 de moyenne sur tes 7 dernières nuits. L'écart est de 60 minutes. L'architecture: 1 h 18 de sommeil profond, 22 min de REM, 6 h 02 de sommeil léger.disc_sleep_night1 preuve",
+          "Affichée (run actuel)selected_for_displayTes journées à fort volume s’alignent sur un seuil de sommeil personnelSur les 14 dernières séances, celles précédées d'au moins 7 h 30 de sommeil totalisent en moyenne 260 reps, contre 218 lorsque le sommeil passe sous 7 h 30. L'écart est de 42 reps, soit environ 19,4 %. Tes sé",
+          "Affichée (run actuel)selected_for_displayPompes inclinées : les séances comparables montrent une progressionCes 7 jours: 36 pompes inclinées. Les 4 séances précédentes vraiment comparables (mêmes mouvements principaux, volume proche) donnaient 24 → 24 → 35 → 36 → 36. Sur cette lignée comparable, le volume monte (24 → 3",
+          "Affichée (run actuel)selected_for_displayCes 7 jours sont plus dense que ton rythme habituelCes 7 jours concentre 1 039 répétitions en 2 h 16, soit environ 458 reps par heure. Sur tes 30 derniers jours, tu réalises en moyenne environ 345 reps par heure: ces 7 jours sont donc 33,0 % plus dense que ton rythme mensuel., s",
+          "Affichée (run actuel)selected_for_displayCes 7 jours : le volume repose sur peu de journéesDu 28 octobre 2026 au 29 octobre 2026 reste sans séance. Sur 6 jours, 3 ont une séance et 3 n'en ont pas. Le creux calendaire est localisé du 28 octobre 2026 au 29 octobre 2026. Avec autant de jours sans séance que de jours entra",
+          "Affichée (run actuel)selected_for_displayLes séances sont regroupées en début de fenêtre2 des 3 séances tiennent sur les quatre premiers jours. Le volume existe, mais il laisse la fin de fenêtre presque vide.span_week_clustersans preuve exposée"
+        ],
+        "afficheesCount": 17,
+        "headings": [
+          {
+            "b": "Les mouvements les plus répétés cette semaine (pompes (endurance) 100, relevés de genoux à la barre 60, relevés de genoux à la barre 60) forment le socle de la semaine. La séance du 26 octobre 2026 peut raconter autre chose : 60 relevés de ",
+            "t": "Le socle hebdomadaire n’est pas le même que ce qui structure une séance"
+          },
+          {
+            "b": "Relevés de genoux à la barre : 60 cette semaine sur 120 en 30 jours. Relevés de genoux aux parallèles : 40 cette semaine sur 80 en 30 jours. Pompes inclinées : 36 cette semaine sur 72 en 30 jours. Ces volumes permettent de ne plus analyser ",
+            "t": "Tes mouvements de référence commencent à disposer d’un historique assez fourni"
+          },
+          {
+            "b": "Progression obtenue avec un volume +10 % — rendement modeste (efficacité ~-6.32) : le résultat est là, mais le coût d'entraînement est élevé ; consolider avant d'ajouter..",
+            "t": "costly_progression"
+          },
+          {
+            "b": "Cette semaine : 36 pompes inclinées. Les 4 séances précédentes vraiment comparables (mêmes mouvements principaux, volume proche) donnaient 24 → 24 → 35 → 36 → 36. Sur cette lignée comparable, le volume monte (24 → 36, +50,0 %). On ne compar",
+            "t": "Pompes inclinées : les séances comparables montrent une progression"
+          },
+          {
+            "b": "Sur les 8 dernières séances (dont 7 avant la fenêtre sélectionnée, 1 dedans), Pompes déclinées est passé par un creux (≈10 (2026-10-01)) puis la dernière séance est revenue à ≈36 répétitions, proche du départ de l’arc (≈27.3). La moyenne de",
+            "t": "Pompes déclinées : recul puis retour au niveau de départ"
+          },
+          {
+            "b": "Sur les 8 dernières séances (dont 7 avant la fenêtre sélectionnée, 1 dedans), Pompes déclinées est passé par un creux (≈10 (2026-10-01)) puis la dernière séance est revenue à ≈36 répétitions, proche du départ de l’arc (≈27.3). La moyenne de",
+            "t": "Pompes déclinées : recul puis retour au niveau de départ"
+          },
+          {
+            "b": "Les 60 relevés de genoux à la barre cette semaine représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Les 40 relevés de genoux aux parallèles cette semaine représentent environ 50,0 % de tout ton volume d",
+            "t": "3 mouvements concentrent une part importante de ton travail récent"
+          },
+          {
+            "b": "Meilleure série observée : 12 tractions australiennes — prise serrée supination. Ce n'est pas un record déclaré : c'est le plafond d'une série réellement saisie (précédent 10).",
+            "t": "Meilleure série observée : 12 tractions australiennes — prise serrée supination"
+          },
+          {
+            "b": "Depuis la reprise de relevés de genoux à la barre le 12 octobre 2026, tu as enchaîné 3 séances en 19 jours. L'interruption de 35 jours n'est plus l'événement : c'est la suite qui se construit.",
+            "t": "3 séances de relevés de genoux à la barre depuis le retour"
+          },
+          {
+            "b": "Tu pratiquais Pompes déclinées régulièrement (retour habituel ~tous les 7 j., 8 séances), puis plus rien depuis 101 jours (dernière fois le 22 juillet 2026). Tu n'as pas arrêté la famille: Pompes déclinées est encore là. La prochaine séance",
+            "t": "Pompes déclinées a été remplacé, pas abandonné au hasard"
+          },
+          {
+            "b": "Ton niveau habituel sur Relevés de genoux aux parallèles reste autour de 40 reps depuis 120 jours (6 séances dans cette bande). L'exposition continue, mais la performance maximale n'évolue plus clairement. Ce n'est pas une régression: c'est",
+            "t": "Plateau — Relevés de genoux aux parallèles"
+          },
+          {
+            "b": "La meilleure série observée de Pompes pseudo-planche est de 12 reps, le 30 septembre 2026, il y a 31 j. Sur 5 séances avec des séries saisies, le niveau de série habituel reste autour de 10 reps. Ce n'est pas le total de la séance, et ce n'",
+            "t": "Ta meilleure série de 12 reps reste éloignée de la série que tu reproduis"
+          }
+        ],
+        "p36Hits": [
+          "Affichée (run actuel)selected_for_displayPompes déclinées revient après 28 joursCe mouvement n’avait plus été enregistré depuis 28 jours. Son retour est assez net pour être une reprise, pas encore une nouvelle habitude.span_exercise_returnsans preuve exposée",
+          "Affichée (run actuel)selected_for_displayCes 7 jours s'inscrit dans une pratique déjà documentéeLa période se lit avec 12 jours entraînés sur les 30 derniers jours et 3 jours sur les 6 derniers jours, soit une fréquence d'environ 40 % des jours sur 30 jours contre environ 50 % sur ces 7 jours. Ces 7 jours n'est donc pa"
+        ],
+        "period": "7d",
+        "selectValue": "7d"
+      }
+    }
+  }
+}

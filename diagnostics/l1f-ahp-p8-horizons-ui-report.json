@@ -1,0 +1,644 @@
+{
+  "profile": "playwright-isolated-l1f-ahp",
+  "url": "http://localhost:3016/",
+  "startedAt": "2026-12-09T04:34:10.018Z",
+  "steps": {
+    "seed": {
+      "ok": true,
+      "keys": [
+        "2026-07-23_204",
+        "2026-07-28_204",
+        "2026-08-18_204",
+        "2026-09-08_204",
+        "2026-12-09_204"
+      ],
+      "note": "fixture élargie 7→8→9 kg format 3×12 — sans forcer la priorité éditoriale"
+    },
+    "horizon6m": {
+      "ready": true,
+      "analysisStatus": "ready",
+      "period": "6m",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprintDigest": null,
+      "cardCount": 11,
+      "priorityCount": 0,
+      "reserveCount": 0,
+      "domCardCount": 11,
+      "domTitles": [
+        "Curl marteau revient après 92 jours",
+        "Les biceps portent une part nette de ces six mois",
+        "Curl marteau: volume par séance stable",
+        "La structure de la période se lit dans les ratios, pas seulement dans le total",
+        "Reprise et niveau habituel le même jour",
+        "La structure du travail de la période se lit dans les parts classifiables",
+        "Une interruption de 91 jours entre deux séances de renforcement",
+        "Curl marteau: plus grosse part du volume",
+        "Le mardi concentre plus souvent les séances de renforcement",
+        "Les deux moitiés de ces six mois n'ont pas le même volume",
+        "Le 18 août 2026, tu as dépassé 100 répétitions cumulées"
+      ],
+      "ahpTitles": [],
+      "ahpSample": [],
+      "bodyHasCurl": true,
+      "bodyHasChargeHausse": true,
+      "resourceSkipped": null
+    },
+    "ahpLocate": {
+      "inState": false,
+      "id": null,
+      "kind": null,
+      "title": null,
+      "disposition": null,
+      "progressionDimension": null,
+      "loadBefore": null,
+      "loadAfter": null,
+      "deltaUnit": null,
+      "reserveCount": 0,
+      "domExact": true,
+      "domTitle": true,
+      "domCardId": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x"
+    },
+    "inspection": {
+      "ok": true,
+      "kindMatched": true,
+      "loadMatched": true,
+      "excerpt": "Inspecteur de carte\n\nCurl marteau: charge en hausse à format comparable\n\nExporter\nSYNTHÈSE\n\nSur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (23 juillet 2026 → 28 juillet 2026). Le total de répétitions peut rester stable: l’information porte sur la résistance, pas sur une stagnation du volume. Ce n’est pas une preuve d’augmentation de force maximale ni d’hypertrophie.\n\nPhénomène : ex:204|ahp_resistance_same_format|text:curl marteau : charge en hausse à format comparable|sur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (23 juillet 2026 → 28 juillet 2026). le total de\n\nPourquoi c’est retenu : p6_reserve\n\nCatégorie : progression\n\nPREUVES\n\nEvidence : ahp:ahp-v1-resistance-same-format|relation_verifiee_sur_faits\n\nAssertions : [{\"subjectId\":\"204\",\"metricId\":\"ahp_resistance_same_format\",\"windowId\":\"2026-06-10:2026-12-09\",\"comparatorWindowId\":null,\"populationId\":\"recorded_activity\",\"channel\":\"strength\",\"operator\":\"present\",\"value\":null,\"referenceValue\":null,\"unit\":\"kg\",\"comparisonMethod\":\"recorded_comparison\",\"observationUnit\":\"session\",\"referencePolicyId\":\"same_population_named\",\"evidenceIds\":[\"ahp:ahp-v1-resistance-same-format|relation_verifiee_sur_faits\"],\"observedValues\":[{\"id\":\"loadKg\",\"value\":8,\"unit\":\"kg\"},{\"id\":\"loadBefore\",\"value\":7,\"unit\":\"kg\"},{\"id\":\"loadAfter\",\"value\":8,\"unit\":\"kg\"},{\"id\":\"formatSetCount\",\"value\":3,\"unit\":\"sets\"},{\"id\":\"formatTotalReps\",\"value\":36,\"unit\":\"reps\"},{\"id\":\"delta\",\"value\":1,\"unit\":\"kg\"},{\"id\":\"loadBefore\",\"value\":7,\"unit\":\"kg\"},{\"id\":\"loadAfter\",\"value\":8,\"unit\":\"kg\"},{\"id\":\"delta\",\"value\":1,\"unit\":\"kg\"},{\"id\":\"formatSetCount\",\"value\":3,\"unit\":\"sets\"},{\"id\":\"formatTotalReps\",\"value\":36,\"unit\":\"reps\"}],\"progressionDimension\":\"load\",\"direction\":null,\"definitionVersion\":\"p6.v3\"}]\n\nSources / dates : [\"2026-07-23\",\"2026-07-28\"]\n\nMétriques : {\"exerciseId\":\"204\",\"name\":\"Curl marteau\",\"exerciseName\":\"Curl marteau\",\"loadKg\":8,\"weightKg\":8,\"loadBefore\":7,\"loadAfter\":8,\"fromValue\":7,\"toValue\":8,\"delta",
+      "openedCardId": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+      "openedVia": "ahp_resistance_same_format-exact",
+      "note": "carte AHP résistance ouverte et inspectée"
+    },
+    "ahpFixtureDiagnose": "voir diagnostics/m3-p6-reassembly/ahp-fixture-diagnose.json — publishable=true hors UI",
+    "eightHorizons": {
+      "status": "ui-period-controls",
+      "refused": false,
+      "reason": null,
+      "periods": [
+        {
+          "period": "today",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 5,
+          "reserveCardCountDom": 3,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "Le volume réalisé aujourd'hui reste élevé par séance",
+            "Le volume réalisé aujourd'hui reste élevé par séance",
+            "Curl marteau revient après une interruption",
+            "Curl marteau revient après une interruption",
+            "Reprise et niveau habituel le même jour",
+            "Reprise et niveau habituel le même jour"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_volume_shape|dates:2026-12-09|dates:2026-12-09|aspect:default",
+              "kind": "disc_volume_shape",
+              "role": "priority",
+              "title": "Le volume réalisé aujourd'hui reste élevé par séance",
+              "publicationId": "pub:disc_volume_shape|dates:2026-12-09|dates:2026-12-09|aspect:default"
+            },
+            {
+              "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+              "kind": "disc_emergence",
+              "role": "priority",
+              "title": "Curl marteau revient après une interruption",
+              "publicationId": "pub:disc_emergence|ex:204|fact:emergence|204|stable_format"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "7d",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 5,
+          "reserveCardCountDom": 3,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+            "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+            "Curl marteau revient après une interruption",
+            "Curl marteau revient après une interruption",
+            "Reprise et niveau habituel le même jour",
+            "Reprise et niveau habituel le même jour"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_volume_shape|dates:2026-12-09|dates:2026-12-09|aspect:default",
+              "kind": "disc_volume_shape",
+              "role": "priority",
+              "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+              "publicationId": "pub:disc_volume_shape|dates:2026-12-09|dates:2026-12-09|aspect:default"
+            },
+            {
+              "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+              "kind": "disc_emergence",
+              "role": "priority",
+              "title": "Curl marteau revient après une interruption",
+              "publicationId": "pub:disc_emergence|ex:204|fact:emergence|204|stable_format"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "30d",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 3,
+          "reserveCardCountDom": 3,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après une interruption",
+            "Curl marteau revient après une interruption",
+            "Reprise et niveau habituel le même jour",
+            "Reprise et niveau habituel le même jour",
+            "Limites du compte musculaire sur cette fenêtre",
+            "Limites du compte musculaire sur cette fenêtre"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+              "kind": "disc_emergence",
+              "role": "priority",
+              "title": "Curl marteau revient après une interruption",
+              "publicationId": "pub:disc_emergence|ex:204|fact:emergence|204|stable_format"
+            },
+            {
+              "id": "disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-12-09|null|aspect:default",
+              "kind": "disc_ms_event_combo",
+              "role": "priority",
+              "title": "Reprise et niveau habituel le même jour",
+              "publicationId": "pub:disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-12-09|null|aspect:default"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "3m",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 2,
+          "reserveCardCountDom": 3,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "Reprise et niveau habituel le même jour",
+            "Reprise et niveau habituel le même jour",
+            "Limites du compte musculaire sur cette fenêtre",
+            "Limites du compte musculaire sur cette fenêtre",
+            "Historique de révisions de programme indisponible",
+            "Historique de révisions de programme indisponible"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-12-09|null|aspect:default",
+              "kind": "disc_ms_event_combo",
+              "role": "priority",
+              "title": "Reprise et niveau habituel le même jour",
+              "publicationId": "pub:disc_ms_event_combo|name:reprise et niveau habituel le même jour|gap:2026-12-09|null|aspect:default"
+            },
+            {
+              "id": "disc_muscle_ledger_limits|period:global|win:2026-09-09:2026-12-09|aspect:default",
+              "kind": "disc_muscle_ledger_limits",
+              "role": "reserve",
+              "title": "Limites du compte musculaire sur cette fenêtre",
+              "publicationId": "pub:disc_muscle_ledger_limits|period:global|win:2026-09-09:2026-12-09|aspect:default"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "6m",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 11,
+          "reserveCardCountDom": 12,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "Les biceps portent une part nette de ces six mois",
+            "Les biceps portent une part nette de ces six mois",
+            "Curl marteau: volume par séance stable",
+            "Curl marteau: volume par séance stable",
+            "La structure de la période se lit dans les ratios, pas seulement dans le total",
+            "La structure de la période se lit dans les ratios, pas seulement dans le total"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_th_composition_now|period:global|fact:composition|biceps|6m|aspect:default",
+              "kind": "disc_th_composition_now",
+              "role": "priority",
+              "title": "Les biceps portent une part nette de ces six mois",
+              "publicationId": "pub:disc_th_composition_now|period:global|fact:composition|biceps|6m|aspect:default"
+            },
+            {
+              "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+              "kind": "disc_emergence",
+              "role": "priority",
+              "title": "Curl marteau: volume par séance stable",
+              "publicationId": "pub:disc_emergence|ex:204|fact:emergence|204|stable_format"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "1y",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 11,
+          "reserveCardCountDom": 11,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "L'année comptée n'a pas le même poids chaque mois",
+            "L'année comptée n'a pas le même poids chaque mois",
+            "Les biceps portent une part nette de depuis le début compté",
+            "Les biceps portent une part nette de depuis le début compté",
+            "Curl marteau: volume par séance stable",
+            "Curl marteau: volume par séance stable"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_th_rhythm_now|period:activity|fact:coverage|1y|aspect:default",
+              "kind": "disc_th_rhythm_now",
+              "role": "priority",
+              "title": "L'année comptée n'a pas le même poids chaque mois",
+              "publicationId": "pub:disc_th_rhythm_now|period:activity|fact:coverage|1y|aspect:default"
+            },
+            {
+              "id": "disc_th_composition_now|period:global|fact:composition|biceps|1y|aspect:default",
+              "kind": "disc_th_composition_now",
+              "role": "priority",
+              "title": "Les biceps portent une part nette de depuis le début compté",
+              "publicationId": "pub:disc_th_composition_now|period:global|fact:composition|biceps|1y|aspect:default"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "2y",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 11,
+          "reserveCardCountDom": 9,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "Curl marteau: volume par séance stable",
+            "Curl marteau: volume par séance stable",
+            "La structure de ces deux années se lit dans les ratios, pas seulement dans le total",
+            "La structure de ces deux années se lit dans les ratios, pas seulement dans le total",
+            "Reprise et niveau habituel le même jour",
+            "Reprise et niveau habituel le même jour"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+              "kind": "disc_emergence",
+              "role": "priority",
+              "title": "Curl marteau: volume par séance stable",
+              "publicationId": "pub:disc_emergence|ex:204|fact:emergence|204|stable_format"
+            },
+            {
+              "id": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de ces deux années se lit dans les |e:poussée/tirage 0,0 % / 50,0 % · ",
+              "kind": "disc_ratio_structure",
+              "role": "priority",
+              "title": "La structure de ces deux années se lit dans les ratios, pas seulement dans le total",
+              "publicationId": "pub:disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de ces deux années se lit dans les |e:poussée/tirage 0,0 % / 50,0 % · "
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        },
+        {
+          "period": "all",
+          "periodSelected": true,
+          "ready": true,
+          "analysisStatus": "ready",
+          "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+          "fingerprintDigest": null,
+          "publicationId": null,
+          "dataRevision": null,
+          "window": null,
+          "admissibleCount": null,
+          "accessibleCount": 0,
+          "priorityCount": 0,
+          "complementaryCount": 0,
+          "reserveCount": 0,
+          "cardCountDom": 11,
+          "reserveCardCountDom": 9,
+          "sampleTitles": [
+            "Curl marteau revient après 92 jours",
+            "Curl marteau revient après 92 jours",
+            "L’ensemble du suivi: le volume repose sur peu de journées",
+            "L’ensemble du suivi: le volume repose sur peu de journées",
+            "Curl marteau: volume par séance stable",
+            "Curl marteau: volume par séance stable",
+            "La structure du parcours se lit dans les ratios, pas seulement dans le total",
+            "La structure du parcours se lit dans les ratios, pas seulement dans le total"
+          ],
+          "sampleBodies": [],
+          "sampleInspect": [
+            {
+              "id": "disc_ms_return|204|2026-12-09",
+              "kind": "disc_ms_return",
+              "role": "priority",
+              "title": "Curl marteau revient après 92 jours",
+              "publicationId": "pub:disc_ms_return|204|2026-12-09"
+            },
+            {
+              "id": "disc_calendar_rhythm|dates:2026-07-23,2026-07-28,2026-08-18|dates:2026-07-23,2026-07-28,2026-08-18,2026-09-08,2026-12-09|aspect:default",
+              "kind": "disc_calendar_rhythm",
+              "role": "priority",
+              "title": "L’ensemble du suivi: le volume repose sur peu de journées",
+              "publicationId": "pub:disc_calendar_rhythm|dates:2026-07-23,2026-07-28,2026-08-18|dates:2026-07-23,2026-07-28,2026-08-18,2026-09-08,2026-12-09|aspect:default"
+            },
+            {
+              "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+              "kind": "disc_emergence",
+              "role": "priority",
+              "title": "Curl marteau: volume par séance stable",
+              "publicationId": "pub:disc_emergence|ex:204|fact:emergence|204|stable_format"
+            }
+          ],
+          "claimLinkOk": true,
+          "cacheStatus": null,
+          "uiClickOk": true
+        }
+      ],
+      "revisited7d": {
+        "period": "7d",
+        "ready": true,
+        "cardCountDom": 5
+      }
+    },
+    "beforeMutation": {
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprintDigest": null,
+      "analysisStatus": "ready",
+      "publicationId": null,
+      "dataRevision": null,
+      "ahp": null,
+      "sourceWeightKeyB": {
+        "weight": "8",
+        "setWeights": [
+          "8",
+          "8",
+          "8"
+        ]
+      }
+    },
+    "p8Mutation": {
+      "done": true,
+      "analysisStatus": "ready",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprintDigest": null,
+      "mutationEvents": 0,
+      "lastTrace": [
+        "compute_stage",
+        "worker_progress",
+        "compute_stage",
+        "worker_progress",
+        "compute_stage",
+        "worker_progress",
+        "worker_response_sent",
+        "worker_progress",
+        "main_received",
+        "compute_finished",
+        "message_validated",
+        "signature_checked",
+        "publication_accepted",
+        "request_resolved",
+        "worker_shell_timings",
+        "publish_final",
+        "insights_applied",
+        "react_state_scheduled",
+        "status_ready",
+        "render_committed"
+      ],
+      "supersededReasons": [],
+      "note": "GO contenu = source mutée + claim/texte AHP réconciliables ; publish_final seul = cycle technique",
+      "afterCards": [],
+      "ahpAfter": {
+        "id": "ahp|ahp_resistance_same_format|ahp-v1-resistance-same-format:q1|x",
+        "title": "Curl marteau: charge en hausse à format comparable",
+        "body": "PROGRESSION\nINSPECTER\nCurl marteau: charge en hausse à format comparable\n\nSur un format documenté comparable (3×12), la charge passe de 7 à 9 kg (23 juillet 2026 → 28 juillet 2026). Le total de répétitions peut rester stable: l’information porte sur la résistance, pas sur une stagnation du volume. Ce n’est pas une preuve d’augmentation de force maximale ni d’hypertrophie.\n\nPOURQUOI CETTE ANALYSE ?\nINTÉRESSANTE\nDÉJÀ VUE\nPAS ASSEZ APPROFONDIE\nPEU UTILE\nSIGNALER UNE ERREUR\nAHP:AHP-V1-RESISTANCE-SAM",
+        "claimStatement": null,
+        "loadBefore": null,
+        "loadAfter": null,
+        "kgMentions": [
+          "9 kg"
+        ],
+        "fromDom": true
+      },
+      "sourceWeightKeyB": {
+        "weight": "9",
+        "setWeights": [
+          "9",
+          "9",
+          "9"
+        ]
+      },
+      "publicationId": null,
+      "dataRevision": null,
+      "beforeEdition": {
+        "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+        "fingerprintDigest": null,
+        "analysisStatus": "ready",
+        "publicationId": null,
+        "dataRevision": null,
+        "ahp": null,
+        "sourceWeightKeyB": {
+          "weight": "8",
+          "setWeights": [
+            "8",
+            "8",
+            "8"
+          ]
+        }
+      },
+      "contentChanged": false,
+      "sourceDataChanged": true
+    },
+    "afterReload": {
+      "analysisStatus": "ready",
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "fingerprintDigest": null
+    }
+  },
+  "blockers": [],
+  "userId": "65fc0717-5e4a-43f6-98f0-ca6455990efe",
+  "username": "l1f_ahp_mxfmvopd",
+  "finishedAt": "2026-12-09T04:36:30.449Z",
+  "periodsExpected": [
+    "today",
+    "7d",
+    "30d",
+    "3m",
+    "6m",
+    "1y",
+    "2y",
+    "all"
+  ],
+  "verdictBlocC": {
+    "ahpInspectable": true,
+    "ahpPresentInState": false,
+    "periodReally6m": true,
+    "inspectorOpened": true,
+    "p8Ready": true,
+    "p8PublicationTraceOk": true,
+    "p8EditionUnchanged": true,
+    "p8Note": "analysisEdition est la clé de code (stable) — preuve P8 = status_ready + publish_final + trace, pas un changement d’analysisEdition",
+    "eightHorizonsRows": 8,
+    "eightHorizonsAllSelected": true,
+    "eightHorizonsHaveCounts": true
+  }
+}

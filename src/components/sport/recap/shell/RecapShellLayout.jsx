@@ -181,6 +181,7 @@ export default function RecapShellLayout({
                 <button
                   key={p.id}
                   type="button"
+                  data-testid={`analysis-period-${p.id}`}
                   aria-pressed={period === p.id}
                   onClick={() => onPeriodChange(p.id)}
                 >

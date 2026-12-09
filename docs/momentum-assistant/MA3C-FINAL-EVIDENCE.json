@@ -1,0 +1,134 @@
+{
+  "kind": "MA3C-FINAL-EVIDENCE",
+  "generatedAt": "2026-12-09T05:55:00.000Z",
+  "phase": "MA3-C",
+  "noClosureCommit": true,
+  "noMa3BisOpened": true,
+  "noMa4Opened": true,
+  "requiredProofs": {
+    "1_ollamaRootCause": {
+      "cause": "daemon_stopped_stale_pid",
+      "file": "ma3c-evidence/ollama-unavailability-diagnosis.json",
+      "summary": "Binary+model présents ; port 11434 non écoute ; PID méta périmé ; GenerationTimeout = démon arrêté, pas modèle absent"
+    },
+    "2_ollamaFix": {
+      "action": "ollama_portable.start + wiring /api/v1/assistant-host/start",
+      "file": "ma3c-evidence/ollama-unavailability-diagnosis.json#correction"
+    },
+    "3_startChronology": {
+      "file": "ma3c-evidence/lifecycle-chronology.json",
+      "path": "CLI modules identiques au pont hôte (détaché)"
+    },
+    "4_stopUnloadChronology": {
+      "file": "ma3c-evidence/lifecycle-chronology.json",
+      "steps": ["unload keep_alive=0", "assistant stop", "ollama stop", "restore"]
+    },
+    "5_hostSecurityMatrix": {
+      "file": "ma3c-evidence/host-security-matrix.json",
+      "summary": { "pass": 6, "fail": 0, "anyMasterLeak": false }
+    },
+    "6_fiveConversations": {
+      "file": "ma3c-evidence/conversation-campaign.json",
+      "path": "React-equivalent HTTP: pair→conversations→SSE→Ollama→qwen3.5:4b",
+      "results": {
+        "natural": true,
+        "correction_usedLynx_keptFoxWrongly": false,
+        "capacity_acknowledgesNoAccess": true,
+        "isolation_aHasAlpha_bHasBeta_noCrossLeak": true,
+        "cancel_recover_REPRISE_OK": true
+      }
+    },
+    "7_sseCancelTraces": {
+      "file": "ma3c-evidence/conversation-campaign.json#scenarios.cancelRecover",
+      "transportClosed": true,
+      "inferenceAbortProven": false,
+      "waitForIdleMs": 235
+    },
+    "8_personalityCompare": {
+      "file": "ma3c-evidence/personality-matrix.json",
+      "rows": 9
+    },
+    "9_rebuildBeforeAfter": {
+      "files": [
+        "ma3c-evidence/c0-rebuild-debounce-bench.json",
+        "ma3c-evidence/c0-rebuild-cold-compare.json"
+      ]
+    },
+    "10_benchConditionDiffs": {
+      "file": "ma3c-evidence/c0-rebuild-cold-compare.json#vsMiArtBench",
+      "notDirectlyComparable": true,
+      "coldSingleCommitMs": 79.7,
+      "tenTicksColdishMs": 637.7
+    },
+    "11_softParticleCloud": {
+      "file": "ma3c-evidence/softparticle-complexity.json"
+    },
+    "12_streamingRebuildCounters": {
+      "file": "ma3c-evidence/streaming-rebuild-counters.json",
+      "unjustifiedPathRebuildDuringStream": false
+    },
+    "13_systemMetrics": {
+      "ui": "screenshots/ma3c-systeme.png",
+      "wired": ["service", "ollama", "latency_from_lastGeneration_when_paired", "generations", "cancellations"],
+      "unknownNotZero": ["cpu", "gpu", "vram", "temperature"]
+    },
+    "14_diagnosticExportSample": {
+      "file": "ma3c-evidence/sample-diagnostic-export-redacted.json"
+    },
+    "15_campaignAL": {
+      "file": "ma3c-evidence/c5-campaign-A-L.json"
+    },
+    "16_testsExecuted": {
+      "scripts": [
+        "scripts/ma3c-conversation-campaign.mjs",
+        "scripts/ma3c-host-security-matrix.mjs",
+        "scripts/ma3c-lifecycle-chronology.mjs",
+        "scripts/ma3c-personality-matrix.mjs",
+        "scripts/ma3c-c0-rebuild-cold-compare.mjs",
+        "scripts/ma3c-c0-rebuild-debounce-bench.mjs",
+        "scripts/ma3c-softparticle-complexity.mjs",
+        "scripts/ma3c-streaming-rebuild-counters.mjs"
+      ]
+    },
+    "17_interruptedOrNotExecuted": {
+      "not_executed": ["C5-H Sport pendant génération UI", "C5-J crash forcé"],
+      "partial": ["C5-F Trinity masquée GPU", "C5-G Lab pendant gen navigateur"],
+      "uiChatPairedPermanent": "non démontré dans navigateur (appairage requis) — stack prouvée HTTP"
+    },
+    "18_frontendF0F3": {
+      "file": "MA3C-PROGRESS.md#Cartographie",
+      "rulesDoc": "v2/FRONTEND-INTEGRATION-RULES-V2.md"
+    },
+    "19_regressionsLimits": [
+      "inferenceAbortProven false",
+      "conversations serveur volatiles",
+      "UI permanente nécessite appairage pour chat",
+      "métriques CPU/GPU/VRAM absentes (—)",
+      "deltas SSE count dans streaming-rebuild-counters gonflé (reparse buffer) — verdict rebuilds OK"
+    ],
+    "20_uiScreenshots": [
+      "ma3c-evidence/screenshots/ma3c-accueil.png",
+      "ma3c-evidence/screenshots/ma3c-workspace.png",
+      "ma3c-evidence/screenshots/ma3c-systeme.png"
+    ]
+  },
+  "codeFixesThisContinuation": [
+    "assistant/momentum_assistant/providers/ollama_http.py — abort_active + _active_close",
+    "assistant/momentum_assistant/conversation/engine.py — cancel appelle abort_active",
+    "src/modules/intelligence/spaces/SystemSpace.jsx — latence/générations/annulations depuis metrics",
+    "scripts/ma3c-conversation-campaign.mjs — isolation prompts + wait idle cancel"
+  ],
+  "gates": {
+    "C0": "GO_conditional",
+    "C1": "GO_conditional",
+    "C2": "GO_conditional",
+    "C3": "GO_conditional",
+    "C4": "GO_partial",
+    "C5": "GO_partial",
+    "C6": "GO",
+    "C7": "GO",
+    "C8": "GO"
+  },
+  "verdictMa3c": "GO_technique_conditionnel",
+  "verdictMa3Global": "MA3-C_documentairement_clos_sans_MA3bis_MA4"
+}

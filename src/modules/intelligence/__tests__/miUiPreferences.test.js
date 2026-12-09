@@ -34,4 +34,15 @@ describe('miUiPreferences', () => {
     writeMiUiPreferences({ labRepresentation: 'plasma-ball' }, 'test-user');
     expect(readMiUiPreferences('test-user').labRepresentation).toBe('flux');
   });
+
+  it('borne particlePixelSize et conserve fluxDebugLayer comme préférence Lab', () => {
+    writeMiUiPreferences(
+      { particlePixelSize: 99, fluxDebugLayer: 'filaments', showParticles: false },
+      'test-user'
+    );
+    const prefs = readMiUiPreferences('test-user');
+    expect(prefs.particlePixelSize).toBe(5.5);
+    expect(prefs.fluxDebugLayer).toBe('filaments');
+    expect(prefs.showParticles).toBe(false);
+  });
 });

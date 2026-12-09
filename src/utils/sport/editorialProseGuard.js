@@ -15,7 +15,12 @@ const TECHNICAL_LEAKS = [
   /\bjournal_absent\b/gi,
   /\bassociation_not_causation\b/gi,
   /\bligne vue jusqu['’]au\b/gi,
-  /\bstockage distinct\b/gi
+  /\bstockage distinct\b/gi,
+  /Δ\s*[+\-]?\d+/g,
+  /\btrajectoires parallèles\b/gi,
+  /\bréf\.\s*antérieure\b/gi,
+  /\btotal fenêtre\b/gi,
+  /\bExercice\s+#?\d{4,}\b/g
 ];
 
 const AGREEMENT_FIXES = [
@@ -30,7 +35,15 @@ const AGREEMENT_FIXES = [
   { re: /\breps de élévations\b/gi, to: "reps d'élévations" },
   { re: /\bde élévations\b/gi, to: "d'élévations" },
   { re: /\bun niveau plus haut s\b/gi, to: 'un niveau plus haut' },
-  { re: /\brendement 0 reps\/h\b/gi, to: 'densité non calculable' }
+  { re: /\brendement 0 reps\/h\b/gi, to: 'densité non calculable' },
+  // Livraison 1D — accords et articles visibles dans l’archive 09/12
+  { re: /\bBiceps portent\b/g, to: 'Les biceps portent' },
+  { re: /\bDos portent\b/g, to: 'Les dos portent' },
+  { re: /\bTriceps portent\b/g, to: 'Les triceps portent' },
+  { re: /\bLa tronc\b/gi, to: 'Le tronc' },
+  { re: /\bSur Les\b/g, to: 'Sur les' },
+  { re: /\bmodèles de séance du programme sont apparentées\b/gi, to: 'modèles de séance du programme sont apparentés' },
+  { re: /\bDeux modèles de séance apparentées\b/gi, to: 'Deux modèles de séance apparentés' }
 ];
 
 const OVERCLAIM_PATTERNS = [
@@ -53,6 +66,16 @@ const OVERCLAIM_PATTERNS = [
     id: 'zero_as_unknown',
     re: /rendement 0 reps\/h|0 reps\/h/,
     note: 'Inconnu ≠ zéro pour une densité non appariée'
+  },
+  {
+    id: 'interruption_no_effect',
+    re: /n['’]a pas (?:effacé|affecté) le niveau|seulement interrompu/i,
+    note: 'Une seule séance égale au volume antérieur ne prouve pas l’absence d’effet de l’interruption'
+  },
+  {
+    id: 'duration_from_volume',
+    re: /séances? restent longues(?![^.]{0,80}durée)/i,
+    note: 'Volume élevé ≠ durée longue sans mesure de durée'
   }
 ];
 
@@ -136,7 +159,16 @@ export function polishCardProse(card = {}) {
     [/\bmultiShare\b/gi, 'part multi-principale'],
     [/\bjournal_absent\b/gi, 'journal absent'],
     [/ligne vue jusqu['’]au/gi, 'dernière apparition le'],
-    [/stockage distinct/gi, 'enregistrement distinct']
+    [/stockage distinct/gi, 'enregistrement distinct'],
+    [/\btrajectoires parallèles\b/gi, 'historiques distincts au même rythme'],
+    [/\bréf\.\s*antérieure\b/gi, 'période antérieure'],
+    [/\btotal fenêtre\b/gi, 'total sur la période'],
+    [/,\s*Δ\s*\+(\d+)/g, ', soit $1 de plus'],
+    [/,\s*Δ\s*\-(\d+)/g, ', soit $1 de moins'],
+    [/Δ\s*\+(\d+)/g, 'soit $1 de plus'],
+    [/Δ\s*\-(\d+)/g, 'soit $1 de moins'],
+    [/Δ\s*(\d+)/g, 'écart de $1'],
+    [/Exercice\s+#?(\d{4,})/g, 'un mouvement (identité $1)']
   ];
   leakMap.forEach(([re, to]) => {
     title = title.replace(re, to);
@@ -155,7 +187,15 @@ export function polishCardProse(card = {}) {
       .replace(/\brendement\s+0\s*reps\/h\b/gi, 'densité non calculable')
       .replace(/\b0\s*reps\/h\b/gi, 'densité non calculable')
       .replace(/Les journées les plus denses/gi, 'Les journées à fort volume')
-      .replace(/seuil de sommeil/gi, 'durée de sommeil');
+      .replace(/seuil de sommeil/gi, 'durée de sommeil')
+      .replace(
+        /L['’]interruption n['’]a pas effacé le niveau, elle l['’]a seulement interrompu\.?/gi,
+        'Une séance au volume habituel au retour ne confirme pas encore un maintien durable.'
+      )
+      .replace(
+        /L['’]interruption n['’]a pas affecté le niveau[^.]*\.?/gi,
+        'Le total retrouvé au retour est comparable, sans conclure à l’absence d’effet de l’interruption.'
+      );
 
   title = soften(title);
   body = soften(body);

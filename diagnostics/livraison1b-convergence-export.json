@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-09T00:26:23.652Z",
+  "edition": "livraison-1b",
+  "hyperextension": {
+    "scenarioA": {
+      "title": "Hyperextension : régularité de programme préservée malgré une séance écourtée",
+      "body": "Sur la période 2026-10-13 → 2026-11-07, les deux créneaux de Hyperextension totalisent 168 et 192 répétitions (prescription commune 4×12 = 48 reps/séance). première occurrence : 168 répétitions réalisées sur 4 séances ; seconde occurrence : 192 répétitions réalisées sur 4 séances. La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre les deux emplacements. Parmi les séances observées, 4 paires de créneaux sont comparables. La séance du 2026-11-03 est documentée comme écourtée (24 répétitions contre 48 prescrites, soit 24 de moins) : cet écart ponctuel explique la différence de volume entre les créneaux, sans invalider la régularité des autres séances observées. Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "prescription": "4×12"
+    },
+    "scenarioB": {
+      "title": "Hyperextension : réalisation proche sur deux créneaux, un écart ponctuel non expliqué",
+      "body": "Sur la période 2026-10-13 → 2026-11-07, les deux créneaux de Hyperextension totalisent 168 et 192 répétitions (prescription commune 4×12 = 48 reps/séance). première occurrence : 168 répétitions réalisées sur 4 séances ; seconde occurrence : 192 répétitions réalisées sur 4 séances. La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre les deux emplacements. Parmi les séances observées, 4 paires de créneaux sont comparables. Le 2026-11-03, 24 répétitions seulement sont enregistrées pour une prescription 4×12 (48) ; aucune justification n’est disponible — on ne peut pas affirmer une séance volontairement écourtée, ni en déduire une baisse de capacité. Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "documentedShortened": false
+    }
+  },
+  "collective": {
+    "timing": {
+      "participantGapMin": 28,
+      "episodeSpanDays": 0,
+      "regroupingThresholdDays": 14
+    },
+    "body": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 4 semaines d’interruption individuelle (médiane) : M0, M1, M2, M3, M4, M5, M6, M7, M8. Groupes musculaires documentés : épaules. Les interruptions individuelles documentées vont de 28 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. Plusieurs mouvements avaient déjà une occurrence comparable dans un autre créneau du cycle (M1 : 2026-11-08 ; M3 : 2026-11-08 ; M5 : 2026-11-08 ; M7 : 2026-11-08) : l’interruption d’un emplacement (médiane ≈ 28 j.) n’équivaut pas à une absence générale du geste. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (M0, M1, M2…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive."
+  },
+  "ahpResistance": {
+    "discoveries": [
+      {
+        "kind": "ahp_resistance_same_format",
+        "title": "Curl marteau : charge en hausse à format comparable",
+        "body": "Sur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (2026-10-01 → 2026-10-08). Le total de répétitions peut rester stable : l’information porte sur la résistance, pas sur une stagnation du volume. Ce n’est pas une preuve d’augmentation de force maximale ni d’hypertrophie."
+      }
+    ]
+  },
+  "backup": {
+    "nov30Present": false,
+    "nov21Present": true,
+    "status40_60": "UNRESOLVED_AS_OF"
+  },
+  "browserE2E": {
+    "status": "NOT_EXECUTED",
+    "reason": "Playwright UI prescription/réalisé non traversé dans cette livraison ; tests fonctions + fixtures seulement"
+  }
+}

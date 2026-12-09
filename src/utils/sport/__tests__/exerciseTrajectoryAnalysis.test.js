@@ -42,12 +42,25 @@ describe('readTrustedSessionSets', () => {
     expect(r.source).toBe('absent');
   });
 
-  it('accepte les séries structurées cohérentes avec le total', () => {
+  it('accepte les séries structurées cohérentes avec le total (legacy ≠ manuel)', () => {
     const snapshot = snapFromSessions(1, [{ date: '2026-10-01', total: 48, sets: [12, 12, 12, 12] }]);
     const r = readTrustedSessionSets(snapshot, '2026-10-01', '1', 48);
-    expect(r.trusted).toBe(true);
+    expect(r.documented).toBe(true);
+    expect(r.trusted).toBe(false);
+    expect(r.authority).toBe('legacy_unknown');
     expect(r.setCount).toBe(4);
     expect(r.perSet).toBe(12);
+  });
+
+  it('manuel explicite → trusted / authority manual', () => {
+    const snapshot = snapFromSessions(1, [
+      { date: '2026-10-01', total: 48, sets: [12, 12, 12, 12], method: 'manual' }
+    ]);
+    // snapFromSessions ignore method — injecter inference
+    snapshot.exerciseSetLogs['2026-10-01_1'].inference = { method: 'manual' };
+    const r = readTrustedSessionSets(snapshot, '2026-10-01', '1', 48);
+    expect(r.trusted).toBe(true);
+    expect(r.authority).toBe('manual');
   });
 
   it('signale une contradiction total vs séries', () => {

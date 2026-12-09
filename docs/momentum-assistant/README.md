@@ -1,7 +1,9 @@
 # Momentum Assistant / Momentum Intelligence
 
 **Documentation produit V2 (courante)** : [`v2/`](v2/)  
-**Clôture MA3-A** : [`MA3A-CLOSURE.md`](MA3A-CLOSURE.md) · [`MA3A-FINAL-EVIDENCE.json`](MA3A-FINAL-EVIDENCE.json)
+**Clôture MA3-A** : [`MA3A-CLOSURE.md`](MA3A-CLOSURE.md) · [`MA3A-FINAL-EVIDENCE.json`](MA3A-FINAL-EVIDENCE.json)  
+**Clôture MA3-B** : [`MA3B-CLOSURE.md`](MA3B-CLOSURE.md) · [`MA3B-FINAL-EVIDENCE.json`](MA3B-FINAL-EVIDENCE.json)  
+**MA3-C** : **ouverte / en cours** — avancement [`MA3C-PROGRESS.md`](MA3C-PROGRESS.md) · prep bis [`MA3-BIS-PREP.md`](MA3-BIS-PREP.md) · addendum MI-ART : [`MA3-C-ADDENDUM-MI-ART-v31.md`](MA3-C-ADDENDUM-MI-ART-v31.md) · empreinte : [`MA3C-OPENING-FINGERPRINT.json`](MA3C-OPENING-FINGERPRINT.json) · règles UI : [`v2/FRONTEND-INTEGRATION-RULES-V2.md`](v2/FRONTEND-INTEGRATION-RULES-V2.md) · réserves art : [`v2/ARTISTIC-RESERVES-REGISTER.md`](v2/ARTISTIC-RESERVES-REGISTER.md) · preuves MI-ART : `docs/mi-art-v31/`
 
 Les sections MA0 ci-dessous restent une **archive historique** ; leurs verdicts ne sont pas réécrits.
 

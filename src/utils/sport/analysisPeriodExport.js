@@ -17,10 +17,23 @@ function text(value) {
   return '';
 }
 
+/** Schéma d’inspection enrichi (compatible) — Livraison 1. */
+export const INSPECTION_SCHEMA_VERSION = 'momentum.inspection.v1.1';
+
+function availabilityOf(value, { computed = false, consumed = false, applicable = true } = {}) {
+  if (!applicable) return 'NOT_APPLICABLE';
+  if (value != null && value !== '') return consumed ? 'CONSUMED_AND_PRESENT' : 'AVAILABLE';
+  if (computed) return 'COMPUTED_NOT_PASSED';
+  return 'UNKNOWN';
+}
+
 export function serializeConclusion(card, role, { order = null, section = null } = {}) {
   const claim = card?.claim || card?.inspection?.claim || null;
   const inspection = card?.inspection || null;
+  const metrics = card?.metrics || inspection?.metrics || null;
+  const collective = metrics?.collective || metrics?.composition?.stats || null;
   return {
+    schemaVersion: INSPECTION_SCHEMA_VERSION,
     audience: role === 'raw' || role === 'rejected' || role === 'fused_source' || role === 'blocked' ? 'registry' : 'user',
     role,
     presentationOrder: order,
@@ -40,8 +53,55 @@ export function serializeConclusion(card, role, { order = null, section = null }
     category: card?.analyticalCategory || card?.category || claim?.horizon?.category || null,
     family: card?.family || card?.context?.family || '',
     claim,
-    metrics: card?.metrics || inspection?.metrics || null,
+    metrics,
     assertions: claim?.assertions || inspection?.metrics || null,
+    assertionIdentity: {
+      assertionScope: claim?.assertionScope || metrics?.assertionScope || null,
+      kinshipConfidence: claim?.kinshipConfidence || metrics?.kinshipConfidence || null,
+      siblingStorageIds: claim?.siblingStorageIds || metrics?.siblingStorageIds || null,
+      occurrenceId: claim?.occurrenceId || null,
+      storageId: metrics?.exerciseId || metrics?.storageId || null
+    },
+    collectiveTiming: collective
+      ? {
+          episodeSpanDays: collective.episodeSpanDays ?? collective.spanDays ?? null,
+          regroupingThresholdDays: collective.regroupingThresholdDays ?? 14,
+          participantGapMin: collective.participantGapMin ?? collective.gapMin ?? null,
+          participantGapMax: collective.participantGapMax ?? collective.gapMax ?? null,
+          participantGapMedian: collective.participantGapMedian ?? null
+        }
+      : metrics?.episodeSpanDays != null || metrics?.participantGapMin != null
+        ? {
+            episodeSpanDays: metrics.episodeSpanDays ?? metrics.spanDays ?? null,
+            regroupingThresholdDays: metrics.regroupingThresholdDays ?? 14,
+            participantGapMin: metrics.participantGapMin ?? null,
+            participantGapMax: metrics.participantGapMax ?? null,
+            participantGapMedian: metrics.participantGapMedian ?? null
+          }
+        : null,
+    setMechanism: metrics?.setMechanism || null,
+    resistance: metrics?.rises || metrics?.fromValue != null
+      ? {
+          fromValue: metrics.fromValue ?? null,
+          toValue: metrics.toValue ?? null,
+          unit: metrics.unit || null,
+          mode: metrics.mode || null,
+          setCount: metrics.setCount ?? null,
+          reps: metrics.reps ?? null
+        }
+      : null,
+    planContext: {
+      planProvenance: metrics?.planProvenance || null,
+      prescription: metrics?.prescription || null,
+      programId: metrics?.programId || null
+    },
+    sessionAnalysis: metrics?.sessionAnalysis || null,
+    ahpInvestigation: metrics?.ahpInvestigation || card?.ahpInvestigation || null,
+    sportKnowledgeRefs:
+      metrics?.sportKnowledgeRefs ||
+      metrics?.ahp?.sportKnowledgeRefs ||
+      card?.sportKnowledgeRefs ||
+      null,
     proofs: inspection?.proofs || text(card?.evidence),
     sources: inspection?.sourceRecords || card?.lineage || null,
     method: inspection?.method || claim?.producer || card?.metrics?.producer || null,
@@ -69,10 +129,27 @@ export function serializeConclusion(card, role, { order = null, section = null }
     drafting: card?.drafting || inspection?.drafting || null,
     richness: card?.informativeValue ?? card?.score ?? card?.weights ?? null,
     memory: card?.memory || null,
+    fieldAvailability: {
+      assertionScope: availabilityOf(claim?.assertionScope || metrics?.assertionScope, {
+        computed: true,
+        consumed: true
+      }),
+      setMechanism: availabilityOf(metrics?.setMechanism, { computed: Boolean(metrics?.trajectoryOk) }),
+      resistance: availabilityOf(metrics?.fromValue ?? metrics?.rises, { computed: true }),
+      episodeSpanDays: availabilityOf(
+        collective?.episodeSpanDays ?? metrics?.episodeSpanDays,
+        { computed: true, consumed: true }
+      ),
+      planProvenance: availabilityOf(metrics?.planProvenance, { applicable: true })
+    },
+    publishedText: {
+      title: text(card?.title),
+      body: text(card?.body || card?.text)
+    },
     inspector: {
       claim,
       inspection,
-      metrics: card?.metrics || null,
+      metrics,
       exploration: card?.exploration || null,
       marginal: card?.marginal || null
     }

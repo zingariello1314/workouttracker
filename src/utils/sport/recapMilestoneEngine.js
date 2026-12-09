@@ -23,12 +23,27 @@ import {
   movementKey,
   volumeSharedWithRepSibling
 } from './recapExerciseIdentity';
+import { attachAssertionScope, resolveAssertionScope } from './movementIdentity';
 import { sameDayCompanions } from './recapFactReading';
 import { buildExerciseTrajectory, trajectoryToMetrics } from './exerciseTrajectoryAnalysis';
 import {
   resolveExerciseNameForRecap,
   userFacingExerciseLabel
 } from './recapStrengthPeriodStats';
+
+/** Clé de timeline pour un retour : famille connue, sinon même nom documenté (pas l’id seul). */
+function returnTimelineKey(e) {
+  const mk = movementKey(e?.name);
+  if (mk) return mk;
+  const n = String(e?.name || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/\s+/g, ' ');
+  if (n) return `name:${n}`;
+  return `id:${e?.id}`;
+}
 
 export const REP_CUMUL_THRESHOLDS = [100, 500, 1000, 5000, 10000, 25000, 50000, 100000];
 export const SESSION_THRESHOLDS = [10, 25, 50, 100, 250, 500];
@@ -131,6 +146,24 @@ function activityMinutes(act) {
   return Number.isFinite(sec) && sec > 0 ? sec / 60 : 0;
 }
 
+function garminActivityLists(garminData) {
+  const raw = garminData?.activities ?? garminData?.recentActivities ?? garminData?.runs ?? null;
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  if (typeof raw !== 'object') return [];
+  const lists = [];
+  // Catégories imbriquées (cardio / running / …) ou tableaux sous clés
+  for (const value of Object.values(raw)) {
+    if (Array.isArray(value)) lists.push(...value);
+    else if (value && typeof value === 'object') {
+      for (const nested of Object.values(value)) {
+        if (Array.isArray(nested)) lists.push(...nested);
+      }
+    }
+  }
+  return lists;
+}
+
 export function collectRunTimeline(snapshot, garminData) {
   const byDate = new Map();
   const bump = (date, km, minutes) => {
@@ -140,12 +173,19 @@ export function collectRunTimeline(snapshot, garminData) {
     row.minutes += minutes || 0;
     byDate.set(date, row);
   };
-  (garminData?.activities?.cardio || []).forEach((act) => {
+  const considerRun = (act) => {
     const blob = `${act?.type || ''} ${act?.activityType || ''} ${act?.name || ''}`.toLowerCase();
     if (/walk|marche|hike|strength|muscu/.test(blob) && !/run|course|trail/.test(blob)) return;
     if (!/run|course|trail|jogging/.test(blob) && !isRunningLikeName(act?.name)) return;
     bump(activityYmd(act), activityKm(act), activityMinutes(act));
-  });
+  };
+  // Prefer cardio bucket when present, else walk all nested/flat activity lists.
+  const cardio = garminData?.activities?.cardio;
+  if (Array.isArray(cardio) && cardio.length) {
+    cardio.forEach(considerRun);
+  } else {
+    garminActivityLists(garminData).forEach(considerRun);
+  }
   const endurance = snapshot?.enduranceData || {};
   const sessions = [
     ...(Array.isArray(endurance.sessions?.running) ? endurance.sessions.running : []),
@@ -511,7 +551,9 @@ export function detectRecapMilestones({
   sessions.forEach((s) => {
     (s.exercises || []).forEach((e) => {
       if ((e.reps || 0) < 6) return;
-      const key = movementKey(e.name) || `id:${e.id}`;
+      // Regrouper le geste documenté (nom / famille), pas seulement l’emplacement storageId :
+      // sinon une occurrence mercredi du même mouvement est ignorée et gonfle un faux « 21 jours ».
+      const key = returnTimelineKey(e);
       if (!byMovement.has(key)) byMovement.set(key, []);
       const list = byMovement.get(key);
       const sameDay = list.find((row) => row.date === s.date);
@@ -519,12 +561,14 @@ export function detectRecapMilestones({
         date: s.date,
         reps: e.reps,
         name: e.name || nameOf(e.id),
-        id: String(e.id)
+        id: String(e.id),
+        siblingIds: [String(e.id)]
       };
       if (!sameDay) {
         list.push(row);
         return;
       }
+      if (!sameDay.siblingIds.includes(String(e.id))) sameDay.siblingIds.push(String(e.id));
       if (e.reps > sameDay.reps) {
         sameDay.reps = e.reps;
         sameDay.name = row.name;
@@ -545,6 +589,11 @@ export function detectRecapMilestones({
     if (!hasResolvedName(last.name)) return;
     const day = sessions.find((s) => s.date === last.date);
     if (isHoldExerciseName(last.name) && volumeSharedWithRepSibling(day, last.id, last.reps)) return;
+    // Occurrences distinctes du même geste sur la timeline (ids ≠) — sans fusionner les stats.
+    const distinctIds = [
+      ...new Set(byDate.flatMap((row) => row.siblingIds || [row.id]).map(String))
+    ];
+    const multiOccurrence = distinctIds.length > 1;
     const prior = byDate.slice(0, -1).slice(-8);
     const avg = mean(prior.map((x) => x.reps));
     const vs = avg > 0 ? (last.reps / avg) * 100 : null;
@@ -559,7 +608,7 @@ export function detectRecapMilestones({
     const mateBit = mates.length
       ? ` Le même jour, ${mates
           .map((other) => `${fmtInt(other.reps)} répétitions de ${String(other.name).toLowerCase()}`)
-          .join(' et ')} portent sur le même muscle principal.`
+          .join(' et ')} partagent une zone musculaire primaire documentée (pas une identité musculaire stricte).`
       : '';
     const oneParam = /restent du même ordre|reste le même/.test(setBit || '')
       ? ` Un seul paramètre a bougé entre le nombre de séries et les répétitions par série.`
@@ -591,7 +640,10 @@ export function detectRecapMilestones({
         mechBit = ` Format observé autour du retour : environ ${b.setCount} × ${b.perSet} avant l'interruption, puis environ ${a.setCount} × ${a.perSet} à la reprise.`;
       }
     }
-    const legacyTitle = `Tu reprends ${last.name} après ${fmtInt(gap)} jours d'absence`;
+    const absenceLabel = multiOccurrence
+      ? `sans enregistrement comparable de ce mouvement`
+      : `d'absence`;
+    const legacyTitle = `Tu reprends ${last.name} après ${fmtInt(gap)} jours ${absenceLabel}`;
     // Accord : « Relevés / Pompes / Tractions… » → reviennent ; nom singulier → revient.
     const nm = String(last.name || '').trim();
     const nameLooksPlural =
@@ -603,23 +655,33 @@ export function detectRecapMilestones({
         ? `${last.name} ${returnVerb} après ${fmtInt(gap)} jours`
         : legacyTitle;
     const schemeBit = setBit ? ` ${setBit}` : mechBit;
+    const scopeInfo = resolveAssertionScope({
+      storageIds: distinctIds,
+      sameNormalizedName: multiOccurrence,
+      movementFamilyKey: returnTimelineKey(last).startsWith('name:') ? null : returnTimelineKey(last)
+    });
+    const multiBit = multiOccurrence
+      ? scopeInfo.assertionScope === 'movement_same_name_unconfirmed'
+        ? ` Plusieurs emplacements portent le même libellé ; l’intervalle agrège ces réalisations pour éviter une fausse absence, sans établir une équivalence sportive complète ni fusionner leurs historiques.`
+        : ` Plusieurs emplacements du programme portent ce libellé ; l’intervalle compte toutes les réalisations documentées du geste, sans fusionner leurs historiques.`
+      : '';
     const core = `${phraseTuViensDe({
       eventYmd: last.date,
       refYmd: DateHelper.getTodayLocal(),
-      perfectCore: `d'enregistrer ta première séance depuis ${fmtInt(gap)} jours sur ${last.name.toLowerCase()}.`,
-      simpleCore: `enregistré ta première séance depuis ${fmtInt(gap)} jours sur ${last.name.toLowerCase()}.`
+      perfectCore: `d'enregistrer une séance de ${last.name.toLowerCase()} après ${fmtInt(gap)} jours sans réalisation comparable.`,
+      simpleCore: `enregistré une séance de ${last.name.toLowerCase()} après ${fmtInt(gap)} jours sans réalisation comparable.`
     })}${
       ratio != null && ratio >= 2.5
-        ? ` L'écart dépasse ${fmt1(ratio)} fois ton intervalle habituel.`
+        ? ` L'écart dépasse ${fmt1(ratio)} fois ton intervalle habituel entre deux enregistrements de ce mouvement.`
         : ''
     }${
       vs != null
-        ? ` Avec ${fmtInt(last.reps)} ${amountWord}, tu reviens à ${fmtPct(vs)} de ton volume moyen avant l'interruption.`
+        ? ` Avec ${fmtInt(last.reps)} ${amountWord}, tu retrouves ${fmtPct(vs)} du volume moyen des séances précédentes de ce geste (référence sur ${prior.length} séance${prior.length > 1 ? 's' : ''}).`
         : ''
-    }${schemeBit}${oneParam}${mateBit}`;
+    }${schemeBit}${oneParam}${mateBit}${multiBit}`;
     const close = schemeBit
-      ? ` Ce format de reprise sert de référence pour juger la séance suivante sur le même mouvement.`
-      : ` Ce volume de reprise sert de référence pour juger les prochaines séances sur le même mouvement.`;
+      ? ` Ce format de reprise sert de référence pour juger la séance suivante sur le même mouvement — une seule séance égale au total antérieur ne confirme pas encore un maintien durable.`
+      : ` Ce volume de reprise sert de référence pour juger les prochaines séances — une seule égalité au total antérieur ne prouve pas que l’interruption n’a eu aucun effet.`;
     returns.push({
       gap,
       ratio: ratio || 0,
@@ -646,13 +708,18 @@ export function detectRecapMilestones({
       body: `${core}${close}`,
       evidence: `${fmtInt(gap)} j. · ${fmtInt(last.reps)} ${amountWord}`,
       importance: 0.93,
-      metrics: {
-        name: last.name,
-        exerciseName: last.name,
-        exerciseId: String(last.id),
-        draftTitle: legacyTitle,
-        ...trajMetrics
-      }
+      metrics: attachAssertionScope(
+        {
+          name: last.name,
+          exerciseName: last.name,
+          exerciseId: String(last.id),
+          draftTitle: legacyTitle,
+          siblingStorageIds: distinctIds,
+          lastComparableDate: prev.date,
+          ...trajMetrics
+        },
+        scopeInfo
+      )
     });
   });
   returns.sort((a, b) => b.gap * 10 + b.ratio - (a.gap * 10 + a.ratio));
@@ -772,6 +839,18 @@ export function detectRecapMilestones({
           type: 'CUMUL_REPS',
           date: s.date,
           threshold: th,
+          unit: 'reps',
+          metrics: {
+            threshold: th,
+            thresholdUnit: 'reps',
+            value: cumul,
+            totalReps: cumul,
+            cumulReps: cumul,
+            sessionCount: sessCount,
+            unit: 'reps',
+            operator: 'threshold_crossed',
+            metricId: 'cumul_reps'
+          },
           title: phraseTuViensDe({
             eventYmd: s.date,
             refYmd: DateHelper.getTodayLocal(),
@@ -800,6 +879,17 @@ export function detectRecapMilestones({
           type: 'CUMUL_SESSIONS',
           date: s.date,
           threshold: th,
+          unit: 'sessions',
+          metrics: {
+            threshold: th,
+            thresholdUnit: 'sessions',
+            value: th,
+            sessionCount: th,
+            totalReps: cumul,
+            unit: 'sessions',
+            operator: 'threshold_crossed',
+            metricId: 'cumul_sessions'
+          },
           title: `${fmtInt(th)}e séance enregistrée`,
           body: `Le ${formatDayFr(s.date, true)}, la ${fmtInt(th)}e séance enregistrée est franchie. Le jalon n'est pas un compteur isolé : ${fmtInt(cumul)} répétitions ont été accumulées pour y parvenir, soit environ ${fmtInt(cumul / th)} répétitions par séance. La date est celle du franchissement, dans la fenêtre affichée.`,
           evidence: `${fmtInt(th)} séances · ${fmtInt(cumul)} reps`,
@@ -824,6 +914,18 @@ export function detectRecapMilestones({
           family: 'ms_threshold',
           type: 'CUMUL_KM',
           date: r.date,
+          threshold: th,
+          unit: 'km',
+          metrics: {
+            threshold: th,
+            thresholdUnit: 'km',
+            value: Math.round(runCumul * 10) / 10,
+            cumulKm: Math.round(runCumul * 10) / 10,
+            km: Math.round(runCumul * 10) / 10,
+            unit: 'km',
+            operator: 'threshold_crossed',
+            metricId: 'cumul_run_km'
+          },
           title: `${fmtInt(th)} km cumulés en course`,
           body: `${phraseTuViensDe({
             eventYmd: r.date,
@@ -857,6 +959,18 @@ export function detectRecapMilestones({
           family: 'ms_threshold',
           type: 'CUMUL_HOURS',
           date: s.date,
+          threshold: th,
+          unit: 'hours',
+          metrics: {
+            threshold: th,
+            thresholdUnit: 'hours',
+            value: Math.round(hours * 10) / 10,
+            cumulHours: Math.round(hours * 10) / 10,
+            sessionCount: hourSess,
+            unit: 'hours',
+            operator: 'threshold_crossed',
+            metricId: 'cumul_training_hours'
+          },
           title: `${fmtInt(th)} heures d'entraînement cumulées`,
           body: `${phraseTuViensDe({
             eventYmd: s.date,
@@ -937,6 +1051,14 @@ export function detectRecapMilestones({
         exerciseName: last.name,
         exerciseId: String(id),
         date: last.date,
+        value: last.reps,
+        referenceValue: priorMax,
+        repsNow: last.reps,
+        repsThen: priorMax,
+        peakReps: last.reps,
+        unit: 'reps',
+        operator: 'increase',
+        metricId: 'best_set_reps',
         punctualClaim: true,
         conclusionKey: `pr_reps:${id}:${last.reps}`
       }
@@ -1788,7 +1910,7 @@ function pushEventCombos(out, { sessions, window, voiceKey, weights }) {
       combo = {
         date,
         title: 'Reprise et niveau habituel le même jour',
-        body: `Le retour n'est pas seulement calendaire : tu retrouves immédiatement ${vsHabit[1]} % de ton volume habituel. L'interruption n'a pas effacé le niveau, elle l'a seulement interrompu.`,
+        body: `Le retour n'est pas seulement calendaire : sur cette séance, tu retrouves immédiatement ${vsHabit[1]} % du volume moyen antérieur. Cela montre un total comparable au retour, pas encore une confirmation durable du niveau sportif ni l’absence d’effet de l’interruption — les séances suivantes le diront.`,
         evidence: `retour × ${vsHabit[1]} %`,
         importance: 0.91
       };

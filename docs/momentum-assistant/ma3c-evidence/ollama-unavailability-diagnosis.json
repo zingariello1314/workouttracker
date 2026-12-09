@@ -1,0 +1,37 @@
+{
+  "kind": "ma3c-ollama-unavailability-diagnosis",
+  "generatedAt": "2026-12-09T05:31:00.000Z",
+  "initialProbe": {
+    "available": false,
+    "error": "GenerationTimeout",
+    "port11434": "not_listening"
+  },
+  "rootCause": "daemon_stopped_stale_pid",
+  "details": {
+    "portableBinary": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+    "binaryExists": true,
+    "clientVersion": "0.40.19",
+    "modelsDir": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+    "modelPresent": "qwen3.5:4b",
+    "modelSizeBytes": 3324173934,
+    "staleMetaPid": 19608,
+    "staleMetaStartedAt": "2026-11-29T20:00:56.604959+00:00",
+    "processOllamaRunningBeforeFix": false,
+    "foreignInstance": false,
+    "envUserOLLAMA_HOST": null,
+    "envUserOLLAMA_MODELS": null
+  },
+  "correction": {
+    "action": "start via assistant/scripts/ollama_portable.py start",
+    "then": "wired into /api/v1/assistant-host/start (Ollama before assistant)",
+    "newPid": 29128,
+    "ownedByMomentumAssistant": true,
+    "providerAvailableAfter": true
+  },
+  "notDone": [
+    "no reinstall",
+    "no model download",
+    "no foreign process kill",
+    "no firewall/driver change"
+  ]
+}

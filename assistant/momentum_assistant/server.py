@@ -134,6 +134,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
         client = security.classify_client(headers)
         self._auth_principal = "none"
         self._session_owner_key = None
+        self._durable_owner_id = None
 
         if self.client_address[0] not in {"127.0.0.1", "::1"}:
             self._error(403, "forbidden_peer", "pair non local", request_id=request_id)
@@ -177,9 +178,12 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return False, request_id, origin_raw, "none"
 
         self._auth_principal = principal
+        self._durable_owner_id = None
         if principal == "session":
             presented = security.extract_bearer(headers.get("Authorization"))
             self._session_owner_key = security.session_owner_key(presented or "")
+            if self.ctx.pairing is not None and presented:
+                self._durable_owner_id = self.ctx.pairing.durable_owner_id(presented)
         return True, request_id, origin_raw, principal
 
     def _require_master(self, request_id: str, origin: str | None) -> bool:
@@ -333,6 +337,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     conv_id,
                     principal=getattr(self, "_auth_principal", "none"),
                     owner_key=getattr(self, "_session_owner_key", None),
+                    owner_id=getattr(self, "_durable_owner_id", None),
                 ):
                     self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
                     return
@@ -346,6 +351,81 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     request_id=request_id,
                     conversation_id=conv_id,
                     result=conv.public(),
+                )
+                self._send_json(200, body, origin=origin)
+                return
+            if path == "/v1/works":
+                owner_id = getattr(self, "_durable_owner_id", None)
+                if not owner_id or self.ctx.engine is None or getattr(self.ctx.engine, "works", None) is None:
+                    self._error(503, "works_unavailable", "persistance travaux indisponible", request_id=request_id, origin=origin)
+                    return
+                items = self.ctx.engine.works.list_works(owner_id=owner_id, limit=50)
+                body = protocol.envelope(
+                    "works.list",
+                    ok=True,
+                    request_id=request_id,
+                    result={
+                        "items": [
+                            {
+                                "id": w["id"],
+                                "title": w["title"],
+                                "updatedAt": w["updated_at"],
+                                "createdAt": w["created_at"],
+                                "pinned": bool(w["pinned"]),
+                                "archived": bool(w["archived"]),
+                                "state": w["state"],
+                                "primaryConversationId": w["primary_conversation_id"],
+                            }
+                            for w in items
+                        ],
+                        "storage": self.ctx.engine.works.schema_info(),
+                    },
+                )
+                self._send_json(200, body, origin=origin)
+                return
+            if path.startswith("/v1/works/") and "/export" in path:
+                parts = [p for p in path.split("/") if p]
+                # v1 works <id> export
+                if len(parts) == 4 and parts[0] == "v1" and parts[1] == "works" and parts[3] == "export":
+                    work_id = parts[2]
+                    owner_id = getattr(self, "_durable_owner_id", None)
+                    if not owner_id or self.ctx.engine is None or getattr(self.ctx.engine, "works", None) is None:
+                        self._error(503, "works_unavailable", "persistance travaux indisponible", request_id=request_id, origin=origin)
+                        return
+                    exported = self.ctx.engine.works.export_work(work_id, owner_id=owner_id)
+                    if not exported:
+                        self._error(404, "not_found", "travail inconnu", request_id=request_id, origin=origin)
+                        return
+                    body = protocol.envelope(
+                        "works.export",
+                        ok=True,
+                        request_id=request_id,
+                        result=exported,
+                    )
+                    self._send_json(200, body, origin=origin)
+                    return
+            if path.startswith("/v1/works/") and path.count("/") == 3:
+                work_id = path.rsplit("/", 1)[-1]
+                owner_id = getattr(self, "_durable_owner_id", None)
+                if not owner_id or self.ctx.engine is None or getattr(self.ctx.engine, "works", None) is None:
+                    self._error(503, "works_unavailable", "persistance travaux indisponible", request_id=request_id, origin=origin)
+                    return
+                work = self.ctx.engine.works.get_work(work_id, owner_id=owner_id)
+                if not work:
+                    self._error(404, "not_found", "travail inconnu", request_id=request_id, origin=origin)
+                    return
+                body = protocol.envelope(
+                    "works.info",
+                    ok=True,
+                    request_id=request_id,
+                    result={
+                        "id": work["id"],
+                        "title": work["title"],
+                        "updatedAt": work["updated_at"],
+                        "pinned": bool(work["pinned"]),
+                        "archived": bool(work["archived"]),
+                        "primaryConversationId": work["primary_conversation_id"],
+                    },
                 )
                 self._send_json(200, body, origin=origin)
                 return
@@ -411,7 +491,16 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 if self.ctx.pairing is None:
                     self._error(503, "busy", "appairage indisponible", request_id=request_id, origin=origin)
                     return
-                challenge = self.ctx.pairing.create_challenge()
+                durable_owner_id = None
+                try:
+                    ch_body = json.loads(body.decode("utf-8") or "{}")
+                    if isinstance(ch_body, dict):
+                        raw_owner = ch_body.get("durableOwnerId") or ch_body.get("durable_owner_id")
+                        if isinstance(raw_owner, str) and raw_owner.strip():
+                            durable_owner_id = raw_owner.strip()
+                except json.JSONDecodeError:
+                    durable_owner_id = None
+                challenge = self.ctx.pairing.create_challenge(durable_owner_id=durable_owner_id)
                 if self.ctx.events:
                     self.ctx.events.emit("pair.challenge", source="service", status="ok")
                 payload = protocol.envelope(
@@ -487,12 +576,13 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 self._error(404, "not_found", "route inconnue", request_id=request_id, origin=origin)
                 return
             if path == "/v1/conversations":
-                owner = (
+                owner_key = (
                     "master"
                     if getattr(self, "_auth_principal", None) == "master"
                     else getattr(self, "_session_owner_key", None)
                 )
-                conv = self.ctx.engine.create_conversation(owner_key=owner)
+                owner_id = getattr(self, "_durable_owner_id", None)
+                conv = self.ctx.engine.create_conversation(owner_key=owner_key, owner_id=owner_id)
                 payload = protocol.envelope(
                     "conversation.created",
                     ok=True,
@@ -502,12 +592,69 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 )
                 self._send_json(201, payload, origin=origin)
                 return
+            if path == "/v1/works/search":
+                owner_id = getattr(self, "_durable_owner_id", None)
+                if not owner_id or getattr(self.ctx.engine, "works", None) is None:
+                    self._error(503, "works_unavailable", "persistance travaux indisponible", request_id=request_id, origin=origin)
+                    return
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    data = {}
+                query = data.get("q") if isinstance(data, dict) else ""
+                hits = self.ctx.engine.works.search_works(owner_id=owner_id, query=str(query or ""))
+                payload = protocol.envelope(
+                    "works.search",
+                    ok=True,
+                    request_id=request_id,
+                    result={"items": hits},
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path.startswith("/v1/works/") and path.count("/") == 3:
+                work_id = path.split("/")[3]
+                owner_id = getattr(self, "_durable_owner_id", None)
+                if not owner_id or getattr(self.ctx.engine, "works", None) is None:
+                    self._error(503, "works_unavailable", "persistance travaux indisponible", request_id=request_id, origin=origin)
+                    return
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    data = {}
+                if not isinstance(data, dict):
+                    data = {}
+                action = data.get("action")
+                if action == "delete":
+                    ok = self.ctx.engine.works.delete_work(work_id, owner_id=owner_id)
+                    self._send_json(
+                        200,
+                        protocol.envelope("works.deleted", ok=ok, request_id=request_id, result={"deleted": ok}),
+                        origin=origin,
+                    )
+                    return
+                updated = self.ctx.engine.works.update_work(
+                    work_id,
+                    owner_id=owner_id,
+                    title=data.get("title"),
+                    pinned=data.get("pinned"),
+                    archived=data.get("archived"),
+                )
+                if not updated:
+                    self._error(404, "not_found", "travail inconnu", request_id=request_id, origin=origin)
+                    return
+                self._send_json(
+                    200,
+                    protocol.envelope("works.updated", ok=True, request_id=request_id, result=updated),
+                    origin=origin,
+                )
+                return
             if path.endswith("/reset") and path.startswith("/v1/conversations/"):
                 conv_id = path.split("/")[3]
                 if not self.ctx.engine.can_access(
                     conv_id,
                     principal=getattr(self, "_auth_principal", "none"),
                     owner_key=getattr(self, "_session_owner_key", None),
+                    owner_id=getattr(self, "_durable_owner_id", None),
                 ):
                     self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
                     return
@@ -530,6 +677,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     conv_id,
                     principal=getattr(self, "_auth_principal", "none"),
                     owner_key=getattr(self, "_session_owner_key", None),
+                    owner_id=getattr(self, "_durable_owner_id", None),
                 ):
                     self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
                     return
@@ -554,6 +702,7 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     conv_id,
                     principal=getattr(self, "_auth_principal", "none"),
                     owner_key=getattr(self, "_session_owner_key", None),
+                    owner_id=getattr(self, "_durable_owner_id", None),
                 ):
                     self._error(404, "not_found", "conversation inconnue", request_id=request_id, origin=origin)
                     return
@@ -600,10 +749,23 @@ class AssistantHandler(BaseHTTPRequestHandler):
         self.send_header("X-Accel-Buffering", "no")
         _cors(self, origin, self.ctx.config.browser_origins)
         self.end_headers()
+        stream = self.ctx.engine.stream_chat(
+            conversation_id,
+            text,
+            request_id=request_id,
+            presentation_style=(
+                data.get("presentationStyle")
+                if isinstance(data, dict) and isinstance(data.get("presentationStyle"), str)
+                else None
+            ),
+            personality_revision=(
+                data.get("personalityRevision")
+                if isinstance(data, dict) and isinstance(data.get("personalityRevision"), str)
+                else None
+            ),
+        )
         try:
-            for event in self.ctx.engine.stream_chat(
-                conversation_id, text, request_id=request_id
-            ):
+            for event in stream:
                 etype = event.get("type") or "message"
                 line = (
                     f"event: {etype}\n"
@@ -630,6 +792,12 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     f"event: error\ndata: {json.dumps(err, ensure_ascii=False)}\n\n".encode("utf-8")
                 )
                 self.wfile.flush()
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            # Garantit la libération de _gen_lock même si le client a coupé le flux.
+            try:
+                stream.close()
             except Exception:  # noqa: BLE001
                 pass
 

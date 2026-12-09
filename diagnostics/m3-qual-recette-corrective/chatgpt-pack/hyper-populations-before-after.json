@@ -1,0 +1,153 @@
+{
+  "schema": "momentum.m3HyperPopulationsRecette.v1",
+  "beforeWrongProse": "2 séances récentes descendent vers ≈32 en moyenne d’arc (dernière : 24). Tu fais moins de séries (environ 4 → 3).",
+  "after": {
+    "emergence": {
+      "story": "repeated_recent_exceptions",
+      "populations": {
+        "habitual": 48,
+        "exceptionMean": 24,
+        "exceptionValues": [
+          24,
+          24
+        ],
+        "lateArcMean": 32,
+        "lateArcHalfCount": 3,
+        "lastPerformance": 24
+      },
+      "setMechanism": {
+        "kind": "fewer_sets_same_reps",
+        "authority": "documented_reconstructed",
+        "before": {
+          "setCount": 4,
+          "perSet": 12,
+          "volume": 48,
+          "n": 3,
+          "sample": [
+            {
+              "date": "2026-11-02",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            },
+            {
+              "date": "2026-11-09",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            },
+            {
+              "date": "2026-11-16",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            }
+          ]
+        },
+        "after": {
+          "setCount": 3,
+          "perSet": 12,
+          "volume": 36,
+          "n": 2,
+          "sample": [
+            {
+              "date": "2026-11-30",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            },
+            {
+              "date": "2026-12-07",
+              "scheme": "2×12",
+              "total": 24,
+              "authority": "documented_reconstructed"
+            }
+          ]
+        }
+      },
+      "main": "le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 réalisations récentes s’établissent à ≈24 (dernière : 24). La moyenne des 3 dernières séances de l’arc (≈32) mélange encore ces exceptions avec des séances habituelles, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.",
+      "mechanism": null,
+      "narratedBody": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 réalisations récentes s’établissent à ≈24 (dernière : 24). La moyenne des 3 dernières séances de l’arc (≈32) mélange encore ces exceptions avec des séances habituelles, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.",
+      "checks": {
+        "citesException24": true,
+        "doesNotClaimDescendTo32": true,
+        "mayCiteLateMean32AsMixed": true,
+        "noFewerSetsAssertive": true
+      }
+    },
+    "progress": {
+      "story": "repeated_recent_exceptions",
+      "populations": {
+        "habitual": 48,
+        "exceptionMean": 24,
+        "exceptionValues": [
+          24,
+          24
+        ],
+        "lateArcMean": 32,
+        "lateArcHalfCount": 3,
+        "lastPerformance": 24
+      },
+      "setMechanism": {
+        "kind": "fewer_sets_same_reps",
+        "authority": "documented_reconstructed",
+        "before": {
+          "setCount": 4,
+          "perSet": 12,
+          "volume": 48,
+          "n": 3,
+          "sample": [
+            {
+              "date": "2026-11-02",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            },
+            {
+              "date": "2026-11-09",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            },
+            {
+              "date": "2026-11-16",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            }
+          ]
+        },
+        "after": {
+          "setCount": 3,
+          "perSet": 12,
+          "volume": 36,
+          "n": 2,
+          "sample": [
+            {
+              "date": "2026-11-30",
+              "scheme": "4×12",
+              "total": 48,
+              "authority": "documented_reconstructed"
+            },
+            {
+              "date": "2026-12-07",
+              "scheme": "2×12",
+              "total": 24,
+              "authority": "documented_reconstructed"
+            }
+          ]
+        }
+      },
+      "main": "le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 réalisations récentes s’établissent à ≈24 (dernière : 24). La moyenne des 3 dernières séances de l’arc (≈32) mélange encore ces exceptions avec des séances habituelles, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.",
+      "mechanism": "La structure exacte de certaines séances (nombre de séries) reste incertaine sur des journaux reconstruits — seuls les totaux de répétitions sont certains.",
+      "narratedBody": "Le niveau habituel de Hyperextension reste autour de ≈48 répétitions par séance. 2 réalisations récentes s’établissent à ≈24 (dernière : 24). La moyenne des 3 dernières séances de l’arc (≈32) mélange encore ces exceptions avec des séances habituelles, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.",
+      "checks": {
+        "citesException24": true,
+        "doesNotClaimDescendTo32": true,
+        "mayCiteLateMean32AsMixed": true,
+        "noFewerSetsAssertive": true
+      }
+    }
+  },
+  "verdict": "PASS"
+}

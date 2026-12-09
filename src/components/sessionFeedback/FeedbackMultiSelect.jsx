@@ -1,18 +1,35 @@
 import React from 'react';
 import { ANSWER_STATES, getQuestion } from '../../utils/sessionFeedbackCatalog';
 
-export default function FeedbackMultiSelect({ questionId, cell, onChange, onClear, className = '' }) {
+export default function FeedbackMultiSelect({
+  questionId,
+  cell,
+  onChange,
+  onClear,
+  optionsOverride = null,
+  className = ''
+}) {
   const question = getQuestion(questionId);
   if (!question || question.type !== 'multi_enum') return null;
 
-  const options = question.value?.options || [];
+  const baseOptions = Array.isArray(optionsOverride)
+    ? optionsOverride
+    : question.value?.options || [];
+  const exclusive = Array.isArray(question.exclusiveValues) ? question.exclusiveValues : [];
+
   const selected =
     cell?.state === ANSWER_STATES.ANSWERED && Array.isArray(cell.value) ? cell.value : [];
 
   const toggle = (value) => {
-    const next = selected.includes(value)
-      ? selected.filter((v) => v !== value)
-      : [...selected, value];
+    let next;
+    if (exclusive.includes(value)) {
+      next = selected.includes(value) ? [] : [value];
+    } else {
+      const withoutExclusive = selected.filter((v) => !exclusive.includes(v));
+      next = withoutExclusive.includes(value)
+        ? withoutExclusive.filter((v) => v !== value)
+        : [...withoutExclusive, value];
+    }
     if (!next.length) {
       onChange({ state: ANSWER_STATES.NOT_ANSWERED, value: null });
       return;
@@ -35,11 +52,11 @@ export default function FeedbackMultiSelect({ questionId, cell, onChange, onClea
         )}
       </div>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={question.promptFr}>
-        {options.map((opt) => {
+        {baseOptions.map((opt) => {
           const active = selected.includes(opt.value);
           return (
             <button
-              key={opt.value}
+              key={String(opt.value)}
               type="button"
               aria-pressed={active}
               onClick={() => toggle(opt.value)}

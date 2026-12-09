@@ -99,6 +99,7 @@ import {
 } from '../../utils/sessionFeedbackSportContext';
 import {
   buildSetLogFromPrescription,
+  reconcileRepsTotalEdit,
   syncExerciseSetLogWeightsFromLegacy
 } from '../../utils/exerciseSetLogUtils';
 import {
@@ -406,6 +407,7 @@ function TodaySessionCommitBar({
           </button>
           <button
             type="button"
+            data-testid={`today-session-save-${kind}`}
             onClick={handleSaveClick}
             disabled={saving}
             className="gradient-button-premium gradient-button-premium-md rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -1010,7 +1012,29 @@ const TodayTab = () => {
   const updateLocalReps = (storageKey, reps) => {
     const interactionId = beginTodayInteraction('reps', 'Modification de répétitions');
     const repsSpan = spanTodayDiag('state', 'Écriture répétition');
-    patchDraftField('reps', storageKey, reps);
+    // Contrat L1E : le total validé ne doit pas laisser un autofill prescription/habit contradictoire.
+    patchSessionExerciseDraft((draft) => {
+      const exerciseStub = {
+        id: String(storageKey).split('_').slice(1).join('_').replace(/_semaine[AB]$/, ''),
+        series: null,
+        name: draft.exerciseDisplayNames?.[String(storageKey).split('_')[1]] || null
+      };
+      // Chercher la série prescrite dans le workout du jour si dispo
+      try {
+        const dayWorkout = typeof getTodayWorkout === 'function' ? getTodayWorkout() : null;
+        const exId = exerciseStub.id;
+        const found = (dayWorkout?.exercices || []).find(
+          (ex) => String(ex.id) === String(exId) || String(ex.originalId) === String(exId)
+        );
+        if (found?.series) exerciseStub.series = found.series;
+        if (found?.name) exerciseStub.name = found.name;
+      } catch {
+        /* ignore */
+      }
+      const next = reconcileRepsTotalEdit(draft, storageKey, exerciseStub, reps);
+      Object.assign(draft, next);
+      return true;
+    });
     repsSpan.end();
     endTodayInteraction(interactionId);
   };

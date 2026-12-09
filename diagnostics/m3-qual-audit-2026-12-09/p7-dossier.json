@@ -1,0 +1,3237 @@
+{
+  "schema": "momentum.p7EightPeriodDossier.v1",
+  "version": 2,
+  "capturedAt": "2026-12-09T18:41:59.899Z",
+  "analysisRunId": "run-mxgh3n44-dgz2dw",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 0,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "52cff6af",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "edition": {
+    "key": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+    "editorial": "p8-open-v3",
+    "p7": "human-language-closure-v5.2"
+  },
+  "sportingRulesRevision": "human-language-closure-v5.2",
+  "programRevision": null,
+  "memory": {
+    "present": true,
+    "status": "not_applicable",
+    "episode": null,
+    "episodeAbsenceReason": "no_admissible_behavioral_episode",
+    "exportDidNotMutate": true,
+    "note": "Aucun épisode comportemental admissible — episode=null est légitime (pas une perte d’export).",
+    "coherenceStatus": "saved_to_store"
+  },
+  "computationMode": "export",
+  "publicationMode": "derived_from_eight_period_packs",
+  "periodOrder": [
+    "today",
+    "7d",
+    "30d",
+    "3m",
+    "6m",
+    "1y",
+    "2y",
+    "all"
+  ],
+  "periods": {
+    "today": {
+      "period": "today",
+      "provenance": "computed_not_rendered",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": "Calcul non rendu — ne pas traiter comme validation DOM.",
+      "window": {
+        "start": "2026-12-09",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 0,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 1,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 0,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": "plan_historique_absent"
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 0,
+        "confirmedAbsences": 0,
+        "unknownDays": 0,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": "plan_historique_absent",
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "sampleSize": 69,
+        "weeksObserved": 18,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": {
+          "label": "cyclic",
+          "olderMean": 3.4,
+          "recentMean": 4.2,
+          "delta": 0.8,
+          "amp": 1.3
+        },
+        "interruptions": {
+          "openQuiet": false,
+          "openConfirmed": false,
+          "closedQuietCount": 28,
+          "note": "Les étirements calmes entre enregistrements ≠ absences confirmées. Interprétation comportementale d’absence uniquement via qualification."
+        },
+        "resume": {
+          "fromQuietN": null,
+          "fromMissN": null
+        }
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": {
+        "abstained": true,
+        "abstainReason": "no_confirmed_miss_episode",
+        "pathTag": null,
+        "dimensions": null,
+        "normalities": null
+      },
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": true,
+        "abstainReason": "no_advice_candidates",
+        "published": [],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": {
+          "schema": "momentum.p7Actionability.v1",
+          "claimType": null,
+          "implication": null,
+          "advice": null,
+          "projection": null,
+          "abstained": true,
+          "abstainReason": "no_planned_session_proof",
+          "abstainClass": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.adaptive_regularity_tolerance",
+              "version": "1.0.0",
+              "domain": "training_adherence",
+              "permitted": [
+                "isolated_gap_within_personal_tolerance",
+                "repeated_gap_vs_stable_routine",
+                "gap_consistent_with_personal_variability",
+                "insufficient_data_abstain"
+              ],
+              "prohibited": [
+                "laziness",
+                "lack_of_discipline",
+                "missed_session_without_plan_proof",
+                "universal_three_missed_alert"
+              ],
+              "limitations": [
+                "Absence d’enregistrement ≠ séance manquée sans plan fiable.",
+                "Fenêtre ouverte : lecture provisoire."
+              ]
+            }
+          ],
+          "followUpIndicators": [],
+          "limits": [
+            "Sans preuve qu’une séance était prévue, on ne qualifie pas l’absence d’enregistrement de séance manquée.",
+            "Absence d’enregistrement ≠ séance manquée sans plan fiable.",
+            "Fenêtre ouverte : lecture provisoire."
+          ],
+          "layer": "p7",
+          "case": "E"
+        },
+        "recovery": null,
+        "scenario": null,
+        "behavioral": null
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 0,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "empty_p7_outputs"
+      }
+    },
+    "7d": {
+      "period": "7d",
+      "provenance": "published_rendered",
+      "visualValidation": true,
+      "domVerified": true,
+      "note": null,
+      "window": {
+        "start": "2026-12-03",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 0,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 2,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 7,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 4,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 4,
+        "confirmedAbsences": 0,
+        "unknownDays": 2,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "plan_not_reconstructible": 2,
+          "off_program_session": 4,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "sampleSize": 69,
+        "weeksObserved": 18,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": {
+          "label": "cyclic",
+          "olderMean": 3.4,
+          "recentMean": 4.2,
+          "delta": 0.8,
+          "amp": 1.3
+        },
+        "interruptions": {
+          "openQuiet": false,
+          "openConfirmed": false,
+          "closedQuietCount": 28,
+          "note": "Les étirements calmes entre enregistrements ≠ absences confirmées. Interprétation comportementale d’absence uniquement via qualification."
+        },
+        "resume": {
+          "fromQuietN": null,
+          "fromMissN": null
+        }
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": {
+        "abstained": true,
+        "abstainReason": "insufficient_miss_proof",
+        "pathTag": null,
+        "dimensions": null,
+        "normalities": null
+      },
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "p7|disc_p7_practice_projection|proj.practice_continuity",
+          "kind": "disc_p7_practice_projection",
+          "title": "Scénario : continuité de pratique si le rythme tient",
+          "conclusionKey": "conditional_session_count_if_rate_holds",
+          "claimType": "conditional_projection",
+          "observation": "Si tu maintiens environ 3,8 séances enregistrées par semaine pendant 21 jours, le scénario arithmétique donne ≈11,4 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables. Hypothèses : maintien d’environ 3,8 séances/semaine ; couverture d’enregistrement comparable. Scénario déterministe sous hypothèse de ma…",
+          "implication": {
+            "code": "conditional_session_count_if_rate_holds",
+            "text": "Si tu maintiens environ 3,8 séances enregistrées par semaine pendant 21 jours, le scénario arithmétique donne ≈11,4 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": null
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": {
+            "horizonDays": 21,
+            "expectedValue": 11.4,
+            "uncertaintyStatus": "deterministic_scenario",
+            "assumptions": [
+              {
+                "metric": "sessions_per_week",
+                "operation": "hold",
+                "value": 3.8
+              },
+              {
+                "metric": "recording_coverage",
+                "operation": "hold",
+                "value": 1
+              }
+            ],
+            "scenarios": []
+          },
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.practice_continuity_projection",
+              "version": "1.0.0",
+              "domain": "training_adherence"
+            }
+          ],
+          "limits": [
+            "Scénario déterministe sous hypothèse de maintien du rythme.",
+            "Pas de fourchette statistique artificielle.",
+            "Ce n’est pas une prévision de performance, de muscle ou de force.",
+            "Si le programme ou la modalité change, le scénario ne s’applique plus."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "published_rendered",
+            "outcome": "dom_rendered",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": true
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "conditional_session_count_if_rate_holds",
+            "phenomenonKey": "conditional_session_count_if_rate_holds|p7|disc_p7_practice_projection|proj.practice_continuity",
+            "periods": [
+              "7d",
+              "30d"
+            ],
+            "role": "primary_or_first_seen",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "p7|disc_p7_recovery_context|x",
+          "kind": "disc_p7_recovery_context",
+          "title": "Exposition musculaire : rythme en évolution",
+          "conclusionKey": "recovery_frequency_changing",
+          "claimType": "sporting_implication",
+          "observation": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.1 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique. Intervalle calendaire ≠ récupération physiologique. Groupes distincts sur jours consécutifs ≠ même sollicitation.",
+          "implication": {
+            "code": "recovery_frequency_changing",
+            "text": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.1 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": null
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.recovery_context_exposure",
+              "version": "1.0.0",
+              "domain": "recovery"
+            }
+          ],
+          "limits": [
+            "Intervalle calendaire ≠ récupération physiologique.",
+            "Groupes distincts sur jours consécutifs ≠ même sollicitation.",
+            "Identités storageId non fusionnées.",
+            "Intervalle calendaire ≠ récupération physiologique mesurée.",
+            "Pas de conclusion « muscle récupéré » ou « non récupéré » à partir du seul délai.",
+            "Homonymes : chaque storageId reste distinct dans les lignes sources."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": "frequency_changing",
+          "recoveryFocus": {
+            "kind": "frequency_changing",
+            "label": "Biceps",
+            "text": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.1 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique."
+          },
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "published_rendered",
+            "outcome": "dom_rendered",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "recovery_frequency_changing",
+            "phenomenonKey": "recovery_frequency_changing|p7|disc_p7_recovery_context|x",
+            "periods": [
+              "7d",
+              "30d"
+            ],
+            "role": "primary_or_first_seen",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2026-12-03",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": true,
+        "abstainReason": "no_advice_candidates",
+        "published": [],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": {
+          "schema": "momentum.p7Actionability.v1",
+          "claimType": null,
+          "implication": null,
+          "advice": null,
+          "projection": null,
+          "abstained": true,
+          "abstainReason": "no_planned_session_proof",
+          "abstainClass": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.adaptive_regularity_tolerance",
+              "version": "1.0.0",
+              "domain": "training_adherence",
+              "permitted": [
+                "isolated_gap_within_personal_tolerance",
+                "repeated_gap_vs_stable_routine",
+                "gap_consistent_with_personal_variability",
+                "insufficient_data_abstain"
+              ],
+              "prohibited": [
+                "laziness",
+                "lack_of_discipline",
+                "missed_session_without_plan_proof",
+                "universal_three_missed_alert"
+              ],
+              "limitations": [
+                "Absence d’enregistrement ≠ séance manquée sans plan fiable.",
+                "Fenêtre ouverte : lecture provisoire."
+              ]
+            }
+          ],
+          "followUpIndicators": [],
+          "limits": [
+            "Sans preuve qu’une séance était prévue, on ne qualifie pas l’absence d’enregistrement de séance manquée.",
+            "Absence d’enregistrement ≠ séance manquée sans plan fiable.",
+            "Fenêtre ouverte : lecture provisoire."
+          ],
+          "layer": "p7",
+          "case": "E"
+        },
+        "recovery": null,
+        "scenario": {
+          "abstained": true,
+          "abstainReason": "scenario_not_informative_for_observed_rate",
+          "claimType": "conditional_projection",
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.program_family_frequency_scenario",
+              "version": "1.0.0",
+              "domain": "hypertrophy",
+              "permitted": [
+                "organizational_1_vs_2_weekly_occasions",
+                "more_occasions_not_guaranteed_adaptation"
+              ],
+              "prohibited": [
+                "hypertrophy_guaranteed",
+                "strength_guaranteed",
+                "rewrite_user_program",
+                "prescribe_recovery_capacity"
+              ],
+              "limitations": [
+                "Scénario arithmétique sous hypothèses explicites.",
+                "Programme non reconstructible ⇒ comparaison sur pratique observée seulement."
+              ]
+            }
+          ],
+          "observed": {
+            "group": "chest",
+            "rate": 4.166666666666667
+          },
+          "limits": [
+            "Scénario arithmétique sous hypothèses explicites.",
+            "Programme non reconstructible ⇒ comparaison sur pratique observée seulement.",
+            "Rythme observé ≈4,2/sem. hors zone de comparaison 1× vs 2×."
+          ]
+        },
+        "behavioral": {
+          "schema": "momentum.p7Actionability.v1",
+          "claimType": "sporting_implication",
+          "abstained": true,
+          "abstainReason": "insufficient_miss_proof",
+          "implication": null,
+          "advice": null,
+          "dimensions": null,
+          "normalities": null,
+          "confrontation": {
+            "factsEstablished": [],
+            "individualReferences": [],
+            "indirectSignals": [],
+            "reinforcing": [],
+            "attenuating": [],
+            "contradictory": [],
+            "openHypotheses": [],
+            "unknowns": [
+              "Absence d’enregistrement sans plan fiable : réalisation inconnue.",
+              "Pas d’interprétation comportementale d’une séance manquée."
+            ],
+            "observedConsequences": [],
+            "conditionalConsequences": [],
+            "defendableOrientation": "Conserver le dernier niveau d’adhérence confirmé ; conclusions récentes provisoires.",
+            "note": "Confiance dans le constat ≠ confiance dans l’explication. Pas de causalité forcée par coïncidence."
+          },
+          "editorialIntents": [
+            "suspendre_jugement"
+          ],
+          "layer": "p7",
+          "visible": false,
+          "qualificationSummary": {
+            "counts": {
+              "plan_not_reconstructible": 2,
+              "off_program_session": 4,
+              "open_day": 1
+            },
+            "mayInterpretMissed": false,
+            "confirmedMisses": 0,
+            "hasJustified": false,
+            "hasPostponedRealized": false,
+            "hasUnknownCoverage": true
+          },
+          "limits": [
+            "Si la provenance ne démontre pas l’absence, P7 s’abstient.",
+            "Fenêtre encore ouverte."
+          ]
+        }
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 2,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    },
+    "30d": {
+      "period": "30d",
+      "provenance": "published_cache",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": null,
+      "window": {
+        "start": "2026-11-10",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 2,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 0,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 30,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 19,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 19,
+        "confirmedAbsences": 0,
+        "unknownDays": 10,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "off_program_session": 19,
+          "plan_not_reconstructible": 10,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "sampleSize": 68,
+        "weeksObserved": 18,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "recentRate": 4.8,
+          "historicalMean": 3.8
+        },
+        "trajectory": {
+          "label": "cyclic",
+          "olderMean": 3.4,
+          "recentMean": 4.2,
+          "delta": 0.8,
+          "amp": 1.3
+        },
+        "interruptions": {
+          "openQuiet": true,
+          "openConfirmed": false,
+          "closedQuietCount": 28,
+          "note": "Les étirements calmes entre enregistrements ≠ absences confirmées. Interprétation comportementale d’absence uniquement via qualification."
+        },
+        "resume": {
+          "fromQuietN": null,
+          "fromMissN": null
+        }
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.4,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": {
+        "abstained": true,
+        "abstainReason": "insufficient_miss_proof",
+        "pathTag": null,
+        "dimensions": null,
+        "normalities": null
+      },
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "p7|disc_p7_practice_projection|proj.practice_continuity",
+          "kind": "disc_p7_practice_projection",
+          "title": "Scénario : continuité de pratique si le rythme tient",
+          "conclusionKey": "conditional_session_count_if_rate_holds",
+          "claimType": "conditional_projection",
+          "observation": "Si tu maintiens environ 3,8 séances enregistrées par semaine pendant 28 jours, le scénario arithmétique donne ≈15,2 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables. Hypothèses : maintien d’environ 3,8 séances/semaine ; couverture d’enregistrement comparable. Scénario déterministe sous hypothèse de ma…",
+          "implication": {
+            "code": "conditional_session_count_if_rate_holds",
+            "text": "Si tu maintiens environ 3,8 séances enregistrées par semaine pendant 28 jours, le scénario arithmétique donne ≈15,2 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": null
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": {
+            "horizonDays": 28,
+            "expectedValue": 15.2,
+            "uncertaintyStatus": "deterministic_scenario",
+            "assumptions": [
+              {
+                "metric": "sessions_per_week",
+                "operation": "hold",
+                "value": 3.8
+              },
+              {
+                "metric": "recording_coverage",
+                "operation": "hold",
+                "value": 1
+              }
+            ],
+            "scenarios": []
+          },
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.practice_continuity_projection",
+              "version": "1.0.0",
+              "domain": "training_adherence"
+            }
+          ],
+          "limits": [
+            "Scénario déterministe sous hypothèse de maintien du rythme.",
+            "Pas de fourchette statistique artificielle.",
+            "Ce n’est pas une prévision de performance, de muscle ou de force.",
+            "Si le programme ou la modalité change, le scénario ne s’applique plus."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "published_cache",
+            "outcome": "admissible",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": true
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "conditional_session_count_if_rate_holds",
+            "phenomenonKey": "conditional_session_count_if_rate_holds|p7|disc_p7_practice_projection|proj.practice_continuity",
+            "periods": [
+              "7d",
+              "30d"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "p7|disc_p7_recovery_context|x",
+          "kind": "disc_p7_recovery_context",
+          "title": "Exposition musculaire : rythme en évolution",
+          "conclusionKey": "recovery_frequency_changing",
+          "claimType": "sporting_implication",
+          "observation": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.0 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique. Intervalle calendaire ≠ récupération physiologique. Groupes distincts sur jours consécutifs ≠ même sollicitation.",
+          "implication": {
+            "code": "recovery_frequency_changing",
+            "text": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.0 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": null
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.recovery_context_exposure",
+              "version": "1.0.0",
+              "domain": "recovery"
+            }
+          ],
+          "limits": [
+            "Intervalle calendaire ≠ récupération physiologique.",
+            "Groupes distincts sur jours consécutifs ≠ même sollicitation.",
+            "Identités storageId non fusionnées.",
+            "Intervalle calendaire ≠ récupération physiologique mesurée.",
+            "Pas de conclusion « muscle récupéré » ou « non récupéré » à partir du seul délai.",
+            "Homonymes : chaque storageId reste distinct dans les lignes sources."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": "frequency_changing",
+          "recoveryFocus": {
+            "kind": "frequency_changing",
+            "label": "Biceps",
+            "text": "La fréquence d’exposition primaire de Biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.0 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique."
+          },
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "published_cache",
+            "outcome": "admissible",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "recovery_frequency_changing",
+            "phenomenonKey": "recovery_frequency_changing|p7|disc_p7_recovery_context|x",
+            "periods": [
+              "7d",
+              "30d"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2026-11-10",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": true,
+        "abstainReason": "no_advice_candidates",
+        "published": [],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": {
+          "schema": "momentum.p7Actionability.v1",
+          "claimType": null,
+          "implication": null,
+          "advice": null,
+          "projection": null,
+          "abstained": true,
+          "abstainReason": "no_planned_session_proof",
+          "abstainClass": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.adaptive_regularity_tolerance",
+              "version": "1.0.0",
+              "domain": "training_adherence",
+              "permitted": [
+                "isolated_gap_within_personal_tolerance",
+                "repeated_gap_vs_stable_routine",
+                "gap_consistent_with_personal_variability",
+                "insufficient_data_abstain"
+              ],
+              "prohibited": [
+                "laziness",
+                "lack_of_discipline",
+                "missed_session_without_plan_proof",
+                "universal_three_missed_alert"
+              ],
+              "limitations": [
+                "Absence d’enregistrement ≠ séance manquée sans plan fiable.",
+                "Fenêtre ouverte : lecture provisoire."
+              ]
+            }
+          ],
+          "followUpIndicators": [],
+          "limits": [
+            "Sans preuve qu’une séance était prévue, on ne qualifie pas l’absence d’enregistrement de séance manquée.",
+            "Absence d’enregistrement ≠ séance manquée sans plan fiable.",
+            "Fenêtre ouverte : lecture provisoire."
+          ],
+          "layer": "p7",
+          "case": "E"
+        },
+        "recovery": null,
+        "scenario": {
+          "abstained": true,
+          "abstainReason": "scenario_not_informative_for_observed_rate",
+          "claimType": "conditional_projection",
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.program_family_frequency_scenario",
+              "version": "1.0.0",
+              "domain": "hypertrophy",
+              "permitted": [
+                "organizational_1_vs_2_weekly_occasions",
+                "more_occasions_not_guaranteed_adaptation"
+              ],
+              "prohibited": [
+                "hypertrophy_guaranteed",
+                "strength_guaranteed",
+                "rewrite_user_program",
+                "prescribe_recovery_capacity"
+              ],
+              "limitations": [
+                "Scénario arithmétique sous hypothèses explicites.",
+                "Programme non reconstructible ⇒ comparaison sur pratique observée seulement."
+              ]
+            }
+          ],
+          "observed": {
+            "group": "chest",
+            "rate": 4
+          },
+          "limits": [
+            "Scénario arithmétique sous hypothèses explicites.",
+            "Programme non reconstructible ⇒ comparaison sur pratique observée seulement.",
+            "Rythme observé ≈4/sem. hors zone de comparaison 1× vs 2×."
+          ]
+        },
+        "behavioral": {
+          "schema": "momentum.p7Actionability.v1",
+          "claimType": "sporting_implication",
+          "abstained": true,
+          "abstainReason": "insufficient_miss_proof",
+          "implication": null,
+          "advice": null,
+          "dimensions": null,
+          "normalities": null,
+          "confrontation": {
+            "factsEstablished": [],
+            "individualReferences": [],
+            "indirectSignals": [],
+            "reinforcing": [],
+            "attenuating": [],
+            "contradictory": [],
+            "openHypotheses": [],
+            "unknowns": [
+              "Absence d’enregistrement sans plan fiable : réalisation inconnue.",
+              "Pas d’interprétation comportementale d’une séance manquée."
+            ],
+            "observedConsequences": [],
+            "conditionalConsequences": [],
+            "defendableOrientation": "Conserver le dernier niveau d’adhérence confirmé ; conclusions récentes provisoires.",
+            "note": "Confiance dans le constat ≠ confiance dans l’explication. Pas de causalité forcée par coïncidence."
+          },
+          "editorialIntents": [
+            "suspendre_jugement"
+          ],
+          "layer": "p7",
+          "visible": false,
+          "qualificationSummary": {
+            "counts": {
+              "off_program_session": 19,
+              "plan_not_reconstructible": 10,
+              "open_day": 1
+            },
+            "mayInterpretMissed": false,
+            "confirmedMisses": 0,
+            "hasJustified": false,
+            "hasPostponedRealized": false,
+            "hasUnknownCoverage": true
+          },
+          "limits": [
+            "Si la provenance ne démontre pas l’absence, P7 s’abstient.",
+            "Fenêtre encore ouverte."
+          ]
+        }
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 2,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    },
+    "3m": {
+      "period": "3m",
+      "provenance": "computed_not_rendered",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": "Calcul non rendu — ne pas traiter comme validation DOM.",
+      "window": {
+        "start": "2026-09-09",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 1,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 92,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 51,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 51,
+        "confirmedAbsences": 0,
+        "unknownDays": 40,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "plan_not_reconstructible": 40,
+          "off_program_session": 51,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "derived_from_identity",
+        "reason": "footprint_object_absent_identity_available",
+        "sampleSize": null,
+        "weeksObserved": null,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "bandLow": 2.5,
+          "bandHigh": 5.1,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": null,
+        "interruptions": null,
+        "resume": null,
+        "note": "Empreinte complète absente du paquet ; fréquences reprises de l’identité athlète calculée."
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": null,
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "disc_composed_volume_decomp",
+          "kind": "disc_composed_volume_decomp",
+          "title": "Volume en baisse, journées actives plus chargées",
+          "conclusionKey": "volume_change_frequency_led",
+          "claimType": "sporting_implication",
+          "observation": "Le volume total baisse (17 115 → 15 575) alors que le contenu moyen par journée active augmente — la baisse vient surtout d’une fréquence plus faible (55 → 47 j.). la période précédente de même durée : 17 115 répétitions en 55 journées (≈311 / j.). cette période : 15 575 répétitions en 47 journées (≈331 / j.). Évolution du volume total : -9 %. Environ −2 570…",
+          "implication": {
+            "code": "volume_change_frequency_led",
+            "text": "Une variation de volume surtout fréquentielle n’équivaut pas automatiquement à un changement de capacité physique.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": null
+          },
+          "advice": {
+            "type": "progression",
+            "text": "Pour distinguer une progression du contenu des séances d’une simple hausse de fréquence, compare les prochaines séances à format comparable (mêmes mouvements / même structure), plutôt que le seul total de période.",
+            "conditions": [
+              "formats comparables",
+              "pas d’objectif inventé",
+              "population renforcement déjà affichée"
+            ],
+            "published": true
+          },
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.volume_freq_not_capacity",
+              "version": "1.0.0",
+              "domain": "volume_interpretation"
+            }
+          ],
+          "limits": [
+            "Les répétitions ne mesurent pas la qualité des séries ni la charge.",
+            "Population renforcement ≠ volume classique des familles.",
+            "Interdit : conclure à un gain de force ou d’hypertrophie à partir des seules répétitions."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": {
+            "ok": true,
+            "checks": [
+              {
+                "id": "accuracy_reconciliation",
+                "pass": true,
+                "note": "ok"
+              },
+              {
+                "id": "intelligibility_has_thesis",
+                "pass": true,
+                "note": "Thèse L1 présente"
+              },
+              {
+                "id": "p7_added_value",
+                "pass": true,
+                "note": "distinct_implication"
+              }
+            ]
+          },
+          "readingLevels": {
+            "L1_immediate": "Le volume total baisse (17 115 → 15 575) alors que le contenu moyen par journée active augmente — la baisse vient surtout d’une fréquence plus faible (55 → 47 j.).",
+            "L2_mechanism": "Le volume total baisse alors que le contenu moyen des journées actives augmente : la baisse vient surtout d’une fréquence plus faible, pas d’un allègement des séances.",
+            "L3_proofs": "Évolution du volume total : -9 %. Environ −2 570 répétitions tiennent au nombre de journées actives, et +1 030 au volume moyen par journée (calcul sur les totaux, pas séance par séance)."
+          },
+          "leadThesis": "Le volume total baisse (17 115 → 15 575) alors que le contenu moyen par journée active augmente — la baisse vient surtout d’une fréquence plus faible (55 → 47 j.).",
+          "population": "strength_positive_reps_days",
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": true,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": false,
+            "publishedCount": 1,
+            "suppressedCount": 0,
+            "reason": null
+          },
+          "crossHorizon": {
+            "code": "volume_change_frequency_led",
+            "phenomenonKey": "volume_change_frequency_led|disc_composed_volume_decomp",
+            "periods": [
+              "3m"
+            ],
+            "role": "primary_or_first_seen",
+            "note": null
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2026-09-09",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": false,
+        "abstainReason": null,
+        "published": [
+          {
+            "id": "disc_composed_volume_decomp|progression|Pour distinguer une progression du contenu des séances d’une simple hausse de fr",
+            "type": "progression",
+            "text": "Pour distinguer une progression du contenu des séances d’une simple hausse de fréquence, compare les prochaines séances à format comparable (mêmes mouvements / "
+          }
+        ],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": null,
+        "recovery": null,
+        "scenario": null,
+        "behavioral": null
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 1,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    },
+    "6m": {
+      "period": "6m",
+      "provenance": "computed_not_rendered",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": "Calcul non rendu — ne pas traiter comme validation DOM.",
+      "window": {
+        "start": "2026-06-10",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 2,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 183,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 106,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 106,
+        "confirmedAbsences": 0,
+        "unknownDays": 76,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "off_program_session": 106,
+          "plan_not_reconstructible": 76,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "derived_from_identity",
+        "reason": "footprint_object_absent_identity_available",
+        "sampleSize": null,
+        "weeksObserved": null,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "bandLow": 2.5,
+          "bandHigh": 5.1,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": null,
+        "interruptions": null,
+        "resume": null,
+        "note": "Empreinte complète absente du paquet ; fréquences reprises de l’identité athlète calculée."
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": null,
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "disc_exercise_progress|ex:309|ep:na",
+          "kind": "disc_exercise_progress",
+          "title": "Pompes diamant lentes : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_uptrend",
+          "claimType": "sporting_implication",
+          "observation": "Sur les 6 dernières séances (dont 1 avant la période affichée, 5 dedans), l’écart sur Pompes diamant lentes (≈30,3 → ≈41,3 répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît. Cette trajectoire (stockage distinct) s’arrête au 27 août 2026 ; une autre ligne porte le même nom sans être fusionnée. Le total…",
+          "implication": {
+            "code": "await_next_observations_before_uptrend",
+            "text": "Une séance atypique à la hausse ne suffit pas à conclure à une progression installée. Les prochaines observations sur le même identifiant de stockage permettront de départager un pic ponctuel d’un nouveau plateau — sans inventer un gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "up"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": false,
+            "publishedCount": 1,
+            "suppressedCount": 0,
+            "reason": null
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_uptrend",
+            "phenomenonKey": "await_next_observations_before_uptrend|disc_exercise_progress|ex:309|ep:na",
+            "periods": [
+              "6m",
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "primary_or_first_seen",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_composed_volume_decomp",
+          "kind": "disc_composed_volume_decomp",
+          "title": "Le volume suit surtout ta fréquence",
+          "conclusionKey": "volume_rise_does_not_prove_session_capacity",
+          "claimType": "sporting_implication",
+          "observation": "La variation s’explique surtout par la fréquence (+431,6 % de jours actifs), pas par le contenu des séances (+12,9 %). la période précédente de même durée : 5 371 répétitions en 19 journées (≈283 / j.). ces derniers mois : 32 247 répétitions en 101 journées (≈319 / j.). Évolution du volume total : +500,4 %. Environ +24 680 répétitions tiennent au nombre de j…",
+          "implication": {
+            "code": "volume_rise_does_not_prove_session_capacity",
+            "text": "Une hausse de volume portée surtout par la fréquence des journées actives n’équivaut pas à une progression du contenu. Pour juger le contenu, compare des formats réellement comparables.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": null
+          },
+          "advice": {
+            "type": "progression",
+            "text": "Pour distinguer une progression du contenu des séances d’une simple hausse de fréquence, compare les prochaines séances à format comparable (mêmes mouvements / même structure), plutôt que le seul total de période.",
+            "conditions": [
+              "formats comparables",
+              "pas d’objectif inventé",
+              "population renforcement déjà affichée"
+            ],
+            "published": true
+          },
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.volume_freq_not_capacity",
+              "version": "1.0.0",
+              "domain": "volume_interpretation"
+            }
+          ],
+          "limits": [
+            "Les répétitions ne mesurent pas la qualité des séries ni la charge.",
+            "Population renforcement ≠ volume classique des familles.",
+            "Interdit : conclure à un gain de force ou d’hypertrophie à partir des seules répétitions."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": {
+            "ok": true,
+            "checks": [
+              {
+                "id": "accuracy_reconciliation",
+                "pass": true,
+                "note": "ok"
+              },
+              {
+                "id": "intelligibility_has_thesis",
+                "pass": true,
+                "note": "Thèse L1 présente"
+              },
+              {
+                "id": "p7_added_value",
+                "pass": true,
+                "note": "distinct_implication"
+              }
+            ]
+          },
+          "readingLevels": {
+            "L1_immediate": "La variation s’explique surtout par la fréquence (+431.6 % de jours actifs), pas par le contenu des séances (+12.9 %).",
+            "L2_mechanism": "La variation s’explique surtout par la fréquence (+431.6 % de jours actifs), pas par le contenu des séances (+12.9 %).",
+            "L3_proofs": "Évolution du volume total : +500.4 %. Environ +24 680 répétitions tiennent au nombre de journées actives, et +2 196 au volume moyen par journée (calcul sur les totaux, pas séance par séance)."
+          },
+          "leadThesis": "La variation s’explique surtout par la fréquence (+431.6 % de jours actifs), pas par le contenu des séances (+12.9 %).",
+          "population": "strength_positive_reps_days",
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": true,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": false,
+            "publishedCount": 1,
+            "suppressedCount": 0,
+            "reason": null
+          },
+          "crossHorizon": {
+            "code": "volume_rise_does_not_prove_session_capacity",
+            "phenomenonKey": "volume_rise_does_not_prove_session_capacity|disc_composed_volume_decomp",
+            "periods": [
+              "6m"
+            ],
+            "role": "primary_or_first_seen",
+            "note": null
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2026-06-10",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": false,
+        "abstainReason": null,
+        "published": [
+          {
+            "id": "disc_composed_volume_decomp|progression|Pour distinguer une progression du contenu des séances d’une simple hausse de fr",
+            "type": "progression",
+            "text": "Pour distinguer une progression du contenu des séances d’une simple hausse de fréquence, compare les prochaines séances à format comparable (mêmes mouvements / "
+          }
+        ],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": null,
+        "recovery": null,
+        "scenario": null,
+        "behavioral": null
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 2,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    },
+    "1y": {
+      "period": "1y",
+      "provenance": "computed_not_rendered",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": "Calcul non rendu — ne pas traiter comme validation DOM.",
+      "window": {
+        "start": "2025-12-10",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 3,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 365,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 136,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 136,
+        "confirmedAbsences": 0,
+        "unknownDays": 228,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "plan_not_reconstructible": 228,
+          "off_program_session": 136,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "derived_from_identity",
+        "reason": "footprint_object_absent_identity_available",
+        "sampleSize": null,
+        "weeksObserved": null,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "bandLow": 2.5,
+          "bandHigh": 5.1,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": null,
+        "interruptions": null,
+        "resume": null,
+        "note": "Empreinte complète absente du paquet ; fréquences reprises de l’identité athlète calculée."
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": null,
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "disc_emergence:102",
+          "kind": "disc_emergence",
+          "title": "Tractions australiennes — prise large pronation : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_trend",
+          "claimType": "sporting_implication",
+          "observation": "Tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (au…",
+          "implication": {
+            "code": "await_next_observations_before_trend",
+            "text": "Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "indeterminate"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_trend",
+            "phenomenonKey": "await_next_observations_before_trend|disc_emergence:102",
+            "periods": [
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "primary_or_first_seen",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_emergence:104",
+          "kind": "disc_emergence",
+          "title": "Pompes déclinées : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_trend",
+          "claimType": "sporting_implication",
+          "observation": "Pompes déclinées apparaît sur 22 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. Le recul reste localisé : Dips (autour de 48 répétitions par séance) et Développé militaire unilatéral (autour de 31 rép…",
+          "implication": {
+            "code": "await_next_observations_before_trend",
+            "text": "Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "indeterminate"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_trend",
+            "phenomenonKey": "await_next_observations_before_trend|disc_emergence:104",
+            "periods": [
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "primary_or_first_seen",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_exercise_progress|ex:309|ep:na",
+          "kind": "disc_exercise_progress",
+          "title": "Pompes diamant lentes : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_uptrend",
+          "claimType": "sporting_implication",
+          "observation": "L’écart sur Pompes diamant lentes (≈30,3 → ≈41,3 répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît. Cette trajectoire (stockage distinct) s’arrête au 27 août 2026 ; une autre ligne porte le même nom sans être fusionnée. La hausse porte surtout ici, tandis que Dips (autour de 48 répétitions par séance)…",
+          "implication": {
+            "code": "await_next_observations_before_uptrend",
+            "text": "Une séance atypique à la hausse ne suffit pas à conclure à une progression installée. Les prochaines observations sur le même identifiant de stockage permettront de départager un pic ponctuel d’un nouveau plateau — sans inventer un gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "up"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_uptrend",
+            "phenomenonKey": "await_next_observations_before_uptrend|disc_exercise_progress|ex:309|ep:na",
+            "periods": [
+              "6m",
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2025-12-10",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": true,
+        "abstainReason": "no_advice_candidates",
+        "published": [],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": null,
+        "recovery": null,
+        "scenario": null,
+        "behavioral": null
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 3,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    },
+    "2y": {
+      "period": "2y",
+      "provenance": "computed_not_rendered",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": "Calcul non rendu — ne pas traiter comme validation DOM.",
+      "window": {
+        "start": "2024-12-10",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 3,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 730,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 136,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 136,
+        "confirmedAbsences": 0,
+        "unknownDays": 593,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "plan_not_reconstructible": 593,
+          "off_program_session": 136,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "derived_from_identity",
+        "reason": "footprint_object_absent_identity_available",
+        "sampleSize": null,
+        "weeksObserved": null,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "bandLow": 2.5,
+          "bandHigh": 5.1,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": null,
+        "interruptions": null,
+        "resume": null,
+        "note": "Empreinte complète absente du paquet ; fréquences reprises de l’identité athlète calculée."
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": null,
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "disc_emergence:102",
+          "kind": "disc_emergence",
+          "title": "Tractions australiennes — prise large pronation : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_trend",
+          "claimType": "sporting_implication",
+          "observation": "Tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (au…",
+          "implication": {
+            "code": "await_next_observations_before_trend",
+            "text": "Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "indeterminate"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_trend",
+            "phenomenonKey": "await_next_observations_before_trend|disc_emergence:102",
+            "periods": [
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_emergence:104",
+          "kind": "disc_emergence",
+          "title": "Pompes déclinées : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_trend",
+          "claimType": "sporting_implication",
+          "observation": "Pompes déclinées apparaît sur 22 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. Le recul reste localisé : Dips (autour de 48 répétitions par séance) et Développé militaire unilatéral (autour de 31 rép…",
+          "implication": {
+            "code": "await_next_observations_before_trend",
+            "text": "Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "indeterminate"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_trend",
+            "phenomenonKey": "await_next_observations_before_trend|disc_emergence:104",
+            "periods": [
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_exercise_progress|ex:309|ep:na",
+          "kind": "disc_exercise_progress",
+          "title": "Pompes diamant lentes : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_uptrend",
+          "claimType": "sporting_implication",
+          "observation": "L’écart sur Pompes diamant lentes (≈30,3 → ≈41,3 répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît. Cette trajectoire (stockage distinct) s’arrête au 27 août 2026 ; une autre ligne porte le même nom sans être fusionnée. La hausse porte surtout ici, tandis que Dips (autour de 48 répétitions par séance)…",
+          "implication": {
+            "code": "await_next_observations_before_uptrend",
+            "text": "Une séance atypique à la hausse ne suffit pas à conclure à une progression installée. Les prochaines observations sur le même identifiant de stockage permettront de départager un pic ponctuel d’un nouveau plateau — sans inventer un gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "up"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_uptrend",
+            "phenomenonKey": "await_next_observations_before_uptrend|disc_exercise_progress|ex:309|ep:na",
+            "periods": [
+              "6m",
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2024-12-10",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": true,
+        "abstainReason": "no_advice_candidates",
+        "published": [],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": null,
+        "recovery": null,
+        "scenario": null,
+        "behavioral": null
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 3,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    },
+    "all": {
+      "period": "all",
+      "provenance": "computed_not_rendered",
+      "visualValidation": false,
+      "domVerified": false,
+      "note": "Calcul non rendu — ne pas traiter comme validation DOM.",
+      "window": {
+        "start": "2025-10-20",
+        "end": "2026-12-09"
+      },
+      "analysisRunId": "run-mxgh3n44-dgz2dw",
+      "fingerprint": {
+        "version": 5,
+        "repKeys": 884,
+        "checkedKeys": 890,
+        "weightKeys": 625,
+        "setLogKeys": 674,
+        "durationKeys": 0,
+        "gtgSyncDays": 6,
+        "challengeKeys": 1,
+        "programId": "default-program",
+        "garminSleepDays": 416,
+        "nameMapSize": 119,
+        "nameMapDigest": "a51a5bdf",
+        "totalReps": 37727,
+        "digest": "52cff6af",
+        "firstRepKey": "2026-01-05_101",
+        "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+        "sources": {
+          "weightsField": "exerciseWeights",
+          "setLogsField": "exerciseSetLogs",
+          "gtgField": "enduranceData.gtg",
+          "programField": "context.activeProgram",
+          "garminField": "garmin.dailyMetrics",
+          "nameMapField": "context.nameMap"
+        }
+      },
+      "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+      "publicationCounts": {
+        "not_calculated": 0,
+        "abstained": 0,
+        "admissible": 0,
+        "admissible_not_selected": 0,
+        "catalogue": 0,
+        "visible_on_p6_card": 3,
+        "advice_suppressed_by_arbitration": 0,
+        "published_priority": 0,
+        "dom_rendered": 0,
+        "computed_undetermined": 0
+      },
+      "qualification": {
+        "status": "computed",
+        "studiedDays": 416,
+        "dataCoverage": {
+          "frozenCompareEligibleDays": 0,
+          "recordedDays": 136,
+          "reconstructible": false,
+          "hasSignal": false,
+          "abstainClass": null
+        },
+        "historicalPlansReliable": 0,
+        "compareEligiblePlans": 0,
+        "recordedDays": 136,
+        "confirmedAbsences": 0,
+        "unknownDays": 279,
+        "openDays": 1,
+        "documentedRests": 0,
+        "postponedRealized": 0,
+        "qualificationCounts": {
+          "plan_not_reconstructible": 279,
+          "off_program_session": 136,
+          "open_day": 1
+        },
+        "mayInterpretMissed": false,
+        "reconstructible": false,
+        "abstainClass": null,
+        "note": "Journée sans enregistrement ≠ absence confirmée."
+      },
+      "footprint": {
+        "ready": true,
+        "status": "derived_from_identity",
+        "reason": "footprint_object_absent_identity_available",
+        "sampleSize": null,
+        "weeksObserved": null,
+        "frequency": {
+          "meanPerWeek": 3.8,
+          "stdPerWeek": 1.3,
+          "bandLow": 2.5,
+          "bandHigh": 5.1,
+          "recentRate": 4.5,
+          "historicalMean": 3.8
+        },
+        "trajectory": null,
+        "interruptions": null,
+        "resume": null,
+        "note": "Empreinte complète absente du paquet ; fréquences reprises de l’identité athlète calculée."
+      },
+      "identity": {
+        "ready": true,
+        "status": "computed",
+        "reason": null,
+        "meanPerWeek": 3.8,
+        "stdPerWeek": 1.3,
+        "currentPerWeek": 4.5,
+        "recentPerWeek": null,
+        "bandLow": 2.5,
+        "bandHigh": 5.1,
+        "zScore": 0.5,
+        "sampleTrainingDays": null,
+        "sampleWeeks": null
+      },
+      "behavioral": null,
+      "normalities": null,
+      "dimensions": null,
+      "outputs": [
+        {
+          "sourceDiscoveryId": "disc_emergence:102",
+          "kind": "disc_emergence",
+          "title": "Tractions australiennes — prise large pronation : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_trend",
+          "claimType": "sporting_implication",
+          "observation": "Tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (au…",
+          "implication": {
+            "code": "await_next_observations_before_trend",
+            "text": "Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "indeterminate"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_trend",
+            "phenomenonKey": "await_next_observations_before_trend|disc_emergence:102",
+            "periods": [
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_emergence:104",
+          "kind": "disc_emergence",
+          "title": "Pompes déclinées : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_trend",
+          "claimType": "sporting_implication",
+          "observation": "Pompes déclinées apparaît sur 22 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. Le recul reste localisé : Dips (autour de 48 répétitions par séance) et Développé militaire unilatéral (autour de 31 rép…",
+          "implication": {
+            "code": "await_next_observations_before_trend",
+            "text": "Une séance atypique ne suffit pas à conclure à une tendance installée (hausse ou baisse). Les prochaines observations sur le même identifiant de stockage départageront un écart ponctuel d’un nouveau plateau — sans inventer fatigue, blessure ni gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "indeterminate"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_trend",
+            "phenomenonKey": "await_next_observations_before_trend|disc_emergence:104",
+            "periods": [
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        },
+        {
+          "sourceDiscoveryId": "disc_exercise_progress|ex:309|ep:na",
+          "kind": "disc_exercise_progress",
+          "title": "Pompes diamant lentes : une séance atypique, pas encore une tendance",
+          "conclusionKey": "await_next_observations_before_uptrend",
+          "claimType": "sporting_implication",
+          "observation": "L’écart sur Pompes diamant lentes (≈30,3 → ≈41,3 répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît. Cette trajectoire (stockage distinct) s’arrête au 27 août 2026 ; une autre ligne porte le même nom sans être fusionnée. La hausse porte surtout ici, tandis que Dips (autour de 48 répétitions par séance)…",
+          "implication": {
+            "code": "await_next_observations_before_uptrend",
+            "text": "Une séance atypique à la hausse ne suffit pas à conclure à une progression installée. Les prochaines observations sur le même identifiant de stockage permettront de départager un pic ponctuel d’un nouveau plateau — sans inventer un gain de capacité.",
+            "addedValue": {
+              "useful": true,
+              "reason": "distinct_implication",
+              "addsInterpretiveLimit": false
+            },
+            "outlierDirection": "up"
+          },
+          "advice": null,
+          "adviceSuppressedByArbitration": false,
+          "projection": null,
+          "abstained": false,
+          "abstainReason": null,
+          "sportKnowledgeRefs": [
+            {
+              "id": "sk.outlier_session_not_trend",
+              "version": "1.0.0",
+              "domain": "exercise_progression"
+            }
+          ],
+          "limits": [
+            "Volume par séance ≠ capacité physique sans charges/séries comparables."
+          ],
+          "dimensions": null,
+          "pathTag": null,
+          "recoveryKind": null,
+          "recoveryFocus": null,
+          "explanatoryChecks": null,
+          "readingLevels": null,
+          "leadThesis": null,
+          "population": null,
+          "phenomenonId": null,
+          "discoveryRelations": [],
+          "publication": {
+            "lane": "raw",
+            "provenance": "computed_not_rendered",
+            "outcome": "visible_on_p6_card",
+            "claimLayers": {
+              "observation": true,
+              "implication": true,
+              "advice": false,
+              "scenario": false
+            }
+          },
+          "arbitrationSummary": {
+            "abstained": true,
+            "publishedCount": 0,
+            "suppressedCount": 0,
+            "reason": "no_advice_candidates"
+          },
+          "crossHorizon": {
+            "code": "await_next_observations_before_uptrend",
+            "phenomenonKey": "await_next_observations_before_uptrend|disc_exercise_progress|ex:309|ep:na",
+            "periods": [
+              "6m",
+              "1y",
+              "2y",
+              "all"
+            ],
+            "role": "confirmation_on_wider_horizon",
+            "note": "Même phénomène sur plusieurs horizons — confirmation temporelle, pas forcément une découverte nouvelle."
+          }
+        }
+      ],
+      "objective": {
+        "present": false,
+        "status": "not_applicable",
+        "type": null,
+        "source": null,
+        "appliedAt": null,
+        "p7Consumption": "not_applied_absent",
+        "note": "Aucun objectif Analyses explicitement sélectionné — situation valide."
+      },
+      "nutrition": {
+        "status": "abstention_justified",
+        "sources": "absent",
+        "coverage": {
+          "planChecksPresent": false,
+          "daysWithAnyPlanCheck": 0,
+          "checkedLeafTotal": 0,
+          "quantityEntries": 0,
+          "hasQuantifiedIntakes": false,
+          "window": {
+            "start": "2025-10-20",
+            "end": "2026-12-09"
+          }
+        },
+        "implicationPossible": false,
+        "abstained": true,
+        "abstainReason": "nutrition_sources_absent",
+        "rulesApplied": []
+      },
+      "memory": {
+        "present": true,
+        "status": "computed",
+        "episode": {
+          "id": null,
+          "previousState": null,
+          "currentState": "none",
+          "transition": "none",
+          "newObservations": [],
+          "obsoleteAdvice": [],
+          "persistenceStatus": null,
+          "revision": null
+        },
+        "exportDidNotMutate": true,
+        "note": "Export en lecture seule — aucune transition artificielle."
+      },
+      "arbitration": {
+        "abstained": true,
+        "abstainReason": "no_advice_candidates",
+        "published": [],
+        "suppressed": [],
+        "tensions": [],
+        "unifiedBalance": null
+      },
+      "abstentions": {
+        "regularity": null,
+        "recovery": null,
+        "scenario": null,
+        "behavioral": null
+      },
+      "discoveryRelations": [],
+      "completeness": {
+        "outputsWithImplication": 3,
+        "outputsAbstained": 0,
+        "sectionsFilled": [
+          "outputs",
+          "footprint",
+          "qualification",
+          "identity"
+        ],
+        "layerPresent": true,
+        "indicator": "partial_or_full"
+      }
+    }
+  },
+  "unavailable": [],
+  "complete": true,
+  "summary": {
+    "periods": 8,
+    "totalP7Outputs": 16,
+    "withImplication": 16,
+    "abstained": 0,
+    "adviceSuppressed": 0,
+    "interCardRelations": 0,
+    "crossHorizonRepeatedCodes": [
+      {
+        "code": "await_next_observations_before_uptrend",
+        "periods": [
+          "6m",
+          "1y",
+          "2y",
+          "all"
+        ],
+        "count": 4
+      },
+      {
+        "code": "await_next_observations_before_trend",
+        "periods": [
+          "1y",
+          "2y",
+          "all"
+        ],
+        "count": 3
+      },
+      {
+        "code": "await_next_observations_before_trend",
+        "periods": [
+          "1y",
+          "2y",
+          "all"
+        ],
+        "count": 3
+      }
+    ],
+    "layersPresent": 8,
+    "emptyAllSections": false
+  },
+  "intentionallyExcluded": [
+    "full_p6_cards",
+    "full_inspections",
+    "raw_garmin",
+    "exercise_journals",
+    "freeform_feedback_notes",
+    "all_historical_events"
+  ],
+  "contractNotes": [
+    "Absence d’affichage ≠ abstention ≠ défaillance de calcul.",
+    "Calcul non rendu ≠ validation visuelle DOM.",
+    "Jour sans enregistrement ≠ absence confirmée.",
+    "Export lecture seule : analyticalMemory non mutée par cet assemblage.",
+    "Les sorties P7 sur cartes P6 sont comptées même sans carte P7 autonome.",
+    "passGate PARTIAL si qualifications/identité/run non documentés — même avec des sorties."
+  ],
+  "passGate": {
+    "status": "READY_FOR_CLOSURE_REVIEW",
+    "guarantees": {
+      "outputsAvailable": true,
+      "evidenceTraceable": true,
+      "qualificationDocumented": true,
+      "identityTemporalCoherent": true,
+      "publicationDescribed": true,
+      "domVerifiedOrExplicitlyNot": true,
+      "runIdentityPresent": true
+    },
+    "failed": [],
+    "reason": "Garanties essentielles du dossier P7 satisfaites pour revue de clôture."
+  }
+}

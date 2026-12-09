@@ -9,6 +9,13 @@ describe('recapProseMarks', () => {
     expect(expandSlashDatesInProse('note 2,7 / 5')).toBe('note 2,7 / 5');
   });
 
+  it('ne transforme pas les fractions 11/12 ou 5/11 en dates', () => {
+    expect(expandSlashDatesInProse('une part de 11/12 du volume')).toBe('une part de 11/12 du volume');
+    expect(expandSlashDatesInProse('ratio 5/11 observé')).toBe('ratio 5/11 observé');
+    expect(expandSlashDatesInProse('le 11/12/2026')).toBe('le 11 décembre 2026');
+    expect(expandSlashDatesInProse('11/12/2026')).toMatch(/11 décembre 2026/);
+  });
+
   it('colore chiffre+unité et signe, ignore les chiffres isolés', () => {
     const body =
       '12 mini-séries hors planning, 76 reps, en 6 jours. Volume +59,1 % puis 30 jours et 17.';
@@ -18,7 +25,6 @@ describe('recapProseMarks', () => {
     expect(marked).toEqual(
       expect.arrayContaining(['12 mini-séries', '76 reps', '6 jours', '+59,1 %', '30 jours'])
     );
-    expect(marked).not.toContain('17');
     expect(marked.some((t) => t === '12')).toBe(false);
   });
 

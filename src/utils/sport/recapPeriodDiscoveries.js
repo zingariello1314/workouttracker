@@ -73,6 +73,7 @@ import { composeStructuralProgramDiscoveries } from './structuralProgramDiscover
 import { assessHistoricalPlans } from './plannedVsPerformedAssessment';
 import { parisTodayYmd } from './recapTemporalContracts';
 import { runAhpDiscoveryPass } from './p8AnalyticalHypothesisPlanner';
+import { buildAhpStructuralFacts } from './ahpStructuralFacts';
 import {
   accessibleDiscoveryCatalog,
   selectPeriodDiscoveriesWithTrace,
@@ -380,6 +381,14 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
     })
   );
   const detectedRaw = measure('detectDiscoveries', () => detectDiscoveries(comparisons, extras));
+  const ahpStructural = measure('ahpStructuralFacts', () =>
+    buildAhpStructuralFacts({
+      snapshot: opts.snapshot,
+      window: opts.window,
+      getExerciseNameById: opts.getExerciseNameById || null,
+      discoveries: detectedRaw
+    })
+  );
   // AnalyticalHypothesisPlanner — après détecteurs classiques, avant admission P6.
   // Propose des questions vérifiées ; rejette redondance / faits insuffisants / indétermination.
   const ahpPass = measure('ahpOrganizationShift', () =>
@@ -388,7 +397,9 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
       discoveries: detectedRaw,
       programChanged: Boolean(opts.programChanged),
       concurrentInterpretations: Boolean(opts.ahpConcurrentInterpretations),
-      voiceNature: comparisons.voice?.key === 'week' ? 'now' : 'trend'
+      voiceNature: comparisons.voice?.key === 'week' ? 'now' : 'trend',
+      formatShiftFacts: ahpStructural.formatShiftFacts || null,
+      resistanceFacts: ahpStructural.resistanceFacts || null
     })
   );
   const ahpRaw = (ahpPass.discoveries || []).map((card) =>
@@ -679,7 +690,8 @@ export function buildPeriodDiscoveryBundle(opts = {}) {
     all,
     selected,
     window: comparisons.period?.window || opts.window,
-    voiceKey
+    voiceKey,
+    snapshot: opts.snapshot || null
   });
   const preferPeriodNow = selected.some((d) => d.nature === 'now');
   const sleepDetected = all.filter((d) => signalFamilyOfKind(d.kind) === 'sleep').map((d) => d.kind);

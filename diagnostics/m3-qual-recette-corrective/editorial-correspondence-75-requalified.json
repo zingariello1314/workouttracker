@@ -1,0 +1,2538 @@
+{
+  "schema": "momentum.m3EditorialCorrespondence75.requalified.v2",
+  "total": 75,
+  "byDisposition": {
+    "declassement_legitime": 9,
+    "changement_d_horizon": 18,
+    "meme_famille_conclusion_differente_ou_redondance": 9,
+    "meme_phenomene_meme_conclusion": 23,
+    "indetermine_faute_de_preuve": 7,
+    "meme_famille_conclusion_differente": 6,
+    "possible_effet_correction_ou_snapshot": 3
+  },
+  "tally": {
+    "sortie_legitime_methodologique_ou_pending": 5,
+    "sortie_legitime_redondance_sommeil": 4,
+    "meme_decouverte_autre_horizon": 18,
+    "meme_decouverte_autre_identite_ou_redondance_sommeil": 9,
+    "meme_decouverte_titre_equivalent": 22,
+    "possible_couverture_identique_cle_differente": 4,
+    "soft_hit_insuffisant_pour_equivalence": 5,
+    "possible_effet_correction_code_ou_snapshot": 3,
+    "jalon_sans_correspondance_valeur": 3,
+    "jalon_meme_famille_valeur_differente": 1,
+    "meme_jalon_valeur_equivalente": 1
+  },
+  "unjustifiedCount": 9,
+  "possibleCount": 7,
+  "note": "Requalification stricte : softHit ≠ équivalence. Jalons chiffrés exigent la même valeur. Les indéterminés et « possible » restent ouverts. unjustifiedCount non forcé à 0.",
+  "prioritySpotlight": {
+    "50km": [
+      {
+        "beforeTitle": "250 km cumulés en course",
+        "beforeKind": "disc_ms_km",
+        "beforePeriod": "6m",
+        "beforeDisposition": "autonomous",
+        "beforeEvidence": "250 km",
+        "key": "name:250 km cumulés en course|ms_km|text:250 km cumulés en course|le 27 septembre 2026, tu as franchi 250 km cumulés en course. le jalon se lit avec tes 90 sorties enregistrées, pas seul",
+        "disposition": "indetermine_faute_de_preuve",
+        "classification": "jalon_sans_correspondance_valeur",
+        "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+        "softHits": [],
+        "valueAwareHits": [],
+        "beforeSig": {
+          "km": 250,
+          "hours": null,
+          "pullups": null,
+          "reps": null,
+          "family": "run_km"
+        }
+      },
+      {
+        "beforeTitle": "50 km cumulés en course",
+        "beforeKind": "disc_ms_km",
+        "beforePeriod": "1y",
+        "beforeDisposition": "autonomous",
+        "beforeEvidence": "59,2 km",
+        "key": "name:50 km cumulés en course|ms_km|text:50 km cumulés en course|le 17 mars 2026, tu as franchi 50 km cumulés en course. le jalon se lit avec tes 26 sorties enregistrées, pas seulement ",
+        "disposition": "meme_famille_conclusion_differente",
+        "classification": "jalon_meme_famille_valeur_differente",
+        "argument": "Même famille (run_km) mais valeur différente — softHit ≠ conservation. Ex. avant={\"km\":50,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"} vs après={\"km\":10,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"}",
+        "softHits": [
+          {
+            "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+            "title": "10 km cumulés en course",
+            "period": "1y",
+            "kind": "disc_ms_km",
+            "disposition": "autonomous"
+          }
+        ],
+        "valueAwareHits": [],
+        "falseFriends": [
+          {
+            "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+            "title": "10 km cumulés en course",
+            "period": "1y",
+            "kind": "disc_ms_km",
+            "disposition": "autonomous",
+            "compat": {
+              "ok": false,
+              "reason": "same_family_different_km",
+              "before": 50,
+              "after": 10
+            },
+            "afterSig": {
+              "km": 10,
+              "hours": null,
+              "pullups": null,
+              "reps": null,
+              "family": "run_km"
+            }
+          }
+        ]
+      }
+    ],
+    "10km_as_false_friend": [
+      {
+        "beforeTitle": "50 km cumulés en course",
+        "beforeKind": "disc_ms_km",
+        "beforePeriod": "1y",
+        "beforeDisposition": "autonomous",
+        "beforeEvidence": "59,2 km",
+        "key": "name:50 km cumulés en course|ms_km|text:50 km cumulés en course|le 17 mars 2026, tu as franchi 50 km cumulés en course. le jalon se lit avec tes 26 sorties enregistrées, pas seulement ",
+        "disposition": "meme_famille_conclusion_differente",
+        "classification": "jalon_meme_famille_valeur_differente",
+        "argument": "Même famille (run_km) mais valeur différente — softHit ≠ conservation. Ex. avant={\"km\":50,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"} vs après={\"km\":10,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"}",
+        "softHits": [
+          {
+            "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+            "title": "10 km cumulés en course",
+            "period": "1y",
+            "kind": "disc_ms_km",
+            "disposition": "autonomous"
+          }
+        ],
+        "valueAwareHits": [],
+        "falseFriends": [
+          {
+            "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+            "title": "10 km cumulés en course",
+            "period": "1y",
+            "kind": "disc_ms_km",
+            "disposition": "autonomous",
+            "compat": {
+              "ok": false,
+              "reason": "same_family_different_km",
+              "before": 50,
+              "after": 10
+            },
+            "afterSig": {
+              "km": 10,
+              "hours": null,
+              "pullups": null,
+              "reps": null,
+              "family": "run_km"
+            }
+          }
+        ]
+      }
+    ],
+    "100h": [
+      {
+        "beforeTitle": "100 heures d'entraînement cumulées",
+        "beforeKind": "disc_ms_hours",
+        "beforePeriod": "all",
+        "beforeDisposition": "autonomous",
+        "beforeEvidence": "100 h · 112 séances",
+        "key": "name:100 heures d'entraînement cumulées|ms_hours|text:100 heures d'entraînement cumulées|il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. ce n'est pas seulement plus de répétitions : c",
+        "disposition": "indetermine_faute_de_preuve",
+        "classification": "jalon_sans_correspondance_valeur",
+        "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+        "softHits": [],
+        "valueAwareHits": [],
+        "beforeSig": {
+          "km": null,
+          "hours": 100,
+          "pullups": null,
+          "reps": null,
+          "family": "training_hours"
+        }
+      }
+    ],
+    "250km": [
+      {
+        "beforeTitle": "250 km cumulés en course",
+        "beforeKind": "disc_ms_km",
+        "beforePeriod": "6m",
+        "beforeDisposition": "autonomous",
+        "beforeEvidence": "250 km",
+        "key": "name:250 km cumulés en course|ms_km|text:250 km cumulés en course|le 27 septembre 2026, tu as franchi 250 km cumulés en course. le jalon se lit avec tes 90 sorties enregistrées, pas seul",
+        "disposition": "indetermine_faute_de_preuve",
+        "classification": "jalon_sans_correspondance_valeur",
+        "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+        "softHits": [],
+        "valueAwareHits": [],
+        "beforeSig": {
+          "km": 250,
+          "hours": null,
+          "pullups": null,
+          "reps": null,
+          "family": "run_km"
+        }
+      }
+    ],
+    "10_tractions": [
+      {
+        "beforeTitle": "Objectif atteint: 10 tractions",
+        "beforeKind": "disc_ms_goal",
+        "beforePeriod": "all",
+        "beforeDisposition": "autonomous",
+        "beforeEvidence": "20 reps · objectif 10",
+        "key": "name:objectif atteint : 10 tractions|ms_goal|text:objectif atteint : 10 tractions|le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. ce n'est plus u",
+        "disposition": "indetermine_faute_de_preuve",
+        "classification": "jalon_sans_correspondance_valeur",
+        "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+        "softHits": [],
+        "valueAwareHits": [],
+        "beforeSig": {
+          "km": null,
+          "hours": null,
+          "pullups": 10,
+          "reps": null,
+          "family": "pullups"
+        }
+      }
+    ],
+    "collective_load": [
+      {
+        "beforeTitle": "Phase collective d’augmentation de charge",
+        "beforeKind": "disc_composed_load_phase",
+        "beforePeriod": "all",
+        "beforeDisposition": "promoted_over_cap",
+        "beforeEvidence": "Curl marteau 7→8 · Curl Zottman 5→6 · Développé militaire unilatéral 7→8 · Oiseaux 3→4 · Curl marteau 7→8",
+        "key": "period:global|composed_load_phase|text:phase collective d’augmentation de charge|5 hausses de charge sur 4 exercices distincts (changements observés 28 juillet 2026–1 août 2026) : curl marteau (7 → 8 k",
+        "disposition": "indetermine_faute_de_preuve",
+        "classification": "possible_couverture_identique_cle_differente",
+        "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+        "softHits": [],
+        "valueAwareHits": []
+      }
+    ]
+  },
+  "classified": [
+    {
+      "beforeTitle": "En attendant la séance, ta semaine récente a déjà une forme",
+      "beforeKind": "disc_pending_context",
+      "beforePeriod": "today",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "4 j. renforcement · 838 reps",
+      "key": "pop:[object Object]|pending_context|text:en attendant la séance, ta semaine récente a déjà une forme|les 7 derniers jours représentent 4 journées de renforcement (5 journées entraînées au calendrier, dont 4 avec répétitio",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_methodologique_ou_pending",
+      "argument": "Carte de limite méthodologique / pending — souvent absente du rejeu post-filtre.",
+      "softHits": [
+        {
+          "id": "disc_pending_context|pop:[object Object]|ep:na|aspect:default",
+          "title": "En attendant la séance, ta semaine récente a déjà une forme",
+          "period": "today",
+          "kind": "disc_pending_context",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le sommeil se lit aussi sur la densité de séance, pas seulement le volume",
+      "beforeKind": "disc_sleep_intensity",
+      "beforePeriod": "today",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "343 vs 317 reps/h",
+      "key": "period:global|sleep_intensity|text:le sommeil se lit aussi sur la densité de séance, pas seulement le volume|après les nuits d'au moins 7 h 30, tu réalises en moyenne 343 reps par heure, contre 317 après une nuit sous 7 h (écart ",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_redondance_sommeil",
+      "argument": "Disposition sommeil déjà déclassée ; absence après plausible.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes pseudo-planche reviennent après une interruption",
+      "beforeKind": "disc_structural_memory",
+      "beforePeriod": "7d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "3 séances · plateau · 0 % · mixed",
+      "key": "ex:302|structural_memory|text:pompes pseudo-planche reviennent après une interruption|pompes pseudo-planche compte 0 répétitions dans ces 7 jours. le contexte des 30 jours place cette part à 17,9 % de ton t",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Pompes pseudo-planche reviennent après une interruption",
+      "softHits": [
+        {
+          "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche reviennent après une interruption",
+          "period": "30d",
+          "kind": "disc_structural_memory",
+          "disposition": "deepening_of_collective"
+        },
+        {
+          "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche reviennent après une interruption",
+          "period": "3m",
+          "kind": "disc_structural_memory",
+          "disposition": "deepening_of_collective"
+        },
+        {
+          "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche reviennent après une interruption",
+          "period": "6m",
+          "kind": "disc_structural_memory",
+          "disposition": "deepening_of_collective"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La continuité du sommeil accompagne tes journées à fort volume",
+      "beforeKind": "disc_sleep_architecture",
+      "beforePeriod": "7d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "8 h 48 vs 8 h 06 de sommeil · 1 h 17 de REM contre 57 min",
+      "key": "period:global|sleep_architecture|text:la continuité du sommeil accompagne tes journées à fort volume|les séances dépassant 300 reps sont précédées de nuits à 8 h 48 vs 8 h 06 de sommeil, 1 h 17 de rem contre 57 min. l’éca",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "period": "today",
+          "kind": "disc_sleep_architecture",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "id": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "period": "7d",
+          "kind": "disc_sleep_architecture",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La baisse de volume se lit dans la composition des familles de séances",
+      "beforeKind": "disc_program_family_volume_decomposition",
+      "beforePeriod": "7d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "Principales contributions\nPectoraux, Triceps (et 2 autres variantes) : −850 reps\nStreet Workout et Endurance fondamentale, Street Workout et Cardio : −537 reps",
+      "key": "period:global|program_family_volume_decomposition|text:la baisse de volume se lit dans la composition des familles de séances|le volume classique diminue (2166 → 738). les journées de renforcement classique passent de 6 à 4. pectoraux, tric",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : La baisse de volume se lit dans la composition des familles de séances",
+      "softHits": [
+        {
+          "id": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nmercre",
+          "title": "La baisse de volume se lit dans la composition des familles de séances",
+          "period": "7d",
+          "kind": "disc_program_family_volume_decomposition",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le programme prouvé et la séance réalisée ne se confondent pas",
+      "beforeKind": "disc_program_practice",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "2026-12-08 0/0",
+      "key": "dates:2026-12-08|program_practice|text:le programme prouvé et la séance réalisée ne se confondent pas|1 jour avec un plan historiquement prouvé.",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "beforeKind": "disc_sleep_assoc",
+      "beforePeriod": "7d",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "11/12 ≥ 300 · 5/13 < 250",
+      "key": "period:global|sleep_assoc|text:autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil|sur 12 séances dépassant 300 reps, 11 ont été précédées d'au moins 7 h 30 de sommeil (91,7 %). parmi les 13 séances s",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+          "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+          "period": "today",
+          "kind": "disc_sleep_assoc",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "id": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+          "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+          "period": "7d",
+          "kind": "disc_sleep_assoc",
+          "disposition": "demoted_sleep_redundancy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Cette semaine sépare deux zones de sommeil",
+      "beforeKind": "disc_sleep_zones",
+      "beforePeriod": "7d",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "≥ 8 h n=19 · < 7 h 30 n=6",
+      "key": "period:global|sleep_zones|text:cette semaine sépare deux zones de sommeil|dans tes séances documentées, deux zones ont assez de nuits : au-dessus de 8 h, 19 nuits et environ 298 répétitions le l",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_zones|period:global|ep:na|aspect:default|t:cette semaine sépare trois zones de sommeil|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+          "title": "Cette semaine sépare trois zones de sommeil",
+          "period": "7d",
+          "kind": "disc_sleep_zones",
+          "disposition": "demoted_sleep_redundancy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "beforeKind": "disc_session_family_variant",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "lundi/vendredi · socle commun avec variantes",
+      "key": "pop:programmed_structure|session_family_variant|text:deux modèles de séance apparentés redistribuent un socle commun|deux modèles de séance du programme sont apparentées : ils partagent 8 mouvements documentés (identifiants / libellés d’",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Deux modèles de séance apparentés redistribuent un socle commun",
+      "softHits": [
+        {
+          "id": "session_family|sessionFamily:1|lundi|vendredi",
+          "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+          "period": "7d",
+          "kind": "disc_session_family_variant",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "session_family|sessionFamily:1|lundi|vendredi",
+          "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+          "period": "30d",
+          "kind": "disc_session_family_variant",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Quadriceps: moins de jours d’exposition qu’en période précédente",
+      "beforeKind": "disc_muscle_exposure_shift",
+      "beforePeriod": "30d",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "quads 10→5 j · mono 208→0 · cmp=solid",
+      "key": "grp:quads|muscle_exposure_shift|text:quadriceps : moins de jours d’exposition qu’en période précédente|sur deux fenêtres comparables de 19+ jours d’activité (11 octobre 2026→9 novembre 2026 puis 10 novembre 2026→9 décembre ",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Quadriceps: moins de jours d’exposition qu’en période précédente",
+      "softHits": [
+        {
+          "id": "disc_muscle_exposure_shift|grp:quads|win:2026-11-10:2026-12-09|aspect:default",
+          "title": "Quadriceps: moins de jours d’exposition qu’en période précédente",
+          "period": "30d",
+          "kind": "disc_muscle_exposure_shift",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La baisse de volume se lit dans la composition des familles de séances",
+      "beforeKind": "disc_program_family_volume_decomposition",
+      "beforePeriod": "30d",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "Principales contributions\nStreet Workout et Endurance fondamentale, Street Workout et Cardio : −844 reps\nPectoraux, Triceps (et 2 autres variantes) : +434 reps\nBiceps, Pectoraux (et 2 autres variantes) : +120 reps",
+      "key": "period:global|program_family_volume_decomposition|text:la baisse de volume se lit dans la composition des familles de séances|le volume classique diminue (5688 → 5428). les journées de renforcement classique passent de 17 à 19. street worko",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : La baisse de volume se lit dans la composition des familles de séances",
+      "softHits": [
+        {
+          "id": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nmercre",
+          "title": "La baisse de volume se lit dans la composition des familles de séances",
+          "period": "7d",
+          "kind": "disc_program_family_volume_decomposition",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Ces 30 jours: moins de répétitions par journée entraînée que sur Les 30 jours d'avant",
+      "beforeKind": "disc_th_rhythm_trajectory",
+      "beforePeriod": "30d",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "rhythm",
+      "key": "period:activity|th_rhythm|text:ces 30 jours : moins de répétitions par journée entraînée que sur les 30 jours d'avant|sur ces 30 jours, chaque journée de renforcement totalise environ 317 répétitions (19 journées), contre environ 370 sur ",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Ces 30 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "softHits": [
+        {
+          "id": "disc_th_rhythm_trajectory|period:activity|fact:rate|30d|Les 30 jours d'avant|aspect:default",
+          "title": "Ces 30 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant",
+          "period": "30d",
+          "kind": "disc_th_rhythm_trajectory",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La structure du mois se lit dans les ratios, pas seulement dans le total",
+      "beforeKind": "disc_ratio_structure",
+      "beforePeriod": "30d",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "poussée/tirage 55,5 % / 30,2 % · bas du corps 6,3 % du volume identifié · densité non calculable (durée surtout chronométrée sur les défis)",
+      "key": "period:global|ratio_structure|3158,1717,6028",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : La structure du mois se lit dans les ratios, pas seulement dans le total",
+      "softHits": [
+        {
+          "id": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure du mois se lit dans les ratios, pas|e:poussée/tirage 55,4 % / 30,4 % ·",
+          "title": "La structure du mois se lit dans les ratios, pas seulement dans le total",
+          "period": "30d",
+          "kind": "disc_ratio_structure",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Ton régime d'entraînement s'est installé à 4,3 séances / semaine",
+      "beforeKind": "disc_ms_regime",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "2,8 → 4,3 / sem.",
+      "key": "name:ton régime d'entraînement s'est installé à 4,3 séances / semaine|ms_regime|text:ton régime d'entraînement s'est installé à 4,3 séances / semaine|depuis 6 semaines, tu t'entraînes 4,3 fois par semaine, contre 2,8 sur les 6 semaines d'av",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+      "softHits": [
+        {
+          "id": "disc_ms_regime|name:ton régime d'entraînement s'est installé à 4,5 séances / semaine|gap:2026-12-09|null|aspect:default",
+          "title": "Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+          "period": "30d",
+          "kind": "disc_ms_regime",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_ms_regime|name:ton régime d'entraînement s'est installé à 4,5 séances / semaine|gap:2026-12-09|null|aspect:default",
+          "title": "Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+          "period": "3m",
+          "kind": "disc_ms_regime",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_ms_regime|name:ton régime d'entraînement s'est installé à 4,5 séances / semaine|gap:2026-12-09|null|aspect:default",
+          "title": "Ton régime d'entraînement s'est installé à 4,5 séances / semaine",
+          "period": "6m",
+          "kind": "disc_ms_regime",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "novembre 2026 (portion dans la fenêtre) concentre la part la plus productive de la période",
+      "beforeKind": "disc_best_month",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "novembre 2026 · 4 664 reps · 77,4 % · partiel",
+      "key": "dates:2026-11-10,2026-11-11,2026-11-13|best_month|text:novembre 2026 (portion dans la fenêtre) concentre la part la plus productive de la période|novembre 2026 (portion dans la fenêtre) totalise 4 664 reps en 14 jours avec séance dans la fe",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : novembre 2026 (portion dans la fenêtre) concentre la part la plus productive de la période",
+      "softHits": [
+        {
+          "id": "disc_best_month|dates:2026-11-10,2026-11-11,2026-11-13|dates:2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30|aspect:default",
+          "title": "novembre 2026 (portion dans la fenêtre) concentre la part la plus productive de la période",
+          "period": "30d",
+          "kind": "disc_best_month",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le haut du corps travaille surtout en poussée",
+      "beforeKind": "disc_th_pushPull_journey",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "pushPull",
+      "key": "period:activity|th_pushPull|3158,1717",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Le haut du corps travaille surtout en poussée",
+      "softHits": [
+        {
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|30d|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": "30d",
+          "kind": "disc_th_pushPull_journey",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|3m|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": "3m",
+          "kind": "disc_th_pushPull_journey",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": "6m",
+          "kind": "disc_th_pushPull_journey",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "beforeKind": "disc_sleep_assoc",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "11/12 ≥ 300 · 5/11 < 250",
+      "key": "period:global|sleep_assoc|text:autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil|sur 12 séances dépassant 300 reps, 11 ont été précédées d'au moins 7 h 30 de sommeil (91,7 %). parmi les 11 séances s",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+          "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+          "period": "today",
+          "kind": "disc_sleep_assoc",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "id": "disc_sleep_assoc|period:global|ep:na|aspect:default|t:autour de 7 h 30, les journées fortes et les jou|e:20/24 ≥ 300 · 9/20 < 250",
+          "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+          "period": "7d",
+          "kind": "disc_sleep_assoc",
+          "disposition": "demoted_sleep_redundancy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Exposition musculaire: rythme en évolution",
+      "beforeKind": "disc_p7_recovery_context",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "Biceps · frequency_changing · écart 1 j.",
+      "key": "period:global|p7_recovery_context|text:exposition musculaire : rythme en évolution|la fréquence d’exposition primaire de biceps change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈4.0 ex",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Exposition musculaire: rythme en évolution",
+      "softHits": [
+        {
+          "id": "p7|disc_p7_recovery_context|x",
+          "title": "Exposition musculaire: rythme en évolution",
+          "period": "7d",
+          "kind": "disc_p7_recovery_context",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "p7|disc_p7_recovery_context|x",
+          "title": "Exposition musculaire: rythme en évolution",
+          "period": "30d",
+          "kind": "disc_p7_recovery_context",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le volume de ces 30 jours reste proche de la période précédente",
+      "beforeKind": "disc_volume_shape",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "6 028 vs 6 288 · −4,1 %",
+      "key": "dates:2026-11-10,2026-11-11,2026-11-13|volume_shape|6028",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Le volume de ces 30 jours reste proche de la période précédente",
+      "softHits": [
+        {
+          "id": "disc_volume_shape|dates:2026-11-10,2026-11-11,2026-11-13|dates:2026-11-10,2026-11-11,2026-11-13,2026-11-14,2026-11-16,2026-11-17,2026-11-18,2026-11-20,2026-11-23,2026-11-24,2026-11-27,2026-11-28,2026-11-29,2026-11-30,2026-12-01,2026-12-02,2026-12-04,2026-12-06,2026-12-07,2026-12-08|aspect:default",
+          "title": "Le volume de ces 30 jours reste proche de la période précédente",
+          "period": "30d",
+          "kind": "disc_volume_shape",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+      "beforeKind": "disc_muscle_share_shift",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "quadriceps 7,1 % → 3,0 %",
+      "key": "grp:quads|muscle_share_shift|text:la part attribuée aux quadriceps a diminué plus vite que le volume global|les quadriceps représentent actuellement 3,0 % du volume musculaire attribué (indicatif), contre 7,1 % sur les 30 jours ",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : La part attribuée aux quadriceps a diminué plus vite que le volume global",
+      "softHits": [
+        {
+          "id": "disc_muscle_share_shift|grp:quads|ep:na|aspect:default",
+          "title": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+          "period": "30d",
+          "kind": "disc_muscle_share_shift",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_muscle_share_shift|grp:quads|ep:na|aspect:default",
+          "title": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+          "period": "3m",
+          "kind": "disc_muscle_share_shift",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_muscle_share_shift|grp:quads|ep:na|aspect:default",
+          "title": "La part attribuée aux quadriceps a diminué plus vite que le volume global",
+          "period": "6m",
+          "kind": "disc_muscle_share_shift",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La continuité du sommeil accompagne tes journées à fort volume",
+      "beforeKind": "disc_sleep_architecture",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "8 h 48 vs 7 h 48 de sommeil · 1 h 17 de REM contre 59 min",
+      "key": "period:global|sleep_architecture|text:la continuité du sommeil accompagne tes journées à fort volume|les séances dépassant 300 reps sont précédées de nuits à 8 h 48 vs 7 h 48 de sommeil, 1 h 17 de rem contre 59 min. l’éca",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "period": "today",
+          "kind": "disc_sleep_architecture",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "id": "disc_sleep_architecture|period:global|ep:na|aspect:default|t:la continuité du sommeil accompagne tes journées|e:9 h 06 vs 8 h de sommeil · 1 h 1",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "period": "7d",
+          "kind": "disc_sleep_architecture",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La structure du travail du mois se lit dans les parts classifiables",
+      "beforeKind": "disc_stimulus_mix",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "poly 59,1 % · classé 5 428 · indéterminé 600",
+      "key": "period:activity|stimulus_mix|text:la structure du travail du mois se lit dans les parts classifiables|ces 30 jours répartissent 6 028 reps identifiées ainsi : 59,1 % de mouvements polyarticulaires contre 40,9 % d'isolation",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : La structure du travail du mois se lit dans les parts classifiables",
+      "softHits": [
+        {
+          "id": "disc_stimulus_mix|period:activity|ep:na|aspect:default",
+          "title": "La structure du travail du mois se lit dans les parts classifiables",
+          "period": "30d",
+          "kind": "disc_stimulus_mix",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Sur le mois, le volume se sépare nettement selon le sommeil précédent",
+      "beforeKind": "disc_sleep_month",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "6 028 reps · ≥ 7 h 30 318 · < 7 h 30 216",
+      "key": "period:global|sleep_month|text:sur le mois, le volume se sépare nettement selon le sommeil précédent|sur les 30 derniers jours, tu as réalisé 19 jours d'entraînement pour 6 028 reps, soit environ 317 reps par jour entraîn",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_month|period:global|ep:na|aspect:default|t:sur le mois, le volume se sépare nettement selon|e:6 360 reps · ≥ 7 h 30 301 · < 7 ",
+          "title": "Sur le mois, le volume se sépare nettement selon le sommeil précédent",
+          "period": "30d",
+          "kind": "disc_sleep_month",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+      "beforeKind": "disc_freq_progress_low",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "low · 3 j · net_rise",
+      "key": "ex:306|freq_progress_low|text:face pull : le total monte surtout parce que tu t’entraînes plus souvent|sur la période, tu es passé de 1 à 3 séances, pour un volume moyen par séance qui reste proche (≈60 → ≈60 sur les fenêtr",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:306|fact:emergence|306|stable_format",
+          "title": "Face pull: le total monte surtout parce que tu t’entraînes plus souvent",
+          "period": "30d",
+          "kind": "disc_emergence",
+          "disposition": "deepening_of_collective"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Les pectoraux portent 17,8 % du volume de ces 30 jours",
+      "beforeKind": "disc_muscle_now",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "4 groupes · 5 694 reps attribuées (indicatif)",
+      "key": "period:global|muscle|text:les pectoraux portent 17,8 % du volume de ces 30 jours|1 072 reps attribuées à les pectoraux sur 6 028 reps de la fenêtre, contre 1 050 pour les épaules, 1 036 pour les tricep",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_muscle_now|period:global|ep:na|aspect:default|t:les pectoraux portent 18,5 % du volume de ces 30|e:4 groupes · 6 017 reps attribuée",
+          "title": "Les pectoraux portent 18,5 % du volume de ces 30 jours",
+          "period": "30d",
+          "kind": "disc_muscle_now",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La poussée domine nettement le tirage du mois",
+      "beforeKind": "disc_push_pull",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "dos 785 · pecs+triceps 2 108",
+      "key": "period:activity|push_pull|text:la poussée domine nettement le tirage du mois|ces 30 jours totalisent environ 785 reps attribuées dos contre 2 108 reps pectoraux + triceps (et 3 158 en comptant auss",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : La poussée domine nettement le tirage de ces 7 jours",
+      "softHits": [
+        {
+          "id": "disc_push_pull|period:activity|ep:na|aspect:default",
+          "title": "La poussée domine nettement le tirage de ces 7 jours",
+          "period": "7d",
+          "kind": "disc_push_pull",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_push_pull|period:activity|ep:na|aspect:default",
+          "title": "La poussée domine nettement le tirage du mois",
+          "period": "30d",
+          "kind": "disc_push_pull",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_push_pull|period:activity|ep:na|aspect:default",
+          "title": "La poussée domine nettement le tirage de la période",
+          "period": "3m",
+          "kind": "disc_push_pull",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Les pas de ces 30 jours sont en dessous de ton niveau des 30 jours d'avant",
+      "beforeKind": "disc_steps_level",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "6 205 vs 7 491 pas",
+      "key": "period:global|steps_level|text:les pas de ces 30 jours sont en dessous de ton niveau des 30 jours d'avant|les jours avec un compte de pas exploitable se situent autour de 6 205 pas (médiane, 25 jours — les jours à 0 technique ",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Les pas de ces 30 jours sont en dessous de ton niveau des 30 jours d'avant",
+      "softHits": [
+        {
+          "id": "disc_steps_level|period:global|ep:na|aspect:default|t:les pas de ces 30 jours sont en dessous de ton n|e:6 318 vs 7 491 pas",
+          "title": "Les pas de ces 30 jours sont en dessous de ton niveau des 30 jours d'avant",
+          "period": "30d",
+          "kind": "disc_steps_level",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Les jours sans séance portent moins de pas que les jours entraînés",
+      "beforeKind": "disc_steps_split",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "entraîné 6 551 · sans séance 2 294",
+      "key": "period:global|steps_split|text:les jours sans séance portent moins de pas que les jours entraînés|sur ces 30 jours, les jours entraînés tournent autour de 6 551 pas (19 jours) et les jours sans séance autour de 2 294 p",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Les jours sans séance portent moins de pas que les jours entraînés",
+      "softHits": [
+        {
+          "id": "disc_steps_split|period:global|ep:na|aspect:default|t:les jours sans séance portent moins de pas que l|e:entraîné 6 876 · sans séance 1 7",
+          "title": "Les jours sans séance portent moins de pas que les jours entraînés",
+          "period": "30d",
+          "kind": "disc_steps_split",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_steps_split|period:global|ep:na|aspect:default|t:les jours sans séance portent moins de pas que l|e:entraîné 6 768 · sans séance 4 8",
+          "title": "Les jours sans séance portent moins de pas que les jours entraînés",
+          "period": "3m",
+          "kind": "disc_steps_split",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_steps_split|period:global|ep:na|aspect:default|t:les jours sans séance portent moins de pas que l|e:entraîné 6 841 · sans séance 4 3",
+          "title": "Les jours sans séance portent moins de pas que les jours entraînés",
+          "period": "1y",
+          "kind": "disc_steps_split",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Fréquence et charge ne coïncident pas",
+      "beforeKind": "disc_p36_freq_vs_volume_weekday",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "true · per_active_day · lundi, vendredi · mercredi · 100 · 426 · 426 · 3 · descriptive_tendency · 298.5 · 358.2 · Fréquence d’activité ≠ quantité par séance active",
+      "key": "period:global|p36_freq_vs_volume_weekday|text:fréquence et charge ne coïncident pas|tu t’entraînes plus régulièrement le lundi et le vendredi (100 % des occurrences éligibles enregistrées), mais tes séanc",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Fréquence et charge ne coïncident pas",
+      "softHits": [
+        {
+          "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, m",
+          "title": "Fréquence et charge ne coïncident pas",
+          "period": "30d",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+          "title": "Fréquence et charge ne coïncident pas",
+          "period": "3m",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+          "title": "Fréquence et charge ne coïncident pas",
+          "period": "6m",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+      "beforeKind": "disc_quarter_profile",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "trimestre 15 243 reps",
+      "key": "period:global|quarter_profile|15243",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+      "softHits": [
+        {
+          "id": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+          "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+          "period": "7d",
+          "kind": "disc_quarter_profile",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+          "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+          "period": "30d",
+          "kind": "disc_quarter_profile",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 575 reps",
+          "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+          "period": "3m",
+          "kind": "disc_quarter_profile",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Les kcal actives journalières ne mesurent pas la séance",
+      "beforeKind": "disc_kcal_profile",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "12 162 kcal · 42 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions)",
+      "key": "period:global|kcal_profile|text:les kcal actives journalières ne mesurent pas la séance|les 12 162 kcal actives journalières cumulées ce mois additionnent le suivi de la journée. ce ne sont pas des kcal dépen",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Les kcal actives journalières ne mesurent pas la séance",
+      "softHits": [
+        {
+          "id": "disc_kcal_profile|period:global|ep:na|aspect:default|t:les kcal actives journalières ne mesurent pas la|e:4 128 kcal · 6 min chronométrées",
+          "title": "Les kcal actives journalières ne mesurent pas la séance",
+          "period": "7d",
+          "kind": "disc_kcal_profile",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_kcal_profile|period:global|ep:na|aspect:default|t:les kcal actives journalières ne mesurent pas la|e:13 938 kcal · 48 min chronométré",
+          "title": "Les kcal actives journalières ne mesurent pas la séance",
+          "period": "30d",
+          "kind": "disc_kcal_profile",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le mardi concentre plus souvent les séances de renforcement",
+      "beforeKind": "disc_rhythm_weekday",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "mardi 4 · dimanche 2",
+      "key": "period:global|rhythm_weekday|text:le mardi concentre plus souvent les séances de renforcement|sur 19 jours actifs, le mardi revient 4 fois (1 392 reps), contre 2 pour le dimanche (656 reps). la répartition hebdomad",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Le mardi concentre plus souvent les séances de renforcement",
+      "softHits": [
+        {
+          "id": "disc_rhythm_weekday|period:global|fact:rhythm|weekday|2|aspect:default",
+          "title": "Le mardi concentre plus souvent les séances de renforcement",
+          "period": "30d",
+          "kind": "disc_rhythm_weekday",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Jours habituellement actifs",
+      "beforeKind": "disc_p36_weekday_regularity",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "",
+      "key": "period:global|p36_weekday_regularity|text:jours habituellement actifs|sur cette période, lundi, vendredi présentent des fréquences d’entraînement classique enregistré proches (environ 100 % ",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Jours habituellement actifs",
+      "softHits": [
+        {
+          "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+          "title": "Jours habituellement actifs",
+          "period": "30d",
+          "kind": "disc_p36_weekday_regularity",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+          "title": "Jours habituellement actifs",
+          "period": "3m",
+          "kind": "disc_p36_weekday_regularity",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+          "title": "Jours habituellement actifs",
+          "period": "6m",
+          "kind": "disc_p36_weekday_regularity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "arc 8 (fenêtre 3) · hausse nette · 33.3 %",
+      "key": "ex:304|exercise_progress|text:élévations latérales : le total monte surtout parce que tu t’entraînes plus souvent|sur la période, tu es passé de 1 à 3 séances, pour un volume moyen par séance qui reste proche (≈60 → ≈60 sur les fenêtr",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:304|fact:emergence|304|stable_format",
+          "title": "Élévations latérales: le total monte surtout parce que tu t’entraînes plus souvent",
+          "period": "30d",
+          "kind": "disc_emergence",
+          "disposition": "deepening_of_collective"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Suivi de plan: preuve historique indisponible",
+      "beforeKind": "disc_plan_data_insufficient",
+      "beforePeriod": "30d",
+      "beforeDisposition": "secondary_autonomous",
+      "beforeEvidence": "aucun jour de plan figé · 9 jours de réalisé seul",
+      "key": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 9 jours ",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_methodologique_ou_pending",
+      "argument": "Carte de limite méthodologique / pending — souvent absente du rejeu post-filtre.",
+      "softHits": [
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "today",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        },
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 4 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "7d",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "beforeKind": "disc_sleep_family",
+      "beforePeriod": "30d",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "poussée 65,0 % · tirage 102,9 %",
+      "key": "period:global|sleep_family|text:après une nuit courte, poussée et tirage ne conservent pas le même volume relatif|après une nuit de moins de 7 h, tes séances de poussée conservent 65,0 % de leur volume habituel, tandis que tes séances",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+          "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+          "period": "today",
+          "kind": "disc_sleep_family",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "id": "disc_sleep_family|period:global|ep:na|aspect:default|t:après une nuit courte, poussée et tirage ne cons|e:poussée 68,2 % · tirage 103,3 %",
+          "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+          "period": "7d",
+          "kind": "disc_sleep_family",
+          "disposition": "demoted_sleep_redundancy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le sommeil se sépare en deux zones de volume",
+      "beforeKind": "disc_sleep_zones",
+      "beforePeriod": "30d",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "≥ 8 h n=17 · < 7 h 30 n=6",
+      "key": "period:global|sleep_zones|text:le sommeil se sépare en deux zones de volume|sur les 30 jours, deux zones ont assez de nuits : au-dessus de 8 h, 17 nuits et environ 316 répétitions le lendemain ; s",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_zones|period:global|ep:na|aspect:default|t:le sommeil se sépare en trois zones de volume|e:≥ 8 h n=38 · 7 h 30–8 h n=2 · < ",
+          "title": "Le sommeil se sépare en trois zones de volume",
+          "period": "30d",
+          "kind": "disc_sleep_zones",
+          "disposition": "demoted_sleep_redundancy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Tes heures de coucher restent dispersées, avec un écart typique d'environ 120 min",
+      "beforeKind": "disc_sleep_regularity",
+      "beforePeriod": "30d",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "IQR coucher 120 min",
+      "key": "period:global|sleep_regularity|text:tes heures de coucher restent dispersées, avec un écart typique d'environ 120 min. le rythme ne se résume donc pas à une heure habituelle unique : l'heure à laquelle la nuit commence change fortement d'un",
+      "disposition": "meme_famille_conclusion_differente_ou_redondance",
+      "classification": "meme_decouverte_autre_identite_ou_redondance_sommeil",
+      "argument": "Sommeil : redondance / identité de phénomène différente entre éditions.",
+      "softHits": [
+        {
+          "id": "disc_sleep_regularity|period:global|ep:na|aspect:default|t:tes heures de coucher restent dispersées, avec u|e:IQR coucher 129 min",
+          "title": "Tes heures de coucher restent dispersées, avec un écart typique d'environ 129 min",
+          "period": "30d",
+          "kind": "disc_sleep_regularity",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "id": "disc_sleep_regularity|period:global|ep:na|aspect:default|t:tes heures de coucher restent dispersées, avec u|e:IQR coucher 142 min",
+          "title": "Tes heures de coucher restent dispersées, avec un écart typique d'environ 142 min",
+          "period": "3m",
+          "kind": "disc_sleep_regularity",
+          "disposition": "demoted_sleep_redundancy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Le week-end, le coucher et le lever et la durée se décalent",
+      "beforeKind": "disc_sleep_weekend",
+      "beforePeriod": "30d",
+      "beforeDisposition": "demoted_sleep_redundancy",
+      "beforeEvidence": "le coucher et le lever et la durée",
+      "key": "period:global|sleep_weekend|text:le week-end, le coucher et le lever et la durée se décalent|le week-end, c’est le coucher et le lever et la durée qui se décalent, d’environ 137 min par rapport aux nuits de semain",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_redondance_sommeil",
+      "argument": "Disposition sommeil déjà déclassée ; absence après plausible.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Hyperextension: moins de répétitions par séance",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "6m",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "10 séances · baisse nette · -33.3 % · localized",
+      "key": "ex:703294235|emergence|text:hyperextension : moins de répétitions par séance|sur 10 séances, le volume moyen de répétitions enregistré pour hyperextension passe d’environ 48 à 32 répétitions par sé",
+      "disposition": "possible_effet_correction_ou_snapshot",
+      "classification": "possible_effet_correction_code_ou_snapshot",
+      "argument": "Kind trajectoire/émergence sans match — peut refléter changement de code ou clé d’identité ; incertitude conservée.",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:703294235|fact:emergence|703294235|stable_format",
+          "title": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+          "period": "6m",
+          "kind": "disc_emergence",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_emergence|ex:1433469569|fact:emergence|1433469569|same_sets_fewer_reps",
+          "title": "Tractions australiennes — prise serrée supination: moins de répétitions par séance",
+          "period": "6m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+      "beforeKind": "disc_composed_parallel_trajectories",
+      "beforePeriod": "6m",
+      "beforeDisposition": "consolidated",
+      "beforeEvidence": "ex:1433469569 · ex:146651247",
+      "key": "parallel|ex:1433469569+ex:146651247|span:quarter|sess:8|cal:113tqwv",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Tractions australiennes — prise serrée supination: le niveau historique se maintient",
+      "softHits": [
+        {
+          "id": "disc_format_consolidation|ex:1433469569|gap:2026-11-30|null|historical_maintenance",
+          "title": "Tractions australiennes — prise serrée supination: le niveau historique se maintient",
+          "period": "30d",
+          "kind": "disc_format_consolidation",
+          "disposition": "deepening_of_collective"
+        },
+        {
+          "id": "disc_emergence|ex:1433469569|fact:emergence|1433469569|same_sets_fewer_reps",
+          "title": "Tractions australiennes — prise serrée supination: moins de répétitions par séance",
+          "period": "3m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        },
+        {
+          "id": "disc_emergence|ex:146651247|fact:emergence|146651247|same_sets_more_reps",
+          "title": "Tractions australiennes — prise serrée supination: volume compatible avec une série supplémentaire",
+          "period": "3m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Face pull: volume par séance en hausse",
+      "beforeKind": "disc_freq_progress_low",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "low · 17 j · net_rise",
+      "key": "ex:306|freq_progress_low|text:face pull : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+      "disposition": "possible_effet_correction_ou_snapshot",
+      "classification": "possible_effet_correction_code_ou_snapshot",
+      "argument": "Kind trajectoire/émergence sans match — peut refléter changement de code ou clé d’identité ; incertitude conservée.",
+      "softHits": [
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+          "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_freq_progress_low",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_freq_progress_low",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Curl Zottman: volume par séance stable",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "6m",
+      "beforeDisposition": "family_cap_reserve",
+      "beforeEvidence": "6 séances · plateau · 0 %",
+      "key": "ex:298605878|emergence|text:curl zottman : volume par séance stable|curl zottman apparaît sur 6 séances réparties sur 50 jours — première présence connue dans l’historique disponible. le v",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Curl Zottman: volume par séance stable",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:298605878|fact:emergence|298605878|stable_format",
+          "title": "Curl Zottman: volume par séance stable",
+          "period": "3m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        },
+        {
+          "id": "disc_emergence|ex:298605878|fact:emergence|298605878|stable_format",
+          "title": "Curl Zottman: volume par séance stable",
+          "period": "6m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Curl marteau: volume par séance stable",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "6m",
+      "beforeDisposition": "family_cap_reserve",
+      "beforeEvidence": "6 séances · plateau · 0 %",
+      "key": "ex:1393146215|emergence|text:curl marteau : volume par séance stable|curl marteau apparaît sur 6 séances réparties sur 50 jours — première présence connue dans l’historique disponible. le v",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Curl marteau: volume par séance stable",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:1393146215|fact:emergence|1393146215|stable_format",
+          "title": "Curl marteau: volume par séance stable",
+          "period": "3m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        },
+        {
+          "id": "disc_emergence|ex:1393146215|fact:emergence|1393146215|stable_format",
+          "title": "Curl marteau: volume par séance stable",
+          "period": "6m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        },
+        {
+          "id": "disc_emergence|ex:204|fact:emergence|204|stable_format",
+          "title": "Curl marteau: volume par séance stable",
+          "period": "1y",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "100 heures d'entraînement cumulées",
+      "beforeKind": "disc_ms_hours",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "100 h · 112 séances",
+      "key": "name:100 heures d'entraînement cumulées|ms_hours|text:100 heures d'entraînement cumulées|il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. ce n'est pas seulement plus de répétitions : c",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "jalon_sans_correspondance_valeur",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+      "softHits": [],
+      "valueAwareHits": [],
+      "beforeSig": {
+        "km": null,
+        "hours": 100,
+        "pullups": null,
+        "reps": null,
+        "family": "training_hours"
+      }
+    },
+    {
+      "beforeTitle": "250 km cumulés en course",
+      "beforeKind": "disc_ms_km",
+      "beforePeriod": "6m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "250 km",
+      "key": "name:250 km cumulés en course|ms_km|text:250 km cumulés en course|le 27 septembre 2026, tu as franchi 250 km cumulés en course. le jalon se lit avec tes 90 sorties enregistrées, pas seul",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "jalon_sans_correspondance_valeur",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+      "softHits": [],
+      "valueAwareHits": [],
+      "beforeSig": {
+        "km": 250,
+        "hours": null,
+        "pullups": null,
+        "reps": null,
+        "family": "run_km"
+      }
+    },
+    {
+      "beforeTitle": "Élévations latérales: volume par séance en hausse",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "all",
+      "beforeDisposition": "secondary_to_structure",
+      "beforeEvidence": "17 séances · hausse nette · 33.3 %",
+      "key": "ex:304|exercise_progress|text:élévations latérales : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour élévations latérales passe d’environ 45 à 60 répétitions p",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+          "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_exercise_progress",
+          "disposition": "secondary_to_structure"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Des journées à volume proche racontent des séances différentes",
+      "beforeKind": "disc_near_equal_sessions",
+      "beforePeriod": "3m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "2026-10-17: 104 min ; 2026-10-13: 165 min ; 2026-09-30: 67 min",
+      "key": "pop:recorded_activity|near_equal_sessions|text:des journées à volume proche racontent des séances différentes|des journées à volume proche (536, 536, 524 répétitions) diffèrent par 17 octobre 2026: 104 min ; 13 octobre 2026: 165 m",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Des journées à volume proche racontent des séances différentes",
+      "softHits": [
+        {
+          "id": "near_equal|2026-12-01,2026-11-11,2026-11-18",
+          "title": "Des journées à volume proche racontent des séances différentes",
+          "period": "30d",
+          "kind": "disc_near_equal_sessions",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "near_equal|2026-08-09,2026-10-17,2026-10-13",
+          "title": "Des journées à volume proche racontent des séances différentes",
+          "period": "6m",
+          "kind": "disc_near_equal_sessions",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "near_equal|2026-08-09,2026-10-17,2026-10-13",
+          "title": "Des journées à volume proche racontent des séances différentes",
+          "period": "1y",
+          "kind": "disc_near_equal_sessions",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Cette période s'inscrit dans une pratique déjà documentée",
+      "beforeKind": "disc_freq_continuity",
+      "beforePeriod": "3m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "21/30 j. · 51/92 j.",
+      "key": "period:global|freq_continuity|text:cette période s'inscrit dans une pratique déjà documentée|la période se lit avec 21 jours entraînés sur les 30 derniers jours et 51 jours sur les 92 derniers jours, soit une fréq",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Cette période s'inscrit dans une pratique déjà documentée",
+      "softHits": [
+        {
+          "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:cette période s'inscrit dans une pratique déjà d|e:20/30 j. · 47/92 j.",
+          "title": "Cette période s'inscrit dans une pratique déjà documentée",
+          "period": "3m",
+          "kind": "disc_freq_continuity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Suivi de plan: preuve historique indisponible",
+      "beforeKind": "disc_plan_data_insufficient",
+      "beforePeriod": "3m",
+      "beforeDisposition": "secondary_autonomous",
+      "beforeEvidence": "aucun jour de plan figé · 40 jours de réalisé seul",
+      "key": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 40 jours",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_methodologique_ou_pending",
+      "argument": "Carte de limite méthodologique / pending — souvent absente du rejeu post-filtre.",
+      "softHits": [
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "today",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        },
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 4 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "7d",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes pseudo-planche: volume par séance en hausse",
+      "beforeKind": "disc_freq_progress_low",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "low · 12 j · net_rise",
+      "key": "ex:302|freq_progress_low|text:pompes pseudo-planche : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+          "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_freq_progress_low",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Phase collective d’augmentation de charge",
+      "beforeKind": "disc_composed_load_phase",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_cap",
+      "beforeEvidence": "Curl marteau 7→8 · Curl Zottman 5→6 · Développé militaire unilatéral 7→8 · Oiseaux 3→4 · Curl marteau 7→8",
+      "key": "period:global|composed_load_phase|text:phase collective d’augmentation de charge|5 hausses de charge sur 4 exercices distincts (changements observés 28 juillet 2026–1 août 2026) : curl marteau (7 → 8 k",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes diamant lentes: une séance atypique, pas encore une tendance",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "6m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "5×≈40 → 1×48",
+      "key": "ex:309|exercise_progress|text:pompes diamant lentes : une séance atypique, pas encore une tendance|sur les 6 dernières séances (dont 1 avant la période affichée, 5 dedans), l’écart sur pompes diamant lentes (≈30,3 → ≈41",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:309|dates:2026-06-17,2026-06-24,2026-07-22,2026-07-30,2026-08-27|same_sets_more_reps",
+          "title": "Pompes diamant lentes: davantage de répétitions par séance",
+          "period": "6m",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Ces derniers mois s'inscrivent dans une pratique déjà documentée",
+      "beforeKind": "disc_freq_continuity",
+      "beforePeriod": "6m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "21/30 j. · 105/183 j.",
+      "key": "period:global|freq_continuity|text:ces derniers mois s'inscrivent dans une pratique déjà documentée|la période se lit avec 21 jours entraînés sur les 30 derniers jours et 105 jours sur les 183 derniers jours, soit une fr",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Ces derniers mois s'inscrivent dans une pratique déjà documentée",
+      "softHits": [
+        {
+          "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces derniers mois s'inscrivent dans une pratique|e:20/30 j. · 101/183 j.",
+          "title": "Ces derniers mois s'inscrivent dans une pratique déjà documentée",
+          "period": "6m",
+          "kind": "disc_freq_continuity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La séance du 9 août 2026 s’écarte du profil habituel de la fenêtre",
+      "beforeKind": "unusual_session_decomposition",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "9 août 2026 · davantage de séries enregistrées",
+      "key": "period:global|unusual_session_decomposition|text:la séance du 9 août 2026 s’écarte du profil habituel de la fenêtre|cette séance compte 548 répétitions. elle s’écarte par davantage de séries enregistrées. pompes sur poignées avec gilet ",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Suivi de plan: preuve historique indisponible",
+      "beforeKind": "disc_plan_data_insufficient",
+      "beforePeriod": "6m",
+      "beforeDisposition": "secondary_autonomous",
+      "beforeEvidence": "aucun jour de plan figé · 95 jours de réalisé seul",
+      "key": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 95 jours",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_methodologique_ou_pending",
+      "argument": "Carte de limite méthodologique / pending — souvent absente du rejeu post-filtre.",
+      "softHits": [
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "today",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        },
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 4 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "7d",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Curl marteau: charge en hausse à format comparable",
+      "beforeKind": "ahp_resistance_same_format",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "ahp:ahp-v1-resistance-same-format|relation_verifiee_sur_faits",
+      "key": "ex:204|ahp_resistance_same_format|text:curl marteau : charge en hausse à format comparable|sur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (23 juillet 2026 → 28 juillet 2026). le total de ",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes déclinées: moins de répétitions par séance",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "19 séances · baisse nette · -18.7 % · 5×10→5×10 · localized",
+      "key": "ex:504|emergence|text:pompes déclinées : moins de répétitions par séance|sur 19 séances, le volume moyen de répétitions enregistré pour pompes déclinées passe d’environ 50 à 40,7 répétitions pa",
+      "disposition": "possible_effet_correction_ou_snapshot",
+      "classification": "possible_effet_correction_code_ou_snapshot",
+      "argument": "Kind trajectoire/émergence sans match — peut refléter changement de code ou clé d’identité ; incertitude conservée.",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:102|fact:emergence|102|same_sets_more_reps",
+          "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_emergence",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_emergence|ex:306|fact:emergence|306|more_sets_same_reps",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_emergence",
+          "disposition": "deepening_of_collective"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "octobre 2026 revient près du niveau de juin 2026",
+      "beforeKind": "disc_monthly_volume_arc",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "juin 2026 6 947 → septembre 2026 3 704 → novembre 2026 6 915",
+      "key": "period:global|monthly_volume_arc|text:octobre 2026 revient près du niveau de juin 2026|juin 2026 : 6 947 reps en 22 jours entraînés (≈316 / jour actif) → septembre 2026 : 3 704 reps en 13 jours (≈285 / jour ",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : octobre 2026 revient près du niveau de juin 2026",
+      "softHits": [
+        {
+          "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "title": "octobre 2026 revient près du niveau de juin 2026",
+          "period": "1y",
+          "kind": "disc_monthly_volume_arc",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "title": "octobre 2026 revient près du niveau de juin 2026",
+          "period": "2y",
+          "kind": "disc_monthly_volume_arc",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "title": "octobre 2026 revient près du niveau de juin 2026",
+          "period": "all",
+          "kind": "disc_monthly_volume_arc",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Tractions australiennes — prise large pronation: une séance atypique, pas encore une tendance",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "all",
+      "beforeDisposition": "family_cap_reserve",
+      "beforeEvidence": "22×≈48 → 1×48 · baisse ponctuelle",
+      "key": "ex:102|emergence|text:tractions australiennes — prise large pronation : une séance atypique, pas encore une tendance|tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence conn",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Tractions australiennes — prise large pronation s'efface de ta tirage",
+      "softHits": [
+        {
+          "id": "disc_family_fade|name:tractions australiennes — prise large pronation|dates:2026-10-12,2026-10-19,2026-10-26,2026-11-02|stable_format",
+          "title": "Tractions australiennes — prise large pronation s'efface de ta tirage",
+          "period": "7d",
+          "kind": "disc_family_fade",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_family_fade|name:tractions australiennes — prise large pronation|dates:2026-10-12,2026-10-19,2026-10-26,2026-11-02|stable_format",
+          "title": "Tractions australiennes — prise large pronation s'efface de ta tirage",
+          "period": "30d",
+          "kind": "disc_family_fade",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_ms_return|102|2026-11-30",
+          "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+          "period": "30d",
+          "kind": "disc_ms_return",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Dips: volume par séance stable",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "all",
+      "beforeDisposition": "family_cap_reserve",
+      "beforeEvidence": "25 séances · plateau · 0 % · 4×10→4×11 · mixed",
+      "key": "ex:103|emergence|text:dips : volume par séance stable|dips apparaît sur 25 séances réparties sur 329 jours — première présence connue dans l’historique disponible. le volume ",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Dips: volume par séance stable",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:503|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+          "title": "Dips: volume par séance stable",
+          "period": "30d",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+          "title": "Dips: volume par séance stable",
+          "period": "3m",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+          "title": "Dips: volume par séance stable",
+          "period": "6m",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "50 km cumulés en course",
+      "beforeKind": "disc_ms_km",
+      "beforePeriod": "1y",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "59,2 km",
+      "key": "name:50 km cumulés en course|ms_km|text:50 km cumulés en course|le 17 mars 2026, tu as franchi 50 km cumulés en course. le jalon se lit avec tes 26 sorties enregistrées, pas seulement ",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "jalon_meme_famille_valeur_differente",
+      "argument": "Même famille (run_km) mais valeur différente — softHit ≠ conservation. Ex. avant={\"km\":50,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"} vs après={\"km\":10,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"}",
+      "softHits": [
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "1y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": [],
+      "falseFriends": [
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "1y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous",
+          "compat": {
+            "ok": false,
+            "reason": "same_family_different_km",
+            "before": 50,
+            "after": 10
+          },
+          "afterSig": {
+            "km": 10,
+            "hours": null,
+            "pullups": null,
+            "reps": null,
+            "family": "run_km"
+          }
+        }
+      ]
+    },
+    {
+      "beforeTitle": "Objectif atteint: 10 tractions",
+      "beforeKind": "disc_ms_goal",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "20 reps · objectif 10",
+      "key": "name:objectif atteint : 10 tractions|ms_goal|text:objectif atteint : 10 tractions|le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. ce n'est plus u",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "jalon_sans_correspondance_valeur",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+      "softHits": [],
+      "valueAwareHits": [],
+      "beforeSig": {
+        "km": null,
+        "hours": null,
+        "pullups": 10,
+        "reps": null,
+        "family": "pullups"
+      }
+    },
+    {
+      "beforeTitle": "Tes sorties course changent avec le sommeil, pas seulement tes reps",
+      "beforeKind": "disc_sleep_cardio",
+      "beforePeriod": "1y",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "3,3 km · 1,2 km",
+      "key": "period:global|sleep_cardio|text:tes sorties course changent avec le sommeil, pas seulement tes reps|après les nuits d'au moins 7 h 30, tes sorties atteignent en moyenne 3,3 km, contre 1,2 km lorsque le sommeil passe sous",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_redondance_sommeil",
+      "argument": "Disposition sommeil déjà déclassée ; absence après plausible.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Cette année s'inscrit dans une pratique déjà documentée",
+      "beforeKind": "disc_freq_continuity",
+      "beforePeriod": "1y",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "21/30 j. · 166/365 j.",
+      "key": "period:global|freq_continuity|text:cette année s'inscrit dans une pratique déjà documentée|la période se lit avec 21 jours entraînés sur les 30 derniers jours et 166 jours sur les 365 derniers jours, soit une fr",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Cette année s'inscrit dans une pratique déjà documentée",
+      "softHits": [
+        {
+          "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:cette année s'inscrit dans une pratique déjà doc|e:20/30 j. · 131/365 j.",
+          "title": "Cette année s'inscrit dans une pratique déjà documentée",
+          "period": "1y",
+          "kind": "disc_freq_continuity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes diamant lentes: une séance atypique, pas encore une tendance",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "5×≈40 → 1×48",
+      "key": "ex:309|exercise_progress|text:pompes diamant lentes : une séance atypique, pas encore une tendance|l’écart sur pompes diamant lentes (≈30,3 → ≈41,3 répétitions par séance) est surtout tiré par une séance hors norme ; sa",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:309|dates:2026-05-27,2026-06-17,2026-06-24,2026-07-22,2026-07-30,2026-08-27|same_sets_more_reps",
+          "title": "Pompes diamant lentes: davantage de répétitions par séance",
+          "period": "all",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Suivi de plan: preuve historique indisponible",
+      "beforeKind": "disc_plan_data_insufficient",
+      "beforePeriod": "all",
+      "beforeDisposition": "secondary_autonomous",
+      "beforeEvidence": "aucun jour de plan figé · 114 jours de réalisé seul",
+      "key": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 114 jour",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_methodologique_ou_pending",
+      "argument": "Carte de limite méthodologique / pending — souvent absente du rejeu post-filtre.",
+      "softHits": [
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "today",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        },
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 4 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "period": "7d",
+          "kind": "disc_plan_data_insufficient",
+          "disposition": "secondary_autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "10 km cumulés en course",
+      "beforeKind": "disc_ms_km",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "18,9 km",
+      "key": "name:10 km cumulés en course|ms_km|text:10 km cumulés en course|le 5 novembre 2025, tu as franchi 10 km cumulés en course. le jalon se lit avec tes 5 sorties enregistrées, pas seulemen",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_jalon_valeur_equivalente",
+      "argument": "Jalon run_km valeur compatible après : 10 km cumulés en course",
+      "softHits": [
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "1y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "2y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "all",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": [
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "1y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous",
+          "compat": {
+            "ok": true,
+            "reason": "same_family_same_or_unspecified_value"
+          },
+          "afterSig": {
+            "km": 10,
+            "hours": null,
+            "pullups": null,
+            "reps": null,
+            "family": "run_km"
+          }
+        },
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "2y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous",
+          "compat": {
+            "ok": true,
+            "reason": "same_family_same_or_unspecified_value"
+          },
+          "afterSig": {
+            "km": 10,
+            "hours": null,
+            "pullups": null,
+            "reps": null,
+            "family": "run_km"
+          }
+        }
+      ]
+    },
+    {
+      "beforeTitle": "Tes sorties course changent avec le sommeil, pas seulement tes reps",
+      "beforeKind": "disc_sleep_cardio",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "4,2 km · 1,2 km",
+      "key": "period:global|sleep_cardio|text:tes sorties course changent avec le sommeil, pas seulement tes reps|après les nuits d'au moins 7 h 30, tes sorties atteignent en moyenne 4,2 km, contre 1,2 km lorsque le sommeil passe sous",
+      "disposition": "declassement_legitime",
+      "classification": "sortie_legitime_redondance_sommeil",
+      "argument": "Disposition sommeil déjà déclassée ; absence après plausible.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Ces deux années s'inscrivent dans une pratique déjà documentée",
+      "beforeKind": "disc_freq_continuity",
+      "beforePeriod": "2y",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "21/30 j. · 179/730 j.",
+      "key": "period:global|freq_continuity|text:ces deux années s'inscrivent dans une pratique déjà documentée|la période se lit avec 21 jours entraînés sur les 30 derniers jours et 179 jours sur les 730 derniers jours, soit une fr",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : Ces deux années s'inscrivent dans une pratique déjà documentée",
+      "softHits": [
+        {
+          "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:ces deux années s'inscrivent dans une pratique d|e:20/30 j. · 131/730 j.",
+          "title": "Ces deux années s'inscrivent dans une pratique déjà documentée",
+          "period": "2y",
+          "kind": "disc_freq_continuity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Volume mono: dominante poussée",
+      "beforeKind": "disc_muscle_movement_structure",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "push 11536 · pull 7050 · multi 12336",
+      "key": "period:global|muscle_movement_structure|text:volume mono : dominante poussée|du 20 octobre 2025 au 9 décembre 2026, le volume mono-principal compte 11 536 reps de poussée et 7 050 de tirage (plus 7",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Volume mono: dominante poussée",
+      "softHits": [
+        {
+          "id": "disc_muscle_movement_structure|period:global|win:2025-12-10:2026-12-09|aspect:default",
+          "title": "Volume mono: dominante poussée",
+          "period": "1y",
+          "kind": "disc_muscle_movement_structure",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_muscle_movement_structure|period:global|win:2024-12-10:2026-12-09|aspect:default",
+          "title": "Volume mono: dominante poussée",
+          "period": "2y",
+          "kind": "disc_muscle_movement_structure",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_muscle_movement_structure|period:global|win:2026-01-05:2026-12-09|aspect:default",
+          "title": "Volume mono: dominante poussée",
+          "period": "all",
+          "kind": "disc_muscle_movement_structure",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Fréquence et charge ne coïncident pas",
+      "beforeKind": "disc_p36_freq_vs_volume_weekday",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "true · per_active_day · lundi, vendredi · mercredi · 45 · 397.8 · 426 · 14 · repeated_habit · 279.7 · 335.64 · Fréquence d’activité ≠ quantité par séance active",
+      "key": "period:global|p36_freq_vs_volume_weekday|text:fréquence et charge ne coïncident pas|tu t’entraînes plus régulièrement le lundi et le vendredi (45 % des occurrences éligibles enregistrées), mais tes séance",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Fréquence et charge ne coïncident pas",
+      "softHits": [
+        {
+          "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, m",
+          "title": "Fréquence et charge ne coïncident pas",
+          "period": "30d",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+          "title": "Fréquence et charge ne coïncident pas",
+          "period": "3m",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_freq_vs_volume_weekday|period:global|ep:na|aspect:default|t:fréquence et charge ne coïncident pas|e:true · per_active_day · lundi, v",
+          "title": "Fréquence et charge ne coïncident pas",
+          "period": "6m",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "GTG hors séances classiques",
+      "beforeKind": "disc_p35_gtg_outside_classic",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "296 · 5 · 0 · 0 · 5 · 1.7 · true",
+      "key": "period:global|p35_gtg_outside_classic|1.7",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : GTG hors séances classiques",
+      "softHits": [
+        {
+          "id": "disc_p35_gtg_outside_classic|period:global|ep:na|aspect:default|t:gtg hors séances classiques|e:45 · 4 · 0 · 0 · 4 · 8.9 · true",
+          "title": "GTG hors séances classiques",
+          "period": "3m",
+          "kind": "disc_p35_gtg_outside_classic",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p35_gtg_outside_classic|period:global|ep:na|aspect:default|t:gtg hors séances classiques|e:82 · 5 · 0 · 0 · 5 · 6.1 · true",
+          "title": "GTG hors séances classiques",
+          "period": "6m",
+          "kind": "disc_p35_gtg_outside_classic",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p35_gtg_outside_classic|period:global|ep:na|aspect:default|t:gtg hors séances classiques|e:245 · 5 · 0 · 0 · 5 · 2 · true",
+          "title": "GTG hors séances classiques",
+          "period": "1y",
+          "kind": "disc_p35_gtg_outside_classic",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Jours habituellement actifs",
+      "beforeKind": "disc_p36_weekday_regularity",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "",
+      "key": "period:global|p36_weekday_regularity|text:jours habituellement actifs|sur cette période, lundi, vendredi présentent des fréquences d’entraînement classique enregistré proches (environ 45 % d",
+      "disposition": "changement_d_horizon",
+      "classification": "meme_decouverte_autre_horizon",
+      "argument": "Correspondance titre après : Jours habituellement actifs",
+      "softHits": [
+        {
+          "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+          "title": "Jours habituellement actifs",
+          "period": "30d",
+          "kind": "disc_p36_weekday_regularity",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+          "title": "Jours habituellement actifs",
+          "period": "3m",
+          "kind": "disc_p36_weekday_regularity",
+          "disposition": "autonomous"
+        },
+        {
+          "id": "disc_p36_weekday_regularity|period:global|ep:na|aspect:default|t:jours habituellement actifs|e:",
+          "title": "Jours habituellement actifs",
+          "period": "6m",
+          "kind": "disc_p36_weekday_regularity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "L’ensemble du suivi s'inscrit dans une pratique déjà documentée",
+      "beforeKind": "disc_freq_continuity",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "21/30 j. · 179/416 j.",
+      "key": "period:global|freq_continuity|text:l’ensemble du suivi s'inscrit dans une pratique déjà documentée|la période se lit avec 21 jours entraînés sur les 30 derniers jours et 179 jours sur les 416 derniers jours, soit une fr",
+      "disposition": "meme_phenomene_meme_conclusion",
+      "classification": "meme_decouverte_titre_equivalent",
+      "argument": "Correspondance titre après : L’ensemble du suivi s'inscrit dans une pratique déjà documentée",
+      "softHits": [
+        {
+          "id": "disc_freq_continuity|period:global|ep:na|aspect:default|t:l’ensemble du suivi s'inscrit dans une pratique |e:20/30 j. · 131/339 j.",
+          "title": "L’ensemble du suivi s'inscrit dans une pratique déjà documentée",
+          "period": "all",
+          "kind": "disc_freq_continuity",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    }
+  ],
+  "unjustifiedSample": [
+    {
+      "beforeTitle": "Les pectoraux portent 17,8 % du volume de ces 30 jours",
+      "beforeKind": "disc_muscle_now",
+      "beforePeriod": "30d",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "4 groupes · 5 694 reps attribuées (indicatif)",
+      "key": "period:global|muscle|text:les pectoraux portent 17,8 % du volume de ces 30 jours|1 072 reps attribuées à les pectoraux sur 6 028 reps de la fenêtre, contre 1 050 pour les épaules, 1 036 pour les tricep",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_muscle_now|period:global|ep:na|aspect:default|t:les pectoraux portent 18,5 % du volume de ces 30|e:4 groupes · 6 017 reps attribuée",
+          "title": "Les pectoraux portent 18,5 % du volume de ces 30 jours",
+          "period": "30d",
+          "kind": "disc_muscle_now",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "100 heures d'entraînement cumulées",
+      "beforeKind": "disc_ms_hours",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "100 h · 112 séances",
+      "key": "name:100 heures d'entraînement cumulées|ms_hours|text:100 heures d'entraînement cumulées|il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. ce n'est pas seulement plus de répétitions : c",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "jalon_sans_correspondance_valeur",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+      "softHits": [],
+      "valueAwareHits": [],
+      "beforeSig": {
+        "km": null,
+        "hours": 100,
+        "pullups": null,
+        "reps": null,
+        "family": "training_hours"
+      }
+    },
+    {
+      "beforeTitle": "250 km cumulés en course",
+      "beforeKind": "disc_ms_km",
+      "beforePeriod": "6m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "250 km",
+      "key": "name:250 km cumulés en course|ms_km|text:250 km cumulés en course|le 27 septembre 2026, tu as franchi 250 km cumulés en course. le jalon se lit avec tes 90 sorties enregistrées, pas seul",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "jalon_sans_correspondance_valeur",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+      "softHits": [],
+      "valueAwareHits": [],
+      "beforeSig": {
+        "km": 250,
+        "hours": null,
+        "pullups": null,
+        "reps": null,
+        "family": "run_km"
+      }
+    },
+    {
+      "beforeTitle": "Élévations latérales: volume par séance en hausse",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "all",
+      "beforeDisposition": "secondary_to_structure",
+      "beforeEvidence": "17 séances · hausse nette · 33.3 %",
+      "key": "ex:304|exercise_progress|text:élévations latérales : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour élévations latérales passe d’environ 45 à 60 répétitions p",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:304|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+          "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_exercise_progress",
+          "disposition": "secondary_to_structure"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes pseudo-planche: volume par séance en hausse",
+      "beforeKind": "disc_freq_progress_low",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "low · 12 j · net_rise",
+      "key": "ex:302|freq_progress_low|text:pompes pseudo-planche : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+          "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_freq_progress_low",
+          "disposition": "promoted_over_legacy"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes diamant lentes: une séance atypique, pas encore une tendance",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "6m",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "5×≈40 → 1×48",
+      "key": "ex:309|exercise_progress|text:pompes diamant lentes : une séance atypique, pas encore une tendance|sur les 6 dernières séances (dont 1 avant la période affichée, 5 dedans), l’écart sur pompes diamant lentes (≈30,3 → ≈41",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:309|dates:2026-06-17,2026-06-24,2026-07-22,2026-07-30,2026-08-27|same_sets_more_reps",
+          "title": "Pompes diamant lentes: davantage de répétitions par séance",
+          "period": "6m",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "50 km cumulés en course",
+      "beforeKind": "disc_ms_km",
+      "beforePeriod": "1y",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "59,2 km",
+      "key": "name:50 km cumulés en course|ms_km|text:50 km cumulés en course|le 17 mars 2026, tu as franchi 50 km cumulés en course. le jalon se lit avec tes 26 sorties enregistrées, pas seulement ",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "jalon_meme_famille_valeur_differente",
+      "argument": "Même famille (run_km) mais valeur différente — softHit ≠ conservation. Ex. avant={\"km\":50,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"} vs après={\"km\":10,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"}",
+      "softHits": [
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "1y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": [],
+      "falseFriends": [
+        {
+          "id": "disc_ms_km|name:10 km cumulés en course|gap:2026-03-17|null|aspect:default",
+          "title": "10 km cumulés en course",
+          "period": "1y",
+          "kind": "disc_ms_km",
+          "disposition": "autonomous",
+          "compat": {
+            "ok": false,
+            "reason": "same_family_different_km",
+            "before": 50,
+            "after": 10
+          },
+          "afterSig": {
+            "km": 10,
+            "hours": null,
+            "pullups": null,
+            "reps": null,
+            "family": "run_km"
+          }
+        }
+      ]
+    },
+    {
+      "beforeTitle": "Objectif atteint: 10 tractions",
+      "beforeKind": "disc_ms_goal",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "20 reps · objectif 10",
+      "key": "name:objectif atteint : 10 tractions|ms_goal|text:objectif atteint : 10 tractions|le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. ce n'est plus u",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "jalon_sans_correspondance_valeur",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation.",
+      "softHits": [],
+      "valueAwareHits": [],
+      "beforeSig": {
+        "km": null,
+        "hours": null,
+        "pullups": 10,
+        "reps": null,
+        "family": "pullups"
+      }
+    },
+    {
+      "beforeTitle": "Pompes diamant lentes: une séance atypique, pas encore une tendance",
+      "beforeKind": "disc_exercise_progress",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "5×≈40 → 1×48",
+      "key": "ex:309|exercise_progress|text:pompes diamant lentes : une séance atypique, pas encore une tendance|l’écart sur pompes diamant lentes (≈30,3 → ≈41,3 répétitions par séance) est surtout tiré par une séance hors norme ; sa",
+      "disposition": "meme_famille_conclusion_differente",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation.",
+      "softHits": [
+        {
+          "id": "disc_exercise_progress|ex:309|dates:2026-05-27,2026-06-17,2026-06-24,2026-07-22,2026-07-30,2026-08-27|same_sets_more_reps",
+          "title": "Pompes diamant lentes: davantage de répétitions par séance",
+          "period": "all",
+          "kind": "disc_exercise_progress",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    }
+  ],
+  "possibleSample": [
+    {
+      "beforeTitle": "Le programme prouvé et la séance réalisée ne se confondent pas",
+      "beforeKind": "disc_program_practice",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "2026-12-08 0/0",
+      "key": "dates:2026-12-08|program_practice|text:le programme prouvé et la séance réalisée ne se confondent pas|1 jour avec un plan historiquement prouvé.",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Hyperextension: moins de répétitions par séance",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "6m",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "10 séances · baisse nette · -33.3 % · localized",
+      "key": "ex:703294235|emergence|text:hyperextension : moins de répétitions par séance|sur 10 séances, le volume moyen de répétitions enregistré pour hyperextension passe d’environ 48 à 32 répétitions par sé",
+      "disposition": "possible_effet_correction_ou_snapshot",
+      "classification": "possible_effet_correction_code_ou_snapshot",
+      "argument": "Kind trajectoire/émergence sans match — peut refléter changement de code ou clé d’identité ; incertitude conservée.",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:703294235|fact:emergence|703294235|stable_format",
+          "title": "Hyperextension: plusieurs séances récentes sous le niveau habituel",
+          "period": "6m",
+          "kind": "disc_emergence",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_emergence|ex:1433469569|fact:emergence|1433469569|same_sets_fewer_reps",
+          "title": "Tractions australiennes — prise serrée supination: moins de répétitions par séance",
+          "period": "6m",
+          "kind": "disc_emergence",
+          "disposition": "family_cap_reserve"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Face pull: volume par séance en hausse",
+      "beforeKind": "disc_freq_progress_low",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "low · 17 j · net_rise",
+      "key": "ex:306|freq_progress_low|text:face pull : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+      "disposition": "possible_effet_correction_ou_snapshot",
+      "classification": "possible_effet_correction_code_ou_snapshot",
+      "argument": "Kind trajectoire/émergence sans match — peut refléter changement de code ou clé d’identité ; incertitude conservée.",
+      "softHits": [
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|same_sets_more_reps",
+          "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_freq_progress_low",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|more_sets_same_reps",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_freq_progress_low",
+          "disposition": "autonomous"
+        }
+      ],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Phase collective d’augmentation de charge",
+      "beforeKind": "disc_composed_load_phase",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_cap",
+      "beforeEvidence": "Curl marteau 7→8 · Curl Zottman 5→6 · Développé militaire unilatéral 7→8 · Oiseaux 3→4 · Curl marteau 7→8",
+      "key": "period:global|composed_load_phase|text:phase collective d’augmentation de charge|5 hausses de charge sur 4 exercices distincts (changements observés 28 juillet 2026–1 août 2026) : curl marteau (7 → 8 k",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "La séance du 9 août 2026 s’écarte du profil habituel de la fenêtre",
+      "beforeKind": "unusual_session_decomposition",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "9 août 2026 · davantage de séries enregistrées",
+      "key": "period:global|unusual_session_decomposition|text:la séance du 9 août 2026 s’écarte du profil habituel de la fenêtre|cette séance compte 548 répétitions. elle s’écarte par davantage de séries enregistrées. pompes sur poignées avec gilet ",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Curl marteau: charge en hausse à format comparable",
+      "beforeKind": "ahp_resistance_same_format",
+      "beforePeriod": "all",
+      "beforeDisposition": "autonomous",
+      "beforeEvidence": "ahp:ahp-v1-resistance-same-format|relation_verifiee_sur_faits",
+      "key": "ex:204|ahp_resistance_same_format|text:curl marteau : charge en hausse à format comparable|sur un format documenté comparable (3×12), la charge passe de 7 à 8 kg (23 juillet 2026 → 28 juillet 2026). le total de ",
+      "disposition": "indetermine_faute_de_preuve",
+      "classification": "possible_couverture_identique_cle_differente",
+      "argument": "Horizon long : proximité 1y/2y/all possible — pas prouvé.",
+      "softHits": [],
+      "valueAwareHits": []
+    },
+    {
+      "beforeTitle": "Pompes déclinées: moins de répétitions par séance",
+      "beforeKind": "disc_emergence",
+      "beforePeriod": "all",
+      "beforeDisposition": "promoted_over_legacy",
+      "beforeEvidence": "19 séances · baisse nette · -18.7 % · 5×10→5×10 · localized",
+      "key": "ex:504|emergence|text:pompes déclinées : moins de répétitions par séance|sur 19 séances, le volume moyen de répétitions enregistré pour pompes déclinées passe d’environ 50 à 40,7 répétitions pa",
+      "disposition": "possible_effet_correction_ou_snapshot",
+      "classification": "possible_effet_correction_code_ou_snapshot",
+      "argument": "Kind trajectoire/émergence sans match — peut refléter changement de code ou clé d’identité ; incertitude conservée.",
+      "softHits": [
+        {
+          "id": "disc_emergence|ex:102|fact:emergence|102|same_sets_more_reps",
+          "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_emergence",
+          "disposition": "promoted_over_legacy"
+        },
+        {
+          "id": "disc_emergence|ex:306|fact:emergence|306|more_sets_same_reps",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "period": "all",
+          "kind": "disc_emergence",
+          "disposition": "deepening_of_collective"
+        }
+      ],
+      "valueAwareHits": []
+    }
+  ]
+}

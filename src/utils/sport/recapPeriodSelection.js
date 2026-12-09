@@ -764,8 +764,27 @@ export function selectPeriodDiscoveriesWithTrace(discoveries, insightHistory = n
     sorted.forEach((d) => {
       if (!isMilestoneKind(d.kind)) return;
       if ((d.nature || 'trajectory') !== angle) return;
-      if ((familyCount[angle].milestone || 0) >= cap) return;
-      if (usedKind.has(d.kind)) return;
+      const usedMs = familyCount[angle].milestone || 0;
+      if (usedMs >= cap) {
+        // Soft overflow : autre occurrence (exerciseId distinct), pas un second
+        // slot pour le même exercice / le même kind sans identité.
+        const distinctId = Boolean(d.metrics?.exerciseId);
+        const alreadySameId = (flatSelected() || []).some(
+          (s) =>
+            isMilestoneKind(s.kind) &&
+            s.metrics?.exerciseId != null &&
+            String(s.metrics.exerciseId) === String(d.metrics.exerciseId)
+        );
+        const softOk =
+          distinctId &&
+          !alreadySameId &&
+          usedMs < cap + 2 &&
+          (d.informativeValue || 0) >= 70;
+        if (!softOk) return;
+      }
+      // Même kind + ids distincts = occurrences distinctes (pas un doublon de kind).
+      // Aligné sur canTake : usedKind ne bloque que sans exerciseId.
+      if (!d.metrics?.exerciseId && usedKind.has(d.kind)) return;
       if (usedIdentity.has(discoveryIdentity(d))) return;
       if ((d.score || 0) < 44) return;
       // F5 : jalons (ex. disc_ms_return) soumis aux rivalités de phénomène

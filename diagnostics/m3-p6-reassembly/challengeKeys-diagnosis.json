@@ -1,0 +1,10 @@
+{
+  "liveSourcesChallenges": null,
+  "injectedFrom": "backup.data.enduranceData.challenges",
+  "challengeCount": 1,
+  "fingerprintChallengeKeys": 1,
+  "digest": "8498d04b",
+  "expectedDigest": "ecc502e6",
+  "digestMatch": false,
+  "note": "LIVE_INPUTS.sources.challenges était null — cause principale du digest 57b08762 en L1F"
+}

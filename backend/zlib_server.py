@@ -981,3 +981,10 @@ try:
     register_knowledge_routes(app, _auth_get_user_from_access_token, _knowledge_db_conn)
 except Exception as _knowledge_exc:
     print(f"[zlib_server] Routes Base de connaissances non chargées: {_knowledge_exc}", flush=True)
+
+try:
+    from api_v1_assistant_host import register_assistant_host_routes
+
+    register_assistant_host_routes(app, _auth_get_user_from_access_token)
+except Exception as _assistant_host_exc:
+    print(f"[zlib_server] Routes assistant-host non chargées: {_assistant_host_exc}", flush=True)

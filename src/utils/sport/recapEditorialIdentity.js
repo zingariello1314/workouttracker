@@ -221,7 +221,10 @@ export function returnEpisodeCollapseKey(d) {
   const name = normalizeReturnExerciseName(d);
   const eid = d?.metrics?.exerciseId != null ? String(d.metrics.exerciseId) : '';
   const ymd = returnEventYmd(d);
-  if (name && ymd) return `ep:${name}|${ymd}`;
+  // Inclure l’id de stockage quand présent : même nom + même date ≠ même occurrence.
+  if (eid && name && ymd) return `ep:${eid}|${name}|${ymd}`;
+  if (eid && ymd) return `ep:${eid}|${ymd}`;
+  if (name && ymd && !eid) return `ep:${name}|${ymd}`;
   if (eid) return `id:${eid}`;
   if (name && !eid) return `name:${name}`;
   return '';

@@ -1,0 +1,103 @@
+{
+  "kind": "ma3c-c5-campaign-A-L",
+  "generatedAt": "2026-12-09T05:52:00.000Z",
+  "baselineNote": "Pas de baseline pré-raccordement exécutée dans cette session. Référence contrôlée = empreinte d'ouverture MA3C-OPENING-FINGERPRINT + bancs Node/HTTP de cette session. Aucune comparaison rétrospective inventée.",
+  "profiles": "fixtures isolées session pair/redeem ; pas FakeProvider",
+  "rows": [
+    {
+      "id": "A",
+      "scenario": "Assistant désactivé",
+      "result": "observé via lifecycle stop : ports 8791/11434 non joignables après stop complet",
+      "evidence": "lifecycle-chronology.json#ports_after_full_stop",
+      "metrics": "N/A (service arrêté)"
+    },
+    {
+      "id": "B",
+      "scenario": "Assistant actif, modèle déchargé",
+      "result": "unload keep_alive=0 exécuté ; démon Ollama reste écoute",
+      "evidence": "lifecycle-chronology.json#unload",
+      "metrics": "provider available dépend de latence probe"
+    },
+    {
+      "id": "C",
+      "scenario": "Modèle chargé",
+      "result": "qwen3.5:4b utilisé par générations ; load_duration dans métriques Ollama",
+      "evidence": "conversation-campaign.json",
+      "metrics": "load_duration / eval_duration par turn"
+    },
+    {
+      "id": "D",
+      "scenario": "Génération réelle",
+      "result": "ok — 5 scénarios + personnalité",
+      "evidence": "conversation-campaign.json, personality-matrix.json",
+      "metrics": "firstFragmentMs et totalMs par turn"
+    },
+    {
+      "id": "E",
+      "scenario": "Trinity visible",
+      "result": "UI Accueil permanente capturée (shell MI)",
+      "evidence": "screenshots/ma3c-accueil.png",
+      "metrics": "qualitatif UI"
+    },
+    {
+      "id": "F",
+      "scenario": "Trinity masquée",
+      "result": "navigation hors MI possible (Sport/Home) ; pas de mesure GPU comparative navigateur dans cette session",
+      "evidence": "limitation documentée",
+      "status": "partial"
+    },
+    {
+      "id": "G",
+      "scenario": "Laboratoire pendant génération",
+      "result": "non exécuté navigateur bout-en-bout ; compteurs Flux stables pendant SSE (Node)",
+      "evidence": "streaming-rebuild-counters.json",
+      "status": "partial_proxy"
+    },
+    {
+      "id": "H",
+      "scenario": "Navigation Sport pendant génération",
+      "result": "non exécuté UI ; pas de preuve Long Task navigateur",
+      "status": "not_executed"
+    },
+    {
+      "id": "I",
+      "scenario": "Annulation",
+      "result": "cancel HTTP 200, transportClosed=true, idle ~235ms, REPRISE_OK",
+      "evidence": "conversation-campaign.json#cancelRecover",
+      "inferenceAbortProven": false
+    },
+    {
+      "id": "J",
+      "scenario": "Crash",
+      "result": "non forcé (destructif)",
+      "status": "not_executed"
+    },
+    {
+      "id": "K",
+      "scenario": "Redémarrage",
+      "result": "chronologie stop→start→pair→génération→unload→stop→restore OK",
+      "evidence": "lifecycle-chronology.json"
+    },
+    {
+      "id": "L",
+      "scenario": "Arrêt complet",
+      "result": "assistant+ollama stop ; restore ensuite pour clôture",
+      "evidence": "lifecycle-chronology.json"
+    }
+  ],
+  "sseDoesNotTriggerSportRecalc": {
+    "proven": "architectural + compteurs Flux Node pendant stream",
+    "browserLongTasks": "not_measured"
+  },
+  "interruptedShells": [
+    {
+      "note": "Shells diagnostic antérieurs interrompus : relancés ou remplacés par scripts ma3c-* de cette session",
+      "replacementEvidence": [
+        "conversation-campaign.json",
+        "lifecycle-chronology.json",
+        "c0-rebuild-cold-compare.json",
+        "host-security-matrix.json"
+      ]
+    }
+  ]
+}

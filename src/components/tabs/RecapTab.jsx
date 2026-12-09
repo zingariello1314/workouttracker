@@ -357,15 +357,36 @@ const RecapTab = ({ isActive = true }) => {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const publication = recapAssessment?.insightsPublication || null;
+    const fp =
+      publication?.dataFingerprint ||
+      publication?.fingerprint ||
+      recapAssessment?.dataFingerprint ||
+      null;
     const exportState = {
       selectedPeriod: deferredPeriod,
       analysisStatus,
       analysisPeriod,
       publicationPeriod: publication?.period || null,
       publicationStatus: publication?.status || null,
+      publicationId: publication?.publicationId || publication?.id || null,
       windowStart: publication?.windowStart || periodWindow?.start || null,
       windowEnd: publication?.windowEnd || periodWindow?.end || null,
-      edition: analysisEditionKey()
+      analysisWindow: periodWindow || null,
+      edition: analysisEditionKey(),
+      // Diagnostic : revision/fingerprint des données (≠ analysisEdition code)
+      fingerprintDigest:
+        (typeof fp === 'string' ? fp : fp?.digest) ||
+        publication?.dataFingerprintDigest ||
+        null,
+      dataRevision:
+        publication?.dataRevision ||
+        recapAssessment?.dataRevision ||
+        (typeof fp === 'object' ? fp?.digest : null) ||
+        null,
+      liveFingerprint: typeof fp === 'object' ? fp : fp ? { digest: fp } : null,
+      insights: recapAssessment?.insights || null,
+      insightsPublication: publication,
+      cacheStatus: publication?.cacheHit ? 'hit' : publication?.fromCache ? 'hit' : null
     };
     window.momentumAnalysisExportState = exportState;
     window.dispatchEvent(new CustomEvent('momentum:analysis-export-state', { detail: exportState }));

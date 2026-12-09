@@ -1,0 +1,837 @@
+{
+  "schema": "momentum.m3FinalJalonReconciliation.v2",
+  "auditSource": "diagnostics/m3-final-acceptance/ANALYTICAL_AUDIT.json",
+  "garmin": {
+    "activityCount": 0,
+    "totalKm": 0,
+    "crossings": {
+      "10": null,
+      "50": null,
+      "250": null
+    },
+    "sample": [],
+    "nesting": {
+      "shape": "no_activities_field",
+      "keys": [
+        "dailyMetricsDays",
+        "firstDay",
+        "lastDay",
+        "dailyMetrics",
+        "hasSleep",
+        "hasHrv"
+      ]
+    }
+  },
+  "durations": {
+    "sessionDurationEntries": 1,
+    "knownDurationSessions": 0,
+    "unknownDurationSessions": 1,
+    "knownHours": 0,
+    "garminActivityHours": 0,
+    "note": "112 séances ≠ 112 durées connues — ne pas confondre"
+  },
+  "cases": {
+    "50km": {
+      "before": [
+        {
+          "period": "1y",
+          "title": "50 km cumulés en course",
+          "body": "Le 17 mars 2026, tu as franchi 50 km cumulés en course. Le jalon se lit avec tes 26 sorties enregistrées, pas seulement le dernier GPS.",
+          "disposition": "autonomous"
+        }
+      ],
+      "after": [],
+      "after10ConfusionCheck": {
+        "matchedByOldRegexBug": 0,
+        "matchedByAnchored50": 0,
+        "matched10Only": 3,
+        "note": "L’ancienne regex /50\\s*km cumul/i capturait aussi « 250 km cumulés »"
+      },
+      "sourceCrossing": {
+        "10": null,
+        "50": null,
+        "250": null
+      },
+      "decision": "Indéterminé : aucune activité course Garmin dans LIVE (dailyMetrics seulement) — ne pas invalider ni forcer 50 km",
+      "status": "indeterminate_garmin_activities_absent"
+    },
+    "250km": {
+      "before": [
+        {
+          "period": "3m",
+          "title": "250 km cumulés en course",
+          "body": "Le 27 septembre 2026, tu as franchi 250 km cumulés en course. Le jalon se lit avec tes 90 sorties enregistrées, pas seulement le dernier GPS.",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "6m",
+          "title": "250 km cumulés en course",
+          "body": "Le 27 septembre 2026, tu as franchi 250 km cumulés en course. Le jalon se lit avec tes 90 sorties enregistrées, pas seulement le dernier GPS.",
+          "disposition": "autonomous"
+        }
+      ],
+      "after": [],
+      "sourceCrossing": null,
+      "totalKm": 0,
+      "status": "indeterminate_garmin_activities_absent"
+    },
+    "100h": {
+      "before": [
+        {
+          "period": "3m",
+          "title": "100 heures d'entraînement cumulées",
+          "body": "Il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. Ce n'est pas seulement plus de répétitions: c'est du temps réellement passé à t'entraîner, cumulé séance après séance."
+        },
+        {
+          "period": "6m",
+          "title": "100 heures d'entraînement cumulées",
+          "body": "Il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. Ce n'est pas seulement plus de répétitions: c'est du temps réellement passé à t'entraîner, cumulé séance après séance."
+        },
+        {
+          "period": "1y",
+          "title": "100 heures d'entraînement cumulées",
+          "body": "Il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. Ce n'est pas seulement plus de répétitions: c'est du temps réellement passé à t'entraîner, cumulé séance après séance."
+        },
+        {
+          "period": "2y",
+          "title": "100 heures d'entraînement cumulées",
+          "body": "Il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. Ce n'est pas seulement plus de répétitions: c'est du temps réellement passé à t'entraîner, cumulé séance après séance."
+        },
+        {
+          "period": "all",
+          "title": "100 heures d'entraînement cumulées",
+          "body": "Il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. Ce n'est pas seulement plus de répétitions: c'est du temps réellement passé à t'entraîner, cumulé séance après séance."
+        }
+      ],
+      "after": [],
+      "durations": {
+        "sessionDurationEntries": 1,
+        "knownDurationSessions": 0,
+        "unknownDurationSessions": 1,
+        "knownHours": 0,
+        "garminActivityHours": 0,
+        "note": "112 séances ≠ 112 durées connues — ne pas confondre"
+      },
+      "status": "likely_invalid_if_based_on_session_count_without_durations"
+    },
+    "10_tractions": {
+      "before": [
+        {
+          "period": "7d",
+          "title": "La reprise collective se poursuit cette semaine",
+          "disposition": "demoted_memory_familiarity",
+          "body": "La reprise commencée le 2026-10-30 après environ 2 semaines d’interruption individuelle (médiane) avait déjà été confirmée (2026-11-06, 2026-11-13…) ; elle se poursuit le 2026-12-04 : Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles, Tractions pronation, Tractions australiennes — prise serrée supination, Hyperextension, Tractions supination. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads, fessiers, hamstrings — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Tractions australiennes — prise pronation, Dips, Pompes déclinées…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Ce n’est pas une première confirmation : l’épisode était déjà documenté avant cette fenêtre.",
+          "kind": "disc_collective_return",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "30d",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "3m",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "6m",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "promoted_over_legacy",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Tractions supination (autour de 15 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "6m",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "deepening_of_collective",
+          "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Tractions australiennes — prise large pronation: une séance atypique, pas encore une tendance",
+          "disposition": "family_cap_reserve",
+          "body": "Tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Oiseaux (autour de 43 répétitions par séance) restent stables.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Objectif atteint: 10 tractions",
+          "disposition": "autonomous",
+          "body": "Le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. Ce n'est plus une projection: c'est un palier franchi, le 5 janvier 2026.",
+          "kind": "disc_ms_goal",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "autonomous",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Tractions pronation: le plus souvent présent",
+          "disposition": "autonomous",
+          "body": "Tractions pronation apparaît sur 27 journées de la période — c’est l’exercice le plus souvent présent en séances classiques.",
+          "kind": "disc_p36_exercise_dominant_freq",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "deepening_of_collective",
+          "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Tractions australiennes — prise large pronation: une séance atypique, pas encore une tendance",
+          "disposition": "family_cap_reserve",
+          "body": "Tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Oiseaux (autour de 43 répétitions par séance) restent stables.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Objectif atteint: 10 tractions",
+          "disposition": "autonomous",
+          "body": "Le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. Ce n'est plus une projection: c'est un palier franchi, le 5 janvier 2026.",
+          "kind": "disc_ms_goal",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "autonomous",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Tractions pronation: le plus souvent présent",
+          "disposition": "autonomous",
+          "body": "Tractions pronation apparaît sur 27 journées de la période — c’est l’exercice le plus souvent présent en séances classiques.",
+          "kind": "disc_p36_exercise_dominant_freq",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "deepening_of_collective",
+          "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Sur les séances où les séries sont détaillées, le format reste identique (3 × 15): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Volume sans tendance early→late claire, avec variabilité entre séances. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Tractions australiennes — prise large pronation: une séance atypique, pas encore une tendance",
+          "disposition": "family_cap_reserve",
+          "body": "Tractions australiennes — prise large pronation apparaît sur 23 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Une seule séance hors norme réduit la moyenne récente, sans permettre de conclure à un recul ou une hausse installés. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Oiseaux (autour de 43 répétitions par séance) restent stables.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Objectif atteint: 10 tractions",
+          "disposition": "autonomous",
+          "body": "Le 5 janvier 2026, tu as atteint 20 tractions pronation, l'objectif de 10 tractions que tu t'étais fixé. Ce n'est plus une projection: c'est un palier franchi, le 5 janvier 2026.",
+          "kind": "disc_ms_goal",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Face pull: volume par séance en hausse",
+          "disposition": "autonomous",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Tractions pronation: le plus souvent présent",
+          "disposition": "autonomous",
+          "body": "Tractions pronation apparaît sur 27 journées de la période — c’est l’exercice le plus souvent présent en séances classiques.",
+          "kind": "disc_p36_exercise_dominant_freq",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        }
+      ],
+      "after": [
+        {
+          "period": "7d",
+          "title": "La reprise collective se poursuit cette semaine",
+          "disposition": "demoted_memory_familiarity",
+          "body": "La reprise commencée le 2026-10-30 après environ 2 semaines d’interruption individuelle (médiane) avait déjà été confirmée (2026-11-06, 2026-11-13…) ; elle se poursuit le 2026-12-04 : Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles, Tractions pronation, Tractions australiennes — prise serrée supination, Hyperextension, Tractions supination. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads, fessiers, hamstrings — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Tractions australiennes — prise pronation, Dips, Pompes déclinées…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Ce n’est pas une première confirmation : l’épisode était déjà documenté avant cette fenêtre.",
+          "kind": "disc_collective_return",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "7d",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "deepening_of_collective",
+          "body": "Sur ces 7 jours, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 1 séance. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "30d",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "30d",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "secondary_to_structure",
+          "body": "Au fil des séances de ces 30 jours, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 2 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "3m",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "3m",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "secondary_to_structure",
+          "body": "Sur ce trimestre, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 6 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "6m",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "promoted_over_legacy",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Tractions supination (autour de 15 répétitions par séance) restent stables.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "6m",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "6m",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "secondary_to_structure",
+          "body": "À travers les phases de ces 6 mois, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 7 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+          "disposition": "promoted_over_legacy",
+          "body": "L’écart sur Tractions australiennes — prise large pronation (≈48 → ≈48 répétitions par séance) est surtout tiré par une séance hors norme; sans elle, la tendance nette disparaît. Cette trajectoire (enregistrement distinct) s’arrête au 30 novembre 2026 — créneau typique: lundi; une autre ligne porte le même nom sans être fusionnée. Le nombre de séries reste proche de 4; les répétitions par série augmentent (environ 10 → 12). La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Oiseaux (autour de 43 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "deepening_of_collective",
+          "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "autonomous",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Tractions pronation: le plus souvent présent",
+          "disposition": "autonomous",
+          "body": "Tractions pronation apparaît sur 27 journées de la période — c’est l’exercice le plus souvent présent en séances classiques.",
+          "kind": "disc_p36_exercise_dominant_freq",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "1y",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "secondary_to_structure",
+          "body": "Dans l’historique documenté de cette année, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 7 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+          "disposition": "promoted_over_legacy",
+          "body": "L’écart sur Tractions australiennes — prise large pronation (≈48 → ≈48 répétitions par séance) est surtout tiré par une séance hors norme; sans elle, la tendance nette disparaît. Cette trajectoire (enregistrement distinct) s’arrête au 30 novembre 2026 — créneau typique: lundi; une autre ligne porte le même nom sans être fusionnée. Le nombre de séries reste proche de 4; les répétitions par série augmentent (environ 10 → 12). La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Oiseaux (autour de 43 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "deepening_of_collective",
+          "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "autonomous",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Tractions pronation: le plus souvent présent",
+          "disposition": "autonomous",
+          "body": "Tractions pronation apparaît sur 27 journées de la période — c’est l’exercice le plus souvent présent en séances classiques.",
+          "kind": "disc_p36_exercise_dominant_freq",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "2y",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "secondary_to_structure",
+          "body": "Dans l’historique documenté, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 7 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+          "disposition": "promoted_over_legacy",
+          "body": "L’écart sur Tractions australiennes — prise large pronation (≈48 → ≈48 répétitions par séance) est surtout tiré par une séance hors norme; sans elle, la tendance nette disparaît. Cette trajectoire (enregistrement distinct) s’arrête au 30 novembre 2026 — créneau typique: lundi; une autre ligne porte le même nom sans être fusionnée. Le nombre de séries reste proche de 4; les répétitions par série augmentent (environ 10 → 12). La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) et Oiseaux (autour de 43 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "deepening_of_collective",
+          "body": "Sur 17 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. La trajectoire (creux puis reprise) porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_emergence",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Face pull: volume compatible avec une série supplémentaire",
+          "disposition": "autonomous",
+          "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Face pull passe d’environ 45 à 60 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une hausse d’environ 33,3 %. Les détails disponibles correspondent à des structures 3 × 15 puis 4 × 15 (hausse d’environ 33,3 % du volume par séance). Ces structures documentées se répètent ensuite, sans prouver une saisie manuelle de chaque série. Il ne s’agit donc pas seulement d’une séance exceptionnelle: le journal montre une organisation du travail reproduite. La hausse porte surtout ici, tandis que Tractions pronation (autour de 19 répétitions par séance) et Tractions australiennes — prise large pronation (autour de 44 répétitions par séance) et Tractions australiennes — prise pronation (autour de 48 répétitions par séance) restent stables. Cela montre une augmentation maintenue du volume réalisé, sans suffire à démontrer à elle seule une progression physiologique.",
+          "kind": "disc_freq_progress_low",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "La reprise de tractions pronation est devenue durable",
+          "disposition": "autonomous",
+          "body": "24 séances en 198 jours, alors que l'interruption avait duré 126 jours. Ce n'est plus l'événement du retour: c'est la continuité qui s'installe.",
+          "kind": "disc_ms_return_durable",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Tractions pronation: le plus souvent présent",
+          "disposition": "autonomous",
+          "body": "Tractions pronation apparaît sur 27 journées de la période — c’est l’exercice le plus souvent présent en séances classiques.",
+          "kind": "disc_p36_exercise_dominant_freq",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        },
+        {
+          "period": "all",
+          "title": "Tractions pronation: un niveau plus haut se répète",
+          "disposition": "secondary_to_structure",
+          "body": "Dans l’historique documenté de cette année, tractions pronation répète un niveau plus haut, autour de 20 répétitions, au-dessus des 16 d'avant. Le niveau s'appuie sur 19 séances de l'historique. La fenêtre en contient 7 séances. La référence est la médiane des séances qui précèdent ce palier, autour de 16 répétitions, pas une autre comparaison de la trajectoire.",
+          "kind": "disc_format_consolidation",
+          "metrics": {
+            "maxSet": null,
+            "sessionReps": null
+          }
+        }
+      ],
+      "rule": "20 reps cumulées ≠ max 10 consécutives ; objectif utilisateur non démontré → abstention légitime possible",
+      "status": "likely_legitimate_removal_if_objective_inferred"
+    },
+    "collective_load": {
+      "before": [
+        {
+          "period": "6m",
+          "title": "Phase collective d’augmentation de charge",
+          "body": "5 hausses de charge sur 4 exercices distincts (Changements observés 28 juillet 2026–1 août 2026): curl marteau (7 → 8 kg, 2 hausses), curl Zottman (5 → 6 kg), développé militaire unilatéral (7 → 8 kg), oiseaux (3 → 4 kg). Pour la majorité, le format de séries/répétitions reste comparable: la progression porte sur la charge, pas sur une hausse de volume de répétitions. Ce n’est pas une affirmation de force maximale ni d’hypertrophie — seulement une phase documentée d’augmentation de charge externe.",
+          "kind": "disc_composed_load_phase"
+        },
+        {
+          "period": "1y",
+          "title": "Phase collective d’augmentation de charge",
+          "body": "5 hausses de charge sur 4 exercices distincts (Changements observés 28 juillet 2026–1 août 2026): curl marteau (7 → 8 kg, 2 hausses), curl Zottman (5 → 6 kg), développé militaire unilatéral (7 → 8 kg), oiseaux (3 → 4 kg). Pour la majorité, le format de séries/répétitions reste comparable: la progression porte sur la charge, pas sur une hausse de volume de répétitions. Ce n’est pas une affirmation de force maximale ni d’hypertrophie — seulement une phase documentée d’augmentation de charge externe.",
+          "kind": "disc_composed_load_phase"
+        },
+        {
+          "period": "2y",
+          "title": "Phase collective d’augmentation de charge",
+          "body": "5 hausses de charge sur 4 exercices distincts (Changements observés 28 juillet 2026–1 août 2026): curl marteau (7 → 8 kg, 2 hausses), curl Zottman (5 → 6 kg), développé militaire unilatéral (7 → 8 kg), oiseaux (3 → 4 kg). Pour la majorité, le format de séries/répétitions reste comparable: la progression porte sur la charge, pas sur une hausse de volume de répétitions. Ce n’est pas une affirmation de force maximale ni d’hypertrophie — seulement une phase documentée d’augmentation de charge externe.",
+          "kind": "disc_composed_load_phase"
+        },
+        {
+          "period": "all",
+          "title": "Phase collective d’augmentation de charge",
+          "body": "5 hausses de charge sur 4 exercices distincts (Changements observés 28 juillet 2026–1 août 2026): curl marteau (7 → 8 kg, 2 hausses), curl Zottman (5 → 6 kg), développé militaire unilatéral (7 → 8 kg), oiseaux (3 → 4 kg). Pour la majorité, le format de séries/répétitions reste comparable: la progression porte sur la charge, pas sur une hausse de volume de répétitions. Ce n’est pas une affirmation de force maximale ni d’hypertrophie — seulement une phase documentée d’augmentation de charge externe.",
+          "kind": "disc_composed_load_phase"
+        }
+      ],
+      "afterParents": [],
+      "afterIndividuals": [
+        {
+          "period": "today",
+          "title": "En attendant la séance, ta semaine récente a déjà une forme",
+          "kind": "disc_pending_context",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "today",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "kind": "disc_sleep_architecture",
+          "disposition": "demoted_sleep_redundancy"
+        },
+        {
+          "period": "7d",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "kind": "disc_sleep_architecture",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "7d",
+          "title": "Un bloc dépasse le niveau de séance de ces 7 jours",
+          "kind": "disc_calendar_rhythm",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "7d",
+          "title": "Aucune course n’est enregistrée ces 7 jours",
+          "kind": "disc_no_running",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "30d",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "kind": "disc_sleep_architecture",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "30d",
+          "title": "Ces 30 jours mêlent un bloc chargé et un creux",
+          "kind": "disc_calendar_rhythm",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "30d",
+          "title": "Fréquence et charge ne coïncident pas",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "30d",
+          "title": "Aucune course n’est enregistrée ce mois",
+          "kind": "disc_no_running",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "3m",
+          "title": "La continuité du sommeil accompagne tes journées à fort volume",
+          "kind": "disc_sleep_architecture",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "3m",
+          "title": "Fréquence et charge ne coïncident pas",
+          "kind": "disc_p36_freq_vs_volume_weekday",
+          "disposition": "autonomous"
+        },
+        {
+          "period": "3m",
+          "title": "Le trimestre a un volume et un rythme, pas seulement un total",
+          "kind": "disc_volume_shape",
+          "disposition": "autonomous"
+        }
+      ],
+      "status": "parent_may_be_legitimately_absent_if_individuals_preserved"
+    }
+  },
+  "unjustifiedOpen": [
+    {
+      "title": "Les pectoraux portent 17,8 % du volume de ces 30 jours",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "disposition": "meme_famille_conclusion_differente",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation."
+    },
+    {
+      "title": "100 heures d'entraînement cumulées",
+      "classification": "jalon_sans_correspondance_valeur",
+      "disposition": "indetermine_faute_de_preuve",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation."
+    },
+    {
+      "title": "250 km cumulés en course",
+      "classification": "jalon_sans_correspondance_valeur",
+      "disposition": "indetermine_faute_de_preuve",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation."
+    },
+    {
+      "title": "Élévations latérales: volume par séance en hausse",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "disposition": "meme_famille_conclusion_differente",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation."
+    },
+    {
+      "title": "Pompes pseudo-planche: volume par séance en hausse",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "disposition": "meme_famille_conclusion_differente",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation."
+    },
+    {
+      "title": "Pompes diamant lentes: une séance atypique, pas encore une tendance",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "disposition": "meme_famille_conclusion_differente",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation."
+    },
+    {
+      "title": "50 km cumulés en course",
+      "classification": "jalon_meme_famille_valeur_differente",
+      "disposition": "meme_famille_conclusion_differente",
+      "argument": "Même famille (run_km) mais valeur différente — softHit ≠ conservation. Ex. avant={\"km\":50,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"} vs après={\"km\":10,\"hours\":null,\"pullups\":null,\"reps\":null,\"family\":\"run_km\"}"
+    },
+    {
+      "title": "Objectif atteint: 10 tractions",
+      "classification": "jalon_sans_correspondance_valeur",
+      "disposition": "indetermine_faute_de_preuve",
+      "argument": "Jalon chiffré sans correspondance de valeur dans le registre après — ni softHit ni réserve ne prouvent la conservation."
+    },
+    {
+      "title": "Pompes diamant lentes: une séance atypique, pas encore une tendance",
+      "classification": "soft_hit_insuffisant_pour_equivalence",
+      "disposition": "meme_famille_conclusion_differente",
+      "argument": "Candidat soft (kind/mots) sans preuve d’équivalence sémantique — conservé comme famille proche, pas comme conservation."
+    }
+  ],
+  "note": "Ne pas forcer unjustifiedCount=0. 50 km ≠ 10 km ≠ 250 km (regex ancrée). Activités Garmin catégorisées/aplaties auditées. Durées connues ≠ nombre de séances. Cas indéterminés conservés si sources absentes."
+}

@@ -201,6 +201,16 @@ export function classifyContinuity(trajectory) {
       detail: 'Creux puis retour près du niveau de départ'
     };
   }
+  // Exceptions récentes sous un niveau habituel toujours majoritaire — avant toute
+  // lecture « fluctuation » (highSessionVariability reste vrai sur ces arcs).
+  if (story === 'repeated_recent_exceptions' || shape.path === 'repeated_recent_exceptions') {
+    return {
+      kind: 'repeated_recent_exceptions',
+      stance: 'probable',
+      detail:
+        'Plusieurs séances récentes sous le niveau habituel, sans nouveau palier durable démontré'
+    };
+  }
   // Retour après interruption : avant le plateau (un niveau stable peut coexister).
   if (inst.kind === 'returning') {
     return {
@@ -209,7 +219,13 @@ export function classifyContinuity(trajectory) {
       detail: inst.detail || null
     };
   }
-  if (story === 'fluctuation_no_trend' || (shape.highSessionVariability && story !== 'plateau')) {
+  if (
+    story === 'fluctuation_no_trend' ||
+    (shape.highSessionVariability &&
+      story !== 'plateau' &&
+      story !== 'outlier_driven' &&
+      story !== 'repeated_recent_exceptions')
+  ) {
     return {
       kind: 'fluctuation_no_trend',
       stance: 'probable',
@@ -360,8 +376,26 @@ export function buildComposedEvidenceFromTrajectory(trajectory, { volumeAttribut
       path: trajectory.shape?.path || null,
       earlyMean: trajectory.shape?.earlyMean ?? null,
       lateMean: trajectory.shape?.lateMean ?? null,
+      lastPerformance: trajectory.shape?.lastPerformance ?? null,
+      declineSessionCount: trajectory.shape?.declineSessionCount ?? null,
+      lateArcHalfCount: trajectory.shape?.lateArcHalfCount ?? null,
+      recentExceptionMean: trajectory.shape?.recentExceptionMean ?? null,
+      recentExceptionValues: trajectory.shape?.recentExceptionValues || [],
       deltaPct: trajectory.shape?.deltaPct ?? null
     },
+    shape: trajectory.shape
+      ? {
+          primaryStory: trajectory.shape.primaryStory || null,
+          earlyMean: trajectory.shape.earlyMean ?? null,
+          lateMean: trajectory.shape.lateMean ?? null,
+          lastPerformance: trajectory.shape.lastPerformance ?? null,
+          precedingPlateauMedian: trajectory.shape.precedingPlateauMedian ?? null,
+          declineSessionCount: trajectory.shape.declineSessionCount ?? null,
+          lateArcHalfCount: trajectory.shape.lateArcHalfCount ?? null,
+          recentExceptionMean: trajectory.shape.recentExceptionMean ?? null,
+          recentExceptionValues: trajectory.shape.recentExceptionValues || []
+        }
+      : null,
     windows: {
       primary: trajectory.windows?.selected || null,
       comparison: trajectory.windows?.previousComparable || null,
@@ -382,7 +416,9 @@ export function buildComposedEvidenceFromTrajectory(trajectory, { volumeAttribut
           after: trajectory.setMechanism.after,
           maintained: trajectory.setMechanism.maintained,
           granularity: trajectory.setMechanism.granularity,
-          detail: trajectory.setMechanism.detail
+          detail: trajectory.setMechanism.detail,
+          authority: trajectory.setMechanism.authority || null,
+          available: true
         }
       : { available: false, reason: trajectory.setMechanism?.reason || null },
     continuity,

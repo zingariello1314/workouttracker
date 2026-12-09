@@ -1,0 +1,31 @@
+{
+  "schema": "momentum.m3GameC2Convergence.v1",
+  "parentId": "disc_format_consolidation|ex:1993865426|2026-12-07",
+  "kidsOnPostCorrectionsAudit": 76,
+  "deepeningLike": 76,
+  "childTitles": [
+    "Développé couché incliné aux haltères (ligne vue jusqu’au 8 décembre 2026): le niveau historique se maintient",
+    "Curl concentration (ligne vue jusqu’au 8 décembre 2026): le niveau historique se maintient",
+    "Tractions supination (ligne vue jusqu’au 4 décembre 2026): le niveau historique se maintient",
+    "Hyperextension: le niveau historique se maintient",
+    "Développé couché incliné aux haltères (ligne vue jusqu’au 6 décembre 2026): le niveau historique se maintient",
+    "Pompes inclinées: le niveau historique se maintient",
+    "Curl assis dos calé: le niveau historique se maintient",
+    "Curl Zottman: le niveau historique se maintient",
+    "Curl marteau (ligne vue jusqu’au 6 décembre 2026): le niveau historique se maintient",
+    "Curl concentration (ligne vue jusqu’au 6 décembre 2026): le niveau historique se maintient",
+    "Tractions australiennes — prise serrée supination: le niveau historique se maintient",
+    "Développé couché incliné aux haltères (ligne vue jusqu’au 8 décembre 2026): le niveau historique se maintient"
+  ],
+  "withProof": 76,
+  "groupingKinds": {
+    "collective_support_not_interchangeable": 76
+  },
+  "gameCPass": true,
+  "gameCCases": [],
+  "c2Case": null,
+  "unitTests": {
+    "m3C2DiscriminantAccessibility": "PASS (exécuté dans cette livraison)"
+  },
+  "note": "Enfants C-2 retrouvés sur audit post-corrections."
+}

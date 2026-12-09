@@ -1,0 +1,85 @@
+{
+  "kind": "ma3c-verification-evidence",
+  "phase": "MA3-C",
+  "generatedAt": "2026-12-09T21:35:00.000Z",
+  "gitSha": "0411784e8ad84d7dd3e4b45ec0d41906fee742b6",
+  "preservesPriorEvidence": [
+    "docs/momentum-assistant/ma3c-evidence/",
+    "docs/momentum-assistant/MA3C-CLOSURE.md",
+    "docs/momentum-assistant/ma3c-verification-evidence/historical/"
+  ],
+  "p0": {
+    "lifecycleModuleNotFound": {
+      "cause": "Script importait momentum_assistant.ollama_portable inexistant; entrée production = assistant/scripts/ollama_portable.py via superviseur subprocess",
+      "fix": "scripts/ma3c-lifecycle-chronology.mjs fail-on-nonzero; chronologie fail si ports/processus incohérents",
+      "historicalInvalidOkTrue": "ma3c-evidence/lifecycle-chronology.json conservé"
+    },
+    "genLockBusy": {
+      "cause": "yield dans finally de stream_chat + GeneratorExit client → verrou _gen_lock non libéré (activeGeneration sticky)",
+      "fix": "assistant/momentum_assistant/conversation/engine.py + server.py stream.close()",
+      "verified": "smoke PING-OK puis activeGeneration=false"
+    },
+    "workspaceDraftsRef": {
+      "cause": "création brouillon sans maj draftsRef avant patchDraft → messages perdus",
+      "fix": "src/modules/intelligence/spaces/WorkspaceSpace.jsx",
+      "verified": "workspace-chromium-chat.json reply_1 ok"
+    },
+    "workspaceChromium": {
+      "file": "ma3c-verification-evidence/workspace-chromium-chat.json",
+      "screenshotConversation": "ma3c-verification-evidence/screenshots/04-workspace-conversation.png",
+      "pair": true,
+      "chat": true,
+      "followup": true,
+      "cancel": true,
+      "reprise": true,
+      "uiStopAssistant": true,
+      "notes": "Réponse modèle a refusé de citer LYNX-ALPHA (sécurité modèle) mais conversation réelle affichée; 201 create + 200 messages"
+    },
+    "hostSecurityMatrix": {
+      "file": "ma3c-verification-evidence/host-security-matrix.json",
+      "pass": 16,
+      "fail": 0,
+      "routes": ["status", "start", "stop", "pair-challenge"],
+      "masterTokenExposed": false
+    },
+    "safeMarkdown": {
+      "file": "ma3c-verification-evidence/safemarkdown-chromium.json",
+      "ok": true,
+      "allowedAttr": [],
+      "clarification": "ALLOWED_ATTR=[]; anciennes fixtures allowedAttrEmpty:false = nomenclature erronée"
+    },
+    "cancelRecoverRetry": {
+      "file": "ma3c-verification-evidence/cancel-recover-retry-explanation.json",
+      "status": "historical_then_fixed"
+    }
+  },
+  "p1": {
+    "personality": "matrices isolées dimensionnellement non rejouées dans ce paquet — report documenté",
+    "browserPerfGeometry": "bancs Node existants conservés; instrumentation Lab Chromium non complète dans ce cycle",
+    "sportDuringGen": "non exécuté dans ce cycle (report)",
+    "systemExport": "bouton UI non rejoué dans ce cycle (report si absence preuve fraîche)",
+    "ma3BisPrep": "docs/momentum-assistant/MA3-BIS-PREP.md actualisé"
+  },
+  "gatesOriginal": {
+    "C0": "Partiellement démontré — UI technique + SafeMarkdown Chromium; rebuild Lab Chromium incomplet",
+    "C1": "Partiellement démontré — stop UI assistant OK; Ollama portable résiduel si démarré hors superviseur; gen_lock corrigé",
+    "C2": "Démontré — matrice host 16/16 stop inclus, pas de fuite master",
+    "C3": "Démontré — conversation Workspace permanente Chromium + capture 04",
+    "C4": "Partiellement démontré — overlay présent; A/B mono-dimension non revalidés ici",
+    "C5": "Partiellement démontré — SystemSpace existant; export frais non rejoué",
+    "C6": "Partiellement démontré — preuves Node + conversation réelle; Sport pendant gen non rejoué",
+    "C7": "Démontré — F0–F3 respectés; pas de refonte artistique; preuves historiques préservées",
+    "C8": "Démontré — MA3-BIS-PREP actualisé (contrats identité/session/réconciliation/confidentialité)"
+  },
+  "verdict": "GO_CONDITIONNEL",
+  "blockingResidual": [
+    "Arrêt Ollama: distinguer instance démarrée via superviseur vs serve manuel; ne pas laisser ambiguïté ownership",
+    "Sport pendant génération + export diagnostic UI frais si exigés strictement avant MA3 bis"
+  ],
+  "nonBlockingResidual": [
+    "Variabilité personnalité / refus modèle de répéter un mot-code",
+    "inferenceAbortProven false",
+    "Métriques CPU/GPU/VRAM absentes",
+    "Réserves artistiques"
+  ]
+}

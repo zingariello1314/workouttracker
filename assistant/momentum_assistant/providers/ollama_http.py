@@ -56,9 +56,22 @@ class OllamaProvider(LLMProvider):
         self.base_url = assert_loopback_base(base_url)
         self.connect_timeout_s = connect_timeout_s
         self.read_timeout_s = read_timeout_s
+        # Fermeture du transport HTTP actif (annulation hors boucle readline).
+        self._active_close = None
 
     def name(self) -> str:
         return "ollama"
+
+    def abort_active(self) -> bool:
+        """Ferme le flux HTTP client→Ollama en cours. N'est pas un abort runner GPU prouvé."""
+        close = self._active_close
+        if not close:
+            return False
+        try:
+            close()
+            return True
+        except Exception:  # noqa: BLE001
+            return False
 
     def _request(
         self,
@@ -203,6 +216,7 @@ class OllamaProvider(LLMProvider):
             except Exception:  # noqa: BLE001
                 pass
 
+        self._active_close = _close_transport
         try:
             while True:
                 if cancel_event.is_set():
@@ -257,6 +271,7 @@ class OllamaProvider(LLMProvider):
                     yield StreamDelta(text="", done=True, cancelled=True)
                     raise GenerationCancelled("annulé")
         finally:
+            self._active_close = None
             _close_transport()
         if not finished and not cancel_event.is_set():
             raise IncompleteStream("flux Ollama interrompu avant done")

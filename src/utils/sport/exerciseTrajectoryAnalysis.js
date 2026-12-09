@@ -160,45 +160,94 @@ export function readTrustedSessionSets(snapshot, date, exerciseId, expectedTotal
     if (expectedTotal != null && Math.abs(total - expectedTotal) > 1) {
       return {
         trusted: false,
+        documented: false,
         contradiction: true,
         setReps: reps,
         setCount: reps.length,
         total,
         expectedTotal,
-        source: 'structured_mismatch'
+        source: 'structured_mismatch',
+        authority: 'contradiction',
+        schemeLabel: null,
+        inferenceMethod: resolved.inference?.method || null
       };
     }
     const method = resolved.inference?.method || null;
-    const reconstructed = method && method !== SET_INFERENCE_METHOD.MANUAL;
+    const inferenceConfidence =
+      resolved.inference?.confidence != null && Number.isFinite(Number(resolved.inference.confidence))
+        ? Number(resolved.inference.confidence)
+        : null;
+    // Compatibilité arithmétique ≠ preuve de saisie manuelle.
+    // manual = B exécution ; legacy/null = provenance inconnue ; prescription/habit = C reconstruit.
+    let authority = 'legacy_unknown';
+    if (method === SET_INFERENCE_METHOD.MANUAL) authority = 'manual';
+    else if (
+      method === SET_INFERENCE_METHOD.PRESCRIPTION ||
+      method === SET_INFERENCE_METHOD.HABIT ||
+      method === SET_INFERENCE_METHOD.FATIGUE_FALLBACK ||
+      method === SET_INFERENCE_METHOD.EQUAL
+    ) {
+      authority = 'documented_reconstructed';
+    } else if (method === SET_INFERENCE_METHOD.LEGACY || !method) {
+      authority = 'legacy_unknown';
+    }
+    const reconstructed = authority === 'documented_reconstructed';
+    const schemeLabel =
+      resolved.schemeLabel || `${reps.length}×${Math.round(total / reps.length)}`;
     return {
-      trusted: !reconstructed,
+      // Preuve d’exécution série par série : uniquement manuel explicite.
+      trusted: authority === 'manual',
+      // Structure journalière cohérente avec le total (B manuel, legacy, ou C reconstruit)
+      documented: true,
       contradiction: false,
       setReps: reps,
       setCount: reps.length,
       total,
       perSet: total / reps.length,
-      source: reconstructed ? `reconstructed_${method}` : 'recorded',
+      source:
+        authority === 'manual'
+          ? 'recorded'
+          : reconstructed
+            ? `reconstructed_${method}`
+            : 'legacy_unknown',
       inferenceMethod: method,
-      schemeLabel: reconstructed
-        ? null
-        : resolved.schemeLabel || `${reps.length}×${Math.round(total / reps.length)}`
+      inferenceConfidence,
+      // La confidence algorithmique (ex. 0.92) qualifie la reconstruction, pas la réalisation.
+      authority,
+      schemeLabel
     };
   }
-  return { trusted: false, contradiction: false, setReps: null, setCount: null, total: expectedTotal ?? null, source: 'absent' };
+  return {
+    trusted: false,
+    documented: false,
+    contradiction: false,
+    setReps: null,
+    setCount: null,
+    total: expectedTotal ?? null,
+    source: 'absent',
+    authority: 'absent',
+    schemeLabel: null
+  };
 }
 
 function sessionFromLifetimeRow(snapshot, row, exerciseId) {
   const sets = readTrustedSessionSets(snapshot, row.date, exerciseId, row.reps);
+  const usable = sets.documented === true && !sets.contradiction;
   return {
     date: row.date,
     totalReps: row.reps,
-    setCount: sets.trusted ? sets.setCount : null,
-    setReps: sets.trusted ? sets.setReps : null,
-    perSet: sets.trusted ? sets.perSet : null,
-    setsTrusted: sets.trusted,
+    // Structure exploitable pour comparer un format (niveaux B et C)
+    setCount: usable ? sets.setCount : null,
+    setReps: usable ? sets.setReps : null,
+    perSet: usable ? sets.perSet : null,
+    setsTrusted: sets.trusted === true,
+    setsDocumented: usable,
+    setsAuthority: sets.authority || (sets.contradiction ? 'contradiction' : 'absent'),
     setsSource: sets.source,
     contradiction: sets.contradiction || false,
-    schemeLabel: sets.trusted ? sets.schemeLabel : null
+    inferenceMethod: sets.inferenceMethod || null,
+    inferenceConfidence: sets.inferenceConfidence ?? null,
+    schemeLabel: usable ? sets.schemeLabel : null
   };
 }
 
@@ -406,6 +455,32 @@ export function classifyShape(sessionTotals, sessionMeta = []) {
     trailingDeclineCount = 1;
   }
 
+  // Niveau habituel majoritaire + plusieurs exceptions récentes (ex. 48×8 puis 24, 48, 24)
+  // ≠ changement de niveau durable early→late.
+  const stableBand = Math.max(2, med * 0.12);
+  const majorityStableCount = vals.filter((v) => Math.abs(v - med) <= stableBand).length;
+  const majorityStable = majorityStableCount >= Math.ceil(vals.length * 0.7);
+  const recentLowIndexes = vals
+    .map((v, i) => ({ v, i }))
+    .filter((row) => row.i >= vals.length - halfK && row.v < med * 0.85)
+    .map((row) => row.i);
+  const earlyNearMedian =
+    early != null && med > 0 && Math.abs(early - med) <= Math.max(2, med * 0.12);
+  if (
+    !terminalPunctualDrop &&
+    !terminalPunctualRise &&
+    majorityStable &&
+    earlyNearMedian &&
+    recentLowIndexes.length >= 2 &&
+    (primaryStory === 'net_decline' || primaryStory === 'net_rise')
+  ) {
+    kind = 'intermittent_exceptions';
+    path = 'repeated_recent_exceptions';
+    primaryStory = 'repeated_recent_exceptions';
+    withoutKind = 'outlier_driven';
+    declineSessionCount = recentLowIndexes.length;
+  }
+
   const earlyDates = sessionMeta.slice(0, halfK).map((s) => s?.date).filter(Boolean);
   const lateDates = sessionMeta.slice(-halfK).map((s) => s?.date).filter(Boolean);
 
@@ -415,6 +490,8 @@ export function classifyShape(sessionTotals, sessionMeta = []) {
    * - arcLateMean = moyenne des dernières séances de l’arc (peut mélanger creux+reprise)
    * - lastPerformance = dernière séance seule (niveau final observé)
    * - trough = minimum de l’arc
+   * - recentExceptionMean = moyenne des seules séances exceptionnelles récentes
+   *   (≠ arcLateMean : ex. 24+48+24 → lateMean 32, alors que les deux 24 → 24)
    * La reprise « pleine » se juge sur lastPerformance vs arcEarlyMean, pas sur arcLateMean.
    */
   const referenceLevels = {
@@ -425,6 +502,13 @@ export function classifyShape(sessionTotals, sessionMeta = []) {
     recoveryJudgedBy: 'last_session_vs_arc_early',
     recoveredVsEarly
   };
+
+  const recentExceptionValues = recentLowIndexes.map((i) => round1(vals[i]));
+  const recentExceptionMean =
+    recentExceptionValues.length > 0 ? round1(mean(recentExceptionValues)) : null;
+  const recentExceptionDates = recentLowIndexes
+    .map((i) => sessionMeta[i]?.date)
+    .filter(Boolean);
 
   return {
     kind,
@@ -444,6 +528,14 @@ export function classifyShape(sessionTotals, sessionMeta = []) {
     sessionCv: round1(sessionCv),
     highSessionVariability: Boolean(highSessionVariability),
     precedingPlateauMedian: preceding.length ? round1(precedingMed) : null,
+    // Populations distinctes : exceptions récentes ≠ moyenne d’arc tardive
+    lateArcHalfCount: halfK,
+    recentExceptionValues:
+      primaryStory === 'repeated_recent_exceptions' ? recentExceptionValues : [],
+    recentExceptionMean:
+      primaryStory === 'repeated_recent_exceptions' ? recentExceptionMean : null,
+    recentExceptionDates:
+      primaryStory === 'repeated_recent_exceptions' ? recentExceptionDates : [],
     trough: {
       value: round1(troughVal),
       index: troughIdx,
@@ -470,29 +562,45 @@ export function classifyShape(sessionTotals, sessionMeta = []) {
 function classifySetMechanism(sessions, opts = {}) {
   const all = sessions || [];
   const trusted = all.filter((s) => s.setsTrusted && s.setCount >= 1 && s.perSet != null);
-  const totalsOnly = all.filter((s) => !s.setsTrusted);
+  // Niveau C : structure journalière cohérente avec le total (prescription/habit inclus)
+  const documented = all.filter(
+    (s) =>
+      (s.setsDocumented === true || s.setsTrusted === true) &&
+      s.setCount >= 1 &&
+      s.perSet != null &&
+      !s.contradiction
+  );
+  const totalsOnly = all.filter((s) => !(s.setsDocumented || s.setsTrusted) || s.contradiction);
+  const comparePool = documented.length >= 2 ? documented : trusted;
   const granularity =
-    trusted.length === 0 ? 'totals_only' : totalsOnly.length === 0 ? 'full' : 'partial';
+    comparePool.length === 0
+      ? 'totals_only'
+      : totalsOnly.length === 0
+        ? comparePool.every((s) => s.setsTrusted)
+          ? 'full'
+          : 'documented_partial'
+        : 'partial';
   const coverage = {
     sessionCount: all.length,
     knownSetSessions: trusted.length,
+    documentedSetSessions: documented.length,
     totalsOnlySessions: totalsOnly.length,
     totalsOnlyDates: totalsOnly.map((s) => s.date),
     granularity
   };
 
-  if (trusted.length < 2) {
+  if (comparePool.length < 2) {
     return {
       available: false,
       reason:
-        trusted.length === 0
+        comparePool.length === 0
           ? 'Détail des séries absent (pas de exerciseSetLogs structurés)'
           : 'Une seule séance avec séries lisibles — pas de comparaison de format',
       ...coverage
     };
   }
 
-  const sorted = [...trusted].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const sorted = [...comparePool].sort((a, b) => String(a.date).localeCompare(String(b.date)));
   let early;
   let late;
   const troughDate = opts.troughDate || null;
@@ -529,25 +637,46 @@ function classifySetMechanism(sessions, opts = {}) {
     };
   }
 
+  const sampleOf = (rows) =>
+    rows.map((s) => ({
+      date: s.date,
+      scheme: s.schemeLabel,
+      total: s.totalReps,
+      authority: s.setsAuthority || (s.setsTrusted ? 'recorded' : 'documented_reconstructed')
+    }));
+
   const before = {
     setCount: round1(median(early.map((s) => s.setCount))),
     perSet: round1(median(early.map((s) => s.perSet))),
     volume: round1(median(early.map((s) => s.totalReps))),
     n: early.length,
-    sample: early.map((s) => ({ date: s.date, scheme: s.schemeLabel, total: s.totalReps }))
+    sample: sampleOf(early)
   };
   const after = {
     setCount: round1(median(late.map((s) => s.setCount))),
     perSet: round1(median(late.map((s) => s.perSet))),
     volume: round1(median(late.map((s) => s.totalReps))),
     n: late.length,
-    sample: late.map((s) => ({ date: s.date, scheme: s.schemeLabel, total: s.totalReps }))
+    sample: sampleOf(late)
   };
 
   const countUp = after.setCount - before.setCount >= 0.75;
   const countDown = before.setCount - after.setCount >= 0.75;
   const repsUp = after.perSet - before.perSet > 1;
   const repsDown = before.perSet - after.perSet > 1;
+
+  const authorities = [...early, ...late].map(
+    (s) => s.setsAuthority || (s.setsTrusted ? 'manual' : 'legacy_unknown')
+  );
+  const allManual = authorities.every((a) => a === 'manual');
+  const anyReconstructed = authorities.some((a) => a === 'documented_reconstructed');
+  const anyLegacy = authorities.some((a) => a === 'legacy_unknown');
+  let authority = 'manual';
+  if (allManual) authority = 'manual';
+  else if (anyReconstructed && (anyLegacy || authorities.some((a) => a === 'manual')))
+    authority = 'mixed';
+  else if (anyReconstructed) authority = 'documented_reconstructed';
+  else if (anyLegacy) authority = 'legacy_unknown';
 
   let kind = 'stable_format';
   let detail = 'Sur les séances où le détail de séries est connu, le format reste du même ordre.';
@@ -571,12 +700,22 @@ function classifySetMechanism(sessions, opts = {}) {
     detail = `Moins de séries mais plus de répétitions par série.`;
   }
 
+  if (authority === 'documented_reconstructed' && kind !== 'stable_format') {
+    detail = `${detail} Structures lues sur des journaux reconstruits (prescription/habitude) cohérents avec les totaux — une confiance de reconstruction ne prouve pas la réalisation série par série.`;
+  } else if (authority === 'mixed' && kind !== 'stable_format') {
+    detail = `${detail} Lecture mixte (saisies / legacy / reconstruits) cohérente avec les totaux — le volume reste certain, le format est documenté sans certitude d’exécution manuelle partout.`;
+  } else if (authority === 'legacy_unknown' && kind !== 'stable_format') {
+    detail = `${detail} Détails de séries sans provenance manuelle explicite (legacy) : utiles comme structure documentée, pas comme preuve de saisie.`;
+  } else if (authority !== 'manual' && kind === 'stable_format') {
+    detail = `${detail} Stabilité lue sur des journaux documentés ; les totaux restent la référence certaine.`;
+  }
+
   // Pendant un creux sans séries connues : on ne peut pas affirmer la stabilité du format sur toute la trajectoire
   const troughTotalsOnly =
     troughDate &&
     totalsOnly.filter((s) => s.date >= troughDate && !late.some((l) => l.date === s.date));
   const missingDuringTrough = Array.isArray(troughTotalsOnly) ? troughTotalsOnly.length : 0;
-  if (granularity === 'partial' && missingDuringTrough > 0) {
+  if ((granularity === 'partial' || granularity === 'documented_partial') && missingDuringTrough > 0) {
     detail = `${detail} ${missingDuringTrough} séance${missingDuringTrough > 1 ? 's' : ''} du creux n’ont qu’un total de répétitions : la structure de séries pendant la baisse n’est pas démontrée.`;
   }
 
@@ -587,7 +726,11 @@ function classifySetMechanism(sessions, opts = {}) {
 
   let stance =
     maintained && (countUp || repsUp || countDown || repsDown) ? 'established' : 'probable';
-  if (granularity === 'partial' && missingDuringTrough > 0) stance = 'watch';
+  // « established » réservé aux formats manuels explicites des deux côtés.
+  if (authority !== 'manual' && stance === 'established') stance = 'probable';
+  if ((granularity === 'partial' || granularity === 'documented_partial') && missingDuringTrough > 0) {
+    stance = 'watch';
+  }
 
   return {
     available: true,
@@ -598,6 +741,7 @@ function classifySetMechanism(sessions, opts = {}) {
     volumeDeltaPct: volPct,
     maintained,
     stance,
+    authority,
     ...coverage,
     missingSetDetailDuringTrough: missingDuringTrough
   };
@@ -812,7 +956,15 @@ function analyzePeers(
   let detail = '';
   if (subjDelta != null && subjDelta <= -15 && stablePeers.length >= 1 && decliningPeers.length === 0) {
     verdict = 'localized';
-    detail = `Le recul reste localisé : ${peerPhrase(stablePeers)} restent du même ordre. Ce n’est donc pas une baisse générale de la famille ${fam === 'pushup' || fam === 'push' ? 'poussée' : fam}.`;
+    detail = `Le recul reste localisé : ${peerPhrase(stablePeers)} restent du même ordre. Ce n’est donc pas une baisse générale de la famille ${
+      fam === 'pushup' || fam === 'push'
+        ? 'poussée'
+        : fam === 'legs'
+          ? 'jambes'
+          : fam === 'pull'
+            ? 'tirage'
+            : fam
+    }.`;
   } else if (subjDelta != null && subjDelta <= -15 && decliningPeers.length >= 2) {
     verdict = 'shared';
     detail = `Plusieurs mouvements comparables baissent aussi (${peerPhrase(decliningPeers)}) : le signal dépasse ce mouvement seul, sans que les données prouvent une cause unique.`;
@@ -853,6 +1005,64 @@ function horizonPhrase(window) {
   if (span <= 200) return 'ces 6 mois';
   if (span <= 400) return 'cette année';
   return 'la période affichée';
+}
+
+/**
+ * Prose partagée « exceptions récentes » — populations distinctes :
+ * niveau habituel / valeurs des exceptions / moyenne d’arc tardive (si citée).
+ */
+function deExerciseLabel(name) {
+  const n = String(name || '').trim();
+  if (!n) return 'ce mouvement';
+  // Élision devant voyelle / H muet courant en noms d’exercices
+  if (/^[aeiouyhàâäéèêëïîôùûüAEIOUYH]/i.test(n)) return `d’${n}`;
+  return `de ${n}`;
+}
+
+function formatRepeatedExceptionsMain({ shortName, shape, scopeLead = '', homonymScope = '' }) {
+  const habitual = shape.precedingPlateauMedian ?? shape.earlyMean;
+  const nLow = shape.declineSessionCount || shape.recentExceptionValues?.length || 0;
+  const exceptionMean =
+    shape.recentExceptionMean != null
+      ? shape.recentExceptionMean
+      : shape.recentExceptionValues?.length
+        ? shape.recentExceptionValues.reduce((s, v) => s + v, 0) / shape.recentExceptionValues.length
+        : null;
+  const last = shape.lastPerformance;
+  const lateN = shape.lateArcHalfCount || null;
+  const lateMean = shape.lateMean;
+  const exceptionBit =
+    exceptionMean != null
+      ? `${nLow} réalisation${nLow > 1 ? 's' : ''} récente${nLow > 1 ? 's' : ''} s’établissent à ≈${round1(exceptionMean)}${
+          last != null ? ` (dernière : ${last})` : ''
+        }`
+      : `${nLow} séances récentes sous ce niveau${last != null ? ` (dernière : ${last})` : ''}`;
+  const lateArcBit =
+    lateMean != null &&
+    exceptionMean != null &&
+    lateN != null &&
+    Math.abs(Number(lateMean) - Number(exceptionMean)) > 0.5
+      ? `. La moyenne des ${lateN} dernières séances de l’arc (≈${lateMean}) mélange encore ces exceptions avec des séances habituelles`
+      : '';
+  return `${scopeLead}le niveau habituel ${deExerciseLabel(shortName)} reste autour de ≈${habitual} répétitions par séance. ${exceptionBit}${lateArcBit}, sans démontrer à lui seul un nouveau niveau durable. La récurrence de ces exceptions mérite d’être signalée, sans conclure à un palier installé.${homonymScope}`;
+}
+
+/** Mécanisme de séries admissible en prose assertive (pas sur exceptions / reconstructions). */
+function admissibleSetMechanismForStory(setMechanism, shape) {
+  if (!setMechanism?.available) return null;
+  const story = shape?.primaryStory;
+  if (story === 'repeated_recent_exceptions' || story === 'outlier_driven') {
+    return null;
+  }
+  const auth = setMechanism.authority;
+  if (
+    (setMechanism.kind === 'fewer_sets_same_reps' || setMechanism.kind === 'fewer_sets_more_reps') &&
+    auth &&
+    auth !== 'manual'
+  ) {
+    return null;
+  }
+  return setMechanism;
 }
 
 function buildFindings({
@@ -896,7 +1106,8 @@ function buildFindings({
       affects: 'Comparaison fondée sur des identifiants stables uniquement'
     });
   }
-  if (shape.withoutAtypical?.kind === 'outlier_driven' || shape.primaryStory === 'outlier_driven') {
+  // Limite « une séance atypique » réservée au vrai outlier — pas aux exceptions répétées.
+  if (shape.primaryStory === 'outlier_driven') {
     limits.push({
       id: 'outlier',
       text: 'Une séance atypique influence fortement la moyenne',
@@ -1128,6 +1339,31 @@ function buildFindings({
         text: `Au total, ${volume.windowTotal} répétitions sur la période, contre aucune sur la période précédente comparable.`
       });
     }
+
+    // Overlay shape : en emergence, l’installation seule ne doit pas écraser
+    // une thèse de volume déjà démontrée (exceptions, outlier, tendance nette).
+    {
+      const story = shape.primaryStory || 'unclear';
+      if (story === 'repeated_recent_exceptions') {
+        titleHint = `${label} : plusieurs séances récentes sous le niveau habituel`;
+        main = {
+          stance: 'probable',
+          text: formatRepeatedExceptionsMain({ shortName, shape, scopeLead, homonymScope })
+        };
+      } else if (story === 'outlier_driven' || shape.withoutAtypical?.kind === 'outlier_driven') {
+        titleHint = `${label} : une séance atypique, pas encore une tendance`;
+        const plateauBit =
+          shape.terminalPunctualDrop && shape.precedingPlateauMedian != null
+            ? `Après ${Math.max(0, (shape.sessionCount || 1) - 1)} séances autour de ${shape.precedingPlateauMedian} répétitions, la dernière descend à ${shape.lastPerformance}. Cette baisse ponctuelle réduit la moyenne récente (≈${shape.lateMean}), sans permettre de conclure à un recul installé.`
+            : shape.terminalPunctualRise && shape.precedingPlateauMedian != null
+              ? `Après un plateau autour de ${shape.precedingPlateauMedian} répétitions, une séance monte à ${shape.lastPerformance}. Écart ponctuel, pas une hausse installée.`
+              : `l’écart sur ${shortName} (≈${shape.earlyMean} → ≈${shape.lateMean} répétitions par séance) est surtout tiré par une séance hors norme ; sans elle, la tendance nette disparaît.`;
+        main = {
+          stance: 'watch',
+          text: `${scopeLead}${plateauBit}${homonymScope}`
+        };
+      }
+    }
   } else {
     // ——— progress : bilan primaryStory d’abord, path ensuite ———
     const story = shape.primaryStory || 'unclear';
@@ -1141,7 +1377,13 @@ function buildFindings({
           ? ` Un creux vers ${shape.trough?.value ?? '—'} a été suivi d’un retour près du niveau de départ.`
           : '';
 
-    if (story === 'outlier_driven' || shape.withoutAtypical?.kind === 'outlier_driven') {
+    if (story === 'repeated_recent_exceptions') {
+      titleHint = `${label} : plusieurs séances récentes sous le niveau habituel`;
+      main = {
+        stance: 'probable',
+        text: formatRepeatedExceptionsMain({ shortName, shape, scopeLead, homonymScope })
+      };
+    } else if (story === 'outlier_driven' || shape.withoutAtypical?.kind === 'outlier_driven') {
       titleHint = `${label} : une séance atypique, pas encore une tendance`;
       const plateauBit =
         shape.terminalPunctualDrop && shape.precedingPlateauMedian != null
@@ -1212,14 +1454,33 @@ function buildFindings({
       };
     }
 
-    if (setMechanism.available) {
-      mechanism = { stance: setMechanism.stance, text: setMechanism.detail, kind: setMechanism.kind };
-    } else if (volume?.attribution?.detail) {
-      mechanism = {
-        stance: volume.attribution.stance || 'probable',
-        text: volume.attribution.detail,
-        kind: volume.attribution.kind
-      };
+    {
+      const admissibleMech = admissibleSetMechanismForStory(setMechanism, shape);
+      if (admissibleMech) {
+        mechanism = {
+          stance: admissibleMech.stance,
+          text: admissibleMech.detail,
+          kind: admissibleMech.kind
+        };
+      } else if (
+        shape.primaryStory === 'repeated_recent_exceptions' &&
+        setMechanism?.available &&
+        setMechanism.authority &&
+        setMechanism.authority !== 'manual'
+      ) {
+        mechanism = {
+          stance: 'watch',
+          text:
+            'La structure exacte de certaines séances (nombre de séries) reste incertaine sur des journaux reconstruits — seuls les totaux de répétitions sont certains.',
+          kind: 'set_structure_uncertain'
+        };
+      } else if (volume?.attribution?.detail) {
+        mechanism = {
+          stance: volume.attribution.stance || 'probable',
+          text: volume.attribution.detail,
+          kind: volume.attribution.kind
+        };
+      }
     }
 
     if (
@@ -1792,6 +2053,13 @@ export function trajectoryToMetrics(trajectory) {
     prevReps: Number.isFinite(Number(vol.prevComparable)) ? Number(vol.prevComparable) : null,
     windowTotalReps: Number.isFinite(Number(vol.windowTotal)) ? Number(vol.windowTotal) : null,
     sessionCount: vol.windowSessionCount ?? null,
+    // Alias plats pour validateurs (même population que metricFacts / volume)
+    meanPerSession: Number.isFinite(Number(vol.meanPerSession)) ? Number(vol.meanPerSession) : null,
+    windowMeanPerSession: Number.isFinite(Number(vol.meanPerSession))
+      ? Number(vol.meanPerSession)
+      : null,
+    arcEarlyMean: Number.isFinite(Number(shape.earlyMean)) ? Number(shape.earlyMean) : null,
+    arcLateMean: Number.isFinite(Number(shape.lateMean)) ? Number(shape.lateMean) : null,
     metricFacts,
     trajectoryMode: trajectory.mode,
     trajectoryInstallation: trajectory.installation?.kind || null,
@@ -1805,6 +2073,17 @@ export function trajectoryToMetrics(trajectory) {
     trajectoryReferenceLevels: trajectory.shape?.referenceLevels || null,
     peersSkippedSameLabel: trajectory.peers?.skippedSameLabel || [],
     distinctStorageLine: Boolean(trajectory.homonymDisplay?.distinctStorageLine),
+    kinshipConfidence: trajectory.homonymDisplay?.distinctStorageLine
+      ? 'name_document_only'
+      : trajectory.identity?.id
+        ? 'storage_id'
+        : null,
+    comparatorMissing:
+      vol.prevComparable == null &&
+      shape.earlyMean == null &&
+      !(trajectory.windows?.previousComparable)
+        ? true
+        : false,
     displayName: trajectory.homonymDisplay?.titleName || trajectory.identity?.displayName || null,
     habitualWeekday: trajectory.homonymDisplay?.habitualWeekday || null,
     lastSessionDate: trajectory.homonymDisplay?.lastSessionDate || trajectory.identity?.lastSessionDate || null,
@@ -1837,6 +2116,8 @@ export function trajectoryToMetrics(trajectory) {
       setCount: s.setCount,
       setReps: s.setReps,
       setsTrusted: s.setsTrusted,
+      setsDocumented: s.setsDocumented,
+      setsAuthority: s.setsAuthority,
       schemeLabel: s.schemeLabel,
       inSelectedWindow: trajectory.temporalScope?.windowDates?.includes(s.date) ?? null
     })),
@@ -1845,7 +2126,9 @@ export function trajectoryToMetrics(trajectory) {
       .filter((n) => Number.isFinite(Number(n))),
     sessionDates: (trajectory.sessions?.trace || []).map((s) => s.date),
     visualKind:
-      trajectory.shape?.primaryStory === 'outlier_driven' || trajectory.shape?.terminalPunctualDrop
+      trajectory.shape?.primaryStory === 'outlier_driven' ||
+      trajectory.shape?.primaryStory === 'repeated_recent_exceptions' ||
+      trajectory.shape?.terminalPunctualDrop
         ? 'trajectory_sessions'
         : null,
     volume: trajectory.volume,

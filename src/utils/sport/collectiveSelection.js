@@ -312,6 +312,19 @@ export function selectCollectively(
       });
       return;
     }
+    // Suivi historique sans événement dans la fenêtre courte : contexte, jamais priorité.
+    // (selectCollectively peut repromouvoir hors de editorialCanTake — même règle ici.)
+    if (voiceKey === 'week' || voiceKey === 'today') {
+      const title = String(row?.discovery?.title || row?.title || '');
+      if (/suivi hors de (ces|cette)/i.test(title)) {
+        reserve.push({
+          ...next,
+          p6Disposition: 'historical_followup_context',
+          selectionReason: 'historical_followup_no_window_event'
+        });
+        return;
+      }
+    }
     // Approfondissements et dispositions secondaires : jamais dans le remplissage prioritaire.
     if (row.p6Disposition === 'deepening_of_collective') {
       reserve.push({ ...next, p6Disposition: 'deepening_of_collective' });

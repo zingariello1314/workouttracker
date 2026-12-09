@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-09T00:01:41.882Z",
+  "hyperextensionA": {
+    "title": "Hyperextension : régularité de programme préservée malgré une séance écourtée",
+    "body": "Sur la période 2026-11-06 → 2026-11-30, les deux créneaux de Hyperextension totalisent 168 et 192 répétitions (prescription commune 4×12 = 48 reps/séance). occurrence du lundi : 168 répétitions réalisées sur 4 séances ; occurrence du vendredi : 192 répétitions réalisées sur 4 séances. La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre les deux emplacements. Trois paires lundi–vendredi entièrement observées. Le lundi 2026-11-30 n’est pas apparié à un vendredi dans cette fenêtre. La séance du 2026-11-23 est documentée comme écourtée (24 répétitions contre 48 prescrites, soit 24 de moins) : cet écart ponctuel explique la différence de volume entre les créneaux, sans invalider la régularité des autres séances observées. Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+    "weekdayPairs": {
+      "completePairs": [
+        {
+          "monday": "2026-11-09",
+          "friday": "2026-11-13"
+        },
+        {
+          "monday": "2026-11-16",
+          "friday": "2026-11-20"
+        },
+        {
+          "monday": "2026-11-23",
+          "friday": "2026-11-27"
+        }
+      ],
+      "completePairCount": 3,
+      "unpairedMondays": [
+        "2026-11-30"
+      ],
+      "unpairedFridays": [
+        "2026-11-06"
+      ]
+    }
+  },
+  "hyperextensionB": {
+    "title": "Hyperextension : réalisation proche sur deux créneaux, un écart ponctuel non expliqué",
+    "body": "Sur la période 2026-11-06 → 2026-11-30, les deux créneaux de Hyperextension totalisent 168 et 192 répétitions (prescription commune 4×12 = 48 reps/séance). occurrence du lundi : 168 répétitions réalisées sur 4 séances ; occurrence du vendredi : 192 répétitions réalisées sur 4 séances. La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre les deux emplacements. Trois paires lundi–vendredi entièrement observées. Le lundi 2026-11-30 n’est pas apparié à un vendredi dans cette fenêtre. Le 2026-11-23, 24 répétitions seulement sont enregistrées pour une prescription 4×12 (48) ; aucune justification n’est disponible — on ne peut pas affirmer une séance volontairement écourtée, ni en déduire une baisse de capacité. Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection."
+  },
+  "collective": {
+    "conclusion": "Une composante de ton entraînement se réinstalle autour du 2026-11-11, après environ 4 semaines d’interruption individuelle (médiane) : Élévations latérales, Face pull, Développé militaire, Rowing haltère, Tractions pronation, Pompes, Dips, Curl marteau, Extension triceps. Les groupes musculaires documentés pour ces mouvements : épaules, dos, pectoraux, arms — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 28 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. Plusieurs mouvements avaient déjà une occurrence comparable dans un autre créneau du cycle (Élévations latérales : 2026-11-08 ; Face pull : 2026-11-08 ; Rowing haltère : 2026-11-08 ; Pompes : 2026-11-08) : l’interruption d’un emplacement (médiane ≈ 28 j.) n’équivaut pas à une absence générale du geste. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Élévations latérales, Face pull, Développé militaire…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Les séances ultérieures (2026-11-18, 2026-12-02) permettent de distinguer une reprise ponctuelle d’une réinstallation progressive.",
+    "stats": {
+      "moveCount": 9,
+      "spanDays": 0,
+      "episodeSpanDays": 0,
+      "regroupingThresholdDays": 14,
+      "returnDate": "2026-11-11",
+      "confirmationDates": [
+        "2026-11-18",
+        "2026-12-02"
+      ],
+      "fullRecoveryCount": 9,
+      "partialRecoveryCount": 0,
+      "habitualShortfallCount": 0,
+      "referenceKind": "last_before_gap",
+      "levelsDocumented": 9,
+      "gapMin": 28,
+      "gapMax": 28,
+      "participantGapMin": 28,
+      "participantGapMax": 28,
+      "participantGapMedian": 28
+    },
+    "moves": [
+      {
+        "name": "Élévations latérales",
+        "family": "shoulders",
+        "gapDays": 28
+      },
+      {
+        "name": "Face pull",
+        "family": "shoulders",
+        "gapDays": 28
+      },
+      {
+        "name": "Développé militaire",
+        "family": "shoulders",
+        "gapDays": 28
+      },
+      {
+        "name": "Rowing haltère",
+        "family": "back",
+        "gapDays": 28
+      },
+      {
+        "name": "Tractions pronation",
+        "family": "back",
+        "gapDays": 28
+      },
+      {
+        "name": "Pompes",
+        "family": "chest",
+        "gapDays": 28
+      },
+      {
+        "name": "Dips",
+        "family": "chest",
+        "gapDays": 28
+      },
+      {
+        "name": "Curl marteau",
+        "family": "arms",
+        "gapDays": 28
+      },
+      {
+        "name": "Extension triceps",
+        "family": "arms",
+        "gapDays": 28
+      }
+    ]
+  }
+}

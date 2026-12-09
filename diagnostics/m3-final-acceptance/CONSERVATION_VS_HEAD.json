@@ -1,0 +1,57 @@
+{
+  "prevCards": 758,
+  "currCards": 758,
+  "sameTextByKey": 724,
+  "titleDiff": 0,
+  "bodyDiff": 0,
+  "missingKeys": 34,
+  "extraKeys": 34,
+  "bagSame": 758,
+  "bagOnlyPrev": 0,
+  "bagOnlyCurr": 0,
+  "samples": [],
+  "claims": {
+    "prevKm": {
+      "statement": "10 km cumulés en course",
+      "op": "present",
+      "v": 0,
+      "ref": 0,
+      "unit": "reps"
+    },
+    "currKm": {
+      "statement": "10 km cumulés en course",
+      "op": "threshold_crossed",
+      "v": 12.5,
+      "ref": 10,
+      "unit": "km"
+    },
+    "prevSessions": {
+      "statement": "100e séance enregistrée",
+      "op": "present",
+      "v": 0,
+      "ref": 0,
+      "unit": "reps"
+    },
+    "currSessions": {
+      "statement": "100e séance enregistrée",
+      "op": "threshold_crossed",
+      "v": 100,
+      "ref": 100,
+      "unit": "sessions"
+    },
+    "prevPr": {
+      "statement": "Meilleure série observée: 12 dips",
+      "op": "present",
+      "v": 0,
+      "ref": 0,
+      "unit": "reps"
+    },
+    "currPr": {
+      "statement": "Meilleure série observée: 12 dips",
+      "op": "increase",
+      "v": 12,
+      "ref": 10,
+      "unit": "reps"
+    }
+  }
+}

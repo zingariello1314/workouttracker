@@ -36,7 +36,7 @@ describe('exerciseSetLogUtils', () => {
     );
     expect(next.reps[key]).toBe('18');
     expect(next.exerciseSetLogs[key].sets).toHaveLength(2);
-    expect(next.exerciseSetLogs[key].schemaVersion).toBe(1);
+    expect(next.exerciseSetLogs[key].schemaVersion).toBe(2);
   });
 
   it('legacyFieldsFromSetLog conserve total reps', () => {

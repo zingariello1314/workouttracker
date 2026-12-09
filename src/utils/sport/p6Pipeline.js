@@ -61,7 +61,13 @@ function wrap(discovery, window, voiceKey) {
   };
 }
 
-export function applyP6({ all = [], selected = [], window = null, voiceKey = 'week' } = {}) {
+export function applyP6({
+  all = [],
+  selected = [],
+  window = null,
+  voiceKey = 'week',
+  snapshot = null
+} = {}) {
   const now =
     typeof performance !== 'undefined' && performance.now ? () => performance.now() : () => Date.now();
   const pipelineSteps = [];
@@ -168,7 +174,11 @@ export function applyP6({ all = [], selected = [], window = null, voiceKey = 'we
 
   // Mission 24/26 — trajectoires parallèles (ids de stockage distincts uniquement)
   const tParallel = now();
-  const parallel = applyParallelTrajectoryComposition(afterReview, { voiceKey, window });
+  const parallel = applyParallelTrajectoryComposition(afterReview, {
+    voiceKey,
+    window,
+    snapshot
+  });
   markStep('parallel_trajectories', tParallel, {
     inCount: afterReview.length,
     outCount: parallel.rows.length,
@@ -292,6 +302,14 @@ export function applyP6({ all = [], selected = [], window = null, voiceKey = 'we
       marginal: row.marginal
     })
   );
+  // Maintiens distincts (deepening_of_collective) → réserve consultable ;
+  // redondances métriques → sources absorbées (source_retained).
+  const fusedDeepenings = consolidated.fused.filter(
+    (row) => row.p6Disposition === 'deepening_of_collective'
+  );
+  const fusedAbsorbed = consolidated.fused.filter(
+    (row) => row.p6Disposition !== 'deepening_of_collective'
+  );
   const reserveDiscoveries = [
     ...collective.reserve.map((row) =>
       publishDiscovery(row, {
@@ -305,13 +323,22 @@ export function applyP6({ all = [], selected = [], window = null, voiceKey = 'we
         p6Disposition: row.p6Disposition || 'demoted_by_review',
         reviewReason: row.reviewReason
       })
+    ),
+    ...fusedDeepenings.map((row) =>
+      publishDiscovery(row, {
+        p6Disposition: 'deepening_of_collective',
+        collapsedInto: row.collapsedInto,
+        hierarchyLink: row.hierarchyLink || null,
+        fusionLineage: row.fusionLineage || null
+      })
     )
   ];
   const sourceDiscoveries = [
-    ...consolidated.fused.map((row) =>
+    ...fusedAbsorbed.map((row) =>
       publishDiscovery(row, {
-        p6Disposition: 'source_retained',
-        collapsedInto: row.collapsedInto
+        p6Disposition: row.p6Disposition || 'source_retained',
+        collapsedInto: row.collapsedInto,
+        hierarchyLink: row.hierarchyLink || null
       })
     ),
     ...reviewed.fused.map((row) =>
@@ -330,7 +357,11 @@ export function applyP6({ all = [], selected = [], window = null, voiceKey = 'we
 
   const hierarchy = buildConclusionHierarchyView({
     priority: collective.priority,
-    reserve: [...collective.reserve, ...reviewed.demoted],
+    reserve: [
+      ...collective.reserve,
+      ...reviewed.demoted,
+      ...fusedDeepenings
+    ],
     suppressed: collective.suppressed || []
   });
   const underexploration = buildUnderexplorationReport({

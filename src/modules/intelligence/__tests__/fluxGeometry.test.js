@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildFluxGeometry, clearFluxGeometryCache } from '../visuals/flux/buildGeometry.js';
+import {
+  buildFluxGeometry,
+  clearFluxGeometryCache,
+  getFluxRebuildStats,
+  resetFluxRebuildStats,
+  FLUX_PARAM_CLASSES,
+} from '../visuals/flux/buildGeometry.js';
 import { listFluxShapes } from '../visuals/flux/field.js';
 
 describe('flux geometry', () => {
@@ -26,5 +32,27 @@ describe('flux geometry', () => {
       expect(a.stats.filaments).toBe(b.stats.filaments);
       expect(a.lineGeo.attributes.position.count).toBe(b.lineGeo.attributes.position.count);
     }
+  });
+
+  it('change de matière sans nouvelle intégration de trajectoires', () => {
+    clearFluxGeometryCache();
+    resetFluxRebuildStats();
+    const base = {
+      shape: 'vortex',
+      seed: 1103,
+      twist: 1.28,
+      turbulence: 0.42,
+      density: 0.7,
+      elongation: 1.18,
+    };
+    buildFluxGeometry(base, 'eco', 'obsidian');
+    const afterGeo = getFluxRebuildStats();
+    expect(afterGeo.pathIntegrations).toBe(1);
+
+    buildFluxGeometry(base, 'eco', 'spectral');
+    const afterMat = getFluxRebuildStats();
+    expect(afterMat.pathIntegrations).toBe(1);
+    expect(afterMat.bufferBakes).toBe(2);
+    expect(FLUX_PARAM_CLASSES.materialBake).toContain('material');
   });
 });

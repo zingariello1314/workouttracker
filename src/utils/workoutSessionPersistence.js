@@ -12,6 +12,7 @@ export const SESSION_MAP_FIELDS = [
   'exerciseWeightPerArm',
   'exerciseSetWeights',
   'exerciseSetLogs',
+  'supersededSetDetails',
   'checkedStretches',
   'exerciseSessionEffortStars',
   'exerciseSessionPleasureStars',

@@ -1,0 +1,219 @@
+{
+  "title": "MAFE AF2 — pack évaluation qualitative externe",
+  "instructionFr": "Juger pertinence, redondance, précision, charge, capacité à ne rien demander, exploitation multi-dimensions, absence de conclusions abusives. Ne pas se fier aux verdicts techniques.",
+  "scenarios": [
+    {
+      "id": "A1_ordinary_satisfied",
+      "contexte": "Séance ordinaire satisfaisante — aucun besoin",
+      "reponses": {
+        "experience": 7,
+        "execution_quality": 7,
+        "effort": 6,
+        "energy_before": 6,
+        "pain_presence": "no",
+        "personal_rating": 7
+      },
+      "questionsProposees": [],
+      "questionsEcartees": [],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "B3_low_execution_high_effort",
+      "contexte": "Exécution faible + effort élevé",
+      "reponses": {
+        "execution_quality": 3,
+        "effort": 9
+      },
+      "questionsProposees": [
+        {
+          "id": "technique_limiter",
+          "justification": "La qualité d’exécution signalée mérite une précision.",
+          "limites": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ]
+        }
+      ],
+      "questionsEcartees": [
+        {
+          "id": "effort_demand_reason",
+          "raison": "redundant"
+        },
+        {
+          "id": "technique_sacrificed",
+          "raison": "redundant"
+        }
+      ],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "C1_low_energy_high_personal",
+      "contexte": "Énergie faible + note personnelle élevée",
+      "reponses": {
+        "energy_before": 2,
+        "personal_rating": 9
+      },
+      "questionsProposees": [
+        {
+          "id": "low_energy_reason",
+          "justification": "Ton énergie initiale était basse.",
+          "limites": []
+        },
+        {
+          "id": "main_satisfaction",
+          "justification": "Combinaison intéressante entre ton état et ta note personnelle.",
+          "limites": [
+            "Combinaison cohérente possible — pas une contradiction."
+          ]
+        }
+      ],
+      "questionsEcartees": [],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "D3_pain_yes_no_detail",
+      "contexte": "Douleur déclarée sans précision",
+      "reponses": {
+        "pain_presence": "yes"
+      },
+      "questionsProposees": [
+        {
+          "id": "pain_intensity",
+          "justification": "Proposées d’après : pain_presence=yes · signal fort.",
+          "limites": [
+            "Pas de diagnostic médical."
+          ]
+        }
+      ],
+      "questionsEcartees": [
+        {
+          "id": "pain_effect",
+          "raison": "redundant"
+        }
+      ],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "Q1_held_back_positive",
+      "contexte": "Séance positive sans signal — ne rien demander",
+      "reponses": {
+        "experience": 8,
+        "execution_quality": 8,
+        "effort": 7,
+        "energy_before": 7,
+        "pain_presence": "no",
+        "personal_rating": 8
+      },
+      "questionsProposees": [],
+      "questionsEcartees": [],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "Q2_mixed_signals",
+      "contexte": "Signaux mixtes exécution/effort/énergie",
+      "reponses": {
+        "execution_quality": 4,
+        "effort": 8,
+        "energy_before": 3,
+        "experience": 5,
+        "personal_rating": 6
+      },
+      "questionsProposees": [
+        {
+          "id": "technique_limiter",
+          "justification": "La qualité d’exécution signalée mérite une précision.",
+          "limites": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ]
+        },
+        {
+          "id": "low_energy_reason",
+          "justification": "Ton énergie initiale était basse.",
+          "limites": []
+        }
+      ],
+      "questionsEcartees": [
+        {
+          "id": "effort_demand_reason",
+          "raison": "redundant"
+        },
+        {
+          "id": "technique_sacrificed",
+          "raison": "budget_exceeded"
+        }
+      ],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "Q3_pain_and_adaptation_independent",
+      "contexte": "Douleur + adaptation — ne pas lier automatiquement",
+      "reponses": {
+        "pain_presence": "yes",
+        "session_partial_status": "adapted"
+      },
+      "questionsProposees": [
+        {
+          "id": "pain_intensity",
+          "justification": "Proposées d’après : pain_presence=yes · signal fort.",
+          "limites": [
+            "Pas de diagnostic médical."
+          ]
+        },
+        {
+          "id": "adaptation_reason",
+          "justification": "Tu as indiqué une adaptation de séance.",
+          "limites": [
+            "Adaptation ≠ échec."
+          ]
+        }
+      ],
+      "questionsEcartees": [
+        {
+          "id": "pain_effect",
+          "raison": "budget_exceeded"
+        }
+      ],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    },
+    {
+      "id": "Q4_intent_missed",
+      "contexte": "Objectif non atteint",
+      "reponses": {
+        "session_intent": "force",
+        "intent_attained": "no"
+      },
+      "questionsProposees": [
+        {
+          "id": "intent_blocker",
+          "justification": "Proposées d’après : intent=force, attained=no.",
+          "limites": []
+        }
+      ],
+      "questionsEcartees": [],
+      "jugementPertinence": null,
+      "jugementRedondance": null,
+      "jugementCharge": null,
+      "notesLibres": null
+    }
+  ]
+}

@@ -13,6 +13,27 @@ import {
   ReferenceLine
 } from 'recharts';
 
+/** Tooltip sombre lisible — partagé par tous les graphiques d’analyse. */
+export const ANALYSIS_CHART_TOOLTIP_STYLE = {
+  background: 'rgba(2, 6, 23, 0.96)',
+  border: '1px solid rgba(148, 163, 184, 0.45)',
+  borderRadius: 8,
+  fontSize: 12,
+  color: '#f8fafc',
+  padding: '10px 12px',
+  boxShadow: '0 8px 24px rgba(0,0,0,0.45)'
+};
+
+export const ANALYSIS_CHART_TOOLTIP_LABEL_STYLE = {
+  color: '#e2e8f0',
+  fontWeight: 600,
+  marginBottom: 4
+};
+
+export const ANALYSIS_CHART_TOOLTIP_ITEM_STYLE = {
+  color: '#f1f5f9'
+};
+
 /**
  * Rendu des specs produits par analysisVisualInsight (données structurées uniquement).
  */
@@ -113,7 +134,9 @@ function VolumeFreqContentChart({ spec }) {
             width={36}
           />
           <Tooltip
-            contentStyle={{ background: '#0f172a', border: '1px solid #334155', fontSize: 12 }}
+            contentStyle={ANALYSIS_CHART_TOOLTIP_STYLE}
+            labelStyle={ANALYSIS_CHART_TOOLTIP_LABEL_STYLE}
+            itemStyle={ANALYSIS_CHART_TOOLTIP_ITEM_STYLE}
             formatter={(v) => [`${v >= 0 ? '+' : ''}${Math.round(v)} reps`, '']}
           />
           <ReferenceLine y={0} stroke="#475569" />
@@ -164,7 +187,9 @@ function RelativeConcentrationChart({ spec }) {
           <XAxis type="number" domain={[0, 'dataMax']} tick={{ fill: '#64748b', fontSize: 10 }} unit="%" />
           <YAxis type="category" dataKey="name" width={110} tick={{ fill: '#94a3b8', fontSize: 10 }} />
           <Tooltip
-            contentStyle={{ background: '#0f172a', border: '1px solid #334155', fontSize: 12 }}
+            contentStyle={ANALYSIS_CHART_TOOLTIP_STYLE}
+            labelStyle={ANALYSIS_CHART_TOOLTIP_LABEL_STYLE}
+            itemStyle={ANALYSIS_CHART_TOOLTIP_ITEM_STYLE}
             formatter={(v, _n, ctx) => [
               `${v} %${ctx?.payload?.detail ? ` (${ctx.payload.detail})` : ''}${
                 ctx?.payload?.population ? ` · ${ctx.payload.population}` : ''
@@ -190,20 +215,32 @@ function CalendarDistributionChart({ spec, onPointSelect = null }) {
         name: s.label || String(s.date || '').slice(5),
         value: s.trained ? s.value : null,
         fill: s.open ? '#64748b' : s.trained ? '#fbbf24' : '#1e293b',
-        status: s.open ? 'en cours' : s.trained ? 'enregistré' : 'sans enregistrement',
+        status: s.open
+          ? 'journée en cours'
+          : s.trained
+            ? 'entraînement enregistré'
+            : 'aucune répétition enregistrée (inconnu ≠ zéro d’entraînement)',
         date: s.date || null,
         exerciseId: s.exerciseId || spec.exerciseId || null
       })),
     [spec]
   );
   return (
-    <ChartShell title={spec.title} alt={spec.alt} note={spec.meta?.note}>
+    <ChartShell
+      title={spec.title}
+      alt={spec.alt}
+      note={
+        [spec.meta?.note, 'Jours sans barre : aucune répétition enregistrée, pas une preuve d’inactivité.'].filter(Boolean).join(' ')
+      }
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
           <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 9 }} interval="preserveStartEnd" />
           <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={32} />
           <Tooltip
-            contentStyle={{ background: '#0f172a', border: '1px solid #334155', fontSize: 12 }}
+            contentStyle={ANALYSIS_CHART_TOOLTIP_STYLE}
+            labelStyle={ANALYSIS_CHART_TOOLTIP_LABEL_STYLE}
+            itemStyle={ANALYSIS_CHART_TOOLTIP_ITEM_STYLE}
             formatter={(v, _n, ctx) => [
               v != null ? `${Math.round(v)} reps` : ctx?.payload?.status || '—',
               ''
@@ -253,7 +290,9 @@ function TrajectorySessionsChart({ spec, onPointSelect = null }) {
           <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 9 }} interval="preserveStartEnd" />
           <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={32} domain={['auto', 'auto']} />
           <Tooltip
-            contentStyle={{ background: '#0f172a', border: '1px solid #334155', fontSize: 12 }}
+            contentStyle={ANALYSIS_CHART_TOOLTIP_STYLE}
+            labelStyle={ANALYSIS_CHART_TOOLTIP_LABEL_STYLE}
+            itemStyle={ANALYSIS_CHART_TOOLTIP_ITEM_STYLE}
             formatter={(v) => [`${v != null ? Math.round(v) : '—'} reps`, 'Séance']}
           />
           <Line

@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-09T00:40:00.000Z",
+  "referenceArchive": "momentum-p6-complete-audit-2026-12-09T00-08-17-959Z.zip",
+  "isolatedCopy": "diagnostics/l1d-audit-2026-12-09-ro",
+  "productUrl": "http://localhost:3001/",
+  "productUrlNote": "Ouvrir localhost:3001 — pas 127.0.0.1:3001",
+  "fingerprint": {
+    "digest": "ecc502e6",
+    "repKeys": 877,
+    "setLogKeys": 668,
+    "weightKeys": 620,
+    "garminSleepDays": 414,
+    "assembledAt": "2026-12-09T00:08:17.959Z"
+  },
+  "p0_pending_context": {
+    "cause": "sessionCount=trainingDays(4 calendar) while meanPerSession=totalReps/strengthDays(3)",
+    "fix": "disc_pending_context uses strengthDays for count+mean; calendar days mentioned separately when distinct",
+    "invariantTest": "src/utils/sport/__tests__/livraison1dPendingContextIntegrity.test.js"
+  },
+  "p0_ahp_resistance": {
+    "cause": "spread of rise lead put reps/setCount/delta without deltaUnit → AnalyticalClaim mapped delta to reps and progressionDimension to set_count",
+    "fix": "explicit resistanceMetrics with loadBefore/loadAfter/deltaUnit=kg/progressionDimension=load/dates",
+    "invariantTest": "src/utils/sport/__tests__/livraison1dAhResistanceClaim.test.js",
+    "archiveBefore": {
+      "unit": "reps",
+      "progressionDimension": "set_count",
+      "deltaUnit": "reps",
+      "sourceEvents": []
+    }
+  },
+  "p0_game_C": {
+    "C1": "structureGameCReport wrongly inherited global FAIL onto C-1; case-level status now independent",
+    "C2": "parent_absorbs_many_without_proofs — source_retained now carries equivalence.proof when collapsedInto set",
+    "note": "Full live re-eval of game C on snapshot not re-assembled in this pass"
+  },
+  "p1_prose": {
+    "fractions": "expandSlashDatesInProse requires year or le/du/au cue — 11/12 and 5/11 preserved",
+    "biceps": "compositionIdea title now prefixes Les {muscle}",
+    "surLes": "rhythmIdea mid-sentence refLabel Les→les",
+    "apparentes": "certaintyPhrase gender=m for modèles de séance",
+    "guard": "editorialProseGuard AGREEMENT_FIXES extended"
+  },
+  "p1_secondary_quality": {
+    "sampleArtifact": "diagnostics/l1d-secondary-quality-sample.json",
+    "7d": {
+      "total": 46,
+      "absenceAsDiscovery": ["disc_plan_data_insufficient", "disc_muscle_ledger_limits"],
+      "programStructurePriority": "session_families_overview promoted — describes prescriptions not realizations; keep but do not present as performance transformation",
+      "sessionFamilyVariant": "Deux modèles apparentés — honest prescription compare; autonomous complementary OK"
+    }
+  },
+  "p1_browser": {
+    "playwrightConfig": "playwright.l1d.config.js",
+    "isolatedUrl": "http://localhost:3014/",
+    "report": "diagnostics/l1d-ahp-horizons-ui-report.json",
+    "eightHorizons": "all 8 periods ready=true via momentumVerifyEightPeriodsDom",
+    "ahpCardInInsights": false,
+    "bodyHasCurl": true,
+    "p8Mutation": "render_committed seen; analysis still loading at timeout — react_commit_not_dom_proof remains"
+  },
+  "bentArm_LIVE_INPUTS": {
+    "2026-11-08_805924395": { "reps": 60, "inference": "prescription", "sets": [15, 15, 15, 15] },
+    "2026-11-18_1250363242": { "reps": 40, "inference": "prescription", "sets": [10, 10, 10, 10] },
+    "2026-11-29_805924395": { "reps": 60, "inference": "prescription", "sets": [15, 15, 15, 15] },
+    "status": "UNRESOLVED_AS_OF_manual_vs_prescription_prefill — inference.method=prescription on all three; L1C manual path does not retro-validate"
+  }
+}

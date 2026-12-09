@@ -1,0 +1,39 @@
+{
+  "kind": "ma3bis-campaign-ab",
+  "generatedAt": "2026-12-09T22:31:58.008452+00:00",
+  "steps": [
+    {
+      "step": "pair",
+      "ok": true,
+      "durableOwnerBound": true
+    }
+  ],
+  "durableOwnerBound": true,
+  "workA": {
+    "conversationId": "a977b6378d054ac09f8364d6015c8628",
+    "workId": "9e52ae5785aa42d19871a89c896f7670",
+    "stream1Chars": 0,
+    "stream2Chars": 0
+  },
+  "workB": {
+    "conversationId": "9941dd1285c2420aadd31e2abe48674a",
+    "workId": "72020b56082049cfb138612569b80d19",
+    "stream1Chars": 0,
+    "stream2Chars": 0
+  },
+  "worksListed": 2,
+  "worksAfterRepair": 2,
+  "resumeSameOwnerOk": true,
+  "messagesAfterHydrate": 4,
+  "foreignWorksBlocked": true,
+  "foreignConvBlocked": true,
+  "independentWorks": true,
+  "storage": {
+    "schemaVersion": 1,
+    "encryption": "dpapi_user",
+    "path": "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\works\\works.db",
+    "workCount": 2,
+    "bytes": 4096
+  },
+  "ok": true
+}

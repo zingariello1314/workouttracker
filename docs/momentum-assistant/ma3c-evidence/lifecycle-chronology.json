@@ -1,0 +1,228 @@
+{
+  "kind": "ma3c-lifecycle-chronology",
+  "generatedAt": "2026-12-09T05:46:47.348Z",
+  "path": "CLI ollama_portable + momentum_assistant détaché (modules identiques au pont hôte)",
+  "note": "Pont HTTP /api/v1/assistant-host/* exige session Momentum ; chronologie prouve les mêmes opérations lifecycle.",
+  "events": [
+    {
+      "t": "2026-12-09T05:46:37.536Z",
+      "step": "begin",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 0
+        },
+        "8000": {
+          "ok": true,
+          "ms": 1
+        },
+        "8791": {
+          "ok": false,
+          "ms": 929
+        },
+        "11434": {
+          "ok": true,
+          "ms": 2
+        }
+      }
+    },
+    {
+      "t": "2026-12-09T05:46:37.537Z",
+      "step": "assistant_stop_begin"
+    },
+    {
+      "t": "2026-12-09T05:46:39.940Z",
+      "step": "assistant_stop_end",
+      "code": 6,
+      "stdout": "",
+      "stderr": "service injoignable: <urlopen error [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée>",
+      "ms": 2403
+    },
+    {
+      "t": "2026-12-09T05:46:39.940Z",
+      "step": "ollama_stop_begin"
+    },
+    {
+      "t": "2026-12-09T05:46:40.057Z",
+      "step": "ollama_stop_end",
+      "code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from momentum_assistant.ollama_portable import stop; import json; print(json.dumps(stop(), default=str))\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'momentum_assistant.ollama_portable'",
+      "ms": 117
+    },
+    {
+      "t": "2026-12-09T05:46:41.803Z",
+      "step": "ports_trinity_stopped",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 1
+        },
+        "8000": {
+          "ok": true,
+          "ms": 1
+        },
+        "8791": {
+          "ok": false,
+          "ms": 936
+        },
+        "11434": {
+          "ok": true,
+          "ms": 1
+        }
+      }
+    },
+    {
+      "t": "2026-12-09T05:46:41.804Z",
+      "step": "ollama_start_begin"
+    },
+    {
+      "t": "2026-12-09T05:46:41.924Z",
+      "step": "ollama_start_end",
+      "code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from momentum_assistant.ollama_portable import start; import json; print(json.dumps(start(), default=str))\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'momentum_assistant.ollama_portable'",
+      "ms": 120
+    },
+    {
+      "t": "2026-12-09T05:46:41.924Z",
+      "step": "ollama_listen",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "t": "2026-12-09T05:46:41.925Z",
+      "step": "assistant_start_detached"
+    },
+    {
+      "t": "2026-12-09T05:46:41.936Z",
+      "step": "assistant_start_pid",
+      "pid": 47000
+    },
+    {
+      "t": "2026-12-09T05:46:42.873Z",
+      "step": "assistant_listen",
+      "ok": true,
+      "ms": 937
+    },
+    {
+      "t": "2026-12-09T05:46:42.882Z",
+      "step": "pair_challenge",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-09T05:46:42.884Z",
+      "step": "pair_redeem",
+      "status": 200,
+      "hasSession": true
+    },
+    {
+      "t": "2026-12-09T05:46:43.127Z",
+      "step": "provider",
+      "status": 200,
+      "available": true,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "t": "2026-12-09T05:46:43.353Z",
+      "step": "generation",
+      "text": "START_OK",
+      "terminalType": "text.done",
+      "ms": 225
+    },
+    {
+      "t": "2026-12-09T05:46:43.625Z",
+      "step": "unload",
+      "code": 0,
+      "stdout": "unloaded",
+      "stderr": "",
+      "ms": 272
+    },
+    {
+      "t": "2026-12-09T05:46:44.409Z",
+      "step": "assistant_stop_final",
+      "code": 0,
+      "stdout": "arrêté",
+      "stderr": "",
+      "ms": 784
+    },
+    {
+      "t": "2026-12-09T05:46:44.533Z",
+      "step": "ollama_stop_final",
+      "code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from momentum_assistant.ollama_portable import stop; import json; print(json.dumps(stop(), default=str))\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'momentum_assistant.ollama_portable'",
+      "ms": 124
+    },
+    {
+      "t": "2026-12-09T05:46:46.285Z",
+      "step": "ports_after_full_stop",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 1
+        },
+        "8000": {
+          "ok": true,
+          "ms": 0
+        },
+        "8791": {
+          "ok": false,
+          "ms": 935
+        },
+        "11434": {
+          "ok": true,
+          "ms": 1
+        }
+      }
+    },
+    {
+      "t": "2026-12-09T05:46:46.406Z",
+      "step": "restore_ollama",
+      "code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    from momentum_assistant.ollama_portable import start; import json; print(json.dumps(start(), default=str))\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'momentum_assistant.ollama_portable'",
+      "ms": 121
+    },
+    {
+      "t": "2026-12-09T05:46:46.406Z",
+      "step": "restore_ollama_listen",
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "t": "2026-12-09T05:46:46.409Z",
+      "step": "restore_assistant_pid",
+      "pid": 47564
+    },
+    {
+      "t": "2026-12-09T05:46:47.343Z",
+      "step": "restore_assistant_listen",
+      "ok": true,
+      "ms": 933
+    },
+    {
+      "t": "2026-12-09T05:46:47.348Z",
+      "step": "end",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "ms": 0
+        },
+        "8000": {
+          "ok": true,
+          "ms": 1
+        },
+        "8791": {
+          "ok": true,
+          "ms": 1
+        },
+        "11434": {
+          "ok": true,
+          "ms": 2
+        }
+      }
+    }
+  ]
+}

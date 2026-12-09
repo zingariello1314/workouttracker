@@ -1,0 +1,56 @@
+{
+  "fingerprint": "a2125959",
+  "priority": [
+    {
+      "kind": "disc_composed_relative_concentration",
+      "title": "Concentration relative au-delà du volume général"
+    },
+    {
+      "kind": "disc_th_concentration_now",
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours"
+    },
+    {
+      "kind": "disc_th_rhythm_trajectory",
+      "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur les 30 jours d'avant"
+    },
+    {
+      "kind": "disc_volume_shape",
+      "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude"
+    },
+    {
+      "kind": "disc_session_family_structure",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées"
+    },
+    {
+      "kind": "disc_sleep_week",
+      "title": "Ta semaine concentre le volume derrière un petit nombre de nuits"
+    },
+    {
+      "kind": "disc_muscle_exposure_shift",
+      "title": "Triceps: moins de jours d’exposition qu’en période précédente"
+    },
+    {
+      "kind": "disc_session_family_variant",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun"
+    },
+    {
+      "kind": "disc_th_composition_now",
+      "title": "Les biceps portent une part nette de ces 7 jours"
+    },
+    {
+      "kind": "disc_p7_practice_projection",
+      "title": "Scénario: continuité de pratique si le rythme tient"
+    },
+    {
+      "kind": "disc_p7_recovery_context",
+      "title": "Exposition musculaire: rythme en évolution"
+    }
+  ],
+  "pseudoInPriority": [],
+  "reservePseudo": [
+    {
+      "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+      "disposition": "demoted_priority"
+    }
+  ]
+}

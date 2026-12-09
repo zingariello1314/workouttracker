@@ -1,0 +1,1530 @@
+{
+  "periods": [
+    {
+      "period": "today",
+      "publicationAuthority": "p6",
+      "registryExpected": 15,
+      "publishedAccessible": 15,
+      "publicationReconciliation": {
+        "registryCount": 15,
+        "publishedCount": 15,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 15
+      },
+      "dispositionsCount": 15,
+      "dispositionsSample": [
+        {
+          "id": "disc_pending_session|period:global|ep:na|aspect:default|t:la séance d'aujourd'hui n'est pas encore commenc|e:dernière séance 7 décembre 2026 ",
+          "detectorKind": "disc_pending_session",
+          "phenomenonId": "period:global|pending_session|text:la séance d'aujourd'hui n'est pas encore commencée|aujourd'hui, tu n'as encore rien coché (0 répétition). ce n'est pas un jour vide d'analyse : c'est une séance en attente",
+          "occurrenceId": "disc_pending_session|period:global|ep:na|aspect:default|t:la séance d'aujourd'hui n'est pas encore commenc|e:dernière séance 7 décembre 2026 ",
+          "title": "La séance d'aujourd'hui n'est pas encore commencée",
+          "kind": "disc_pending_session",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "dernière séance 7 décembre 2026 · 59 reps",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|aspect:default",
+          "detectorKind": "disc_structural_memory",
+          "phenomenonId": "ex:1979012181|structural_memory|text:hyperextension : 4 séances sur ces 30 jours|hyperextension pèsent désormais 192 reps sur 4 séances des 30 derniers jours, soit 44,0 % de tes jambes, contre 144 reps",
+          "occurrenceId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|aspect:default",
+          "title": "Hyperextension: 4 séances sur ces 30 jours",
+          "kind": "disc_structural_memory",
+          "subjectKey": "ex:1979012181",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "4 séances · plateau · 0 %",
+            "sourceExerciseId": "1979012181",
+            "sourceDates": [
+              "2026-11-13",
+              "2026-11-20",
+              "2026-11-27",
+              "2026-12-04"
+            ]
+          }
+        },
+        {
+          "id": "disc_th_concentration_now|dates:7 décembre 2026|fact:last-session|7 décembre 2026|aspect:default",
+          "detectorKind": "disc_th_concentration_now",
+          "phenomenonId": "period:activity|peak_concentration|2026-12-07",
+          "occurrenceId": "disc_th_concentration_now|dates:7 décembre 2026|fact:last-session|7 décembre 2026|aspect:default",
+          "title": "La dernière séance pèse encore sur les 7 jours",
+          "kind": "disc_th_concentration_now",
+          "subjectKey": "claim:activity_window",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_sleep_volume|period:global|ep:na|aspect:default|t:dans ton historique, les séances après ≥ 7 h 30 |e:≥ 7 h 30 341 · < 7 h 30 210 · n=",
+          "detectorKind": "disc_sleep_volume",
+          "phenomenonId": "period:global|sleep_volume|text:dans ton historique, les séances après ≥ 7 h 30 se séparent déjà des autres|sur les 14 dernières séances (échantillon historique apparié, distinct de la seule fenêtre affichée), celles précédées d",
+          "occurrenceId": "disc_sleep_volume|period:global|ep:na|aspect:default|t:dans ton historique, les séances après ≥ 7 h 30 |e:≥ 7 h 30 341 · < 7 h 30 210 · n=",
+          "title": "Dans ton historique, les séances après ≥ 7 h 30 se séparent déjà des autres",
+          "kind": "disc_sleep_volume",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "≥ 7 h 30 341 · < 7 h 30 210 · n=14",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "session_families_overview|3",
+          "detectorKind": "disc_session_family_structure",
+          "phenomenonId": "pop:programmed_structure|session_family_structure|text:ton programme s'organise en 3 familles de séances apparentées|le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait appara",
+          "occurrenceId": "session_families_overview|3",
+          "title": "Ton programme s'organise en 3 familles de séances apparentées",
+          "kind": "disc_session_family_structure",
+          "subjectKey": "pop:programmed_structure",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_pending_context|period:global|ep:na|aspect:default|t:en attendant la séance, ta semaine récente a déj|e:4 séances · 506 reps",
+          "detectorKind": "disc_pending_context",
+          "phenomenonId": "period:global|pending_context|text:en attendant la séance, ta semaine récente a déjà une forme|les 7 derniers jours représentent 4 séances, 506 répétitions et 1 h 46 de séances hors course enregistrées, soit environ",
+          "occurrenceId": "disc_pending_context|period:global|ep:na|aspect:default|t:en attendant la séance, ta semaine récente a déj|e:4 séances · 506 reps",
+          "title": "En attendant la séance, ta semaine récente a déjà une forme",
+          "kind": "disc_pending_context",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "4 séances · 506 reps",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+          "detectorKind": "disc_plan_data_insufficient",
+          "phenomenonId": "period:global|plan_data_insufficient|text:suivi de plan : preuve historique indisponible|aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 0 jour d",
+          "occurrenceId": "disc_plan_data_insufficient|period:global|ep:na|aspect:default|t:suivi de plan : preuve historique indisponible|e:aucun jour de plan figé · 0 jour",
+          "title": "Suivi de plan: preuve historique indisponible",
+          "kind": "disc_plan_data_insufficient",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "demoted_priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_muscle_ledger_limits|period:global|win:2026-12-09:2026-12-09|aspect:default",
+          "detectorKind": "disc_muscle_ledger_limits",
+          "phenomenonId": "period:global|muscle_ledger_limits|text:limites du compte musculaire sur cette fenêtre|aucun jour de plan figé suffisant (0) : aucune affirmation sur les groupes musculaires « prévus » historiques.",
+          "occurrenceId": "disc_muscle_ledger_limits|period:global|win:2026-12-09:2026-12-09|aspect:default",
+          "title": "Limites du compte musculaire sur cette fenêtre",
+          "kind": "disc_muscle_ledger_limits",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "demoted_priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "computed_not_rendered"
+      }
+    },
+    {
+      "period": "7d",
+      "publicationAuthority": "p6",
+      "registryExpected": 46,
+      "publishedAccessible": 46,
+      "publicationReconciliation": {
+        "registryCount": 46,
+        "publishedCount": 46,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 46
+      },
+      "dispositionsCount": 58,
+      "dispositionsSample": [
+        {
+          "id": "disc_composed_relative_concentration|pop:nested_window_same_exercises|ep:na|aspect:default",
+          "detectorKind": "disc_composed_relative_concentration",
+          "phenomenonId": "pop:nested_window_same_exercises|composed_relative_concentration|506",
+          "occurrenceId": "disc_composed_relative_concentration|pop:nested_window_same_exercises|ep:na|aspect:default",
+          "title": "Concentration relative au-delà du volume général",
+          "kind": "disc_composed_relative_concentration",
+          "subjectKey": "pop:nested_window_same_exercises",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "composeRelativeConcentrationReading",
+            "evidence": "Tractions australiennes — prise pronation 33,3 % · Développé couché incliné aux haltères 33,3 % · Pompes inclinées 33,3 %",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+          "detectorKind": "disc_structural_memory",
+          "phenomenonId": "ex:302|structural_memory|text:pompes pseudo-planche reviennent après une interruption|pompes pseudo-planche compte 0 répétitions dans ces 7 jours. le contexte des 30 jours place cette part à 17,9 % de ton t",
+          "occurrenceId": "disc_structural_memory|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|aspect:default",
+          "title": "Pompes pseudo-planche reviennent après une interruption",
+          "kind": "disc_structural_memory",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "3 séances · plateau · 0 % · mixed",
+            "sourceExerciseId": "302",
+            "sourceDates": [
+              "2026-11-11",
+              "2026-11-18",
+              "2026-12-02"
+            ]
+          }
+        },
+        {
+          "id": "disc_th_concentration_now|dates:6 décembre 2026|fact:peak|6 décembre 2026|7d|aspect:default",
+          "detectorKind": "disc_th_concentration_now",
+          "phenomenonId": "period:activity|peak_concentration|2026-12-06",
+          "occurrenceId": "disc_th_concentration_now|dates:6 décembre 2026|fact:peak|6 décembre 2026|7d|aspect:default",
+          "title": "Le 6 décembre 2026 porte une grande part de ces 7 jours",
+          "kind": "disc_th_concentration_now",
+          "subjectKey": "claim:activity_window",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_th_rhythm_trajectory|period:activity|fact:rate|7d|Les 30 jours d'avant|aspect:default",
+          "detectorKind": "disc_th_rhythm_trajectory",
+          "phenomenonId": "period:activity|th_rhythm|text:ces 7 jours : moins de répétitions par journée entraînée que sur les 30 jours d'avant|sur ces 7 jours, chaque journée de renforcement totalise environ 169 répétitions (3 journées), contre environ 370 sur le",
+          "occurrenceId": "disc_th_rhythm_trajectory|period:activity|fact:rate|7d|Les 30 jours d'avant|aspect:default",
+          "title": "Ces 7 jours: moins de répétitions par journée entraînée que sur Les 30 jours d'avant",
+          "kind": "disc_th_rhythm_trajectory",
+          "subjectKey": "period:activity",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_volume_shape|dates:2026-12-04,2026-12-06,2026-12-07|dates:2026-12-04,2026-12-06,2026-12-07|aspect:default",
+          "detectorKind": "disc_volume_shape",
+          "phenomenonId": "dates:2026-12-04,2026-12-06,2026-12-07|volume_shape|506",
+          "occurrenceId": "disc_volume_shape|dates:2026-12-04,2026-12-06,2026-12-07|dates:2026-12-04,2026-12-06,2026-12-07|aspect:default",
+          "title": "Peu de journées portent le volume",
+          "kind": "disc_volume_shape",
+          "subjectKey": "claim:activity_window",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "",
+            "sourceExerciseId": null,
+            "sourceDates": [
+              "2026-12-04",
+              "2026-12-06",
+              "2026-12-07"
+            ]
+          }
+        },
+        {
+          "id": "session_families_overview|3",
+          "detectorKind": "disc_session_family_structure",
+          "phenomenonId": "pop:programmed_structure|session_family_structure|text:ton programme s'organise en 3 familles de séances apparentées|le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait appara",
+          "occurrenceId": "session_families_overview|3",
+          "title": "Ton programme s'organise en 3 familles de séances apparentées",
+          "kind": "disc_session_family_structure",
+          "subjectKey": "pop:programmed_structure",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_sleep_night|period:global|ep:na|aspect:default|t:une nuit plus longue que ton niveau récent|e:2026-12-06 · 9 h 08 vs 7 h 36 · ",
+          "detectorKind": "disc_sleep_night",
+          "phenomenonId": "period:global|sleep_night|text:une nuit plus longue que ton niveau récent|la nuit du 6 décembre 2026, tu as dormi 9 h 08, contre 7 h 36 de moyenne sur tes 7 dernières nuits. l'écart est de 92 mi",
+          "occurrenceId": "disc_sleep_night|period:global|ep:na|aspect:default|t:une nuit plus longue que ton niveau récent|e:2026-12-06 · 9 h 08 vs 7 h 36 · ",
+          "title": "Une nuit plus longue que ton niveau récent",
+          "kind": "disc_sleep_night",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "2026-12-06 · 9 h 08 vs 7 h 36 · 7 nuits",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_muscle_exposure_shift|grp:triceps|win:2026-12-03:2026-12-09|aspect:default",
+          "detectorKind": "disc_muscle_exposure_shift",
+          "phenomenonId": "grp:triceps|muscle_exposure_shift|text:triceps : moins de jours d’exposition qu’en période précédente|sur deux fenêtres comparables de 3+ jours d’activité (26 novembre 2026→2 décembre 2026 puis 3 décembre 2026→9 décembre 2",
+          "occurrenceId": "disc_muscle_exposure_shift|grp:triceps|win:2026-12-03:2026-12-09|aspect:default",
+          "title": "Triceps: moins de jours d’exposition qu’en période précédente",
+          "kind": "disc_muscle_exposure_shift",
+          "subjectKey": "grp:triceps",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        }
+      ],
+      "dom": {
+        "verified": true,
+        "status": "rendered_and_verified"
+      }
+    },
+    {
+      "period": "30d",
+      "publicationAuthority": "p6",
+      "registryExpected": 90,
+      "publishedAccessible": 90,
+      "publicationReconciliation": {
+        "registryCount": 90,
+        "publishedCount": 90,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 90
+      },
+      "dispositionsCount": 125,
+      "dispositionsSample": [
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:302|freq_progress_low|text:pompes pseudo-planche : le total monte surtout parce que tu t’entraînes plus souvent|sur la période, tu es passé de 1 à 3 séances, pour un volume moyen par séance qui reste proche (≈36 → ≈36 sur les fenêtr",
+          "occurrenceId": "disc_freq_progress_low|ex:302|dates:2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche: le total monte surtout parce que tu t’entraînes plus souvent",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "session_family|sessionFamily:1|lundi|vendredi",
+          "detectorKind": "disc_session_family_variant",
+          "phenomenonId": "pop:programmed_structure|session_family_variant|text:deux modèles de séance apparentés redistribuent un socle commun|deux modèles de séance du programme sont apparentées : ils partagent 8 mouvements documentés (identifiants / libellés d’",
+          "occurrenceId": "session_family|sessionFamily:1|lundi|vendredi",
+          "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+          "kind": "disc_session_family_variant",
+          "subjectKey": "pop:programmed_structure",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_muscle_exposure_shift|grp:quads|win:2026-11-10:2026-12-09|aspect:default",
+          "detectorKind": "disc_muscle_exposure_shift",
+          "phenomenonId": "grp:quads|muscle_exposure_shift|text:quadriceps : moins de jours d’exposition qu’en période précédente|sur deux fenêtres comparables de 19+ jours d’activité (11 octobre 2026→9 novembre 2026 puis 10 novembre 2026→9 décembre ",
+          "occurrenceId": "disc_muscle_exposure_shift|grp:quads|win:2026-11-10:2026-12-09|aspect:default",
+          "title": "Quadriceps: moins de jours d’exposition qu’en période précédente",
+          "kind": "disc_muscle_exposure_shift",
+          "subjectKey": "grp:quads",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nStreet",
+          "detectorKind": "disc_program_family_volume_decomposition",
+          "phenomenonId": "period:global|program_family_volume_decomposition|text:la baisse de volume se lit dans la composition des familles de séances|le volume classique diminue (5688 → 5428). les journées de renforcement classique passent de 17 à 19. street workout et ",
+          "occurrenceId": "disc_program_family_volume_decomposition|period:global|ep:na|aspect:default|t:la baisse de volume se lit dans la composition d|e:Principales contributions\nStreet",
+          "title": "La baisse de volume se lit dans la composition des familles de séances",
+          "kind": "disc_program_family_volume_decomposition",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "decomposeMonthlyProgramChange",
+            "evidence": "Principales contributions\nStreet Workout et Endurance fondamentale, Street Workout et Cardio : −844 reps\nPectoraux, Triceps (et 2 autres variantes) : +434 reps\nBiceps, Pectoraux (et 2 autres variantes) : +120 reps",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_th_repertoire_journey|ex:1647297599|fact:exit|squat haltères|30d|aspect:default",
+          "detectorKind": "disc_th_repertoire_journey",
+          "phenomenonId": "ex:1647297599|th_repertoire|0,100,100",
+          "occurrenceId": "disc_th_repertoire_journey|ex:1647297599|fact:exit|squat haltères|30d|aspect:default",
+          "title": "Squat haltères: aucune répétition enregistrée sur cette fenêtre",
+          "kind": "disc_th_repertoire_journey",
+          "subjectKey": "ex:1647297599",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_gtg_unplanned_role|period:global|gapBucket:tiny|aspect:default",
+          "detectorKind": "disc_gtg_unplanned_role",
+          "phenomenonId": "period:global|gtg_unplanned_role|0",
+          "occurrenceId": "disc_gtg_unplanned_role|period:global|gapBucket:tiny|aspect:default",
+          "title": "Les passages hors planning de la fenêtre d’avant ne se sont pas prolongés",
+          "kind": "disc_gtg_unplanned_role",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_ms_return|448199957|2026-12-01",
+          "detectorKind": "disc_ms_return",
+          "phenomenonId": "ex:448199957|ms_return|100,100,45",
+          "occurrenceId": "disc_ms_return|448199957|2026-12-01",
+          "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+          "kind": "disc_ms_return",
+          "subjectKey": "ex:448199957",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "45 j. · 100 répétitions",
+            "sourceExerciseId": "448199957",
+            "sourceDates": [
+              "2026-10-17",
+              "2026-12-01"
+            ]
+          }
+        },
+        {
+          "id": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|aspect:default",
+          "detectorKind": "disc_structural_memory",
+          "phenomenonId": "ex:1979012181|structural_memory|text:hyperextension : 4 séances sur ces 30 jours|hyperextension pèsent désormais 192 reps sur 4 séances des 30 derniers jours, soit 44,0 % de tes jambes, contre 144 reps",
+          "occurrenceId": "disc_structural_memory|ex:1979012181|dates:2026-11-13,2026-11-20,2026-11-27,2026-12-04|aspect:default",
+          "title": "Hyperextension: 4 séances sur ces 30 jours",
+          "kind": "disc_structural_memory",
+          "subjectKey": "ex:1979012181",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "4 séances · plateau · 0 %",
+            "sourceExerciseId": "1979012181",
+            "sourceDates": [
+              "2026-11-13",
+              "2026-11-20",
+              "2026-11-27",
+              "2026-12-04"
+            ]
+          }
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "not_verifiable"
+      }
+    },
+    {
+      "period": "3m",
+      "publicationAuthority": "p6",
+      "registryExpected": 103,
+      "publishedAccessible": 103,
+      "publicationReconciliation": {
+        "registryCount": 103,
+        "publishedCount": 103,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 103
+      },
+      "dispositionsCount": 136,
+      "dispositionsSample": [
+        {
+          "id": "disc_emergence|ex:703294235|fact:emergence|703294235|aspect:default",
+          "detectorKind": "disc_emergence",
+          "phenomenonId": "ex:703294235|emergence|text:hyperextension : moins de répétitions par séance|sur 10 séances, le volume moyen de répétitions enregistré pour hyperextension passe d’environ 48 à 32 répétitions par sé",
+          "occurrenceId": "disc_emergence|ex:703294235|fact:emergence|703294235|aspect:default",
+          "title": "Hyperextension: moins de répétitions par séance",
+          "kind": "disc_emergence",
+          "subjectKey": "ex:703294235",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "10 séances · net decline · -33.3 % · localized",
+            "sourceExerciseId": "703294235",
+            "sourceDates": [
+              "2026-09-28",
+              "2026-10-12",
+              "2026-10-19",
+              "2026-10-26",
+              "2026-11-02",
+              "2026-11-09",
+              "2026-11-16",
+              "2026-11-23",
+              "2026-11-30",
+              "2026-12-07"
+            ]
+          }
+        },
+        {
+          "id": "parallel_traj|ex:1433469569+ex:146651247|span:quarter|sess:8|cal:113tqwv|2",
+          "detectorKind": "disc_composed_parallel_trajectories",
+          "phenomenonId": "parallel|ex:1433469569+ex:146651247|span:quarter|sess:8|cal:113tqwv",
+          "occurrenceId": "parallel_traj|ex:1433469569+ex:146651247|span:quarter|sess:8|cal:113tqwv|2",
+          "title": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+          "kind": "disc_composed_parallel_trajectories",
+          "subjectKey": "parallel:ex:1433469569+ex:146651247",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "parallel_traj|ex:105+ex:1974855961|span:quarter|sess:6|cal:1lwrnt8|2",
+          "detectorKind": "disc_composed_parallel_trajectories",
+          "phenomenonId": "parallel|ex:105+ex:1974855961|span:quarter|sess:6|cal:1lwrnt8",
+          "occurrenceId": "parallel_traj|ex:105+ex:1974855961|span:quarter|sess:6|cal:1lwrnt8|2",
+          "title": "Pompes inclinées : deux occurrences distinctes à comparer (6 séances chacune)",
+          "kind": "disc_composed_parallel_trajectories",
+          "subjectKey": "parallel:ex:105+ex:1974855961",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:302|freq_progress_low|text:pompes pseudo-planche : davantage de répétitions par séance|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+          "occurrenceId": "disc_freq_progress_low|ex:302|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche: davantage de répétitions par séance",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "parallel_traj|ex:1343403170+ex:2038578021|span:quarter|sess:6|cal:ildl9l|2",
+          "detectorKind": "disc_composed_parallel_trajectories",
+          "phenomenonId": "parallel|ex:1343403170+ex:2038578021|span:quarter|sess:6|cal:ildl9l",
+          "occurrenceId": "parallel_traj|ex:1343403170+ex:2038578021|span:quarter|sess:6|cal:ildl9l|2",
+          "title": "Curl concentration : deux occurrences distinctes à comparer (6 séances chacune)",
+          "kind": "disc_composed_parallel_trajectories",
+          "subjectKey": "parallel:ex:1343403170+ex:2038578021",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:306|freq_progress_low|text:face pull : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+          "occurrenceId": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+          "title": "Face pull: volume par séance en hausse",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:306",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": {
+            "survivorId": "disc_freq_progress_low|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+            "sources": [
+              {
+                "occurrenceId": "disc_exercise_progress|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+                "publicationId": "disc_exercise_progress|ex:306|dates:2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+                "phenomenonId": "ex:306|exercise_progress|text:face pull : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+                "detectorKind": "disc_exercise_progress",
+                "subjectKey": "ex:306",
+                "title": "Face pull: volume par séance en hausse"
+              }
+            ],
+            "sourceCount": 1
+          },
+          "lineage": null
+        },
+        {
+          "id": "disc_muscle_exposure_shift|grp:biceps|win:2026-09-09:2026-12-09|aspect:default",
+          "detectorKind": "disc_muscle_exposure_shift",
+          "phenomenonId": "grp:biceps|muscle_exposure_shift|text:biceps : davantage de jours d’exposition qu’en période précédente|sur deux fenêtres comparables de 50+ jours d’activité (9 juin 2026→8 septembre 2026 puis 9 septembre 2026→9 décembre 202",
+          "occurrenceId": "disc_muscle_exposure_shift|grp:biceps|win:2026-09-09:2026-12-09|aspect:default",
+          "title": "Biceps: davantage de jours d’exposition qu’en période précédente",
+          "kind": "disc_muscle_exposure_shift",
+          "subjectKey": "grp:biceps",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_th_rhythm_trajectory|period:activity|fact:rate|3m|Le mois précédent dans la fenêtre|aspect:default",
+          "detectorKind": "disc_th_rhythm_trajectory",
+          "phenomenonId": "period:activity|th_rhythm|text:ces trois mois : moins de répétitions par journée entraînée que sur le mois précédent dans la fenêtre|sur ces trois mois, chaque journée de renforcement totalise environ 331 répétitions (46 journées), contre environ 370 su",
+          "occurrenceId": "disc_th_rhythm_trajectory|period:activity|fact:rate|3m|Le mois précédent dans la fenêtre|aspect:default",
+          "title": "Ces trois mois: moins de répétitions par journée entraînée que sur Le mois précédent dans la fenêtre",
+          "kind": "disc_th_rhythm_trajectory",
+          "subjectKey": "period:activity",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "computed_not_rendered"
+      }
+    },
+    {
+      "period": "6m",
+      "publicationAuthority": "p6",
+      "registryExpected": 111,
+      "publishedAccessible": 111,
+      "publicationReconciliation": {
+        "registryCount": 111,
+        "publishedCount": 111,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 111
+      },
+      "dispositionsCount": 145,
+      "dispositionsSample": [
+        {
+          "id": "disc_emergence|ex:703294235|fact:emergence|703294235|aspect:default",
+          "detectorKind": "disc_emergence",
+          "phenomenonId": "ex:703294235|emergence|text:hyperextension : moins de répétitions par séance|sur 10 séances, le volume moyen de répétitions enregistré pour hyperextension passe d’environ 48 à 32 répétitions par sé",
+          "occurrenceId": "disc_emergence|ex:703294235|fact:emergence|703294235|aspect:default",
+          "title": "Hyperextension: moins de répétitions par séance",
+          "kind": "disc_emergence",
+          "subjectKey": "ex:703294235",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "10 séances · net decline · -33.3 % · localized",
+            "sourceExerciseId": "703294235",
+            "sourceDates": [
+              "2026-09-28",
+              "2026-10-12",
+              "2026-10-19",
+              "2026-10-26",
+              "2026-11-02",
+              "2026-11-09",
+              "2026-11-16",
+              "2026-11-23",
+              "2026-11-30",
+              "2026-12-07"
+            ]
+          }
+        },
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:302|freq_progress_low|text:pompes pseudo-planche : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+          "occurrenceId": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche: volume par séance en hausse",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_ms_return|448199957|2026-12-01",
+          "detectorKind": "disc_ms_return",
+          "phenomenonId": "ex:448199957|ms_return|100,100,45",
+          "occurrenceId": "disc_ms_return|448199957|2026-12-01",
+          "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+          "kind": "disc_ms_return",
+          "subjectKey": "ex:448199957",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "45 j. · 100 répétitions",
+            "sourceExerciseId": "448199957",
+            "sourceDates": [
+              "2026-10-17",
+              "2026-12-01"
+            ]
+          }
+        },
+        {
+          "id": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:306|freq_progress_low|text:face pull : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+          "occurrenceId": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+          "title": "Face pull: volume par séance en hausse",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:306",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": {
+            "survivorId": "disc_freq_progress_low|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+            "sources": [
+              {
+                "occurrenceId": "disc_exercise_progress|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+                "publicationId": "disc_exercise_progress|ex:306|dates:2026-07-30,2026-08-20,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|aspect:default",
+                "phenomenonId": "ex:306|exercise_progress|text:face pull : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour face pull passe d’environ 45 à 60 répétitions par séance e",
+                "detectorKind": "disc_exercise_progress",
+                "subjectKey": "ex:306",
+                "title": "Face pull: volume par séance en hausse"
+              }
+            ],
+            "sourceCount": 1
+          },
+          "lineage": null
+        },
+        {
+          "id": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "detectorKind": "disc_quarter_arc",
+          "phenomenonId": "period:global|quarter_arc|6028,2927,6028",
+          "occurrenceId": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "title": "Les trois derniers mois ont une trajectoire interne",
+          "kind": "disc_quarter_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "fin 6 028 vs début 2 927",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+          "detectorKind": "disc_th_pushPull_journey",
+          "phenomenonId": "period:activity|th_pushPull|14315,7031",
+          "occurrenceId": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "kind": "disc_th_pushPull_journey",
+          "subjectKey": "claim:push_pull",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": {
+            "survivorId": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+            "sources": [
+              {
+                "occurrenceId": "disc_th_pushPull_trajectory|period:activity|fact:pushPull|6m|push|aspect:default",
+                "publicationId": "disc_th_pushPull_trajectory|period:activity|fact:pushPull|6m|push|aspect:default",
+                "phenomenonId": "period:activity|th_pushPull|14315,7031",
+                "detectorKind": "disc_th_pushPull_trajectory",
+                "subjectKey": "claim:push_pull",
+                "title": "Le haut du corps travaille surtout en poussée"
+              }
+            ],
+            "sourceCount": 1
+          },
+          "lineage": null
+        },
+        {
+          "id": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "detectorKind": "disc_gtg_unplanned_role",
+          "phenomenonId": "dates:2026-10-01,2026-10-01,2026-10-01|gtg_unplanned_role|4",
+          "occurrenceId": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "title": "Les passages hors planning tiennent le fil des jours sans créneau coché",
+          "kind": "disc_gtg_unplanned_role",
+          "subjectKey": "claim:2026-10-01,2026-10-01,2026-10-01",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_ms_hours|name:100 heures d'entraînement cumulées|gap:2026-11-29|null|aspect:default",
+          "detectorKind": "disc_ms_hours",
+          "phenomenonId": "name:100 heures d'entraînement cumulées|ms_hours|text:100 heures d'entraînement cumulées|il y a une semaine, tu as franchi 100 heures d'entraînement enregistrées. ce n'est pas seulement plus de répétitions : c",
+          "occurrenceId": "disc_ms_hours|name:100 heures d'entraînement cumulées|gap:2026-11-29|null|aspect:default",
+          "title": "100 heures d'entraînement cumulées",
+          "kind": "disc_ms_hours",
+          "subjectKey": "name:100 heures d'entraînement cumulées",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "100 h · 112 séances",
+            "sourceExerciseId": null,
+            "sourceDates": [
+              "2026-11-29"
+            ]
+          }
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "computed_not_rendered"
+      }
+    },
+    {
+      "period": "1y",
+      "publicationAuthority": "p6",
+      "registryExpected": 115,
+      "publishedAccessible": 115,
+      "publicationReconciliation": {
+        "registryCount": 115,
+        "publishedCount": 115,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 115
+      },
+      "dispositionsCount": 144,
+      "dispositionsSample": [
+        {
+          "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "detectorKind": "disc_monthly_volume_arc",
+          "phenomenonId": "period:global|monthly_volume_arc|text:octobre 2026 revient près du niveau de juin 2026|juin 2026 : 6 947 reps en 22 jours entraînés (≈316 / jour actif) → septembre 2026 : 3 704 reps en 13 jours (≈285 / jour ",
+          "occurrenceId": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "title": "octobre 2026 revient près du niveau de juin 2026",
+          "kind": "disc_monthly_volume_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "juin 2026 6 947 → septembre 2026 3 704 → novembre 2026 6 915",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_emergence|ex:504|fact:emergence|504|stable_format",
+          "detectorKind": "disc_emergence",
+          "phenomenonId": "ex:504|emergence|text:pompes déclinées : moins de répétitions par séance|sur 19 séances, le volume moyen de répétitions enregistré pour pompes déclinées passe d’environ 50 à 40,7 répétitions pa",
+          "occurrenceId": "disc_emergence|ex:504|fact:emergence|504|stable_format",
+          "title": "Pompes déclinées: moins de répétitions par séance",
+          "kind": "disc_emergence",
+          "subjectKey": "ex:504",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "19 séances · net decline · -18.7 % · 5×10→5×10 · localized",
+            "sourceExerciseId": "504",
+            "sourceDates": [
+              "2026-05-22",
+              "2026-05-29",
+              "2026-06-05",
+              "2026-06-12",
+              "2026-06-19",
+              "2026-06-26",
+              "2026-07-02",
+              "2026-07-09",
+              "2026-07-17",
+              "2026-07-31",
+              "2026-08-28",
+              "2026-09-11",
+              "2026-09-18",
+              "2026-10-02",
+              "2026-10-30",
+              "2026-11-06",
+              "2026-11-13",
+              "2026-11-20",
+              "2026-11-27"
+            ]
+          }
+        },
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:302|freq_progress_low|text:pompes pseudo-planche : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+          "occurrenceId": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche: volume par séance en hausse",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_ms_return|448199957|2026-12-01",
+          "detectorKind": "disc_ms_return",
+          "phenomenonId": "ex:448199957|ms_return|100,100,45",
+          "occurrenceId": "disc_ms_return|448199957|2026-12-01",
+          "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+          "kind": "disc_ms_return",
+          "subjectKey": "ex:448199957",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "45 j. · 100 répétitions",
+            "sourceExerciseId": "448199957",
+            "sourceDates": [
+              "2026-10-17",
+              "2026-12-01"
+            ]
+          }
+        },
+        {
+          "id": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "detectorKind": "disc_quarter_arc",
+          "phenomenonId": "period:global|quarter_arc|6028,2927,6028",
+          "occurrenceId": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "title": "Les trois derniers mois ont une trajectoire interne",
+          "kind": "disc_quarter_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "fin 6 028 vs début 2 927",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+          "detectorKind": "disc_th_pushPull_journey",
+          "phenomenonId": "period:activity|th_pushPull|16854,8016",
+          "occurrenceId": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "kind": "disc_th_pushPull_journey",
+          "subjectKey": "claim:push_pull",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": {
+            "survivorId": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+            "sources": [
+              {
+                "occurrenceId": "disc_th_pushPull_trajectory|period:activity|fact:pushPull|1y|push|aspect:default",
+                "publicationId": "disc_th_pushPull_trajectory|period:activity|fact:pushPull|1y|push|aspect:default",
+                "phenomenonId": "period:activity|th_pushPull|16854,8016",
+                "detectorKind": "disc_th_pushPull_trajectory",
+                "subjectKey": "claim:push_pull",
+                "title": "Le haut du corps travaille surtout en poussée"
+              }
+            ],
+            "sourceCount": 1
+          },
+          "lineage": null
+        },
+        {
+          "id": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de l'année se lit dans les ratios, |e:poussée/tirage 55,8 % / 26,6 % ·",
+          "detectorKind": "disc_ratio_structure",
+          "phenomenonId": "period:global|ratio_structure|16854,8016,37286",
+          "occurrenceId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de l'année se lit dans les ratios, |e:poussée/tirage 55,8 % / 26,6 % ·",
+          "title": "La structure de l'année se lit dans les ratios, pas seulement dans le total",
+          "kind": "disc_ratio_structure",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "poussée/tirage 55,8 % / 26,6 % · bas du corps 7,5 % du volume identifié · densité appariée environ 294 reps/h",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "detectorKind": "disc_gtg_unplanned_role",
+          "phenomenonId": "dates:2026-10-01,2026-10-01,2026-10-01|gtg_unplanned_role|4",
+          "occurrenceId": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "title": "Les passages hors planning tiennent le fil des jours sans créneau coché",
+          "kind": "disc_gtg_unplanned_role",
+          "subjectKey": "claim:2026-10-01,2026-10-01,2026-10-01",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "computed_not_rendered"
+      }
+    },
+    {
+      "period": "2y",
+      "publicationAuthority": "p6",
+      "registryExpected": 111,
+      "publishedAccessible": 111,
+      "publicationReconciliation": {
+        "registryCount": 111,
+        "publishedCount": 111,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 111
+      },
+      "dispositionsCount": 138,
+      "dispositionsSample": [
+        {
+          "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "detectorKind": "disc_monthly_volume_arc",
+          "phenomenonId": "period:global|monthly_volume_arc|text:octobre 2026 revient près du niveau de juin 2026|juin 2026 : 6 947 reps en 22 jours entraînés (≈316 / jour actif) → septembre 2026 : 3 704 reps en 13 jours (≈285 / jour ",
+          "occurrenceId": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "title": "octobre 2026 revient près du niveau de juin 2026",
+          "kind": "disc_monthly_volume_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "juin 2026 6 947 → septembre 2026 3 704 → novembre 2026 6 915",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_emergence|ex:504|fact:emergence|504|stable_format",
+          "detectorKind": "disc_emergence",
+          "phenomenonId": "ex:504|emergence|text:pompes déclinées : moins de répétitions par séance|sur 19 séances, le volume moyen de répétitions enregistré pour pompes déclinées passe d’environ 50 à 40,7 répétitions pa",
+          "occurrenceId": "disc_emergence|ex:504|fact:emergence|504|stable_format",
+          "title": "Pompes déclinées: moins de répétitions par séance",
+          "kind": "disc_emergence",
+          "subjectKey": "ex:504",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "19 séances · net decline · -18.7 % · 5×10→5×10 · localized",
+            "sourceExerciseId": "504",
+            "sourceDates": [
+              "2026-05-22",
+              "2026-05-29",
+              "2026-06-05",
+              "2026-06-12",
+              "2026-06-19",
+              "2026-06-26",
+              "2026-07-02",
+              "2026-07-09",
+              "2026-07-17",
+              "2026-07-31",
+              "2026-08-28",
+              "2026-09-11",
+              "2026-09-18",
+              "2026-10-02",
+              "2026-10-30",
+              "2026-11-06",
+              "2026-11-13",
+              "2026-11-20",
+              "2026-11-27"
+            ]
+          }
+        },
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:302|freq_progress_low|text:pompes pseudo-planche : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+          "occurrenceId": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche: volume par séance en hausse",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_ms_return|448199957|2026-12-01",
+          "detectorKind": "disc_ms_return",
+          "phenomenonId": "ex:448199957|ms_return|100,100,45",
+          "occurrenceId": "disc_ms_return|448199957|2026-12-01",
+          "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+          "kind": "disc_ms_return",
+          "subjectKey": "ex:448199957",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "45 j. · 100 répétitions",
+            "sourceExerciseId": "448199957",
+            "sourceDates": [
+              "2026-10-17",
+              "2026-12-01"
+            ]
+          }
+        },
+        {
+          "id": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "detectorKind": "disc_quarter_arc",
+          "phenomenonId": "period:global|quarter_arc|6028,2927,6028",
+          "occurrenceId": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "title": "Les trois derniers mois ont une trajectoire interne",
+          "kind": "disc_quarter_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "fin 6 028 vs début 2 927",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de ces deux années se lit dans les |e:poussée/tirage 55,8 % / 26,6 % ·",
+          "detectorKind": "disc_ratio_structure",
+          "phenomenonId": "period:global|ratio_structure|16854,8016,37286",
+          "occurrenceId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure de ces deux années se lit dans les |e:poussée/tirage 55,8 % / 26,6 % ·",
+          "title": "La structure de ces deux années se lit dans les ratios, pas seulement dans le total",
+          "kind": "disc_ratio_structure",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "poussée/tirage 55,8 % / 26,6 % · bas du corps 7,5 % du volume identifié · densité appariée environ 262 reps/h",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 243 reps",
+          "detectorKind": "disc_quarter_profile",
+          "phenomenonId": "period:global|quarter_profile|15243",
+          "occurrenceId": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 243 reps",
+          "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+          "kind": "disc_quarter_profile",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "trimestre 15 243 reps",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "detectorKind": "disc_gtg_unplanned_role",
+          "phenomenonId": "dates:2026-10-01,2026-10-01,2026-10-01|gtg_unplanned_role|4",
+          "occurrenceId": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "title": "Les passages hors planning tiennent le fil des jours sans créneau coché",
+          "kind": "disc_gtg_unplanned_role",
+          "subjectKey": "claim:2026-10-01,2026-10-01,2026-10-01",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "computed_not_rendered"
+      }
+    },
+    {
+      "period": "all",
+      "publicationAuthority": "p6",
+      "registryExpected": 112,
+      "publishedAccessible": 112,
+      "publicationReconciliation": {
+        "registryCount": 112,
+        "publishedCount": 112,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 112
+      },
+      "dispositionsCount": 139,
+      "dispositionsSample": [
+        {
+          "id": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "detectorKind": "disc_monthly_volume_arc",
+          "phenomenonId": "period:global|monthly_volume_arc|text:octobre 2026 revient près du niveau de juin 2026|juin 2026 : 6 947 reps en 22 jours entraînés (≈316 / jour actif) → septembre 2026 : 3 704 reps en 13 jours (≈285 / jour ",
+          "occurrenceId": "disc_monthly_volume_arc|period:global|ep:na|aspect:default|t:octobre 2026 revient près du niveau de juin 2026|e:juin 2026 6 947 → septembre 2026",
+          "title": "octobre 2026 revient près du niveau de juin 2026",
+          "kind": "disc_monthly_volume_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "juin 2026 6 947 → septembre 2026 3 704 → novembre 2026 6 915",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_emergence|ex:504|fact:emergence|504|stable_format",
+          "detectorKind": "disc_emergence",
+          "phenomenonId": "ex:504|emergence|text:pompes déclinées : moins de répétitions par séance|sur 19 séances, le volume moyen de répétitions enregistré pour pompes déclinées passe d’environ 50 à 40,7 répétitions pa",
+          "occurrenceId": "disc_emergence|ex:504|fact:emergence|504|stable_format",
+          "title": "Pompes déclinées: moins de répétitions par séance",
+          "kind": "disc_emergence",
+          "subjectKey": "ex:504",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "19 séances · net decline · -18.7 % · 5×10→5×10 · localized",
+            "sourceExerciseId": "504",
+            "sourceDates": [
+              "2026-05-22",
+              "2026-05-29",
+              "2026-06-05",
+              "2026-06-12",
+              "2026-06-19",
+              "2026-06-26",
+              "2026-07-02",
+              "2026-07-09",
+              "2026-07-17",
+              "2026-07-31",
+              "2026-08-28",
+              "2026-09-11",
+              "2026-09-18",
+              "2026-10-02",
+              "2026-10-30",
+              "2026-11-06",
+              "2026-11-13",
+              "2026-11-20",
+              "2026-11-27"
+            ]
+          }
+        },
+        {
+          "id": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "detectorKind": "disc_freq_progress_low",
+          "phenomenonId": "ex:302|freq_progress_low|text:pompes pseudo-planche : volume par séance en hausse|sur 8 séances, le volume moyen de répétitions enregistré pour pompes pseudo-planche passe d’environ 30 à 36 répétitions ",
+          "occurrenceId": "disc_freq_progress_low|ex:302|dates:2026-07-16,2026-07-22,2026-08-27,2026-09-30,2026-10-14,2026-11-11,2026-11-18,2026-12-02|stable_format",
+          "title": "Pompes pseudo-planche: volume par séance en hausse",
+          "kind": "disc_freq_progress_low",
+          "subjectKey": "ex:302",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        },
+        {
+          "id": "disc_ms_return|448199957|2026-12-01",
+          "detectorKind": "disc_ms_return",
+          "phenomenonId": "ex:448199957|ms_return|100,100,45",
+          "occurrenceId": "disc_ms_return|448199957|2026-12-01",
+          "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+          "kind": "disc_ms_return",
+          "subjectKey": "ex:448199957",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "45 j. · 100 répétitions",
+            "sourceExerciseId": "448199957",
+            "sourceDates": [
+              "2026-10-17",
+              "2026-12-01"
+            ]
+          }
+        },
+        {
+          "id": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "detectorKind": "disc_quarter_arc",
+          "phenomenonId": "period:global|quarter_arc|6028,2927,6028",
+          "occurrenceId": "disc_quarter_arc|period:global|ep:na|aspect:default|t:les trois derniers mois ont une trajectoire inte|e:fin 6 028 vs début 2 927",
+          "title": "Les trois derniers mois ont une trajectoire interne",
+          "kind": "disc_quarter_arc",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "fin 6 028 vs début 2 927",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure du parcours se lit dans les ratios,|e:poussée/tirage 55,8 % / 26,6 % ·",
+          "detectorKind": "disc_ratio_structure",
+          "phenomenonId": "period:global|ratio_structure|16854,8016,37286",
+          "occurrenceId": "disc_ratio_structure|period:global|ep:na|aspect:default|t:la structure du parcours se lit dans les ratios,|e:poussée/tirage 55,8 % / 26,6 % ·",
+          "title": "La structure du parcours se lit dans les ratios, pas seulement dans le total",
+          "kind": "disc_ratio_structure",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "poussée/tirage 55,8 % / 26,6 % · bas du corps 7,5 % du volume identifié · densité appariée environ 262 reps/h",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 243 reps",
+          "detectorKind": "disc_quarter_profile",
+          "phenomenonId": "period:global|quarter_profile|15243",
+          "occurrenceId": "disc_quarter_profile|period:global|ep:na|aspect:default|t:ton entraînement actuel n'est pas seulement plus|e:trimestre 15 243 reps",
+          "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+          "kind": "disc_quarter_profile",
+          "subjectKey": "period:global",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": {
+            "producer": "recapPeriodDetectDiscoveries",
+            "evidence": "trimestre 15 243 reps",
+            "sourceExerciseId": null,
+            "sourceDates": null
+          }
+        },
+        {
+          "id": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "detectorKind": "disc_gtg_unplanned_role",
+          "phenomenonId": "dates:2026-10-01,2026-10-01,2026-10-01|gtg_unplanned_role|4",
+          "occurrenceId": "disc_gtg_unplanned_role|dates:2026-10-01,2026-10-01,2026-10-01|dates:2026-10-01,2026-10-01,2026-10-01,2026-10-03,2026-10-03,2026-10-03,2026-10-14,2026-10-14,2026-10-14,2026-10-15,2026-10-15,2026-10-15|aspect:default",
+          "title": "Les passages hors planning tiennent le fil des jours sans créneau coché",
+          "kind": "disc_gtg_unplanned_role",
+          "subjectKey": "claim:2026-10-01,2026-10-01,2026-10-01",
+          "disposition": "published",
+          "reason": "priority",
+          "collapsedInto": null,
+          "equivalence": null,
+          "fusionLineage": null,
+          "lineage": null
+        }
+      ],
+      "dom": {
+        "verified": false,
+        "status": "computed_not_rendered"
+      }
+    }
+  ]
+}
