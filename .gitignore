@@ -76,3 +76,12 @@ artifacts/analysis-eval/**/zip/
 artifacts/analysis-eval/**/eight-periods/
 **/ANALYTICAL_REASONING_TRACE.json
 **/eight-periods.json
+
+# Python / runtime local (ne pas committer)
+__pycache__/
+*.py[cod]
+*.pyc
+backend/auth_server.db
+**/instance.lock
+**/SYNTH-CREDENTIALS.local.json
+**/assistant-home/token
