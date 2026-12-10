@@ -1,0 +1,55 @@
+{
+  "kind": "ma3bis-r-r5-resilience",
+  "generatedAt": "2026-12-10T07:21:29.418555+00:00",
+  "dbPathAnonymized": "<HOME>\\AppData\\Local\\Temp\\ma3bis-r5-qgkg4fv4\\works.db",
+  "cases": [
+    {
+      "name": "cancel_keeps_partial",
+      "pass": true,
+      "charsKept": 233,
+      "status": "cancelled",
+      "note": "complete n'est pas une preuve d'annulation"
+    },
+    {
+      "name": "crash_to_uncertain",
+      "pass": true,
+      "uncertainMarked": 1,
+      "status": "uncertain",
+      "charsKept": 181,
+      "charLoss": 0
+    },
+    {
+      "name": "no_cross_owner_leak",
+      "pass": true,
+      "otherVisibleInList": false,
+      "searchHitsOtherTitle": false
+    },
+    {
+      "name": "idempotent_message_id",
+      "pass": true,
+      "count": 0,
+      "detail": "same_id"
+    },
+    {
+      "name": "write_fail_wrong_owner",
+      "pass": true
+    },
+    {
+      "name": "concurrent_tabs_no_crash",
+      "pass": true,
+      "errors": [],
+      "finalTitle": "Renamed A",
+      "finalPinned": 1
+    },
+    {
+      "name": "export_after_cancel",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "completeIsNotCancelProof": true,
+  "verdict": "GO"
+}

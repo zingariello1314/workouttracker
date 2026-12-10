@@ -1,0 +1,106 @@
+{
+  "kind": "ma3-fig-manifest",
+  "generatedAt": "2026-12-10T08:16:59.519807+00:00",
+  "head": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "docs/momentum-assistant/MA3-FIG-CLOSURE.md",
+      "sha256": "c2482203aad57064274b966aed50c7f138310c93caeeadd95a169617e3b4bb41",
+      "bytes": 3586
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-0-WORKSPACE-LOAD.json",
+      "sha256": "bc636292c15a5b3234eee82c6c3b1f8d3702915f57e0a4c267a11655679d7aa0",
+      "bytes": 2279
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-1-PRIVACY-LOCK.json",
+      "sha256": "95dbce64dafadd15e6dab210d36ea54f96c374e3384cec142a36f1753eedee4d",
+      "bytes": 4810
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-2-QWEN-CONTINUITY.json",
+      "sha256": "d63f68d27f8a289ab5a3131dd0b11f5572e75ec4f92ab0f0d15293208ee9d5f9",
+      "bytes": 1736
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-3-WORKSPACE-OPS.json",
+      "sha256": "56e3492a7ca87f9fbbcf6251d90510607aa8dcb99fbf0e627af9a92b7b08fb62",
+      "bytes": 1543
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-4-RESILIENCE.json",
+      "sha256": "8926d5b4a8981dc4747b11a4cff4190c5dea9fb58859ad5c5fb05db1cf45606a",
+      "bytes": 3430
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-5-SPORT-COHAB.json",
+      "sha256": "f499c342e085f6ae086bc9487db51a02e3921fed6cc4541440c139dbef71c047",
+      "bytes": 731
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/FIG-6-STORAGE-AUTHZ.json",
+      "sha256": "7acd6645944f27d652ce3ad123b72695c4726e47b8c8632cd8169dea28c8d8ef",
+      "bytes": 1631
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/isolated-homes/ma3-fig2-5576xbpg/works.db",
+      "sha256": "f7e76291ba826bb20443e555e1121a10b7c0d77b2fccadde75b8ae674e60d4bb",
+      "bytes": 102400
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/isolated-homes/ma3-fig2-n6k4b36k/works.db",
+      "sha256": "ceac3ea9434338cc617401923c53b68a454c0d2cb306e3b5b9db3be5af218677",
+      "bytes": 102400
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/isolated-homes/ma3-fig2-ro7rfsw3/works.db",
+      "sha256": "da75920d62ad5b8e27cc2a82d708fb8be5e7dbc768084d1733a604c0602cd276",
+      "bytes": 98304
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/isolated-homes/ma3-fig4-6by4a60k/works.db",
+      "sha256": "4a8487d70fe75cb2ddf16fdea86cf69c412adaadbcabc1cc7868fb6ad452f56f",
+      "bytes": 90112
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/isolated-homes/ma3-fig4-zfbxz1cj/works.db",
+      "sha256": "e8a678b5b4b05e598f483180284750b6436a39eb39d4297c010e6acbb8ac738d",
+      "bytes": 90112
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/isolated-homes/ma3-fig6-6f18nk85/works.db",
+      "sha256": "5aa95edaa6393edbe4e61a9abcce5cfb3bea5c42a3dae2bbfd5afa72c8b44eba",
+      "bytes": 90112
+    },
+    {
+      "path": "docs/momentum-assistant/ma3-fig-evidence/screenshots/FIG-0-workspace-usable.png",
+      "sha256": "453d8f42089ff406e4065154768f252bbd985e7bfeb762021811e25dbad269b5",
+      "bytes": 451521
+    },
+    {
+      "path": "docs/momentum-assistant/MA3-FIG-FINAL-EVIDENCE.json",
+      "sha256": "138d97077b4f540891219c51c691752791952b1280277261725eef5e21cd8d1a",
+      "bytes": 2072
+    },
+    {
+      "path": "docs/momentum-assistant/MA3-FIG-MA4-PREP.md",
+      "sha256": "a9800e8b2d86b13ed858535d9f6e4050306dd997b99cc25d690a8fe0a7693a60",
+      "bytes": 1720
+    },
+    {
+      "path": "docs/momentum-assistant/MA3-FIG-MATURITY.md",
+      "sha256": "46974d08c17a7968f435ecbe9a59a5ffefdbfdd0a079164496a67a710c70f69d",
+      "bytes": 722
+    },
+    {
+      "path": "docs/momentum-assistant/MA3-FIG-RISK-REGISTER.md",
+      "sha256": "564e3e283a64a734fc87efdc20b803c2dde8f673a89267741875727d2a3f016d",
+      "bytes": 945
+    }
+  ],
+  "note": "Manifeste exclu de sa propre liste ; empreinte séparée MANIFEST.sha256",
+  "lineEnding": "LF",
+  "encoding": "utf-8"
+}

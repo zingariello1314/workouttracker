@@ -1,9 +1,11 @@
 # RAPPORT AF2 — MAFE Intelligence conditionnelle
 
-**Date :** 2026-12-09  
+**Date :** 2026-12-09 (complément porte : 2026-12-10)  
 **Lot :** AF2 uniquement  
+**Révision :** `AF2-validation-2026-12-10`  
 **Commit :** aucun  
-**Verdict :** **GO AF2 technique** (sous réserves navigateur IndexedDB live + évaluation qualitative externe)
+**Verdict :** **GO AF2 technique confirmé** — voir `RAPPORT_AF2_COMPLEMENT_VALIDATION_PORTE.md`  
+(sous réserves IndexedDB navigateur live + évaluation qualitative externe ; AF3 interdite)
 
 Diagnostics : `diagnostics/mafe-af2/`  
 Traces : `diagnostics/mafe-af2/selection-traces.json`  

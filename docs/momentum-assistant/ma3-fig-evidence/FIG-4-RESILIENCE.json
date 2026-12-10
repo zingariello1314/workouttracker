@@ -1,0 +1,108 @@
+{
+  "kind": "ma3-fig-4-resilience",
+  "generatedAt": "2026-12-10T08:11:31.592428+00:00",
+  "isolatedDb": "<HOME>\\Desktop\\momentum\\docs\\momentum-assistant\\ma3-fig-evidence\\isolated-homes\\ma3-fig4-6by4a60k\\works.db",
+  "cases": [
+    {
+      "name": "idempotent_same_id_same_content_cardinality",
+      "expected": 1,
+      "observed": 1,
+      "pass": true,
+      "duplicateError": "IntegrityError",
+      "note": "Postcondition: une seule occurrence logique pour le même message_id"
+    },
+    {
+      "name": "same_id_different_content_not_silent",
+      "expected": "reject_or_keep_first_without_overwrite",
+      "observed": {
+        "count": 1,
+        "content": "alpha",
+        "error": "IntegrityError"
+      },
+      "pass": true
+    },
+    {
+      "name": "write_fail_wrong_owner_is_authz_not_transaction",
+      "expected": "authorization_denial",
+      "observed": false,
+      "pass": true,
+      "note": "Ne pas confondre avec erreur transactionnelle"
+    },
+    {
+      "name": "transactional_contention_or_recovery",
+      "expected": "no_fake_success_and_recoverable",
+      "observed": "contention_error=OperationalError: database is locked; recovered=True; elapsedMs=5509",
+      "pass": true
+    },
+    {
+      "name": "cancel_keeps_partial_not_complete",
+      "expected": {
+        "status": "cancelled",
+        "content": "FRAGMENT_AVANT_ANNULATION_zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      "observed": {
+        "status": "cancelled",
+        "content": "FRAGMENT_AVANT_ANNULATION_zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+        "chars": 146
+      },
+      "pass": true,
+      "generationId": "69447b52481c433e9c66ae70b417dd9e"
+    },
+    {
+      "name": "uncertain_after_startup_marker",
+      "expected": "uncertain_with_checkpoint",
+      "observed": {
+        "status": "uncertain",
+        "charsKept": 198,
+        "charLossVsCheckpoint": 0,
+        "uncertainMarked": 1
+      },
+      "pass": true,
+      "simulationNotOsKill": true,
+      "note": "Transition uncertain via mark_streaming_uncertain_on_startup — crash OS réel documenté séparément si exécuté."
+    },
+    {
+      "name": "thread_concurrency_no_crash",
+      "expected": "no_exception",
+      "observed": {
+        "errors": [],
+        "final": {
+          "id": "7c31243c16e34011ba3971ea6bd45ef7",
+          "owner_id": "fig4-owner",
+          "title": "T1",
+          "state": "active",
+          "pinned": 1,
+          "archived": 0,
+          "primary_conversation_id": "8a81376c34d445a6a146c0017146a3c0",
+          "contract_version": 1,
+          "created_at": 1796890286.005895,
+          "updated_at": 1796890291.5816526
+        }
+      },
+      "pass": true,
+      "notChromiumTabs": true
+    },
+    {
+      "name": "negative_control_detects_mismatch",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "r5Correction": {
+    "idempotent_message_id_count0": "Le count:0 antérieur mesurait mal les request_id filtrés ; ici cardinalité par message_id."
+  },
+  "chromiumTwoTabs": {
+    "executed": false,
+    "required": true
+  },
+  "realOsCrashDuringStream": {
+    "executed": false,
+    "required": true
+  },
+  "verdict": "GO_CONDITIONNEL"
+}

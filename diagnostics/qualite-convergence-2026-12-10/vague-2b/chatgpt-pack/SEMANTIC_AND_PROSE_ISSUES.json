@@ -1,0 +1,239 @@
+{
+  "twelveFindings": [
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|3|aspect:default",
+      "title": "3 jours de renforcement consécutifs",
+      "period": "7d"
+    },
+    {
+      "type": "overclaim",
+      "id": "personal_threshold_overclaim",
+      "note": "Un petit échantillon asymétrique ne démontre pas un seuil individuel fiable",
+      "kind": "disc_sleep_volume_abstain",
+      "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+      "period": "7d"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|30d|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "30d"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "30d"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|3m|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "3m"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "3m"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "6m"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "6m"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "1y"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "1y"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "2y"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "all"
+    }
+  ],
+  "classification": [
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|3|aspect:default",
+      "title": "3 jours de renforcement consécutifs",
+      "period": "7d",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "overclaim",
+      "id": "personal_threshold_overclaim",
+      "note": "",
+      "kind": "disc_sleep_volume_abstain",
+      "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+      "period": "7d",
+      "severity": "medium",
+      "realDefect": true
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|30d|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "30d",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "30d",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|3m|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "3m",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "3m",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "6m",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "6m",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "period": "1y",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "1y",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "2y",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    },
+    {
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "period": "all",
+      "severity": "low",
+      "realDefect": false,
+      "note": "likely false-positive: token appears in kind/evidence technical fields or titles without user-facing jargon"
+    }
+  ],
+  "grammarFix": "dans de tes → dans tes / possessive without double preposition",
+  "populationValidator": {
+    "pass": 49,
+    "fail": 0,
+    "not_evaluated": 756
+  }
+}

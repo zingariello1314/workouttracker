@@ -1,0 +1,63 @@
+{
+  "id": "A",
+  "label": "Utilisateur sans historique",
+  "kind": "synthetic",
+  "sessions": [
+    {
+      "label": "séance_1_sans_mémoire",
+      "events": [],
+      "sessionDate": "2026-12-01",
+      "decisionAt": "2026-12-01T18:00:00.000Z",
+      "referenceDate": "2026-12-01",
+      "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+      "memoryContextKey": "effort_need",
+      "policy": {
+        "MIN_EXPOSURES_FOR_SPACING": 3,
+        "NEGATIVE_NONE_FOR_SPACING": 3,
+        "USELESS_VOTES_FOR_DORMANT": 2,
+        "REPETITIVE_VOTES_FOR_SPACING": 2,
+        "SPACING_DAYS": 5,
+        "DORMANT_DAYS": 14,
+        "MIN_OBS_FOR_CONFIDENCE": 3
+      },
+      "answersExact": {
+        "effort": {
+          "state": "answered",
+          "value": 9
+        }
+      },
+      "sportContext": null,
+      "projectionsBefore": {},
+      "preferences": {},
+      "selected": [
+        {
+          "id": "effort_demand_reason",
+          "af2Relevance": 72,
+          "decision": "selected",
+          "adaptiveState": "new",
+          "reactivation": null,
+          "justificationFr": "Tu as évalué l’effort comme élevé."
+        }
+      ],
+      "rejected": [],
+      "excluded": [],
+      "personalizationMeta": {
+        "memoryPresent": false,
+        "policyVersion": "AF3.1-2026-12-10",
+        "contextKey": "effort_need",
+        "decisionAt": "2026-12-01T18:00:00.000Z",
+        "asOf": null,
+        "explicitlyDisabled": [],
+        "dormantBlocked": []
+      },
+      "filterLevels": {
+        "eligibility": "éligibilité catalogue + réponses",
+        "preference_hard": "hard_block → explicitly_disabled",
+        "adaptive_dormant": "dormant_block → dormant_no_publication",
+        "coverage": "already_covered",
+        "relevance": "low_relevance / soft_reduce",
+        "arbitration": "budget / redondance / profondeur"
+      }
+    }
+  ]
+}

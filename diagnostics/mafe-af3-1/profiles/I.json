@@ -1,0 +1,39 @@
+{
+  "id": "I",
+  "label": "Modification, annulation, fusion",
+  "kind": "synthetic",
+  "sessions": [
+    {
+      "label": "after_modify_clear_merge",
+      "votesUseless": 0,
+      "votesUseful": 0,
+      "eventCount": 3,
+      "resurrected": false,
+      "projectionsAfter": {
+        "effort_demand_reason": {
+          "questionId": "effort_demand_reason",
+          "exposures": 0,
+          "answers": 0,
+          "informative": 0,
+          "negativeNone": 0,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 0,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": null,
+          "lastInformativeAt": null,
+          "lastUtilityVote": null,
+          "lastUtilityAt": null,
+          "valueCounts": {},
+          "contextStats": {},
+          "adaptiveState": "new",
+          "adaptiveStateByContext": {},
+          "preference": null
+        }
+      }
+    }
+  ]
+}

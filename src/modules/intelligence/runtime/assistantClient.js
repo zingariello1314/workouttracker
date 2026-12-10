@@ -109,8 +109,10 @@ export function createAssistantClient(options = {}) {
       return { status: res.status, json };
     },
 
-    async revokeSession() {
-      const out = await api('POST', '/v1/pair/revoke', {});
+    async revokeSession(options = {}) {
+      const body = {};
+      if (options?.scope === 'owner') body.scope = 'owner';
+      const out = await api('POST', '/v1/pair/revoke', body);
       setSession(null);
       return out;
     },

@@ -1,0 +1,68 @@
+{
+  "kind": "ma3bis-r-r2-lock-revoke",
+  "generatedAt": "2026-12-10T07:28:38.640261+00:00",
+  "unitPairing": {
+    "revokedCount": 2,
+    "a1_valid_after": false,
+    "a2_valid_after": false,
+    "b_valid_after": true,
+    "pass": true
+  },
+  "liveService": {
+    "executed": true,
+    "workCreatedBeforeLock": false,
+    "revoke": {
+      "status": 200,
+      "json": {
+        "protocol": "momentum.assistant.v1",
+        "protocolVersion": 1,
+        "compatible": [
+          1
+        ],
+        "requestId": "83600133e5594548b8c21de3cf85f739",
+        "sessionId": null,
+        "conversationId": null,
+        "type": "pair.revoke",
+        "timestamp": "2026-12-10T07:28:34.374125+00:00",
+        "ok": true,
+        "result": {
+          "revoked": true,
+          "revokedCount": 2,
+          "scope": "owner"
+        },
+        "error": null
+      }
+    },
+    "oldToken1Forbidden": true,
+    "oldToken2Forbidden": true,
+    "repairedListStatus": 200,
+    "worksPreservedHint": true,
+    "healthUnaffected": false,
+    "listBeforeStatus": 200,
+    "pass": true,
+    "note": "Masquage UI non testé ici ; invalidation jeton démontrée côté service."
+  },
+  "frontendWiring": {
+    "lockDispatchesEvent": true,
+    "lockSetsPrivacyEpoch": true,
+    "runtimeListensLock": true,
+    "runtimeRevokesOwnerScope": true
+  },
+  "chromiumUiPath": {
+    "executed": false,
+    "reason": "pending_browser_automation",
+    "requiredSteps": [
+      "auth",
+      "pair",
+      "create_work",
+      "lock",
+      "old_token_denied",
+      "other_tabs",
+      "caches",
+      "unlock_repair",
+      "recover_works"
+    ]
+  },
+  "maskingIsNotProof": true,
+  "verdict": "GO_API_WIRING"
+}

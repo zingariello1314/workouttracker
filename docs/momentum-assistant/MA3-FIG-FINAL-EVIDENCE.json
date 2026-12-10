@@ -1,0 +1,45 @@
+{
+  "kind": "ma3-fig-final-evidence",
+  "generatedAt": "2026-12-10T08:25:00Z",
+  "headInitial": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "headFinal": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "parallelWorksPreserved": true,
+  "figOwnChanges": [
+    "src/modules/intelligence/IntelligenceShell.jsx",
+    "src/context/AppLockContext.jsx",
+    "src/modules/intelligence/runtime/assistantHostClient.js",
+    "backend/api_v1_assistant_host.py",
+    "assistant/momentum_assistant/pairing.py",
+    "assistant/momentum_assistant/server.py",
+    "assistant/momentum_assistant/authz/* (préexistant bis-R)",
+    "scripts/ma3_fig_*.py",
+    "docs/momentum-assistant/ma3-fig-evidence/*",
+    "docs/momentum-assistant/MA3-FIG-*"
+  ],
+  "parallelNotFig": [
+    "diagnostics/mafe-af2/*",
+    "docs/analyses-documentation/.../MISSION_COMPLETUDE_P1_P8/*",
+    "src/utils/sessionFeedback*"
+  ],
+  "gates": {
+    "FIG-0": { "verdict": "GO", "evidence": "ma3-fig-evidence/FIG-0-WORKSPACE-LOAD.json" },
+    "FIG-1": { "verdict": "GO_CONDITIONNEL", "evidence": "ma3-fig-evidence/FIG-1-PRIVACY-LOCK.json", "chromiumE2E": false },
+    "FIG-2": { "verdict": "GO", "evidence": "ma3-fig-evidence/FIG-2-QWEN-CONTINUITY.json" },
+    "FIG-3": { "verdict": "GO_CONDITIONNEL", "evidence": "ma3-fig-evidence/FIG-3-WORKSPACE-OPS.json" },
+    "FIG-4": { "verdict": "GO_CONDITIONNEL", "evidence": "ma3-fig-evidence/FIG-4-RESILIENCE.json" },
+    "FIG-5": { "verdict": "NO-GO", "evidence": "ma3-fig-evidence/FIG-5-SPORT-COHAB.json", "executed": false },
+    "FIG-6": { "verdict": "GO", "evidence": "ma3-fig-evidence/FIG-6-STORAGE-AUTHZ.json" },
+    "FIG-7": { "verdict": "GO", "archiveSha256": "1294f65d344d421659a5fad4e7b3f8557320aac473ef3d11586b43648843ae2b", "verifyOk": true }
+  },
+  "decisions": {
+    "A_ma3Closure": "GO_CONDITIONNEL",
+    "B_ma4TechnicalOpeningRecommendation": "GO_CONDITIONNEL",
+    "C_personalDataAccess": "NO"
+  },
+  "blockingForDefinitiveMa3": [
+    "FIG-1 Chromium E2E verrouillage",
+    "FIG-5 Sport cohabitation"
+  ],
+  "noCommit": true,
+  "ma4ProductionTools": false
+}

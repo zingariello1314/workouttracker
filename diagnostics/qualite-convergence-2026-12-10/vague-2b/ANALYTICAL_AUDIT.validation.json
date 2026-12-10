@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "schemaValidation": {
+    "ok": true,
+    "errors": []
+  },
+  "integrityValidation": {
+    "ok": true,
+    "errors": []
+  },
+  "errors": [],
+  "counts": {
+    "cards": 805,
+    "claims": 805,
+    "candidates": 1370,
+    "facts": 77,
+    "divergences": 0,
+    "publishedWithoutClaim": 0
+  }
+}

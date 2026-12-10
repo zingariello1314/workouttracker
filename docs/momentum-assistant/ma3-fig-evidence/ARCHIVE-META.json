@@ -1,0 +1,12 @@
+{
+  "kind": "ma3-fig-archive-meta",
+  "generatedAt": "2026-12-10T08:16:59.725615+00:00",
+  "head": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "archive": "docs/momentum-assistant/MA3-FIG-FINAL-SHARE.zip",
+  "archiveSha256File": "docs/momentum-assistant/MA3-FIG-FINAL-SHARE.sha256",
+  "archiveSha256": "a162593415c62414f3625e28ff07cd26d7a95629673d897832a077a8f367a3f0",
+  "manifestSha256": "5fdab28743007ab2387b8b003ee968a56de5e6768cc6e92acb10255ae1a1143f",
+  "manifestSelfExcluded": true,
+  "zipShaNotInsideZip": true,
+  "verifyScript": "scripts/ma3_fig7_verify_archive.py"
+}

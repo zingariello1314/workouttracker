@@ -1,0 +1,10 @@
+{
+  "aStatus": 200,
+  "bStatus": 200,
+  "aHead": "event: state\ndata: {\"protocol\": \"momentum.assistant.v1\", \"protocolVersion\": 1, \"compatible\": [1], \"requestId\": \"figvidemc3f026ac04114b50\", \"sessionId\": null, \"conversationId\": \"ab61ef47d51046d78ff943b",
+  "bHead": "event: state\ndata: {\"protocol\": \"momentum.assistant.v1\", \"protocolVersion\": 1, \"compatible\": [1], \"requestId\": \"figvidemc3f026ac04114b50\", \"sessionId\": null, \"conversationId\": \"ab61ef47d51046d78ff943b",
+  "conflictStatus": 200,
+  "conflictHead": "event: error\ndata: {\"protocol\": \"momentum.assistant.v1\", \"protocolVersion\": 1, \"compatible\": [1], \"requestId\": \"figvidemc3f026ac04114b50\", \"sessionId\": null, \"conversationId\": \"ab61ef47d51046d78ff943b4f23131b2\", \"type\": \"error\", \"timestamp\": \"2026-12-10T10:01:01.939294+00:00\", \"ok\": false, \"result\":",
+  "userMsgCount": 1,
+  "pass": true
+}

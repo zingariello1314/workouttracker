@@ -1,0 +1,298 @@
+{
+  "id": "C",
+  "label": "Douleur absente puis déclarée",
+  "kind": "synthetic",
+  "sessions": [
+    {
+      "label": "douleur_absente_1",
+      "sessionDate": "2026-11-11",
+      "decisionAt": "2026-11-11T18:00:00.000Z",
+      "referenceDate": "2026-11-11",
+      "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+      "memoryContextKey": "habitual",
+      "policy": {
+        "MIN_EXPOSURES_FOR_SPACING": 3,
+        "NEGATIVE_NONE_FOR_SPACING": 3,
+        "USELESS_VOTES_FOR_DORMANT": 2,
+        "REPETITIVE_VOTES_FOR_SPACING": 2,
+        "SPACING_DAYS": 5,
+        "DORMANT_DAYS": 14,
+        "MIN_OBS_FOR_CONFIDENCE": 3
+      },
+      "answersExact": {
+        "pain_presence": {
+          "state": "answered",
+          "value": "no"
+        }
+      },
+      "sportContext": null,
+      "projectionsBefore": {
+        "pain_presence": {
+          "questionId": "pain_presence",
+          "exposures": 0,
+          "answers": 1,
+          "informative": 0,
+          "negativeNone": 1,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 0,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": "2026-11-11T18:00:00.000Z",
+          "lastInformativeAt": null,
+          "lastUtilityVote": null,
+          "lastUtilityAt": null,
+          "valueCounts": {
+            "no": 1
+          },
+          "contextStats": {},
+          "adaptiveState": "active",
+          "adaptiveStateByContext": {},
+          "preference": null
+        }
+      },
+      "preferences": {},
+      "selected": [],
+      "rejected": [],
+      "excluded": [],
+      "personalizationMeta": {
+        "memoryPresent": true,
+        "policyVersion": "AF3.1-2026-12-10",
+        "contextKey": "habitual",
+        "decisionAt": "2026-11-11T18:00:00.000Z",
+        "asOf": null,
+        "explicitlyDisabled": [],
+        "dormantBlocked": []
+      },
+      "filterLevels": {
+        "eligibility": "éligibilité catalogue + réponses",
+        "preference_hard": "hard_block → explicitly_disabled",
+        "adaptive_dormant": "dormant_block → dormant_no_publication",
+        "coverage": "already_covered",
+        "relevance": "low_relevance / soft_reduce",
+        "arbitration": "budget / redondance / profondeur"
+      },
+      "note": "dimension douleur non dormie automatiquement"
+    },
+    {
+      "label": "douleur_absente_2",
+      "sessionDate": "2026-11-12",
+      "decisionAt": "2026-11-12T18:00:00.000Z",
+      "referenceDate": "2026-11-12",
+      "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+      "memoryContextKey": "habitual",
+      "policy": {
+        "MIN_EXPOSURES_FOR_SPACING": 3,
+        "NEGATIVE_NONE_FOR_SPACING": 3,
+        "USELESS_VOTES_FOR_DORMANT": 2,
+        "REPETITIVE_VOTES_FOR_SPACING": 2,
+        "SPACING_DAYS": 5,
+        "DORMANT_DAYS": 14,
+        "MIN_OBS_FOR_CONFIDENCE": 3
+      },
+      "answersExact": {
+        "pain_presence": {
+          "state": "answered",
+          "value": "no"
+        }
+      },
+      "sportContext": null,
+      "projectionsBefore": {
+        "pain_presence": {
+          "questionId": "pain_presence",
+          "exposures": 0,
+          "answers": 2,
+          "informative": 0,
+          "negativeNone": 2,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 0,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": "2026-11-12T18:00:00.000Z",
+          "lastInformativeAt": null,
+          "lastUtilityVote": null,
+          "lastUtilityAt": null,
+          "valueCounts": {
+            "no": 2
+          },
+          "contextStats": {},
+          "adaptiveState": "active",
+          "adaptiveStateByContext": {},
+          "preference": null
+        }
+      },
+      "preferences": {},
+      "selected": [],
+      "rejected": [],
+      "excluded": [],
+      "personalizationMeta": {
+        "memoryPresent": true,
+        "policyVersion": "AF3.1-2026-12-10",
+        "contextKey": "habitual",
+        "decisionAt": "2026-11-12T18:00:00.000Z",
+        "asOf": null,
+        "explicitlyDisabled": [],
+        "dormantBlocked": []
+      },
+      "filterLevels": {
+        "eligibility": "éligibilité catalogue + réponses",
+        "preference_hard": "hard_block → explicitly_disabled",
+        "adaptive_dormant": "dormant_block → dormant_no_publication",
+        "coverage": "already_covered",
+        "relevance": "low_relevance / soft_reduce",
+        "arbitration": "budget / redondance / profondeur"
+      },
+      "note": "dimension douleur non dormie automatiquement"
+    },
+    {
+      "label": "douleur_absente_3",
+      "sessionDate": "2026-11-13",
+      "decisionAt": "2026-11-13T18:00:00.000Z",
+      "referenceDate": "2026-11-13",
+      "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+      "memoryContextKey": "habitual",
+      "policy": {
+        "MIN_EXPOSURES_FOR_SPACING": 3,
+        "NEGATIVE_NONE_FOR_SPACING": 3,
+        "USELESS_VOTES_FOR_DORMANT": 2,
+        "REPETITIVE_VOTES_FOR_SPACING": 2,
+        "SPACING_DAYS": 5,
+        "DORMANT_DAYS": 14,
+        "MIN_OBS_FOR_CONFIDENCE": 3
+      },
+      "answersExact": {
+        "pain_presence": {
+          "state": "answered",
+          "value": "no"
+        }
+      },
+      "sportContext": null,
+      "projectionsBefore": {
+        "pain_presence": {
+          "questionId": "pain_presence",
+          "exposures": 0,
+          "answers": 3,
+          "informative": 0,
+          "negativeNone": 3,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 0,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": "2026-11-13T18:00:00.000Z",
+          "lastInformativeAt": null,
+          "lastUtilityVote": null,
+          "lastUtilityAt": null,
+          "valueCounts": {
+            "no": 3
+          },
+          "contextStats": {},
+          "adaptiveState": "active",
+          "adaptiveStateByContext": {},
+          "preference": null
+        }
+      },
+      "preferences": {},
+      "selected": [],
+      "rejected": [],
+      "excluded": [],
+      "personalizationMeta": {
+        "memoryPresent": true,
+        "policyVersion": "AF3.1-2026-12-10",
+        "contextKey": "habitual",
+        "decisionAt": "2026-11-13T18:00:00.000Z",
+        "asOf": null,
+        "explicitlyDisabled": [],
+        "dormantBlocked": []
+      },
+      "filterLevels": {
+        "eligibility": "éligibilité catalogue + réponses",
+        "preference_hard": "hard_block → explicitly_disabled",
+        "adaptive_dormant": "dormant_block → dormant_no_publication",
+        "coverage": "already_covered",
+        "relevance": "low_relevance / soft_reduce",
+        "arbitration": "budget / redondance / profondeur"
+      },
+      "note": "dimension douleur non dormie automatiquement"
+    },
+    {
+      "label": "douleur_declaree",
+      "sessionDate": "2026-12-08",
+      "decisionAt": "2026-12-08T18:00:00.000Z",
+      "referenceDate": "2026-12-08",
+      "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+      "memoryContextKey": "habitual",
+      "policy": {
+        "MIN_EXPOSURES_FOR_SPACING": 3,
+        "NEGATIVE_NONE_FOR_SPACING": 3,
+        "USELESS_VOTES_FOR_DORMANT": 2,
+        "REPETITIVE_VOTES_FOR_SPACING": 2,
+        "SPACING_DAYS": 5,
+        "DORMANT_DAYS": 14,
+        "MIN_OBS_FOR_CONFIDENCE": 3
+      },
+      "answersExact": {
+        "pain_presence": {
+          "state": "answered",
+          "value": "yes"
+        }
+      },
+      "sportContext": null,
+      "projectionsBefore": {
+        "pain_presence": {
+          "questionId": "pain_presence",
+          "exposures": 0,
+          "answers": 3,
+          "informative": 0,
+          "negativeNone": 3,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 0,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": "2026-11-13T18:00:00.000Z",
+          "lastInformativeAt": null,
+          "lastUtilityVote": null,
+          "lastUtilityAt": null,
+          "valueCounts": {
+            "no": 3
+          },
+          "contextStats": {},
+          "adaptiveState": "active",
+          "adaptiveStateByContext": {},
+          "preference": null
+        }
+      },
+      "preferences": {},
+      "selected": [],
+      "rejected": [],
+      "excluded": [],
+      "personalizationMeta": {
+        "memoryPresent": true,
+        "policyVersion": "AF3.1-2026-12-10",
+        "contextKey": "habitual",
+        "decisionAt": "2026-12-08T18:00:00.000Z",
+        "asOf": null,
+        "explicitlyDisabled": [],
+        "dormantBlocked": []
+      },
+      "filterLevels": {
+        "eligibility": "éligibilité catalogue + réponses",
+        "preference_hard": "hard_block → explicitly_disabled",
+        "adaptive_dormant": "dormant_block → dormant_no_publication",
+        "coverage": "already_covered",
+        "relevance": "low_relevance / soft_reduce",
+        "arbitration": "budget / redondance / profondeur"
+      }
+    }
+  ]
+}

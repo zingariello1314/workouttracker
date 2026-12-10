@@ -1,0 +1,1735 @@
+{
+  "schema": "momentum.auditProducersInventory.v1",
+  "revision": "3e8cf38f",
+  "producedAt": "2026-12-10T07:20:06.932Z",
+  "method": "Extraction littérale des chaînes kind dans le code de production sport (hors tests). Classification familiale heuristique par préfixe/regex — à croiser avec les fonctions productrices dans le rapport principal.",
+  "counts": {
+    "productionFilesScanned": 279,
+    "distinctKinds": 117,
+    "families": 11
+  },
+  "byFamily": {
+    "program": [
+      "disc_adherence_recurring_omission",
+      "disc_adherence_targeted_omission",
+      "disc_offplan_pattern",
+      "disc_plan_data_insufficient",
+      "disc_plan_follow_rate",
+      "disc_plan_recurring_skip",
+      "disc_program_family_volume_decomposition",
+      "disc_program_practice",
+      "disc_session_day_realized_comparison",
+      "disc_session_family_structure",
+      "disc_structural_memory"
+    ],
+    "context_calendar": [
+      "disc_anchor",
+      "disc_best_month",
+      "disc_calendar_rhythm",
+      "disc_comparable",
+      "disc_kcal_profile",
+      "disc_pending_context",
+      "disc_pending_session",
+      "disc_quarter_arc",
+      "disc_quarter_profile",
+      "disc_rest_assoc",
+      "disc_rest_day",
+      "disc_rhythm_gap",
+      "disc_rhythm_streak",
+      "disc_rhythm_weekday",
+      "disc_vs_habit"
+    ],
+    "endurance_run": [
+      "disc_cardio_strength",
+      "disc_no_running",
+      "disc_running_gap"
+    ],
+    "volume_trajectory": [
+      "disc_challenge_format_time",
+      "disc_composition_not_volume",
+      "disc_density",
+      "disc_emergence",
+      "disc_exercise_base",
+      "disc_exercise_progress",
+      "disc_format_consolidation",
+      "disc_freq_continuity",
+      "disc_freq_decline_low_exposure",
+      "disc_freq_high_no_progress",
+      "disc_freq_progress_high",
+      "disc_freq_progress_low",
+      "disc_monthly_volume_arc",
+      "disc_near_equal_sessions",
+      "disc_peak_day",
+      "disc_repertoire",
+      "disc_stimulus_mix",
+      "disc_volume_shape"
+    ],
+    "collective_composition": [
+      "disc_collective_return",
+      "disc_composed_load_phase",
+      "disc_composed_parallel_trajectories",
+      "disc_composed_relative_concentration",
+      "disc_composed_volume_decomp",
+      "disc_family_fade"
+    ],
+    "gtg": [
+      "disc_gtg_unplanned_now",
+      "disc_gtg_unplanned_progress",
+      "disc_gtg_unplanned_role"
+    ],
+    "milestones": [
+      "disc_ms_cumul",
+      "disc_ms_day_volume",
+      "disc_ms_event_combo",
+      "disc_ms_first_exercise",
+      "disc_ms_first_hour",
+      "disc_ms_first_load",
+      "disc_ms_first_run",
+      "disc_ms_first_session",
+      "disc_ms_goal",
+      "disc_ms_goal_run",
+      "disc_ms_goal_weight",
+      "disc_ms_hours",
+      "disc_ms_km",
+      "disc_ms_mix_shift",
+      "disc_ms_pr",
+      "disc_ms_pr_consolidated",
+      "disc_ms_pr_density",
+      "disc_ms_pr_load",
+      "disc_ms_pr_pace",
+      "disc_ms_regime",
+      "disc_ms_return",
+      "disc_ms_return_durable",
+      "disc_ms_return_gtg",
+      "disc_ms_return_run",
+      "disc_ms_sessions",
+      "disc_ms_sleep_combo",
+      "disc_ms_week_freq",
+      "disc_ms_weight"
+    ],
+    "muscle_structure": [
+      "disc_muscle_now",
+      "disc_muscle_reorient",
+      "disc_muscle_share_shift",
+      "disc_pull_coverage",
+      "disc_push_pull"
+    ],
+    "p7_layer": [
+      "disc_p7_adaptive_regularity",
+      "disc_p7_behavioral_intelligence",
+      "disc_p7_nutrition_coverage",
+      "disc_p7_practice_projection",
+      "disc_p7_program_frequency_scenario",
+      "disc_p7_recovery_context"
+    ],
+    "other": [
+      "disc_ratio_structure"
+    ],
+    "sleep": [
+      "disc_sleep_architecture",
+      "disc_sleep_assoc",
+      "disc_sleep_cardio",
+      "disc_sleep_combo",
+      "disc_sleep_deep",
+      "disc_sleep_delayed",
+      "disc_sleep_efficiency",
+      "disc_sleep_family",
+      "disc_sleep_freq",
+      "disc_sleep_intensity",
+      "disc_sleep_j2",
+      "disc_sleep_load",
+      "disc_sleep_month",
+      "disc_sleep_night",
+      "disc_sleep_perf",
+      "disc_sleep_quarter",
+      "disc_sleep_rpe",
+      "disc_sleep_volume",
+      "disc_sleep_volume_abstain",
+      "disc_sleep_week",
+      "disc_sleep_zones"
+    ]
+  },
+  "producers": [
+    {
+      "kind": "disc_adherence_recurring_omission",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 552
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_adherence_targeted_omission",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 504
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_anchor",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1390
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_best_month",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2952
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_calendar_rhythm",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 356
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_cardio_strength",
+      "family": "endurance_run",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2835
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_challenge_format_time",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/challengeFormatTimeAnalysis.js",
+          "line": 109
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_collective_return",
+      "family": "collective_composition",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3548
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_comparable",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1666
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_composed_load_phase",
+      "family": "collective_composition",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/phenomenonComposition.js",
+          "line": 553
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3738
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_composed_parallel_trajectories",
+      "family": "collective_composition",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/parallelTrajectoryComposition.js",
+          "line": 863
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_composed_relative_concentration",
+      "family": "collective_composition",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/phenomenonComposition.js",
+          "line": 432
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_composed_volume_decomp",
+      "family": "collective_composition",
+      "occurrenceSitesInProduction": 3,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/p7EightPeriodDossier.js",
+          "line": 888
+        },
+        {
+          "file": "src/utils/sport/phenomenonComposition.js",
+          "line": 361
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3828
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_composition_not_volume",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1366
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_density",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 464
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_emergence",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1326
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_exercise_base",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1207
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_exercise_progress",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1748
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_family_fade",
+      "family": "collective_composition",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2893
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_format_consolidation",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/exerciseFormatConsolidation.js",
+          "line": 714
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3093
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_freq_continuity",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1478
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_freq_decline_low_exposure",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 639
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_freq_high_no_progress",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 634
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_freq_progress_high",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 625
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_freq_progress_low",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 629
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_gtg_unplanned_now",
+      "family": "gtg",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapGtgUnplannedReading.js",
+          "line": 237
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_gtg_unplanned_progress",
+      "family": "gtg",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapGtgUnplannedReading.js",
+          "line": 468
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_gtg_unplanned_role",
+      "family": "gtg",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapGtgUnplannedReading.js",
+          "line": 309
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_kcal_profile",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1499
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_monthly_volume_arc",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/monthlyVolumeArcDiscoveries.js",
+          "line": 473
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_cumul",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 836
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_day_volume",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 786
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_event_combo",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1961
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_first_exercise",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 472
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_first_hour",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 805
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_first_load",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1739
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_first_run",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 497
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_first_session",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 438
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_goal",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1248
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1277
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_goal_run",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1803
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1820
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_goal_weight",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1849
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1871
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_hours",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 957
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_km",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 912
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_mix_shift",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1599
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_pr",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1036
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_pr_consolidated",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1008
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_pr_density",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1313
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_pr_load",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1759
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1776
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_pr_pace",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1339
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_regime",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1484
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1512
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_return",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 689
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_return_durable",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1671
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_return_gtg",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 746
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 767
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_return_run",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 521
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_sessions",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 876
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_sleep_combo",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1414
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_week_freq",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1086
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ms_weight",
+      "family": "milestones",
+      "occurrenceSitesInProduction": 3,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1106
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1168
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1192
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_muscle_now",
+      "family": "muscle_structure",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 762
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_muscle_reorient",
+      "family": "muscle_structure",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1000
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_muscle_share_shift",
+      "family": "muscle_structure",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2446
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_near_equal_sessions",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 818
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_no_running",
+      "family": "endurance_run",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 935
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_offplan_pattern",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 591
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_p7_adaptive_regularity",
+      "family": "p7_layer",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 667
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_p7_behavioral_intelligence",
+      "family": "p7_layer",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 895
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_p7_nutrition_coverage",
+      "family": "p7_layer",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDiscoveries.js",
+          "line": 581
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_p7_practice_projection",
+      "family": "p7_layer",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 716
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_p7_program_frequency_scenario",
+      "family": "p7_layer",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 815
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_p7_recovery_context",
+      "family": "p7_layer",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 762
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_peak_day",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 900
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_pending_context",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 290
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_pending_session",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 234
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_plan_data_insufficient",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 516
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_plan_follow_rate",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 554
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_plan_recurring_skip",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 572
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_program_family_volume_decomposition",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/monthlyProgramComposition.js",
+          "line": 549
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_program_practice",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/plannedVsPerformedAssessment.js",
+          "line": 367
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_pull_coverage",
+      "family": "muscle_structure",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1039
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_push_pull",
+      "family": "muscle_structure",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1080
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_quarter_arc",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2552
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_quarter_profile",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1519
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_ratio_structure",
+      "family": "other",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2501
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_repertoire",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1436
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_rest_assoc",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2415
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_rest_day",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 181
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_rhythm_gap",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/trainingRhythmDiscoveries.js",
+          "line": 124
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_rhythm_streak",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/trainingRhythmDiscoveries.js",
+          "line": 101
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_rhythm_weekday",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/trainingRhythmDiscoveries.js",
+          "line": 143
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_running_gap",
+      "family": "endurance_run",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/monthlyVolumeArcDiscoveries.js",
+          "line": 632
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_session_day_realized_comparison",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 164
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_session_family_structure",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 363
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_architecture",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2115
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_assoc",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 2,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2062
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2400
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_cardio",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2266
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_combo",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2146
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_deep",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2047
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_delayed",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2217
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_efficiency",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2131
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_family",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2168
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_freq",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2333
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_intensity",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2251
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_j2",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2380
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_load",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2236
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_month",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2001
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_night",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1827
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_perf",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2285
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_quarter",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2365
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_rpe",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2304
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_volume",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1949
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_volume_abstain",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1904
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_week",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2024
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_sleep_zones",
+      "family": "sleep",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2188
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_stimulus_mix",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2795
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_structural_memory",
+      "family": "program",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2688
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_volume_shape",
+      "family": "volume_trajectory",
+      "occurrenceSitesInProduction": 3,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 556
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 627
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 689
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    },
+    {
+      "kind": "disc_vs_habit",
+      "family": "context_calendar",
+      "occurrenceSitesInProduction": 1,
+      "primarySites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1586
+        }
+      ],
+      "evidence": "CODE_CONFIRMED_LITERAL_KIND_IN_PRODUCTION",
+      "notes": "Site = occurrence littérale kind:'…' dans src/utils/sport hors __tests__. Le producteur effectif peut être une fonction englobante (detectDiscoveries, detectRecapMilestones, etc.)."
+    }
+  ]
+}

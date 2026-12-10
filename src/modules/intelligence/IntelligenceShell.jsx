@@ -11,6 +11,8 @@ import {
   useOptionalAssistantRuntime,
 } from './runtime/AssistantRuntimeContext';
 import PairPanel from './components/PairPanel';
+import MiUnavailable from './components/MiUnavailable';
+import ErrorBoundary from '../../components/ui/ErrorBoundary';
 import '@fontsource/syne/400.css';
 import '@fontsource/syne/600.css';
 import '@fontsource/syne/700.css';
@@ -31,9 +33,25 @@ const SystemSpace = lazy(() => import('./spaces/SystemSpace'));
 
 const SPACE_IDS = new Set(MI_SPACES.map((s) => s.id));
 
+/** Délai avant d’afficher une erreur réelle — ne transforme jamais le chargement en « prêt ». */
+const SPACE_LOAD_TIMEOUT_MS = 12000;
+
 function SpaceFallback() {
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setTimedOut(true), SPACE_LOAD_TIMEOUT_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+  if (timedOut) {
+    return (
+      <MiUnavailable title="Chargement interrompu">
+        L’espace n’a pas fini de se charger. Vérifiez la console, rechargez la page, ou
+        changez d’espace puis revenez. Cet état n’est pas un Workspace utilisable.
+      </MiUnavailable>
+    );
+  }
   return (
-    <p className="mi-empty-quiet" role="status">
+    <p className="mi-empty-quiet" role="status" data-mi-space-loading="1">
       Chargement de l’espace…
     </p>
   );
@@ -131,56 +149,62 @@ function IntelligenceShellInner({
         ))}
       </nav>
 
-      <Suspense fallback={<SpaceFallback />}>
-        {space === 'accueil' && (
-          <AccueilSpace
-            uiPrefs={uiPrefs}
-            onUiPrefsChange={onUiPrefsChange}
-            onOpenWorkspace={openWorkspace}
-            onOpenDashboard={openDashboard}
-            onOpenLab={() => goSpace('lab')}
-            onOpenMemory={() => goSpace('memory')}
-            assistantStatus={assistantStatus}
-            assistantLabel={runtime?.availability?.label}
-            onOpenPairing={() => runtime?.setPairOpen(true)}
-            onStartAssistant={() => runtime?.startService()}
-          />
-        )}
-        {space === 'dashboard' && (
-          <DashboardSpace
-            drafts={uiPrefs.drafts || []}
-            onOpenWorkspace={(id) => {
-              if (id) onUiPrefsChange({ activeDraftId: id });
-              openWorkspace('');
-            }}
-            onOpenActivity={() => goSpace('activity')}
-            assistantAvailability={runtime?.availability}
-          />
-        )}
-        {space === 'workspace' && (
-          <WorkspaceSpace
-            uiPrefs={uiPrefs}
-            onUiPrefsChange={onUiPrefsChange}
-            seedText={workspaceSeed.text}
-            seedKey={workspaceSeed.key}
-            openDraftId={uiPrefs.activeDraftId}
-          />
-        )}
-        {space === 'activity' && <ActivitySpace onOpenWorkspace={openWorkspace} />}
-        {space === 'memory' && (
-          <MemorySpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />
-        )}
-        {space === 'lab' && <LabSpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />}
-        {space === 'system' && (
-          <SystemSpace
-            userId={userId}
-            uiPrefs={uiPrefs}
-            onUiPrefsChange={onUiPrefsChange}
-            onReplayIntro={onReplayIntro}
-            onOpenSyncLab={onOpenSyncLab}
-          />
-        )}
-      </Suspense>
+      <ErrorBoundary
+        key={space}
+        context={{ module: 'intelligence', space }}
+        title={`Erreur dans l’espace ${space}`}
+      >
+        <Suspense fallback={<SpaceFallback key={space} />}>
+          {space === 'accueil' && (
+            <AccueilSpace
+              uiPrefs={uiPrefs}
+              onUiPrefsChange={onUiPrefsChange}
+              onOpenWorkspace={openWorkspace}
+              onOpenDashboard={openDashboard}
+              onOpenLab={() => goSpace('lab')}
+              onOpenMemory={() => goSpace('memory')}
+              assistantStatus={assistantStatus}
+              assistantLabel={runtime?.availability?.label}
+              onOpenPairing={() => runtime?.setPairOpen(true)}
+              onStartAssistant={() => runtime?.startService()}
+            />
+          )}
+          {space === 'dashboard' && (
+            <DashboardSpace
+              drafts={uiPrefs.drafts || []}
+              onOpenWorkspace={(id) => {
+                if (id) onUiPrefsChange({ activeDraftId: id });
+                openWorkspace('');
+              }}
+              onOpenActivity={() => goSpace('activity')}
+              assistantAvailability={runtime?.availability}
+            />
+          )}
+          {space === 'workspace' && (
+            <WorkspaceSpace
+              uiPrefs={uiPrefs}
+              onUiPrefsChange={onUiPrefsChange}
+              seedText={workspaceSeed.text}
+              seedKey={workspaceSeed.key}
+              openDraftId={uiPrefs.activeDraftId}
+            />
+          )}
+          {space === 'activity' && <ActivitySpace onOpenWorkspace={openWorkspace} />}
+          {space === 'memory' && (
+            <MemorySpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />
+          )}
+          {space === 'lab' && <LabSpace uiPrefs={uiPrefs} onUiPrefsChange={onUiPrefsChange} />}
+          {space === 'system' && (
+            <SystemSpace
+              userId={userId}
+              uiPrefs={uiPrefs}
+              onUiPrefsChange={onUiPrefsChange}
+              onReplayIntro={onReplayIntro}
+              onOpenSyncLab={onOpenSyncLab}
+            />
+          )}
+        </Suspense>
+      </ErrorBoundary>
 
       <PairPanel open={!!runtime?.pairOpen} onClose={() => runtime?.setPairOpen(false)} />
     </div>

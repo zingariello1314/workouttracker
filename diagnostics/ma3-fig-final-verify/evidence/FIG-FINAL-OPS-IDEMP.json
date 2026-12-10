@@ -1,0 +1,13 @@
+{
+    "renameStatus":  0,
+    "deleteWrongMethod":  405,
+    "deletePostDeleted":  true,
+    "deletePostStatus":  200,
+    "stillAfterDelete":  false,
+    "idemA":  0,
+    "idemB":  0,
+    "conflictStatus":  400,
+    "userMsgCount":  0,
+    "worksAfterCount":  8,
+    "cause405":  "do_DELETE always 405; client deleteWork uses POST {action:delete}"
+}

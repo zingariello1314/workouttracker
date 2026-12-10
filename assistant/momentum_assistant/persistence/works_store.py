@@ -401,6 +401,36 @@ class WorksStore:
             ).fetchone()
             return int(row["m"]) + 1
 
+    def find_user_message_by_request_id(
+        self,
+        *,
+        conversation_id: str,
+        owner_id: str,
+        request_id: str,
+    ) -> dict[str, Any] | None:
+        rid = (request_id or "").strip()
+        if not rid:
+            return None
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM messages WHERE conversation_id = ? AND owner_id = ? AND request_id = ? AND role = 'user' "
+                "ORDER BY ordinal ASC LIMIT 1",
+                (conversation_id, owner_id, rid),
+            ).fetchone()
+            if not row:
+                return None
+            content = row["content_plain_system"] if row["role"] == "system" else self._dec(row["content_enc"])
+            return {
+                "id": row["id"],
+                "role": row["role"],
+                "content": content,
+                "status": row["status"],
+                "ordinal": row["ordinal"],
+                "createdAt": row["created_at"],
+                "requestId": row["request_id"],
+                "generationId": row["generation_id"],
+            }
+
     def append_message(
         self,
         *,

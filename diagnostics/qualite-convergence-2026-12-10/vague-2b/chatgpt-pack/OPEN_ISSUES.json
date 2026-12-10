@@ -1,0 +1,32 @@
+[
+  {
+    "id": "F12_RELATIONS",
+    "blocking": false,
+    "status": "diagnosed_not_implemented",
+    "note": "session_x_cycle / prescribed_x_realized / load_x_sets_x_reps remain never_tested — gap réel, pas artefact"
+  },
+  {
+    "id": "F13_DOM",
+    "blocking": false,
+    "status": "acceptable",
+    "note": "Node replay computed_not_rendered"
+  },
+  {
+    "id": "F_SNAP_DIGEST",
+    "blocking": false,
+    "status": "documented",
+    "note": "a58e35de vs UI 52cff6af observational"
+  },
+  {
+    "id": "PROSE_TECH_LEAK_FALSE_POS",
+    "blocking": false,
+    "status": "qualified",
+    "note": "streak/pushPull technical_leak often non-user-facing"
+  },
+  {
+    "id": "DIPS_LONG_HORIZON_VOLUME",
+    "blocking": false,
+    "status": "improved",
+    "note": "3m/6m now label window totals explicitly; still no per-session dual thesis when volumes diverge"
+  }
+]

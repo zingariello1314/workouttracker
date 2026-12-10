@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-10T08:37:06.552Z",
+  "B2": {
+    "selected": [
+      "technique_sacrificed",
+      "concentration_maintained"
+    ],
+    "covered": []
+  },
+  "B6": {
+    "selected": [],
+    "lowExerciseIds": [
+      "a"
+    ]
+  },
+  "C6": {
+    "selected": [
+      "technique_limiter",
+      "technique_sacrificed",
+      "focus_disruptors"
+    ]
+  }
+}

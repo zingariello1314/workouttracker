@@ -1,0 +1,22 @@
+[fig-final] ASSERT_OK:backend_exposes_privacy_lock {"paths":["/api/v1/assistant-host/status","/api/v1/assistant-host/st
+[fig-final] ASSERT_OK:trinity_paired 
+[fig-final] ASSERT_OK:qwen_ack_marker {"marker":"FIGV_SECRET_mxhdj0im"}
+[fig-final] ASSERT_OK:session_token_a 
+[fig-final] ASSERT_OK:works_list_before_lock {"status":200}
+[fig-final] ASSERT_OK:tab2_paired 
+[fig-final] ASSERT_OK:lock_control_invoked 
+[fig-final] ASSERT_OK:privacy_lock_host_ack {"calls":[{"t":"2026-12-10T09:51:00.426Z","url":"http://127.0.0.1:8000/api/
+[fig-final] ASSERT_OK:old_token_a_forbidden {"status":401}
+[fig-final] ASSERT_OK:old_token_b_forbidden {"status":401}
+[fig-final] ASSERT_FAIL:challenge_while_locked_blocked {"status":403,"result":null}
+[fig-final] ASSERT_OK:old_token_search_forbidden {"status":403}
+[fig-final] ASSERT_OK:pending_failure_flag_not_alone_as_guarantee {"note":"Flag présent pour diagnostic ; 
+[fig-final] ASSERT_OK:assistant_restarted {"startOut":"{\r\n  \"ok\": true,\r\n  \"started\": true,\r\n  \"home\": 
+[fig-final] ASSERT_OK:durable_lock_file_present {"lockFileData":{"lockedOwners":{"0e7a14c7441c59128dde30b514f8b364":179
+[fig-final] ASSERT_OK:no_pairing_after_restart_while_locked {"result":null}
+[fig-final] ASSERT_OK:old_token_dead_after_restart {"status":403}
+[fig-final] ASSERT_OK:privacy_unlock_ok 
+[fig-final] ASSERT_OK:repair_after_unlock 
+[fig-final] ASSERT_FAIL:works_preserved_after_repair {"status":403,"count":0}
+[fig-final] ASSERT_OK:old_token_still_dead_after_unlock {"status":403}
+[fig-final] ASSERT_OK:qwen_natural_resume_after_restart 

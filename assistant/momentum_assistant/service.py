@@ -72,7 +72,7 @@ class AssistantService:
         self._last_errors: list[str] = []
         self._init_ok = False
         self._ctx: RequestContext | None = None
-        self.pairing = PairingStore()
+        self.pairing = PairingStore(state_path=self.home / "privacy_locks.json")
         self.events = OperationEventLog()
         self.lifecycle = None
 

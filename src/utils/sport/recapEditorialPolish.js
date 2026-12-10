@@ -94,6 +94,19 @@ export function fixKnownGrammarInProse(text) {
     /\b((?:[Pp]ompes|[Dd]ips|[Tt]ractions|[Rr]elevés|[Hh]yperextensions|[Ee]xtensions|[Oo]iseaux|[Dd]éveloppés)[^:.]{0,80}?)\s+revient\b/g,
     '$1 reviennent'
   );
+  // Singulier d’exercice + verbe pluriel erroné (Hyperextension pèsent / totalisent)
+  s = s.replace(
+    /\b(Hyperextension|Curl|Développé|Rowing|Squat|Soulevé|Gainage|Planche|Mollet|Mollets debout)\b(\s+)(pèsent|totalisent)\b/g,
+    (_, name, sp, verb) => `${name}${sp}${verb === 'pèsent' ? 'pèse' : 'totalise'}`
+  );
+  // Tic de projection générique → constat factuel (apostrophes ASCII / typographiques)
+  s = s.replace(
+    /\s*;?\s*r[eé]p[eé]ter ce volume sur les prochaines s[eé]ances dira s[\u2019']il structure vraiment ([^.]+)\./gi,
+    ' — encore trop tôt pour parler d’habitude installée ($1).'
+  );
+  // « dans de tes jambes » / « dans de ton dos » (possessif déjà prépositionné)
+  s = s.replace(/\bdans de (tes|ton|ta)\b/gi, 'dans $1');
+
   // Décimales ASCII dans contextes volume (53.3 → 53,3) — pas les versions/ids
   s = s.replace(
     /\b(\d+)\.(\d+)\s*(répétitions|reps|%|à\s+\d)/gi,

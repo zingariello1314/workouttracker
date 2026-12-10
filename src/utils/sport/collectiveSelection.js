@@ -316,7 +316,10 @@ export function selectCollectively(
     // (selectCollectively peut repromouvoir hors de editorialCanTake — même règle ici.)
     if (voiceKey === 'week' || voiceKey === 'today') {
       const title = String(row?.discovery?.title || row?.title || '');
-      if (/suivi hors de (ces|cette)/i.test(title)) {
+      if (
+        /suivi hors de (ces|cette)/i.test(title) ||
+        /hors événement d['']aujourd['']hui|contexte des 30 derniers jours/i.test(title)
+      ) {
         reserve.push({
           ...next,
           p6Disposition: 'historical_followup_context',

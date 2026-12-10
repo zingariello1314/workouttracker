@@ -1,0 +1,83 @@
+{
+  "kind": "ma3bis-r-manifest",
+  "generatedAt": "2026-12-10T07:35:25.323252+00:00",
+  "fileCount": 15,
+  "files": [
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/ARCHIVE-META.json",
+      "sha256": "408678517dfd21005878f53040247da2bd2565fbba061a8e9047c2055c284ce7",
+      "bytes": 462
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/OPENING-FINGERPRINT.json",
+      "sha256": "2654301ad6584c1f16432a52991f38f22c9f470faea5e03f3abc5694a4cc33c9",
+      "bytes": 4480
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R0-FINGERPRINT.json",
+      "sha256": "cf405eb17cd06fd31817818b294d064dcd60758b5ad49243928b76569d428627",
+      "bytes": 6045
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R1-NETWORK.json",
+      "sha256": "0a9c601dc17029617bdac250a614a3ca29e590a8cdf727cbbd80ff2cd29108e8",
+      "bytes": 14968
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R2-LOCK-REVOKE.json",
+      "sha256": "d483ec6a13f793bec2886005a9bf878dc6695cf73241fed2dd51abb0e882ec52",
+      "bytes": 1752
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R3-AUTHZ.json",
+      "sha256": "e2220136c9588bd7608b6d8dc4cd61a9ba393536edbcda2fccf5a25aa7a93172",
+      "bytes": 8940
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R4-LIFECYCLE.json",
+      "sha256": "a1dfeb309660566e77c926bd85ed9caf748d4c7eaf81db1d99b43df079bbc9aa",
+      "bytes": 7172
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R5-RESILIENCE.json",
+      "sha256": "869206b1ff7ff60d5611e8f7ad6306a21565e1f4e5e4605640c185a3c9ee8f00",
+      "bytes": 1257
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R6-CONTINUITY.json",
+      "sha256": "26d342421fe2f5fb479554458806c07be7f0e1e76f38ad91b2fe5b3f0f147c15",
+      "bytes": 2603
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R7-FRONTEND-SPORT.json",
+      "sha256": "fe79c15973b76f90276007fc65f4d2b5906ecfbfb57e0781517b59b74390fd9b",
+      "bytes": 1173
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/R8-STORAGE.json",
+      "sha256": "a8df707bef8a92aea85e6a94cb4e18c385bc6b7a4665467d50701879a174c69b",
+      "bytes": 1906
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/screenshots/R2-mi-workspace-loading.png",
+      "sha256": "284ef63c62a6d5967f4d7c58aaea3d918988ba9ec8742355f1ff17e322e1c633",
+      "bytes": 495800
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/screenshots/R4-lifecycle-ui.png",
+      "sha256": "92c8de550e4304c4c944ad91d1263f736094752b284ccc26e0a000686311af3e",
+      "bytes": 550927
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/screenshots/R7-nav-after-mi.png",
+      "sha256": "857ace64ba82002bcb54f0533f1d156171389031ed595c12abb0999f11a2d4d1",
+      "bytes": 583954
+    },
+    {
+      "path": "docs/momentum-assistant/ma3bis-r-evidence/screenshots/R7-system-space.png",
+      "sha256": "0cd994465b0f956dd0cf2aff559036487648c2063d3c668ef6d06a4e6e16960d",
+      "bytes": 520779
+    }
+  ],
+  "note": "Le manifeste s'exclut lui-même ; empreinte séparée dans MANIFEST.sha256"
+}

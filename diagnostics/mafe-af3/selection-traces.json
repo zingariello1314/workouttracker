@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-10T08:09:06.310Z",
+  "revision": "AF3-2026-12-10",
+  "scenarios": [
+    {
+      "id": "A_no_memory",
+      "label": "Sans mémoire",
+      "inputSummary": {
+        "answerKeys": [
+          "effort"
+        ]
+      },
+      "selected": [
+        {
+          "id": "effort_demand_reason",
+          "rel": 72,
+          "state": "new"
+        }
+      ],
+      "rejected": [],
+      "memoryStates": {}
+    },
+    {
+      "id": "D_dormant_effort",
+      "label": "Votes inutiles effort",
+      "inputSummary": {
+        "answerKeys": [
+          "effort"
+        ]
+      },
+      "selected": [
+        {
+          "id": "effort_demand_reason",
+          "rel": 38,
+          "state": "dormant"
+        }
+      ],
+      "rejected": [],
+      "memoryStates": {
+        "effort_demand_reason": {
+          "questionId": "effort_demand_reason",
+          "exposures": 0,
+          "answers": 0,
+          "informative": 0,
+          "negativeNone": 0,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 2,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": null,
+          "lastInformativeAt": null,
+          "lastUtilityVote": "useless_in_context",
+          "lastUtilityAt": "2099-01-02T10:00:00.000Z",
+          "valueCounts": {},
+          "contextStats": {},
+          "adaptiveState": "dormant",
+          "preference": null
+        }
+      }
+    },
+    {
+      "id": "G_explicit_disable",
+      "label": "Désactivation explicite",
+      "inputSummary": {
+        "answerKeys": [
+          "effort"
+        ]
+      },
+      "selected": [],
+      "rejected": [],
+      "memoryStates": {
+        "effort_demand_reason": {
+          "questionId": "effort_demand_reason",
+          "exposures": 0,
+          "answers": 0,
+          "informative": 0,
+          "negativeNone": 0,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 2,
+          "votesRepetitive": 0,
+          "lastExposureAt": null,
+          "lastAnswerAt": null,
+          "lastInformativeAt": null,
+          "lastUtilityVote": "useless_in_context",
+          "lastUtilityAt": "2099-01-02T10:00:00.000Z",
+          "valueCounts": {},
+          "contextStats": {},
+          "adaptiveState": "dormant",
+          "preference": {
+            "questionId": "effort_demand_reason",
+            "kind": "auto_disable",
+            "enabled": true,
+            "at": "2026-12-10T08:09:06.309Z",
+            "reason": null
+          }
+        }
+      }
+    }
+  ]
+}

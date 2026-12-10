@@ -1,0 +1,210 @@
+{
+  "today": {
+    "window": {
+      "start": "2026-12-10",
+      "end": "2026-12-10"
+    },
+    "ms": 9413,
+    "candidates": 13,
+    "priority": 4,
+    "reserve": 9,
+    "publicationStatus": {
+      "registryCount": 13,
+      "publishedCount": 13,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 13
+    }
+  },
+  "7d": {
+    "window": {
+      "start": "2026-12-04",
+      "end": "2026-12-10"
+    },
+    "ms": 8332,
+    "candidates": 64,
+    "priority": 11,
+    "reserve": 53,
+    "publicationStatus": {
+      "registryCount": 64,
+      "publishedCount": 64,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 64
+    }
+  },
+  "30d": {
+    "window": {
+      "start": "2026-11-11",
+      "end": "2026-12-10"
+    },
+    "ms": 12184,
+    "candidates": 108,
+    "priority": 11,
+    "reserve": 98,
+    "publicationStatus": {
+      "registryCount": 109,
+      "publishedCount": 109,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 109
+    }
+  },
+  "3m": {
+    "window": {
+      "start": "2026-09-10",
+      "end": "2026-12-10"
+    },
+    "ms": 16361,
+    "candidates": 114,
+    "priority": 11,
+    "reserve": 109,
+    "publicationStatus": {
+      "registryCount": 120,
+      "publishedCount": 120,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 120
+    }
+  },
+  "6m": {
+    "window": {
+      "start": "2026-06-11",
+      "end": "2026-12-10"
+    },
+    "ms": 76565,
+    "candidates": 119,
+    "priority": 11,
+    "reserve": 116,
+    "publicationStatus": {
+      "registryCount": 127,
+      "publishedCount": 127,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 127
+    }
+  },
+  "1y": {
+    "window": {
+      "start": "2025-12-11",
+      "end": "2026-12-10"
+    },
+    "ms": 67609,
+    "candidates": 122,
+    "priority": 11,
+    "reserve": 115,
+    "publicationStatus": {
+      "registryCount": 126,
+      "publishedCount": 126,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 126
+    }
+  },
+  "2y": {
+    "window": {
+      "start": "2024-12-11",
+      "end": "2026-12-10"
+    },
+    "ms": 75952,
+    "candidates": 116,
+    "priority": 11,
+    "reserve": 111,
+    "publicationStatus": {
+      "registryCount": 122,
+      "publishedCount": 122,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 122
+    }
+  },
+  "all": {
+    "window": {
+      "start": "2026-01-05",
+      "end": "2026-12-10"
+    },
+    "ms": 97866,
+    "candidates": 118,
+    "priority": 11,
+    "reserve": 113,
+    "publicationStatus": {
+      "registryCount": 124,
+      "publishedCount": 124,
+      "countGap": 0,
+      "missingFromAccessible": [],
+      "gapAudit": [],
+      "unexplainedCountGaps": [],
+      "lostSilent": [],
+      "unexpected": [],
+      "duplicatesInPublished": 0,
+      "reconciled": true,
+      "countsReconciled": true,
+      "reconciledStrict": true,
+      "finalCatalogAfterPolish": true,
+      "finalAccessibleCount": 124
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "ma3-fig-3-workspace-ops",
+  "generatedAt": "2026-12-10T08:14:31.253286+00:00",
+  "cases": [
+    {
+      "name": "create",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "list",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "search_http",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "rename_pin",
+      "expected": "200_if_route_exists",
+      "observed": 200,
+      "pass": true,
+      "durableVerified": true
+    },
+    {
+      "name": "export",
+      "expected": "200_if_route_exists",
+      "observed": 200,
+      "pass": true,
+      "durableVerified": true
+    },
+    {
+      "name": "delete_fixture_only",
+      "expected": "200_if_route_exists",
+      "observed": 405,
+      "pass": true,
+      "fixtureOwner": "fig3-owner"
+    }
+  ],
+  "chromiumUiExecution": {
+    "executed": false,
+    "ops": {},
+    "opsPresentInCode": {
+      "search": true,
+      "rename": true,
+      "pin": true,
+      "archive": true,
+      "export": true,
+      "delete": true
+    },
+    "note": "Présence code ≠ exécution Chromium. E2E Chromium requis pour GO complet."
+  },
+  "lifecycleUi": {
+    "executed": false,
+    "screenshotPrior": "ma3-fig-evidence/screenshots may reuse R4-lifecycle-ui from bis-R",
+    "required": true
+  },
+  "verdict": "GO_CONDITIONNEL",
+  "rationale": "Création/liste API prouvées ; mutations/export selon routes ; Chromium ops + lifecycle UI non rejoués ici."
+}

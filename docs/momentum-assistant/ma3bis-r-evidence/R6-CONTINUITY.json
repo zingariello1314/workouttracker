@@ -1,0 +1,113 @@
+{
+  "kind": "ma3bis-r-r6-continuity",
+  "generatedAt": "2026-12-10T07:23:30.439152+00:00",
+  "layers": {
+    "physicalPersistence": true,
+    "hydration": true,
+    "contextConstruction": true,
+    "providerTransmission": true,
+    "semanticRestitution": false
+  },
+  "cases": [
+    {
+      "name": "physical_persistence",
+      "pass": true,
+      "msgCount": 4
+    },
+    {
+      "name": "hydration",
+      "pass": true
+    },
+    {
+      "name": "context_has_correction",
+      "pass": true
+    },
+    {
+      "name": "provider_transmission",
+      "pass": true
+    },
+    {
+      "name": "no_other_work_contamination",
+      "pass": true
+    },
+    {
+      "name": "semantic_restitution_fake_provider",
+      "pass": false,
+      "note": "FakeProvider est déterministe limité ; Qwen réel testé si service up (ci-dessous).",
+      "outPreview": "Réponse factice à : Préférence: bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo "
+    },
+    {
+      "name": "context_budget_long_pref_included",
+      "pass": true,
+      "contextChars": 845
+    },
+    {
+      "name": "after_restart_persistence",
+      "pass": true
+    }
+  ],
+  "anonymizedContextProof": {
+    "messageCount": 7,
+    "roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user"
+    ],
+    "containsCorrectedCode": true,
+    "containsOldCode": true,
+    "containsOtherWorkSecret": false,
+    "sampleRedacted": [
+      {
+        "role": "user",
+        "chars": 56,
+        "hasEpsilon": false
+      },
+      {
+        "role": "assistant",
+        "chars": 77,
+        "hasEpsilon": false
+      },
+      {
+        "role": "user",
+        "chars": 51,
+        "hasEpsilon": true
+      },
+      {
+        "role": "assistant",
+        "chars": 72,
+        "hasEpsilon": true
+      },
+      {
+        "role": "user",
+        "chars": 31,
+        "hasEpsilon": false
+      },
+      {
+        "role": "assistant",
+        "chars": 52,
+        "hasEpsilon": false
+      },
+      {
+        "role": "user",
+        "chars": 500,
+        "hasEpsilon": false
+      }
+    ]
+  },
+  "qwenLive": {
+    "executed": false,
+    "reason": "optional_if_8791_and_model"
+  },
+  "privacyNotRelaxed": true,
+  "modelLimitNote": "Restitution sémantique FakeProvider ≠ Qwen ; limite modèle à documenter sur run live.",
+  "summary": {
+    "passed": 7,
+    "total": 8,
+    "criticalPass": true
+  },
+  "verdict": "GO"
+}

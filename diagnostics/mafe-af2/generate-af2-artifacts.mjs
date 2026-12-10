@@ -230,6 +230,36 @@ const scenarios = [
       }
     },
     externalEval: true
+  },
+  {
+    id: 'V_pain_budget_no_steal',
+    group: 'VALIDATION',
+    labelFr: 'Douleur + effort + exécution — douleur hors budget',
+    input: {
+      answers: {
+        pain_presence: answered('yes'),
+        effort: answered(9),
+        execution_quality: answered(3)
+      },
+      budget: 2
+    }
+  },
+  {
+    id: 'V_tech_complementary',
+    group: 'VALIDATION',
+    labelFr: 'Cause technique + exercice localisé (complémentarité)',
+    input: {
+      answers: { execution_quality: answered(3) },
+      allowedExerciseIds: ['a', 'b'],
+      exerciseAssessments: {
+        schemaVersion: 1,
+        items: {
+          a: { exerciseId: 'a', dimensions: { execution_quality: answered(3) } },
+          b: { exerciseId: 'b', dimensions: { execution_quality: answered(9) } }
+        }
+      },
+      budget: 3
+    }
   }
 ];
 
@@ -245,6 +275,12 @@ function summarize(result) {
       limits: s.limits,
       family: s.family
     })),
+    uiOwnedSelected: (result.uiOwnedSelected || []).map((s) => ({
+      id: s.id,
+      decision: s.decision,
+      budgetExempt: true
+    })),
+    selectedBeforePublish: (result.selectedBeforePublish || []).map((s) => s.id),
     rejected: result.rejected.map((s) => ({
       id: s.id,
       decision: s.decision,
@@ -268,6 +304,7 @@ function summarize(result) {
 const traces = {
   generatedAt: new Date().toISOString(),
   lot: 'AF2',
+  revision: 'AF2-validation-2026-12-10',
   thresholds: AF2_THRESHOLDS,
   decisionReasons: DECISION_REASONS,
   redundancyGroups: REDUNDANCY_GROUPS,

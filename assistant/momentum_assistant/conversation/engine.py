@@ -216,6 +216,76 @@ class ConversationEngine:
             )
             return
 
+        # Idempotence applicative (même requestId) : une seule occurrence durable.
+        prior_user = next(
+            (m for m in conv.messages if m.role == "user" and m.request_id == request_id),
+            None,
+        )
+        if prior_user is None and self.works is not None and conv.owner_id:
+            try:
+                prior_user_row = self.works.find_user_message_by_request_id(
+                    conversation_id=conversation_id,
+                    owner_id=conv.owner_id,
+                    request_id=request_id,
+                )
+            except Exception:  # noqa: BLE001
+                prior_user_row = None
+            if prior_user_row:
+                prior_user = Message(
+                    id=str(prior_user_row.get("id") or ""),
+                    role="user",
+                    content=str(prior_user_row.get("content") or ""),
+                    created_at=float(prior_user_row.get("createdAt") or time.time()),
+                    request_id=request_id,
+                    status=str(prior_user_row.get("status") or "complete"),
+                )
+        if prior_user is not None:
+            if (prior_user.content or "") != (user_text or ""):
+                yield protocol.envelope(
+                    "error",
+                    ok=False,
+                    request_id=request_id,
+                    conversation_id=conversation_id,
+                    error=protocol.error_body(
+                        "idempotency_conflict",
+                        "même requestId avec contenu différent",
+                        retryable=False,
+                    ),
+                )
+                return
+            prior_asst = next(
+                (
+                    m
+                    for m in reversed(conv.messages)
+                    if m.role == "assistant" and m.request_id == request_id
+                ),
+                None,
+            )
+            yield protocol.envelope(
+                "state",
+                ok=True,
+                request_id=request_id,
+                conversation_id=conversation_id,
+                result={
+                    "state": "idle",
+                    "idempotentReplay": True,
+                    "model": self.ai.model,
+                    "provider": self.provider.name(),
+                },
+            )
+            yield protocol.envelope(
+                "text.done",
+                ok=True,
+                request_id=request_id,
+                conversation_id=conversation_id,
+                result={
+                    "text": (prior_asst.content if prior_asst else ""),
+                    "idempotentReplay": True,
+                    "userMessageId": prior_user.id,
+                },
+            )
+            return
+
         if not self._gen_lock.acquire(blocking=False):
             yield protocol.envelope(
                 "error",

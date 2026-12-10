@@ -727,17 +727,21 @@ const WorkoutTrackerContent = () => {
               }}
               onSave={async (feedbackData) => {
                 // ✅ Sauvegarder le feedback avec la date comme clé
+                // persistOnly : préférences / mémoire AF3 sans fermer le dialogue
                 if (feedbackData.date && saveSessionFeedback) {
                   try {
                     await saveSessionFeedback(feedbackData.date, feedbackData);
                     console.log('✅ Session feedback sauvegardé:', feedbackData);
                   } catch (error) {
                     console.error('❌ Erreur lors de la sauvegarde du feedback:', error);
+                    throw error;
                   }
                 } else {
                   console.error('❌ Erreur: date ou saveSessionFeedback manquant', { date: feedbackData.date, saveSessionFeedback });
                 }
-                setShowSessionFeedback(false);
+                if (!feedbackData?.persistOnly) {
+                  setShowSessionFeedback(false);
+                }
               }}
               sessionData={sessionData}
             />

@@ -1,0 +1,74 @@
+{
+    "note":  "auth_server.db dirty only; parallel works preserved; no reset/stash",
+    "branch":  "master",
+    "kind":  "ma3bis-r-opening-fingerprint",
+    "significantFiles":  [
+                             {
+                                 "path":  "assistant/scripts/ollama_portable.py",
+                                 "sha256":  "9acd7807634c2a565cfe2d7739981325858f410ee9491d444414a3b91f23daa0",
+                                 "bytes":  16383
+                             },
+                             {
+                                 "path":  "assistant/momentum_assistant/persistence/works_store.py",
+                                 "sha256":  "7f9c5c0bcb1c3e1e2fa706a2d0f4ecf8307fe10b8ef776485c5ec65571d94e22",
+                                 "bytes":  23102
+                             },
+                             {
+                                 "path":  "assistant/momentum_assistant/persistence/dpapi_win.py",
+                                 "sha256":  "09e53d93771afb165a2b92a32e3ad706e674df28d9c57731ce899d372cee0c0d",
+                                 "bytes":  2059
+                             },
+                             {
+                                 "path":  "assistant/momentum_assistant/pairing.py",
+                                 "sha256":  "1418f52a3332b0a207b6eb8d9191b24df2d77def7737384aeac6e4485e553ba3",
+                                 "bytes":  5798
+                             },
+                             {
+                                 "path":  "assistant/momentum_assistant/conversation/engine.py",
+                                 "sha256":  "a9bd8e6f558ca319379ce44a1905063860792fcf6b3cfa60c81089ecc16e3430",
+                                 "bytes":  17869
+                             },
+                             {
+                                 "path":  "assistant/momentum_assistant/server.py",
+                                 "sha256":  "9daccc2274c5fc089155bf0c79d1f5e58415ec4a9daf84ec5d0ad073a2714f3e",
+                                 "bytes":  36598
+                             },
+                             {
+                                 "path":  "backend/api_v1_assistant_host.py",
+                                 "sha256":  "6eca5fe5960c39ba55c4c07e08db3d152da0c856e1937b58a886985a3f27d433",
+                                 "bytes":  15835
+                             },
+                             {
+                                 "path":  "src/modules/intelligence/runtime/AssistantRuntimeContext.jsx",
+                                 "sha256":  "95cf0d429a589a2a53c859aceb516809f0a6c7cef484fc955a2e1bfd0ee54cfb",
+                                 "bytes":  7149
+                             },
+                             {
+                                 "path":  "src/modules/intelligence/runtime/worksSync.js",
+                                 "sha256":  "449fc42c81f6cbfa3c484fbf252dc9967ef7c334f7d3ae2eafcb735648d12861",
+                                 "bytes":  3172
+                             },
+                             {
+                                 "path":  "src/modules/intelligence/spaces/WorkspaceSpace.jsx",
+                                 "sha256":  "7752473572370a23c8cf209d35ec96e02ceb59c2509e92b78deee2c62721b2b4",
+                                 "bytes":  25622
+                             },
+                             {
+                                 "path":  "src/context/AppLockContext.jsx",
+                                 "sha256":  "c2dadc22d31f98dac5c8831fa5da92ecbc03cc926235cc30b3756b6ef5e35e9f",
+                                 "bytes":  15134
+                             },
+                             {
+                                 "path":  "docs/momentum-assistant/MA3-BIS-CLOSURE.md",
+                                 "sha256":  "bc011bec6e26dc95f031a77b038a518c64ccbf770a1735fbc1f631197be8a775",
+                                 "bytes":  6224
+                             },
+                             {
+                                 "path":  "docs/momentum-assistant/MA3-BIS-FINAL-EVIDENCE.json",
+                                 "sha256":  "058780ce2db40d81b6ab9e6f5f9856b331ec428ae48c3d946fba2e5fdeb3f1ac",
+                                 "bytes":  2795
+                             }
+                         ],
+    "generatedAt":  "2026-12-10T07:13:59.3832502Z",
+    "head":  "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9"
+}

@@ -942,16 +942,26 @@ export function detectRecapMilestones({
 
   let minCumul = 0;
   let hourSess = 0;
+  let sessionsWithMinutes = 0;
   const seenHours = new Set();
   sessions.forEach((s) => {
-    minCumul += Number(s.minutes) || 0;
+    const mins = Number(s.minutes) || 0;
+    minCumul += mins;
     hourSess += 1;
+    if (mins > 0) sessionsWithMinutes += 1;
     HOUR_THRESHOLDS.forEach((th) => {
       const hours = minCumul / 60;
-      const prevH = (minCumul - (Number(s.minutes) || 0)) / 60;
+      const prevH = (minCumul - mins) / 60;
       if (seenHours.has(th) || hours < th || prevH >= th) return;
       if (!eligible(s.date, window, voiceKey)) return;
       seenHours.add(th);
+      const coverageRatio = hourSess > 0 ? sessionsWithMinutes / hourSess : 0;
+      // Couverture insuffisante : le seuil peut être sous-estimé, mais « séance après séance »
+      // et « temps réellement passé » ne sont pas démontrés sur toute la population.
+      const coverageOk = coverageRatio >= 0.7 && sessionsWithMinutes >= 8;
+      const coverageBit = coverageOk
+        ? `Ce n'est pas seulement plus de répétitions : c'est du temps chronométré cumulé sur ${fmtInt(sessionsWithMinutes)} séances pourvues d'une durée (sur ${fmtInt(hourSess)} séances au total).`
+        : `Le cumul s'appuie sur ${fmtInt(sessionsWithMinutes)} séances chronométrées sur ${fmtInt(hourSess)} séances enregistrées (couverture ${fmtPct(coverageRatio * 100)}). Les séances sans durée ne comptent pas comme zéro minute : le total peut être incomplet, et on ne peut pas affirmer un temps « séance après séance » pour tout l'historique.`;
       out.push(
         row({
           kind: 'disc_ms_hours',
@@ -967,19 +977,37 @@ export function detectRecapMilestones({
             value: Math.round(hours * 10) / 10,
             cumulHours: Math.round(hours * 10) / 10,
             sessionCount: hourSess,
+            sessionsWithMinutes,
+            durationCoverageRatio: Math.round(coverageRatio * 1000) / 1000,
+            durationCoverageOk: coverageOk,
+            minutesSource: 'catalog_non_running_exercise_minutes',
             unit: 'hours',
-            operator: 'threshold_crossed',
-            metricId: 'cumul_training_hours'
+            operator: coverageOk ? 'threshold_crossed' : 'documentary_present',
+            metricId: 'cumul_training_hours',
+            limitations: coverageOk
+              ? undefined
+              : ['duration_coverage_incomplete', 'unknown_duration_not_zero'],
+            observedValues: [
+              { id: 'cumul_training_hours', value: Math.round(hours * 10) / 10, unit: 'hours' },
+              { id: 'sessions_with_minutes', value: sessionsWithMinutes, unit: 'sessions' },
+              { id: 'session_count', value: hourSess, unit: 'sessions' }
+            ]
           },
-          title: `${fmtInt(th)} heures d'entraînement cumulées`,
+          title: coverageOk
+            ? `${fmtInt(th)} heures d'entraînement cumulées`
+            : `Cumul chronométré partiel (seuil ${fmtInt(th)} h non démontré sur tout l'historique)`,
           body: `${phraseTuViensDe({
             eventYmd: s.date,
             refYmd: DateHelper.getTodayLocal(),
-            perfectCore: `de franchir ${fmtInt(th)} heures d'entraînement enregistrées.`,
-            simpleCore: `franchi ${fmtInt(th)} heures d'entraînement enregistrées.`
-          })} Ce n'est pas seulement plus de répétitions : c'est du temps réellement passé à t'entraîner, cumulé séance après séance.`,
-          evidence: `${fmt1(hours)} h · ${fmtInt(hourSess)} séances`,
-          importance: th >= 100 ? 0.95 : 0.88
+            perfectCore: coverageOk
+              ? `de franchir ${fmtInt(th)} heures d'entraînement enregistrées.`
+              : `d'atteindre un cumul documenté d'environ ${fmt1(hours)} heures chronométrées (seuil ${fmtInt(th)} h, couverture partielle — le franchissement n'est pas établi pour toutes les séances).`,
+            simpleCore: coverageOk
+              ? `franchi ${fmtInt(th)} heures d'entraînement enregistrées.`
+              : `un cumul documenté d'environ ${fmt1(hours)} heures chronométrées (seuil ${fmtInt(th)} h, couverture partielle — franchissement non démontré sur tout l'historique).`
+          })} ${coverageBit}`,
+          evidence: `${fmt1(hours)} h · ${fmtInt(sessionsWithMinutes)}/${fmtInt(hourSess)} séances chronométrées`,
+          importance: coverageOk ? (th >= 100 ? 0.95 : 0.88) : th >= 100 ? 0.72 : 0.65
         })
       );
     });

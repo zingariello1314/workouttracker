@@ -1040,6 +1040,10 @@ export const useWorkoutData = (options = {}) => {
             ? { ...newData.bodyTrackingPrefs }
             : {},
         sessionFeedbacks: newData && newData.sessionFeedbacks ? { ...newData.sessionFeedbacks } : {},
+        sessionFeedbackMemory:
+          newData?.sessionFeedbackMemory && typeof newData.sessionFeedbackMemory === 'object'
+            ? newData.sessionFeedbackMemory
+            : null,
         // ✅ NOUVEAU : dailyVariations avec validation
         dailyVariations: newData && newData.dailyVariations && typeof newData.dailyVariations === 'object' 
           ? { ...newData.dailyVariations } 
@@ -1711,19 +1715,28 @@ export const useWorkoutData = (options = {}) => {
       if (payload[key] !== undefined) stored[key] = payload[key];
     }
 
+    // Mémoire AF3 — agrégat (pas dans l’entry jour)
+    let nextMemory = current?.sessionFeedbackMemory;
+    if (payload.sessionFeedbackMemoryDraft !== undefined) {
+      nextMemory = payload.sessionFeedbackMemoryDraft;
+    }
+
     const newData = {
       ...current,
       sessionFeedbacks: {
         ...(current?.sessionFeedbacks || {}),
         [date]: stored
-      }
+      },
+      ...(nextMemory !== undefined ? { sessionFeedbackMemory: nextMemory } : {})
     };
 
     dataRef.current = newData;
     setData(newData);
 
     try {
-      await saveToDB(newData);
+      // forcePersist : même en guest/éphémère, la mémoire AF3 et les feedbacks
+      // doivent atteindre IndexedDB (sinon prefs/votes disparaissent au reload).
+      await saveToDB(newData, { forcePersist: true });
       workoutDataLog.debug('✅ Feedback de session sauvegardé immédiatement:', date);
     } catch (error) {
       console.error('❌ Erreur lors de la sauvegarde immédiate du feedback:', error);

@@ -1,0 +1,55 @@
+{
+  "kind": "ma3-fig-0-workspace-load",
+  "generatedAt": "2026-12-10T08:10:00Z",
+  "validationLayers": {
+    "codePresent": true,
+    "called": true,
+    "technicalResult": "WorkspaceSpace monté avec input + historique local",
+    "semanticResult": null,
+    "uiVisible": true,
+    "durableStorage": "n/a_for_load_gate",
+    "scenarioVerdict": "GO_AFTER_FIX_AND_RETEST"
+  },
+  "rootCause": {
+    "primary": "Suspense lazy (SpaceFallback) — le texte « Chargement de l’espace… » est le fallback React, pas un état métier Workspace.",
+    "notProvenAs": [
+      "blocage permanent de WorkspaceSpace.jsx (import dynamique résolu en ~1ms sur retente)",
+      "panne Playwright seule",
+      "indisponibilité Vite du chunk (HTTP 200 sur /src/.../WorkspaceSpace.jsx)"
+    ],
+    "contributingFactors": [
+      "Éditions HMR mid-session de AssistantRuntimeContext pendant MA3 bis-R",
+      "Observation faite trop tôt / sans attendre la résolution Suspense",
+      "Absence d’ErrorBoundary et de timeout → chargement indéfini sans erreur visible"
+    ],
+    "systemEmptySubdivision": "Général affiche des métriques « — » (null honnête) ; Cycle de vie a du contenu réel. Zone vide perçue ≠ panne de montage."
+  },
+  "timelineMs": [
+    { "step": "setActiveTab_intelligence", "ms": 0 },
+    { "step": "click_workspace", "ms": "~800" },
+    { "step": "dynamic_import_WorkspaceSpace", "ms": 1, "ok": true },
+    { "step": "usable_ui", "ms": "~1200", "miSpace": "workspace", "loading": false, "hasInput": true }
+  ],
+  "correction": {
+    "class": "F1",
+    "files": ["src/modules/intelligence/IntelligenceShell.jsx"],
+    "changes": [
+      "ErrorBoundary existant autour des espaces (key=space)",
+      "SpaceFallback avec timeout 12s → MiUnavailable (erreur réelle, pas prêt fictif)",
+      "data-mi-space-loading pour instrumentation"
+    ]
+  },
+  "chromiumEvidence": {
+    "usableWorkspaceScreenshot": "screenshots/FIG-0-workspace-usable.png",
+    "statesDistinct": [
+      "loading",
+      "load_timeout_error",
+      "pairing_required",
+      "assistant_stopped",
+      "empty_works",
+      "usable"
+    ]
+  },
+  "verdict": "GO",
+  "notes": "GO sur cause+correction+retest Chromium montrant Workspace utilisable (pas une capture de chargement)."
+}

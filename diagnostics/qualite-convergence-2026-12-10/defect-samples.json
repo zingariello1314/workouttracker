@@ -1,0 +1,227 @@
+[
+  {
+    "period": "today",
+    "kind": "disc_structural_memory",
+    "title": "Hyperextension: 4 séances sur ces 30 jours",
+    "lane": null,
+    "body": "Hyperextension pèsent désormais 192 reps sur 4 séances des 30 derniers jours, soit 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. Ce n'est p",
+    "minutes": null,
+    "ids": "1979012181"
+  },
+  {
+    "period": "today",
+    "kind": "disc_session_family_structure",
+    "title": "Ton programme s'organise en 3 familles de séances apparentées",
+    "lane": null,
+    "body": "Le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait apparaître 3 familles: famille 1 (dominante dos, biceps, pectoraux",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "today",
+    "kind": "disc_sleep_intensity",
+    "title": "Le sommeil se lit aussi sur la densité de séance, pas seulement le volume",
+    "lane": null,
+    "body": "Après les nuits d'au moins 7 h 30, tu réalises en moyenne 343 reps par heure, contre 317 après une nuit sous 7 h (écart 26, 8,1 %). Moyennes sur 35 et 10 séances chronométrées: ass",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_volume_shape",
+    "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+    "lane": null,
+    "body": "4 séances, 838 répétitions et 6 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions), soit environ 210 répétitions par séance. T",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_sleep_night",
+    "title": "Une nuit plus longue que ton niveau récent",
+    "lane": null,
+    "body": "La nuit du 8 décembre 2026, tu as dormi 9 h 01, contre 7 h 48 de moyenne sur tes 7 dernières nuits. L'écart est de 73 minutes. L'architecture: 2 min de sommeil profond, 1 h 09 de R",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_session_family_structure",
+    "title": "Ton programme s'organise en 3 familles de séances apparentées",
+    "lane": null,
+    "body": "Le contenu réel des exercices — métadonnées musculaires de la banque, pas les intitulés libres des séances — fait apparaître 3 familles: famille 1 (dominante dos, biceps, pectoraux",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_muscle_exposure_shift",
+    "title": "Triceps: moins de jours d’exposition qu’en période précédente",
+    "lane": null,
+    "body": "Sur deux fenêtres comparables de 4+ jours d’activité (27 novembre 2026→3 décembre 2026 puis 4 décembre 2026→10 décembre 2026), les jours d’exposition primaire aux triceps passent d",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_structural_memory",
+    "title": "Hyperextension: 4 séances sur ces 30 jours",
+    "lane": null,
+    "body": "Hyperextension compte 48 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'a",
+    "minutes": null,
+    "ids": "1979012181"
+  },
+  {
+    "period": "7d",
+    "kind": "disc_collective_return",
+    "title": "La reprise collective se poursuit cette semaine",
+    "lane": null,
+    "body": "La reprise commencée le 2026-10-30 après environ 2 semaines d’interruption individuelle (médiane) avait déjà été confirmée (2026-11-06, 2026-11-13…) ; elle se poursuit le 2026-12-0",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_structural_memory",
+    "title": "Pompes pseudo-planche: suivi hors de ces 7 jours",
+    "lane": null,
+    "body": "Pompes pseudo-planche compte 0 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,9 % de ton tronc, contre 36 reps (4,4 % de ton tronc) sur les 30 jours d",
+    "minutes": null,
+    "ids": "302"
+  },
+  {
+    "period": "7d",
+    "kind": "disc_exercise_base",
+    "title": "Le socle hebdomadaire n’est pas le même que ce qui structure une séance",
+    "lane": null,
+    "body": "Les mouvements les plus répétés ces 7 jours (pompes endurance (complémentaire) 100, hyperextension 48, tractions australiennes — prise pronation 48) forment le socle de la semaine.",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_program_family_volume_decomposition",
+    "title": "La baisse de volume se lit dans la composition des familles de séances",
+    "lane": null,
+    "body": "Le volume classique diminue (2166 → 738). Les journées de renforcement classique passent de 6 à 4. Pectoraux, triceps (et 2 autres variantes): 850 répétitions de moins; street Work",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_quarter_profile",
+    "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+    "lane": null,
+    "body": "Sur le trimestre, tu as réalisé 15 575 répétitions, dont environ 2 123 biceps, environ 2 818 pectoraux, environ 2 155 dos, environ 2 379 triceps. Ces 7 jours, la répartition observ",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_vs_habit",
+    "title": "Hyperextension: ces 7 jours sont en retrait de ton niveau habituel",
+    "lane": null,
+    "body": "Tes séances de hyperextension se situent habituellement à 48 répétitions. Les 24 répétitions du 7 décembre 2026 placent cette séance environ 50,0 % en dessous de ton niveau habitue",
+    "minutes": null,
+    "ids": "703294235"
+  },
+  {
+    "period": "7d",
+    "kind": "session_work_comparison",
+    "title": "Deux séances de la fenêtre n’ont pas la même nature de travail",
+    "lane": null,
+    "body": "Les deux séances n’ont pas la même nature de travail enregistrée. Celle du 6 décembre 2026 compte 232 répétitions, la séance du 4 décembre 2026 en compte 215. La séance du 4 décemb",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_muscle_reorient",
+    "title": "La part attribuée aux avant-bras de ces 7 jours ressort face aux 30 derniers jours",
+    "lane": null,
+    "body": "Les avant-bras représentent ces 7 jours 45 répétitions attribuées, soit 28,3 % des 159 répétitions attribuées à ce groupe sur les 30 derniers jours. Cette part reste intérieure au ",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_muscle_now",
+    "title": "Les biceps portent 31,4 % du volume de ces 7 jours",
+    "lane": null,
+    "body": "263 reps attribuées aux biceps sur 838 reps de la fenêtre, contre 190 pour les pectoraux, 143 pour le dos, 65 pour les triceps, auxquels s'ajoutent 20 reps de gainage/tronc. Ce n'e",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_push_pull",
+    "title": "La poussée domine nettement le tirage de ces 7 jours",
+    "lane": null,
+    "body": "Ces 7 jours totalisent environ 143 reps attribuées dos contre 255 reps pectoraux + triceps (et 313 en comptant aussi les épaules de poussée). La composition attribuée du haut du co",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_repertoire_stability",
+    "title": "Le répertoire tient le même niveau",
+    "lane": null,
+    "body": "11 mouvements conservent leur niveau. Cette stabilité du répertoire rassemble des maintiens qui, pris un par un, répètent la même conclusion. Références conservées : Tractions supi",
+    "minutes": null,
+    "ids": "1993865426"
+  },
+  {
+    "period": "7d",
+    "kind": "disc_sleep_assoc",
+    "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+    "lane": null,
+    "body": "Sur 12 séances dépassant 300 reps, 11 ont été précédées d'au moins 7 h 30 de sommeil (91,7 %). Parmi les 13 séances sous 250 reps, 8 ont aussi suivi une nuit ≥ 7 h 30 (61,5 %), tan",
+    "minutes": null,
+    "ids": null
+  },
+  {
+    "period": "7d",
+    "kind": "disc_format_consolidation",
+    "title": "Hyperextension: le niveau historique se maintient",
+    "lane": null,
+    "body": "Sur ces 7 jours, hyperextension maintient son niveau historique autour de 48 répétitions. Le niveau s'appuie sur 8 séances de l'historique. La fenêtre en contient 1 séance. Une séa",
+    "minutes": null,
+    "ids": "1979012181"
+  },
+  {
+    "period": "30d",
+    "kind": "disc_ms_return",
+    "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+    "lane": null,
+    "body": "Il y a une semaine, tu as enregistré une séance de mollets debout après 45 jours sans réalisation comparable. L'écart dépasse 5 fois ton intervalle habituel entre deux enregistreme",
+    "minutes": null,
+    "ids": "448199957"
+  },
+  {
+    "period": "30d",
+    "kind": "disc_ms_return",
+    "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+    "lane": null,
+    "body": "Il y a une semaine, tu as enregistré une séance de tractions australiennes — prise large pronation après 28 jours sans réalisation comparable. L'écart dépasse 4 fois ton intervalle",
+    "minutes": null,
+    "ids": "102"
+  },
+  {
+    "period": "30d",
+    "kind": "disc_structural_memory",
+    "title": "Hyperextension: 4 séances sur ces 30 jours",
+    "lane": null,
+    "body": "Hyperextension pèsent désormais 192 reps sur 4 séances des 30 derniers jours, soit 44,0 % de tes jambes, contre 144 reps (18,2 % de tes jambes) sur les 30 jours d'avant. Ce n'est p",
+    "minutes": null,
+    "ids": "1979012181"
+  },
+  {
+    "period": "30d",
+    "kind": "disc_program_family_volume_decomposition",
+    "title": "La baisse de volume se lit dans la composition des familles de séances",
+    "lane": null,
+    "body": "Le volume classique diminue (5920 → 5428). Les journées de renforcement classique passent de 18 à 19. Street Workout et Endurance fondamentale, street Workout et Cardio est moins f",
+    "minutes": null,
+    "ids": null
+  }
+]

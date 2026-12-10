@@ -1,0 +1,18 @@
+{
+  "kind": "ma3-fig-5-sport-cohabitation",
+  "generatedAt": "2026-12-10T08:20:00Z",
+  "executed": false,
+  "required": true,
+  "verdict": "NO-GO",
+  "reason": "Parcours Chromium Workspace→génération→Sport fixture→retour non exécuté dans cette session FIG (priorité P0/P1 partielle).",
+  "constraintsHonored": {
+    "noRealSportDataMutation": true,
+    "noSportEngineModification": true
+  },
+  "planned": {
+    "path": "Workspace → gen Ollama active → Sport fixture isolée → retour Workspace",
+    "compareWithWithoutGen": true,
+    "metrics": ["navMs", "interactionMs", "longTasks", "streamContinuity", "durableMessages"]
+  },
+  "note": "Une étape obligatoire non exécutée empêche le GO complet de FIG-5."
+}

@@ -1,6 +1,7 @@
 {
-  "generatedAt": "2026-12-09T22:35:12.505Z",
+  "generatedAt": "2026-12-10T08:09:33.082Z",
   "lot": "AF2",
+  "revision": "AF2-validation-2026-12-10",
   "thresholds": {
     "EXECUTION_LOW": 4,
     "EXECUTION_HIGH": 8,
@@ -21,6 +22,7 @@
   "decisionReasons": {
     "SELECTED": "selected",
     "RETAINED_FOR_STABILITY": "retained_for_stability",
+    "SELECTED_UI_OWNED": "selected_ui_owned",
     "INELIGIBLE": "ineligible",
     "DISABLED": "disabled",
     "ALREADY_ANSWERED": "already_answered",
@@ -41,7 +43,8 @@
         "pride_level",
         "personal_rating"
       ],
-      "note": "Proximité satisfaction / fierté / note perso — pas d’équivalence universelle"
+      "mode": "soft",
+      "note": "Proximité éditoriale satisfaction / fierté / note perso — pas d’équivalence"
     },
     {
       "id": "regret_improve",
@@ -49,16 +52,26 @@
         "main_regret",
         "improve_next"
       ],
-      "note": "Regret vs intention d’amélioration"
+      "mode": "soft",
+      "note": "Regret vs intention d’amélioration — complémentaires possibles"
     },
     {
-      "id": "limiter_cluster",
+      "id": "session_limiter_equivalence",
       "members": [
         "primary_limiter",
+        "technique_limiter"
+      ],
+      "mode": "hard",
+      "note": "Limiter séance / technique — proximité forte de formulation"
+    },
+    {
+      "id": "effort_vs_technique_editorial",
+      "members": [
         "technique_limiter",
         "effort_demand_reason"
       ],
-      "note": "Facteurs limitants / causes d’effort"
+      "mode": "soft",
+      "note": "Cause d’effort ≠ cause d’exécution — proximité éditoriale seulement"
     },
     {
       "id": "fatigue_timing",
@@ -66,7 +79,8 @@
         "premature_fatigue",
         "difficulty_moment"
       ],
-      "note": "Fatigue prématurée vs moment de difficulté"
+      "mode": "hard",
+      "note": "Timing de difficulté — équivalence pratique"
     },
     {
       "id": "technique_detail",
@@ -75,7 +89,8 @@
         "technique_maintained",
         "technical_aspects"
       ],
-      "note": "Nuances techniques"
+      "mode": "hard",
+      "note": "Nuances techniques mutuellement saturantes"
     }
   ],
   "scenarios": [
@@ -98,6 +113,8 @@
       },
       "result": {
         "selected": [],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -107,7 +124,8 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 0
+          "used": 0,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -144,16 +162,31 @@
               "Ne pas affirmer que l’effort a causé la mauvaise exécution."
             ],
             "family": "B_technique"
+          },
+          {
+            "id": "technique_sacrificed",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "technique_degradation",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [],
+            "family": "B_technique"
           }
+        ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_limiter",
+          "technique_sacrificed"
         ],
         "rejected": [
           {
-            "id": "technique_sacrificed",
-            "decision": "redundant",
-            "relevance": 52,
-            "exclusions": [
-              "family:B_technique"
-            ]
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40,
+            "exclusions": []
           }
         ],
         "ineligible": [],
@@ -176,12 +209,23 @@
               "execution_quality=3"
             ],
             "limits": []
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
           }
         ],
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 2,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -212,6 +256,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 54,
           "cost": "medium",
           "family": "B_technique",
@@ -240,15 +286,47 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "B_technique",
           "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
           "justificationFr": "Proposées d’après : execution_quality=3.",
-          "decision": "redundant",
-          "exclusions": [
-            "family:B_technique"
-          ]
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "budget_exceeded",
+          "exclusions": []
         }
       ]
     },
@@ -266,15 +344,42 @@
         "hasAssessments": false
       },
       "result": {
-        "selected": [],
-        "rejected": [],
-        "ineligible": [],
-        "covered": [
+        "selected": [
           {
             "id": "technique_sacrificed",
-            "decision": "already_covered"
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "technique_degradation",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [],
+            "family": "B_technique"
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "selected",
+            "relevance": 40,
+            "trigger": "concentration_maintained",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ],
+            "family": "D_mental"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_sacrificed",
+          "concentration_maintained"
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
         "needs": [
           {
             "id": "technique_degradation",
@@ -283,6 +388,16 @@
               "execution_quality=3"
             ],
             "limits": []
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
           }
         ],
         "coverageTags": [
@@ -291,7 +406,8 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 0
+          "used": 2,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -319,13 +435,47 @@
             "details": [],
             "softReduce": false
           },
-          "coverageStatus": "complete",
-          "relevance": 0,
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 52,
           "cost": "low",
           "family": "B_technique",
           "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
-          "justificationFr": null,
-          "decision": "already_covered",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "selected",
           "exclusions": []
         }
       ]
@@ -359,24 +509,46 @@
               "Ne pas affirmer que l’effort a causé la mauvaise exécution."
             ],
             "family": "B_technique"
-          }
-        ],
-        "rejected": [
+          },
           {
             "id": "effort_demand_reason",
-            "decision": "redundant",
+            "decision": "selected",
             "relevance": 72,
-            "exclusions": [
-              "limiter_cluster"
-            ]
+            "trigger": "effort_demand_reason",
+            "justificationFr": "Tu as évalué l’effort comme élevé.",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ],
+            "family": "C_performance"
           },
           {
             "id": "technique_sacrificed",
-            "decision": "redundant",
+            "decision": "selected",
             "relevance": 52,
-            "exclusions": [
-              "family:B_technique"
-            ]
+            "trigger": "technique_degradation",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [],
+            "family": "B_technique"
+          }
+        ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_limiter",
+          "effort_demand_reason",
+          "technique_sacrificed"
+        ],
+        "rejected": [
+          {
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40,
+            "exclusions": []
           }
         ],
         "ineligible": [],
@@ -410,12 +582,23 @@
             "limits": [
               "Effort élevé ≠ problème."
             ]
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
           }
         ],
         "coverageTags": [],
         "budget": {
           "cap": 3,
-          "used": 1
+          "used": 3,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -447,6 +630,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 74,
           "cost": "medium",
           "family": "B_technique",
@@ -475,15 +660,15 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "B_technique",
           "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
           "justificationFr": "Proposées d’après : execution_quality=3.",
-          "decision": "redundant",
-          "exclusions": [
-            "family:B_technique"
-          ]
+          "decision": "selected",
+          "exclusions": []
         },
         {
           "id": "effort_demand_reason",
@@ -507,15 +692,47 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "low",
           "family": "C_performance",
           "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
           "justificationFr": "Tu as évalué l’effort comme élevé.",
-          "decision": "redundant",
-          "exclusions": [
-            "limiter_cluster"
-          ]
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "budget_exceeded",
+          "exclusions": []
         }
       ]
     },
@@ -564,6 +781,11 @@
             "family": "B_technique"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "effort_demand_reason",
+          "technique_maintained"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -593,7 +815,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 2
+          "used": 2,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -625,6 +848,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 40,
           "cost": "low",
           "family": "B_technique",
@@ -655,6 +880,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "low",
           "family": "C_performance",
@@ -676,45 +903,23 @@
         "hasAssessments": true
       },
       "result": {
-        "selected": [
-          {
-            "id": "execution_hard_exercises",
-            "decision": "selected",
-            "relevance": 46,
-            "trigger": "technically_hard_exercises",
-            "justificationFr": "Proposées d’après : exécution faible localisée sur un exercice.",
-            "evidence": [
-              "exécution faible localisée sur un exercice"
-            ],
-            "limits": [
-              "Ne pas généraliser à toute la séance."
-            ],
-            "family": "B_technique"
-          }
-        ],
+        "selected": [],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [],
         "rejected": [],
         "ineligible": [],
         "covered": [],
-        "needs": [
-          {
-            "id": "technically_hard_exercises",
-            "strength": "moderate",
-            "evidence": [
-              "exécution faible localisée sur un exercice"
-            ],
-            "limits": [
-              "Ne pas généraliser à toute la séance."
-            ]
-          }
-        ],
+        "needs": [],
         "coverageTags": [
           "execution_localized",
           "exercise_execution_high",
-          "exercise_execution_low"
+          "exercise_execution_low",
+          "exercise_ids_known_localized"
         ],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 0,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -726,38 +931,7 @@
           ]
         }
       },
-      "fullTrace": [
-        {
-          "id": "execution_hard_exercises",
-          "needId": "technically_hard_exercises",
-          "semanticNeeds": [
-            "technically_hard_exercises"
-          ],
-          "trigger": "technically_hard_exercises",
-          "triggerStrength": "moderate",
-          "evidence": [
-            "exécution faible localisée sur un exercice"
-          ],
-          "limits": [
-            "Ne pas généraliser à toute la séance."
-          ],
-          "eligibility": {
-            "questionId": "execution_hard_exercises",
-            "eligible": true,
-            "reason": null,
-            "details": [],
-            "softReduce": false
-          },
-          "coverageStatus": "absent",
-          "relevance": 46,
-          "cost": "medium",
-          "family": "B_technique",
-          "promptFr": "Quels exercices t’ont présenté une difficulté technique ?",
-          "justificationFr": "Proposées d’après : exécution faible localisée sur un exercice.",
-          "decision": "selected",
-          "exclusions": []
-        }
-      ]
+      "fullTrace": []
     },
     {
       "id": "C1_low_energy_high_personal",
@@ -802,6 +976,11 @@
             "family": "G_bilan"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "low_energy_reason",
+          "main_satisfaction"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -829,7 +1008,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 2
+          "used": 2,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -858,6 +1038,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "A_initial_state",
@@ -889,6 +1071,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 40,
           "cost": "low",
           "family": "G_bilan",
@@ -928,6 +1112,10 @@
             "family": "G_bilan"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "main_satisfaction"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -945,7 +1133,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 1,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -975,6 +1164,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 40,
           "cost": "low",
           "family": "G_bilan",
@@ -1016,6 +1207,10 @@
             "family": "G_bilan"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "main_regret"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -1035,7 +1230,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 1,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1067,6 +1263,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 40,
           "cost": "low",
           "family": "G_bilan",
@@ -1107,31 +1305,41 @@
             "family": "B_technique"
           },
           {
-            "id": "concentration_maintained",
+            "id": "technique_sacrificed",
             "decision": "selected",
             "relevance": 52,
-            "trigger": "concentration_maintained",
+            "trigger": "technique_degradation",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [],
+            "family": "B_technique"
+          },
+          {
+            "id": "focus_disruptors",
+            "decision": "selected",
+            "relevance": 46,
+            "trigger": "concentration_focus_disruptors",
             "justificationFr": "Proposées d’après : concentration_quality=3, execution_quality=3.",
             "evidence": [
               "concentration_quality=3",
               "execution_quality=3"
             ],
             "limits": [
+              "Ne pas conclure que la concentration explique l’exécution.",
               "Relation possible, non causale."
             ],
             "family": "D_mental"
           }
         ],
-        "rejected": [
-          {
-            "id": "technique_sacrificed",
-            "decision": "redundant",
-            "relevance": 52,
-            "exclusions": [
-              "family:B_technique"
-            ]
-          }
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_limiter",
+          "technique_sacrificed",
+          "focus_disruptors"
         ],
+        "rejected": [],
         "ineligible": [],
         "covered": [],
         "needs": [
@@ -1154,13 +1362,14 @@
             "limits": []
           },
           {
-            "id": "concentration_maintained",
+            "id": "concentration_focus_disruptors",
             "strength": "moderate",
             "evidence": [
               "concentration_quality=3",
               "execution_quality=3"
             ],
             "limits": [
+              "Ne pas conclure que la concentration explique l’exécution.",
               "Relation possible, non causale."
             ]
           }
@@ -1170,7 +1379,8 @@
         ],
         "budget": {
           "cap": 3,
-          "used": 2
+          "used": 3,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1201,6 +1411,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 54,
           "cost": "medium",
           "family": "B_technique",
@@ -1229,43 +1441,46 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "B_technique",
           "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
           "justificationFr": "Proposées d’après : execution_quality=3.",
-          "decision": "redundant",
-          "exclusions": [
-            "family:B_technique"
-          ]
+          "decision": "selected",
+          "exclusions": []
         },
         {
-          "id": "concentration_maintained",
-          "needId": "concentration_maintained",
+          "id": "focus_disruptors",
+          "needId": "concentration_focus_disruptors",
           "semanticNeeds": [
-            "concentration_maintained"
+            "focus_disruptors"
           ],
-          "trigger": "concentration_maintained",
+          "trigger": "concentration_focus_disruptors",
           "triggerStrength": "moderate",
           "evidence": [
             "concentration_quality=3",
             "execution_quality=3"
           ],
           "limits": [
+            "Ne pas conclure que la concentration explique l’exécution.",
             "Relation possible, non causale."
           ],
           "eligibility": {
-            "questionId": "concentration_maintained",
+            "questionId": "focus_disruptors",
             "eligible": true,
             "reason": null,
             "details": [],
             "softReduce": false
           },
           "coverageStatus": "absent",
-          "relevance": 52,
-          "cost": "low",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 46,
+          "cost": "medium",
           "family": "D_mental",
-          "promptFr": "As-tu maintenu ta concentration ?",
+          "promptFr": "Quels facteurs ont perturbé ta concentration ?",
           "justificationFr": "Proposées d’après : concentration_quality=3, execution_quality=3.",
           "decision": "selected",
           "exclusions": []
@@ -1286,6 +1501,8 @@
       },
       "result": {
         "selected": [],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -1295,7 +1512,8 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 0
+          "used": 0,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1318,32 +1536,24 @@
         "hasAssessments": false
       },
       "result": {
-        "selected": [
+        "selected": [],
+        "uiOwnedSelected": [
           {
             "id": "pain_intensity",
-            "decision": "selected",
-            "relevance": 72,
-            "trigger": "pain_intensity",
-            "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
-            "evidence": [
-              "pain_presence=yes"
-            ],
-            "limits": [
-              "Pas de diagnostic médical."
-            ],
-            "family": "F_pain"
-          }
-        ],
-        "rejected": [
+            "decision": "selected_ui_owned",
+            "budgetExempt": true
+          },
           {
             "id": "pain_effect",
-            "decision": "redundant",
-            "relevance": 52,
-            "exclusions": [
-              "family:F_pain"
-            ]
+            "decision": "selected_ui_owned",
+            "budgetExempt": true
           }
         ],
+        "selectedBeforePublish": [
+          "pain_intensity",
+          "pain_effect"
+        ],
+        "rejected": [],
         "ineligible": [],
         "covered": [],
         "needs": [
@@ -1371,7 +1581,11 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 0,
+          "uiOwnedExempt": [
+            "pain_intensity",
+            "pain_effect"
+          ]
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1402,13 +1616,16 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "low",
           "family": "F_pain",
           "promptFr": "Quelle était l’intensité de cette gêne ?",
           "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
-          "decision": "selected",
-          "exclusions": []
+          "decision": "selected_ui_owned",
+          "exclusions": [],
+          "budgetExempt": true
         },
         {
           "id": "pain_effect",
@@ -1430,15 +1647,16 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "F_pain",
           "promptFr": "Quel effet a eu cette gêne sur ton exécution ?",
           "justificationFr": "Proposées d’après : pain_presence=yes.",
-          "decision": "redundant",
-          "exclusions": [
-            "family:F_pain"
-          ]
+          "decision": "selected_ui_owned",
+          "exclusions": [],
+          "budgetExempt": true
         }
       ]
     },
@@ -1458,6 +1676,8 @@
       },
       "result": {
         "selected": [],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -1467,7 +1687,8 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 0
+          "used": 0,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {
           "pain_intensity": {
@@ -1523,6 +1744,10 @@
             "family": "E_session_shape"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "adaptation_reason"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -1543,7 +1768,8 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 1,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1574,6 +1800,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "E_session_shape",
@@ -1612,6 +1840,10 @@
             "family": "E_session_shape"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "session_partial_status"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -1631,7 +1863,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 1,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1663,6 +1896,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "medium",
           "family": "E_session_shape",
@@ -1706,6 +1941,10 @@
             "family": "B_technique"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_limiter"
+        ],
         "rejected": [
           {
             "id": "effort_demand_reason",
@@ -1729,6 +1968,12 @@
             "id": "technique_sacrificed",
             "decision": "budget_exceeded",
             "relevance": 52,
+            "exclusions": []
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40,
             "exclusions": []
           }
         ],
@@ -1773,6 +2018,16 @@
             "limits": []
           },
           {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
+          },
+          {
             "id": "partial_session_status",
             "strength": "strong",
             "evidence": [
@@ -1787,7 +2042,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 1,
-          "used": 1
+          "used": 1,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -1819,6 +2075,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 74,
           "cost": "medium",
           "family": "B_technique",
@@ -1847,6 +2105,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "B_technique",
@@ -1877,6 +2137,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "low",
           "family": "C_performance",
@@ -1905,11 +2167,45 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "A_initial_state",
           "promptFr": "Avais-tu identifié une raison particulière à ce manque d’énergie ?",
           "justificationFr": "Ton énergie initiale était basse.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
           "decision": "budget_exceeded",
           "exclusions": []
         },
@@ -1936,6 +2232,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "medium",
           "family": "E_session_shape",
@@ -1965,6 +2263,8 @@
       },
       "result": {
         "selected": [],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -1974,7 +2274,8 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 0
+          "used": 0,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -2018,31 +2319,42 @@
             "family": "B_technique"
           },
           {
-            "id": "low_energy_reason",
+            "id": "effort_demand_reason",
             "decision": "selected",
-            "relevance": 52,
-            "trigger": "low_energy_reason",
-            "justificationFr": "Ton énergie initiale était basse.",
+            "relevance": 72,
+            "trigger": "effort_demand_reason",
+            "justificationFr": "Tu as évalué l’effort comme élevé.",
             "evidence": [
-              "energy_before=3"
+              "effort=8"
             ],
-            "limits": [],
-            "family": "A_initial_state"
+            "limits": [
+              "Effort élevé ≠ problème."
+            ],
+            "family": "C_performance"
           }
+        ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_limiter",
+          "effort_demand_reason"
         ],
         "rejected": [
           {
-            "id": "effort_demand_reason",
-            "decision": "redundant",
-            "relevance": 72,
-            "exclusions": [
-              "limiter_cluster"
-            ]
+            "id": "low_energy_reason",
+            "decision": "budget_exceeded",
+            "relevance": 52,
+            "exclusions": []
           },
           {
             "id": "technique_sacrificed",
             "decision": "budget_exceeded",
             "relevance": 52,
+            "exclusions": []
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40,
             "exclusions": []
           }
         ],
@@ -2085,12 +2397,23 @@
               "energy_before=3"
             ],
             "limits": []
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=4"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
           }
         ],
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 2
+          "used": 2,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -2122,6 +2445,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 74,
           "cost": "medium",
           "family": "B_technique",
@@ -2150,6 +2475,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "B_technique",
@@ -2180,15 +2507,15 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "low",
           "family": "C_performance",
           "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
           "justificationFr": "Tu as évalué l’effort comme élevé.",
-          "decision": "redundant",
-          "exclusions": [
-            "limiter_cluster"
-          ]
+          "decision": "selected",
+          "exclusions": []
         },
         {
           "id": "low_energy_reason",
@@ -2210,12 +2537,46 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "A_initial_state",
           "promptFr": "Avais-tu identifié une raison particulière à ce manque d’énergie ?",
           "justificationFr": "Ton énergie initiale était basse.",
-          "decision": "selected",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=4"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=4.",
+          "decision": "budget_exceeded",
           "exclusions": []
         }
       ]
@@ -2236,20 +2597,6 @@
       "result": {
         "selected": [
           {
-            "id": "pain_intensity",
-            "decision": "selected",
-            "relevance": 72,
-            "trigger": "pain_intensity",
-            "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
-            "evidence": [
-              "pain_presence=yes"
-            ],
-            "limits": [
-              "Pas de diagnostic médical."
-            ],
-            "family": "F_pain"
-          },
-          {
             "id": "adaptation_reason",
             "decision": "selected",
             "relevance": 52,
@@ -2264,14 +2611,24 @@
             "family": "E_session_shape"
           }
         ],
-        "rejected": [
+        "uiOwnedSelected": [
+          {
+            "id": "pain_intensity",
+            "decision": "selected_ui_owned",
+            "budgetExempt": true
+          },
           {
             "id": "pain_effect",
-            "decision": "budget_exceeded",
-            "relevance": 52,
-            "exclusions": []
+            "decision": "selected_ui_owned",
+            "budgetExempt": true
           }
         ],
+        "selectedBeforePublish": [
+          "pain_intensity",
+          "adaptation_reason",
+          "pain_effect"
+        ],
+        "rejected": [],
         "ineligible": [],
         "covered": [],
         "needs": [
@@ -2310,7 +2667,11 @@
         ],
         "budget": {
           "cap": 2,
-          "used": 2
+          "used": 1,
+          "uiOwnedExempt": [
+            "pain_intensity",
+            "pain_effect"
+          ]
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -2341,13 +2702,16 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 72,
           "cost": "low",
           "family": "F_pain",
           "promptFr": "Quelle était l’intensité de cette gêne ?",
           "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
-          "decision": "selected",
-          "exclusions": []
+          "decision": "selected_ui_owned",
+          "exclusions": [],
+          "budgetExempt": true
         },
         {
           "id": "pain_effect",
@@ -2369,13 +2733,16 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "F_pain",
           "promptFr": "Quel effet a eu cette gêne sur ton exécution ?",
           "justificationFr": "Proposées d’après : pain_presence=yes.",
-          "decision": "budget_exceeded",
-          "exclusions": []
+          "decision": "selected_ui_owned",
+          "exclusions": [],
+          "budgetExempt": true
         },
         {
           "id": "adaptation_reason",
@@ -2399,6 +2766,8 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "E_session_shape",
@@ -2438,6 +2807,10 @@
             "family": "E_session_shape"
           }
         ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "intent_blocker"
+        ],
         "rejected": [],
         "ineligible": [],
         "covered": [],
@@ -2455,7 +2828,8 @@
         "coverageTags": [],
         "budget": {
           "cap": 2,
-          "used": 1
+          "used": 1,
+          "uiOwnedExempt": []
         },
         "inapplicablePatch": {},
         "exerciseHints": {
@@ -2485,11 +2859,575 @@
             "softReduce": false
           },
           "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
           "relevance": 52,
           "cost": "low",
           "family": "E_session_shape",
           "promptFr": "Qu’est-ce qui t’a empêché d’atteindre pleinement cet objectif ?",
           "justificationFr": "Proposées d’après : intent=force, attained=no.",
+          "decision": "selected",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "id": "V_pain_budget_no_steal",
+      "group": "VALIDATION",
+      "labelFr": "Douleur + effort + exécution — douleur hors budget",
+      "inputSummary": {
+        "answerKeys": [
+          "pain_presence",
+          "effort",
+          "execution_quality"
+        ],
+        "budget": 2,
+        "hasSport": false,
+        "hasAssessments": false
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 74,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=3",
+              "effort=9"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          },
+          {
+            "id": "effort_demand_reason",
+            "decision": "selected",
+            "relevance": 72,
+            "trigger": "effort_demand_reason",
+            "justificationFr": "Tu as évalué l’effort comme élevé.",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ],
+            "family": "C_performance"
+          }
+        ],
+        "uiOwnedSelected": [
+          {
+            "id": "pain_intensity",
+            "decision": "selected_ui_owned",
+            "budgetExempt": true
+          },
+          {
+            "id": "pain_effect",
+            "decision": "selected_ui_owned",
+            "budgetExempt": true
+          }
+        ],
+        "selectedBeforePublish": [
+          "technique_limiter",
+          "effort_demand_reason",
+          "pain_intensity",
+          "pain_effect"
+        ],
+        "rejected": [
+          {
+            "id": "technique_sacrificed",
+            "decision": "budget_exceeded",
+            "relevance": 52,
+            "exclusions": []
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40,
+            "exclusions": []
+          }
+        ],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "strong",
+            "evidence": [
+              "execution_quality=3",
+              "effort=9"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          },
+          {
+            "id": "effort_demand_reason",
+            "strength": "strong",
+            "evidence": [
+              "effort=9"
+            ],
+            "limits": [
+              "Effort élevé ≠ problème."
+            ]
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
+          },
+          {
+            "id": "pain_intensity",
+            "strength": "strong",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": [
+              "Pas de diagnostic médical."
+            ]
+          },
+          {
+            "id": "pain_effect_on_session",
+            "strength": "moderate",
+            "evidence": [
+              "pain_presence=yes"
+            ],
+            "limits": []
+          }
+        ],
+        "coverageTags": [
+          "pain_declared"
+        ],
+        "budget": {
+          "cap": 2,
+          "used": 2,
+          "uiOwnedExempt": [
+            "pain_intensity",
+            "pain_effect"
+          ]
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [],
+          "highExerciseIds": []
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "strong",
+          "evidence": [
+            "execution_quality=3",
+            "effort=9"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 74,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "effort_demand_reason",
+          "needId": "effort_demand_reason",
+          "semanticNeeds": [
+            "effort_demand_reason"
+          ],
+          "trigger": "effort_demand_reason",
+          "triggerStrength": "strong",
+          "evidence": [
+            "effort=9"
+          ],
+          "limits": [
+            "Effort élevé ≠ problème."
+          ],
+          "eligibility": {
+            "questionId": "effort_demand_reason",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 72,
+          "cost": "low",
+          "family": "C_performance",
+          "promptFr": "Qu’est-ce qui a principalement rendu cette séance exigeante ?",
+          "justificationFr": "Tu as évalué l’effort comme élevé.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "budget_exceeded",
+          "exclusions": []
+        },
+        {
+          "id": "pain_intensity",
+          "needId": "pain_intensity",
+          "semanticNeeds": [
+            "pain_intensity"
+          ],
+          "trigger": "pain_intensity",
+          "triggerStrength": "strong",
+          "evidence": [
+            "pain_presence=yes"
+          ],
+          "limits": [
+            "Pas de diagnostic médical."
+          ],
+          "eligibility": {
+            "questionId": "pain_intensity",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 72,
+          "cost": "low",
+          "family": "F_pain",
+          "promptFr": "Quelle était l’intensité de cette gêne ?",
+          "justificationFr": "Proposées d’après : pain_presence=yes · signal fort.",
+          "decision": "selected_ui_owned",
+          "exclusions": [],
+          "budgetExempt": true
+        },
+        {
+          "id": "pain_effect",
+          "needId": "pain_effect_on_session",
+          "semanticNeeds": [
+            "pain_effect_on_session"
+          ],
+          "trigger": "pain_effect_on_session",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "pain_presence=yes"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "pain_effect",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 52,
+          "cost": "low",
+          "family": "F_pain",
+          "promptFr": "Quel effet a eu cette gêne sur ton exécution ?",
+          "justificationFr": "Proposées d’après : pain_presence=yes.",
+          "decision": "selected_ui_owned",
+          "exclusions": [],
+          "budgetExempt": true
+        }
+      ]
+    },
+    {
+      "id": "V_tech_complementary",
+      "group": "VALIDATION",
+      "labelFr": "Cause technique + exercice localisé (complémentarité)",
+      "inputSummary": {
+        "answerKeys": [
+          "execution_quality"
+        ],
+        "budget": 3,
+        "hasSport": false,
+        "hasAssessments": true
+      },
+      "result": {
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "decision": "selected",
+            "relevance": 54,
+            "trigger": "technique_limiter_cause",
+            "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ],
+            "family": "B_technique"
+          },
+          {
+            "id": "technique_sacrificed",
+            "decision": "selected",
+            "relevance": 52,
+            "trigger": "technique_degradation",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [],
+            "family": "B_technique"
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "selected",
+            "relevance": 40,
+            "trigger": "concentration_maintained",
+            "justificationFr": "Proposées d’après : execution_quality=3.",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ],
+            "family": "D_mental"
+          }
+        ],
+        "uiOwnedSelected": [],
+        "selectedBeforePublish": [
+          "technique_limiter",
+          "technique_sacrificed",
+          "concentration_maintained"
+        ],
+        "rejected": [],
+        "ineligible": [],
+        "covered": [],
+        "needs": [
+          {
+            "id": "technique_limiter_cause",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+            ]
+          },
+          {
+            "id": "technique_degradation",
+            "strength": "moderate",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": []
+          },
+          {
+            "id": "concentration_maintained",
+            "strength": "contextual",
+            "evidence": [
+              "execution_quality=3"
+            ],
+            "limits": [
+              "Relation possible, non causale."
+            ]
+          }
+        ],
+        "coverageTags": [
+          "execution_localized",
+          "exercise_execution_high",
+          "exercise_execution_low",
+          "exercise_ids_known_localized"
+        ],
+        "budget": {
+          "cap": 3,
+          "used": 3,
+          "uiOwnedExempt": []
+        },
+        "inapplicablePatch": {},
+        "exerciseHints": {
+          "lowExerciseIds": [
+            "a"
+          ],
+          "highExerciseIds": [
+            "b"
+          ]
+        }
+      },
+      "fullTrace": [
+        {
+          "id": "technique_limiter",
+          "needId": "technique_limiter_cause",
+          "semanticNeeds": [
+            "technique_limiter_cause"
+          ],
+          "trigger": "technique_limiter_cause",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Ne pas affirmer que l’effort a causé la mauvaise exécution."
+          ],
+          "eligibility": {
+            "questionId": "technique_limiter",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 54,
+          "cost": "medium",
+          "family": "B_technique",
+          "promptFr": "Qu’est-ce qui a principalement limité la qualité de ton exécution ?",
+          "justificationFr": "La qualité d’exécution signalée mérite une précision.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "technique_sacrificed",
+          "needId": "technique_degradation",
+          "semanticNeeds": [
+            "technique_degradation"
+          ],
+          "trigger": "technique_degradation",
+          "triggerStrength": "moderate",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [],
+          "eligibility": {
+            "questionId": "technique_sacrificed",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 52,
+          "cost": "low",
+          "family": "B_technique",
+          "promptFr": "As-tu dû sacrifier une partie de ta technique pendant cette séance ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
+          "decision": "selected",
+          "exclusions": []
+        },
+        {
+          "id": "concentration_maintained",
+          "needId": "concentration_maintained",
+          "semanticNeeds": [
+            "concentration_maintained"
+          ],
+          "trigger": "concentration_maintained",
+          "triggerStrength": "contextual",
+          "evidence": [
+            "execution_quality=3"
+          ],
+          "limits": [
+            "Relation possible, non causale."
+          ],
+          "eligibility": {
+            "questionId": "concentration_maintained",
+            "eligible": true,
+            "reason": null,
+            "details": [],
+            "softReduce": false
+          },
+          "coverageStatus": "absent",
+          "coverageKind": "absent",
+          "coverageMatched": [],
+          "relevance": 40,
+          "cost": "low",
+          "family": "D_mental",
+          "promptFr": "As-tu maintenu ta concentration ?",
+          "justificationFr": "Proposées d’après : execution_quality=3.",
           "decision": "selected",
           "exclusions": []
         }

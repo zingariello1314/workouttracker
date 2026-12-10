@@ -1803,6 +1803,7 @@ const TodayTab = () => {
     const todayData = sportContextToSessionDataPayload(sportContext, {
       workoutLoadSnapshot: collectWorkoutLoadSubsetForDate(snapshot, dateStr),
       existingFeedback: snapshot?.sessionFeedbacks?.[dateStr] || null,
+      sessionFeedbackMemory: snapshot?.sessionFeedbackMemory || null,
       openSource: options.source === 'auto' ? 'auto' : 'manual',
       id: Date.now()
     });

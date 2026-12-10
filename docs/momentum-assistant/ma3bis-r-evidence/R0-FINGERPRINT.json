@@ -1,0 +1,141 @@
+{
+  "kind": "ma3bis-r-r0-fingerprint",
+  "generatedAt": "2026-12-10T07:34:49.223336+00:00",
+  "head": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "ports": {
+    "8000_backend": true,
+    "3001_frontend": true,
+    "8791_assistant": true,
+    "11434_ollama": false
+  },
+  "dirtyWorktree": [
+    " M assistant/momentum_assistant/pairing.py",
+    " M assistant/momentum_assistant/server.py",
+    " M backend/auth_server.db  # binary omitted",
+    " M diagnostics/mafe-af2/TEST_RESULTS.md",
+    " M diagnostics/mafe-af2/chatgpt-pack/external-eval-pack.json",
+    " M diagnostics/mafe-af2/generate-af2-artifacts.mjs",
+    " M diagnostics/mafe-af2/rules-matrix.json",
+    " M diagnostics/mafe-af2/selection-traces.json",
+    " M \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/RAPPORT_AF2_MAFE_INTELLIGENCE_CONDITIONNELLE.md\"",
+    " M src/context/AppLockContext.jsx",
+    " M src/modules/intelligence/runtime/AssistantRuntimeContext.jsx",
+    " M src/modules/intelligence/runtime/assistantClient.js",
+    " M src/utils/__tests__/sessionFeedbackAf2.test.js",
+    " M src/utils/sessionFeedbackSelection.js",
+    " M src/utils/sessionFeedbackSelectionConfig.js",
+    "?? assistant/momentum_assistant/authz/",
+    "?? diagnostics/audit-code-reel-analyses/",
+    "?? diagnostics/mafe-af2/catalog-exposure-map.json",
+    "?? diagnostics/mafe-af2/generate-catalog-exposure-map.mjs",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/ANNEXE_V1_1_PIPELINE_UI_ET_SCORES.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/ANNEXE_V1_1_PRODUCTEURS_PAR_DOMAINE.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/ANNEXE_V1_1_SOURCES_SNAPSHOT_ET_PROVENANCE.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/AUDIT_CODE_REEL_MOMENTUM_ANALYSES_INTEGRAL.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/CARTE_ARCHITECTURE_ET_DEPENDANCES.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/DICTIONNAIRE_TRACES_CLAIMS_ET_EXPORTS.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/INVENTAIRE_KINDS_BRUT.json\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/INVENTAIRE_MOTEURS_ET_PRODUCTEURS.json\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/MATRICE_CAPACITES_ET_COUVERTURE.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/RAPPORT_AF2_COMPLEMENT_VALIDATION_PORTE.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/README.md\"",
+    "?? \"docs/analyses-documentation/moteur analyse v2/analysis-engine/MISSION_COMPLETUDE_P1_P8/REGISTRE_LIMITES_CODE_REEL.md\"",
+    "?? docs/momentum-assistant/MA3-BIS-R-CLOSURE.md",
+    "?? docs/momentum-assistant/MA3-BIS-R-FINAL-EVIDENCE.json",
+    "?? docs/momentum-assistant/ma3bis-r-evidence/",
+    "?? scripts/__pycache__/",
+    "?? scripts/_dbg_pair.py",
+    "?? scripts/ma3bis_r0_fingerprint.py",
+    "?? scripts/ma3bis_r1_network.py",
+    "?? scripts/ma3bis_r2_lock_revoke.py",
+    "?? scripts/ma3bis_r3_authz.py",
+    "?? scripts/ma3bis_r4_lifecycle.py",
+    "?? scripts/ma3bis_r5_resilience.py",
+    "?? scripts/ma3bis_r6_continuity.py",
+    "?? scripts/ma3bis_r7_frontend_sport.py",
+    "?? scripts/ma3bis_r8_storage.py",
+    "?? scripts/ma3bis_r_closure.py",
+    "?? scripts/ma3bis_r_common.py",
+    "?? src/utils/__tests__/sessionFeedbackAf2Validation.test.js"
+  ],
+  "parallelWorksPreserved": true,
+  "note": "Aucun reset/stash ; travaux parallèles préservés.",
+  "significantFiles": [
+    {
+      "path": "assistant/scripts/ollama_portable.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 16383
+    },
+    {
+      "path": "assistant/momentum_assistant/persistence/works_store.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 23102
+    },
+    {
+      "path": "assistant/momentum_assistant/persistence/dpapi_win.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 2059
+    },
+    {
+      "path": "assistant/momentum_assistant/pairing.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 6325
+    },
+    {
+      "path": "assistant/momentum_assistant/authz/tool_authz.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 6387
+    },
+    {
+      "path": "assistant/momentum_assistant/conversation/engine.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 17869
+    },
+    {
+      "path": "assistant/momentum_assistant/server.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 37415
+    },
+    {
+      "path": "backend/api_v1_assistant_host.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 15835
+    },
+    {
+      "path": "src/modules/intelligence/runtime/AssistantRuntimeContext.jsx",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 8195
+    },
+    {
+      "path": "src/modules/intelligence/runtime/assistantClient.js",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 8768
+    },
+    {
+      "path": "src/modules/intelligence/runtime/worksSync.js",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 3172
+    },
+    {
+      "path": "src/modules/intelligence/spaces/WorkspaceSpace.jsx",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 25622
+    },
+    {
+      "path": "src/context/AppLockContext.jsx",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 15450
+    },
+    {
+      "path": "scripts/ma3bis_r_common.py",
+      "sha256": "<REDACTED_TOKEN>",
+      "bytes": 3969
+    }
+  ],
+  "anonymization": {
+    "absolutePaths": true,
+    "windowsAccount": true,
+    "longHexTokens": true,
+    "bearer": true
+  }
+}

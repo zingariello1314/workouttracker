@@ -1,0 +1,10 @@
+{
+  "kind": "ma3bis-r-archive-meta",
+  "generatedAt": "2026-12-10T07:35:25.441033+00:00",
+  "head": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "archive": "docs/momentum-assistant/ma3bis-r-shareable-archive.zip",
+  "archiveSha256": "d216663e65d4ec9e9f5e94470e906cafc53b584b25a8f32f2cf9aa49990018cb",
+  "manifestSha256": "8ff1261e66968bd083ecd937e8d0a4e474016d22790521dea0e86d767e435a0b",
+  "manifestSelfExcluded": true,
+  "fileCountInManifest": 15
+}

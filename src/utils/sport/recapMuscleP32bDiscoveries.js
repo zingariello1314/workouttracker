@@ -219,8 +219,8 @@ function buildExposureShift(metrics) {
     family: contract.family,
     contentClass: contract.contentClass,
     title: up
-      ? `${capLabel(top.group)} : davantage de jours d’exposition qu’en période précédente`
-      : `${capLabel(top.group)} : moins de jours d’exposition qu’en période précédente`,
+      ? `${capLabel(top.group)} : davantage de jours d’exposition primaire qu’en période précédente`
+      : `${capLabel(top.group)} : moins de jours d’exposition primaire qu’en période précédente`,
     body: `Sur deux fenêtres comparables de ${fmtInt(
       metrics.comparability.activityDaysW
     )}+ jours d’activité (${C.start}→${C.end} puis ${W.start}→${W.end}), les jours d’exposition primaire aux ${labelGroup(
@@ -229,7 +229,7 @@ function buildExposureShift(metrics) {
       top.deltaDays
     )}). Les reps mono associées vont de ${fmtInt(top.monoRepsC)} à ${fmtInt(top.monoRepsW)}${
       monoUp !== 0 ? ` (Δ ${monoUp > 0 ? '+' : ''}${fmtInt(monoUp)})` : ''
-    }. Il s’agit de jours enregistrés avec exposition, pas d’une preuve de hausse ou baisse de stimulation musculaire.`,
+    }. Population = jours avec rôle primaire mono sur ce groupe ; une baisse primaire n’équivaut pas à une absence totale de sollicitation (secondaire, multi-articulaire ou GTG peuvent rester hors de ce compteur). Il s’agit de jours enregistrés avec exposition primaire, pas d’une preuve de hausse ou baisse de stimulation musculaire.`,
     evidence: `${top.group} ${top.daysC}→${top.daysW} j · mono ${top.monoRepsC}→${top.monoRepsW} · cmp=${comp.level}`,
     weights: { importance: 0.86, reliability: 0.9, novelty: 0.84, fit: 0.9 },
     metrics: {

@@ -1,0 +1,542 @@
+{
+  "schema": "momentum.qualiteConvergence.vague2b.summary.v1",
+  "generatedAt": "2026-12-10T09:35:11.229Z",
+  "executionMode": "instrumented_recompute",
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "schemaOk": true,
+  "integrityOk": true,
+  "integrityErrors": [],
+  "cardCount": 805,
+  "claimCount": 805,
+  "divergences": 0,
+  "populationMetricChecks": {
+    "pass": 49,
+    "fail": 0,
+    "noncomparable": 0,
+    "not_evaluated": 756,
+    "recorded": 805
+  },
+  "proseAuditTotals": {
+    "cardCount": 805,
+    "issueCount": 12
+  },
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "ms": 9413,
+      "candidates": 13,
+      "priority": 4,
+      "reserve": 9,
+      "publicationStatus": {
+        "registryCount": 13,
+        "publishedCount": 13,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 13
+      }
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-04",
+        "end": "2026-12-10"
+      },
+      "ms": 8332,
+      "candidates": 64,
+      "priority": 11,
+      "reserve": 53,
+      "publicationStatus": {
+        "registryCount": 64,
+        "publishedCount": 64,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 64
+      }
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-11",
+        "end": "2026-12-10"
+      },
+      "ms": 12184,
+      "candidates": 108,
+      "priority": 11,
+      "reserve": 98,
+      "publicationStatus": {
+        "registryCount": 109,
+        "publishedCount": 109,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 109
+      }
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-10",
+        "end": "2026-12-10"
+      },
+      "ms": 16361,
+      "candidates": 114,
+      "priority": 11,
+      "reserve": 109,
+      "publicationStatus": {
+        "registryCount": 120,
+        "publishedCount": 120,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 120
+      }
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-11",
+        "end": "2026-12-10"
+      },
+      "ms": 76565,
+      "candidates": 119,
+      "priority": 11,
+      "reserve": 116,
+      "publicationStatus": {
+        "registryCount": 127,
+        "publishedCount": 127,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 127
+      }
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-11",
+        "end": "2026-12-10"
+      },
+      "ms": 67609,
+      "candidates": 122,
+      "priority": 11,
+      "reserve": 115,
+      "publicationStatus": {
+        "registryCount": 126,
+        "publishedCount": 126,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 126
+      }
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-11",
+        "end": "2026-12-10"
+      },
+      "ms": 75952,
+      "candidates": 116,
+      "priority": 11,
+      "reserve": 111,
+      "publicationStatus": {
+        "registryCount": 122,
+        "publishedCount": 122,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 122
+      }
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-10"
+      },
+      "ms": 97866,
+      "candidates": 118,
+      "priority": 11,
+      "reserve": 113,
+      "publicationStatus": {
+        "registryCount": 124,
+        "publishedCount": 124,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 124
+      }
+    }
+  },
+  "elapsedMs": 366201,
+  "underexplorationSample7d": {
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_structure,disc_session_family_variant",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées",
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_session_family_structure,disc_session_family_variant",
+        "abstentionReason": null,
+        "candidatesExamined": 2
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_variant",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_session_family_variant",
+        "abstentionReason": null,
+        "candidatesExamined": 1
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          },
+          "reason": "no_producer_or_trigger_in_window"
+        },
+        "methodExecuted": null,
+        "abstentionReason": "no_producer_or_trigger_in_window",
+        "candidatesExamined": 0
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,unusual_session_decomposition,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory,disc_th_composition_now",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Un bloc dépasse le niveau de séance de ces 7 jours",
+              "3 jours de renforcement consécutifs",
+              "La séance du 8 décembre 2026 s’écarte du profil habituel de la fenêtre"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,unusual_session_decomposition,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory,disc_th_composition_now",
+        "abstentionReason": null,
+        "candidatesExamined": 6
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          },
+          "reason": "no_producer_or_trigger_in_window"
+        },
+        "methodExecuted": null,
+        "abstentionReason": "no_producer_or_trigger_in_window",
+        "candidatesExamined": 0
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_composed_relative_concentration,disc_muscle_share_shift,disc_ratio_structure",
+            "candidatesExamined": 10,
+            "hypothesesPlausible": [
+              "Les biceps portent 31,4 % du volume de ces 7 jours",
+              "La part attribuée aux avant-bras de ces 7 jours ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de ces 7 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_composed_relative_concentration,disc_muscle_share_shift,disc_ratio_structure",
+        "abstentionReason": null,
+        "candidatesExamined": 10
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "La baisse de volume se lit dans la composition des familles de séances"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory",
+        "abstentionReason": null,
+        "candidatesExamined": 4
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          },
+          "reason": "no_producer_or_trigger_in_window"
+        },
+        "methodExecuted": null,
+        "abstentionReason": "no_producer_or_trigger_in_window",
+        "candidatesExamined": 0
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_collective_return",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "La reprise collective se poursuit cette semaine"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_collective_return",
+        "abstentionReason": null,
+        "candidatesExamined": 1
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_night,disc_sleep_architecture",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Une nuit plus longue que ton niveau récent",
+              "La continuité du sommeil accompagne tes journées à fort volume"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": "kinds:disc_sleep_night,disc_sleep_architecture",
+        "abstentionReason": null,
+        "candidatesExamined": 2
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "applicability_data_dependent",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "conditional",
+            "status": "applicability_data_dependent",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "requires_paired_population",
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "methodExecuted": null,
+        "abstentionReason": "requires_paired_population",
+        "candidatesExamined": 0
+      }
+    ]
+  }
+}

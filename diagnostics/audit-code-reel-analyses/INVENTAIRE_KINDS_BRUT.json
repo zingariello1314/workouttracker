@@ -1,0 +1,1122 @@
+{
+  "schema": "momentum.auditKindsInventory.v1",
+  "revision": "3e8cf38f",
+  "producedAt": "2026-12-10T07:16:17.308Z",
+  "productionFilesScanned": 279,
+  "distinctKinds": 117,
+  "kinds": {
+    "disc_adherence_recurring_omission": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 552
+        }
+      ]
+    },
+    "disc_adherence_targeted_omission": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 504
+        }
+      ]
+    },
+    "disc_anchor": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1390
+        }
+      ]
+    },
+    "disc_best_month": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2952
+        }
+      ]
+    },
+    "disc_calendar_rhythm": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 356
+        }
+      ]
+    },
+    "disc_cardio_strength": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2835
+        }
+      ]
+    },
+    "disc_challenge_format_time": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/challengeFormatTimeAnalysis.js",
+          "line": 109
+        }
+      ]
+    },
+    "disc_collective_return": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3548
+        }
+      ]
+    },
+    "disc_comparable": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1666
+        }
+      ]
+    },
+    "disc_composed_load_phase": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/phenomenonComposition.js",
+          "line": 553
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3738
+        }
+      ]
+    },
+    "disc_composed_parallel_trajectories": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/parallelTrajectoryComposition.js",
+          "line": 863
+        }
+      ]
+    },
+    "disc_composed_relative_concentration": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/phenomenonComposition.js",
+          "line": 432
+        }
+      ]
+    },
+    "disc_composed_volume_decomp": {
+      "occurrences": 3,
+      "sites": [
+        {
+          "file": "src/utils/sport/p7EightPeriodDossier.js",
+          "line": 888
+        },
+        {
+          "file": "src/utils/sport/phenomenonComposition.js",
+          "line": 361
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3828
+        }
+      ]
+    },
+    "disc_composition_not_volume": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1366
+        }
+      ]
+    },
+    "disc_density": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 464
+        }
+      ]
+    },
+    "disc_emergence": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1326
+        }
+      ]
+    },
+    "disc_exercise_base": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1207
+        }
+      ]
+    },
+    "disc_exercise_progress": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1748
+        }
+      ]
+    },
+    "disc_family_fade": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2893
+        }
+      ]
+    },
+    "disc_format_consolidation": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/exerciseFormatConsolidation.js",
+          "line": 714
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 3093
+        }
+      ]
+    },
+    "disc_freq_continuity": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1478
+        }
+      ]
+    },
+    "disc_freq_decline_low_exposure": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 639
+        }
+      ]
+    },
+    "disc_freq_high_no_progress": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 634
+        }
+      ]
+    },
+    "disc_freq_progress_high": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 625
+        }
+      ]
+    },
+    "disc_freq_progress_low": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 629
+        }
+      ]
+    },
+    "disc_gtg_unplanned_now": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapGtgUnplannedReading.js",
+          "line": 237
+        }
+      ]
+    },
+    "disc_gtg_unplanned_progress": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapGtgUnplannedReading.js",
+          "line": 468
+        }
+      ]
+    },
+    "disc_gtg_unplanned_role": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapGtgUnplannedReading.js",
+          "line": 309
+        }
+      ]
+    },
+    "disc_kcal_profile": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1499
+        }
+      ]
+    },
+    "disc_monthly_volume_arc": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/monthlyVolumeArcDiscoveries.js",
+          "line": 473
+        }
+      ]
+    },
+    "disc_ms_cumul": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 836
+        }
+      ]
+    },
+    "disc_ms_day_volume": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 786
+        }
+      ]
+    },
+    "disc_ms_event_combo": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1961
+        }
+      ]
+    },
+    "disc_ms_first_exercise": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 472
+        }
+      ]
+    },
+    "disc_ms_first_hour": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 805
+        }
+      ]
+    },
+    "disc_ms_first_load": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1739
+        }
+      ]
+    },
+    "disc_ms_first_run": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 497
+        }
+      ]
+    },
+    "disc_ms_first_session": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 438
+        }
+      ]
+    },
+    "disc_ms_goal": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1248
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1277
+        }
+      ]
+    },
+    "disc_ms_goal_run": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1803
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1820
+        }
+      ]
+    },
+    "disc_ms_goal_weight": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1849
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1871
+        }
+      ]
+    },
+    "disc_ms_hours": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 957
+        }
+      ]
+    },
+    "disc_ms_km": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 912
+        }
+      ]
+    },
+    "disc_ms_mix_shift": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1599
+        }
+      ]
+    },
+    "disc_ms_pr": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1036
+        }
+      ]
+    },
+    "disc_ms_pr_consolidated": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1008
+        }
+      ]
+    },
+    "disc_ms_pr_density": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1313
+        }
+      ]
+    },
+    "disc_ms_pr_load": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1759
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1776
+        }
+      ]
+    },
+    "disc_ms_pr_pace": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1339
+        }
+      ]
+    },
+    "disc_ms_regime": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1484
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1512
+        }
+      ]
+    },
+    "disc_ms_return": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 689
+        }
+      ]
+    },
+    "disc_ms_return_durable": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1671
+        }
+      ]
+    },
+    "disc_ms_return_gtg": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 746
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 767
+        }
+      ]
+    },
+    "disc_ms_return_run": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 521
+        }
+      ]
+    },
+    "disc_ms_sessions": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 876
+        }
+      ]
+    },
+    "disc_ms_sleep_combo": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1414
+        }
+      ]
+    },
+    "disc_ms_week_freq": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1086
+        }
+      ]
+    },
+    "disc_ms_weight": {
+      "occurrences": 3,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1106
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1168
+        },
+        {
+          "file": "src/utils/sport/recapMilestoneEngine.js",
+          "line": 1192
+        }
+      ]
+    },
+    "disc_muscle_now": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 762
+        }
+      ]
+    },
+    "disc_muscle_reorient": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1000
+        }
+      ]
+    },
+    "disc_muscle_share_shift": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2446
+        }
+      ]
+    },
+    "disc_near_equal_sessions": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 818
+        }
+      ]
+    },
+    "disc_no_running": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 935
+        }
+      ]
+    },
+    "disc_offplan_pattern": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 591
+        }
+      ]
+    },
+    "disc_p7_adaptive_regularity": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 667
+        }
+      ]
+    },
+    "disc_p7_behavioral_intelligence": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 895
+        }
+      ]
+    },
+    "disc_p7_nutrition_coverage": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDiscoveries.js",
+          "line": 581
+        }
+      ]
+    },
+    "disc_p7_practice_projection": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 716
+        }
+      ]
+    },
+    "disc_p7_program_frequency_scenario": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 815
+        }
+      ]
+    },
+    "disc_p7_recovery_context": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/p7SportingLayer.js",
+          "line": 762
+        }
+      ]
+    },
+    "disc_peak_day": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 900
+        }
+      ]
+    },
+    "disc_pending_context": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 290
+        }
+      ]
+    },
+    "disc_pending_session": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 234
+        }
+      ]
+    },
+    "disc_plan_data_insufficient": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 516
+        }
+      ]
+    },
+    "disc_plan_follow_rate": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 554
+        }
+      ]
+    },
+    "disc_plan_recurring_skip": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+          "line": 572
+        }
+      ]
+    },
+    "disc_program_family_volume_decomposition": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/monthlyProgramComposition.js",
+          "line": 549
+        }
+      ]
+    },
+    "disc_program_practice": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/plannedVsPerformedAssessment.js",
+          "line": 367
+        }
+      ]
+    },
+    "disc_pull_coverage": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1039
+        }
+      ]
+    },
+    "disc_push_pull": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1080
+        }
+      ]
+    },
+    "disc_quarter_arc": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2552
+        }
+      ]
+    },
+    "disc_quarter_profile": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1519
+        }
+      ]
+    },
+    "disc_ratio_structure": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2501
+        }
+      ]
+    },
+    "disc_repertoire": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1436
+        }
+      ]
+    },
+    "disc_rest_assoc": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2415
+        }
+      ]
+    },
+    "disc_rest_day": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 181
+        }
+      ]
+    },
+    "disc_rhythm_gap": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/trainingRhythmDiscoveries.js",
+          "line": 124
+        }
+      ]
+    },
+    "disc_rhythm_streak": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/trainingRhythmDiscoveries.js",
+          "line": 101
+        }
+      ]
+    },
+    "disc_rhythm_weekday": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/trainingRhythmDiscoveries.js",
+          "line": 143
+        }
+      ]
+    },
+    "disc_running_gap": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/monthlyVolumeArcDiscoveries.js",
+          "line": 632
+        }
+      ]
+    },
+    "disc_session_day_realized_comparison": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 164
+        }
+      ]
+    },
+    "disc_session_family_structure": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/structuralProgramDiscoveries.js",
+          "line": 363
+        }
+      ]
+    },
+    "disc_sleep_architecture": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2115
+        }
+      ]
+    },
+    "disc_sleep_assoc": {
+      "occurrences": 2,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2062
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2400
+        }
+      ]
+    },
+    "disc_sleep_cardio": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2266
+        }
+      ]
+    },
+    "disc_sleep_combo": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2146
+        }
+      ]
+    },
+    "disc_sleep_deep": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2047
+        }
+      ]
+    },
+    "disc_sleep_delayed": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2217
+        }
+      ]
+    },
+    "disc_sleep_efficiency": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2131
+        }
+      ]
+    },
+    "disc_sleep_family": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2168
+        }
+      ]
+    },
+    "disc_sleep_freq": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2333
+        }
+      ]
+    },
+    "disc_sleep_intensity": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2251
+        }
+      ]
+    },
+    "disc_sleep_j2": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2380
+        }
+      ]
+    },
+    "disc_sleep_load": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2236
+        }
+      ]
+    },
+    "disc_sleep_month": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2001
+        }
+      ]
+    },
+    "disc_sleep_night": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1827
+        }
+      ]
+    },
+    "disc_sleep_perf": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2285
+        }
+      ]
+    },
+    "disc_sleep_quarter": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2365
+        }
+      ]
+    },
+    "disc_sleep_rpe": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2304
+        }
+      ]
+    },
+    "disc_sleep_volume": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1949
+        }
+      ]
+    },
+    "disc_sleep_volume_abstain": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1904
+        }
+      ]
+    },
+    "disc_sleep_week": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2024
+        }
+      ]
+    },
+    "disc_sleep_zones": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2188
+        }
+      ]
+    },
+    "disc_stimulus_mix": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2795
+        }
+      ]
+    },
+    "disc_structural_memory": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 2688
+        }
+      ]
+    },
+    "disc_volume_shape": {
+      "occurrences": 3,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 556
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 627
+        },
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 689
+        }
+      ]
+    },
+    "disc_vs_habit": {
+      "occurrences": 1,
+      "sites": [
+        {
+          "file": "src/utils/sport/recapPeriodDetectDiscoveries.js",
+          "line": 1586
+        }
+      ]
+    }
+  }
+}

@@ -34,16 +34,24 @@
           "limites": [
             "Ne pas affirmer que l’effort a causé la mauvaise exécution."
           ]
+        },
+        {
+          "id": "effort_demand_reason",
+          "justification": "Tu as évalué l’effort comme élevé.",
+          "limites": [
+            "Effort élevé ≠ problème."
+          ]
+        },
+        {
+          "id": "technique_sacrificed",
+          "justification": "Proposées d’après : execution_quality=3.",
+          "limites": []
         }
       ],
       "questionsEcartees": [
         {
-          "id": "effort_demand_reason",
-          "raison": "redundant"
-        },
-        {
-          "id": "technique_sacrificed",
-          "raison": "redundant"
+          "id": "concentration_maintained",
+          "raison": "budget_exceeded"
         }
       ],
       "jugementPertinence": null,
@@ -84,21 +92,8 @@
       "reponses": {
         "pain_presence": "yes"
       },
-      "questionsProposees": [
-        {
-          "id": "pain_intensity",
-          "justification": "Proposées d’après : pain_presence=yes · signal fort.",
-          "limites": [
-            "Pas de diagnostic médical."
-          ]
-        }
-      ],
-      "questionsEcartees": [
-        {
-          "id": "pain_effect",
-          "raison": "redundant"
-        }
-      ],
+      "questionsProposees": [],
+      "questionsEcartees": [],
       "jugementPertinence": null,
       "jugementRedondance": null,
       "jugementCharge": null,
@@ -141,18 +136,24 @@
           ]
         },
         {
-          "id": "low_energy_reason",
-          "justification": "Ton énergie initiale était basse.",
-          "limites": []
+          "id": "effort_demand_reason",
+          "justification": "Tu as évalué l’effort comme élevé.",
+          "limites": [
+            "Effort élevé ≠ problème."
+          ]
         }
       ],
       "questionsEcartees": [
         {
-          "id": "effort_demand_reason",
-          "raison": "redundant"
+          "id": "low_energy_reason",
+          "raison": "budget_exceeded"
         },
         {
           "id": "technique_sacrificed",
+          "raison": "budget_exceeded"
+        },
+        {
+          "id": "concentration_maintained",
           "raison": "budget_exceeded"
         }
       ],
@@ -170,13 +171,6 @@
       },
       "questionsProposees": [
         {
-          "id": "pain_intensity",
-          "justification": "Proposées d’après : pain_presence=yes · signal fort.",
-          "limites": [
-            "Pas de diagnostic médical."
-          ]
-        },
-        {
           "id": "adaptation_reason",
           "justification": "Tu as indiqué une adaptation de séance.",
           "limites": [
@@ -184,12 +178,7 @@
           ]
         }
       ],
-      "questionsEcartees": [
-        {
-          "id": "pain_effect",
-          "raison": "budget_exceeded"
-        }
-      ],
+      "questionsEcartees": [],
       "jugementPertinence": null,
       "jugementRedondance": null,
       "jugementCharge": null,

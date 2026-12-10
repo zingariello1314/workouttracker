@@ -1,0 +1,194 @@
+{
+  "kind": "ma3-fig-1-privacy-lock",
+  "generatedAt": "2026-12-10T08:11:25.595920+00:00",
+  "architecture": {
+    "path": "AppLock → host privacy-lock (Momentum auth) → /v1/privacy/lock (master) → PairingStore.lock_owner",
+    "independentOfMiMount": true,
+    "browserOwnerNotIdentity": true,
+    "unlockDoesNotReviveTokens": true
+  },
+  "unit": {
+    "cases": [
+      {
+        "name": "sessions_created",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "lock_revokes_a",
+        "expected": 2,
+        "observed": 2,
+        "pass": true
+      },
+      {
+        "name": "challenge_invalidated",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "a_tokens_invalid",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "name": "b_preserved",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "challenge_while_locked",
+        "expected": "owner_locked",
+        "observed": "owner_locked",
+        "pass": true
+      },
+      {
+        "name": "redeem_prelock_code",
+        "expected": "pair_code_used",
+        "observed": "pair_code_used",
+        "pass": true
+      },
+      {
+        "name": "unlock_ok",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "old_token_still_dead",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "name": "repair_after_unlock",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "authz_locked",
+        "expected": "locked",
+        "observed": "locked",
+        "pass": true
+      },
+      {
+        "name": "negative_control_failed_as_expected",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      }
+    ],
+    "pass": true,
+    "lockSample": {
+      "locked": true,
+      "revokedCount": 2,
+      "challengeInvalidated": true,
+      "epoch": 1,
+      "lockedAt": 1796890273.0413632
+    },
+    "unlockSample": {
+      "unlocked": true,
+      "wasLocked": true,
+      "epoch": 1,
+      "note": "Les sessions précédemment révoquées restent invalides ; réappairage requis."
+    }
+  },
+  "healthContract": {
+    "executed": true,
+    "wrongEndpoint_/health": {
+      "status": 401,
+      "note": "hors contrat"
+    },
+    "contractEndpoint_/v1/health_noauth": {
+      "status": 401,
+      "note": "401 attendu sans Bearer"
+    },
+    "contractEndpoint_/v1/health_master": {
+      "status": 200,
+      "ok": true
+    },
+    "explanation": "R2 healthUnaffected:false : probe anonyme sur /health (hors contrat). Le contrat réel est GET /v1/health avec Bearer <REDACTED> ou session). Ce n'est pas une panne du service lorsque /v1/health authentifié répond 200.",
+    "pass": true
+  },
+  "live": {
+    "executed": true,
+    "cases": [
+      {
+        "name": "work_created",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "list_before_ok",
+        "expected": 200,
+        "observed": 200,
+        "pass": true
+      },
+      {
+        "name": "lock_http",
+        "expected": 200,
+        "observed": 200,
+        "pass": true
+      },
+      {
+        "name": "old_token_forbidden",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "challenge_while_locked_forbidden",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "unlock_http",
+        "expected": 200,
+        "observed": 200,
+        "pass": true
+      },
+      {
+        "name": "old_still_forbidden_after_unlock",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "name": "repair_list_ok",
+        "expected": 200,
+        "observed": 200,
+        "pass": true
+      }
+    ],
+    "pass": true,
+    "lockResult": {
+      "locked": true,
+      "revokedCount": 2,
+      "challengeInvalidated": false,
+      "epoch": 2,
+      "lockedAt": 1796890281.3845294
+    },
+    "worksPreservedHint": true,
+    "note": "Stockage personnel du service local — fixtures owner fig1-synth-* ; ne pas confondre avec Chromium E2E."
+  },
+  "frontendWiring": {
+    "lockCallsHostPrivacyLock": true,
+    "unlockCallsHostPrivacyUnlock": true,
+    "hostClientHasPrivacyLock": true,
+    "backendHasPrivacyLockRoute": true,
+    "pendingFailureFlag": true,
+    "runtimeStillRevokesOnEvent": true
+  },
+  "chromiumE2E": {
+    "executed": false,
+    "required": true,
+    "note": "Parcours 17 étapes Chromium à exécuter séparément avec propriétaire synthétique."
+  },
+  "verdict": "GO_API_HEALTH"
+}

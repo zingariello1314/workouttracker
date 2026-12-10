@@ -1,0 +1,1180 @@
+{
+  "generatedAt": "2026-12-10T07:30:21.790Z",
+  "revision": "AF2-validation-2026-12-10",
+  "totals": {
+    "catalog": 69,
+    "enabled": 61,
+    "disabled": 8,
+    "rapid": 6,
+    "af2AutoOrTraced": 15
+  },
+  "thresholds": {
+    "EXECUTION_LOW": 4,
+    "EXECUTION_HIGH": 8,
+    "EFFORT_HIGH": 8,
+    "EFFORT_LOW": 4,
+    "EXPERIENCE_LOW": 3,
+    "EXPERIENCE_HIGH": 8,
+    "ENERGY_LOW": 3,
+    "ENERGY_HIGH": 8,
+    "PERSONAL_LOW": 4,
+    "PERSONAL_HIGH": 8,
+    "CONCENTRATION_LOW": 4,
+    "MIN_RELEVANCE": 35,
+    "BUDGET_DEFAULT": 2,
+    "BUDGET_MAX": 3,
+    "MAX_DEPTH": 3
+  },
+  "triggerKindContract": {
+    "absolute": "Seuil numérique fixe documenté dans AF2_THRESHOLDS",
+    "profile_relative": "Réservé AF3 — écart au profil individuel (non implémenté)",
+    "contextual": "Combinaison de réponses / sportContext / assessments"
+  },
+  "needToQuestion": {
+    "technique_limiter_cause": "technique_limiter",
+    "technique_degradation": "technique_sacrificed",
+    "technique_maintained_to_end": "technique_maintained",
+    "technically_hard_exercises": "execution_hard_exercises",
+    "effort_demand_reason": "effort_demand_reason",
+    "low_energy_reason": "low_energy_reason",
+    "dissatisfaction_reason": "dissatisfaction_reason",
+    "main_satisfaction": "main_satisfaction",
+    "main_regret": "main_regret",
+    "concentration_maintained": "concentration_maintained",
+    "pain_intensity": "pain_intensity",
+    "pain_effect_on_session": "pain_effect",
+    "partial_session_status": "session_partial_status",
+    "adaptation_reason": "adaptation_reason",
+    "intent_blocker": "intent_blocker"
+  },
+  "uiOwnedPain": [
+    "pain_intensity",
+    "pain_region",
+    "pain_side",
+    "pain_onset",
+    "pain_effect",
+    "pain_exercise"
+  ],
+  "byLabel": {
+    "rapid_core": {
+      "count": 6,
+      "ids": [
+        "effort",
+        "energy_before",
+        "execution_quality",
+        "experience",
+        "pain_presence",
+        "personal_rating"
+      ]
+    },
+    "answer_dependent": {
+      "count": 8,
+      "ids": [
+        "equipment_changed_note",
+        "intent_attained",
+        "pain_effect",
+        "pain_exercise",
+        "pain_intensity",
+        "pain_onset",
+        "pain_region",
+        "pain_side"
+      ]
+    },
+    "af2_auto_selectable": {
+      "count": 15,
+      "ids": [
+        "adaptation_reason",
+        "concentration_maintained",
+        "dissatisfaction_reason",
+        "effort_demand_reason",
+        "execution_hard_exercises",
+        "intent_blocker",
+        "low_energy_reason",
+        "main_regret",
+        "main_satisfaction",
+        "pain_effect",
+        "pain_intensity",
+        "session_partial_status",
+        "technique_limiter",
+        "technique_maintained",
+        "technique_sacrificed"
+      ]
+    },
+    "af2_traced_ui_owned_budget_exempt": {
+      "count": 2,
+      "ids": [
+        "pain_effect",
+        "pain_intensity"
+      ]
+    },
+    "voluntary_complementary": {
+      "count": 31,
+      "ids": [
+        "concentration_quality",
+        "context_tags",
+        "difficulty_moment",
+        "effort_margin",
+        "energy_after",
+        "equipment_changed",
+        "execution_strong_exercises",
+        "fed_enough",
+        "focus_disruptors",
+        "frustration_level",
+        "hydrated_enough",
+        "improve_next",
+        "motivation_before",
+        "motivation_shift",
+        "muscle_feel",
+        "notes",
+        "partner",
+        "performance_surprise",
+        "personal_learning",
+        "place",
+        "premature_fatigue",
+        "pride_level",
+        "rest_band",
+        "session_intent",
+        "sleep_prev",
+        "technical_aspects",
+        "technique_improved_exercises",
+        "unusual_easy_exercises",
+        "unusual_hard_exercises",
+        "voluntary_holdback",
+        "want_repeat"
+      ]
+    },
+    "conditional_not_auto_wired": {
+      "count": 1,
+      "ids": [
+        "primary_limiter"
+      ]
+    },
+    "not_auto_selectable": {
+      "count": 2,
+      "ids": [
+        "music",
+        "weather"
+      ]
+    },
+    "disabled": {
+      "count": 8,
+      "ids": [
+        "desired_modifications",
+        "pain_followup_evolution",
+        "pain_unusual",
+        "perf_drop_voluntary",
+        "perf_rise_notice",
+        "prior_fatigue_type",
+        "prochain_objectif",
+        "session_obstacles"
+      ]
+    }
+  },
+  "exclusionJustifications": {
+    "disabled": "Stubs AF1/AF4 — dépendances ou sémantique non prises en charge ; pas d’activation automatique.",
+    "voluntary_complementary": "Accessibles via « Ajouter des détails » ; coût réponse élevé si forcées en conditionnel.",
+    "longitudinal_reserved": "Suivis multi-séances (AF4+) — hors AF2.",
+    "conditional_not_auto_wired": "primary_limiter proche de technique_limiter / effort_demand ; non câblé pour éviter doublon sémantique.",
+    "not_auto_selectable": "Contexte ambiant (musique, météo) — faible valeur pour l’intelligence d’exécution.",
+    "answer_dependent": "Éligibles seulement après une réponse mère (douleur, intention, matériel).",
+    "af2_traced_ui_owned_budget_exempt": "Déjà exposées dans le bloc douleur rapide ; tracées AF2 sans consommer le budget conditionnel."
+  },
+  "realContextualGaps": [
+    {
+      "id": "difficulty_moment",
+      "gap": "Moment d’apparition d’une difficulté — pas dans NEED_TO_QUESTION",
+      "impact": "Cause technique peut être demandée sans le timing",
+      "action": "Candidat AF2+/AF3 si besoin timing confirmé ; disponible en complémentaire"
+    },
+    {
+      "id": "premature_fatigue",
+      "gap": "Fatigue prématurée — pas auto-sélectionnée",
+      "impact": "Nuance timing vs cause",
+      "action": "Groupe fatigue_timing préparé ; déclencheur non câblé volontairement"
+    },
+    {
+      "id": "primary_limiter",
+      "gap": "Conditionnel historique non branché AF2",
+      "impact": "Faible — technique_limiter / effort_demand couvrent l’essentiel",
+      "action": "Conserver hors auto pour éviter redondance limiter_cluster"
+    },
+    {
+      "id": "energy_high_personal_low",
+      "gap": "Pas de besoin dédié",
+      "impact": "Faible — hors main_regret expérience",
+      "action": "Documenté ; pas de question forcée"
+    }
+  ],
+  "questions": [
+    {
+      "id": "adaptation_reason",
+      "enabled": true,
+      "family": "E_session_shape",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "adaptation_reason"
+      ]
+    },
+    {
+      "id": "concentration_maintained",
+      "enabled": true,
+      "family": "D_mental",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "concentration_maintained"
+      ]
+    },
+    {
+      "id": "concentration_quality",
+      "enabled": true,
+      "family": "D_mental",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "concentration_quality"
+      ]
+    },
+    {
+      "id": "context_tags",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "context_tags"
+      ]
+    },
+    {
+      "id": "desired_modifications",
+      "enabled": false,
+      "family": "E_session_shape",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF2",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "desired_modifications"
+      ]
+    },
+    {
+      "id": "difficulty_moment",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "difficulty_moment"
+      ]
+    },
+    {
+      "id": "dissatisfaction_reason",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "dissatisfaction_reason"
+      ]
+    },
+    {
+      "id": "effort",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "rapid",
+      "tier": "rapid",
+      "activationLot": "existing",
+      "labels": [
+        "rapid_core"
+      ],
+      "semanticNeeds": [
+        "perceived_effort"
+      ]
+    },
+    {
+      "id": "effort_demand_reason",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "effort_demand_reason"
+      ]
+    },
+    {
+      "id": "effort_margin",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "end_session_margin"
+      ]
+    },
+    {
+      "id": "energy_after",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "post_session_energy"
+      ]
+    },
+    {
+      "id": "energy_before",
+      "enabled": true,
+      "family": "A_initial_state",
+      "exposure": "rapid",
+      "tier": "rapid",
+      "activationLot": "existing",
+      "labels": [
+        "rapid_core"
+      ],
+      "semanticNeeds": [
+        "pre_session_energy"
+      ]
+    },
+    {
+      "id": "equipment_changed",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "equipment_changed"
+      ]
+    },
+    {
+      "id": "equipment_changed_note",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent"
+      ],
+      "semanticNeeds": [
+        "equipment_changed_detail"
+      ]
+    },
+    {
+      "id": "execution_hard_exercises",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "technically_hard_exercises"
+      ]
+    },
+    {
+      "id": "execution_quality",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "rapid",
+      "tier": "rapid",
+      "activationLot": "AF1",
+      "labels": [
+        "rapid_core"
+      ],
+      "semanticNeeds": [
+        "execution_quality"
+      ]
+    },
+    {
+      "id": "execution_strong_exercises",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "well_executed_exercises"
+      ]
+    },
+    {
+      "id": "experience",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "rapid",
+      "tier": "rapid",
+      "activationLot": "existing",
+      "labels": [
+        "rapid_core"
+      ],
+      "semanticNeeds": [
+        "session_experience"
+      ]
+    },
+    {
+      "id": "fed_enough",
+      "enabled": true,
+      "family": "A_initial_state",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "fed_enough"
+      ]
+    },
+    {
+      "id": "focus_disruptors",
+      "enabled": true,
+      "family": "D_mental",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "focus_disruptors"
+      ]
+    },
+    {
+      "id": "frustration_level",
+      "enabled": true,
+      "family": "D_mental",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "frustration"
+      ]
+    },
+    {
+      "id": "hydrated_enough",
+      "enabled": true,
+      "family": "A_initial_state",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "hydrated_enough"
+      ]
+    },
+    {
+      "id": "improve_next",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "improve_next_session"
+      ]
+    },
+    {
+      "id": "intent_attained",
+      "enabled": true,
+      "family": "E_session_shape",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent"
+      ],
+      "semanticNeeds": [
+        "intent_attained"
+      ]
+    },
+    {
+      "id": "intent_blocker",
+      "enabled": true,
+      "family": "E_session_shape",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "intent_blocker"
+      ]
+    },
+    {
+      "id": "low_energy_reason",
+      "enabled": true,
+      "family": "A_initial_state",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "low_energy_reason"
+      ]
+    },
+    {
+      "id": "main_regret",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "main_regret"
+      ]
+    },
+    {
+      "id": "main_satisfaction",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "main_satisfaction"
+      ]
+    },
+    {
+      "id": "motivation_before",
+      "enabled": true,
+      "family": "A_initial_state",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "pre_session_motivation"
+      ]
+    },
+    {
+      "id": "motivation_shift",
+      "enabled": true,
+      "family": "D_mental",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "motivation_shift"
+      ]
+    },
+    {
+      "id": "muscle_feel",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "muscle_feel"
+      ]
+    },
+    {
+      "id": "music",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "secondary",
+      "tier": "secondary",
+      "activationLot": "existing",
+      "labels": [
+        "not_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "music"
+      ]
+    },
+    {
+      "id": "notes",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "free_notes"
+      ]
+    },
+    {
+      "id": "pain_effect",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent",
+        "af2_auto_selectable",
+        "af2_traced_ui_owned_budget_exempt"
+      ],
+      "semanticNeeds": [
+        "pain_effect_on_session"
+      ]
+    },
+    {
+      "id": "pain_exercise",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent"
+      ],
+      "semanticNeeds": [
+        "pain_related_exercise"
+      ]
+    },
+    {
+      "id": "pain_followup_evolution",
+      "enabled": false,
+      "family": "F_pain",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF4",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "pain_followup_evolution"
+      ]
+    },
+    {
+      "id": "pain_intensity",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent",
+        "af2_auto_selectable",
+        "af2_traced_ui_owned_budget_exempt"
+      ],
+      "semanticNeeds": [
+        "pain_intensity"
+      ]
+    },
+    {
+      "id": "pain_onset",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent"
+      ],
+      "semanticNeeds": [
+        "pain_onset"
+      ]
+    },
+    {
+      "id": "pain_presence",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "rapid",
+      "tier": "rapid",
+      "activationLot": "existing",
+      "labels": [
+        "rapid_core"
+      ],
+      "semanticNeeds": [
+        "pain_presence"
+      ]
+    },
+    {
+      "id": "pain_region",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent"
+      ],
+      "semanticNeeds": [
+        "pain_region"
+      ]
+    },
+    {
+      "id": "pain_side",
+      "enabled": true,
+      "family": "F_pain",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "answer_dependent"
+      ],
+      "semanticNeeds": [
+        "pain_side"
+      ]
+    },
+    {
+      "id": "pain_unusual",
+      "enabled": false,
+      "family": "F_pain",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF4",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "pain_unusual"
+      ]
+    },
+    {
+      "id": "partner",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "training_partner"
+      ]
+    },
+    {
+      "id": "perf_drop_voluntary",
+      "enabled": false,
+      "family": "C_performance",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF4",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "perf_drop_voluntary"
+      ]
+    },
+    {
+      "id": "perf_rise_notice",
+      "enabled": false,
+      "family": "C_performance",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF4",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "perf_rise_notice"
+      ]
+    },
+    {
+      "id": "performance_surprise",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "performance_surprise"
+      ]
+    },
+    {
+      "id": "personal_learning",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "personal_learning"
+      ]
+    },
+    {
+      "id": "personal_rating",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "rapid",
+      "tier": "rapid",
+      "activationLot": "AF1",
+      "labels": [
+        "rapid_core"
+      ],
+      "semanticNeeds": [
+        "personal_session_rating"
+      ]
+    },
+    {
+      "id": "place",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "place"
+      ]
+    },
+    {
+      "id": "premature_fatigue",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "premature_fatigue"
+      ]
+    },
+    {
+      "id": "pride_level",
+      "enabled": true,
+      "family": "D_mental",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "pride_in_work"
+      ]
+    },
+    {
+      "id": "primary_limiter",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "conditional_not_auto_wired"
+      ],
+      "semanticNeeds": [
+        "primary_limiter"
+      ]
+    },
+    {
+      "id": "prior_fatigue_type",
+      "enabled": false,
+      "family": "A_initial_state",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF2",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "prior_fatigue_type"
+      ]
+    },
+    {
+      "id": "prochain_objectif",
+      "enabled": false,
+      "family": "G_bilan",
+      "exposure": "hidden_future",
+      "tier": "historical",
+      "activationLot": "future",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "next_objective"
+      ]
+    },
+    {
+      "id": "rest_band",
+      "enabled": true,
+      "family": "E_session_shape",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "rest_perception"
+      ]
+    },
+    {
+      "id": "session_intent",
+      "enabled": true,
+      "family": "E_session_shape",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "session_intent"
+      ]
+    },
+    {
+      "id": "session_obstacles",
+      "enabled": false,
+      "family": "E_session_shape",
+      "exposure": "hidden_future",
+      "tier": "future",
+      "activationLot": "AF2",
+      "labels": [
+        "disabled"
+      ],
+      "semanticNeeds": [
+        "session_obstacles"
+      ]
+    },
+    {
+      "id": "session_partial_status",
+      "enabled": true,
+      "family": "E_session_shape",
+      "exposure": "conditional",
+      "tier": "conditional",
+      "activationLot": "existing",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "partial_session_status"
+      ]
+    },
+    {
+      "id": "sleep_prev",
+      "enabled": true,
+      "family": "A_initial_state",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "existing",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "subjective_prior_sleep"
+      ]
+    },
+    {
+      "id": "technical_aspects",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "technical_aspects_improvable"
+      ]
+    },
+    {
+      "id": "technique_improved_exercises",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "technique_improvement_felt"
+      ]
+    },
+    {
+      "id": "technique_limiter",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "technique_limiter_cause"
+      ]
+    },
+    {
+      "id": "technique_maintained",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "technique_maintained_to_end"
+      ]
+    },
+    {
+      "id": "technique_sacrificed",
+      "enabled": true,
+      "family": "B_technique",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "af2_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "technique_degradation"
+      ]
+    },
+    {
+      "id": "unusual_easy_exercises",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "unusual_easy_exercises"
+      ]
+    },
+    {
+      "id": "unusual_hard_exercises",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "unusual_hard_exercises"
+      ]
+    },
+    {
+      "id": "voluntary_holdback",
+      "enabled": true,
+      "family": "C_performance",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "voluntary_holdback"
+      ]
+    },
+    {
+      "id": "want_repeat",
+      "enabled": true,
+      "family": "G_bilan",
+      "exposure": "detailed",
+      "tier": "detailed",
+      "activationLot": "AF1",
+      "labels": [
+        "voluntary_complementary"
+      ],
+      "semanticNeeds": [
+        "want_repeat_session"
+      ]
+    },
+    {
+      "id": "weather",
+      "enabled": true,
+      "family": "H_context",
+      "exposure": "secondary",
+      "tier": "secondary",
+      "activationLot": "existing",
+      "labels": [
+        "not_auto_selectable"
+      ],
+      "semanticNeeds": [
+        "weather"
+      ]
+    }
+  ]
+}

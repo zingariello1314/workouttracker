@@ -1,0 +1,193 @@
+{
+  "kind": "ma3bis-r-r4-lifecycle",
+  "generatedAt": "2026-12-10T07:23:44.359341+00:00",
+  "uiWorkspaceStop": {
+    "executed": false,
+    "reason": "host_api_stop_exercised_via_portable_equivalent",
+    "note": "Le stop UI Workspace appelle host.stop → ollama_portable.stop propriétaire."
+  },
+  "phases": [
+    {
+      "label": "stopped_baseline",
+      "at": "2026-12-10T07:23:58.696765+00:00",
+      "statusApi": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": null,
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": null,
+        "ownershipClass": "absent",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 41456,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:23:08.828696+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": null
+      },
+      "processCount": 0,
+      "processes": [],
+      "port11434": false,
+      "httpTags": false,
+      "consistent": true
+    },
+    {
+      "label": "running",
+      "at": "2026-12-10T07:24:17.214407+00:00",
+      "statusApi": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 48188,
+        "alive": true,
+        "ownedAlive": true,
+        "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "ownershipClass": "tracked_owned",
+        "processes": [
+          {
+            "pid": 48188,
+            "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-10T07:24:02.4409920Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "ownedProcesses": [
+          {
+            "pid": 48188,
+            "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-10T07:24:02.4409920Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 48188,
+        "httpReady": true,
+        "meta": {
+          "pid": 48188,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:24:02.445879+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": true,
+        "refuseStopReason": null
+      },
+      "processCount": 1,
+      "processes": [
+        {
+          "ProcessId": 48188,
+          "ExecutablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "CommandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve"
+        }
+      ],
+      "port11434": true,
+      "httpTags": true,
+      "consistent": true
+    },
+    {
+      "label": "after_stop",
+      "at": "2026-12-10T07:24:36.631622+00:00",
+      "statusApi": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": null,
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": null,
+        "ownershipClass": "absent",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 48188,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:24:02.445879+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": null
+      },
+      "processCount": 0,
+      "processes": [],
+      "port11434": false,
+      "httpTags": false,
+      "consistent": true
+    }
+  ],
+  "orphanCases": {
+    "meta_owned_orphan": null,
+    "stale_pid": {
+      "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+      "pid": null,
+      "alive": false,
+      "ownedAlive": false,
+      "executablePath": null,
+      "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+      "ownedByMomentumAssistant": null,
+      "ownershipClass": "absent",
+      "processes": [],
+      "ownedProcesses": [],
+      "untrackedPortableProcesses": [],
+      "foreignProcesses": [],
+      "pidFilePointsToNonOwned": false,
+      "port11434ListenerPid": null,
+      "httpReady": false,
+      "meta": {
+        "pid": 1,
+        "startedAt": "2026-12-10T07:24:36.631794+00:00",
+        "ownershipClass": "tracked_owned",
+        "port": 11434
+      },
+      "canStopOwned": false,
+      "refuseStopReason": null
+    },
+    "pid_reuse": null,
+    "foreign": null,
+    "stale_pid_pass": true,
+    "stop_when_not_owned": {
+      "rc": 0
+    }
+  },
+  "abortDistinctions": {
+    "httpStreamAbort": "supported_via_cancel_event",
+    "providerRequestAbort": "cancel_event_checked_in_generate_stream",
+    "gpuComputeAbortVerified": false,
+    "gpuNote": "Arrêt GPU non prouvé sans instrumentation CUDA ; non revendiqué."
+  },
+  "start": {
+    "rc": 0
+  },
+  "childrenWhileRunning": [],
+  "stop": {
+    "rc": 0
+  },
+  "verdict": "GO",
+  "residualRisk": "GPU abort non vérifié — documenté, non revendiqué."
+}

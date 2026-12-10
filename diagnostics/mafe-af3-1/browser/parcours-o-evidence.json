@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-10T09:18:14.290Z",
+  "base": "http://127.0.0.1:3001",
+  "isolation": "playwright_fresh_context_cleared_storage",
+  "steps": [
+    {
+      "at": "2026-12-10T09:18:20.905Z",
+      "step": "indexeddb_wiped"
+    },
+    {
+      "at": "2026-12-10T09:18:54.873Z",
+      "step": "unlock_done",
+      "url": "http://127.0.0.1:3001/",
+      "bodyStart": "Momentum - Home Page\n\nWelcome to Momentum. You can navigate to the Dashboard by swiping down on this page, scrolling down with your mouse wheel, or by pressing the 'D' key on your keyboard. Alternativ"
+    },
+    {
+      "at": "2026-12-10T09:19:00.273Z",
+      "step": "nav_today",
+      "url": "http://127.0.0.1:3001/",
+      "feedbackVisible": false,
+      "tabs": [
+        "🏠Accueil",
+        "📊Tableau de bord",
+        "🏋️Sport",
+        "⚡Quêtes",
+        "📖Apprentissage",
+        "🧊Rubik's cube",
+        "📚Livres",
+        "🧠TikTop",
+        "💻Code",
+        "💰Finance",
+        "◈Momentum Intelligence",
+        "⚙️Paramètres",
+        "🫀Anatomie",
+        "🧠Récap",
+        "📅Aujourd'hui",
+        "✏️Saisie",
+        "🎯Programme",
+        "🚭Arrêt addiction",
+        "🥗Nutrition",
+        "💪Banque",
+        "📸Suivi Corporel",
+        "🏃Défis",
+        "🗓️Calendrier",
+        "📊Graphiques",
+        "🏆Performances",
+        "📉Analyses & prévisions",
+        "⌚Garmin"
+      ]
+    },
+    {
+      "at": "2026-12-10T09:19:00.786Z",
+      "step": "screenshot",
+      "path": "o-01-today.png"
+    },
+    {
+      "at": "2026-12-10T09:19:51.643Z",
+      "step": "ERROR",
+      "message": "locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Session feedback', exact: true })\n",
+      "stack": "locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Session feedback', exact: true })\n\n    at openFeedback (C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\mafe-af3-1\\run-browser-o.mjs:175:13)\n    at async main (C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\mafe-af3-1\\run-browser-o.mjs:293:5)"
+    },
+    {
+      "at": "2026-12-10T09:19:52.105Z",
+      "step": "screenshot",
+      "path": "o-error.png"
+    }
+  ],
+  "verdict": {
+    "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Session feedback', exact: true })\n"
+  }
+}

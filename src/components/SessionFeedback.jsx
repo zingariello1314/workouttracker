@@ -21,6 +21,22 @@ import {
   hasSignificantExerciseAssessments
 } from '../utils/sessionFeedbackExerciseAssessments';
 import { AF2_THRESHOLDS } from '../utils/sessionFeedbackSelectionConfig';
+import {
+  MEMORY_EVENT_TYPES,
+  appendMemoryEvent,
+  classifyAnswerSemantics,
+  clearQuestionPreference,
+  makeMemoryEventId,
+  makeUtilityLogicalKey,
+  sessionFeedbackMemoryFromStored,
+  setQuestionPreference,
+  PREFERENCE_KINDS
+} from '../utils/sessionFeedbackMemory';
+import {
+  annotatePersonalization,
+  buildAf3HooksFromMemory,
+  buildFeedbackContextKey
+} from '../utils/sessionFeedbackPersonalization';
 import { useTranslation } from '../utils/translations';
 import FeedbackScaleControl from './sessionFeedback/FeedbackScaleControl';
 import FeedbackSegmentControl from './sessionFeedback/FeedbackSegmentControl';
@@ -28,6 +44,9 @@ import FeedbackMultiSelect from './sessionFeedback/FeedbackMultiSelect';
 import FeedbackCollapsibleSection from './sessionFeedback/FeedbackCollapsibleSection';
 import SessionFeedbackSummaryBar from './sessionFeedback/SessionFeedbackSummaryBar';
 import ExerciseAssessmentPanel from './sessionFeedback/ExerciseAssessmentPanel';
+import FeedbackUtilityControls from './sessionFeedback/FeedbackUtilityControls';
+import FeedbackQuestionVisibility from './sessionFeedback/FeedbackQuestionVisibility';
+import FeedbackPreferencesPanel from './sessionFeedback/FeedbackPreferencesPanel';
 
 const EMPTY_CELL = makeAnswer(ANSWER_STATES.NOT_ANSWERED, null);
 
@@ -62,6 +81,12 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
   const [dirtyKeys, setDirtyKeys] = useState(() => new Set());
   const [assessmentsDirty, setAssessmentsDirty] = useState(false);
   const [engagedConditionalIds, setEngagedConditionalIds] = useState([]);
+  const [memory, setMemory] = useState(() =>
+    sessionFeedbackMemoryFromStored(sessionData?.sessionFeedbackMemory)
+  );
+  const [memoryDirty, setMemoryDirty] = useState(false);
+  const [utilityVotes, setUtilityVotes] = useState(() => ({}));
+  const exposedIdsRef = React.useRef(new Set());
   const [showDetailed, setShowDetailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [sections, setSections] = useState({
@@ -83,6 +108,10 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
     setDirtyKeys(new Set());
     setAssessmentsDirty(false);
     setEngagedConditionalIds([]);
+    setMemory(sessionFeedbackMemoryFromStored(sessionData?.sessionFeedbackMemory));
+    setMemoryDirty(false);
+    setUtilityVotes({});
+    exposedIdsRef.current = new Set();
     setShowDetailed(false);
     setSaving(false);
     setSections({
@@ -99,6 +128,29 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
   }, [isOpen, sessionData]);
 
   const sportContext = sessionData?.sportContext || null;
+  const sessionDateStr = sessionData?.date
+    ? typeof sessionData.date === 'string'
+      ? sessionData.date
+      : getDateStr(new Date(sessionData.date))
+    : getDateStr(new Date());
+
+  const memoryContextKey = useMemo(
+    () =>
+      buildFeedbackContextKey({
+        answers,
+        sport: sportContext
+      }),
+    [answers, sportContext]
+  );
+
+  const af3Hooks = useMemo(
+    () =>
+      buildAf3HooksFromMemory(memory, {
+        referenceDate: sessionDateStr,
+        now: new Date().toISOString()
+      }),
+    [memory, sessionDateStr]
+  );
 
   const exerciseOptions = useMemo(() => {
     const list = Array.isArray(sessionData?.exercises) ? sessionData.exercises : [];
@@ -115,18 +167,36 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
     [exerciseOptions]
   );
 
-  const conditionalSelection = useMemo(
-    () =>
-      selectFeedbackQuestions({
-        sportContext,
-        answers,
-        exerciseAssessments: assessments,
-        allowedExerciseIds,
-        previouslySelectedIds: engagedConditionalIds,
-        budget: AF2_THRESHOLDS.BUDGET_DEFAULT
-      }),
-    [sportContext, answers, assessments, allowedExerciseIds, engagedConditionalIds]
-  );
+  const conditionalSelection = useMemo(() => {
+    const raw = selectFeedbackQuestions({
+      sportContext,
+      answers,
+      exerciseAssessments: assessments,
+      allowedExerciseIds,
+      previouslySelectedIds: engagedConditionalIds,
+      budget: AF2_THRESHOLDS.BUDGET_DEFAULT,
+      af3Hooks,
+      referenceDate: sessionDateStr,
+      memoryContextKey
+    });
+    return annotatePersonalization(raw, memory, {
+      answers,
+      sport: sportContext,
+      coverage: { tags: new Set(raw.coverageTags || []) },
+      referenceDate: sessionDateStr,
+      memoryContextKey
+    });
+  }, [
+    sportContext,
+    answers,
+    assessments,
+    allowedExerciseIds,
+    engagedConditionalIds,
+    af3Hooks,
+    sessionDateStr,
+    memoryContextKey,
+    memory
+  ]);
 
   useEffect(() => {
     const ids = (conditionalSelection.selected || []).map((q) => q.id);
@@ -143,6 +213,35 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
       return changed ? merged : prev;
     });
   }, [conditionalSelection.selected]);
+
+  /** Exposition observable (IntersectionObserver) — ≠ sélection moteur. */
+  const recordObservableExposure = useCallback(
+    (questionId, proof = 'intersection') => {
+      if (!questionId || exposedIdsRef.current.has(questionId)) return;
+      exposedIdsRef.current.add(questionId);
+      const opportunityKey = `${sessionDateStr}:${questionId}:exposed`;
+      setMemory((prev) => {
+        const res = appendMemoryEvent(prev, {
+          id: makeMemoryEventId({
+            type: MEMORY_EVENT_TYPES.EXPOSED,
+            questionId,
+            sessionDate: sessionDateStr,
+            opportunityKey
+          }),
+          type: MEMORY_EVENT_TYPES.EXPOSED,
+          questionId,
+          sessionDate: sessionDateStr,
+          businessDate: sessionDateStr,
+          opportunityKey,
+          at: new Date().toISOString(),
+          payload: { surface: 'contextual', proof }
+        });
+        if (res.ok && !res.deduped) setMemoryDirty(true);
+        return res.memory;
+      });
+    },
+    [sessionDateStr]
+  );
 
   const setCell = useCallback((id, cell) => {
     setAnswers((prev) => {
@@ -193,6 +292,7 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
 
   const canSave = useMemo(() => {
     const hasExisting = Boolean(sessionData?.existingFeedback);
+    if (memoryDirty) return true;
     if (assessmentsDirty) {
       if (hasSignificantExerciseAssessments(assessments) || hasExisting) return true;
     }
@@ -203,7 +303,153 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
     }
     if (hasSignificantCatalogAnswers(patch)) return true;
     return hasExisting && dirtyKeys.size > 0;
-  }, [answers, dirtyKeys, assessments, assessmentsDirty, sessionData?.existingFeedback]);
+  }, [
+    answers,
+    dirtyKeys,
+    assessments,
+    assessmentsDirty,
+    memoryDirty,
+    sessionData?.existingFeedback
+  ]);
+
+  const recordUtilityVote = useCallback(
+    (questionId, vote) => {
+      setUtilityVotes((prev) => ({ ...prev, [questionId]: vote }));
+      recordObservableExposure(questionId, 'direct_interaction');
+      const at = new Date().toISOString();
+      const logicalKey = makeUtilityLogicalKey(questionId, sessionDateStr);
+      setMemory((prev) => {
+        const res = appendMemoryEvent(prev, {
+          id: makeMemoryEventId({
+            type: MEMORY_EVENT_TYPES.UTILITY_VOTE,
+            questionId,
+            sessionDate: sessionDateStr,
+            opportunityKey: logicalKey,
+            suffix: at
+          }),
+          type: MEMORY_EVENT_TYPES.UTILITY_VOTE,
+          questionId,
+          sessionDate: sessionDateStr,
+          businessDate: sessionDateStr,
+          opportunityKey: logicalKey,
+          at,
+          payload: {
+            vote,
+            logicalKey,
+            contextKey: memoryContextKey
+          }
+        });
+        return res.memory;
+      });
+      setMemoryDirty(true);
+    },
+    [sessionDateStr, memoryContextKey, recordObservableExposure]
+  );
+
+  const clearUtilityVote = useCallback(
+    (questionId) => {
+      setUtilityVotes((prev) => {
+        const next = { ...prev };
+        delete next[questionId];
+        return next;
+      });
+      const at = new Date().toISOString();
+      const logicalKey = makeUtilityLogicalKey(questionId, sessionDateStr);
+      setMemory((prev) => {
+        const res = appendMemoryEvent(prev, {
+          id: makeMemoryEventId({
+            type: MEMORY_EVENT_TYPES.UTILITY_VOTE,
+            questionId,
+            sessionDate: sessionDateStr,
+            opportunityKey: logicalKey,
+            suffix: `clear:${at}`
+          }),
+          type: MEMORY_EVENT_TYPES.UTILITY_VOTE,
+          questionId,
+          sessionDate: sessionDateStr,
+          businessDate: sessionDateStr,
+          opportunityKey: logicalKey,
+          at,
+          payload: { cleared: true, logicalKey, contextKey: memoryContextKey }
+        });
+        return res.memory;
+      });
+      setMemoryDirty(true);
+    },
+    [sessionDateStr, memoryContextKey]
+  );
+
+  /**
+   * Préférences globales explicites : persistance immédiate (indépendante du
+   * bouton Enregistrer des réponses). Fermer sans save ne perd pas la pref.
+   */
+  const persistMemoryOnly = useCallback(
+    async (nextMemory) => {
+      if (typeof onSave !== 'function') return;
+      await onSave({
+        date: sessionDateStr,
+        sessionFeedbackMemoryDraft: nextMemory,
+        persistOnly: true,
+        useCatalogCommit: false,
+        catalogDraft: {}
+      });
+    },
+    [onSave, sessionDateStr]
+  );
+
+  const disableQuestionAuto = useCallback(
+    (questionId) => {
+      setMemory((prev) => {
+        const res = setQuestionPreference(prev, questionId, {
+          kind: PREFERENCE_KINDS.AUTO_DISABLE,
+          enabled: true,
+          reason: 'user_explicit',
+          scope: 'global'
+        });
+        const next = res.memory;
+        void persistMemoryOnly(next).catch((err) => {
+          console.error('AF3.1: persistance préférence disable échouée', err);
+          setMemoryDirty(true);
+        });
+        return next;
+      });
+    },
+    [persistMemoryOnly]
+  );
+
+  const enableQuestionAuto = useCallback(
+    (questionId) => {
+      setMemory((prev) => {
+        const res = setQuestionPreference(prev, questionId, {
+          kind: PREFERENCE_KINDS.AUTO_ENABLE,
+          enabled: true,
+          reason: 'user_explicit_reactivate',
+          scope: 'global'
+        });
+        const next = res.memory;
+        void persistMemoryOnly(next).catch((err) => {
+          console.error('AF3.1: persistance préférence enable échouée', err);
+          setMemoryDirty(true);
+        });
+        return next;
+      });
+    },
+    [persistMemoryOnly]
+  );
+
+  const clearPreferenceOnly = useCallback(
+    (questionId) => {
+      setMemory((prev) => {
+        const next = clearQuestionPreference(prev, questionId).memory;
+        void persistMemoryOnly(next).catch((err) => {
+          console.error('AF3.1: persistance clear préférence échouée', err);
+          setMemoryDirty(true);
+        });
+        return next;
+      });
+    },
+    [persistMemoryOnly]
+  );
 
   const rapidAnswered = countAnswered(answers, RAPID_QUESTION_IDS);
 
@@ -281,11 +527,65 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
     const hasLoadSnapshot =
       sessionData?.workoutLoadSnapshot && typeof sessionData.workoutLoadSnapshot === 'object';
 
+    // Événements réponses (une obs / question dirty — pas par slider tick).
+    // Une réponse constitue aussi une preuve d’exposition.
+    let memoryToSave = memory;
+    if (dirtyKeys.size > 0) {
+      const at = new Date().toISOString();
+      for (const qid of dirtyKeys) {
+        const cell = answers[qid] || EMPTY_CELL;
+        const semantic = classifyAnswerSemantics(qid, cell);
+        if (!exposedIdsRef.current.has(qid)) {
+          exposedIdsRef.current.add(qid);
+          const expKey = `${sessionDate}:${qid}:exposed`;
+          const expRes = appendMemoryEvent(memoryToSave, {
+            id: makeMemoryEventId({
+              type: MEMORY_EVENT_TYPES.EXPOSED,
+              questionId: qid,
+              sessionDate,
+              opportunityKey: expKey
+            }),
+            type: MEMORY_EVENT_TYPES.EXPOSED,
+            questionId: qid,
+            sessionDate,
+            businessDate: sessionDate,
+            opportunityKey: expKey,
+            at,
+            payload: { surface: 'answer_proof', proof: 'direct_interaction' }
+          });
+          memoryToSave = expRes.memory;
+        }
+        const res = appendMemoryEvent(memoryToSave, {
+          id: makeMemoryEventId({
+            type: MEMORY_EVENT_TYPES.ANSWERED,
+            questionId: qid,
+            sessionDate,
+            opportunityKey: `answer:${sessionDate}:${qid}`
+          }),
+          type: MEMORY_EVENT_TYPES.ANSWERED,
+          questionId: qid,
+          sessionDate,
+          businessDate: sessionDate,
+          at,
+          payload: {
+            semantic,
+            value: cell.state === ANSWER_STATES.ANSWERED ? cell.value : null,
+            state: cell.state,
+            contextKey: memoryContextKey
+          }
+        });
+        memoryToSave = res.memory;
+      }
+    }
+
     const payload = {
       date: sessionDate,
       catalogDraft,
       catalogContext: { allowedExerciseIds },
       useCatalogCommit: dirtyKeys.size > 0,
+      ...(memoryDirty || memoryToSave !== memory
+        ? { sessionFeedbackMemoryDraft: memoryToSave }
+        : {}),
       ...(assessmentsDirty
         ? {
             exerciseAssessmentsDraft: {
@@ -374,6 +674,15 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
         <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5">
           <SessionFeedbackSummaryBar sessionData={sessionData} />
 
+          <div className="mb-4">
+            <FeedbackPreferencesPanel
+              preferences={memory.preferences}
+              projections={memory.projections}
+              onReactivate={enableQuestionAuto}
+              onClearPreference={clearPreferenceOnly}
+            />
+          </div>
+
           <div className="space-y-5">
             <section className="space-y-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-teal-400/90">
@@ -426,8 +735,12 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
                 {contextualQuestions.map((q) => {
                   const controlType = getQuestion(q.id)?.type;
                   return (
-                    <div
+                    <FeedbackQuestionVisibility
                       key={q.id}
+                      questionId={q.id}
+                      enabled={isOpen}
+                      sectionOpen
+                      onExposed={(id) => recordObservableExposure(id, 'intersection')}
                       className="space-y-2 rounded-xl border border-teal-500/25 bg-teal-500/5 px-3 py-3"
                     >
                       {q.justificationFr && (
@@ -464,7 +777,35 @@ const SessionFeedback = ({ isOpen, onClose, onSave, sessionData }) => {
                       {Array.isArray(q.limits) && q.limits[0] && (
                         <p className="text-[11px] text-slate-500">{q.limits[0]}</p>
                       )}
-                    </div>
+                      {q.personalization?.reactivation?.reactivate && (
+                        <p className="text-[11px] text-amber-200/80">
+                          Question réexaminée : contexte inhabituel.
+                        </p>
+                      )}
+                      <FeedbackUtilityControls
+                        questionId={q.id}
+                        currentVote={utilityVotes[q.id] || null}
+                        onVote={recordUtilityVote}
+                        onClearVote={clearUtilityVote}
+                      />
+                      {memory.preferences?.[q.id]?.kind === PREFERENCE_KINDS.AUTO_DISABLE ? (
+                        <button
+                          type="button"
+                          className="text-[10px] text-slate-500 underline hover:text-slate-300"
+                          onClick={() => enableQuestionAuto(q.id)}
+                        >
+                          Réactiver les propositions auto
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="text-[10px] text-slate-600 underline hover:text-slate-400"
+                          onClick={() => disableQuestionAuto(q.id)}
+                        >
+                          Ne plus proposer automatiquement
+                        </button>
+                      )}
+                    </FeedbackQuestionVisibility>
                   );
                 })}
               </section>

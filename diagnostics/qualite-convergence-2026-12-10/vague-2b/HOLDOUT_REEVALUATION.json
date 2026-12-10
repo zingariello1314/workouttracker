@@ -1,0 +1,41 @@
+{
+  "C01_curl": {
+    "identity": "GO",
+    "facts": "PARTIAL",
+    "population": "GO_targeted",
+    "mechanism": "GO_targeted",
+    "comparability": "GO_when_both_quantified",
+    "thesis": "PARTIAL",
+    "narration": "IMPROVED",
+    "selection": "n/a",
+    "verdict": "PARTIAL"
+  },
+  "C04_dips": {
+    "identity": "GO",
+    "facts": "GO_targeted",
+    "population": "GO_30d_stable / PARTIAL_3m_window_totals_labeled",
+    "mechanism": "GO",
+    "comparability": "GO",
+    "thesis": "PARTIAL_long_horizons_volume_divergence",
+    "narration": "IMPROVED",
+    "verdict": "PARTIAL"
+  },
+  "C05_tractions": {
+    "identity": "GO",
+    "facts": "GO",
+    "population": "GO",
+    "mechanism": "GO",
+    "comparability": "GO",
+    "thesis": "GO_when_both_quantified",
+    "narration": "GO",
+    "verdict": "GO_targeted"
+  },
+  "hyperextension": {
+    "identity": "GO",
+    "population": "GO_10+8",
+    "thesis": "GO_habitual_exceptions",
+    "narration": "GO",
+    "verdict": "GO_targeted"
+  },
+  "note": "No post-hoc rule calibration on holdout expected answers"
+}

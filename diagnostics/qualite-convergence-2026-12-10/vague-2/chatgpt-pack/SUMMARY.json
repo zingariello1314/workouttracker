@@ -1,0 +1,761 @@
+{
+  "schema": "momentum.qualiteConvergence.vague2.summary.v1",
+  "generatedAt": "2026-12-10T08:42:12.130Z",
+  "executionMode": "instrumented_recompute",
+  "git": {
+    "head": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+    "statusShort": "## master...origin/master",
+    "sportDiffStat": "src/utils/sport/analyticalClaim.js                 |   9 +-\n src/utils/sport/collectiveSelection.js             |   5 +-\n src/utils/sport/evaluation/buildAnalyticalAudit.js |  11 +-\n src/utils/sport/parallelTrajectoryComposition.js   | 195 +++++++++++++++++++--\n src/utils/sport/recapEditorialPolish.js            |  10 ++\n src/utils/sport/recapMilestoneEngine.js            |  48 +++--\n src/utils/sport/recapMuscleP32bDiscoveries.js      |   6 +-\n src/utils/sport/recapPeriodDetectDiscoveries.js    |  49 ++++--\n 8 files changed, 287 insertions(+), 46 deletions(-)"
+  },
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "expectedUiDigest": "52cff6af",
+  "expectedLiveCalcDigest": "a58e35de",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "digestMatchUi": false,
+  "digestMatchLiveCalc": true,
+  "comparisonMode": "observational_vs_ui_edition_controlled_vs_live_calc_baseline",
+  "challengesSource": "backup.data.enduranceData.challenges",
+  "end": "2026-12-10",
+  "first": "2026-01-05",
+  "lastSessionInReps": "2026-12-08",
+  "elapsedMs": 197483,
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "ms": 8491,
+      "candidates": 13,
+      "distinctConclusions": 13,
+      "admissible": 4,
+      "selected": 4,
+      "accessible": 13,
+      "priority": 4,
+      "reserve": 9,
+      "dropped": 10,
+      "publicationStatus": {
+        "registryCount": 13,
+        "publishedCount": 13,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 13
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 13,
+        "accessibleExported": 13,
+        "publishedIdentityCount": 13,
+        "accessibleIdentityCount": 13,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-04",
+        "end": "2026-12-10"
+      },
+      "ms": 9858,
+      "candidates": 64,
+      "distinctConclusions": 64,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 64,
+      "priority": 11,
+      "reserve": 53,
+      "dropped": 49,
+      "publicationStatus": {
+        "registryCount": 64,
+        "publishedCount": 64,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 64
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 64,
+        "accessibleExported": 64,
+        "publishedIdentityCount": 64,
+        "accessibleIdentityCount": 64,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-11",
+        "end": "2026-12-10"
+      },
+      "ms": 22332,
+      "candidates": 108,
+      "distinctConclusions": 108,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 109,
+      "priority": 11,
+      "reserve": 98,
+      "dropped": 79,
+      "publicationStatus": {
+        "registryCount": 109,
+        "publishedCount": 109,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 109
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 109,
+        "accessibleExported": 109,
+        "publishedIdentityCount": 109,
+        "accessibleIdentityCount": 109,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-10",
+        "end": "2026-12-10"
+      },
+      "ms": 30742,
+      "candidates": 114,
+      "distinctConclusions": 114,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 120,
+      "priority": 11,
+      "reserve": 109,
+      "dropped": 81,
+      "publicationStatus": {
+        "registryCount": 120,
+        "publishedCount": 120,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 120
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 120,
+        "accessibleExported": 120,
+        "publishedIdentityCount": 120,
+        "accessibleIdentityCount": 120,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-11",
+        "end": "2026-12-10"
+      },
+      "ms": 34725,
+      "candidates": 119,
+      "distinctConclusions": 119,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 127,
+      "priority": 11,
+      "reserve": 116,
+      "dropped": 87,
+      "publicationStatus": {
+        "registryCount": 127,
+        "publishedCount": 127,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 127
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 127,
+        "accessibleExported": 127,
+        "publishedIdentityCount": 127,
+        "accessibleIdentityCount": 127,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-11",
+        "end": "2026-12-10"
+      },
+      "ms": 50095,
+      "candidates": 122,
+      "distinctConclusions": 122,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 126,
+      "priority": 11,
+      "reserve": 115,
+      "dropped": 93,
+      "publicationStatus": {
+        "registryCount": 126,
+        "publishedCount": 126,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 126
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 126,
+        "accessibleExported": 126,
+        "publishedIdentityCount": 126,
+        "accessibleIdentityCount": 126,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-11",
+        "end": "2026-12-10"
+      },
+      "ms": 25702,
+      "candidates": 116,
+      "distinctConclusions": 116,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 122,
+      "priority": 11,
+      "reserve": 111,
+      "dropped": 87,
+      "publicationStatus": {
+        "registryCount": 122,
+        "publishedCount": 122,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 122
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 122,
+        "accessibleExported": 122,
+        "publishedIdentityCount": 122,
+        "accessibleIdentityCount": 122,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-10"
+      },
+      "ms": 13430,
+      "candidates": 118,
+      "distinctConclusions": 118,
+      "admissible": 11,
+      "selected": 11,
+      "accessible": 124,
+      "priority": 11,
+      "reserve": 113,
+      "dropped": 89,
+      "publicationStatus": {
+        "registryCount": 124,
+        "publishedCount": 124,
+        "countGap": 0,
+        "missingFromAccessible": [],
+        "gapAudit": [],
+        "unexplainedCountGaps": [],
+        "lostSilent": [],
+        "unexpected": [],
+        "duplicatesInPublished": 0,
+        "reconciled": true,
+        "countsReconciled": true,
+        "reconciledStrict": true,
+        "finalCatalogAfterPolish": true,
+        "finalAccessibleCount": 124
+      },
+      "finalCatalog": {
+        "schema": "momentum.finalCatalogReconciliation.v3",
+        "method": "identity_sets",
+        "publishedBeforeExportFilter": 124,
+        "accessibleExported": 124,
+        "publishedIdentityCount": 124,
+        "accessibleIdentityCount": 124,
+        "removedByFusedTitleFilter": 0,
+        "removedByIdentity": [],
+        "identityGap": [],
+        "countGapVsPublication": 0,
+        "baseReconciledStrict": true,
+        "reconciledStrict": true,
+        "authoritative": true,
+        "note": "Catalogue exporté aligné sur les identités publiées"
+      },
+      "provenance": "computed_not_rendered",
+      "dom": "not_verified_in_node_replay"
+    }
+  },
+  "schemaOk": true,
+  "integrityOk": false,
+  "cardCount": 805,
+  "claimCount": 805,
+  "populationMetricChecks": {
+    "pass": 49,
+    "fail": 0,
+    "noncomparable": 0,
+    "not_evaluated": 756,
+    "recorded": 805
+  },
+  "proseAuditTotals": {
+    "cardCount": 805,
+    "issueCount": 12
+  },
+  "semanticSportingChecks": {
+    "pass": 212,
+    "fail": 0,
+    "skip": 0,
+    "not_applicable": 7303,
+    "missing_fields": 535,
+    "incomparable": 0,
+    "cards": 805,
+    "rows": 8050,
+    "executed": 212,
+    "applicable": 747
+  },
+  "semanticSportingFails": [],
+  "semanticCompareClasses": {
+    "conclusion_identique": 186,
+    "texte_seulement_modifie": 81,
+    "conclusion_enrichie": 71,
+    "conclusion_remplacee": 30,
+    "conclusion_sortie_legitimement": 10,
+    "conclusion_devenue_invalide": 0,
+    "conclusion_absente_sans_justification": 39
+  },
+  "beforeAuditPath": "C:\\Users\\zinga\\Downloads\\momentum-ANALYTICAL_AUDIT-p8-open-v3-2026-12-10T07-45-28-090Z.json",
+  "beforeLabel": "ui-export-2026-12-10-52cff6af-observational",
+  "exportContract": {
+    "expectedPeriods": [
+      "today",
+      "7d",
+      "30d",
+      "3m",
+      "6m",
+      "1y",
+      "2y",
+      "all"
+    ],
+    "periodsPresent": [
+      "today",
+      "7d",
+      "30d",
+      "3m",
+      "6m",
+      "1y",
+      "2y",
+      "all"
+    ],
+    "cardsPresent": true,
+    "claimsPresent": true,
+    "runFingerprint": "a58e35de",
+    "computationStatus": "computed",
+    "publicationStatus": "computed_not_rendered",
+    "domVerified": false,
+    "completeFlag": true,
+    "incompleteWarningReasons": [
+      "dom_not_verified"
+    ],
+    "note": "complete=true signifie dossiers 8 périodes calculés. L’avertissement DOM reste légitime si aucune vérification navigateur."
+  },
+  "underexplorationSample7d": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_structure,disc_session_family_variant",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées",
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "tested_with_candidate"
+      },
+      {
+        "relation": "session_x_variant",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_variant",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "tested_with_candidate"
+      },
+      {
+        "relation": "session_x_cycle",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        },
+        "rawStatus": "never_tested"
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,unusual_session_decomposition,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory,disc_th_composition_now",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Un bloc dépasse le niveau de séance de ces 7 jours",
+              "3 jours de renforcement consécutifs",
+              "La séance du 8 décembre 2026 s’écarte du profil habituel de la fenêtre"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "tested_with_candidate"
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        },
+        "rawStatus": "never_tested"
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_composed_relative_concentration,disc_muscle_share_shift,disc_ratio_structure",
+            "candidatesExamined": 10,
+            "hypothesesPlausible": [
+              "Les biceps portent 31,4 % du volume de ces 7 jours",
+              "La part attribuée aux avant-bras de ces 7 jours ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de ces 7 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "candidate_kind_present_not_elevated"
+      },
+      {
+        "relation": "frequency_x_volume",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "La baisse de volume se lit dans la composition des familles de séances"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "tested_with_candidate"
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        },
+        "rawStatus": "never_tested"
+      },
+      {
+        "relation": "interruption_x_return",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_collective_return",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "La reprise collective se poursuit cette semaine"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "tested_with_candidate"
+      },
+      {
+        "relation": "sleep_x_activity",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_night,disc_sleep_architecture",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Une nuit plus longue que ton niveau récent",
+              "La continuité du sommeil accompagne tes journées à fort volume"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "candidate_kind_present_not_elevated"
+      },
+      {
+        "relation": "challenge_x_program",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "conditional",
+            "status": "applicability_data_dependent",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "requires_paired_population",
+            "pass4Touches": 0,
+            "limits": null
+          }
+        },
+        "rawStatus": "applicability_data_dependent"
+      }
+    ],
+    "hypothesisTrace": null
+  }
+}

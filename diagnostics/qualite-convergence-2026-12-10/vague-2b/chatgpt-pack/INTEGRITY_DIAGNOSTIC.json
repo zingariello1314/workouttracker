@@ -1,0 +1,27 @@
+{
+  "schema": "momentum.vague2b.integrityDiagnostic.v1",
+  "before": {
+    "integrityOk": false,
+    "errors": [
+      "card_claim_divergence on parallel_traj (16 divergences)"
+    ],
+    "rootCause": "observedValues reused recentReps/prevReps ids for mixed window-total vs per-session values; multi-card same subject duplicated OV"
+  },
+  "after": {
+    "integrityOk": true,
+    "errors": [],
+    "divergences": 0,
+    "reconciledStrictNote": "period reconciledStrict is publication-local; integrityOk is global card↔claim value consistency"
+  },
+  "invariantsExecuted": [
+    "validateCardClaimConsistency",
+    "observedValuesCompatible",
+    "sum_mean_sample when population bound"
+  ],
+  "fix": [
+    "dedupe members by storage subject",
+    "snapshot sessionTotals authority",
+    "unique OV ids with aggregation",
+    "habitual thesis uses session-level populations only"
+  ]
+}

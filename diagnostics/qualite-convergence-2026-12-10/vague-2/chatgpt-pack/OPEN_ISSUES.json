@@ -1,0 +1,52 @@
+[
+  {
+    "id": "F_SNAP_DIGEST",
+    "severity": "info",
+    "blocking": false,
+    "cause": "Fingerprint UI Dec10 52cff6af non reproduit depuis LIVE_INPUTS; digest canonique de calcul = a58e35de (match contrôlé).",
+    "impact": "Comparaison vs édition UI 766 cartes = observationnelle; vs baseline live = contrôlée.",
+    "status": "documented"
+  },
+  {
+    "id": "F11_POPULATION_RESIDUAL",
+    "severity": "medium",
+    "blocking": false,
+    "cause": "756/805 cartes restent not_evaluated faute de triple numérique (total/mean/n) sur la carte; 49 pass après alias totalReps.",
+    "impact": "Couverture validateurs partielle; fail=0 sur le lot évaluable.",
+    "status": "improved_not_complete",
+    "fix": "Élargir le stamping métrique côté producteurs, pas abaisser les seuils."
+  },
+  {
+    "id": "F12_RELATIONS_NEVER_TESTED",
+    "severity": "medium",
+    "blocking": false,
+    "cause": "Même en instrumented_recompute: session_x_cycle, prescribed_x_realized, load_x_sets_x_reps restent never_tested (abstention no_producer_or_trigger).",
+    "impact": "Explorations manquantes sur certaines explications de différences de reps.",
+    "status": "real_gap_not_assembly_artifact"
+  },
+  {
+    "id": "F13_DOM",
+    "severity": "low",
+    "blocking": false,
+    "cause": "Rejeu Node: computed_not_rendered; DOM non vérifié.",
+    "impact": "Avertissement d'incomplétude légitime si le contrat exige DOM.",
+    "status": "acceptable_explicit",
+    "reserve": "acceptable"
+  },
+  {
+    "id": "COMPARE_ABSENT_39",
+    "severity": "medium",
+    "blocking": false,
+    "cause": "semanticCompare: 39 conclusion_absente_sans_justification vs audit UI observationnel (empreinte différente).",
+    "impact": "Ne pas conclure à une perte injustifiée contrôlée; rejouer quand 52cff6af exact sera disponible.",
+    "status": "observational"
+  },
+  {
+    "id": "F05_CAS_C",
+    "severity": "info",
+    "blocking": false,
+    "cause": "Cumul chronométré catalog = 2,65 h (17/119 séances avec minutes) — seuil 100 h non atteignable; carte UI précédente était un sur-affirmation.",
+    "impact": "Aucune carte disc_ms_hours émise (correct Cas C). Titre documentary_present corrigé pour futurs franchissements partiels.",
+    "status": "closed_as_correct_abstention"
+  }
+]

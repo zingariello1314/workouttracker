@@ -1,0 +1,60 @@
+{
+  "sporting": {
+    "pass": 212,
+    "fail": 0,
+    "skip": 0,
+    "not_applicable": 7303,
+    "missing_fields": 535,
+    "incomparable": 0,
+    "cards": 805,
+    "rows": 8050,
+    "executed": 212,
+    "applicable": 747
+  },
+  "sportingFails": [],
+  "population": {
+    "pass": 49,
+    "fail": 0,
+    "noncomparable": 0,
+    "not_evaluated": 756,
+    "recorded": 805
+  },
+  "prose": {
+    "cardCount": 805,
+    "issueCount": 12
+  },
+  "exportContract": {
+    "expectedPeriods": [
+      "today",
+      "7d",
+      "30d",
+      "3m",
+      "6m",
+      "1y",
+      "2y",
+      "all"
+    ],
+    "periodsPresent": [
+      "today",
+      "7d",
+      "30d",
+      "3m",
+      "6m",
+      "1y",
+      "2y",
+      "all"
+    ],
+    "cardsPresent": true,
+    "claimsPresent": true,
+    "runFingerprint": "a58e35de",
+    "computationStatus": "computed",
+    "publicationStatus": "computed_not_rendered",
+    "domVerified": false,
+    "completeFlag": true,
+    "incompleteWarningReasons": [
+      "dom_not_verified"
+    ],
+    "note": "complete=true signifie dossiers 8 périodes calculés. L’avertissement DOM reste légitime si aucune vérification navigateur."
+  },
+  "note": "pass=49 after totalReps alias; remaining not_evaluated lack numeric triple on card"
+}

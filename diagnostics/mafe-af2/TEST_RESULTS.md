@@ -1,13 +1,15 @@
 # AF2 — résultats tests Feedback
 
-**Date :** 2026-12-09
+**Date :** 2026-12-10 (porte validation)  
+**Révision :** AF2-validation-2026-12-10
 
 ## Totaux Feedback
-140 tests (12 suites) — PASS
+**148** tests (13 suites) — PASS
 
 | Suite | n |
 |-------|--:|
-| sessionFeedbackAf2 | 32 |
+| sessionFeedbackAf2 | 35 |
+| sessionFeedbackAf2Validation | 5 |
 | sessionFeedbackAf1 | 21 |
 | sessionFeedbackAf1Gate | 6 |
 | sessionFeedbackCatalog | 30 |
@@ -24,5 +26,5 @@
 `selectFeedbackQuestions` : ~0,20 ms/appel (500 itérations Node).
 
 ## Non exécuté
-- Save IndexedDB live compte perso
+- Save IndexedDB live compte perso / Unlock
 - Pack qual externe (humain)

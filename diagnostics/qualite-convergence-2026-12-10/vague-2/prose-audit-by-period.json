@@ -1,0 +1,151 @@
+{
+  "periods": {
+    "today": {
+      "cardCount": 13,
+      "issueCount": 0,
+      "findings": []
+    },
+    "7d": {
+      "cardCount": 64,
+      "issueCount": 2,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|3|aspect:default",
+          "title": "3 jours de renforcement consécutifs",
+          "period": "7d"
+        },
+        {
+          "type": "overclaim",
+          "id": "personal_threshold_overclaim",
+          "note": "Un petit échantillon asymétrique ne démontre pas un seuil individuel fiable",
+          "kind": "disc_sleep_volume_abstain",
+          "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+          "period": "7d"
+        }
+      ]
+    },
+    "30d": {
+      "cardCount": 109,
+      "issueCount": 2,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "pushPull",
+          "kind": "disc_th_pushPull_journey",
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|30d|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": "30d"
+        },
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+          "title": "Une série de 6 jours de renforcement d’affilée",
+          "period": "30d"
+        }
+      ]
+    },
+    "3m": {
+      "cardCount": 120,
+      "issueCount": 2,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "pushPull",
+          "kind": "disc_th_pushPull_journey",
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|3m|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": "3m"
+        },
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+          "title": "Une série de 6 jours de renforcement d’affilée",
+          "period": "3m"
+        }
+      ]
+    },
+    "6m": {
+      "cardCount": 127,
+      "issueCount": 2,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "pushPull",
+          "kind": "disc_th_pushPull_journey",
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": null
+        },
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+          "title": "Une série de 6 jours de renforcement d’affilée",
+          "period": "6m"
+        }
+      ]
+    },
+    "1y": {
+      "cardCount": 126,
+      "issueCount": 2,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "pushPull",
+          "kind": "disc_th_pushPull_journey",
+          "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+          "title": "Le haut du corps travaille surtout en poussée",
+          "period": null
+        },
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+          "title": "Une série de 6 jours de renforcement d’affilée",
+          "period": "1y"
+        }
+      ]
+    },
+    "2y": {
+      "cardCount": 122,
+      "issueCount": 1,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+          "title": "Une série de 6 jours de renforcement d’affilée",
+          "period": "2y"
+        }
+      ]
+    },
+    "all": {
+      "cardCount": 124,
+      "issueCount": 1,
+      "findings": [
+        {
+          "type": "technical_leak",
+          "match": "streak",
+          "kind": "disc_rhythm_streak",
+          "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+          "title": "Une série de 6 jours de renforcement d’affilée",
+          "period": "all"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "cardCount": 805,
+    "issueCount": 12
+  }
+}

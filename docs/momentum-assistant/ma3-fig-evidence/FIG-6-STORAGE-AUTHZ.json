@@ -1,0 +1,64 @@
+{
+  "kind": "ma3-fig-6-storage-authz",
+  "generatedAt": "2026-12-10T08:14:31.615923+00:00",
+  "cases": [
+    {
+      "name": "dpapi_roundtrip",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "body_not_plaintext_in_db",
+      "expected": false,
+      "observed": false,
+      "pass": true,
+      "protectedFields": [
+        "message content via DPAPI _enc"
+      ]
+    },
+    {
+      "name": "title_field_exposure",
+      "expected": "document_if_plaintext",
+      "observed": true,
+      "pass": true,
+      "unprotectedIfTrue": true,
+      "note": "Si True, titres en clair dans SQLite — limite documentée (pas forensique)."
+    },
+    {
+      "name": "wal_shm_presence_not_proof_of_protection",
+      "expected": "presence_observed_only",
+      "observed": {
+        "wal": false,
+        "shm": false
+      },
+      "pass": true,
+      "note": "Absence WAL/SHM ≠ preuve de protection de ces fichiers lorsqu’ils existent."
+    },
+    {
+      "name": "authz_locked_during_fake_tool",
+      "expected": "locked",
+      "observed": "locked",
+      "pass": true
+    },
+    {
+      "name": "session_revoked_after_lock",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ],
+  "threatModelLimits": {
+    "dpapiScope": "CurrentUser Windows",
+    "sameWindowsAccountCanDecrypt": true,
+    "appOwnerIsolation": "request owner_id checks",
+    "forensicWipeClaimed": false,
+    "networkAbsoluteIsolationClaimed": false
+  },
+  "ma4PrepDoc": "docs/momentum-assistant/MA3-FIG-MA4-PREP.md",
+  "summary": {
+    "passed": 6,
+    "total": 6
+  },
+  "verdict": "GO"
+}

@@ -1,0 +1,2248 @@
+{
+  "A": {
+    "id": "A",
+    "label": "Utilisateur sans historique",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "séance_1_sans_mémoire",
+        "events": [],
+        "sessionDate": "2026-12-01",
+        "decisionAt": "2026-12-01T18:00:00.000Z",
+        "referenceDate": "2026-12-01",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {},
+        "preferences": {},
+        "selected": [
+          {
+            "id": "effort_demand_reason",
+            "af2Relevance": 72,
+            "decision": "selected",
+            "adaptiveState": "new",
+            "reactivation": null,
+            "justificationFr": "Tu as évalué l’effort comme élevé."
+          }
+        ],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": false,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-01T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      }
+    ]
+  },
+  "B": {
+    "id": "B",
+    "label": "Réponses négatives matériel puis changement déclaré",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "none_stable_1",
+        "projectionsBefore": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 1,
+            "answers": 1,
+            "informative": 0,
+            "negativeNone": 1,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-01T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-01T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 1
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 1,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {
+              "habitual": "active"
+            },
+            "preference": null
+          }
+        },
+        "projectionsAfter": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 1,
+            "answers": 1,
+            "informative": 0,
+            "negativeNone": 1,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-01T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-01T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 1
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 1,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {
+              "habitual": "active"
+            },
+            "preference": null
+          }
+        },
+        "sessionDate": "2026-11-01",
+        "decisionAt": "2026-11-01T18:00:00.000Z",
+        "referenceDate": "2026-11-01",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "equipment_changed": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-01T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "none_stable_2",
+        "projectionsBefore": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 2,
+            "answers": 2,
+            "informative": 0,
+            "negativeNone": 2,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-02T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-02T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 2
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 2,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {
+              "habitual": "active"
+            },
+            "preference": null
+          }
+        },
+        "projectionsAfter": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 2,
+            "answers": 2,
+            "informative": 0,
+            "negativeNone": 2,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-02T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-02T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 2
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 2,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {
+              "habitual": "active"
+            },
+            "preference": null
+          }
+        },
+        "sessionDate": "2026-11-02",
+        "decisionAt": "2026-11-02T18:00:00.000Z",
+        "referenceDate": "2026-11-02",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "equipment_changed": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-02T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "none_stable_3",
+        "projectionsBefore": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 3,
+            "answers": 3,
+            "informative": 0,
+            "negativeNone": 3,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-03T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-03T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 3
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 3,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "habitual": "spaced"
+            },
+            "preference": null
+          }
+        },
+        "projectionsAfter": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 3,
+            "answers": 3,
+            "informative": 0,
+            "negativeNone": 3,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-03T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-03T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 3
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 3,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "habitual": "spaced"
+            },
+            "preference": null
+          }
+        },
+        "sessionDate": "2026-11-03",
+        "decisionAt": "2026-11-03T18:00:00.000Z",
+        "referenceDate": "2026-11-03",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "equipment_changed": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-03T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "none_stable_4",
+        "projectionsBefore": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 4,
+            "answers": 4,
+            "informative": 0,
+            "negativeNone": 4,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-04T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-04T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 4
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 4,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "habitual": "spaced"
+            },
+            "preference": null
+          }
+        },
+        "projectionsAfter": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 4,
+            "answers": 4,
+            "informative": 0,
+            "negativeNone": 4,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-04T18:00:00.000Z",
+            "lastAnswerAt": "2026-11-04T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 4
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 4,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "habitual": "spaced"
+            },
+            "preference": null
+          }
+        },
+        "sessionDate": "2026-11-04",
+        "decisionAt": "2026-11-04T18:00:00.000Z",
+        "referenceDate": "2026-11-04",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "equipment_changed": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-04T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "changement_materiel_declare",
+        "sessionDate": "2026-12-05",
+        "decisionAt": "2026-12-05T18:00:00.000Z",
+        "referenceDate": "2026-12-05",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "equipment_changed",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "equipment_changed": {
+            "state": "answered",
+            "value": "yes"
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 4,
+            "answers": 5,
+            "informative": 1,
+            "negativeNone": 4,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-04T18:00:00.000Z",
+            "lastAnswerAt": "2026-12-05T18:00:00.000Z",
+            "lastInformativeAt": "2026-12-05T18:00:00.000Z",
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 4,
+              "yes": 1
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 4,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              },
+              "equipment_changed": {
+                "informative": 1,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "habitual": "spaced",
+              "equipment_changed": "active"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "equipment_changed",
+          "decisionAt": "2026-12-05T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        },
+        "projectionsAfter": {
+          "equipment_changed": {
+            "questionId": "equipment_changed",
+            "exposures": 4,
+            "answers": 5,
+            "informative": 1,
+            "negativeNone": 4,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-11-04T18:00:00.000Z",
+            "lastAnswerAt": "2026-12-05T18:00:00.000Z",
+            "lastInformativeAt": "2026-12-05T18:00:00.000Z",
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 4,
+              "yes": 1
+            },
+            "contextStats": {
+              "habitual": {
+                "informative": 0,
+                "lowValue": 4,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              },
+              "equipment_changed": {
+                "informative": 1,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 0,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "habitual": "spaced",
+              "equipment_changed": "active"
+            },
+            "preference": null
+          }
+        }
+      }
+    ]
+  },
+  "C": {
+    "id": "C",
+    "label": "Douleur absente puis déclarée",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "douleur_absente_1",
+        "sessionDate": "2026-11-11",
+        "decisionAt": "2026-11-11T18:00:00.000Z",
+        "referenceDate": "2026-11-11",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "pain_presence": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "pain_presence": {
+            "questionId": "pain_presence",
+            "exposures": 0,
+            "answers": 1,
+            "informative": 0,
+            "negativeNone": 1,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": "2026-11-11T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 1
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-11T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        },
+        "note": "dimension douleur non dormie automatiquement"
+      },
+      {
+        "label": "douleur_absente_2",
+        "sessionDate": "2026-11-12",
+        "decisionAt": "2026-11-12T18:00:00.000Z",
+        "referenceDate": "2026-11-12",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "pain_presence": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "pain_presence": {
+            "questionId": "pain_presence",
+            "exposures": 0,
+            "answers": 2,
+            "informative": 0,
+            "negativeNone": 2,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": "2026-11-12T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 2
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-12T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        },
+        "note": "dimension douleur non dormie automatiquement"
+      },
+      {
+        "label": "douleur_absente_3",
+        "sessionDate": "2026-11-13",
+        "decisionAt": "2026-11-13T18:00:00.000Z",
+        "referenceDate": "2026-11-13",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "pain_presence": {
+            "state": "answered",
+            "value": "no"
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "pain_presence": {
+            "questionId": "pain_presence",
+            "exposures": 0,
+            "answers": 3,
+            "informative": 0,
+            "negativeNone": 3,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": "2026-11-13T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 3
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-11-13T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        },
+        "note": "dimension douleur non dormie automatiquement"
+      },
+      {
+        "label": "douleur_declaree",
+        "sessionDate": "2026-12-08",
+        "decisionAt": "2026-12-08T18:00:00.000Z",
+        "referenceDate": "2026-12-08",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "habitual",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "pain_presence": {
+            "state": "answered",
+            "value": "yes"
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "pain_presence": {
+            "questionId": "pain_presence",
+            "exposures": 0,
+            "answers": 3,
+            "informative": 0,
+            "negativeNone": 3,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": "2026-11-13T18:00:00.000Z",
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "no": 3
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "habitual",
+          "decisionAt": "2026-12-08T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      }
+    ]
+  },
+  "D": {
+    "id": "D",
+    "label": "Question effort jugée inutile → sommeil / réactivation",
+    "kind": "synthetic",
+    "anomalyFixed": "dormant_no_publication",
+    "sessions": [
+      {
+        "label": "apres_2_votes_inutiles",
+        "sessionDate": "2026-12-01",
+        "decisionAt": "2026-12-01T18:00:00.000Z",
+        "referenceDate": "2026-12-01",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2026-11-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {
+              "effort_need": {
+                "informative": 0,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 2,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {
+              "effort_need": "dormant"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "dormant_no_publication",
+            "details": [
+              "af3_dormant_block",
+              "ordinary_solicitation_blocked"
+            ]
+          }
+        ],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-01T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": [
+            {
+              "id": "effort_demand_reason",
+              "decision": "dormant_no_publication",
+              "details": [
+                "af3_dormant_block",
+                "ordinary_solicitation_blocked"
+              ]
+            }
+          ]
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        },
+        "adaptiveState": "dormant"
+      },
+      {
+        "label": "contexte_ordinaire_pas_de_reactivation",
+        "sessionDate": "2026-12-08",
+        "decisionAt": "2026-12-08T18:00:00.000Z",
+        "referenceDate": "2026-12-08",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2026-11-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {
+              "effort_need": {
+                "informative": 0,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 2,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {
+              "effort_need": "dormant"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "dormant_no_publication",
+            "details": [
+              "af3_dormant_block",
+              "ordinary_solicitation_blocked"
+            ]
+          }
+        ],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-08T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": [
+            {
+              "id": "effort_demand_reason",
+              "decision": "dormant_no_publication",
+              "details": [
+                "af3_dormant_block",
+                "ordinary_solicitation_blocked"
+              ]
+            }
+          ]
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "nouveau_contexte_exercice",
+        "sessionDate": "2026-12-09",
+        "decisionAt": "2026-12-09T18:00:00.000Z",
+        "referenceDate": "2026-12-09",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "new_exercise",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          },
+          "execution_quality": {
+            "state": "answered",
+            "value": 3
+          }
+        },
+        "sportContext": {
+          "hasNewExercise": true
+        },
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2026-11-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {
+              "effort_need": {
+                "informative": 0,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 2,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {
+              "effort_need": "dormant"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "af2Relevance": 74,
+            "decision": "selected",
+            "adaptiveState": "new",
+            "reactivation": null,
+            "justificationFr": "La qualité d’exécution signalée mérite une précision."
+          },
+          {
+            "id": "effort_demand_reason",
+            "af2Relevance": 68,
+            "decision": "selected",
+            "adaptiveState": "active",
+            "reactivation": {
+              "reactivate": true,
+              "reason": "contextual_signal",
+              "signals": [
+                {
+                  "id": "new_context_for_effort",
+                  "note": "Contexte nouveau pertinent pour la demande d’effort"
+                }
+              ],
+              "contextKey": "new_exercise",
+              "limits": [
+                "Ne pas conclure de causalité automatique.",
+                "Ne contourne pas éligibilité/couverture/hard_block."
+              ]
+            },
+            "justificationFr": "Tu as évalué l’effort comme élevé."
+          }
+        ],
+        "rejected": [
+          {
+            "id": "technique_sacrificed",
+            "decision": "budget_exceeded",
+            "relevance": 52
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40
+          }
+        ],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "new_exercise",
+          "decisionAt": "2026-12-09T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      }
+    ]
+  },
+  "E": {
+    "id": "E",
+    "label": "Utile mais répétitive → espacement",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "spaced_with_useful",
+        "sessionDate": "2026-11-04",
+        "decisionAt": "2026-11-04T18:00:00.000Z",
+        "referenceDate": "2026-11-04",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 1,
+            "votesUseless": 0,
+            "votesRepetitive": 2,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "too_repetitive",
+            "lastUtilityAt": "2026-11-03T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {
+              "effort_need": {
+                "informative": 0,
+                "lowValue": 0,
+                "votesUseful": 1,
+                "votesUseless": 0,
+                "votesRepetitive": 2
+              }
+            },
+            "adaptiveState": "spaced",
+            "adaptiveStateByContext": {
+              "effort_need": "spaced"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [
+          {
+            "id": "effort_demand_reason",
+            "af2Relevance": 46,
+            "decision": "selected",
+            "adaptiveState": "spaced",
+            "reactivation": null,
+            "justificationFr": "Tu as évalué l’effort comme élevé."
+          }
+        ],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-11-04T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        },
+        "adaptiveState": "spaced",
+        "votes": {
+          "useful": 1,
+          "repetitive": 2
+        }
+      }
+    ]
+  },
+  "F": {
+    "id": "F",
+    "label": "Désactivation explicite + réactivation manuelle",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "disabled",
+        "sessionDate": "2026-12-02",
+        "decisionAt": "2026-12-02T18:00:00.000Z",
+        "referenceDate": "2026-12-02",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {},
+            "contextStats": {},
+            "adaptiveState": "new",
+            "adaptiveStateByContext": {},
+            "preference": {
+              "questionId": "effort_demand_reason",
+              "kind": "auto_disable",
+              "enabled": true,
+              "at": "2026-12-01T10:00:00.000Z",
+              "reason": "user_explicit",
+              "scope": "global"
+            }
+          }
+        },
+        "preferences": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "kind": "auto_disable",
+            "enabled": true,
+            "at": "2026-12-01T10:00:00.000Z",
+            "reason": "user_explicit",
+            "scope": "global"
+          }
+        },
+        "selected": [],
+        "rejected": [],
+        "excluded": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "explicitly_disabled",
+            "details": [
+              "af3_hard_block"
+            ]
+          }
+        ],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-02T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [
+            {
+              "id": "effort_demand_reason",
+              "decision": "explicitly_disabled",
+              "details": [
+                "af3_hard_block"
+              ]
+            }
+          ],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "strong_signal_still_blocked",
+        "sessionDate": "2026-12-03",
+        "decisionAt": "2026-12-03T18:00:00.000Z",
+        "referenceDate": "2026-12-03",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 10
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {},
+            "contextStats": {},
+            "adaptiveState": "new",
+            "adaptiveStateByContext": {},
+            "preference": {
+              "questionId": "effort_demand_reason",
+              "kind": "auto_disable",
+              "enabled": true,
+              "at": "2026-12-01T10:00:00.000Z",
+              "reason": "user_explicit",
+              "scope": "global"
+            }
+          },
+          "effort": {
+            "questionId": "effort",
+            "exposures": 0,
+            "answers": 1,
+            "informative": 1,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": "2026-12-03T18:00:00.000Z",
+            "lastInformativeAt": "2026-12-03T18:00:00.000Z",
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "10": 1
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "kind": "auto_disable",
+            "enabled": true,
+            "at": "2026-12-01T10:00:00.000Z",
+            "reason": "user_explicit",
+            "scope": "global"
+          }
+        },
+        "selected": [],
+        "rejected": [],
+        "excluded": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "explicitly_disabled",
+            "details": [
+              "af3_hard_block"
+            ]
+          }
+        ],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-03T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [
+            {
+              "id": "effort_demand_reason",
+              "decision": "explicitly_disabled",
+              "details": [
+                "af3_hard_block"
+              ]
+            }
+          ],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "manual_reactivate",
+        "sessionDate": "2026-12-04",
+        "decisionAt": "2026-12-04T18:00:00.000Z",
+        "referenceDate": "2026-12-04",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {},
+            "contextStats": {},
+            "adaptiveState": "new",
+            "adaptiveStateByContext": {},
+            "preference": {
+              "questionId": "effort_demand_reason",
+              "kind": "auto_enable",
+              "enabled": true,
+              "at": "2026-12-04T10:00:00.000Z",
+              "reason": "user_explicit_reactivate",
+              "scope": "global"
+            }
+          },
+          "effort": {
+            "questionId": "effort",
+            "exposures": 0,
+            "answers": 1,
+            "informative": 1,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": "2026-12-03T18:00:00.000Z",
+            "lastInformativeAt": "2026-12-03T18:00:00.000Z",
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "10": 1
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "kind": "auto_enable",
+            "enabled": true,
+            "at": "2026-12-04T10:00:00.000Z",
+            "reason": "user_explicit_reactivate",
+            "scope": "global"
+          }
+        },
+        "selected": [
+          {
+            "id": "effort_demand_reason",
+            "af2Relevance": 72,
+            "decision": "selected",
+            "adaptiveState": "new",
+            "reactivation": null,
+            "justificationFr": "Tu as évalué l’effort comme élevé."
+          }
+        ],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-04T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      }
+    ]
+  },
+  "G": {
+    "id": "G",
+    "label": "Même question, deux contextes",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "effort_need_dormant",
+        "sessionDate": "2026-12-01",
+        "decisionAt": "2026-12-01T18:00:00.000Z",
+        "referenceDate": "2026-12-01",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2026-11-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {
+              "effort_need": {
+                "informative": 0,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 2,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {
+              "effort_need": "dormant"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "dormant_no_publication",
+            "details": [
+              "af3_dormant_block",
+              "ordinary_solicitation_blocked"
+            ]
+          }
+        ],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-01T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": [
+            {
+              "id": "effort_demand_reason",
+              "decision": "dormant_no_publication",
+              "details": [
+                "af3_dormant_block",
+                "ordinary_solicitation_blocked"
+              ]
+            }
+          ]
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "tech_need_not_generalized",
+        "sessionDate": "2026-12-02",
+        "decisionAt": "2026-12-02T18:00:00.000Z",
+        "referenceDate": "2026-12-02",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "tech_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "execution_quality": {
+            "state": "answered",
+            "value": 3
+          },
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2026-11-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {
+              "effort_need": {
+                "informative": 0,
+                "lowValue": 0,
+                "votesUseful": 0,
+                "votesUseless": 2,
+                "votesRepetitive": 0
+              }
+            },
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {
+              "effort_need": "dormant"
+            },
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [
+          {
+            "id": "technique_limiter",
+            "af2Relevance": 74,
+            "decision": "selected",
+            "adaptiveState": "new",
+            "reactivation": null,
+            "justificationFr": "La qualité d’exécution signalée mérite une précision."
+          },
+          {
+            "id": "effort_demand_reason",
+            "af2Relevance": 68,
+            "decision": "selected",
+            "adaptiveState": "active",
+            "reactivation": null,
+            "justificationFr": "Tu as évalué l’effort comme élevé."
+          }
+        ],
+        "rejected": [
+          {
+            "id": "technique_sacrificed",
+            "decision": "budget_exceeded",
+            "relevance": 52
+          },
+          {
+            "id": "concentration_maintained",
+            "decision": "budget_exceeded",
+            "relevance": 40
+          }
+        ],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "tech_need",
+          "decisionAt": "2026-12-02T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      }
+    ]
+  },
+  "H": {
+    "id": "H",
+    "label": "Temporalité — past/future vs décision",
+    "kind": "synthetic",
+    "note": "Dates 2099-* = convention fixture, pas date de génération diagnostic",
+    "sessions": [
+      {
+        "label": "historique_sans_futur",
+        "sessionDate": "2026-12-01",
+        "decisionAt": "2026-12-01T18:00:00.000Z",
+        "referenceDate": "2026-12-01",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2099-01-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {},
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [
+          {
+            "id": "effort_demand_reason",
+            "af2Relevance": 70,
+            "decision": "selected",
+            "adaptiveState": "active",
+            "reactivation": null,
+            "justificationFr": "Tu as évalué l’effort comme élevé."
+          }
+        ],
+        "rejected": [],
+        "excluded": [],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2026-12-01T18:00:00.000Z",
+          "asOf": "2026-12-01T18:00:00.000Z",
+          "explicitlyDisabled": [],
+          "dormantBlocked": []
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      },
+      {
+        "label": "live_avec_tous_events",
+        "sessionDate": "2099-01-03",
+        "decisionAt": "2099-01-03T18:00:00.000Z",
+        "referenceDate": "2099-01-03",
+        "diagnosticGeneratedAt": "2026-12-10T08:37:06.552Z",
+        "memoryContextKey": "effort_need",
+        "policy": {
+          "MIN_EXPOSURES_FOR_SPACING": 3,
+          "NEGATIVE_NONE_FOR_SPACING": 3,
+          "USELESS_VOTES_FOR_DORMANT": 2,
+          "REPETITIVE_VOTES_FOR_SPACING": 2,
+          "SPACING_DAYS": 5,
+          "DORMANT_DAYS": 14,
+          "MIN_OBS_FOR_CONFIDENCE": 3
+        },
+        "answersExact": {
+          "effort": {
+            "state": "answered",
+            "value": 9
+          }
+        },
+        "sportContext": null,
+        "projectionsBefore": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 2,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": "useless_in_context",
+            "lastUtilityAt": "2099-01-02T10:00:00.000Z",
+            "valueCounts": {},
+            "contextStats": {},
+            "adaptiveState": "dormant",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        },
+        "preferences": {},
+        "selected": [],
+        "rejected": [],
+        "excluded": [
+          {
+            "id": "effort_demand_reason",
+            "decision": "dormant_no_publication",
+            "details": [
+              "af3_dormant_block",
+              "ordinary_solicitation_blocked"
+            ]
+          }
+        ],
+        "personalizationMeta": {
+          "memoryPresent": true,
+          "policyVersion": "AF3.1-2026-12-10",
+          "contextKey": "effort_need",
+          "decisionAt": "2099-01-03T18:00:00.000Z",
+          "asOf": null,
+          "explicitlyDisabled": [],
+          "dormantBlocked": [
+            {
+              "id": "effort_demand_reason",
+              "decision": "dormant_no_publication",
+              "details": [
+                "af3_dormant_block",
+                "ordinary_solicitation_blocked"
+              ]
+            }
+          ]
+        },
+        "filterLevels": {
+          "eligibility": "éligibilité catalogue + réponses",
+          "preference_hard": "hard_block → explicitly_disabled",
+          "adaptive_dormant": "dormant_block → dormant_no_publication",
+          "coverage": "already_covered",
+          "relevance": "low_relevance / soft_reduce",
+          "arbitration": "budget / redondance / profondeur"
+        }
+      }
+    ]
+  },
+  "I": {
+    "id": "I",
+    "label": "Modification, annulation, fusion",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "after_modify_clear_merge",
+        "votesUseless": 0,
+        "votesUseful": 0,
+        "eventCount": 3,
+        "resurrected": false,
+        "projectionsAfter": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 0,
+            "answers": 0,
+            "informative": 0,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": null,
+            "lastAnswerAt": null,
+            "lastInformativeAt": null,
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {},
+            "contextStats": {},
+            "adaptiveState": "new",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        }
+      }
+    ]
+  },
+  "J": {
+    "id": "J",
+    "label": "Exposition réelle vs sélection",
+    "kind": "synthetic",
+    "sessions": [
+      {
+        "label": "selected_not_exposed",
+        "exposures": 0,
+        "note": "SELECTED n’incrémente pas exposures"
+      },
+      {
+        "label": "exposed_then_answered",
+        "exposures": 1,
+        "answers": 1,
+        "projectionsAfter": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "exposures": 1,
+            "answers": 1,
+            "informative": 1,
+            "negativeNone": 0,
+            "unknown": 0,
+            "declined": 0,
+            "skipped": 0,
+            "votesUseful": 0,
+            "votesUseless": 0,
+            "votesRepetitive": 0,
+            "lastExposureAt": "2026-12-01T10:01:00.000Z",
+            "lastAnswerAt": "2026-12-01T10:02:00.000Z",
+            "lastInformativeAt": "2026-12-01T10:02:00.000Z",
+            "lastUtilityVote": null,
+            "lastUtilityAt": null,
+            "valueCounts": {
+              "volume": 1
+            },
+            "contextStats": {},
+            "adaptiveState": "active",
+            "adaptiveStateByContext": {},
+            "preference": null
+          }
+        }
+      }
+    ]
+  }
+}

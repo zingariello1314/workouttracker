@@ -46,5 +46,7 @@ export function createAssistantHostClient() {
     start: () => hostApi('POST', '/api/v1/assistant-host/start'),
     stop: () => hostApi('POST', '/api/v1/assistant-host/stop'),
     pairChallenge: () => hostApi('POST', '/api/v1/assistant-host/pair-challenge'),
+    privacyLock: () => hostApi('POST', '/api/v1/assistant-host/privacy-lock'),
+    privacyUnlock: () => hostApi('POST', '/api/v1/assistant-host/privacy-unlock'),
   };
 }

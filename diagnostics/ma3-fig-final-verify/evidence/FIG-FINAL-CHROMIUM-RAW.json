@@ -1,0 +1,242 @@
+{
+  "failed": true,
+  "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Espace de travail/i })\n\n    at openWorkspace (C:\\Users\\zinga\\Desktop\\momentum\\scripts\\ma3_fig_final_verify_chromium.mjs:536:12)\n    at async main (C:\\Users\\zinga\\Desktop\\momentum\\scripts\\ma3_fig_final_verify_chromium.mjs:709:3)",
+  "events": [
+    {
+      "t": "2026-12-10T09:29:43.447Z",
+      "step": "begin",
+      "base": "http://127.0.0.1:3001",
+      "isoHome": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\ma3-fig-final-verify\\assistant-home",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "open": true,
+          "ms": 2
+        },
+        "8000": {
+          "ok": true,
+          "open": true,
+          "ms": 1
+        },
+        "8791": {
+          "ok": true,
+          "open": true,
+          "ms": 1
+        },
+        "11434": {
+          "ok": true,
+          "open": true,
+          "ms": 1
+        }
+      }
+    },
+    {
+      "t": "2026-12-10T09:29:43.482Z",
+      "step": "ASSERT_OK:backend_exposes_privacy_lock",
+      "paths": [
+        "/api/v1/assistant-host/status",
+        "/api/v1/assistant-host/start",
+        "/api/v1/assistant-host/stop",
+        "/api/v1/assistant-host/pair-challenge",
+        "/api/v1/assistant-host/privacy-lock",
+        "/api/v1/assistant-host/privacy-unlock"
+      ]
+    },
+    {
+      "t": "2026-12-10T09:30:41.858Z",
+      "step": "home_ready",
+      "ready": "unlocked"
+    },
+    {
+      "t": "2026-12-10T09:30:52.142Z",
+      "step": "login_form_missing_fallback_inject"
+    },
+    {
+      "t": "2026-12-10T09:30:53.479Z",
+      "step": "seed_server_auth",
+      "used": {
+        "name": "WorkoutTrackerAuthDB",
+        "version": 1,
+        "stores": [
+          "authState",
+          "userAvatars",
+          "users"
+        ]
+      },
+      "accessLen": 221
+    },
+    {
+      "t": "2026-12-10T09:31:37.880Z",
+      "step": "auth_state",
+      "access": true,
+      "accessLen": 221,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "t": "2026-12-10T09:31:42.125Z",
+      "step": "app_lock_pin_seeded",
+      "stored": true,
+      "used": "MomentumAppLockDB",
+      "saltLen": 32,
+      "hashLen": 64
+    },
+    {
+      "t": "2026-12-10T09:31:45.189Z",
+      "step": "seed_server_auth",
+      "used": {
+        "name": "WorkoutTrackerAuthDB",
+        "version": 1,
+        "stores": [
+          "authState",
+          "userAvatars",
+          "users"
+        ]
+      },
+      "accessLen": 221
+    },
+    {
+      "t": "2026-12-10T09:34:29.052Z",
+      "step": "opened_intelligence",
+      "workspaceVisible": false
+    },
+    {
+      "t": "2026-12-10T09:34:31.525Z",
+      "step": "pair_challenge_host",
+      "status": 200,
+      "ok": true,
+      "codeLen": 6
+    },
+    {
+      "t": "2026-12-10T09:34:31.590Z",
+      "step": "pair_redeem_fetch",
+      "status": 200,
+      "hasToken": true
+    },
+    {
+      "t": "2026-12-10T09:36:02.357Z",
+      "step": "opened_intelligence",
+      "workspaceVisible": true
+    },
+    {
+      "t": "2026-12-10T09:36:02.789Z",
+      "step": "pair_session_present",
+      "session": true
+    },
+    {
+      "t": "2026-12-10T09:36:02.789Z",
+      "step": "ASSERT_OK:trinity_paired"
+    },
+    {
+      "t": "2026-12-10T09:36:03.633Z",
+      "step": "opened_workspace"
+    },
+    {
+      "t": "2026-12-10T09:36:05.182Z",
+      "step": "opened_workspace"
+    },
+    {
+      "t": "2026-12-10T09:36:05.302Z",
+      "step": "chat_sent",
+      "preview": "Mémorise exactement ce marqueur synthétique : FIGV_SECRET_mx"
+    },
+    {
+      "t": "2026-12-10T09:36:05.325Z",
+      "step": "chat_wait",
+      "needle": "ACK_FIGV_SECRET_mxhd3sog",
+      "ok": true
+    },
+    {
+      "t": "2026-12-10T09:36:05.325Z",
+      "step": "ASSERT_OK:qwen_ack_marker",
+      "marker": "FIGV_SECRET_mxhd3sog"
+    },
+    {
+      "t": "2026-12-10T09:36:05.588Z",
+      "step": "ASSERT_OK:session_token_a"
+    },
+    {
+      "t": "2026-12-10T09:36:05.983Z",
+      "step": "ASSERT_OK:works_list_before_lock",
+      "status": 200
+    },
+    {
+      "t": "2026-12-10T09:36:55.935Z",
+      "step": "opened_intelligence",
+      "workspaceVisible": true
+    },
+    {
+      "t": "2026-12-10T09:36:56.870Z",
+      "step": "ui_start_clicked"
+    },
+    {
+      "t": "2026-12-10T09:36:58.839Z",
+      "step": "pair_challenge_host",
+      "status": 200,
+      "ok": true,
+      "codeLen": 6
+    },
+    {
+      "t": "2026-12-10T09:36:58.883Z",
+      "step": "pair_redeem_fetch",
+      "status": 200,
+      "hasToken": true
+    },
+    {
+      "t": "2026-12-10T09:39:09.699Z",
+      "step": "opened_intelligence",
+      "workspaceVisible": false
+    },
+    {
+      "t": "2026-12-10T09:39:12.143Z",
+      "step": "pair_session_present",
+      "session": true
+    },
+    {
+      "t": "2026-12-10T09:39:12.144Z",
+      "step": "ASSERT_OK:tab2_paired"
+    },
+    {
+      "t": "2026-12-10T09:39:12.146Z",
+      "step": "tokens",
+      "aLen": 43,
+      "bLen": 43,
+      "same": false
+    }
+  ],
+  "assertions": [
+    {
+      "name": "backend_exposes_privacy_lock",
+      "pass": true,
+      "paths": [
+        "/api/v1/assistant-host/status",
+        "/api/v1/assistant-host/start",
+        "/api/v1/assistant-host/stop",
+        "/api/v1/assistant-host/pair-challenge",
+        "/api/v1/assistant-host/privacy-lock",
+        "/api/v1/assistant-host/privacy-unlock"
+      ]
+    },
+    {
+      "name": "trinity_paired",
+      "pass": true
+    },
+    {
+      "name": "qwen_ack_marker",
+      "pass": true,
+      "marker": "FIGV_SECRET_mxhd3sog"
+    },
+    {
+      "name": "session_token_a",
+      "pass": true
+    },
+    {
+      "name": "works_list_before_lock",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "tab2_paired",
+      "pass": true
+    }
+  ]
+}

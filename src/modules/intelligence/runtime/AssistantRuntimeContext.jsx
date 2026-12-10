@@ -175,9 +175,43 @@ export function AssistantRuntimeProvider({ children }) {
   );
 
   const revokeSession = useCallback(async () => {
-    await clientRef.current.revokeSession();
+    await clientRef.current.revokeSession({ scope: 'owner' });
     setSessionPresent(false);
+    setHealth(null);
+    setProvider(null);
     await refresh();
+  }, [refresh]);
+
+  // Verrouillage Momentum → révocation session + purge caches privés (pas un simple masquage).
+  useEffect(() => {
+    const onLocked = () => {
+      void (async () => {
+        try {
+          await clientRef.current.revokeSession({ scope: 'owner' });
+        } catch {
+          try {
+            clientRef.current.clearSession();
+          } catch {
+            /* ignore */
+          }
+        }
+        setSessionPresent(false);
+        setHealth(null);
+        setProvider(null);
+        setPairOpen(false);
+        setLastError(null);
+        await refresh();
+      })();
+    };
+    const onStorage = (e) => {
+      if (e.key === 'mi.assistant.privacyEpoch' && e.newValue) onLocked();
+    };
+    window.addEventListener('momentum:app-locked', onLocked);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('momentum:app-locked', onLocked);
+      window.removeEventListener('storage', onStorage);
+    };
   }, [refresh]);
 
   const healthOk = health?.status === 200;

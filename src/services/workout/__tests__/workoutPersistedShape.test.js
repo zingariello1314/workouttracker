@@ -34,6 +34,23 @@ describe('projectPersistedWorkout', () => {
     expect(projected.reps['2026-01-01_12']).toBe('8');
   });
 
+  it('conserve sessionFeedbackMemory (AF3.1 persistance)', () => {
+    const memory = {
+      schemaVersion: 1,
+      policyVersion: 'AF3.1-2026-12-10',
+      events: [{ id: 'e1', type: 'utility_vote', questionId: 'effort_demand_reason' }],
+      projections: { effort_demand_reason: { adaptiveState: 'dormant', votesUseless: 2 } },
+      preferences: {
+        effort_demand_reason: { kind: 'auto_disable', enabled: true }
+      }
+    };
+    const projected = projectPersistedWorkout({ sessionFeedbackMemory: memory });
+    expect(projected.sessionFeedbackMemory).toEqual(memory);
+    expect(projected.sessionFeedbackMemory.preferences.effort_demand_reason.kind).toBe(
+      'auto_disable'
+    );
+  });
+
   it('un aller-retour fusion d’import conserve ces champs', () => {
     const imported = projectPersistedWorkout({
       reps: { '2026-03-01_1': '10' },

@@ -1,0 +1,42 @@
+{
+  "livePath": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\m3-qual-audit-2026-12-09\\replay\\LIVE_INPUTS.json",
+  "challengesSource": "backup.data.enduranceData.challenges",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "end": "2026-12-10",
+  "first": "2026-01-05",
+  "last": "2026-12-08",
+  "programId": "default-program",
+  "memoryPresent": true,
+  "sourceKeyCounts": {
+    "reps": 884,
+    "checked": 890,
+    "weights": 625,
+    "setLogs": 674,
+    "garminDays": 416
+  }
+}

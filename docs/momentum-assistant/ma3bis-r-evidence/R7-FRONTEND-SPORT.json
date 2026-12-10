@@ -1,0 +1,40 @@
+{
+  "kind": "ma3bis-r-r7-frontend-sport",
+  "generatedAt": "2026-12-10T07:25:44.431553+00:00",
+  "workspaceOperationsPresent": {
+    "list": true,
+    "search": true,
+    "rename": true,
+    "pin": true,
+    "archive": true,
+    "delete": true,
+    "export": true,
+    "selectionRestore": true
+  },
+  "modules": {
+    "WorkspaceSpace": true,
+    "SystemSpace": true,
+    "HomeOrAccueil": true
+  },
+  "ports": {
+    "frontend_3001": true,
+    "backend_8000": true,
+    "assistant_8791": true
+  },
+  "sport": {
+    "noSportEngineModified": true,
+    "chromiumPath": {
+      "executed": false,
+      "planned": "Workspace → gen active → Sport fixture → retour Workspace"
+    },
+    "perfWithWithoutGen": {
+      "executed": false,
+      "note": "Mesure UI différée si Chromium indisponible ; pas de modification données sport réelles."
+    }
+  },
+  "destructiveSportDataTouched": false,
+  "chromiumExecuted": false,
+  "verdict": "GO_CONDITIONNEL",
+  "rationale": "Contrats UI et non-régression structurelle vérifiés ; parcours Chromium Workspace↔Sport reste à exécuter pour clôture complète.",
+  "staticPass": true
+}

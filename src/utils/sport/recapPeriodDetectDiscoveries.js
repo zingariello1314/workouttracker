@@ -41,6 +41,7 @@ import {
 } from './analyticalClaim';
 import { baselineTraceMetrics } from './recapPersonalBaselines';
 import { familyFadeTitle, possessiveMuscleShare } from './recapPeriodVoice';
+import { isPluralExerciseLabel } from './recapComposedNarration';
 import { sameNameActiveDuringGap } from './movementIdentity';
 import { assessHistoricalPlans, programPracticeCard } from './plannedVsPerformedAssessment';
 import { exploreSameFormatTimeChange } from './challengeFormatTimeAnalysis';
@@ -518,10 +519,18 @@ export function detectDiscoveries(cmp, extras = {}) {
         ? (() => {
             const dur = describeActivityDuration(p);
             const durationUnknown = /aucune durée/i.test(dur);
-            // Inconnu ≠ zéro : ne pas affirmer que les séances « restent longues »
-            // quand aucune durée de renforcement n’est mesurée sur la population.
-            if (durationUnknown) {
-              return `Les journées actives restent chargées en répétitions (≈${fmtInt(p.repsPerSession)} / journée). Ce qui change, c’est le nombre de journées, pas le volume moyen par journée active — aucune durée de séance comparable n’est enregistrée pour soutenir une affirmation sur la longueur`;
+            const durationPartialChallenge =
+              p.durationContract?.minutesMostlyChallenge === true ||
+              p.minutesMostlyChallenge === true ||
+              /chronométrées sur les défis/i.test(dur);
+            // Inconnu ≠ zéro ; durée partielle de défis ≠ durée des séances de renforcement.
+            // Ne jamais dire « séances restent longues » hors couverture de durée comparable.
+            if (durationUnknown || durationPartialChallenge) {
+              return `Les journées actives restent chargées en répétitions (≈${fmtInt(p.repsPerSession)} / journée). Ce qui change, c’est le nombre de journées, pas le volume moyen par journée active — ${
+                durationPartialChallenge
+                  ? 'les minutes chronométrées sur les défis ne démontrent pas la durée de chaque séance'
+                  : 'aucune durée de séance comparable n’est enregistrée pour soutenir une affirmation sur la longueur'
+              }`;
             }
             return `Les séances restent longues (${dur}). Ce qui change, c’est le nombre de journées, pas la durée de chacune`;
           })()
@@ -1791,11 +1800,22 @@ export function detectDiscoveries(cmp, extras = {}) {
           ? `, avec seulement ${formatSleepMinutesFr(night.awakeMin)} éveillé`
           : `, avec ${formatSleepMinutesFr(night.awakeMin)} éveillé`
         : '';
+    const habitDeep = recentHabit.deepMin != null ? Number(recentHabit.deepMin) : null;
+    const deepAtypical =
+      night.deepMin != null &&
+      Number.isFinite(night.deepMin) &&
+      (night.deepMin <= 15 ||
+        (habitDeep != null && habitDeep >= 40 && night.deepMin < habitDeep * 0.25));
+    const deepAtypicalBit = deepAtypical
+      ? ` La valeur de sommeil profond est atypique par rapport à tes nuits récentes${
+          habitDeep != null ? ` (habitude ~${formatSleepMinutesFr(habitDeep)})` : ''
+        } : mesure Garmin enregistrée, sans en déduire une mauvaise récupération, une pathologie ou une cause sportive.`
+      : '';
     const archSentence = archBits.length
       ? smallGap
-        ? ` La différence se situe davantage dans l'architecture : ${archBits.join(', ')}${awakeBit}.`
-        : ` L'architecture : ${archBits.join(', ')}${awakeBit}.`
-      : '';
+        ? ` La différence se situe davantage dans l'architecture : ${archBits.join(', ')}${awakeBit}.${deepAtypicalBit}`
+        : ` L'architecture : ${archBits.join(', ')}${awakeBit}.${deepAtypicalBit}`
+      : deepAtypicalBit;
     const hrBit =
       night.sleepHr != null && recentHabit.sleepHr != null
         ? ` Ta fréquence cardiaque nocturne moyenne est de ${fmtInt(night.sleepHr)} bpm, contre ${fmtInt(recentHabit.sleepHr)} bpm sur tes ${recentHabit.n} dernières nuits.`
@@ -2612,15 +2632,18 @@ export function detectDiscoveries(cmp, extras = {}) {
     );
     const weekReps = p.byExercise?.[structLead.id]?.reps || 0;
     const longHorizon = v.key === 'year' || v.key === 'long' || (p.spanDays != null && p.spanDays > 40);
+    const pluralMove = isPluralExerciseLabel(structLead.name);
+    const weighVerb = pluralMove ? 'pèsent' : 'pèse';
+    const totalVerb = pluralMove ? 'totalisent' : 'totalise';
     const shareLead = isWeek
       ? `${structLead.name} compte ${fmtInt(weekReps)} répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à ${fmtPct(structLead.nowShare)} ${possessiveMuscleShare(structLead.family)}, ${thenBit}. La comparaison longue n'est pas l'événement de la semaine.`
       : longHorizon
-        ? `${structLead.name} totalisent ${fmtInt(structLead.nowReps)} reps sur ${structLead.nowDays} séances des 30 derniers jours (sous-fenêtre de ${v.thisPeriod}), soit ${fmtPct(structLead.nowShare)} ${possessiveMuscleShare(structLead.family)}, ${thenBit}. Ce n’est pas le volume cumulé de ${v.thisPeriod}.`
-        : `${structLead.name} pèsent désormais ${fmtInt(structLead.nowReps)} reps sur ${structLead.nowDays} séances des 30 derniers jours, soit ${fmtPct(structLead.nowShare)} ${possessiveMuscleShare(structLead.family)}, ${thenBit}.`;
+        ? `${structLead.name} ${totalVerb} ${fmtInt(structLead.nowReps)} reps sur ${structLead.nowDays} séances des 30 derniers jours (sous-fenêtre de ${v.thisPeriod}), soit ${fmtPct(structLead.nowShare)} ${possessiveMuscleShare(structLead.family)}, ${thenBit}. Ce n’est pas le volume cumulé de ${v.thisPeriod}.`
+        : `${structLead.name} ${weighVerb} désormais ${fmtInt(structLead.nowReps)} reps sur ${structLead.nowDays} séances des 30 derniers jours, soit ${fmtPct(structLead.nowShare)} ${possessiveMuscleShare(structLead.family)}, ${thenBit}.`;
     const legacyTitle =
       structLead.nowDays < 6
-        ? `${structLead.name} entre dans ${possessiveMuscleShare(structLead.family)}`
-        : `${structLead.name} devient structurel dans ${possessiveMuscleShare(structLead.family)}`;
+        ? `${structLead.name} entre ${possessiveMuscleShare(structLead.family)}`
+        : `${structLead.name} devient structurel ${possessiveMuscleShare(structLead.family)}`;
     const legacyBody = `${shareLead} ${
       structLead.nowDays < 6
         ? `Ce n'est plus une séance isolée, mais pas encore une habitude installée de cette famille.`
@@ -2664,13 +2687,13 @@ export function detectDiscoveries(cmp, extras = {}) {
             : '';
       const close =
         structLead.nowDays < 6
-          ? ` Ce n'est plus une séance isolée ; répéter ce volume sur les prochaines séances dira s'il structure vraiment la ${structLead.family}.`
+          ? ` Ce n'est plus une séance isolée : ${structLead.nowDays} séance${structLead.nowDays > 1 ? 's' : ''} sur 30 jours, encore trop peu pour parler d'habitude installée ${possessiveMuscleShare(structLead.family)}.`
           : ` Il structure désormais le stimulus de cette famille, plutôt que de n'apparaître qu'en complément.`;
       body = `${shareLead}${installBit}${mech || shapeBit}${close}`;
     } else {
       body = legacyBody;
     }
-    // Invariant temporel : sur 7 jours, un titre de retour exige un événement dans la fenêtre.
+    // Invariant temporel : sur 7 jours / aujourd'hui, un titre de retour exige un événement dans la fenêtre.
     let title =
       rendered.usedTrajectory && traj?.findings?.titleHint && traj.installation?.kind === 'installed'
         ? `${structLead.name} s'installe dans ta ${structLead.family}`
@@ -2682,6 +2705,10 @@ export function detectDiscoveries(cmp, extras = {}) {
       if (claimsReturnOrInstall || /entre dans|devient structurel/i.test(String(title || ''))) {
         title = `${structLead.name} : suivi hors de ces 7 jours`;
       }
+    }
+    // Aujourd'hui vide / sans reps du mouvement : le contexte 30j reste accessible, jamais « nouveauté du jour ».
+    if (isToday && Number(weekReps) <= 0) {
+      title = `${structLead.name} : contexte des 30 derniers jours (hors événement d'aujourd'hui)`;
     }
     out.push(
       discovery({

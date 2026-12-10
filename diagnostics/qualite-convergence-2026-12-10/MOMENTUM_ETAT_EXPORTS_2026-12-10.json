@@ -1,0 +1,103 @@
+{
+  "analysis_file": "momentum-ANALYTICAL_AUDIT-p8-open-v3-2026-12-10T07-45-28-090Z.json",
+  "trace_file": "momentum-ANALYTICAL_REASONING_TRACE-p8-open-v3-2026-12-10T07-47-37-939Z.json",
+  "fingerprint": "52cff6af",
+  "counts": [
+    {
+      "period": "today",
+      "cards": 14,
+      "priority": 5,
+      "reserve": 9
+    },
+    {
+      "period": "7d",
+      "cards": 63,
+      "priority": 11,
+      "reserve": 52
+    },
+    {
+      "period": "30d",
+      "cards": 106,
+      "priority": 11,
+      "reserve": 95
+    },
+    {
+      "period": "3m",
+      "cards": 114,
+      "priority": 11,
+      "reserve": 103
+    },
+    {
+      "period": "6m",
+      "cards": 116,
+      "priority": 11,
+      "reserve": 105
+    },
+    {
+      "period": "1y",
+      "cards": 120,
+      "priority": 11,
+      "reserve": 109
+    },
+    {
+      "period": "2y",
+      "cards": 116,
+      "priority": 11,
+      "reserve": 105
+    },
+    {
+      "period": "all",
+      "cards": 117,
+      "priority": 11,
+      "reserve": 106
+    }
+  ],
+  "cards": 766,
+  "priority": 82,
+  "reserve": 684,
+  "claims": 766,
+  "candidates": 1391,
+  "facts": 77,
+  "trace_execution_mode": "reuse_existing_packs",
+  "trace_not_explored": {
+    "session_x_variant": 6,
+    "session_x_cycle": 8,
+    "cycle_x_cycle": 1,
+    "prescribed_x_realized": 8,
+    "load_x_sets_x_reps": 8,
+    "interruption_x_return": 1
+  },
+  "cross_window_exact_text_repeats": {
+    "1y vs 2y": 54,
+    "2y vs all": 91,
+    "6m vs 1y": 24,
+    "3m vs 6m": 30
+  },
+  "pattern_counts": {
+    "erreur_accord_hyperextension": 7,
+    "conseil_generique_repetition": 21,
+    "causalite_sommeil_formulation": 7,
+    "repli_historique_100h": 6
+  },
+  "semantic_checks": {
+    "pass": 0,
+    "fail": 0,
+    "noncomparable": 0,
+    "not_evaluated": 766,
+    "recorded": 766
+  },
+  "prose_checks": {
+    "cardCount": 0,
+    "issueCount": 0
+  },
+  "dom_status": {
+    "today": "computed_not_rendered",
+    "7d": "published_rendered",
+    "30d": "computed_not_rendered",
+    "3m": "computed_not_rendered",
+    "6m": "computed_not_rendered",
+    "1y": "computed_not_rendered",
+    "2y": "computed_not_rendered",
+    "all": "computed_not_rendered"
+  }
+}

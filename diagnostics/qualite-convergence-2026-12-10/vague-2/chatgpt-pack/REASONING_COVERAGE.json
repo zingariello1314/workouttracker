@@ -1,0 +1,1986 @@
+{
+  "today": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_session_family_structure",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_th_concentration_now,disc_muscle_ledger_limits",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "La dernière séance pèse encore sur les 7 jours",
+              "Limites du compte musculaire sur cette fenêtre"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_volume",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Dans ton historique, les séances après ≥ 7 h 30 se séparent déjà des autres"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_volume",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Dans ton historique, les séances après ≥ 7 h 30 se séparent déjà des autres"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "applicability_data_dependent",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "conditional",
+            "status": "applicability_data_dependent",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "requires_paired_population",
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "7d": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_structure,disc_session_family_variant",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées",
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_variant",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,unusual_session_decomposition,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory,disc_th_composition_now",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Un bloc dépasse le niveau de séance de ces 7 jours",
+              "3 jours de renforcement consécutifs",
+              "La séance du 8 décembre 2026 s’écarte du profil habituel de la fenêtre"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_composed_relative_concentration,disc_muscle_share_shift,disc_ratio_structure",
+            "candidatesExamined": 10,
+            "hypothesesPlausible": [
+              "Les biceps portent 31,4 % du volume de ces 7 jours",
+              "La part attribuée aux avant-bras de ces 7 jours ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de ces 7 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "La baisse de volume se lit dans la composition des familles de séances"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_collective_return",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "La reprise collective se poursuit cette semaine"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_night,disc_sleep_architecture",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Une nuit plus longue que ton niveau récent",
+              "La continuité du sommeil accompagne tes journées à fort volume"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "applicability_data_dependent",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "conditional",
+            "status": "applicability_data_dependent",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "requires_paired_population",
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "30d": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_structure,disc_session_family_variant",
+            "candidatesExamined": 2,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées",
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_session_family_variant",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Deux modèles de séance apparentés redistribuent un socle commun"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,disc_rhythm_weekday,unusual_session_decomposition,disc_program_family_volume_decomposition,disc_th_rhythm_trajectory",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Ces 30 jours mêlent un bloc chargé et un creux",
+              "Une série de 6 jours de renforcement d’affilée",
+              "Le mardi concentre plus souvent les séances de renforcement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_push_pull,disc_muscle_share_shift,disc_ratio_structure,disc_muscle_exposure_shift,disc_muscle_ledger_limits",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Les pectoraux portent 17,8 % du volume de ces 30 jours",
+              "La poussée domine nettement le tirage du mois",
+              "La part attribuée aux quadriceps a diminué plus vite que le volume global"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_program_family_volume_decomposition,disc_composed_volume_decomp,disc_th_rhythm_trajectory,disc_p36_freq_vs_volume_weekday",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Le volume de ces 30 jours recule par rapport à la période précédente",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "La baisse de volume se lit dans la composition des familles de séances"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_collective_return,disc_ms_return,disc_ms_return_durable",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "La réinstallation collective se poursuit",
+              "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+              "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_month,disc_sleep_assoc,disc_sleep_architecture",
+            "candidatesExamined": 3,
+            "hypothesesPlausible": [
+              "Sur le mois, le volume se sépare nettement selon le sommeil précédent",
+              "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+              "La continuité du sommeil accompagne tes journées à fort volume"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "applicability_data_dependent",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "conditional",
+            "status": "applicability_data_dependent",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "requires_paired_population",
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "3m": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_session_family_structure",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,disc_rhythm_gap,disc_rhythm_weekday,unusual_session_decomposition,disc_th_rhythm_trajectory",
+            "candidatesExamined": 7,
+            "hypothesesPlausible": [
+              "Cette période mêle un bloc chargé et un creux",
+              "Une série de 6 jours de renforcement d’affilée",
+              "Une interruption de 9 jours entre deux séances de renforcement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_muscle_share_shift,disc_ratio_structure,disc_muscle_exposure_shift",
+            "candidatesExamined": 7,
+            "hypothesesPlausible": [
+              "Les pectoraux portent 18,1 % du volume de cette période",
+              "La part attribuée aux avant-bras de la période ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de la période"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_quarter_arc,disc_th_rhythm_trajectory,disc_p36_freq_vs_volume_weekday",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "Le trimestre a un volume et un rythme, pas seulement un total",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "Le trimestre a une trajectoire interne, pas seulement un total"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_rhythm_gap,disc_collective_return,disc_ms_return,disc_ms_return_durable",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "Une interruption de 9 jours entre deux séances de renforcement",
+              "La réinstallation collective se poursuit",
+              "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_assoc,disc_sleep_architecture,disc_sleep_family,disc_sleep_zones",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+              "La continuité du sommeil accompagne tes journées à fort volume",
+              "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_challenge_format_time",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Même format 5x20 de 100 répétitions, réalisé plus rapidement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "6m": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_session_family_structure",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,disc_rhythm_gap,disc_rhythm_weekday",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Ces derniers mois mêlent un bloc chargé et un creux",
+              "Une série de 6 jours de renforcement d’affilée",
+              "Une interruption de 9 jours entre deux séances de renforcement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_muscle_share_shift,disc_ratio_structure,disc_muscle_ledger_limits",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Les pectoraux portent 16,6 % du volume de ces derniers mois",
+              "La part attribuée aux biceps de la période ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de la période"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_quarter_arc,disc_composed_volume_decomp,disc_p36_freq_vs_volume_weekday",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "Ces six mois ont un volume et un rythme, pas seulement un total",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "Les trois derniers mois ont une trajectoire interne"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_rhythm_gap,disc_collective_return,disc_ms_return_run,disc_ms_return,disc_ms_return_durable",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Une interruption de 9 jours entre deux séances de renforcement",
+              "La réinstallation collective se poursuit",
+              "Tu reprends la course après 33 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_assoc,disc_sleep_architecture,disc_sleep_family,disc_sleep_zones",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+              "La continuité du sommeil accompagne tes journées à fort volume",
+              "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_challenge_format_time",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Même format 5x20 de 100 répétitions, réalisé plus rapidement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "1y": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_session_family_structure",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,disc_rhythm_gap,disc_rhythm_weekday,disc_th_rhythm_now",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "Cette année mêle un bloc chargé et un creux",
+              "Une série de 6 jours de renforcement d’affilée",
+              "Une interruption de 113 jours entre deux séances de renforcement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_muscle_share_shift,disc_ratio_structure,disc_muscle_movement_structure",
+            "candidatesExamined": 7,
+            "hypothesesPlausible": [
+              "Les pectoraux portent 16,6 % du volume de cette année",
+              "La part attribuée aux mollets de l'année ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de l'année"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_quarter_arc,disc_monthly_volume_arc,disc_p36_freq_vs_volume_weekday",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "L'année suivie a un volume et un rythme, pas seulement un total",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "Les trois derniers mois ont une trajectoire interne"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_rhythm_gap,disc_collective_return,disc_ms_return_run,disc_ms_return,disc_ms_return_durable",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Une interruption de 113 jours entre deux séances de renforcement",
+              "La réinstallation collective se poursuit",
+              "Tu reprends la course après 33 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_assoc,disc_sleep_architecture,disc_sleep_family,disc_sleep_zones",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+              "La continuité du sommeil accompagne tes journées à fort volume",
+              "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_challenge_format_time",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Même format 5x20 de 100 répétitions, réalisé plus rapidement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "2y": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_session_family_structure",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,disc_rhythm_gap,disc_rhythm_weekday",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Ces deux années mêlent un bloc chargé et un creux",
+              "Une série de 6 jours de renforcement d’affilée",
+              "Une interruption de 113 jours entre deux séances de renforcement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_muscle_share_shift,disc_ratio_structure,disc_muscle_movement_structure",
+            "candidatesExamined": 7,
+            "hypothesesPlausible": [
+              "Les pectoraux portent 16,6 % du volume de ces deux années",
+              "La part attribuée aux mollets de ces deux années ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage de ces deux années"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_quarter_arc,disc_monthly_volume_arc,disc_p36_freq_vs_volume_weekday",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "L'année suivie a un volume et un rythme, pas seulement un total",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "Les trois derniers mois ont une trajectoire interne"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_rhythm_gap,disc_collective_return,disc_ms_return_run,disc_ms_return,disc_ms_return_durable",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Une interruption de 113 jours entre deux séances de renforcement",
+              "La réinstallation collective se poursuit",
+              "Tu reprends la course après 33 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_assoc,disc_sleep_architecture,disc_sleep_family,disc_sleep_zones",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+              "La continuité du sommeil accompagne tes journées à fort volume",
+              "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_challenge_format_time",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Même format 5x20 de 100 répétitions, réalisé plus rapidement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  },
+  "all": {
+    "underexplorationPresent": true,
+    "relations": [
+      {
+        "relation": "exercise_x_session",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_session",
+            "question": "Le format dépend-il du contexte de séance ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_session_family_structure",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Ton programme s'organise en 3 familles de séances apparentées"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "session_x_variant",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_variant",
+            "question": "Comment la variante redistribue-t-elle le travail ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "session_x_cycle",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "session_x_cycle",
+            "question": "Les séances se complètent-elles réellement ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "cycle_x_cycle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "cycle_x_cycle",
+            "question": "Le rythme et la composition se maintiennent-ils ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_calendar_rhythm,disc_rhythm_streak,disc_rhythm_gap,disc_rhythm_weekday",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "L’ensemble du suivi mêle un bloc chargé et un creux",
+              "Une série de 6 jours de renforcement d’affilée",
+              "Une interruption de 113 jours entre deux séances de renforcement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "prescribed_x_realized",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "prescribed_x_realized",
+            "question": "Quelles composantes du programme sont exécutées ou omises ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "exercise_x_muscle",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "exercise_x_muscle",
+            "question": "Une évolution individuelle modifie-t-elle la répartition collective ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_muscle_now,disc_muscle_reorient,disc_push_pull,disc_muscle_share_shift,disc_ratio_structure,disc_muscle_movement_structure",
+            "candidatesExamined": 7,
+            "hypothesesPlausible": [
+              "Les pectoraux portent 16,6 % du volume de l’ensemble du suivi",
+              "La part attribuée aux mollets du parcours ressort face aux 30 derniers jours",
+              "La poussée domine nettement le tirage du parcours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "frequency_x_volume",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "frequency_x_volume",
+            "question": "Le volume change-t-il par fréquence ou contenu ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_volume_shape,disc_quarter_profile,disc_quarter_arc,disc_monthly_volume_arc,disc_p36_freq_vs_volume_weekday",
+            "candidatesExamined": 5,
+            "hypothesesPlausible": [
+              "Le trimestre a un volume et un rythme, pas seulement un total",
+              "Ton entraînement actuel n'est pas seulement plus ou moins volumineux: il devient identifiable par son profil",
+              "Les trois derniers mois ont une trajectoire interne"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "load_x_sets_x_reps",
+        "rawStatus": "never_tested",
+        "classification": {
+          "status": "mechanism_absent_or_trigger_not_reached",
+          "raw": {
+            "relation": "load_x_sets_x_reps",
+            "question": "Les conditions d’exécution restent-elles comparables ?",
+            "applicability": "in_scope",
+            "status": "never_tested",
+            "methodExecuted": null,
+            "candidatesExamined": 0,
+            "hypothesesPlausible": [],
+            "conclusions": [],
+            "abstentionReason": "no_producer_or_trigger_in_window",
+            "pass4Touches": 0,
+            "limits": "Relation jamais recherchée dans cette fenêtre — pas une preuve d’absence de phénomène"
+          }
+        }
+      },
+      {
+        "relation": "interruption_x_return",
+        "rawStatus": "tested_with_candidate",
+        "classification": {
+          "status": "executed_with_result",
+          "raw": {
+            "relation": "interruption_x_return",
+            "question": "Quels éléments reviennent, à quel niveau et pour quelle durée ?",
+            "applicability": "in_scope",
+            "status": "tested_with_candidate",
+            "methodExecuted": "kinds:disc_rhythm_gap,disc_collective_return,disc_ms_return_run,disc_ms_return,disc_ms_return_durable",
+            "candidatesExamined": 6,
+            "hypothesesPlausible": [
+              "Une interruption de 113 jours entre deux séances de renforcement",
+              "La réinstallation collective se poursuit",
+              "Tu reprends la course après 33 jours"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "sleep_x_activity",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "sleep_x_activity",
+            "question": "Existe-t-il une association documentée sur des populations appariées ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_sleep_assoc,disc_sleep_architecture,disc_sleep_family,disc_sleep_zones",
+            "candidatesExamined": 4,
+            "hypothesesPlausible": [
+              "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+              "La continuité du sommeil accompagne tes journées à fort volume",
+              "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      },
+      {
+        "relation": "challenge_x_program",
+        "rawStatus": "candidate_kind_present_not_elevated",
+        "classification": {
+          "status": "indeterminate",
+          "raw": {
+            "relation": "challenge_x_program",
+            "question": "Quel rôle le défi joue-t-il dans la pratique globale ?",
+            "applicability": "in_scope",
+            "status": "candidate_kind_present_not_elevated",
+            "methodExecuted": "kinds:disc_challenge_format_time",
+            "candidatesExamined": 1,
+            "hypothesesPlausible": [
+              "Même format 5x20 de 100 répétitions, réalisé plus rapidement"
+            ],
+            "conclusions": [],
+            "abstentionReason": null,
+            "pass4Touches": 0,
+            "limits": null
+          }
+        }
+      }
+    ],
+    "hypothesisTrace": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "revision": "AF3.1-2026-12-10",
+  "policy": {
+    "MIN_EXPOSURES_FOR_SPACING": 3,
+    "NEGATIVE_NONE_FOR_SPACING": 3,
+    "USELESS_VOTES_FOR_DORMANT": 2,
+    "REPETITIVE_VOTES_FOR_SPACING": 2,
+    "SPACING_DAYS": 5,
+    "DORMANT_DAYS": 14,
+    "MIN_OBS_FOR_CONFIDENCE": 3
+  },
+  "transitions": [
+    {
+      "from": "new",
+      "event": "first_exposure_or_answer_or_vote",
+      "conditions": "au moins un signal",
+      "confidence": "low",
+      "to": "active",
+      "publication": "ordinaire si besoin AF2",
+      "return": "n/a"
+    },
+    {
+      "from": "active",
+      "event": "votes_repetitive>=2 | negative_none>=3 & exposures>=3",
+      "conditions": "seuils AF3_STATE_POLICY",
+      "confidence": ">= MIN_OBS",
+      "to": "spaced",
+      "publication": "soft_reduce tant que SPACING_DAYS non écoulés",
+      "return": "expiration durée seule ≠ besoin ; besoin AF2 requis"
+    },
+    {
+      "from": "active|spaced",
+      "event": "votes_useless>=2",
+      "conditions": "votes inutiles (scopés contexte si fourni)",
+      "confidence": "bornée",
+      "to": "dormant",
+      "publication": "bloquée (dormant_block) sauf réactivation",
+      "return": "signal contextuel documenté ou préférence manuelle"
+    },
+    {
+      "from": "dormant",
+      "event": "contextual_reactivation_signal",
+      "conditions": "evaluateReactivation ; pas de hard_block",
+      "confidence": "signal explicite",
+      "to": "reactivated (transitoire) → active",
+      "publication": "autorisée si éligibilité+couverture+besoin",
+      "return": "peut re-dormir sur nouveaux votes inutiles"
+    },
+    {
+      "from": "*",
+      "event": "explicit_auto_disable",
+      "conditions": "préférence utilisateur",
+      "confidence": "explicite",
+      "to": "état appris inchangé + pref hard_block",
+      "publication": "jamais automatique",
+      "return": "réactivation manuelle / clearPreference"
+    }
+  ],
+  "preferenceContract": [
+    "allow",
+    "soft_reduce",
+    "dormant_block",
+    "hard_block"
+  ],
+  "exposureProofs": [
+    "intersection",
+    "direct_interaction",
+    "answer_proof"
+  ]
+}

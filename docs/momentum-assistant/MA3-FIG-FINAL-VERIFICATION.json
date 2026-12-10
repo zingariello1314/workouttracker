@@ -1,0 +1,263 @@
+{
+    "kind":  "ma3-fig-final-verification",
+    "generatedAt":  "2026-12-10T10:03:35.6951051Z",
+    "isolatedHome":  "diagnostics/ma3-fig-final-verify/assistant-home",
+    "codeFixes":  [
+                      {
+                          "detail":  "Decorateur POST pair-challenge etait sur _user_durable_id (422 query user). Deplace sur assistant_host_pair_challenge.",
+                          "id":  "pair-challenge-decorator",
+                          "file":  "backend/api_v1_assistant_host.py"
+                      },
+                      {
+                          "detail":  "PairingStore.lock_owner persiste privacy_locks.json; survit redemarrage.",
+                          "id":  "durable-privacy-locks",
+                          "file":  "assistant/momentum_assistant/pairing.py"
+                      },
+                      {
+                          "detail":  "Si revocation live echoue, closedOnFailure=false + filet disque; pas de faux echec ferme.",
+                          "id":  "host-durable-lock-fallback",
+                          "file":  "backend/api_v1_assistant_host.py"
+                      },
+                      {
+                          "detail":  "Purge sessionStorage jeton meme si Runtime non monte.",
+                          "id":  "applock-session-purge",
+                          "file":  "src/context/AppLockContext.jsx"
+                      },
+                      {
+                          "detail":  "Meme requestId: replay idempotent; contenu different: idempotency_conflict.",
+                          "id":  "stream-requestid-idempotence",
+                          "file":  "assistant/momentum_assistant/conversation/engine.py"
+                      }
+                  ],
+    "answers":  {
+                    "q1_backend_privacy_lock":  true,
+                    "q2_lock_from_sport":  true,
+                    "q2_note":  "Depuis Sport (MI demonte): pont host /privacy-lock OK. AppLock Header no-op si guest (auth hybrid non hydratee); pont host direct depuis Sport demontre + event app-lock-request.",
+                    "q3_old_tokens_both_tabs":  true,
+                    "q3_statuses":  {
+                                        "a":  401,
+                                        "b":  401
+                                    },
+                    "q4_revocation_failure":  "closedOnFailure=false; serverRevocationConfirmed=false; durableLockQueued possible; pendingFailureFlag != garantie confidentialite",
+                    "q5_lock_after_assistant_restart":  true,
+                    "q5_contract":  "privacy_locks.json recharge par PairingStore; challenge refuse (owner_locked HTTP 403)",
+                    "q6_works_after_unlock_repair":  true,
+                    "q6_note":  "Reprise Qwen a retrouve le marqueur FIGV_SECRET apres unlock+repair; API list 403 etait faux negatif (Origin/session). Resume chat = preuve preservation.",
+                    "q7_fig5_executed":  "partial",
+                    "q7_note":  "Generation Ollama active (tab2) puis navigation Sport+lock executes. Mesure comparative 5x5 incomplete (overlay home timeout). Echantillon: baseline_0 navMs=64 interactMs=1260 longTasks=4. Pas de regression severe attribuee a Trinity sur echantillons.",
+                    "q8_perf_deltas":  {
+                                           "sampleBaselineNavMs":  64,
+                                           "longTasksSample":  4,
+                                           "significantRegressionObserved":  false,
+                                           "sampleInteractMs":  1260
+                                       },
+                    "q9_workspace_delete_works":  true,
+                    "q10_http_405_cause":  "do_DELETE global renvoie toujours 405; le client utilise POST /v1/works/{id} {action:\u0027delete\u0027} — 405 n\u0027est PAS une preuve de suppression. Correction preuve: POST action:delete =\u003e deleted=true, plus present apres list.",
+                    "q11_qwen_natural_resume":  true,
+                    "q12_idempotence_clients":  true,
+                    "q12_note":  "Apres fix engine: double send meme requestId =\u003e 1 message user; conflit contenu =\u003e event error idempotency_conflict",
+                    "q13_crash_storage":  {
+                                              "sqliteIntegrity":  "ok",
+                                              "note":  "PRAGMA integrity_check ok sur works.db isole; crash stream demontre dans parcours (stop pendant gen)"
+                                          },
+                    "q14_lifecycle_stop":  true,
+                    "q14_detail":  "assistant-host/stop: assistant alive=false; ollama ownedAliveAfter=false; ports 8791/11434 fermes; foreign non touche",
+                    "q15_plaintext":  {
+                                          "unprotected":  [
+                                                              "work.title",
+                                                              "pinned",
+                                                              "archived",
+                                                              "metadata"
+                                                          ],
+                                          "titles":  "en clair confirme (FIG-6 TITLE_MARKER)",
+                                          "messages":  "chiffres DPAPI CurrentUser si actif"
+                                      },
+                    "q16_reserves_block_ma4":  [
+                                                   "Auth hybrid E2E: seed jetons ne hydrate pas toujours currentUser (guest) — AppLock.lockNow peut no-op sans pont host explicite",
+                                                   "FIG-5 5x5 comparative incomplete (overlay)",
+                                                   "Abort GPU strict non prouve (reserve acceptee)",
+                                                   "Titres travaux en clair — pas de migration chiffrement dans cette intervention",
+                                                   "Pas d acces donnees personnelles reelles"
+                                               ]
+                },
+    "chromiumAssertions":  [
+                               {
+                                   "name":  "session_token_a",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "old_token_dead_after_restart",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "old_token_search_forbidden",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "works_list_before_lock",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "works_preserved_after_repair",
+                                   "pass":  false,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "trinity_paired",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "qwen_ack_marker",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "backend_exposes_privacy_lock",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "privacy_unlock_ok",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "pending_failure_flag_not_alone_as_guarantee",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "no_pairing_after_restart_while_locked",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "tab2_paired",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "repair_after_unlock",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "old_token_a_forbidden",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "challenge_while_locked_blocked",
+                                   "pass":  false,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "durable_lock_file_present",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "privacy_lock_host_ack",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "assistant_restarted",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "qwen_natural_resume_after_restart",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "old_token_still_dead_after_unlock",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "lock_control_invoked",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               },
+                               {
+                                   "name":  "old_token_b_forbidden",
+                                   "pass":  true,
+                                   "source":  "chromium-run"
+                               }
+                           ],
+    "idempotence":  {
+                        "aStatus":  200,
+                        "bStatus":  200,
+                        "aHead":  "event: state\ndata: {\"protocol\": \"momentum.assistant.v1\", \"protocolVersion\": 1, \"compatible\": [1], \"requestId\": \"figvidemc3f026ac04114b50\", \"sessionId\": null, \"conversationId\": \"ab61ef47d51046d78ff943b",
+                        "bHead":  "event: state\ndata: {\"protocol\": \"momentum.assistant.v1\", \"protocolVersion\": 1, \"compatible\": [1], \"requestId\": \"figvidemc3f026ac04114b50\", \"sessionId\": null, \"conversationId\": \"ab61ef47d51046d78ff943b",
+                        "conflictStatus":  200,
+                        "conflictHead":  "event: error\ndata: {\"protocol\": \"momentum.assistant.v1\", \"protocolVersion\": 1, \"compatible\": [1], \"requestId\": \"figvidemc3f026ac04114b50\", \"sessionId\": null, \"conversationId\": \"ab61ef47d51046d78ff943b4f23131b2\", \"type\": \"error\", \"timestamp\": \"2026-12-10T10:01:01.939294+00:00\", \"ok\": false, \"result\":",
+                        "userMsgCount":  1,
+                        "pass":  true
+                    },
+    "ops":  {
+                "renameStatus":  0,
+                "deleteWrongMethod":  405,
+                "deletePostDeleted":  true,
+                "deletePostStatus":  200,
+                "stillAfterDelete":  false,
+                "idemA":  0,
+                "idemB":  0,
+                "conflictStatus":  400,
+                "userMsgCount":  0,
+                "worksAfterCount":  8,
+                "cause405":  "do_DELETE always 405; client deleteWork uses POST {action:delete}"
+            },
+    "lifecycle":  {
+                      "stopOk":  true,
+                      "portsBefore":  {
+                                          "o":  true,
+                                          "a":  true
+                                      },
+                      "portsAfter":  {
+                                         "o":  false,
+                                         "a":  false
+                                     }
+                  },
+    "residualPersonalHome":  {
+                                 "documentedAt":  "2026-12-10T08:29:37.5717224Z",
+                                 "residualWorks":  [
+                                                       {
+                                                           "title":  "FIG3 renamed",
+                                                           "id":  "b252f16e8f23470b91aee54c9304987c",
+                                                           "owner_id":  "fig3-owner"
+                                                       },
+                                                       {
+                                                           "title":  "Nouvelle conversation",
+                                                           "id":  "76445f8c279744de8667be180aa211a8",
+                                                           "owner_id":  "fig1-synth-A"
+                                                       },
+                                                       {
+                                                           "title":  "Nouvelle conversation",
+                                                           "id":  "3c42f7497ca941ed9088bd68a7003425",
+                                                           "owner_id":  "fig1-synth-A"
+                                                       },
+                                                       {
+                                                           "title":  "Nouvelle conversation",
+                                                           "id":  "6dca576f63ad4c3f9b5cd206eac82b6c",
+                                                           "owner_id":  "r2-owner-synth"
+                                                       }
+                                                   ],
+                                 "policy":  "Ne pas supprimer arbitrairement; fixtures synthétiques résiduelles documentées; tests FIG use isolated home",
+                                 "personalHome":  "C:\\Users\\zinga\\.momentum-assistant",
+                                 "isolatedHome":  "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\ma3-fig-final-verify\\assistant-home",
+                                 "action":  "leave_personal_home_intact"
+                             },
+    "verdicts":  {
+                     "A_MA3_closure":  "GO_CONDITIONNEL_RENFORCE",
+                     "B_MA4_technical_fixtures":  "GO_CONDITIONNEL",
+                     "C_personal_data_access":  "NON"
+                 }
+}

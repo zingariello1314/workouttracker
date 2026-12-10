@@ -1,0 +1,124 @@
+{
+    "stopOk":  true,
+    "before":  {
+                   "o":  true,
+                   "a":  true
+               },
+    "stop":  {
+                 "ok":  true,
+                 "assistant":  {
+                                   "ok":  true,
+                                   "action":  "stop",
+                                   "returncode":  0,
+                                   "result":  {
+                                                  "ok":  true,
+                                                  "exitCode":  0,
+                                                  "stdout":  "arrÃƒÂªtÃƒÂ©\n",
+                                                  "after":  {
+                                                                "home":  "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\ma3-fig-final-verify\\assistant-home",
+                                                                "lifecycleState":  "arrÃªtÃ©",
+                                                                "pid":  null,
+                                                                "alive":  false,
+                                                                "executablePath":  null,
+                                                                "commandLineHint":  null,
+                                                                "expectedPython":  "C:\\Users\\zinga\\Desktop\\momentum\\assistant\\.venv\\Scripts\\python.exe",
+                                                                "ownedByMomentumAssistant":  null,
+                                                                "runtime":  {
+
+                                                                            },
+                                                                "lockPresent":  false,
+                                                                "owner":  "MomentumAssistant",
+                                                                "loadsLlm":  false
+                                                            }
+                                              },
+                                   "stderr":  null,
+                                   "python":  "C:\\Users\\zinga\\Desktop\\momentum\\assistant\\.venv\\Scripts\\python.exe",
+                                   "loadsLlm":  false,
+                                   "masterTokenExposed":  false
+                               },
+                 "ollama":  {
+                                "ok":  true,
+                                "action":  "stop",
+                                "returncode":  0,
+                                "result":  {
+                                               "stopped":  true,
+                                               "pid":  20596,
+                                               "kills":  [
+                                                             {
+                                                                 "pid":  20596,
+                                                                 "returncode":  0,
+                                                                 "stdout":  "Opâ€šration râ€šussieÃ¿: le processus de PID 27516 (processus enfant de PID 24440) a â€štâ€š\narrË†tâ€š.\nOpâ€šration râ€šussieÃ¿: le processus de PID 24440 (processus enfant de PID 20596) a â€štâ€š\narrË†tâ€š.\nOpâ€šration râ€šussieÃ¿: le processus de PID 20596 (processus enfant de PID 46580) a â€štâ€š\narrË†tâ€š.",
+                                                                 "stderr":  ""
+                                                             }
+                                                         ],
+                                               "ownedAliveAfter":  false,
+                                               "httpReadyAfter":  false,
+                                               "port11434ListenerPid":  null,
+                                               "remaining":  {
+                                                                 "owned":  [
+
+                                                                           ],
+                                                                 "untrackedPortable":  [
+
+                                                                                       ],
+                                                                 "foreign":  [
+
+                                                                             ]
+                                                             },
+                                               "ownershipClassAfter":  "absent"
+                                           },
+                                "stderr":  null,
+                                "ownedPortableOnly":  true
+                            },
+                 "ollamaPostStatus":  {
+                                          "ok":  true,
+                                          "action":  "status",
+                                          "returncode":  0,
+                                          "result":  {
+                                                         "pidFile":  "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+                                                         "pid":  null,
+                                                         "alive":  false,
+                                                         "ownedAlive":  false,
+                                                         "executablePath":  null,
+                                                         "expectedBin":  "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+                                                         "ownedByMomentumAssistant":  null,
+                                                         "ownershipClass":  "absent",
+                                                         "processes":  [
+
+                                                                       ],
+                                                         "ownedProcesses":  [
+
+                                                                            ],
+                                                         "untrackedPortableProcesses":  [
+
+                                                                                        ],
+                                                         "foreignProcesses":  [
+
+                                                                              ],
+                                                         "pidFilePointsToNonOwned":  false,
+                                                         "port11434ListenerPid":  null,
+                                                         "httpReady":  false,
+                                                         "meta":  {
+                                                                      "pid":  20596,
+                                                                      "executable":  "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+                                                                      "startedAt":  "2026-12-10T08:33:44.564002+00:00",
+                                                                      "modelsDir":  "C:\\Users\\zinga\\AppData\\Local\\MomentumAssistant\\models",
+                                                                      "host":  "127.0.0.1:11434",
+                                                                      "noCloud":  true,
+                                                                      "owner":  "MomentumAssistant"
+                                                                  },
+                                                         "canStopOwned":  false,
+                                                         "refuseStopReason":  null
+                                                     },
+                                          "stderr":  null,
+                                          "ownedPortableOnly":  true
+                                      },
+                 "ownedOllamaStillAlive":  false,
+                 "nonOwnedOllamaRemaining":  false,
+                 "masterTokenExposed":  false
+             },
+    "after":  {
+                  "o":  false,
+                  "a":  false
+              }
+}

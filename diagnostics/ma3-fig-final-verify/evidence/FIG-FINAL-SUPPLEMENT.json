@@ -1,0 +1,4 @@
+{
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('tab', { name: /Momentum Intelligence/i }).first()\n\n    at goMI (C:\\Users\\zinga\\Desktop\\momentum\\scripts\\ma3_fig_final_verify_supplement.mjs:82:75)\n    at main (C:\\Users\\zinga\\Desktop\\momentum\\scripts\\ma3_fig_final_verify_supplement.mjs:149:9)",
+  "events": []
+}

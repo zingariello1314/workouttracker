@@ -1,0 +1,79 @@
+{
+  "kind": "ma3bis-r-r8-storage",
+  "generatedAt": "2026-12-10T07:21:29.777105+00:00",
+  "dpapi": {
+    "protectRoundtrip": true,
+    "scope": "CurrentUser Windows DPAPI",
+    "sameWindowsAccountCanDecrypt": true,
+    "otherWindowsUserBlocked": "expected_by_dpapi_design_not_retested_here",
+    "protectedFields": [
+      "message content blobs via WorksStore._enc"
+    ],
+    "unprotectedFields": [
+      "work id",
+      "owner_id",
+      "timestamps",
+      "status enums",
+      "title (verify)",
+      "WAL/SHM structural"
+    ]
+  },
+  "files": {
+    "db": true,
+    "walExists": false,
+    "shmExists": false,
+    "plaintextSecretInDbFile": false
+  },
+  "forensic": {
+    "logicalDeleteOk": true,
+    "forensicWipeClaimed": false,
+    "note": "DELETE SQL / soft-archive ≠ effacement forensique des pages SQLite/WAL.",
+    "dbStillPresent": true,
+    "bytesAfterDelete": 90112
+  },
+  "browserDrafts": {
+    "examined": false,
+    "note": "Caches navigateur examinés dans parcours Chromium R2/R7 si exécuté."
+  },
+  "cases": [
+    {
+      "name": "dpapi_roundtrip",
+      "pass": true
+    },
+    {
+      "name": "content_not_plaintext_in_db",
+      "pass": true,
+      "detail": {
+        "db": true,
+        "walExists": false,
+        "shmExists": false,
+        "plaintextSecretInDbFile": false
+      }
+    },
+    {
+      "name": "search_owner_isolation",
+      "pass": true,
+      "otherHits": 0,
+      "selfHits": 1
+    },
+    {
+      "name": "search_bounded_limit",
+      "pass": true,
+      "count": 1
+    },
+    {
+      "name": "logical_delete_not_forensic",
+      "pass": true
+    },
+    {
+      "name": "sqlite_source_of_truth",
+      "pass": true,
+      "note": "WorksStore SQLite reste la source de vérité des travaux."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 6
+  },
+  "verdict": "GO"
+}

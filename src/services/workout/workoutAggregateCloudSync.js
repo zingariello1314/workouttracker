@@ -1,5 +1,6 @@
 import { putMomentumApiV1WorkoutAggregate } from '../sync/fetchMomentumApiV1.js';
 import { mergeSessionFeedbackMaps } from '../../utils/sessionFeedbackSchema.js';
+import { mergeSessionFeedbackMemory } from '../../utils/sessionFeedbackMemory.js';
 import { mergeWorkoutTableLists } from './workoutAggregateDefaults.js';
 
 const DEBOUNCE_MS = 3500;
@@ -212,6 +213,10 @@ export function mergeCloudWinningRowOverLocal(localRaw, cloudAgg, storageKey) {
     ),
     circuitProgress: mergeShallowRecordMaps(L.circuitProgress, C.circuitProgress),
     sessionFeedbacks: mergeSessionFeedbackMaps(L.sessionFeedbacks, C.sessionFeedbacks),
+    sessionFeedbackMemory: mergeSessionFeedbackMemory(
+      L.sessionFeedbackMemory,
+      C.sessionFeedbackMemory
+    ),
     lastSaved: C.lastSaved || L.lastSaved,
     dataVersion: C.dataVersion || L.dataVersion || '1.0'
   };

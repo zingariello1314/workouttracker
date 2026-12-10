@@ -7,10 +7,12 @@ L'identité durable (compte Momentum) est liée au challenge par le pont hôte a
 
 from __future__ import annotations
 
+import json
 import secrets
 import threading
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass
@@ -34,7 +36,12 @@ class BrowserSession:
 
 
 class PairingStore:
-    """Codes one-shot + sessions navigateur en mémoire processus."""
+    """Codes one-shot + sessions navigateur en mémoire processus.
+
+    L'état « propriétaire verrouillé » est durable sur disque (privacy_locks.json)
+    pour survivre à un redémarrage assistant pendant un verrouillage Momentum.
+    Les sessions elles-mêmes restent volatiles : un jeton antérieur ne réapparaît pas.
+    """
 
     def __init__(
         self,
@@ -43,25 +50,151 @@ class PairingStore:
         session_ttl_s: float = 12 * 3600.0,
         max_attempts_per_window: int = 8,
         attempt_window_s: float = 60.0,
+        state_path: Path | str | None = None,
     ) -> None:
         self._lock = threading.RLock()
         self._challenge: PairChallenge | None = None
         self._sessions: dict[str, BrowserSession] = {}
         self._attempts: list[float] = []
+        # Propriétaires Momentum actuellement verrouillés (autorité serveur, hors montage UI).
+        self._locked_owners: dict[str, float] = {}
+        self._lock_epoch: dict[str, int] = {}
+        self._state_path = Path(state_path) if state_path else None
         self.code_ttl_s = code_ttl_s
         self.session_ttl_s = session_ttl_s
         self.max_attempts = max_attempts_per_window
         self.attempt_window_s = attempt_window_s
+        self._load_durable_locks()
+
+    def _load_durable_locks(self) -> None:
+        path = self._state_path
+        if path is None or not path.is_file():
+            return
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return
+        if not isinstance(data, dict):
+            return
+        locked = data.get("lockedOwners") or {}
+        epochs = data.get("lockEpoch") or {}
+        if isinstance(locked, dict):
+            for key, value in locked.items():
+                owner = str(key).strip()
+                if not owner:
+                    continue
+                try:
+                    self._locked_owners[owner] = float(value)
+                except (TypeError, ValueError):
+                    self._locked_owners[owner] = time.time()
+        if isinstance(epochs, dict):
+            for key, value in epochs.items():
+                owner = str(key).strip()
+                if not owner:
+                    continue
+                try:
+                    self._lock_epoch[owner] = int(value)
+                except (TypeError, ValueError):
+                    self._lock_epoch[owner] = 1
+
+    def _persist_durable_locks(self) -> None:
+        path = self._state_path
+        if path is None:
+            return
+        payload = {
+            "lockedOwners": dict(self._locked_owners),
+            "lockEpoch": dict(self._lock_epoch),
+            "updatedAt": time.time(),
+            "contract": "PairingStore.lock_owner durable across assistant restart; sessions remain volatile.",
+        }
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            tmp.replace(path)
+        except OSError:
+            # Échec disque : l'état mémoire reste la source pour ce processus ;
+            # le contrat post-redémarrage ne peut pas être garanti — journalisé par l'appelant si besoin.
+            pass
+
+    def is_owner_locked(self, durable_owner_id: str | None) -> bool:
+        owner = (durable_owner_id or "").strip()
+        if not owner:
+            return False
+        with self._lock:
+            return owner in self._locked_owners
+
+    def lock_epoch(self, durable_owner_id: str | None) -> int:
+        owner = (durable_owner_id or "").strip()
+        with self._lock:
+            return int(self._lock_epoch.get(owner, 0))
+
+    def lock_owner(self, durable_owner_id: str) -> dict:
+        """Verrouille un propriétaire : révoque sessions + invalide challenge en cours."""
+        owner = (durable_owner_id or "").strip()
+        if not owner:
+            return {"locked": False, "revokedCount": 0, "challengeInvalidated": False}
+        with self._lock:
+            now = time.time()
+            self._locked_owners[owner] = now
+            self._lock_epoch[owner] = int(self._lock_epoch.get(owner, 0)) + 1
+            revoked = 0
+            for sess in self._sessions.values():
+                if sess.revoked:
+                    continue
+                if sess.durable_owner_id == owner:
+                    sess.revoked = True
+                    revoked += 1
+            challenge_invalidated = False
+            ch = self._challenge
+            if ch is not None and not ch.consumed and ch.durable_owner_id == owner:
+                ch.consumed = True
+                challenge_invalidated = True
+            self._persist_durable_locks()
+            return {
+                "locked": True,
+                "revokedCount": revoked,
+                "challengeInvalidated": challenge_invalidated,
+                "epoch": self._lock_epoch[owner],
+                "lockedAt": now,
+                "durable": bool(self._state_path),
+            }
+
+    def unlock_owner(self, durable_owner_id: str) -> dict:
+        """Déverrouille sans réactiver les jetons déjà révoqués."""
+        owner = (durable_owner_id or "").strip()
+        if not owner:
+            return {"unlocked": False}
+        with self._lock:
+            existed = owner in self._locked_owners
+            self._locked_owners.pop(owner, None)
+            self._persist_durable_locks()
+            return {
+                "unlocked": True,
+                "wasLocked": existed,
+                "epoch": int(self._lock_epoch.get(owner, 0)),
+                "durable": bool(self._state_path),
+                "note": "Les sessions précédemment révoquées restent invalides ; réappairage requis.",
+            }
 
     def create_challenge(self, *, durable_owner_id: str | None = None) -> dict:
         with self._lock:
+            owner = str(durable_owner_id) if durable_owner_id else None
+            if owner and owner in self._locked_owners:
+                return {
+                    "error": "owner_locked",
+                    "code": None,
+                    "expiresInSeconds": 0,
+                    "durableOwnerBound": True,
+                    "locked": True,
+                }
             now = time.time()
             code = f"{secrets.randbelow(1_000_000):06d}"
             self._challenge = PairChallenge(
                 code=code,
                 created_at=now,
                 expires_at=now + self.code_ttl_s,
-                durable_owner_id=str(durable_owner_id) if durable_owner_id else None,
+                durable_owner_id=owner,
             )
             return {
                 "code": code,
@@ -92,6 +225,9 @@ class PairingStore:
                 return None, "pair_code_expired"
             if not secrets.compare_digest(ch.code, str(code).strip()):
                 return None, "pair_code_invalid"
+            if ch.durable_owner_id and ch.durable_owner_id in self._locked_owners:
+                ch.consumed = True
+                return None, "owner_locked"
 
             ch.consumed = True
             token = secrets.token_urlsafe(32)
@@ -143,6 +279,21 @@ class PairingStore:
                 return False
             sess.revoked = True
             return True
+
+    def revoke_owner(self, durable_owner_id: str) -> int:
+        """Révoque toutes les sessions browser du même propriétaire durable."""
+        owner = (durable_owner_id or "").strip()
+        if not owner:
+            return 0
+        with self._lock:
+            n = 0
+            for sess in self._sessions.values():
+                if sess.revoked:
+                    continue
+                if sess.durable_owner_id == owner:
+                    sess.revoked = True
+                    n += 1
+            return n
 
     def revoke_all(self) -> int:
         with self._lock:

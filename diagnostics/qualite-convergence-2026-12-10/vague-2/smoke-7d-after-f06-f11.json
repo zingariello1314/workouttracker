@@ -1,0 +1,33 @@
+{
+  "ms": 21258,
+  "fingerprint": "a58e35de",
+  "prose": {
+    "cardCount": 64,
+    "issueCount": 2
+  },
+  "population": {
+    "pass": 8,
+    "fail": 0,
+    "noncomparable": 0,
+    "not_evaluated": 56,
+    "recorded": 64
+  },
+  "sleepNight": [
+    {
+      "kind": "disc_sleep_night",
+      "title": "Une nuit plus longue que ton niveau récent",
+      "body": "La nuit du 8 décembre 2026, tu as dormi 9 h 01, contre 7 h 48 de moyenne sur tes 7 dernières nuits. L'écart est de 73 minutes. L'architecture: 2 min de sommeil profond, 1 h 09 de REM, 7 h 50 de sommeil léger. La valeur de sommeil profond est atypique par rapport à tes nuits récentes (habitude ~1 h 05): mesure Garmin enregistrée, sans en déduire une mauvaise récupération, une pathologie ou une cause sportive.",
+      "disposition": "autonomous"
+    }
+  ],
+  "triceps": [
+    {
+      "kind": "disc_muscle_exposure_shift",
+      "title": "Triceps: moins de jours d’exposition primaire qu’en période précédente",
+      "body": "Sur deux fenêtres comparables de 4+ jours d’activité (27 novembre 2026→3 décembre 2026 puis 4 décembre 2026→10 décembre 2026), les jours d’exposition primaire aux triceps passent de 6 à 2 (soit 4 de moins). Les reps mono associées vont de 338 à 0 (soit 338 de moins). Population = jours avec rôle primaire mono sur ce groupe; une baisse primaire n’équivaut pas à une absence totale de sollicitation (secondaire, multi-articulaire ou GTG peuvent rester hors de ce compteur). Il s’agit de jours enregistrés avec exposition primaire, pas d’une preuve de hausse ou baisse de stimulation musculaire.",
+      "disposition": "promoted_over_legacy"
+    }
+  ],
+  "hyper": [],
+  "hours": []
+}

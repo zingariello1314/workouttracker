@@ -1,0 +1,46 @@
+{
+  "env": {
+    "node": "v24.11.1",
+    "platform": "win32",
+    "generatedAt": "2026-12-10T08:37:06.552Z"
+  },
+  "protocol": "build N events array + rebuildProjections + select + appendMemoryEvent(1) avec rebuild",
+  "sizes": [
+    {
+      "events": 100,
+      "msBuildArray": 0.39,
+      "msRebuild": 0.37,
+      "msSelect": 0.26,
+      "msAppendOneWithRebuild": 0.24,
+      "persistedBytes": 31525,
+      "projectionKeys": 40
+    },
+    {
+      "events": 1000,
+      "msBuildArray": 2.08,
+      "msRebuild": 1.14,
+      "msSelect": 0.14,
+      "msAppendOneWithRebuild": 1.37,
+      "persistedBytes": 156933,
+      "projectionKeys": 40
+    },
+    {
+      "events": 10000,
+      "msBuildArray": 16.59,
+      "msRebuild": 7.86,
+      "msSelect": 0.62,
+      "msAppendOneWithRebuild": 6.58,
+      "persistedBytes": 1433263,
+      "projectionKeys": 40
+    },
+    {
+      "events": 50000,
+      "msBuildArray": 67.01,
+      "msRebuild": 65.45,
+      "msSelect": 1.27,
+      "msAppendOneWithRebuild": 31.78,
+      "persistedBytes": 7156645,
+      "projectionKeys": 40
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "kind": "ma3bis-r-final-evidence",
+  "generatedAt": "2026-12-10T07:35:00Z",
+  "headAtOpening": "3e8cf38fe1ad07ae8d6c296728f2867478cad0f9",
+  "gates": {
+    "R0": {
+      "verdict": "GO",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R0-FINGERPRINT.json",
+      "notes": "Manifeste sans auto-référence; MANIFEST.sha256 séparé; anonymisation chemins/compte/tokens."
+    },
+    "R1": {
+      "verdict": "GO_OBSERVATION_PLUS_CODE_CONTROL",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R1-NETWORK.json",
+      "absoluteIsolationClaimed": false,
+      "notes": "assert_loopback_base + netstat phases start/idle/inference/stop; absence observée ≠ garantie hors observation."
+    },
+    "R2": {
+      "verdict": "GO_CONDITIONNEL",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R2-LOCK-REVOKE.json",
+      "apiRevokeOwnerProven": true,
+      "frontendWiringPresent": true,
+      "chromiumFull11Steps": false,
+      "notes": "Révocation serveur scope=owner démontrée; parcours Chromium 11 étapes partiel (auth+MI+System OK; Workspace lazy-load bloqué; lock UI non rejoué bout-en-bout)."
+    },
+    "R3": {
+      "verdict": "GO",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R3-AUTHZ.json",
+      "productionMa4Access": false,
+      "notes": "FakeToolAuthz: identité serveur, scopes, isolation owner, absente/inconnue, révocation/lock, corrélation ids."
+    },
+    "R4": {
+      "verdict": "GO",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R4-LIFECYCLE.json",
+      "gpuAbortVerified": false,
+      "uiLifecycleScreenshot": "docs/momentum-assistant/ma3bis-r-evidence/screenshots/R4-lifecycle-ui.png",
+      "notes": "Cohérence status/process/HTTP; stop propriétaire; GPU abort non revendiqué."
+    },
+    "R5": {
+      "verdict": "GO",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R5-RESILIENCE.json",
+      "notes": "Cancel+partial, crash→uncertain, isolation owner, idempotence, concurrence threads, export."
+    },
+    "R6": {
+      "verdict": "GO",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R6-CONTINUITY.json",
+      "qwenLiveExecuted": false,
+      "notes": "Couches séparées + preuve contexte anonymisée (FakeProvider); Qwen live non exécuté cette campagne."
+    },
+    "R7": {
+      "verdict": "GO_CONDITIONNEL",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R7-FRONTEND-SPORT.json",
+      "sportDataDestroyed": false,
+      "notes": "Ops Workspace présentes; System/Cycle de vie UI; Sport navigué sans écriture destructive; perf avec/sans gen non mesurée."
+    },
+    "R8": {
+      "verdict": "GO",
+      "evidence": "docs/momentum-assistant/ma3bis-r-evidence/R8-STORAGE.json",
+      "forensicWipeClaimed": false,
+      "notes": "DPAPI CurrentUser; contenu chiffré hors clair SQLite; recherche bornée owner; delete logique ≠ forensique."
+    }
+  },
+  "corrections": [
+    {
+      "cause": "lockNow ne révoquait pas la session assistant",
+      "files": [
+        "src/context/AppLockContext.jsx",
+        "src/modules/intelligence/runtime/AssistantRuntimeContext.jsx",
+        "src/modules/intelligence/runtime/assistantClient.js",
+        "assistant/momentum_assistant/pairing.py",
+        "assistant/momentum_assistant/server.py"
+      ]
+    },
+    {
+      "cause": "Préparation contrats authz MA4 (fixtures)",
+      "files": [
+        "assistant/momentum_assistant/authz/tool_authz.py",
+        "assistant/momentum_assistant/authz/__init__.py"
+      ]
+    },
+    {
+      "cause": "Manifeste auto-référencé / anonymisation diagnostics",
+      "files": ["scripts/ma3bis_r_common.py", "scripts/ma3bis_r0_fingerprint.py", "scripts/ma3bis_r_closure.py"]
+    }
+  ],
+  "ma3BisDefinitiveClosure": "GO_CONDITIONNEL",
+  "ma4OpeningAuthorization": "GO_CONDITIONNEL",
+  "ma4OpeningForbiddenUntil": [
+    "Parcours Chromium verrouillage 11 étapes entièrement rejoué après rebuild/HMR frontend",
+    "Aucune ouverture automatique de MA4 produit (accès métier production interdit)"
+  ],
+  "overallCampaignVerdict": "GO_CONDITIONNEL",
+  "noCommitPerformed": true,
+  "artF3NotOpened": true,
+  "obsidianTitaniumDirectionPreserved": true
+}

@@ -1,0 +1,30 @@
+{
+  "wave1MechanismsInScope": [
+    "minutesMostlyChallenge",
+    "hoursMilestoneCoverageProof",
+    "todayHistoricalDemote",
+    "grammarAgreement",
+    "parallelTrajectoryNameClusterHabitual"
+  ],
+  "wave2Additions": [
+    "atypicalDeepSleepProse",
+    "exposurePrimaryTitlePopulation",
+    "hoursDocumentaryTitle",
+    "claimOperatorRespectCoverage",
+    "populationTotalRepsAlias"
+  ],
+  "semanticCompareClasses": {
+    "conclusion_identique": 186,
+    "texte_seulement_modifie": 81,
+    "conclusion_enrichie": 71,
+    "conclusion_remplacee": 30,
+    "conclusion_sortie_legitimement": 10,
+    "conclusion_devenue_invalide": 0,
+    "conclusion_absente_sans_justification": 39
+  },
+  "hyperGeneralization": [
+    "Hyperextension habitual",
+    "Dips dual-slot stable",
+    "Kickbacks triceps habitual exceptions"
+  ]
+}

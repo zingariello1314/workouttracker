@@ -1,0 +1,29 @@
+{
+    "documentedAt":  "2026-12-10T08:29:37.5717224Z",
+    "residualWorks":  [
+                          {
+                              "title":  "FIG3 renamed",
+                              "id":  "b252f16e8f23470b91aee54c9304987c",
+                              "owner_id":  "fig3-owner"
+                          },
+                          {
+                              "title":  "Nouvelle conversation",
+                              "id":  "76445f8c279744de8667be180aa211a8",
+                              "owner_id":  "fig1-synth-A"
+                          },
+                          {
+                              "title":  "Nouvelle conversation",
+                              "id":  "3c42f7497ca941ed9088bd68a7003425",
+                              "owner_id":  "fig1-synth-A"
+                          },
+                          {
+                              "title":  "Nouvelle conversation",
+                              "id":  "6dca576f63ad4c3f9b5cd206eac82b6c",
+                              "owner_id":  "r2-owner-synth"
+                          }
+                      ],
+    "policy":  "Ne pas supprimer arbitrairement; fixtures synthétiques résiduelles documentées; tests FIG use isolated home",
+    "personalHome":  "C:\\Users\\zinga\\.momentum-assistant",
+    "isolatedHome":  "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\ma3-fig-final-verify\\assistant-home",
+    "action":  "leave_personal_home_intact"
+}

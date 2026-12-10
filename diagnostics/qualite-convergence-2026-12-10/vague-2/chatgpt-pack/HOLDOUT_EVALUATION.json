@@ -1,0 +1,62 @@
+{
+  "schema": "momentum.qualiteConvergence.vague2.holdouts.v1",
+  "evaluatedAt": "2026-12-10",
+  "method": "blind_criteria_before_inspection; live cards from instrumented_recompute a58e35de; end=2026-12-10",
+  "criteriaFixedBeforeRun": [
+    "Même nom ≠ fusion destructive des historiques",
+    "Exception isolée ≠ déclin automatique",
+    "Vraie baisse répétée reste détectable",
+    "Variantes (pronation/supination) restent distinctes",
+    "Thèse habituelle+exceptions préférée à la moyenne brute quand pertinente"
+  ],
+  "C01_curl": {
+    "count": 20,
+    "verdict": "PARTIAL",
+    "truePositives": [
+      "Curl marteau et Curl concentration restent des cartes distinctes (format_consolidation séparés)",
+      "Aucun cluster parallèle destructif observé fusionnant curl assis / marteau / concentration en une seule trajectoire"
+    ],
+    "trueNegatives": [
+      "Pas d'équivalence abusive curl↔autres mouvements au seul titre du nom 'curl'"
+    ],
+    "falsePositives": [],
+    "falseNegatives": [
+      "Pas de carte parallèle explicite reliant deux créneaux curl de même prescription (si présents) — abstention possible"
+    ],
+    "abstentionLegitime": true,
+    "notes": "Holdout OK sur non-fusion; généralisation de la thèse habituelle moins visible que pour Dips/Hyper."
+  },
+  "C04_dips": {
+    "count": 20,
+    "verdict": "GO",
+    "truePositives": [
+      "Dips : niveau stable à 48 reps sur les deux créneaux (disc_composed_parallel_trajectories)",
+      "Historiques de stockage déclarés distincts dans le corps",
+      "Dips: volume par séance stable / niveau plus haut se répète — stabilité détectée sans crier à la régression"
+    ],
+    "trueNegatives": [
+      "Pas de déclin inventé sur série stable"
+    ],
+    "falsePositives": [],
+    "falseNegatives": [],
+    "notes": "Généralisation du mécanisme Hyper démontrée hors nom Hyperextension."
+  },
+  "C05_tractions": {
+    "count": 20,
+    "verdict": "GO",
+    "truePositives": [
+      "Tractions australiennes — prise pronation et Tractions supination restent séparées dans socle / stabilité / retours",
+      "Variantes de prise non écrasées en une seule identité"
+    ],
+    "trueNegatives": [
+      "Similarité de famille musculaire (tirage) n'a pas produit d'équivalence abusive unique"
+    ],
+    "falsePositives": [],
+    "falseNegatives": [],
+    "notes": "Séparation des variantes observée; pas de fusion nom-seule."
+  },
+  "bonus_generalization": {
+    "kickbacks_triceps": "Carte 'Kickbacks triceps : niveau habituel 48 reps, 2 exceptions sur 7 séances' sur 6m — mécanisme non hardcodé Hyperextension."
+  },
+  "overall": "PARTIAL_TO_GO — Dips/Tractions/Kickbacks solides; Curl plus faible sur thèse inter-créneaux explicite"
+}

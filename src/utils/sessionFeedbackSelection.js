@@ -16,8 +16,87 @@ import {
   AF2_THRESHOLDS as T,
   DECISION_REASONS as R,
   REDUNDANCY_GROUPS,
+  UI_OWNED_PAIN_QUESTION_IDS,
+  EDITORIAL_SOFT_PENALTY,
   defaultAf3Hooks
 } from './sessionFeedbackSelectionConfig.js';
+
+const UI_OWNED_PAIN = new Set(UI_OWNED_PAIN_QUESTION_IDS);
+
+/**
+ * Couverture sémantique stricte besoin → tags.
+ * Pas de matching par sous-chaîne (évite technique_* → limiter_known).
+ * kinds: complete | partial | absent
+ */
+const NEED_COVERAGE_RULES = Object.freeze({
+  technique_limiter_cause: {
+    complete: ['technique_limiter_known'],
+    // limiter_known générique (primary_limiter) = couverture partielle seulement
+    partial: ['limiter_known']
+  },
+  technique_degradation: {
+    complete: ['technique_sacrifice_known', 'technical_aspects_known']
+  },
+  technique_maintained_to_end: {
+    complete: ['technique_maintained_known']
+  },
+  technically_hard_exercises: {
+    // Identifiants déjà fournis par assessments → complet pour « quels exercices »
+    complete: ['exercise_ids_known_localized'],
+    partial: ['exercise_tech_known']
+  },
+  effort_demand_reason: {
+    complete: ['effort_reason_known']
+  },
+  low_energy_reason: {
+    complete: ['low_energy_explained']
+  },
+  dissatisfaction_reason: {
+    complete: ['dissatisfaction_known']
+  },
+  main_satisfaction: {
+    complete: ['satisfaction_known']
+  },
+  main_regret: {
+    complete: ['regret_known']
+  },
+  concentration_maintained: {
+    complete: ['concentration_maintained_known']
+  },
+  concentration_focus_disruptors: {
+    complete: ['focus_disruptors_known', 'concentration_issue_declared']
+  },
+  pain_intensity: {
+    complete: ['pain_absent', 'pain_declined']
+  },
+  pain_effect_on_session: {
+    complete: ['pain_absent', 'pain_declined']
+  },
+  adaptation_reason: {
+    complete: ['adaptation_explained']
+  },
+  intent_blocker: {
+    complete: ['intent_blocker_known']
+  },
+  partial_session_status: {
+    complete: []
+  }
+});
+
+function assessNeedCoverage(needId, coverage) {
+  const rule = NEED_COVERAGE_RULES[needId];
+  if (!rule) return { status: 'absent', kind: 'absent', matched: [] };
+  const tags = coverage.tags;
+  const matchedComplete = (rule.complete || []).filter((t) => tags.has(t));
+  if (matchedComplete.length) {
+    return { status: 'complete', kind: 'equivalence', matched: matchedComplete };
+  }
+  const matchedPartial = (rule.partial || []).filter((t) => tags.has(t));
+  if (matchedPartial.length) {
+    return { status: 'partial', kind: 'partial', matched: matchedPartial };
+  }
+  return { status: 'absent', kind: 'absent', matched: [] };
+}
 import { exerciseAssessmentsFromStored } from './sessionFeedbackExerciseAssessments.js';
 
 function isPlainObject(value) {
@@ -82,19 +161,22 @@ export function collectAf2Coverage(answers, exerciseAssessments = null) {
   if (isAnswered(a, 'concentration_quality') || isAnswered(a, 'concentration_maintained')) {
     tags.add('concentration_assessed');
   }
+  if (isAnswered(a, 'concentration_maintained')) tags.add('concentration_maintained_known');
+  if (isAnswered(a, 'focus_disruptors')) tags.add('focus_disruptors_known');
   if (isAnswered(a, 'voluntary_holdback')) tags.add('holdback_known');
 
   const ea = exerciseAssessmentsFromStored(exerciseAssessments);
   const lowEx = [];
   const highEx = [];
   for (const item of Object.values(ea.items || {})) {
+    if (item?.cleared) continue;
     const eq = item?.dimensions?.execution_quality;
     if (eq?.state === ANSWER_STATES.ANSWERED && typeof eq.value === 'number') {
       if (eq.value <= T.EXECUTION_LOW) lowEx.push(item.exerciseId);
       if (eq.value >= T.EXECUTION_HIGH) highEx.push(item.exerciseId);
       if (item.dimensions?.limiter?.state === ANSWER_STATES.ANSWERED) {
         tags.add('exercise_limiter_known');
-        tags.add('limiter_known');
+        // Ne pas promouvoir en limiter_known de séance : scope exercice seulement
       }
       if (item.dimensions?.technical_difficulty?.state === ANSWER_STATES.ANSWERED) {
         tags.add('exercise_tech_known');
@@ -104,6 +186,8 @@ export function collectAf2Coverage(answers, exerciseAssessments = null) {
   if (lowEx.length) tags.add('exercise_execution_low');
   if (highEx.length) tags.add('exercise_execution_high');
   if (lowEx.length === 1 && highEx.length >= 1) tags.add('execution_localized');
+  // Identifiants déjà connus via assessments → pas besoin de re-demander « quels exercices »
+  if (lowEx.length >= 1) tags.add('exercise_ids_known_localized');
 
   return { tags, lowExerciseIds: lowEx, highExerciseIds: highEx };
 }
@@ -157,16 +241,22 @@ export function detectSemanticNeeds(ctx) {
     );
   }
 
-  if (tags.has('execution_localized') && !tags.has('exercise_tech_known')) {
+  // Ne redemander « quels exercices » que si aucun id n’est déjà connu via assessments.
+  if (
+    tags.has('execution_localized') &&
+    !tags.has('exercise_ids_known_localized') &&
+    !tags.has('exercise_tech_known')
+  ) {
     push(
       'technically_hard_exercises',
       'moderate',
-      ['exécution faible localisée sur un exercice'],
+      ['exécution faible localisée sans exercice identifié'],
       ['Ne pas généraliser à toute la séance.']
     );
   }
 
-  if (effort != null && effort >= T.EFFORT_HIGH && !tags.has('effort_reason_known') && !tags.has('limiter_known')) {
+  // Cause d’effort ≠ cause d’exécution : technique_limiter_known ne suffit pas.
+  if (effort != null && effort >= T.EFFORT_HIGH && !tags.has('effort_reason_known')) {
     push('effort_demand_reason', 'strong', [`effort=${effort}`], ['Effort élevé ≠ problème.']);
   }
 
@@ -235,18 +325,36 @@ export function detectSemanticNeeds(ctx) {
     );
   }
 
+  // Concentration déjà évaluée basse → chercher facteurs (pas « as-tu maintenu ? »).
   if (
     concentration != null &&
     concentration <= T.CONCENTRATION_LOW &&
+    !tags.has('focus_disruptors_known') &&
+    !tags.has('concentration_issue_declared')
+  ) {
+    push(
+      'concentration_focus_disruptors',
+      execution != null && execution <= T.EXECUTION_LOW ? 'moderate' : 'contextual',
+      [
+        `concentration_quality=${concentration}`,
+        execution != null ? `execution_quality=${execution}` : null
+      ].filter(Boolean),
+      [
+        'Ne pas conclure que la concentration explique l’exécution.',
+        'Relation possible, non causale.'
+      ]
+    );
+  } else if (
+    concentration == null &&
     execution != null &&
     execution <= T.EXECUTION_LOW &&
-    !tags.has('concentration_issue_declared') &&
-    !tags.has('technique_limiter_known')
+    !tags.has('concentration_maintained_known') &&
+    !tags.has('concentration_assessed')
   ) {
     push(
       'concentration_maintained',
-      'moderate',
-      [`concentration_quality=${concentration}`, `execution_quality=${execution}`],
+      'contextual',
+      [`execution_quality=${execution}`],
       ['Relation possible, non causale.']
     );
   }
@@ -318,6 +426,7 @@ const NEED_TO_QUESTION = Object.freeze({
   main_satisfaction: 'main_satisfaction',
   main_regret: 'main_regret',
   concentration_maintained: 'concentration_maintained',
+  concentration_focus_disruptors: 'focus_disruptors',
   pain_intensity: 'pain_intensity',
   pain_effect_on_session: 'pain_effect',
   partial_session_status: 'session_partial_status',
@@ -342,6 +451,13 @@ export function assessEligibility(questionId, ctx) {
   const pref = ctx.af3.resolvePreference(questionId, ctx);
   if (pref === 'hard_block') {
     return { ...base, reason: R.EXPLICITLY_DISABLED, details: ['af3_hard_block'] };
+  }
+  if (pref === 'dormant_block') {
+    return {
+      ...base,
+      reason: R.DORMANT_NO_PUBLICATION,
+      details: ['af3_dormant_block', 'ordinary_solicitation_blocked']
+    };
   }
 
   if (isAnswered(ctx.answers, questionId)) {
@@ -466,7 +582,9 @@ export function selectFeedbackQuestions(input = {}) {
     coverage,
     af3,
     allowedExerciseIds,
-    referenceDate: input.referenceDate || null
+    referenceDate: input.referenceDate || null,
+    decisionAt: input.decisionAt || input.referenceDate || null,
+    memoryContextKey: input.memoryContextKey || null
   };
 
   const needs = detectSemanticNeeds(ctx);
@@ -482,22 +600,8 @@ export function selectFeedbackQuestions(input = {}) {
     const q = getQuestion(questionId);
     const semanticNeeds = q?.semanticNeeds || [need.id];
 
-    let coverageStatus = 'absent';
-    const coveredByTags = semanticNeeds.some((n) => {
-      // mapping léger besoin → tags
-      if (n.includes('limiter') && coverage.tags.has('limiter_known')) return true;
-      if (n.includes('pain') && (coverage.tags.has('pain_absent') || coverage.tags.has('pain_declined')))
-        return true;
-      if (n === 'adaptation_reason' && coverage.tags.has('adaptation_explained')) return true;
-      if (n === 'effort_demand_reason' && coverage.tags.has('effort_reason_known')) return true;
-      if (n === 'low_energy_reason' && coverage.tags.has('low_energy_explained')) return true;
-      if (n === 'dissatisfaction_reason' && coverage.tags.has('dissatisfaction_known')) return true;
-      if (n === 'main_satisfaction' && coverage.tags.has('satisfaction_known')) return true;
-      if (n === 'main_regret' && coverage.tags.has('regret_known')) return true;
-      if (n.includes('technique') && coverage.tags.has('technique_limiter_known')) return true;
-      return false;
-    });
-    if (coveredByTags) coverageStatus = 'complete';
+    const cov = assessNeedCoverage(need.id, coverage);
+    const coverageStatus = cov.status; // absent | partial | complete
 
     let relevance =
       strengthScore(need.strength) +
@@ -508,6 +612,8 @@ export function selectFeedbackQuestions(input = {}) {
     if (need.id === 'technique_limiter_cause') relevance += 8;
     if (need.id === 'partial_session_status') relevance += 6;
     if (elig.softReduce) relevance -= 20;
+    // Couverture partielle : baisser sans exclure (complémentarité possible)
+    if (coverageStatus === 'partial') relevance -= 12;
     if (coverageStatus === 'complete') relevance = 0;
 
     const decision = {
@@ -520,6 +626,8 @@ export function selectFeedbackQuestions(input = {}) {
       limits: need.limits,
       eligibility: elig,
       coverageStatus,
+      coverageKind: cov.kind,
+      coverageMatched: cov.matched,
       relevance: clamp(relevance, 0, 100),
       cost: q?.responseCost || 'low',
       family: q?.family || 'conditional',
@@ -597,33 +705,59 @@ export function selectFeedbackQuestions(input = {}) {
     pool = pool.filter((c) => c.decision === R.RETAINED_FOR_STABILITY);
   }
 
+  let budgetUsed = 0;
   for (const c of pool) {
-    if (selected.length >= budgetCap) {
+    const uiOwnedPain = UI_OWNED_PAIN.has(c.id);
+    // Douleur UI-rapide : hors budget conditionnel (évite de voler un slot ensuite filtré).
+    if (!uiOwnedPain && budgetUsed >= budgetCap) {
       c.decision = R.BUDGET_EXCEEDED;
       rejected.push(c);
       continue;
     }
     const group = REDUNDANCY_GROUPS.find((g) => g.members.includes(c.id));
     if (group && selectedGroups.has(group.id) && c.decision !== R.RETAINED_FOR_STABILITY) {
-      c.decision = R.REDUNDANT;
-      c.exclusions.push(group.id);
-      rejected.push(c);
-      continue;
-    }
-    if (selectedFamilies.has(c.family) && c.decision !== R.RETAINED_FOR_STABILITY) {
-      // une par famille sauf stabilité
-      const rival = selected.find((s) => s.family === c.family);
-      if (rival && rival.relevance >= c.relevance) {
+      if (group.mode === 'soft') {
+        c.relevance = clamp(c.relevance - EDITORIAL_SOFT_PENALTY, 0, 100);
+        c.exclusions.push(`editorial_soft:${group.id}`);
+        // Ne pas rejeter — proximité éditoriale ≠ information acquise
+      } else {
         c.decision = R.REDUNDANT;
-        c.exclusions.push(`family:${c.family}`);
+        c.exclusions.push(group.id);
         rejected.push(c);
         continue;
       }
     }
-    if (c.decision === 'candidate') c.decision = R.SELECTED;
+    if (selectedFamilies.has(c.family) && c.decision !== R.RETAINED_FOR_STABILITY) {
+      const rival = selected.find((s) => s.family === c.family);
+      if (rival) {
+        const sharedGroup = REDUNDANCY_GROUPS.find(
+          (g) => g.members.includes(c.id) && g.members.includes(rival.id)
+        );
+        const sameNeed = Boolean(rival.needId && rival.needId === c.needId);
+        if (sameNeed && rival.relevance >= c.relevance) {
+          c.decision = R.REDUNDANT;
+          c.exclusions.push(`need:${c.needId}`);
+          rejected.push(c);
+          continue;
+        }
+        if (sharedGroup && sharedGroup.mode !== 'soft' && rival.relevance >= c.relevance) {
+          c.decision = R.REDUNDANT;
+          c.exclusions.push(sharedGroup.id);
+          rejected.push(c);
+          continue;
+        }
+      }
+    }
+    if (uiOwnedPain) {
+      c.decision = R.SELECTED_UI_OWNED;
+      c.budgetExempt = true;
+    } else if (c.decision === 'candidate') {
+      c.decision = R.SELECTED;
+    }
     selected.push(c);
     selectedFamilies.add(c.family);
     if (group) selectedGroups.add(group.id);
+    if (!uiOwnedPain) budgetUsed += 1;
   }
 
   const ineligible = traces.filter(
@@ -631,18 +765,54 @@ export function selectFeedbackQuestions(input = {}) {
       t.decision === R.INELIGIBLE ||
       t.decision === R.DISABLED ||
       t.decision === R.ALREADY_ANSWERED ||
-      t.decision === R.EXPLICITLY_DISABLED
+      t.decision === R.EXPLICITLY_DISABLED ||
+      t.decision === R.DORMANT_NO_PUBLICATION
   );
   const covered = traces.filter((t) => t.decision === R.ALREADY_COVERED);
+  /** Exclusions pré-arbitrage (prefs / sommeil) — toujours tracées même si selected/rejected vides. */
+  const excluded = traces.filter(
+    (t) =>
+      t.decision === R.EXPLICITLY_DISABLED || t.decision === R.DORMANT_NO_PUBLICATION
+  );
+
+  const conditionalSelected = selected.filter((s) => !UI_OWNED_PAIN.has(s.id));
+  const uiOwnedSelected = selected.filter((s) => UI_OWNED_PAIN.has(s.id));
 
   return {
     version: 'AF2',
-    budget: { cap: budgetCap, used: selected.length },
+    revision: 'AF3.1-2026-12-10',
+    referenceDate: ctx.referenceDate,
+    decisionAt: ctx.decisionAt,
+    filterLevels: {
+      eligibility: 'éligibilité catalogue + réponses',
+      preference_hard: 'hard_block → explicitly_disabled',
+      adaptive_dormant: 'dormant_block → dormant_no_publication',
+      coverage: 'already_covered',
+      relevance: 'low_relevance / soft_reduce',
+      arbitration: 'budget / redondance / profondeur'
+    },
+    budget: {
+      cap: budgetCap,
+      used: budgetUsed,
+      /** Questions douleur déjà surfacées en UI rapide — hors budget. */
+      uiOwnedExempt: uiOwnedSelected.map((s) => s.id)
+    },
     needs,
     coverageTags: [...coverage.tags].sort(),
-    selected,
-    candidates: traces.filter((t) => t.decision === 'candidate' || t.decision === R.SELECTED),
+    /** Questions conditionnelles à publier (hors douleur UI-owned). */
+    selected: conditionalSelected,
+    /** Traces douleur surface rapide (éligibilité / stabilité) sans consommer le budget. */
+    uiOwnedSelected,
+    /** Avant filtre publication : conditional + ui-owned. */
+    selectedBeforePublish: selected,
+    candidates: traces.filter(
+      (t) =>
+        t.decision === 'candidate' ||
+        t.decision === R.SELECTED ||
+        t.decision === R.SELECTED_UI_OWNED
+    ),
     rejected,
+    excluded,
     ineligible,
     covered,
     traces,
@@ -652,11 +822,14 @@ export function selectFeedbackQuestions(input = {}) {
       highExerciseIds: coverage.highExerciseIds
     },
     af3Interface: {
-      preferenceHook: 'resolvePreference(questionId, ctx) → allow|soft_reduce|hard_block',
+      preferenceHook:
+        'resolvePreference(questionId, ctx) → allow|soft_reduce|dormant_block|hard_block',
       relevanceHook: 'relevanceAdjust(questionId, ctx) → number',
       memoryHook: 'presentationMemory(questionId, ctx)',
       softVsHard:
-        'soft_reduce abaisse la pertinence ; hard_block = désactivation explicite non contournable'
+        'soft_reduce abaisse la pertinence ; dormant_block bloque la publication ordinaire ; hard_block = désactivation explicite non contournable',
+      triggerKinds: 'TRIGGER_KIND_CONTRACT — absolute | profile_relative (AF3.1 partiel) | contextual',
+      temporal: 'decisionAt/asOf filtre les events postérieurs à la référence'
     }
   };
 }

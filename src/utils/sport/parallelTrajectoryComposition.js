@@ -240,6 +240,87 @@ function cleanTitle(row) {
     .toLowerCase();
 }
 
+/** Clé de mouvement pour regrouper des titres différents (même geste, IDs distincts). */
+function movementClusterKey(row) {
+  const d = row?.discovery || row;
+  const name = String(
+    d?.metrics?.name ||
+      d?.metrics?.exerciseName ||
+      String(d?.title || '').split(':')[0] ||
+      ''
+  )
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/\s+/g, ' ');
+  if (name.length >= 4) return `name:${name}`;
+  return null;
+}
+
+/**
+ * Totaux par séance depuis le snapshot (sans fusionner les IDs).
+ * Sert la thèse de régularité (modal/exceptions) quand sessionTotals manque sur les cartes.
+ */
+export function sessionTotalsForExerciseFromSnapshot(snapshot, exerciseId, window = null) {
+  const id = String(exerciseId || '').replace(/^ex:/, '');
+  if (!snapshot?.reps || !id) return [];
+  const out = [];
+  for (const [key, raw] of Object.entries(snapshot.reps || {})) {
+    const m = String(key).match(/^(\d{4}-\d{2}-\d{2})_(.+)$/);
+    if (!m) continue;
+    const date = m[1];
+    const keyId = String(m[2]).replace(/_(semaineA|semaineB)$/, '');
+    if (keyId !== id) continue;
+    if (window?.start && date < window.start) continue;
+    if (window?.end && date > window.end) continue;
+    const reps = Number(raw);
+    if (!Number.isFinite(reps) || reps <= 0) continue;
+    out.push({ date, reps });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Niveau habituel + exceptions sur l’union des séances de plusieurs créneaux. */
+export function assessHabitualLevelAcrossSlots(sessionGroups = []) {
+  const all = (sessionGroups || []).flatMap((g) =>
+    (g.sessions || []).map((s) => ({
+      date: s.date,
+      reps: Number(s.reps),
+      subject: g.subject || null
+    }))
+  ).filter((s) => s.date && Number.isFinite(s.reps) && s.reps > 0);
+  if (all.length < 4) {
+    return { ok: false, reason: 'insufficient_sessions', sessions: all.length };
+  }
+  const counts = new Map();
+  all.forEach((s) => {
+    const k = Math.round(s.reps);
+    counts.set(k, (counts.get(k) || 0) + 1);
+  });
+  let modal = null;
+  let modalN = 0;
+  for (const [reps, n] of counts) {
+    if (n > modalN || (n === modalN && (modal == null || reps > modal))) {
+      modal = reps;
+      modalN = n;
+    }
+  }
+  const exceptions = all.filter((s) => Math.round(s.reps) !== modal);
+  const ratio = modalN / all.length;
+  return {
+    ok: true,
+    modalLevel: modal,
+    modalCount: modalN,
+    sessionCount: all.length,
+    exceptionCount: exceptions.length,
+    exceptions: exceptions.slice(0, 6),
+    stabilityRatio: Math.round(ratio * 1000) / 1000,
+    isStableWithExceptions: ratio >= 0.7 && exceptions.length >= 1 && exceptions.length <= 2,
+    isFullyStable: ratio >= 0.85 && exceptions.length === 0
+  };
+}
+
 /** Identité de stockage sportive (pas une carte, pas un producteur). */
 export function isConcreteStorageSubject(sub) {
   const s = String(sub || '');
@@ -455,18 +536,29 @@ function daysBetween(a, b) {
 /**
  * Regroupe uniquement des sujets de stockage concrets et distincts.
  * Deux producteurs du même exercice ≠ deux créneaux.
+ * Regroupe aussi par nom de mouvement lorsque les titres de producteurs diffèrent
+ * (ex. structural_memory vs format_consolidation sur le même geste).
  */
 export function findParallelTrajectoryClusters(rows = []) {
-  const byTitle = new Map();
+  const byKey = new Map();
   (rows || []).forEach((row, index) => {
     const title = cleanTitle(row);
-    if (!title || title.length < 8) return;
-    if (!byTitle.has(title)) byTitle.set(title, []);
-    byTitle.get(title).push({ row, index });
+    const moveKey = movementClusterKey(row);
+    const keys = [];
+    if (title && title.length >= 8) keys.push(`title:${title}`);
+    if (moveKey) keys.push(moveKey);
+    if (!keys.length) return;
+    // Une seule entrée par index dans chaque bucket pour éviter les doubles.
+    const primary = moveKey || `title:${title}`;
+    if (!byKey.has(primary)) byKey.set(primary, []);
+    if (!byKey.get(primary).some((m) => m.index === index)) {
+      byKey.get(primary).push({ row, index });
+    }
   });
 
   const clusters = [];
-  for (const [title, members] of byTitle) {
+  const seenSubjectPairs = new Set();
+  for (const [bucketKey, members] of byKey) {
     if (members.length < 2) continue;
     const pairs = [];
     for (let i = 0; i < members.length; i += 1) {
@@ -479,20 +571,33 @@ export function findParallelTrajectoryClusters(rows = []) {
         if (!isConcreteStorageSubject(leftSub) || !isConcreteStorageSubject(rightSub)) continue;
         if (leftSub === rightSub) continue;
 
+        const pairId = [leftSub, rightSub].sort().join('|');
+        if (seenSubjectPairs.has(pairId)) continue;
+
         const eq = substantiveEquivalence(left.discovery || left, right.discovery || right);
         // Équivalence vraie (même sujet) déjà exclue ; on veut similarité à sujets distincts
         if (eq.equivalent === true && eq.reason !== 'same_title_distinct_subjects') continue;
+        const sameTitle = cleanTitle(left) === cleanTitle(right) && cleanTitle(left).length >= 8;
+        const sameMove =
+          movementClusterKey(left) &&
+          movementClusterKey(left) === movementClusterKey(right);
         if (
+          !sameTitle &&
+          !sameMove &&
           eq.reason !== 'same_title_distinct_subjects' &&
           eq.reason !== 'same_title_unresolved_subjects' &&
           eq.reason !== 'distinct_subjects'
         ) {
-          const lt = cleanTitle(left);
-          const rt = cleanTitle(right);
-          if (lt !== rt) continue;
+          continue;
         }
-        if (!similarTrajectories(left, right)) continue;
+        if (!similarTrajectories(left, right) && !(sameMove && sameTitle === false)) {
+          // Même mouvement, titres différents : tolérer si ≥2 dates de chaque côté.
+          const fa = sessionFingerprint(left);
+          const fb = sessionFingerprint(right);
+          if (!(fa.dates?.length >= 2 && fb.dates?.length >= 2)) continue;
+        }
         pairs.push([members[i], members[j], eq, leftSub, rightSub]);
+        seenSubjectPairs.add(pairId);
       }
     }
     if (!pairs.length) continue;
@@ -512,7 +617,12 @@ export function findParallelTrajectoryClusters(rows = []) {
       group.map((m) => subjectKey(m.row.discovery || m.row)).filter(isConcreteStorageSubject)
     );
     if (group.length >= 2 && uniqueSubjects.size >= 2) {
-      clusters.push({ title, members: group, uniqueSubjects: [...uniqueSubjects] });
+      clusters.push({
+        title: bucketKey.replace(/^(title:|name:)/, ''),
+        members: group,
+        uniqueSubjects: [...uniqueSubjects],
+        clusterBy: bucketKey.startsWith('name:') ? 'movement_name' : 'title'
+      });
     }
   }
   return clusters;
@@ -585,22 +695,89 @@ export function applyParallelTrajectoryComposition(
   });
 
   clusters.forEach((cluster) => {
-    const members = cluster.members.map((m) => m.row);
-    const fingerprints = members.map(sessionFingerprint);
-    const name = displayName(members[0]);
-    const uniqueSubjects = [
-      ...new Set(members.map((r) => subjectKey(r.discovery || r)).filter(isConcreteStorageSubject))
+    const rawMembers = cluster.members.map((m) => m.row);
+    const name = displayName(rawMembers[0]);
+    const uniqueSubjectsEarly = [
+      ...new Set(rawMembers.map((r) => subjectKey(r.discovery || r)).filter(isConcreteStorageSubject))
     ];
-    if (uniqueSubjects.length < 2) {
+    if (uniqueSubjectsEarly.length < 2) {
       decisions.push({
         action: 'skip_parallel_same_subject',
         reason: 'insufficient_distinct_storage_subjects',
+        subjects: uniqueSubjectsEarly,
+        title: cluster.title
+      });
+      return;
+    }
+
+    // Fenêtre d’observation provisoire (dates membres) pour charger les sessionTotals.
+    const provisionalDates = rawMembers
+      .flatMap((r) => {
+        const m = r?.discovery?.metrics || r?.metrics || {};
+        return Array.isArray(m.dates) ? m.dates : [];
+      })
+      .map((x) => String(x).slice(0, 10))
+      .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x))
+      .sort();
+    const enrichStart = provisionalDates[0] || window?.start || null;
+    const enrichEnd = provisionalDates[provisionalDates.length - 1] || window?.end || null;
+
+    // Enrichir sessionTotals depuis le snapshot (autorité pour la composition parallèle).
+    // Ne pas conserver d’éventuels sessionTotals producteurs incomplets qui bloqueraient l’un des créneaux.
+    const membersEnriched = (rawMembers || []).map((m) => {
+      const d = m?.discovery || m;
+      const metrics = d?.metrics || {};
+      const exId =
+        metrics.exerciseId ||
+        metrics.storageId ||
+        String(subjectKey(d) || '').replace(/^ex:/, '');
+      const totals = sessionTotalsForExerciseFromSnapshot(snapshot, exId, {
+        start: enrichStart,
+        end: enrichEnd
+      });
+      if (!totals.length) return m;
+      const nextMetrics = { ...metrics, sessionTotals: totals, exerciseId: exId || metrics.exerciseId };
+      if (m.discovery) {
+        return { ...m, discovery: { ...m.discovery, metrics: nextMetrics } };
+      }
+      return { ...m, metrics: nextMetrics };
+    });
+
+    // Une occurrence de stockage = un membre. Plusieurs cartes du même sujet
+    // ne doivent pas produire plusieurs « occurrences » narratives ni des OV dupliqués.
+    const pickRicher = (a, b) => {
+      const ma = a?.discovery?.metrics || a?.metrics || {};
+      const mb = b?.discovery?.metrics || b?.metrics || {};
+      const sa = Array.isArray(ma.sessionTotals) ? ma.sessionTotals.length : 0;
+      const sb = Array.isArray(mb.sessionTotals) ? mb.sessionTotals.length : 0;
+      if (sb !== sa) return sb > sa ? b : a;
+      const ca = Number(ma.sessionCount) || 0;
+      const cb = Number(mb.sessionCount) || 0;
+      if (cb !== ca) return cb > ca ? b : a;
+      const ia = Number(a.informativeValue ?? a.discovery?.informativeValue) || 0;
+      const ib = Number(b.informativeValue ?? b.discovery?.informativeValue) || 0;
+      return ib >= ia ? b : a;
+    };
+    const bySubject = new Map();
+    for (const m of membersEnriched) {
+      const sub = subjectKey(m.discovery || m);
+      if (!isConcreteStorageSubject(sub)) continue;
+      if (!bySubject.has(sub)) bySubject.set(sub, m);
+      else bySubject.set(sub, pickRicher(bySubject.get(sub), m));
+    }
+    const members = [...bySubject.values()];
+    const uniqueSubjects = [...bySubject.keys()];
+    if (uniqueSubjects.length < 2) {
+      decisions.push({
+        action: 'skip_parallel_same_subject',
+        reason: 'insufficient_distinct_storage_subjects_after_dedupe',
         subjects: uniqueSubjects,
         title: cluster.title
       });
       return;
     }
 
+    const fingerprints = members.map(sessionFingerprint);
     const trajectories = members.map((r, i) => {
       const fp = fingerprints[i];
       const sub = subjectKey(r.discovery || r);
@@ -646,8 +823,13 @@ export function applyParallelTrajectoryComposition(
           : null;
     const compareSeries = volumeBasis === 'window_total' ? reps : means;
     const allDates = fingerprints.flatMap((f) => f.dates).filter(Boolean).sort();
-    const obsStart = allDates[0] || window?.start || null;
-    const obsEnd = allDates[allDates.length - 1] || window?.end || null;
+    const sessionTotalDates = members.flatMap((m) => {
+      const totals = m?.discovery?.metrics?.sessionTotals || m?.metrics?.sessionTotals || [];
+      return totals.map((s) => String(s?.date || '').slice(0, 10));
+    }).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x));
+    const datePool = [...allDates, ...sessionTotalDates].sort();
+    const obsStart = datePool[0] || window?.start || null;
+    const obsEnd = datePool[datePool.length - 1] || window?.end || null;
     const obsSpan = daysBetween(obsStart, obsEnd);
     const hDays = horizonDaysOf(voiceKey);
     const temporalMismatch =
@@ -669,6 +851,7 @@ export function applyParallelTrajectoryComposition(
       programCtx.members || members,
       programCtx.sharedPrescription
     );
+    const habitual = assessHabitualLevelAcrossSlots(sessionAnalysis.trajectories || []);
 
     const weekdayHint = (dateStr) => {
       if (!dateStr) return '';
@@ -683,9 +866,40 @@ export function applyParallelTrajectoryComposition(
       }
     };
 
+    // Populations par créneau : séances d’occurrence (sessionTotals) ≠ totaux de fenêtre fingerprint.
+    const slotPopulations = (sessionAnalysis.trajectories || []).map((slot, idx) => {
+      const fp = fingerprints[idx] || {};
+      const sessions = Array.isArray(slot.sessions) ? slot.sessions : [];
+      const reps = sessions.map((s) => Number(s.reps)).filter((n) => Number.isFinite(n) && n > 0);
+      const mean =
+        reps.length > 0
+          ? Math.round((reps.reduce((a, b) => a + b, 0) / reps.length) * 10) / 10
+          : null;
+      const sessionSum = reps.length > 0 ? Math.round(reps.reduce((a, b) => a + b, 0)) : null;
+      // Autorité : somme des séances d’occurrence > total fingerprint (peut être mean ou autre période).
+      return {
+        subject: slot.subject || trajectories[idx]?.subject || null,
+        exerciseId: slot.exerciseId || null,
+        sessionCount: reps.length,
+        meanPerSession: mean,
+        windowTotalReps: sessionSum != null ? sessionSum : fp.reps ?? null,
+        prevWindowTotalReps: sessionSum != null ? null : fp.prevReps ?? null,
+        fingerprintSessionCount: fp.sessionCount ?? null,
+        quantified: reps.length > 0
+      };
+    });
+    const quantifiedSlots = slotPopulations.filter((s) => s.quantified);
+    const bothSlotsSessionComparable = quantifiedSlots.length >= 2;
+    const slotSessionCounts = slotPopulations.map((s) => s.sessionCount).filter((n) => n > 0);
+    const slotCountBreakdown =
+      slotSessionCounts.length >= 2
+        ? slotSessionCounts.map((n) => Math.round(n)).join('+')
+        : null;
+
     const trajBits = trajectories
       .slice(0, 4)
       .map((t, idx) => {
+        const slot = slotPopulations[idx] || null;
         const wd =
           weekdayHint((t.dates || [])[0]) ||
           weekdayHint(sessionAnalysis.trajectories?.[idx]?.sessions?.[0]?.date);
@@ -699,11 +913,20 @@ export function applyParallelTrajectoryComposition(
             : wd
               ? `occurrence ${wd}`
               : `occurrence ${idx + 1}`;
+        // Thèse habituelle / stabilité : narrer uniquement le niveau par séance du créneau.
+        if (habitual?.ok && (habitual.isStableWithExceptions || habitual.isFullyStable)) {
+          if (slot?.quantified) {
+            return `${label} : ${slot.meanPerSession} reps/séance en moyenne sur ${slot.sessionCount} séance${slot.sessionCount > 1 ? 's' : ''} (historique distinct)`;
+          }
+          return `${label} : volume par séance non chiffré sur cette occurrence`;
+        }
         let recent;
         let prev = '';
-        if (t.recentReps != null) {
-          recent = `${t.recentReps} répétitions réalisées`;
-          // Ne citer « auparavant » que si le comparateur apporte une info distincte.
+        // Hors thèse habituelle : ne pas présenter un total de fenêtre comme une séance.
+        if (t.meanPerSession != null && (t.recentReps == null || volumeBasis === 'per_session_mean')) {
+          recent = `${t.meanPerSession} répétitions par séance en moyenne`;
+        } else if (t.recentReps != null) {
+          recent = `total de fenêtre ${t.recentReps} répétitions`;
           if (
             t.prevReps != null &&
             t.delta != null &&
@@ -714,14 +937,19 @@ export function applyParallelTrajectoryComposition(
               t.delta > 0
                 ? `, soit ${t.delta} de plus qu’auparavant`
                 : `, soit ${Math.abs(t.delta)} de moins qu’auparavant`;
-            prev = ` (${t.prevReps} auparavant${deltaBit})`;
+            prev = ` (total antérieur ${t.prevReps}${deltaBit})`;
           }
         } else if (t.meanPerSession != null) {
           recent = `${t.meanPerSession} répétitions par séance en moyenne`;
         } else {
           recent = 'volume récent non chiffré';
         }
-        const sess = t.sessions != null ? ` sur ${t.sessions} séances` : '';
+        const sess =
+          slot?.sessionCount > 0
+            ? ` sur ${slot.sessionCount} séances`
+            : t.sessions != null
+              ? ` sur ${t.sessions} séances`
+              : '';
         return `${label} : ${recent}${prev}${sess}`;
       })
       .join(' ; ');
@@ -731,15 +959,33 @@ export function applyParallelTrajectoryComposition(
     const exactTotalsBit =
       totals.length >= 2 ? `${totals.map((n) => Math.round(n)).join(' et ')} répétitions` : null;
     const sessionCountsDistinct =
-      sessionCounts.length >= 2 && new Set(sessionCounts.map((n) => Math.round(n))).size > 1;
+      slotSessionCounts.length >= 2 && new Set(slotSessionCounts.map((n) => Math.round(n))).size > 1;
+    const equalSlotCounts =
+      slotSessionCounts.length >= 2 && new Set(slotSessionCounts.map((n) => Math.round(n))).size === 1;
     const sessionBit = sessionCountsDistinct
-      ? ` (${sessionCounts.map((n) => Math.round(n)).join(' et ')} séances)`
-      : meanSessions != null
-        ? ` (${Math.round(meanSessions)} séances chacune)`
-        : '';
+      ? ` (${slotSessionCounts.map((n) => Math.round(n)).join(' et ')} séances)`
+      : equalSlotCounts
+        ? ` (${Math.round(slotSessionCounts[0])} séances chacune)`
+        : meanSessions != null
+          ? ` (≈${Math.round(meanSessions)} séances en moyenne par occurrence)`
+          : '';
+
+    const habitualBothSlotsOk =
+      Boolean(habitual?.ok) && bothSlotsSessionComparable && (habitual.isStableWithExceptions || habitual.isFullyStable);
+    const habitualOneSlotOnly =
+      Boolean(habitual?.ok) &&
+      !bothSlotsSessionComparable &&
+      quantifiedSlots.length === 1 &&
+      (habitual.isFullyStable || habitual.isStableWithExceptions);
 
     let title;
-    if (programCtx.eligible && sessionAnalysis.canExplainShortened) {
+    if (habitualBothSlotsOk && habitual.isStableWithExceptions) {
+      title = `${name} : niveau habituel ${habitual.modalLevel} reps, ${habitual.exceptionCount} exception${habitual.exceptionCount > 1 ? 's' : ''} sur ${habitual.sessionCount} séances`;
+    } else if (habitualBothSlotsOk && habitual.isFullyStable) {
+      title = `${name} : niveau stable à ${habitual.modalLevel} reps sur les deux créneaux`;
+    } else if (habitualOneSlotOnly) {
+      title = `${name} : niveau ${habitual.isFullyStable ? 'stable' : 'habituel'} à ${habitual.modalLevel} reps sur l’occurrence documentée`;
+    } else if (programCtx.eligible && sessionAnalysis.canExplainShortened) {
       title = `${name} : régularité de programme préservée malgré une séance écourtée`;
     } else if (programCtx.eligible && sessionAnalysis.shortSessions.length === 1) {
       title = `${name} : réalisation proche sur deux créneaux, un écart ponctuel non expliqué`;
@@ -758,7 +1004,23 @@ export function applyParallelTrajectoryComposition(
       : `de ${name}`;
 
     let proximityBit;
-    if (programCtx.eligible && exactTotalsBit) {
+    if (habitualBothSlotsOk && (habitual.isStableWithExceptions || habitual.isFullyStable)) {
+      const exDates = (habitual.exceptions || []).map((e) => e.date).filter(Boolean);
+      const unionBit = slotCountBreakdown
+        ? `${habitual.sessionCount} séances au total (${slotCountBreakdown} sur les créneaux)`
+        : `${habitual.sessionCount} séances au total sur les deux créneaux`;
+      proximityBit = habitual.isFullyStable
+        ? `Sur ${unionBit} (${obsStart} → ${obsEnd}), le niveau par séance reste à ${habitual.modalLevel} répétitions. Les historiques de stockage restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre.`
+        : `Sur ${unionBit} (${obsStart} → ${obsEnd}), ${habitual.modalCount} restent à ${habitual.modalLevel} répétitions par séance${
+            exDates.length
+              ? ` ; exception${exDates.length > 1 ? 's' : ''} le ${exDates.join(', ')} (${(habitual.exceptions || [])
+                  .map((e) => e.reps)
+                  .join('/')})`
+              : ''
+          }. La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts.`;
+    } else if (habitualOneSlotOnly) {
+      proximityBit = `Sur l’occurrence documentée (${quantifiedSlots[0].sessionCount} séance${quantifiedSlots[0].sessionCount > 1 ? 's' : ''}, ${obsStart} → ${obsEnd}), le niveau par séance reste autour de ${habitual.modalLevel} répétitions. L’autre créneau n’a pas de volume par séance admissible dans cette fenêtre : aucune stabilité commune n’est affirmée.`;
+    } else if (programCtx.eligible && exactTotalsBit) {
       proximityBit = `Sur la période ${obsStart} → ${obsEnd}, les deux créneaux ${ofName} totalisent ${exactTotalsBit}${
         sessionAnalysis.plannedReps != null
           ? ` (prescription commune ${programCtx.sharedPrescription} = ${sessionAnalysis.plannedReps} reps/séance)`
@@ -767,9 +1029,11 @@ export function applyParallelTrajectoryComposition(
             : ''
       }.`;
     } else if (tightlyConverged && meanReps != null) {
-      proximityBit = `Les deux créneaux ${ofName} totalisent chacun environ ${meanReps} ${volumeUnitLabel} entre le ${obsStart} et le ${obsEnd}.`;
+      proximityBit = `Les deux créneaux ${ofName} convergent vers environ ${meanReps} ${volumeUnitLabel} entre le ${obsStart} et le ${obsEnd}${
+        exactTotalsBit ? ` (${exactTotalsBit})` : ''
+      }.`;
     } else if (nearRange && meanReps != null) {
-      proximityBit = `Les deux créneaux ${ofName} restent proches (${exactTotalsBit || `≈ ${meanReps} ${volumeUnitLabel}`} ; écart maximal d’environ ${Math.round(
+      proximityBit = `Les deux créneaux ${ofName} restent dans une fourchette proche (${exactTotalsBit || `≈ ${meanReps} ${volumeUnitLabel}`} ; écart maximal d’environ ${Math.round(
         (volumeSpreadRatio - 1) * 100
       )} %) entre le ${obsStart} et le ${obsEnd}.`;
     } else {
@@ -898,6 +1162,24 @@ export function applyParallelTrajectoryComposition(
             sessions: t.sessions
           }))
         },
+        habitualLevel: habitual?.ok
+          ? {
+              modalLevel: habitual.modalLevel,
+              modalCount: habitual.modalCount,
+              sessionCount: habitual.sessionCount,
+              exceptionCount: habitual.exceptionCount,
+              stabilityRatio: habitual.stabilityRatio,
+              bothSlotsComparable: bothSlotsSessionComparable,
+              thesis: habitualBothSlotsOk
+                ? habitual.isStableWithExceptions
+                  ? 'stable_with_exceptions'
+                  : 'fully_stable'
+                : habitualOneSlotOnly
+                  ? 'single_slot_documented'
+                  : 'unstable_or_mixed'
+            }
+          : null,
+        slotPopulations,
         // Sujet = trajectoires réelles, pas period_activity
         subjectKey: `parallel:${uniqueSubjects.slice().sort().join('+')}`,
         name,
@@ -919,28 +1201,75 @@ export function applyParallelTrajectoryComposition(
         analyticalAspect: aspect,
         // Sujet canonique ≠ phénomène (dimension + épisode calendaire)
         phenomenonKey: `parallel|${uniqueSubjects.slice().sort().join('+')}|${aspect}`,
+        // Contrat population : ids uniques + agrégation explicite (jamais total≈moyenne sous le même id).
         observedValues: [
-          { id: 'parallelCount', value: uniqueSubjects.length, unit: 'trajectories' },
-          ...(meanSessions != null
-            ? [{ id: 'meanSessions', value: meanSessions, unit: 'count' }]
+          { id: 'parallelCount', value: uniqueSubjects.length, unit: 'trajectories', aggregation: 'count' },
+          ...(habitual?.ok
+            ? [
+                {
+                  id: 'habitualModalLevel',
+                  value: habitual.modalLevel,
+                  unit: 'reps_per_session',
+                  aggregation: 'mode',
+                  population: 'union_sessions_both_slots',
+                  n: habitual.sessionCount
+                },
+                {
+                  id: 'habitualSessionCount',
+                  value: habitual.sessionCount,
+                  unit: 'sessions',
+                  aggregation: 'count',
+                  population: 'union_sessions_both_slots'
+                },
+                {
+                  id: 'habitualExceptionCount',
+                  value: habitual.exceptionCount,
+                  unit: 'sessions',
+                  aggregation: 'count'
+                }
+              ]
             : []),
-          ...(meanReps != null ? [{ id: 'meanReps', value: meanReps, unit: 'reps' }] : []),
-          ...trajectories
-            .filter((t) => t.recentReps != null)
-            .slice(0, 6)
-            .map((t) => ({
-              id: `recentReps:${t.subject}`,
-              value: t.recentReps,
-              unit: 'reps'
-            })),
-          ...trajectories
-            .filter((t) => t.prevReps != null)
-            .slice(0, 6)
-            .map((t) => ({
-              id: `prevReps:${t.subject}`,
-              value: t.prevReps,
-              unit: 'reps'
-            }))
+          ...slotPopulations.slice(0, 6).flatMap((s) => {
+            const rows = [];
+            if (s.subject && s.sessionCount > 0) {
+              rows.push({
+                id: `slotSessionCount:${s.subject}`,
+                value: s.sessionCount,
+                unit: 'sessions',
+                aggregation: 'count',
+                population: 'occurrence_sessions'
+              });
+            }
+            if (s.subject && s.meanPerSession != null) {
+              rows.push({
+                id: `slotMeanPerSession:${s.subject}`,
+                value: s.meanPerSession,
+                unit: 'reps_per_session',
+                aggregation: 'mean',
+                population: 'occurrence_sessions',
+                n: s.sessionCount
+              });
+            }
+            if (s.subject && s.windowTotalReps != null) {
+              rows.push({
+                id: `slotWindowTotal:${s.subject}`,
+                value: s.windowTotalReps,
+                unit: 'reps_window_total',
+                aggregation: 'sum',
+                population: 'fingerprint_window'
+              });
+            }
+            if (s.subject && s.prevWindowTotalReps != null) {
+              rows.push({
+                id: `slotPrevWindowTotal:${s.subject}`,
+                value: s.prevWindowTotalReps,
+                unit: 'reps_window_total',
+                aggregation: 'sum',
+                population: 'fingerprint_prior_window'
+              });
+            }
+            return rows;
+          })
         ],
         // Mission 27 — identité de phénomène inclut dimension/épisode, pas seulement les sujets
         conclusionKey: `parallel_traj|${uniqueSubjects.slice().sort().join('+')}|${aspect}|${uniqueSubjects.length}`

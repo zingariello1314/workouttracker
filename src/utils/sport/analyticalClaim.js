@@ -385,8 +385,15 @@ function milestoneAssertionHints(kind, metrics) {
   if (kind === 'disc_ms_hours' || metrics.type === 'CUMUL_HOURS') {
     const threshold = finiteNum(metrics.threshold);
     const observed = finiteNum(metrics.value ?? metrics.cumulHours ?? metrics.hours);
+    // Respecter l'opérateur déjà posé par le moteur (ex. couverture durée insuffisante).
+    const forcedDocumentary =
+      metrics.operator === 'documentary_present' || metrics.durationCoverageOk === false;
     return {
-      operator: observed != null || threshold != null ? 'threshold_crossed' : 'documentary_present',
+      operator: forcedDocumentary
+        ? 'documentary_present'
+        : observed != null || threshold != null
+          ? 'threshold_crossed'
+          : 'documentary_present',
       metricId: 'cumul_training_hours',
       value: observed ?? threshold,
       referenceValue: threshold,

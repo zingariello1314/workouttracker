@@ -14,8 +14,10 @@ import { preloadLockWallpaperUrls } from '../utils/lockWallpaperPreload';
 import { getLockOnlyWallpaperUrls, lockItemsToPersist, normalizeLockBackgroundItems } from '../utils/wallpaperTargets';
 import { consumeAppLockResetToken } from '../services/appLock/appLockRecoveryApi';
 import { getUserById } from '../utils/authIndexedDB';
+import { createAssistantHostClient } from '../modules/intelligence/runtime/assistantHostClient';
 
 const AppLockContext = createContext(null);
+const PRIVACY_PENDING_KEY = 'mi.assistant.privacyLockPending';
 
 const MAX_FAILED = 5;
 const LOCKOUT_MS = 45_000;
@@ -102,6 +104,81 @@ export const AppLockProvider = ({ children }) => {
     if (!userId || !hydrated) return;
     if (!isLockConfigured(recordRef.current)) return;
     setIsLocked(true);
+    // Masquage UI immédiat (nécessaire) + révocation serveur via pont hôte (indépendant du montage MI).
+    // Purge locale du jeton même si IntelligenceRuntime n'est pas monté (ex. depuis Sport).
+    try {
+      sessionStorage.removeItem('mi.assistant.sessionToken');
+    } catch {
+      /* ignore */
+    }
+    try {
+      localStorage.setItem('mi.assistant.privacyEpoch', String(Date.now()));
+    } catch {
+      /* ignore quota */
+    }
+    window.dispatchEvent(new CustomEvent('momentum:app-locked', { detail: { userId } }));
+    void (async () => {
+      try {
+        const host = createAssistantHostClient();
+        const out = await host.privacyLock();
+        const ok = out?.status === 200 && out?.json?.ok === true;
+        if (!ok) {
+          // pendingFailureFlag ≠ confidentialité serveur : documente l'échec de transmission.
+          // Le jeton local est déjà purgé ; les jetons d'autres clients restent valides
+          // tant que /privacy/lock n'a pas abouti — ne pas qualifier cela d'« échec fermé ».
+          try {
+            localStorage.setItem(
+              PRIVACY_PENDING_KEY,
+              JSON.stringify({
+                userId,
+                at: Date.now(),
+                reason: out?.json?.error || `http_${out?.status}`,
+                serverRevocationConfirmed: false,
+                localSessionCleared: true,
+              }),
+            );
+          } catch {
+            /* ignore */
+          }
+          window.dispatchEvent(
+            new CustomEvent('momentum:privacy-lock-failed', {
+              detail: {
+                userId,
+                status: out?.status,
+                error: out?.json?.error || out?.json?.message,
+                serverRevocationConfirmed: false,
+              },
+            }),
+          );
+        } else {
+          try {
+            localStorage.removeItem(PRIVACY_PENDING_KEY);
+          } catch {
+            /* ignore */
+          }
+        }
+      } catch (e) {
+        try {
+          localStorage.setItem(
+            PRIVACY_PENDING_KEY,
+            JSON.stringify({
+              userId,
+              at: Date.now(),
+              reason: String(e?.message || e),
+              serverRevocationConfirmed: false,
+              localSessionCleared: true,
+            }),
+          );
+        } catch {
+          /* ignore */
+        }
+        window.dispatchEvent(
+          new CustomEvent('momentum:privacy-lock-failed', {
+            detail: { userId, error: String(e?.message || e), serverRevocationConfirmed: false },
+          }),
+        );
+      }
+    })();
   }, [userId, hydrated]);
 
   // Écoute globale : verrouillage manuel (Header, raccourcis)
@@ -148,6 +225,16 @@ export const AppLockProvider = ({ children }) => {
         setLockoutUntilMs(null);
         setIsLocked(false);
         bumpActivity();
+        // Déverrouiller l'autorité serveur — sans réactiver les jetons révoqués.
+        void (async () => {
+          try {
+            const host = createAssistantHostClient();
+            await host.privacyUnlock();
+          } catch {
+            /* ignore — réappairage reste requis */
+          }
+          window.dispatchEvent(new CustomEvent('momentum:app-unlocked', { detail: { userId } }));
+        })();
         return { success: true };
       }
 

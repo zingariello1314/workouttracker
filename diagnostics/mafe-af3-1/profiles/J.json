@@ -1,0 +1,44 @@
+{
+  "id": "J",
+  "label": "Exposition réelle vs sélection",
+  "kind": "synthetic",
+  "sessions": [
+    {
+      "label": "selected_not_exposed",
+      "exposures": 0,
+      "note": "SELECTED n’incrémente pas exposures"
+    },
+    {
+      "label": "exposed_then_answered",
+      "exposures": 1,
+      "answers": 1,
+      "projectionsAfter": {
+        "effort_demand_reason": {
+          "questionId": "effort_demand_reason",
+          "exposures": 1,
+          "answers": 1,
+          "informative": 1,
+          "negativeNone": 0,
+          "unknown": 0,
+          "declined": 0,
+          "skipped": 0,
+          "votesUseful": 0,
+          "votesUseless": 0,
+          "votesRepetitive": 0,
+          "lastExposureAt": "2026-12-01T10:01:00.000Z",
+          "lastAnswerAt": "2026-12-01T10:02:00.000Z",
+          "lastInformativeAt": "2026-12-01T10:02:00.000Z",
+          "lastUtilityVote": null,
+          "lastUtilityAt": null,
+          "valueCounts": {
+            "volume": 1
+          },
+          "contextStats": {},
+          "adaptiveState": "active",
+          "adaptiveStateByContext": {},
+          "preference": null
+        }
+      }
+    }
+  ]
+}

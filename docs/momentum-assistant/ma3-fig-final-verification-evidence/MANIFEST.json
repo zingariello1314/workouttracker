@@ -1,0 +1,78 @@
+{
+    "kind":  "ma3-fig-final-verification-manifest",
+    "generatedAt":  "2026-12-10T10:04:15.6978210Z",
+    "fileCount":  14,
+    "files":  [
+                  {
+                      "path":  "assertions-from-log.txt",
+                      "bytes":  1591,
+                      "sha256":  "cae8bdb71158d70f5e02bf3528b1516b87f69418aa72a24cf82203cb62feec75"
+                  },
+                  {
+                      "path":  "chromium-run.log",
+                      "bytes":  13296,
+                      "sha256":  "71681cee9ab9855ddd3b44f3274e5e654005044a014171f7ab75028d422eb077"
+                  },
+                  {
+                      "path":  "FIG-FINAL-IDEMP.json",
+                      "bytes":  928,
+                      "sha256":  "b89c6e0a9cef23c6c44320276677e03f7d555441b552dbc615b1a21329eeaf54"
+                  },
+                  {
+                      "path":  "FIG-FINAL-LIFECYCLE.json",
+                      "bytes":  8501,
+                      "sha256":  "fb0b71b30c1056b4b7d1a4b6890754ba3f4b4b37406645bd5ec947a0cc118061"
+                  },
+                  {
+                      "path":  "FIG-FINAL-OPS-IDEMP.json",
+                      "bytes":  364,
+                      "sha256":  "eb72d897dfced92bde8c5ea768e02a30df4e5816bd2bc518abc806e4e526015f"
+                  },
+                  {
+                      "path":  "MA3-FIG-FINAL-VERIFICATION.json",
+                      "bytes":  16640,
+                      "sha256":  "ba0293469ef560c166772d6baa9e7736ea8dc15ebf94454788a11c8900d112aa"
+                  },
+                  {
+                      "path":  "MA3-FIG-FINAL-VERIFICATION.md",
+                      "bytes":  5104,
+                      "sha256":  "f66934b2662dc0d88a8e40cfa5b6e2b1b6736c8bf48707dedb114b446c029753"
+                  },
+                  {
+                      "path":  "RESIDUAL-PERSONAL-HOME-FIXTURES.json",
+                      "bytes":  1483,
+                      "sha256":  "8941568c9b04eb257e09c68ea9a551cd26647c7895bb02918476f3945e8b5915"
+                  },
+                  {
+                      "path":  "screenshots/01-after-login.png",
+                      "bytes":  795505,
+                      "sha256":  "d47132f8ff5cb042987968f21db128593f5b6f78ccf7ea50f65427fbb1850274"
+                  },
+                  {
+                      "path":  "screenshots/02-chat-persisted.png",
+                      "bytes":  492418,
+                      "sha256":  "071056bfc9f9300000cc3c6064a159ed7961f21d7d216e49713c81deb46e1574"
+                  },
+                  {
+                      "path":  "screenshots/03-sport-before-lock.png",
+                      "bytes":  571009,
+                      "sha256":  "96d09791d0a210584e57faf2dc59d280ed1d9a4e7ff294ed4395cf41873339a5"
+                  },
+                  {
+                      "path":  "screenshots/04-after-lock-from-sport.png",
+                      "bytes":  568117,
+                      "sha256":  "5919a60292cf784a4f0f999121f7682cbdefd9beb516a3b80f170e2c5792a458"
+                  },
+                  {
+                      "path":  "screenshots/probe-1.png",
+                      "bytes":  216046,
+                      "sha256":  "81d8190a458d6dec2185d54878c054089f02ef0e111dbb82acd60469bdaadd7d"
+                  },
+                  {
+                      "path":  "screenshots/probe-2.png",
+                      "bytes":  5850,
+                      "sha256":  "d5398960a510b55c800892e2fc1da886d043e35e2c5caeb71dc94d93d5b32a20"
+                  }
+              ],
+    "note":  "Pas d empreinte ZIP dans ce manifeste (anti-circularite). Empreinte ZIP uniquement dans fichier externe."
+}

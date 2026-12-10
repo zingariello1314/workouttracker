@@ -501,6 +501,15 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 except json.JSONDecodeError:
                     durable_owner_id = None
                 challenge = self.ctx.pairing.create_challenge(durable_owner_id=durable_owner_id)
+                if isinstance(challenge, dict) and challenge.get("error") == "owner_locked":
+                    self._error(
+                        403,
+                        "owner_locked",
+                        "propriétaire verrouillé — challenge refusé",
+                        request_id=request_id,
+                        origin=origin,
+                    )
+                    return
                 if self.ctx.events:
                     self.ctx.events.emit("pair.challenge", source="service", status="ok")
                 payload = protocol.envelope(
@@ -554,21 +563,87 @@ class AssistantHandler(BaseHTTPRequestHandler):
                     data = {}
                 presented = security.extract_bearer(_headers(self).get("Authorization"))
                 target = data.get("sessionToken") if isinstance(data, dict) else None
+                scope = data.get("scope") if isinstance(data, dict) else None
+                revoked_count = 0
                 if isinstance(target, str) and target:
                     # Révocation d'une session précise (maître).
                     if not security.authorize(_headers(self).get("Authorization"), self.ctx.token):
                         self._error(403, "forbidden", "révocation ciblée réservée au maître", request_id=request_id, origin=origin)
                         return
                     ok = bool(self.ctx.pairing and self.ctx.pairing.revoke(target))
+                    revoked_count = 1 if ok else 0
+                elif scope == "owner" and presented and self.ctx.pairing:
+                    # Verrouillage Momentum : invalider toutes les sessions du même propriétaire.
+                    owner = self.ctx.pairing.durable_owner_id(presented)
+                    if owner:
+                        revoked_count = self.ctx.pairing.revoke_owner(owner)
+                        ok = revoked_count > 0
+                    else:
+                        ok = self.ctx.pairing.revoke(presented)
+                        revoked_count = 1 if ok else 0
                 else:
                     ok = bool(self.ctx.pairing and presented and self.ctx.pairing.revoke(presented))
+                    revoked_count = 1 if ok else 0
                 if self.ctx.events:
                     self.ctx.events.emit("pair.revoke", source="service", status="ok" if ok else "error")
                 payload = protocol.envelope(
                     "pair.revoke",
                     ok=True,
                     request_id=request_id,
-                    result={"revoked": ok},
+                    result={"revoked": ok, "revokedCount": revoked_count, "scope": scope or "self"},
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path == "/v1/privacy/lock":
+                # Autorité serveur de verrouillage — indépendante du montage React MI.
+                if not self._require_master(request_id, origin):
+                    return
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    data = {}
+                owner = None
+                if isinstance(data, dict):
+                    raw = data.get("durableOwnerId") or data.get("durable_owner_id")
+                    if isinstance(raw, str) and raw.strip():
+                        owner = raw.strip()
+                if not owner or self.ctx.pairing is None:
+                    self._error(400, "protocol_error", "durableOwnerId requis", request_id=request_id, origin=origin)
+                    return
+                result = self.ctx.pairing.lock_owner(owner)
+                if self.ctx.events:
+                    self.ctx.events.emit("privacy.lock", source="service", status="ok")
+                payload = protocol.envelope(
+                    "privacy.lock",
+                    ok=True,
+                    request_id=request_id,
+                    result=result,
+                )
+                self._send_json(200, payload, origin=origin)
+                return
+            if path == "/v1/privacy/unlock":
+                if not self._require_master(request_id, origin):
+                    return
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except json.JSONDecodeError:
+                    data = {}
+                owner = None
+                if isinstance(data, dict):
+                    raw = data.get("durableOwnerId") or data.get("durable_owner_id")
+                    if isinstance(raw, str) and raw.strip():
+                        owner = raw.strip()
+                if not owner or self.ctx.pairing is None:
+                    self._error(400, "protocol_error", "durableOwnerId requis", request_id=request_id, origin=origin)
+                    return
+                result = self.ctx.pairing.unlock_owner(owner)
+                if self.ctx.events:
+                    self.ctx.events.emit("privacy.unlock", source="service", status="ok")
+                payload = protocol.envelope(
+                    "privacy.unlock",
+                    ok=True,
+                    request_id=request_id,
+                    result=result,
                 )
                 self._send_json(200, payload, origin=origin)
                 return

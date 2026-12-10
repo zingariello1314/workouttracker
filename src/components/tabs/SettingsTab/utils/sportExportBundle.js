@@ -561,6 +561,7 @@ export const WORKOUT_MAP_MERGE_FIELDS = [
   'stretchSessionEffortStars',
   'dailyVariations',
   'sessionFeedbacks',
+  'sessionFeedbackMemory',
   'dayJustifications',
   'circuitDefinitions',
   'circuitProgress',

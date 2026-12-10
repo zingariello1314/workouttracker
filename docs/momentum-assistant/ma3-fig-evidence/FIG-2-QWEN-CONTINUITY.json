@@ -1,0 +1,85 @@
+{
+  "kind": "ma3-fig-2-qwen-continuity",
+  "generatedAt": "2026-12-10T08:15:06.629880+00:00",
+  "executed": true,
+  "modelInfo": {
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "system_prompt_id": "momentum-assistant-v2"
+  },
+  "layers": {
+    "physicalPersistence": true,
+    "hydration": true,
+    "contextConstruction": true,
+    "providerTransmission": true,
+    "semanticRestitution": true
+  },
+  "anonymizedContextProof": {
+    "batches": 5,
+    "lastRoles": [
+      "system",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user"
+    ],
+    "contains57": true,
+    "containsOtherSecret": false
+  },
+  "finalReplyPreview": "57€.57€.",
+  "cases": [
+    {
+      "name": "physical_persistence",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "hydration",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "provider_transmission",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "semantic_budget_57",
+      "expected": "reply_mentions_57",
+      "observed": "57€.57€.",
+      "pass": true,
+      "elapsedMs": 1324,
+      "modelLimitIfFail": false
+    },
+    {
+      "name": "no_cross_work_contamination",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "after_restart_persistence",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "name": "negative_control",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "verdict": "GO",
+  "semanticNote": null
+}

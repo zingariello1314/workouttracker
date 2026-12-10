@@ -277,20 +277,18 @@ def _assistant_base_url() -> str:
     return "http://127.0.0.1:8791"
 
 
-def _pair_challenge(*, durable_owner_id: str | None = None) -> dict[str, Any]:
+def _assistant_master_post(path: str, payload: dict[str, Any], *, timeout: float = 10) -> dict[str, Any]:
     token = _read_master_token()
     if not token:
         return {
             "ok": False,
             "error": "master_token_missing",
             "message": "Jeton maître introuvable sur le profil local",
+            "masterTokenExposed": False,
         }
-    payload = {}
-    if durable_owner_id:
-        payload["durableOwnerId"] = str(durable_owner_id)
-    raw = json.dumps(payload).encode("utf-8")
+    raw = json.dumps(payload or {}).encode("utf-8")
     req = urllib.request.Request(
-        f"{_assistant_base_url()}/v1/pair/challenge",
+        f"{_assistant_base_url()}{path}",
         data=raw,
         headers={
             "Authorization": f"Bearer {token}",
@@ -301,21 +299,150 @@ def _pair_challenge(*, durable_owner_id: str | None = None) -> dict[str, Any]:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = json.loads(resp.read().decode("utf-8"))
             result = body.get("result") if isinstance(body, dict) else {}
             return {
                 "ok": True,
-                "code": result.get("code"),
-                "expiresInSeconds": result.get("expiresInSeconds"),
-                "durableOwnerBound": bool(result.get("durableOwnerBound")),
+                "result": result if isinstance(result, dict) else {},
+                "status": getattr(resp, "status", 200),
                 "masterTokenExposed": False,
             }
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
-        return {"ok": False, "error": "challenge_http", "status": exc.code, "detail": detail}
+        return {
+            "ok": False,
+            "error": "assistant_http",
+            "status": exc.code,
+            "detail": detail,
+            "masterTokenExposed": False,
+        }
     except Exception as exc:  # noqa: BLE001
-        return {"ok": False, "error": "challenge_failed", "message": str(exc)}
+        return {
+            "ok": False,
+            "error": "assistant_unreachable",
+            "message": str(exc),
+            "masterTokenExposed": False,
+        }
+
+
+def _pair_challenge(*, durable_owner_id: str | None = None) -> dict[str, Any]:
+    payload: dict[str, Any] = {}
+    if durable_owner_id:
+        payload["durableOwnerId"] = str(durable_owner_id)
+    out = _assistant_master_post("/v1/pair/challenge", payload)
+    if not out.get("ok"):
+        return {
+            "ok": False,
+            "error": out.get("error") or "challenge_failed",
+            "status": out.get("status"),
+            "detail": out.get("detail"),
+            "message": out.get("message"),
+            "masterTokenExposed": False,
+        }
+    result = out.get("result") or {}
+    return {
+        "ok": True,
+        "code": result.get("code"),
+        "expiresInSeconds": result.get("expiresInSeconds"),
+        "durableOwnerBound": bool(result.get("durableOwnerBound")),
+        "masterTokenExposed": False,
+    }
+
+
+def _privacy_locks_path() -> Path:
+    sys.path.insert(0, str(ASSISTANT_DIR))
+    try:
+        from momentum_assistant.paths import resolve_home  # type: ignore
+
+        return resolve_home(None) / "privacy_locks.json"
+    finally:
+        if str(ASSISTANT_DIR) in sys.path:
+            try:
+                sys.path.remove(str(ASSISTANT_DIR))
+            except ValueError:
+                pass
+
+
+def _write_durable_owner_lock(*, durable_owner_id: str, locked: bool) -> dict[str, Any]:
+    """Filet disque : même si le processus assistant est down, le prochain démarrage refuse l'appairage."""
+    owner = str(durable_owner_id or "").strip()
+    if not owner:
+        return {"ok": False, "error": "owner_missing"}
+    path = _privacy_locks_path()
+    try:
+        data: dict[str, Any] = {"lockedOwners": {}, "lockEpoch": {}}
+        if path.is_file():
+            try:
+                loaded = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    data = loaded
+            except json.JSONDecodeError:
+                pass
+        locked_owners = dict(data.get("lockedOwners") or {})
+        epochs = dict(data.get("lockEpoch") or {})
+        if locked:
+            locked_owners[owner] = time.time()
+            epochs[owner] = int(epochs.get(owner, 0) or 0) + 1
+        else:
+            locked_owners.pop(owner, None)
+        payload = {
+            "lockedOwners": locked_owners,
+            "lockEpoch": epochs,
+            "updatedAt": time.time(),
+            "contract": "host durable lock file — applied by PairingStore on assistant start",
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(path)
+        return {"ok": True, "path": str(path), "epoch": int(epochs.get(owner, 0) or 0)}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "error": "durable_lock_write_failed", "message": str(exc)}
+
+
+def _privacy_lock(*, durable_owner_id: str) -> dict[str, Any]:
+    out = _assistant_master_post(
+        "/v1/privacy/lock",
+        {"durableOwnerId": str(durable_owner_id)},
+        timeout=8,
+    )
+    if out.get("ok"):
+        # Double écriture disque : cohérent avec PairingStore (redondance inoffensive).
+        durable = _write_durable_owner_lock(durable_owner_id=durable_owner_id, locked=True)
+        out = {**out, "durableLock": durable}
+        return out
+    # Transmission échouée : ne pas prétendre un échec fermé mémoire, mais poser le verrou durable
+    # pour le prochain démarrage + documenter que les sessions live n'ont pas été révoquées.
+    durable = _write_durable_owner_lock(durable_owner_id=durable_owner_id, locked=True)
+    return {
+        **out,
+        "ok": False,
+        "serverRevocationConfirmed": False,
+        "durableLockQueued": bool(durable.get("ok")),
+        "durableLock": durable,
+        "closedOnFailure": False,
+        "note": (
+            "Révocation live non confirmée ; jeton local navigateur à purger côté client ; "
+            "verrou durable posé pour refuser un nouvel appairage après redémarrage assistant."
+        ),
+    }
+
+
+def _privacy_unlock(*, durable_owner_id: str) -> dict[str, Any]:
+    out = _assistant_master_post(
+        "/v1/privacy/unlock",
+        {"durableOwnerId": str(durable_owner_id)},
+        timeout=8,
+    )
+    durable = _write_durable_owner_lock(durable_owner_id=durable_owner_id, locked=False)
+    if out.get("ok"):
+        return {**out, "durableLock": durable}
+    return {
+        **out,
+        "durableUnlockQueued": bool(durable.get("ok")),
+        "durableLock": durable,
+    }
 
 
 def _combined_status() -> dict[str, Any]:
@@ -420,20 +547,55 @@ def register_assistant_host_routes(
         _guard(request, authorization)
         return _combined_stop()
 
+    def _user_durable_id(user: Any) -> Optional[str]:
+        try:
+            if hasattr(user, "keys") and "id" in user.keys():
+                return str(user["id"])
+            if isinstance(user, dict) and user.get("id") is not None:
+                return str(user["id"])
+            if getattr(user, "id", None) is not None:
+                return str(user.id)
+        except Exception:  # noqa: BLE001
+            return None
+        return None
+
     @app.post("/api/v1/assistant-host/pair-challenge")
     async def assistant_host_pair_challenge(
         request: Request, authorization: Optional[str] = Header(default=None)
     ):
         user = _guard(request, authorization)
         _rate_limit_pair(request)
-        durable_owner_id = None
-        try:
-            if hasattr(user, "keys") and "id" in user.keys():
-                durable_owner_id = str(user["id"])
-            elif isinstance(user, dict) and user.get("id") is not None:
-                durable_owner_id = str(user["id"])
-            elif getattr(user, "id", None) is not None:
-                durable_owner_id = str(user.id)
-        except Exception:  # noqa: BLE001
-            durable_owner_id = None
+        durable_owner_id = _user_durable_id(user)
         return _pair_challenge(durable_owner_id=durable_owner_id)
+
+    @app.post("/api/v1/assistant-host/privacy-lock")
+    async def assistant_host_privacy_lock(
+        request: Request, authorization: Optional[str] = Header(default=None)
+    ):
+        """Verrouillage Momentum → révocation serveur (même si MI non monté)."""
+        user = _guard(request, authorization)
+        durable_owner_id = _user_durable_id(user)
+        if not durable_owner_id:
+            return {"ok": False, "error": "owner_missing", "masterTokenExposed": False}
+        out = _privacy_lock(durable_owner_id=durable_owner_id)
+        out["durableOwnerBound"] = True
+        # Ne pas inventer un « échec fermé » si la révocation live n'est pas confirmée.
+        if "closedOnFailure" not in out:
+            out["closedOnFailure"] = False
+        out["serverRevocationConfirmed"] = bool(out.get("ok")) and out.get(
+            "serverRevocationConfirmed", True
+        ) is not False
+        return out
+
+    @app.post("/api/v1/assistant-host/privacy-unlock")
+    async def assistant_host_privacy_unlock(
+        request: Request, authorization: Optional[str] = Header(default=None)
+    ):
+        """Déverrouille le propriétaire sans réactiver les anciens jetons."""
+        user = _guard(request, authorization)
+        durable_owner_id = _user_durable_id(user)
+        if not durable_owner_id:
+            return {"ok": False, "error": "owner_missing", "masterTokenExposed": False}
+        out = _privacy_unlock(durable_owner_id=durable_owner_id)
+        out["durableOwnerBound"] = True
+        return out

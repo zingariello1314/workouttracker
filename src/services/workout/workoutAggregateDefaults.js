@@ -27,6 +27,8 @@ export function createEmptyWorkoutAggregate() {
     bodyTrackingLastUpdated: null,
     bodyTrackingPrefs: {},
     sessionFeedbacks: {},
+    /** MAFE AF3 — mémoire adaptative (events + projections + prefs) */
+    sessionFeedbackMemory: null,
     dailyVariations: {},
     dailyVariationsVersion: '1.0',
     dayJustifications: {},

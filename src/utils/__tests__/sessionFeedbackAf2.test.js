@@ -142,7 +142,7 @@ describe('AF2 scénarios groupe B — exécution', () => {
     expect(idsOf(result)).toContain('technique_maintained');
   });
 
-  it('B6 difficulté localisée → execution_hard_exercises si exercices disponibles', () => {
+  it('B6 difficulté localisée déjà identifiée → pas de re-demande d’exercice', () => {
     const assessments = {
       schemaVersion: 1,
       items: {
@@ -165,7 +165,8 @@ describe('AF2 scénarios groupe B — exécution', () => {
       exerciseAssessments: assessments,
       allowedExerciseIds: ['a', 'b']
     });
-    expect(idsOf(result)).toContain('execution_hard_exercises');
+    expect(idsOf(result)).not.toContain('execution_hard_exercises');
+    expect(result.exerciseHints.lowExerciseIds).toContain('a');
   });
 });
 
@@ -191,7 +192,7 @@ describe('AF2 scénarios groupe C — état / bilan', () => {
     expect(idsOf(result)).toContain('main_regret');
   });
 
-  it('C6 concentration faible + exécution faible → concentration_maintained', () => {
+  it('C6 concentration faible + exécution faible → focus_disruptors', () => {
     const result = selectFeedbackQuestions({
       answers: {
         concentration_quality: answered(3),
@@ -199,7 +200,8 @@ describe('AF2 scénarios groupe C — état / bilan', () => {
       },
       budget: 3
     });
-    expect(idsOf(result)).toContain('concentration_maintained');
+    expect(idsOf(result)).toContain('focus_disruptors');
+    expect(idsOf(result)).not.toContain('concentration_maintained');
   });
 
   it('expérience faible + effort bas → dissatisfaction_reason', () => {
@@ -227,11 +229,14 @@ describe('AF2 scénarios groupe D — douleur / adaptation', () => {
     );
   });
 
-  it('D3 douleur yes sans précision → pain_intensity candidat', () => {
+  it('D3 douleur yes sans précision → pain_intensity hors budget (UI-owned)', () => {
     const result = selectFeedbackQuestions({
       answers: { pain_presence: answered('yes') }
     });
-    expect(idsOf(result)).toContain('pain_intensity');
+    expect(idsOf(result)).not.toContain('pain_intensity');
+    expect(result.uiOwnedSelected.map((q) => q.id)).toContain('pain_intensity');
+    expect(result.budget.used).toBe(0);
+    expect(result.budget.uiOwnedExempt).toContain('pain_intensity');
   });
 
   it('D5 douleur annulée → patch inapplicable', () => {
@@ -289,20 +294,14 @@ describe('AF2 budget, redondance, stabilité, AF3 hooks', () => {
     expect(result.selected.length).toBeLessThanOrEqual(AF2_THRESHOLDS.BUDGET_MAX);
   });
 
-  it('redondance limiter : effort_demand écarté si technique_limiter sélectionné', () => {
+  it('proximité éditoriale effort/technique : soft, pas équivalence hard', () => {
     const result = selectFeedbackQuestions({
       answers: { execution_quality: answered(3), effort: answered(9) },
-      budget: 2
+      budget: 3
     });
-    const selected = idsOf(result);
-    if (selected.includes('technique_limiter')) {
-      expect(selected).not.toContain('effort_demand_reason');
-      expect(
-        result.rejected.some(
-          (r) => r.id === 'effort_demand_reason' && r.decision === R.REDUNDANT
-        )
-      ).toBe(true);
-    }
+    expect(idsOf(result)).toContain('technique_limiter');
+    // soft group — effort peut coexister sous budget (pas already_covered)
+    expect(result.covered.some((c) => c.id === 'effort_demand_reason')).toBe(false);
   });
 
   it('stabilité : conserve previouslySelected si toujours éligible', () => {
@@ -390,5 +389,52 @@ describe('AF2 propriétés', () => {
       budget: 0
     });
     expect(result.selected).toEqual([]);
+  });
+});
+
+describe('AF2 validation — douleur budget & famille', () => {
+  it('douleur UI-owned ne vole pas le budget d’une question conditionnelle', () => {
+    const result = selectFeedbackQuestions({
+      answers: {
+        pain_presence: answered('yes'),
+        effort: answered(9),
+        execution_quality: answered(3)
+      },
+      budget: 2
+    });
+    expect(result.uiOwnedSelected.some((q) => q.id === 'pain_intensity')).toBe(true);
+    expect(idsOf(result)).toContain('technique_limiter');
+    expect(result.budget.used).toBeLessThanOrEqual(2);
+    expect(result.budget.used).toBe(result.selected.length);
+    // Avant publication : douleur présente ; après : filtrée du selected conditionnel
+    expect(result.selectedBeforePublish.some((q) => q.id === 'pain_intensity')).toBe(true);
+    expect(idsOf(result)).not.toContain('pain_intensity');
+  });
+
+  it('exercice déjà identifié : pas de co-sélection execution_hard_exercises', () => {
+    const result = selectFeedbackQuestions({
+      answers: { execution_quality: answered(3) },
+      allowedExerciseIds: ['a', 'b'],
+      exerciseAssessments: {
+        schemaVersion: 1,
+        items: {
+          a: { exerciseId: 'a', dimensions: { execution_quality: answered(3) } },
+          b: { exerciseId: 'b', dimensions: { execution_quality: answered(9) } }
+        }
+      },
+      budget: 3
+    });
+    expect(idsOf(result)).toContain('technique_limiter');
+    expect(idsOf(result)).not.toContain('execution_hard_exercises');
+  });
+
+  it('groupe hard technique_detail reste exclusif', () => {
+    const result = selectFeedbackQuestions({
+      answers: { execution_quality: answered(3), effort: answered(9) },
+      budget: 3
+    });
+    expect(idsOf(result)).toContain('technique_limiter');
+    // sacrificed peut coexister (familles soft) ; maintained non déclenché ici
+    expect(result.selected.filter((s) => s.family === 'B_technique').length).toBeGreaterThan(0);
   });
 });

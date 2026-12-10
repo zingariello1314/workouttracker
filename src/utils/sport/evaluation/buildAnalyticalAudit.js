@@ -296,7 +296,9 @@ export function buildAnalyticalAudit({
         status = 'noncomparable';
         reason = noncomp.note || 'populations_not_bound_skip_triple';
       } else if (
-        (slim?.metrics?.recentReps != null || slim?.metrics?.windowTotalReps != null) &&
+        (slim?.metrics?.recentReps != null ||
+          slim?.metrics?.windowTotalReps != null ||
+          slim?.metrics?.totalReps != null) &&
         slim?.metrics?.windowMeanPerSession != null &&
         (slim?.metrics?.sessionCount != null || slim?.metrics?.windowSessionCount != null)
       ) {
@@ -305,10 +307,11 @@ export function buildAnalyticalAudit({
       } else if (
         slim?.metrics?.recentReps != null ||
         slim?.metrics?.windowTotalReps != null ||
-        (slim?.metrics?.windowMeanPerSession != null && slim?.metrics?.sessionCount != null)
+        slim?.metrics?.totalReps != null ||
+        (slim?.metrics?.windowMeanPerSession != null &&
+          (slim?.metrics?.sessionCount != null || slim?.metrics?.windowSessionCount != null))
       ) {
-        // Totaux présents mais population non liée de façon démontrable → déjà noncomp
-        // sinon pass soft historique (compat M32) uniquement si aucun conflit.
+        // Totaux présents (y compris alias totalReps des producteurs) sans conflit hard.
         status = 'pass';
         reason = 'bound_or_no_conflict';
       }

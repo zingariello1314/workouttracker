@@ -1,0 +1,357 @@
+{
+  "kind": "ma3bis-r-r1-network-r-ma2-04",
+  "generatedAt": "2026-12-10T07:32:28.221057+00:00",
+  "contract": "R-MA2-04",
+  "offlineGuarantee": false,
+  "methodology": [
+    "Observation netstat + probes HTTP loopback pendant démarrage / idle / arrêt.",
+    "assert_loopback_base refuse les URL Ollama non locales (mécanisme code).",
+    "Absence de trafic observé ≠ interdiction effective hors observation.",
+    "Pas de pare-feu Windows durable ni coupure Internet globale dans ce périmètre."
+  ],
+  "phases": [
+    {
+      "phase": "pre_start",
+      "at": "2026-12-10T07:32:31.737606+00:00",
+      "ollamaStatus": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": null,
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": null,
+        "ownershipClass": "absent",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 8712,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:29:26.582337+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": null
+      },
+      "children": [],
+      "tcp": {
+        "relatedLines": [
+          "TCP    127.0.0.1:8791         0.0.0.0:0              LISTENING       3340"
+        ],
+        "nonLoopbackOrAllInterfaces": [],
+        "relatedCount": 1,
+        "nonLoopbackCount": 0
+      },
+      "ports": {
+        "11434": false,
+        "8791": true
+      },
+      "http": {
+        "ollama_tags": {
+          "url": "http://127.0.0.1:11434/api/tags",
+          "ok": false,
+          "error": "URLError",
+          "ms": 2006
+        },
+        "assistant_health": {
+          "url": "http://127.0.0.1:8791/health",
+          "ok": false,
+          "error": "HTTPError",
+          "ms": 16
+        }
+      }
+    },
+    {
+      "phase": "post_start_idle",
+      "at": "2026-12-10T07:32:48.784221+00:00",
+      "ollamaStatus": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 35008,
+        "alive": true,
+        "ownedAlive": true,
+        "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "ownershipClass": "tracked_owned",
+        "processes": [
+          {
+            "pid": 35008,
+            "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-10T07:32:38.1693710Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "ownedProcesses": [
+          {
+            "pid": 35008,
+            "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-10T07:32:38.1693710Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 35008,
+        "httpReady": true,
+        "meta": {
+          "pid": 35008,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:32:38.174752+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": true,
+        "refuseStopReason": null
+      },
+      "children": [],
+      "tcp": {
+        "relatedLines": [
+          "TCP    127.0.0.1:8791         0.0.0.0:0              LISTENING       3340",
+          "TCP    127.0.0.1:11434        0.0.0.0:0              LISTENING       35008",
+          "TCP    127.0.0.1:11434        127.0.0.1:58760        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58761        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58765        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58766        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58770        TIME_WAIT       0",
+          "TCP    127.0.0.1:58749        127.0.0.1:8791         TIME_WAIT       0"
+        ],
+        "nonLoopbackOrAllInterfaces": [],
+        "relatedCount": 8,
+        "nonLoopbackCount": 0
+      },
+      "ports": {
+        "11434": true,
+        "8791": true
+      },
+      "http": {
+        "ollama_tags": {
+          "url": "http://127.0.0.1:11434/api/tags",
+          "ok": true,
+          "status": 200,
+          "ms": 32,
+          "bodyPreview": "{\"models\":[{\"name\":\"qwen3.5:4b\",\"model\":\"qwen3.5:4b\",\"modified_at\":\"2026-11-29T0"
+        },
+        "assistant_health": {
+          "url": "http://127.0.0.1:8791/health",
+          "ok": false,
+          "error": "HTTPError",
+          "ms": 1
+        }
+      }
+    },
+    {
+      "phase": "during_or_after_inference",
+      "at": "2026-12-10T07:32:54.379655+00:00",
+      "ollamaStatus": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": 35008,
+        "alive": true,
+        "ownedAlive": true,
+        "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": true,
+        "ownershipClass": "tracked_owned",
+        "processes": [
+          {
+            "pid": 35008,
+            "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-10T07:32:38.1693710Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "ownedProcesses": [
+          {
+            "pid": 35008,
+            "executablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+            "commandLine": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe serve",
+            "creationDateUtc": "2026-12-10T07:32:38.1693710Z",
+            "ownershipClass": "tracked_owned"
+          }
+        ],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": 35008,
+        "httpReady": true,
+        "meta": {
+          "pid": 35008,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:32:38.174752+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": true,
+        "refuseStopReason": null
+      },
+      "children": [
+        {
+          "ProcessId": 36256,
+          "Name": "llama-server.exe",
+          "ExecutablePath": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\lib\\ollama\\llama-server.exe"
+        }
+      ],
+      "tcp": {
+        "relatedLines": [
+          "TCP    127.0.0.1:8791         0.0.0.0:0              LISTENING       3340",
+          "TCP    127.0.0.1:11434        0.0.0.0:0              LISTENING       35008",
+          "TCP    127.0.0.1:11434        127.0.0.1:58691        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58692        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58760        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58761        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58765        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58766        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58770        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58774        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58777        TIME_WAIT       0",
+          "TCP    127.0.0.1:58749        127.0.0.1:8791         TIME_WAIT       0",
+          "TCP    127.0.0.1:58772        127.0.0.1:11434        TIME_WAIT       0",
+          "TCP    127.0.0.1:58773        127.0.0.1:8791         TIME_WAIT       0",
+          "TCP    127.0.0.1:58776        127.0.0.1:11434        TIME_WAIT       0"
+        ],
+        "nonLoopbackOrAllInterfaces": [],
+        "relatedCount": 15,
+        "nonLoopbackCount": 0
+      },
+      "ports": {
+        "11434": true,
+        "8791": true
+      },
+      "http": {
+        "ollama_tags": {
+          "url": "http://127.0.0.1:11434/api/tags",
+          "ok": true,
+          "status": 200,
+          "ms": 15,
+          "bodyPreview": "{\"models\":[{\"name\":\"qwen3.5:4b\",\"model\":\"qwen3.5:4b\",\"modified_at\":\"2026-11-29T0"
+        },
+        "assistant_health": {
+          "url": "http://127.0.0.1:8791/health",
+          "ok": false,
+          "error": "HTTPError",
+          "ms": 1
+        }
+      }
+    },
+    {
+      "phase": "post_stop",
+      "at": "2026-12-10T07:33:05.822132+00:00",
+      "ollamaStatus": {
+        "pidFile": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\instance\\ollama-serve.pid",
+        "pid": null,
+        "alive": false,
+        "ownedAlive": false,
+        "executablePath": null,
+        "expectedBin": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+        "ownedByMomentumAssistant": null,
+        "ownershipClass": "absent",
+        "processes": [],
+        "ownedProcesses": [],
+        "untrackedPortableProcesses": [],
+        "foreignProcesses": [],
+        "pidFilePointsToNonOwned": false,
+        "port11434ListenerPid": null,
+        "httpReady": false,
+        "meta": {
+          "pid": 35008,
+          "executable": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\ollama\\bin\\ollama.exe",
+          "startedAt": "2026-12-10T07:32:38.174752+00:00",
+          "modelsDir": "C:\\Users\\<USER>\\AppData\\Local\\MomentumAssistant\\models",
+          "host": "127.0.0.1:11434",
+          "noCloud": true,
+          "owner": "MomentumAssistant"
+        },
+        "canStopOwned": false,
+        "refuseStopReason": null
+      },
+      "children": [],
+      "tcp": {
+        "relatedLines": [
+          "TCP    127.0.0.1:8791         0.0.0.0:0              LISTENING       3340",
+          "TCP    127.0.0.1:11434        127.0.0.1:58691        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58692        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58695        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58697        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58760        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58761        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58765        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58766        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58770        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58774        TIME_WAIT       0",
+          "TCP    127.0.0.1:11434        127.0.0.1:58777        TIME_WAIT       0",
+          "TCP    127.0.0.1:58693        127.0.0.1:11434        TIME_WAIT       0",
+          "TCP    127.0.0.1:58694        127.0.0.1:8791         TIME_WAIT       0",
+          "TCP    127.0.0.1:58749        127.0.0.1:8791         TIME_WAIT       0",
+          "TCP    127.0.0.1:58772        127.0.0.1:11434        TIME_WAIT       0",
+          "TCP    127.0.0.1:58773        127.0.0.1:8791         TIME_WAIT       0",
+          "TCP    127.0.0.1:58776        127.0.0.1:11434        TIME_WAIT       0"
+        ],
+        "nonLoopbackOrAllInterfaces": [],
+        "relatedCount": 18,
+        "nonLoopbackCount": 0
+      },
+      "ports": {
+        "11434": false,
+        "8791": true
+      },
+      "http": {
+        "ollama_tags": {
+          "url": "http://127.0.0.1:11434/api/tags",
+          "ok": false,
+          "error": "URLError",
+          "ms": 2003
+        },
+        "assistant_health": {
+          "url": "http://127.0.0.1:8791/health",
+          "ok": false,
+          "error": "HTTPError",
+          "ms": 15
+        }
+      }
+    }
+  ],
+  "codeControls": {
+    "assert_loopback_base": "assistant/momentum_assistant/providers/ollama_http.py",
+    "bindsExpected": [
+      "127.0.0.1:11434",
+      "127.0.0.1:8791"
+    ]
+  },
+  "startResult": {
+    "rc": 0
+  },
+  "inference": {
+    "attempted": true,
+    "ms": 3367,
+    "status": 200,
+    "ok": true,
+    "bodyPreview": "{\"model\":\"qwen3.5:4b\",\"created_at\":\"2026-12-10T07:32:52.205024Z\",\"response\":\"\",\"thinking\":\"Thinking Process:\\n\\n1.  **\",\"done\":true,\"done_reason\":\"length\",\"context\":[248045,846,198,4684,68199,25,10092"
+  },
+  "stopResult": {
+    "rc": 0
+  },
+  "observations": {
+    "nonLoopbackSignalsAcrossPhases": [],
+    "observedLoopbackOnlyDuringCampaign": true
+  },
+  "verdict": {
+    "rMa204ClosedAs": "GO_OBSERVATION_PLUS_CODE_CONTROL",
+    "absoluteIsolationClaimed": false,
+    "rationale": "Mécanisme code (assert_loopback_base) + observation TCP favorable sur les phases testées. Pas de garantie d'isolation absolue hors fenêtre d'observation / hors processus non instrumentés."
+  }
+}
