@@ -1,6 +1,6 @@
 /**
- * Palette calendrier : blanc (repos) → vert lisible → jaune → orange → rouge foncé.
- * Les premiers paliers sont plus saturés et moins « lavés » pour ne pas confondre avec le blanc.
+ * Palette calendrier générique (finance / dashboard / légendes non-sport) :
+ * blanc (repos) → vert lisible → jaune → orange → rouge foncé.
  * @param {number} u Intensité normalisée dans [0, 1]
  * @returns {string} Couleur CSS `hsl(...)`
  */
@@ -14,22 +14,61 @@ const STOPS = [
   { u: 1, h: 0, s: 82, l: 32 }
 ];
 
+/**
+ * Palette Sport « carnet de scores » (maquette) : froid → chaud, sans vert.
+ * Alignée sur l’échelle oklch du mockup (--k1…--k7).
+ */
+const SPORT_SCOREBOOK_STOPS = [
+  { u: 0, L: 0.92, C: 0.06, H: 215 },
+  { u: 0.16, L: 0.8, C: 0.13, H: 238 },
+  { u: 0.32, L: 0.62, C: 0.2, H: 275 },
+  { u: 0.48, L: 0.6, C: 0.25, H: 328 },
+  { u: 0.64, L: 0.79, C: 0.17, H: 62 },
+  { u: 0.8, L: 0.64, C: 0.25, H: 36 },
+  { u: 1, L: 0.46, C: 0.23, H: 20 }
+];
+
 function lerp(a, b, w) {
   return a + (b - a) * w;
 }
 
-export function calendarHeatmapCompositeBackground(u) {
-  const t = Math.max(0, Math.min(1, Number(u) || 0));
+function sampleStops(stops, t, pick) {
+  const u = Math.max(0, Math.min(1, Number(t) || 0));
   let i = 0;
-  while (i < STOPS.length - 1 && t > STOPS[i + 1].u) {
+  while (i < stops.length - 1 && u > stops[i + 1].u) {
     i += 1;
   }
-  const a = STOPS[i];
-  const b = STOPS[i + 1] || a;
+  const a = stops[i];
+  const b = stops[i + 1] || a;
   const span = b.u - a.u || 1;
-  const w = Math.max(0, Math.min(1, (t - a.u) / span));
-  const h = lerp(a.h, b.h, w);
-  const s = lerp(a.s, b.s, w);
-  const lt = lerp(a.l, b.l, w);
-  return `hsl(${Math.round(h)},${Math.round(s)}%,${Math.round(lt)}%)`;
+  const w = Math.max(0, Math.min(1, (u - a.u) / span));
+  return pick(a, b, w);
+}
+
+export function calendarHeatmapCompositeBackground(u) {
+  return sampleStops(STOPS, u, (a, b, w) => {
+    const h = lerp(a.h, b.h, w);
+    const s = lerp(a.s, b.s, w);
+    const lt = lerp(a.l, b.l, w);
+    return `hsl(${Math.round(h)},${Math.round(s)}%,${Math.round(lt)}%)`;
+  });
+}
+
+/** Fond des cases Sport (calendrier heatmap) — esthétique scorebook. */
+export function calendarSportScorebookBackground(u) {
+  return sampleStops(SPORT_SCOREBOOK_STOPS, u, (a, b, w) => {
+    const L = lerp(a.L, b.L, w);
+    const C = lerp(a.C, b.C, w);
+    const H = lerp(a.H, b.H, w);
+    return `oklch(${L.toFixed(3)} ${C.toFixed(3)} ${H.toFixed(1)})`;
+  });
+}
+
+/**
+ * Numéro de jour lisible sur la teinte scorebook.
+ * Zones claires (cyan / ambre) → encre sombre ; zones saturées sombres → encre claire.
+ */
+export function calendarSportScorebookUsesDarkNumber(u) {
+  const t = Math.max(0, Math.min(1, Number(u) || 0));
+  return t < 0.28 || (t >= 0.55 && t < 0.72);
 }

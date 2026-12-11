@@ -165,6 +165,7 @@ import {
   restDayCellBackgroundStyle,
   autreDayCellBackgroundStyle,
   justificationCellBackgroundStyle,
+  scorebookJustificationCellStyle,
   calendarDayUsesMinimalDetailView,
   calendarDayHasEmptyWorkoutStats,
   shouldOfferDayJustificationInDetail,
@@ -211,7 +212,11 @@ import {
   buildCaptureIntentFromProgram
 } from '../utils/calendarPlanCaptureP33';
 import { reconcileLiveProgramAgainstJournal } from '../utils/programRevisionJournalP34';
-import { calendarHeatmapCompositeBackground } from '../utils/calendarHeatmapTint';
+import {
+  calendarHeatmapCompositeBackground,
+  calendarSportScorebookBackground,
+  calendarSportScorebookUsesDarkNumber,
+} from '../utils/calendarHeatmapTint';
 import {
   calculateCurrentTrainingStreak,
   calculateLongestTrainingStreak,
@@ -280,6 +285,11 @@ function heatmapModuleShell(variant, isEmbed, slot) {
       ? 'min-w-0 rounded-lg border border-blue-500/50 bg-black px-1.5 py-2'
       : 'min-w-0 rounded-lg border border-blue-500/50 bg-black px-2 py-1.5';
   }
+  /* Sport plein écran : chrome « carnet de scores » (esthétique seule). */
+  if (variant === 'sport') {
+    const pad = slot === 'header' || slot === 'legend' ? 'calendar-scorebook-panel-pad-sm' : 'calendar-scorebook-panel-pad';
+    return `calendar-scorebook-panel ${pad}`;
+  }
   const pad = slot === 'header' || slot === 'legend' ? 'p-4' : 'p-6';
   return `rounded-xl border-2 border-blue-500/55 bg-black text-sky-100 ${pad}`;
 }
@@ -289,6 +299,7 @@ function yearMiniGridShell(variant) {
   if (variant === 'quests') return 'bg-black border-2 border-amber-400/70 rounded-lg p-2';
   if (variant === 'books') return 'bg-black border-2 border-[#3A86FF] rounded-lg p-2';
   if (variant === 'apprentissage') return 'bg-black border-2 border-emerald-500/60 rounded-lg p-2';
+  if (variant === 'sport') return 'calendar-scorebook-panel p-2';
   return 'rounded-lg border-2 border-blue-500/50 bg-black p-2';
 }
 
@@ -428,7 +439,14 @@ function writeYearPackSessionCache(probe, pack) {
   yearPackSessionCache = { ...probe, pack };
 }
 
-function paddingDayCellStyle() {
+function paddingDayCellStyle(variant) {
+  if (variant === 'sport') {
+    return {
+      className: 'calendar-scorebook-cell-empty opacity-35 pointer-events-none',
+      style: undefined,
+      dayNumberClass: 'text-transparent select-none',
+    };
+  }
   return {
     className: 'bg-black/25 border border-slate-800/55',
     style: undefined,
@@ -465,7 +483,7 @@ const CalendarHeatmap = ({
   garminDataLoaded = true,
   /** pending|ready|empty|error — bandeau soft uniquement si pending (ou error). */
   garminStatus = null,
-  initialViewMode = 'year', // 'month', 'year', 'streaks'
+  initialViewMode, // 'month', 'year', 'streaks' — sport plein écran → mois par défaut
   compact = false,
   /** Réduit typo / grilles / légende pour calendrier dans la sidebar (avec compact) */
   embedInSidebar = false,
@@ -490,14 +508,27 @@ const CalendarHeatmap = ({
   const isSidebarEmbed = Boolean(compact && embedInSidebar);
   const isQuestsOrBooks =
     variant === 'quests' || variant === 'books' || variant === 'apprentissage';
+  const resolvedInitialView =
+    initialViewMode || (variant === 'sport' && !compact ? 'month' : 'year');
   const [currentDate, setCurrentDate] = useState(new Date());
   const [viewMode, setViewMode] = useState(
-    compact ? 'month' : initialViewMode || 'year'
+    compact ? 'month' : resolvedInitialView
   ); // 'month', 'year', 'streaks'
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(() => {
+    if (compact || variant !== 'sport') return null;
+    const today = new Date();
+    return {
+      date: today,
+      intensity: null,
+      isCurrentMonth: true,
+      isToday: true
+    };
+  });
   /** Après un clic sur une case : afficher le nombre de pas sur la tuile (si Garmin a des pas). */
   const [stepsRevealedByDateStr, setStepsRevealedByDateStr] = useState({});
-  const [showStats, setShowStats] = useState(false);
+  const [showStats, setShowStats] = useState(
+    () => variant === 'sport' && !compact
+  );
   // ✅ NOUVEAU : État pour la modal de justification (gardée pour l'édition)
   const [justificationModalDate, setJustificationModalDate] = useState(null);
   // ✅ NOUVEAU : Mode d'affichage du panneau : 'details' | 'choice' | 'workout-entry' | 'justification'
@@ -2877,6 +2908,23 @@ const CalendarHeatmap = ({
 
   const monthDays = isSidebarEmbed ? sidebarMonthDays : monthDaysSync;
 
+  const monthViewSportPack = useMemo(() => {
+    if (variant !== 'sport' || isSidebarEmbed || !monthDays?.length) {
+      return { sportStats: null, highlights: {} };
+    }
+    return {
+      sportStats: computeCalendarMonthSportStats(monthDays, allData, garminData, getDateStr),
+      highlights: computeCalendarMonthHighlights(monthDays, allData, garminData, getDateStr, {})
+    };
+  }, [
+    variant,
+    isSidebarEmbed,
+    monthDays,
+    allData,
+    garminData,
+    dataUpdateTrigger
+  ]);
+
   const [yearPack, setYearPack] = useState(() => {
     if (isSidebarEmbed || viewMode !== 'year') return EMPTY_YEAR_PACK;
     // M3 : ne plus attendre Garmin pour peupler l’année — sinon grille vide post-reload.
@@ -2899,10 +2947,12 @@ const CalendarHeatmap = ({
   const yearViewYear = currentDate.getFullYear();
 
   useEffect(() => {
-    if (isSidebarEmbed || viewMode !== 'year') {
+    if (isSidebarEmbed || !paintReady) {
       return undefined;
     }
-    if (!paintReady) {
+    /** Sport : charger l’année en arrière-plan dès la vue mois ; sinon seulement en vue année. */
+    const prefetchSportYear = variant === 'sport' && !compact;
+    if (viewMode !== 'year' && !prefetchSportYear) {
       return undefined;
     }
 
@@ -2924,7 +2974,7 @@ const CalendarHeatmap = ({
 
     let cancelled = false;
     const year = yearViewYear;
-    let rafId = window.requestAnimationFrame(() => {
+    const buildPack = () => {
       if (cancelled) return;
       const months = [];
       for (let month = 0; month < 12; month += 1) {
@@ -2935,13 +2985,34 @@ const CalendarHeatmap = ({
       writeYearPackSessionCache(probe, pack);
       setYearPack(pack);
       if (variant === 'sport') markCalendarViewPrepared();
-    });
+    };
+
+    if (viewMode === 'year') {
+      const rafId = window.requestAnimationFrame(buildPack);
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    /** Mois d’abord : année en idle / timeout pour ne pas bloquer la grille courante. */
+    let idleId = null;
+    let timeoutId = null;
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(buildPack, { timeout: 2800 });
+    } else {
+      timeoutId = window.setTimeout(buildPack, 450);
+    }
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(rafId);
+      if (idleId != null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId != null) window.clearTimeout(timeoutId);
     };
   }, [
     isSidebarEmbed,
+    compact,
     viewMode,
     yearViewYear,
     paintReady,
@@ -3078,6 +3149,13 @@ const CalendarHeatmap = ({
       !calendarDayHasWorkoutActivity(intensity)
     ) {
       const todayRing = isToday ? ' ring-2 ring-amber-300/95' : '';
+      if (variant === 'sport') {
+        return {
+          className: `calendar-scorebook-cell-planned-rest${todayRing}`,
+          style: undefined,
+          dayNumberClass: 'text-[color:var(--csb-b-s)]'
+        };
+      }
       return {
         className: `bg-black border-2 border-violet-500/85${todayRing}`,
         style: undefined,
@@ -3088,6 +3166,15 @@ const CalendarHeatmap = ({
       const reason = intensity.justification.reason;
       if (reason === JUSTIFICATION_REASONS.REPOS || reason === JUSTIFICATION_REASONS.AUTRE) {
         const todayRing = isToday ? ' ring-2 ring-amber-300/95' : '';
+        if (variant === 'sport') {
+          return {
+            className: `calendar-scorebook-cell-jst${todayRing}`,
+            style: scorebookJustificationCellStyle(reason),
+            dayNumberClass: 'text-[color:var(--csb-j)]',
+            isRestDay: reason === JUSTIFICATION_REASONS.REPOS,
+            isAutreDay: reason === JUSTIFICATION_REASONS.AUTRE
+          };
+        }
         const dayNum =
           JUSTIFICATION_DAY_NUMBER_CLASS[reason] ||
           JUSTIFICATION_DAY_NUMBER_CLASS[JUSTIFICATION_REASONS.AUTRE];
@@ -3097,6 +3184,21 @@ const CalendarHeatmap = ({
           dayNumberClass: dayNum,
           isRestDay: reason === JUSTIFICATION_REASONS.REPOS,
           isAutreDay: reason === JUSTIFICATION_REASONS.AUTRE
+        };
+      }
+      if (
+        variant === 'sport' &&
+        (reason === JUSTIFICATION_REASONS.MALADIE ||
+          reason === JUSTIFICATION_REASONS.FLEMME ||
+          reason === JUSTIFICATION_REASONS.PAS_LE_TEMPS)
+      ) {
+        const todayRing = isToday ? ' ring-2 ring-amber-300/95' : '';
+        return {
+          className: `calendar-scorebook-cell-jst${todayRing}`,
+          style: scorebookJustificationCellStyle(reason),
+          dayNumberClass: 'text-[color:var(--csb-j)]',
+          hasJustification: true,
+          justificationReason: reason
         };
       }
       const { justification: _j, ...intensitySansJustif } = intensity;
@@ -3183,9 +3285,12 @@ const CalendarHeatmap = ({
         };
       }
       return {
-        className: `bg-black border-2 border-blue-500/55${todayRing}`,
+        className:
+          variant === 'sport'
+            ? `calendar-scorebook-cell-empty${todayRing}`
+            : `bg-black border-2 border-blue-500/55${todayRing}`,
         style: undefined,
-        dayNumberClass: 'text-sky-200/90',
+        dayNumberClass: variant === 'sport' ? 'text-[color:var(--csb-lbl)]' : 'text-sky-200/90',
       };
     }
 
@@ -3197,25 +3302,45 @@ const CalendarHeatmap = ({
           ? 'border-2 border-[#3A86FF]/55'
           : variant === 'apprentissage'
             ? 'border-2 border-emerald-500/50'
-            : 'border-2 border-blue-500/50';
+            : variant === 'sport'
+              ? 'border border-transparent'
+              : 'border-2 border-blue-500/50';
 
     if (variant === 'sport' && level === 0 && u < 0.08 && !intensity?.justification) {
       return {
-        className: `${borderTone} bg-black ${ring}`.trim(),
+        className: `calendar-scorebook-cell-empty ${ring}`.trim(),
         style: undefined,
-        dayNumberClass: 'text-sky-200/90',
+        dayNumberClass: 'text-[color:var(--csb-lbl)]',
       };
     }
 
-    const bg = calendarHeatmapCompositeBackground(u);
-    /** Case teintée (activité ou Garmin) : numéro noir pour lisibilité (vue mois + année). */
+    const bg =
+      variant === 'sport'
+        ? calendarSportScorebookBackground(u)
+        : calendarHeatmapCompositeBackground(u);
+    /** Case teintée : contraste adapté à la palette (sport scorebook ou noir classique). */
     const useDarkNum =
-      variant === 'sport' && !isRestLike && (level >= 1 || u >= 0.055);
+      variant === 'sport' &&
+      !isRestLike &&
+      (level >= 1 || u >= 0.055) &&
+      calendarSportScorebookUsesDarkNumber(u);
 
     return {
       className: `${borderTone} ${ring}`.trim(),
-      style: { backgroundColor: bg },
-      dayNumberClass: useDarkNum ? compositeDayNumberClass() : 'text-sky-200/90'
+      style: {
+        backgroundColor: bg,
+        ...(variant === 'sport'
+          ? {
+              backgroundImage: `linear-gradient(155deg, color-mix(in oklab, ${bg}, white 16%), color-mix(in oklab, ${bg}, black 12%))`,
+              boxShadow: 'inset 0 1px 0 oklch(1 0 0 / .28)',
+            }
+          : {}),
+      },
+      dayNumberClass: useDarkNum
+        ? compositeDayNumberClass()
+        : variant === 'sport'
+          ? 'font-bold text-[color:var(--csb-nums)] tabular-nums leading-none'
+          : 'text-sky-200/90',
     };
   };
 
@@ -3320,13 +3445,25 @@ const CalendarHeatmap = ({
   const sportGarminError = variant === 'sport' && resolvedGarminStatus === 'error';
   const showGarminSoftBanner = sportGarminPending || sportGarminError;
 
+  const isSportScorebook = variant === 'sport' && !isSidebarEmbed;
+  const sportMonthSplit =
+    isSportScorebook && (viewMode === 'month' || compact);
+
   return (
-    <div className={isSidebarEmbed ? 'space-y-2 min-w-0' : 'space-y-6'}>
+    <div
+      className={
+        isSidebarEmbed
+          ? 'space-y-2 min-w-0'
+          : isSportScorebook
+            ? 'space-y-5'
+            : 'space-y-6'
+      }
+    >
       {/* En-tête avec navigation */}
       <div className={heatmapModuleShell(variant, isSidebarEmbed, 'header')}>
         {!compact && (
           <div className="flex items-center justify-between mb-4">
-            <div className="flex gap-2">
+            <div className={isSportScorebook ? 'calendar-scorebook-seg' : 'flex gap-2'}>
               {(isQuestsOrBooks ? ['month', 'year'] : ['month', 'year', 'streaks']).map((mode) => (
                 <button
                   key={mode}
@@ -3334,7 +3471,10 @@ const CalendarHeatmap = ({
                   data-testid={`calendar-view-${mode}`}
                   aria-pressed={viewMode === mode}
                   onClick={() => setViewMode(mode)}
-                  className={`px-4 py-2 rounded-lg transition-all border ${
+                  className={
+                    isSportScorebook
+                      ? `calendar-scorebook-seg-btn${viewMode === mode ? ' is-active' : ''}`
+                      : `px-4 py-2 rounded-lg transition-all border ${
                     viewMode === mode
                       ? variant === 'quests'
                         ? 'bg-amber-500/25 border-amber-400 text-amber-100 font-semibold'
@@ -3350,7 +3490,8 @@ const CalendarHeatmap = ({
                           : variant === 'apprentissage'
                             ? 'bg-black border-emerald-600/50 text-emerald-200/90 hover:border-emerald-400/80 hover:bg-emerald-950/30'
                             : 'border border-blue-500/50 bg-black text-sky-300 hover:border-sky-400/80 hover:text-sky-50'
-                  }`}
+                  }`
+                  }
                 >
                   {mode === 'month'
                     ? t('calendar.heatmap.viewModes.month')
@@ -3368,7 +3509,9 @@ const CalendarHeatmap = ({
             type="button"
             onClick={() => navigateDate(-1)}
             className={
-              variant === 'apprentissage'
+              isSportScorebook
+                ? 'calendar-scorebook-nav-btn shrink-0'
+                : variant === 'apprentissage'
                 ? isSidebarEmbed
                   ? 'shrink-0 rounded-md border border-emerald-500/50 bg-black p-1 transition-all hover:border-emerald-400'
                   : 'rounded-lg border-2 border-emerald-500/55 bg-black p-2 transition-all hover:border-emerald-400'
@@ -3388,7 +3531,9 @@ const CalendarHeatmap = ({
             <ChevronLeft
               size={isSidebarEmbed ? 16 : 20}
               className={
-                variant === 'apprentissage'
+                isSportScorebook
+                  ? 'text-[color:var(--csb-accent)]'
+                  : variant === 'apprentissage'
                   ? 'text-emerald-200'
                   : variant === 'books'
                     ? 'text-sky-200'
@@ -3401,7 +3546,9 @@ const CalendarHeatmap = ({
 
           <h3
             className={
-              isSidebarEmbed
+              isSportScorebook
+                ? 'calendar-scorebook-year-title min-w-0 flex-1 px-2'
+                : isSidebarEmbed
                 ? `text-xs sm:text-sm font-semibold text-center truncate px-1 min-w-0 flex-1 ${
                     variant === 'quests'
                       ? 'text-amber-50'
@@ -3434,7 +3581,9 @@ const CalendarHeatmap = ({
             type="button"
             onClick={() => navigateDate(1)}
             className={
-              variant === 'apprentissage'
+              isSportScorebook
+                ? 'calendar-scorebook-nav-btn shrink-0'
+                : variant === 'apprentissage'
                 ? isSidebarEmbed
                   ? 'shrink-0 rounded-md border border-emerald-500/50 bg-black p-1 transition-all hover:border-emerald-400'
                   : 'rounded-lg border-2 border-emerald-500/55 bg-black p-2 transition-all hover:border-emerald-400'
@@ -3454,7 +3603,9 @@ const CalendarHeatmap = ({
             <ChevronRight
               size={isSidebarEmbed ? 16 : 20}
               className={
-                variant === 'apprentissage'
+                isSportScorebook
+                  ? 'text-[color:var(--csb-accent)]'
+                  : variant === 'apprentissage'
                   ? 'text-emerald-200'
                   : variant === 'books'
                     ? 'text-sky-200'
@@ -3516,7 +3667,12 @@ const CalendarHeatmap = ({
                           ? 'border-slate-600/70'
                           : 'border-blue-500/55'
                     } ${isSidebarEmbed ? 'w-2.5 h-2.5' : 'w-4 h-4'}`}
-                    style={{ backgroundColor: calendarHeatmapCompositeBackground(u) }}
+                    style={{
+                      backgroundColor:
+                        variant === 'sport'
+                          ? calendarSportScorebookBackground(u)
+                          : calendarHeatmapCompositeBackground(u),
+                    }}
                   />
                   <span
                     className={
@@ -3530,7 +3686,9 @@ const CalendarHeatmap = ({
                           ? 'text-xs text-emerald-200/75'
                           : variant === 'quests' || variant === 'books'
                             ? 'text-xs text-slate-400'
-                            : 'text-xs text-[#7ab9a8]'
+                            : isSportScorebook
+                              ? 'calendar-scorebook-label text-xs'
+                              : 'text-xs text-[#7ab9a8]'
                     }
                   >
                     {getIntensityLabel(level)}
@@ -3606,10 +3764,11 @@ const CalendarHeatmap = ({
         </div>
       </div>
 
+      <div className={sportMonthSplit ? 'calendar-scorebook-mgrid' : 'contents'}>
       {/* Vue mensuelle détaillée */}
       {(viewMode === 'month' || compact) && (
         <div
-          className={heatmapModuleShell(variant, isSidebarEmbed, 'month')}
+          className={`${heatmapModuleShell(variant, isSidebarEmbed, 'month')}${isSportScorebook ? ' calendar-scorebook-mcal' : ''}`}
           data-testid="calendar-month-grid"
           data-garmin-pending={sportGarminPending ? 'true' : 'false'}
           data-garmin-status={variant === 'sport' ? resolvedGarminStatus : undefined}
@@ -3633,7 +3792,7 @@ const CalendarHeatmap = ({
           ) : null}
           <>
           {/* En-têtes des jours */}
-          <div className={`grid grid-cols-7 ${isSidebarEmbed ? 'gap-0.5 mb-1' : 'gap-2 mb-4'}`}>
+          <div className={`grid grid-cols-7 ${isSidebarEmbed ? 'gap-0.5 mb-1' : isSportScorebook ? 'gap-[5px] mb-2' : 'gap-2 mb-4'}`}>
             {weekDays.map((day, index) => (
               <div
                 key={`weekday-${index}`}
@@ -3655,7 +3814,9 @@ const CalendarHeatmap = ({
                             ? 'text-sky-300/90'
                             : variant === 'apprentissage'
                               ? 'text-emerald-300/90'
-                              : 'text-[#88c9b4]/90'
+                              : isSportScorebook
+                                ? 'calendar-scorebook-dow'
+                                : 'text-[#88c9b4]/90'
                       }`
                 }
               >
@@ -3665,7 +3826,7 @@ const CalendarHeatmap = ({
           </div>
 
           {/* Grille des jours */}
-          <div className={`grid grid-cols-7 ${isSidebarEmbed ? 'gap-0.5' : 'gap-2'}`}>
+          <div className={`grid grid-cols-7 ${isSidebarEmbed ? 'gap-0.5' : isSportScorebook ? 'gap-[5px]' : 'gap-2'}`}>
             {monthDays.map((day, index) => {
               const dayDateStr = getDateStr(day.date);
               const intensityForCell = day.isCurrentMonth
@@ -3673,7 +3834,7 @@ const CalendarHeatmap = ({
                 : day.intensity;
               const cellColor = day.isCurrentMonth
                 ? getDayColorStyle(intensityForCell, day.isToday)
-                : paddingDayCellStyle();
+                : paddingDayCellStyle(variant);
               const dayHasPaint = calendarDayHasPaintSignal(intensityForCell);
               const dayNumTone = cellColor.dayNumberClass ?? heatmapDayNumberTone();
               const questTileCount =
@@ -3734,9 +3895,9 @@ const CalendarHeatmap = ({
                   }
                 }}
                 className={`
-                  aspect-square rounded-lg ${isSidebarEmbed ? 'border' : 'border-2'} cursor-pointer transition-all duration-200 relative min-w-0 overflow-hidden
+                  aspect-square ${isSportScorebook ? 'rounded-[10px]' : 'rounded-lg'} ${isSidebarEmbed ? 'border' : isSportScorebook ? 'border' : 'border-2'} cursor-pointer transition-all duration-200 relative min-w-0 overflow-hidden
                   ${cellColor.className}
-                  ${day.isCurrentMonth ? 'border-transparent' : 'border-slate-800/60 opacity-35 pointer-events-none'}
+                  ${day.isCurrentMonth ? (isSportScorebook ? '' : 'border-transparent') : 'border-slate-800/60 opacity-35 pointer-events-none'}
                   ${selectedDate?.date.toDateString() === day.date.toDateString()
                     ? variant === 'quests'
                       ? 'ring-2 ring-amber-400'
@@ -3744,7 +3905,9 @@ const CalendarHeatmap = ({
                         ? 'ring-2 ring-[#3A86FF]'
                         : variant === 'apprentissage'
                           ? 'ring-2 ring-emerald-400'
-                          : 'ring-2 ring-blue-400/90'
+                          : isSportScorebook
+                            ? 'calendar-scorebook-cell-selected'
+                            : 'ring-2 ring-blue-400/90'
                     : ''}
                   ${
                     isSidebarEmbed
@@ -3761,7 +3924,9 @@ const CalendarHeatmap = ({
                           ? 'hover:ring-2 hover:ring-[#3A86FF] hover:scale-105'
                           : variant === 'apprentissage'
                             ? 'hover:ring-2 hover:ring-emerald-400/90 hover:scale-105'
-                            : 'hover:ring-2 hover:ring-sky-400/80 hover:scale-105'
+                            : isSportScorebook
+                              ? 'calendar-scorebook-cell-hover'
+                              : 'hover:ring-2 hover:ring-sky-400/80 hover:scale-105'
                   }
                 `}
                 style={cellColor.style}
@@ -3831,14 +3996,36 @@ const CalendarHeatmap = ({
                     </div>
                   )}
                   {monthStats[JUSTIFICATION_REASONS.REPOS] > 0 && (
-                    <div className={`flex items-center gap-1 rounded px-2 py-1 text-xs ${JUSTIFICATION_COLORS[JUSTIFICATION_REASONS.REPOS]} ${JUSTIFICATION_TEXT[JUSTIFICATION_REASONS.REPOS]}`}>
+                    <div
+                      className={
+                        isSportScorebook
+                          ? 'calendar-scorebook-just-chip text-xs'
+                          : `flex items-center gap-1 rounded px-2 py-1 text-xs ${JUSTIFICATION_COLORS[JUSTIFICATION_REASONS.REPOS]} ${JUSTIFICATION_TEXT[JUSTIFICATION_REASONS.REPOS]}`
+                      }
+                      style={
+                        isSportScorebook
+                          ? { '--csb-j': 'oklch(0.73 0.15 245)' }
+                          : undefined
+                      }
+                    >
                       <span>{JUSTIFICATION_ICONS[JUSTIFICATION_REASONS.REPOS]}</span>
                       <span className="font-medium">{monthStats[JUSTIFICATION_REASONS.REPOS]}</span>
                       <span className="opacity-85">{t(`justification.${JUSTIFICATION_REASONS.REPOS}`)}</span>
                     </div>
                   )}
                   {monthStats[JUSTIFICATION_REASONS.AUTRE] > 0 && (
-                    <div className={`flex items-center gap-1 rounded px-2 py-1 text-xs ${JUSTIFICATION_COLORS[JUSTIFICATION_REASONS.AUTRE]} ${JUSTIFICATION_TEXT[JUSTIFICATION_REASONS.AUTRE]}`}>
+                    <div
+                      className={
+                        isSportScorebook
+                          ? 'calendar-scorebook-just-chip text-xs'
+                          : `flex items-center gap-1 rounded px-2 py-1 text-xs ${JUSTIFICATION_COLORS[JUSTIFICATION_REASONS.AUTRE]} ${JUSTIFICATION_TEXT[JUSTIFICATION_REASONS.AUTRE]}`
+                      }
+                      style={
+                        isSportScorebook
+                          ? { '--csb-j': 'oklch(0.72 0.17 300)' }
+                          : undefined
+                      }
+                    >
                       <span>{JUSTIFICATION_ICONS[JUSTIFICATION_REASONS.AUTRE]}</span>
                       <span className="font-medium">{monthStats[JUSTIFICATION_REASONS.AUTRE]}</span>
                       <span className="opacity-85">{t(`justification.${JUSTIFICATION_REASONS.AUTRE}`)}</span>
@@ -3877,7 +4064,13 @@ const CalendarHeatmap = ({
             </p>
           ) : null}
           {yearMonths.length === 0 ? (
-            <div className="flex h-40 items-center justify-center rounded-xl border border-blue-500/40 bg-black/80 text-sm text-sky-400">
+            <div
+              className={
+                variant === 'sport'
+                  ? 'calendar-scorebook-panel flex h-40 items-center justify-center text-sm text-[color:var(--csb-lbl)]'
+                  : 'flex h-40 items-center justify-center rounded-xl border border-blue-500/40 bg-black/80 text-sm text-sky-400'
+              }
+            >
               {t('calendar.heatmap.preparingYear', 'Préparation de la vue année…')}
             </div>
           ) : (
@@ -4157,7 +4350,7 @@ const CalendarHeatmap = ({
                           : day.intensity;
                         const yCell = day.isCurrentMonth
                           ? getDayColorStyle(yIntensity, false)
-                          : paddingDayCellStyle();
+                          : paddingDayCellStyle(variant);
                         const yDayNumTone = yCell.dayNumberClass ?? compositeDayNumberClass();
                         const yIsRestDay = day.isCurrentMonth && isRestDayJustificationFromIntensity(yIntensity);
                         const yIsAutreDay = day.isCurrentMonth && isAutreDayJustificationFromIntensity(yIntensity);
@@ -4448,9 +4641,17 @@ const CalendarHeatmap = ({
         // MODE CHOIX : Afficher les options (Justifier OU Saisir)
         if (panelMode === 'choice') {
           return (
-            <div className="rounded-xl border-2 border-blue-500/55 bg-black p-6">
+            <div
+              className={
+                isSportScorebook
+                  ? 'calendar-scorebook-day-panel calendar-scorebook-panel calendar-scorebook-panel-pad'
+                  : 'rounded-xl border-2 border-blue-500/55 bg-black p-6'
+              }
+            >
               <div className="mb-6 flex items-center justify-between">
-                <h3 className="text-lg font-bold text-sky-50">{formattedDate}</h3>
+                <h3 className={isSportScorebook ? 'calendar-scorebook-title text-2xl' : 'text-lg font-bold text-sky-50'}>
+                  {formattedDate}
+                </h3>
                 <button
                   onClick={() => {
                     setPanelMode('details');
@@ -5847,10 +6048,28 @@ const CalendarHeatmap = ({
           }
 
           return (
-            <div className="space-y-6 rounded-xl border-2 border-blue-500/55 bg-black p-6">
+            <div
+              className={
+                isSportScorebook
+                  ? 'calendar-scorebook-day-panel calendar-scorebook-panel space-y-5 overflow-hidden'
+                  : 'space-y-6 rounded-xl border-2 border-blue-500/55 bg-black p-6'
+              }
+            >
             {/* En-tête */}
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-sky-50">
+            <div
+              className={
+                isSportScorebook
+                  ? 'calendar-scorebook-dp-top flex items-center justify-between gap-3 px-5 pt-4'
+                  : 'mb-4 flex items-center justify-between'
+              }
+            >
+              <h3
+                className={
+                  isSportScorebook
+                    ? 'calendar-scorebook-title flex-1 text-[clamp(1.35rem,2.4vw,2rem)] capitalize'
+                    : 'text-lg font-bold text-sky-50'
+                }
+              >
                 {formatLocaleDate(selectedDate.date, { 
                   weekday: 'long', 
                   year: 'numeric', 
@@ -5860,7 +6079,12 @@ const CalendarHeatmap = ({
               </h3>
               <button
                 onClick={() => setSelectedDate(null)}
-                className="text-2xl leading-none text-sky-500 hover:text-sky-50"
+                className={
+                  isSportScorebook
+                    ? 'calendar-scorebook-ib'
+                    : 'text-2xl leading-none text-sky-500 hover:text-sky-50'
+                }
+                aria-label="Fermer"
               >
                 ×
               </button>
@@ -6775,6 +6999,27 @@ const CalendarHeatmap = ({
         // Si aucun mode ne correspond, retourner null
         return null;
       })()}
+      </div>
+
+      {sportMonthSplit &&
+        showStats &&
+        monthViewSportPack.sportStats &&
+        !isSidebarEmbed && (
+          <div className="calendar-scorebook-mstats" data-testid="calendar-month-sport-stats">
+            <CalendarMonthSportTiles
+              sportStats={monthViewSportPack.sportStats}
+              highlights={monthViewSportPack.highlights}
+              holders={sportRecordHolders}
+              monthIndex={currentDate.getMonth()}
+              weekLeaders={calendarDayBadges?.weekLeaders}
+              calendarYear={currentDate.getFullYear()}
+              calendarMonth={currentDate.getMonth()}
+              t={t}
+              onOpenHighlight={openCalendarHighlight}
+              defaultExpanded
+            />
+          </div>
+        )}
       
       {/* ✅ NOUVEAU : Modal de justification */}
       {justificationModalDate && (

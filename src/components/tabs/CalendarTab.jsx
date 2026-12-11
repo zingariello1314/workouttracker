@@ -34,13 +34,11 @@ import {
 import { getTotalRepsFromData } from '../../context/WorkoutContext/utils/workoutHistoryUtils';
 import {
   JUSTIFICATION_REASONS,
-  JUSTIFICATION_COLORS,
   JUSTIFICATION_ICONS,
-  JUSTIFICATION_TEXT,
 } from '../../utils/dayJustificationUtils';
 import { useTranslation } from '../../utils/translations';
 import { markCalendarViewPrepared } from '../../utils/preloadTabs';
-import { calendarHeatmapCompositeBackground } from '../../utils/calendarHeatmapTint';
+import { calendarSportScorebookBackground } from '../../utils/calendarHeatmapTint';
 import { normalizeProfileQuestionnaire } from '../../features/profileQuestionnaire/schema';
 import {
   formatPctVsAverage
@@ -523,13 +521,14 @@ const CalendarTab = () => {
 
   return (
     <div className="relative min-h-screen">
-      {/* Contenu avec z-index relatif */}
-      <div className="relative z-10 p-6 space-y-6">
+      {/* Contenu avec z-index relatif — chrome scorebook (esthétique Sport) */}
+      <div className="calendar-scorebook relative z-10 space-y-5 p-4 sm:p-6">
       <CalendarHeatmap
         workoutHistory={workoutHistory}
         garminData={garminData}
         garminDataLoaded={garminDataLoaded}
         garminStatus={garminStatus}
+        initialViewMode="month"
         championDayDate={yearDayBadges.championDate ?? championForYear?.date ?? null}
         championDetail={championForYear}
         calendarDayBadges={yearDayBadges}
@@ -540,10 +539,10 @@ const CalendarTab = () => {
       />
 
         {/* Module Compteur de Séances */}
-      <Card variant="sport" className="shadow-inner shadow-black/25">
-        <CardHeader className="border-b border-[#0F4C5C]/40">
-          <CardTitle className="flex items-center gap-2 text-teal-50">
-            <Activity className="text-teal-400" size={24} />
+      <Card variant="sport" className="calendar-scorebook-panel border-0 shadow-none">
+        <CardHeader className="border-b border-[color:var(--csb-line)]">
+          <CardTitle className="calendar-scorebook-heading flex items-center gap-2 text-[color:var(--csb-nums)]">
+            <Activity className="text-[color:var(--csb-accent)]" size={24} />
             {t('calendar.sessionCounter.title')}
           </CardTitle>
         </CardHeader>
@@ -556,7 +555,7 @@ const CalendarTab = () => {
                 <button
                   type="button"
                   onClick={() => setJumpToCalendarDate(championForYear.date)}
-                  className="rounded-lg border-2 border-amber-500/55 bg-gradient-to-br from-amber-950/50 to-black p-4 text-left shadow-inner shadow-black/40 transition hover:border-amber-400/70"
+                  className="calendar-scorebook-counter-best p-4 text-left transition hover:brightness-110"
                 >
                   <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-amber-200">
                     <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide">
@@ -628,8 +627,8 @@ const CalendarTab = () => {
                   </p>
                 </button>
               ) : yearDayBadges.stepsTopThree.length > 0 ? (
-                <div className="rounded-lg border-2 border-sky-600/45 bg-black p-4 shadow-inner shadow-black/40">
-                  <div className="mb-2 text-[11px] text-sky-200/80">
+                <div className="calendar-scorebook-tile p-4">
+                  <div className="calendar-scorebook-label mb-2 text-[11px]">
                     {calendarBadgeLegendItems().map((item, idx) => (
                       <span key={item.key}>
                         {idx > 0 ? ' · ' : ''}
@@ -653,7 +652,7 @@ const CalendarTab = () => {
                 <button
                   type="button"
                   onClick={() => setJumpToCalendarDate(yearDayBadges.stepsTopThree[0].date)}
-                  className="rounded-lg border-2 border-sky-500/50 bg-gradient-to-br from-sky-950/45 to-black p-4 text-left shadow-inner shadow-black/40 transition hover:border-sky-400/65"
+                  className="calendar-scorebook-counter-steps p-4 text-left transition hover:brightness-110"
                 >
                   <div className="mb-2 flex items-center gap-2 text-sky-200">
                     <span className="text-lg" aria-hidden>
@@ -683,18 +682,18 @@ const CalendarTab = () => {
                 </button>
               ) : null}
               {longestStreakRange.length > 0 ? (
-                <div className="rounded-lg border-2 border-sky-600/45 bg-black p-4 text-center shadow-inner shadow-black/40">
-                  <div className="mb-2 flex items-center justify-center gap-2 text-sky-200">
-                    <Flame className="h-5 w-5 text-orange-400" aria-hidden />
+                <div className="calendar-scorebook-counter-streak p-4 text-center">
+                  <div className="mb-2 flex items-center justify-center gap-2 text-[color:var(--csb-b-o)]">
+                    <Flame className="h-5 w-5" aria-hidden />
                     <span className="text-sm font-semibold uppercase tracking-wide">
                       Meilleure série
                     </span>
                   </div>
-                  <div className="text-3xl font-bold text-white tabular-nums">
+                  <div className="calendar-scorebook-tile-num text-3xl tabular-nums">
                     {longestStreakRange.length} j
                   </div>
                   {longestStreakRange.startDate && longestStreakRange.endDate ? (
-                    <div className="mt-2 text-sm text-sky-300/90">
+                    <div className="calendar-scorebook-label mt-2 text-sm">
                       {formatChampionDate(longestStreakRange.startDate)} →{' '}
                       {formatChampionDate(longestStreakRange.endDate)}
                     </div>
@@ -707,78 +706,78 @@ const CalendarTab = () => {
           {/* Statistiques principales */}
           <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
             {/* Total des séances */}
-            <div className="rounded-lg border-2 border-[#0F4C5C]/60 bg-black p-4 text-center shadow-inner shadow-black/40">
+            <div className="calendar-scorebook-tile p-4 text-center">
               <div className="mb-2 flex items-center justify-center">
-                <Calendar className="mr-2 text-teal-400" size={20} />
-                <span className="text-sm text-teal-200/95">{t('calendar.sessionCounter.totalSessions')}</span>
+                <Calendar className="mr-2 text-[color:var(--csb-accent)]" size={20} />
+                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.totalSessions')}</span>
               </div>
-              <div className="text-2xl font-bold text-white">{sessionStats.totalSessions}</div>
-              <div className="text-xs text-teal-600">{t('calendar.sessionCounter.trainingDays')}</div>
+              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.totalSessions}</div>
+              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.trainingDays')}</div>
             </div>
 
             {/* Total des exercices */}
-            <div className="rounded-lg border-2 border-[#0F5C45]/50 bg-black p-4 text-center shadow-inner shadow-black/40">
+            <div className="calendar-scorebook-tile p-4 text-center">
               <div className="mb-2 flex items-center justify-center">
-                <Target className="mr-2 text-emerald-400" size={20} />
-                <span className="text-sm text-teal-200/95">{t('calendar.sessionCounter.totalExercises')}</span>
+                <Target className="mr-2 text-[color:var(--csb-accent)]" size={20} />
+                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.totalExercises')}</span>
               </div>
-              <div className="text-2xl font-bold text-white">{sessionStats.totalExercises}</div>
-              <div className="text-xs text-teal-600">{t('calendar.sessionCounter.exercisesCompleted')}</div>
+              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.totalExercises}</div>
+              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.exercisesCompleted')}</div>
             </div>
 
             {/* Moyenne par séance */}
-            <div className="rounded-lg border-2 border-[#0F4C5C]/60 bg-black p-4 text-center shadow-inner shadow-black/40">
+            <div className="calendar-scorebook-tile p-4 text-center">
               <div className="mb-2 flex items-center justify-center">
-                <Activity className="mr-2 text-yellow-400" size={20} />
-                <span className="text-sm text-teal-200/95">{t('calendar.sessionCounter.avgPerSession')}</span>
+                <Activity className="mr-2 text-[color:var(--csb-gold)]" size={20} />
+                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.avgPerSession')}</span>
               </div>
-              <div className="text-2xl font-bold text-white">{sessionStats.avgExercisesPerSession}</div>
-              <div className="text-xs text-teal-600">{t('calendar.sessionCounter.exercisesPerSession')}</div>
+              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.avgExercisesPerSession}</div>
+              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.exercisesPerSession')}</div>
             </div>
 
             {/* Séances cette semaine */}
-            <div className="rounded-lg border-2 border-[#0F5C45]/50 bg-black p-4 text-center shadow-inner shadow-black/40">
+            <div className="calendar-scorebook-tile p-4 text-center">
               <div className="mb-2 flex items-center justify-center">
-                <Flame className="mr-2 text-orange-400" size={20} />
-                <span className="text-sm text-teal-200/95">{t('calendar.sessionCounter.thisWeek')}</span>
+                <Flame className="mr-2 text-[color:var(--csb-b-o)]" size={20} />
+                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.thisWeek')}</span>
               </div>
-              <div className="text-2xl font-bold text-white">{sessionStats.sessionsThisWeek}</div>
-              <div className="text-xs text-teal-600">{t('calendar.sessionCounter.sessionsPer7Days')}</div>
+              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.sessionsThisWeek}</div>
+              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.sessionsPer7Days')}</div>
             </div>
           </div>
 
           {showCumulativeSummaryRow && (
             <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="rounded-lg border-2 border-[#0F4C5C]/60 bg-black p-4 text-center shadow-inner shadow-black/40">
+              <div className="calendar-scorebook-tile p-4 text-center">
                 <div className="mb-2 flex items-center justify-center">
-                  <Repeat className="mr-2 text-cyan-400" size={18} />
-                  <span className="text-sm text-teal-200/95">{t('calendar.cumulativeStats.streetReps')}</span>
+                  <Repeat className="mr-2 text-[color:var(--csb-b-p)]" size={18} />
+                  <span className="calendar-scorebook-label text-sm">{t('calendar.cumulativeStats.streetReps')}</span>
                 </div>
-                <div className="text-2xl font-bold text-white">{enduranceStats.totalStreetReps}</div>
+                <div className="calendar-scorebook-tile-num text-3xl">{enduranceStats.totalStreetReps}</div>
                 {enduranceStats.totalStreetVolumeKg > 0 ? (
-                  <div className="mt-2 text-sm font-medium text-amber-200/95">
+                  <div className="mt-2 text-sm font-medium text-[color:var(--csb-gold)]">
                     {t('calendar.cumulativeStats.volumeLifted', {
                       kg: Math.round(enduranceStats.totalStreetVolumeKg).toLocaleString('fr-FR')
                     })}
                   </div>
                 ) : (
-                  <div className="mt-2 text-xs text-teal-600">{t('calendar.cumulativeStats.volumeLiftedHint')}</div>
+                  <div className="calendar-scorebook-label mt-2 text-xs">{t('calendar.cumulativeStats.volumeLiftedHint')}</div>
                 )}
               </div>
-              <div className="rounded-lg border-2 border-[#0F5C45]/50 bg-black p-4 text-center shadow-inner shadow-black/40">
+              <div className="calendar-scorebook-tile p-4 text-center">
                 <div className="mb-2 flex items-center justify-center">
-                  <Clock className="mr-2 text-amber-400" size={18} />
-                  <span className="text-sm text-teal-200/95">{t('calendar.cumulativeStats.enduranceMinutes')}</span>
+                  <Clock className="mr-2 text-[color:var(--csb-gold)]" size={18} />
+                  <span className="calendar-scorebook-label text-sm">{t('calendar.cumulativeStats.enduranceMinutes')}</span>
                 </div>
-                <div className="text-2xl font-bold text-white">{enduranceStats.totalEnduranceMinutes}</div>
-                <div className="mt-1 text-xs text-teal-600">{t('calendar.enduranceChallenges.minutes')}</div>
+                <div className="calendar-scorebook-tile-num text-3xl">{enduranceStats.totalEnduranceMinutes}</div>
+                <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.enduranceChallenges.minutes')}</div>
               </div>
-              <div className="rounded-lg border-2 border-[#0F4C5C]/60 bg-black p-4 text-center shadow-inner shadow-black/40">
+              <div className="calendar-scorebook-tile p-4 text-center">
                 <div className="mb-2 flex items-center justify-center">
-                  <Flame className="mr-2 text-orange-400" size={18} />
-                  <span className="text-sm text-teal-200/95">{t('calendar.cumulativeStats.runningTime')}</span>
+                  <Flame className="mr-2 text-[color:var(--csb-b-o)]" size={18} />
+                  <span className="calendar-scorebook-label text-sm">{t('calendar.cumulativeStats.runningTime')}</span>
                 </div>
-                <div className="text-xl font-bold tabular-nums text-white">{runningTimeCumulativeLabel}</div>
+                <div className="calendar-scorebook-tile-num text-xl tabular-nums">{runningTimeCumulativeLabel}</div>
               </div>
             </div>
           )}
@@ -786,8 +785,8 @@ const CalendarTab = () => {
           {/* 🏃 Défis d'Endurance */}
           {showEnduranceChallenges && (
             <div className="mb-6">
-              <h4 className="mb-3 flex items-center font-medium text-teal-100">
-                <Zap className="mr-2 text-teal-400" size={16} />
+              <h4 className="calendar-scorebook-heading mb-3 flex items-center text-lg">
+                <Zap className="mr-2 text-[color:var(--csb-accent)]" size={16} />
                 {t('calendar.enduranceChallenges.title')}
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -876,13 +875,13 @@ const CalendarTab = () => {
 
           {/* 📊 Graphique des 7 derniers jours - Amélioré */}
           <div className="mt-6">
-            <h4 className="mb-3 flex items-center font-medium text-teal-100">
-              <Activity className="mr-2 text-teal-400" size={16} />
+            <h4 className="calendar-scorebook-heading mb-3 flex items-center text-lg">
+              <Activity className="mr-2 text-[color:var(--csb-accent)]" size={16} />
               {t('calendar.activityChart.title')}
             </h4>
-            <div className="rounded-lg border-2 border-[#0F4C5C]/60 bg-black p-4 shadow-inner shadow-black/30">
+            <div className="calendar-scorebook-tile p-4">
               {/* Légende des intensités */}
-              <div className="mb-4 flex items-center justify-between text-xs text-teal-600">
+              <div className="calendar-scorebook-label mb-4 flex items-center justify-between text-xs">
                 <span>{t('calendar.activityChart.lowActivity')}</span>
                 <span>{t('calendar.activityChart.highActivity')}</span>
               </div>
@@ -897,35 +896,41 @@ const CalendarTab = () => {
                   const height = count > 0 ? Math.max((count / maxHeight) * 80, 8) : 0;
                   const barTint =
                     count > 0
-                      ? calendarHeatmapCompositeBackground(0.08 + (count / maxHeight) * 0.9)
+                      ? calendarSportScorebookBackground(0.08 + (count / maxHeight) * 0.9)
                       : undefined;
 
                   return (
                     <div key={index} className="flex flex-col items-center flex-1 group">
                       {/* Barre */}
                       <div className="relative w-8 mb-2">
-                        <div 
+                        <div
                           className={`w-full rounded-t transition-all duration-300 ${
-                            count > 0 ? 'border border-[#0F5C45]/50 shadow-md' : 'bg-black ring-1 ring-[#0F4C5C]/40'
+                            count > 0
+                              ? 'border border-[color:var(--csb-line)] shadow-md'
+                              : 'ring-1 ring-[color:var(--csb-line-soft)]'
                           }`}
                           style={{
-                            height: `${height}px`,
-                            ...(barTint ? { backgroundColor: barTint } : {})
+                            height: `${height || 3}px`,
+                            ...(barTint
+                              ? { backgroundColor: barTint }
+                              : { background: 'var(--csb-line)' })
                           }}
                         />
                         {/* Tooltip */}
-                        <div className="absolute -top-8 left-1/2 z-10 -translate-x-1/2 transform whitespace-nowrap rounded border border-[#0F4C5C]/60 bg-black px-2 py-1 text-xs text-teal-100 opacity-0 transition-opacity group-hover:opacity-100">
+                        <div className="absolute -top-8 left-1/2 z-10 -translate-x-1/2 transform whitespace-nowrap rounded border border-[color:var(--csb-line)] bg-[color:var(--csb-surface-2)] px-2 py-1 text-xs text-[color:var(--csb-nums)] opacity-0 transition-opacity group-hover:opacity-100">
                           {dayName}: {count} {t('calendar.activityChart.exercises')}
                         </div>
                       </div>
                       
                       {/* Jour */}
-                      <div className="text-xs font-medium text-teal-600">{dayName}</div>
+                      <div className="calendar-scorebook-label text-xs font-medium">{dayName}</div>
                       
                       {/* Valeur */}
-                      <div className={`mt-1 text-xs font-bold ${
-                        count > 0 ? 'text-white' : 'text-teal-900'
-                      }`}>
+                      <div
+                        className={`mt-1 text-xs font-bold ${
+                          count > 0 ? 'text-[color:var(--csb-nums)]' : 'text-[color:var(--csb-lbl)]'
+                        }`}
+                      >
                         {count}
                       </div>
                     </div>
@@ -959,30 +964,51 @@ const CalendarTab = () => {
 
       {/* Calendrier existant */}
       {/* ✅ NOUVEAU : Légende des justifications */}
-      <Card variant="sport" className="shadow-inner shadow-black/25">
-        <CardHeader className="border-b border-[#0F4C5C]/40">
-          <CardTitle className="text-sm text-teal-50">{t('calendar.legend.title')}</CardTitle>
+      <Card variant="sport" className="calendar-scorebook-panel border-0 shadow-none">
+        <CardHeader className="border-b border-[color:var(--csb-line)]">
+          <CardTitle className="calendar-scorebook-heading text-sm">{t('calendar.legend.title')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {Object.entries(JUSTIFICATION_REASONS).map(([key, reason]) => {
+          <div className="mb-3 flex flex-wrap items-center gap-3">
+            <div className="calendar-scorebook-label flex items-center gap-2 text-xs">
+              <i
+                className="inline-block rounded-lg border border-[color:var(--csb-line)] bg-[color:var(--csb-surface)]"
+                style={{ width: 26, height: 26 }}
+              />
+              Sans données
+            </div>
+            <div className="calendar-scorebook-label flex items-center gap-2 text-xs">
+              <i className="calendar-scorebook-legend-rest inline-block" />
+              Repos
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(JUSTIFICATION_REASONS).map(([, reason]) => {
               const label = t(`justification.${reason}`);
               const icon = JUSTIFICATION_ICONS[reason];
-              const colorClasses = JUSTIFICATION_COLORS[reason];
-              const textClass = JUSTIFICATION_TEXT[reason];
-              
+              const hue =
+                reason === JUSTIFICATION_REASONS.MALADIE
+                  ? 'oklch(0.7 0.2 22)'
+                  : reason === JUSTIFICATION_REASONS.FLEMME
+                    ? 'oklch(0.77 0.17 55)'
+                    : reason === JUSTIFICATION_REASONS.PAS_LE_TEMPS
+                      ? 'oklch(0.88 0.16 95)'
+                      : reason === JUSTIFICATION_REASONS.REPOS
+                        ? 'oklch(0.73 0.15 245)'
+                        : 'oklch(0.72 0.17 300)';
               return (
                 <div
                   key={reason}
-                  className={`flex items-center gap-2 rounded-lg border-2 p-2 ${colorClasses} ${textClass}`}
+                  className="calendar-scorebook-just-chip"
+                  style={{ '--csb-j': hue }}
                 >
-                  <span className="text-lg" aria-hidden="true">{icon}</span>
-                  <span className="text-sm font-medium">{label}</span>
+                  <span aria-hidden="true">{icon}</span>
+                  <span>{label}</span>
                 </div>
               );
             })}
           </div>
-          <p className="mt-3 text-xs text-sky-600">
+          <p className="calendar-scorebook-label mt-3 text-xs">
             {t('calendar.legend.description')}
           </p>
         </CardContent>

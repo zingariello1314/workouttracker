@@ -167,10 +167,11 @@ function BigStat({ value, label, crowned, align = 'left' }) {
   );
 }
 
-function SectionFrame({ accent, title, children, editable, shown, onToggle, dragHandleProps }) {
+function SectionFrame({ accent, title, children, editable, shown, onToggle, dragHandleProps, secKey }) {
   return (
     <section
-      className={`rounded-xl border border-slate-800 bg-[#0c1424] px-3 py-2.5 ${
+      data-sec={secKey || undefined}
+      className={`calendar-scorebook-month-sec px-3 py-2.5 ${
         shown ? '' : 'opacity-40'
       }`}
     >
@@ -520,6 +521,14 @@ export default function CalendarMonthSportTiles({
     ]
   };
 
+  const secKeyBySection = {
+    training: 'mus',
+    running: 'run',
+    steps: 'pas',
+    energy: 'en',
+    recovery: 'rec'
+  };
+
   const renderSection = (section, dragHandleProps) => {
     const anyShown = section.parts.some((id) => shown.has(id));
     const toggles = editable && anyShown ? partToggles[section.id] : null;
@@ -531,6 +540,7 @@ export default function CalendarMonthSportTiles({
         shown={anyShown}
         onToggle={() => toggleParts(section.parts)}
         dragHandleProps={dragHandleProps}
+        secKey={secKeyBySection[section.id]}
       >
         {bodies[section.id]}
         {toggles ? (
@@ -604,9 +614,9 @@ export default function CalendarMonthSportTiles({
   );
 
   return (
-    <div className="mt-2 rounded-xl border border-slate-700/70 bg-[#070d18] px-3 py-2.5 text-left">
+    <div className="calendar-scorebook-month-card mt-2 px-3 py-2.5 text-left">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-medium text-slate-100">
+        <span className="calendar-scorebook-heading text-[13px] font-medium">
           {t('calendar.stats.monthCardTitle', 'Stats du mois')}
         </span>
         <button
@@ -617,7 +627,7 @@ export default function CalendarMonthSportTiles({
             if (!editable && userId) setCalendarMonthExpanded(userId, expandId, next);
           }}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-1 rounded-md border border-slate-600/80 bg-slate-900/70 px-2 py-0.5 text-[11px] text-slate-300"
+          className="inline-flex items-center gap-1 rounded-md border border-[color:var(--csb-line)] bg-[color:var(--csb-surface)] px-2 py-0.5 text-[11px] text-[color:var(--csb-accent)]"
         >
           {expanded
             ? t('calendar.stats.monthCardCollapse', 'Réduire')

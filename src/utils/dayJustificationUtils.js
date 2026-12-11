@@ -92,6 +92,15 @@ export function isPatternJustificationDayFromIntensity(intensity) {
   );
 }
 
+/** Teintes justification « carnet de scores » (maquette nocturne). */
+export const SCOREBOOK_JUSTIFICATION_HUE = {
+  [JUSTIFICATION_REASONS.MALADIE]: 'oklch(0.7 0.2 22)',
+  [JUSTIFICATION_REASONS.FLEMME]: 'oklch(0.77 0.17 55)',
+  [JUSTIFICATION_REASONS.PAS_LE_TEMPS]: 'oklch(0.88 0.16 95)',
+  [JUSTIFICATION_REASONS.REPOS]: 'oklch(0.73 0.15 245)',
+  [JUSTIFICATION_REASONS.AUTRE]: 'oklch(0.72 0.17 300)',
+};
+
 /** Style inline pour fond « repos » (rayures discrètes). */
 export function restDayCellBackgroundStyle() {
   return {
@@ -112,6 +121,19 @@ export function justificationCellBackgroundStyle(reason) {
   if (reason === JUSTIFICATION_REASONS.REPOS) return restDayCellBackgroundStyle();
   if (reason === JUSTIFICATION_REASONS.AUTRE) return autreDayCellBackgroundStyle();
   return undefined;
+}
+
+/** Case justifiée scorebook : rayures 135° + teinte --csb-j (sans fond noir). */
+export function scorebookJustificationCellStyle(reason) {
+  const j =
+    SCOREBOOK_JUSTIFICATION_HUE[reason] ||
+    SCOREBOOK_JUSTIFICATION_HUE[JUSTIFICATION_REASONS.AUTRE];
+  return {
+    '--csb-j': j,
+    borderColor: j,
+    color: j,
+    backgroundImage: `repeating-linear-gradient(135deg, color-mix(in oklab, ${j} 28%, transparent) 0 4px, color-mix(in oklab, ${j} 9%, transparent) 4px 8px)`,
+  };
 }
 
 export const JUSTIFICATION_ICONS = {
