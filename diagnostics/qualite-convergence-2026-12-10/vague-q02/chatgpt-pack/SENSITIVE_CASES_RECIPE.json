@@ -1,0 +1,75 @@
+{
+  "schema": "momentum.vagueQ02.sensitiveCasesRecipe.v1",
+  "fingerprint": "a58e35de",
+  "sourceAudit": "diagnostics/qualite-convergence-2026-12-10/vague-2c/ANALYTICAL_AUDIT.json",
+  "cases": [
+    {
+      "id": "jalon_100h",
+      "status": "MECHANISM_OK_CARD_ABSENT_FROM_PUBLICATION",
+      "evidence": {
+        "unitTest": "qualiteConvergenceP0P1 › P0 — 100h : couverture durée — PASS",
+        "publishedDiscMsHours": 0,
+        "note": "Aucune carte disc_ms_hours dans les 805 publiées de cette édition ; le mécanisme anti-affirmation 100h sans couverture reste testé. Pas d’affirmation 100h trouvée dans les jalons cumul publiés (10k/25k reps)."
+      },
+      "verdict": "PASS_MECHANISM"
+    },
+    {
+      "id": "durees_partielles_defis",
+      "status": "EXAMINED",
+      "evidence": {
+        "cardsWithPartialDurationProse": 3,
+        "example7d": "6 min chronométrées sur les défis (durée hors course partielle, distincte du volume global) … Les journées actives restent chargées en répétitions — pas « séances restent longues »",
+        "unitTest": "PASS"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "sommeil_atypique_abstention",
+      "status": "EXAMINED",
+      "evidence": {
+        "card": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+        "negation": true,
+        "proseReconciledRealDefect": false
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "exposition_musculaire_primaire",
+      "status": "EXAMINED",
+      "evidence": {
+        "example": "Triceps: moins de jours d’exposition primaire… (pas sollicitation totale)",
+        "limitsCard": "Limites du compte musculaire — multi-principales / plan absent"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "aujourdhui_sans_seance",
+      "status": "EXAMINED",
+      "evidence": {
+        "todayCards": 13,
+        "restCard": "Aujourd'hui est un jour de repos",
+        "historicalContextDemoted": "Hyperextension: contexte des 30 derniers jours (hors événement d'aujourd'hui)"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "populations_inter_creneaux",
+      "status": "EXAMINED_NO_REOPEN_2C_FIX",
+      "evidence": {
+        "parallelCensus": "52/52 PASS",
+        "regressionLeakScan": "0 cartes avec 528/975/1151 ou « Les deux emplacements restent »",
+        "note": "Pas de re-correction Dips/Hyper/Curl/Tractions"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "comparaisons_historiques_temporelles",
+      "status": "EXAMINED",
+      "evidence": {
+        "hyper7d": "observation 2026-09-28→2026-12-07 vs affichée 2026-12-04→2026-12-10",
+        "curl3m6m": "Fenêtre d’observation / contexte historique présents"
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

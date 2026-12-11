@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "id": "user-0e7a14c7441c59128dde30b514f8b364",
+      "feedbackDates": [],
+      "feedbackCompletions": {},
+      "memory": {
+        "preferenceKeys": [
+          "effort_demand_reason"
+        ],
+        "preferences": {
+          "effort_demand_reason": {
+            "questionId": "effort_demand_reason",
+            "kind": "auto_disable",
+            "enabled": true,
+            "at": "2026-12-10T21:19:39.955Z",
+            "reason": "user_explicit",
+            "scope": "global"
+          }
+        },
+        "eventCount": 1,
+        "events": [
+          {
+            "type": "preference",
+            "q": "effort_demand_reason",
+            "kind": "auto_disable",
+            "logicalKey": null,
+            "sessionDate": null,
+            "at": "2026-12-10T21:19:39.955Z"
+          }
+        ],
+        "effort": {
+          "exposures": 0,
+          "votesUseless": 0,
+          "votesUseful": 0,
+          "adaptiveState": "new",
+          "adaptiveStateByContext": {},
+          "contextStats": {},
+          "lastUtilityVote": null
+        }
+      }
+    }
+  ]
+}

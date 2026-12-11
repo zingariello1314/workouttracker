@@ -1,0 +1,56 @@
+{
+  "schema": "momentum.vagueQ02.openIssues.v3",
+  "items": [
+    {
+      "severity": "reserve",
+      "id": "h1_ui_all_vs_node_published_delta",
+      "blocksGlobalGo": false,
+      "note": "UI ALL vs Node published end-11 : 7d −2, 3m −1, 6m −1. Échantillon titres UI tous dans Node. Pas une perte prouvée — filtre/publication UI."
+    },
+    {
+      "severity": "P1",
+      "id": "dips_975_dual_authority_non_parallel",
+      "blocksGlobalGo": false,
+      "transfer": "Q03-Q05",
+      "note": "disc_repertoire repsNow:ex:503=975 et disc_exercise_progress windowTotalReps=975 (21 séances / mean 46.4) vs parallèle slotWindowTotal 612. Cumuls single-slot distincts ; conserver jusqu’à preuve d’erreur. Voir DIPS_975_AUDIT.json."
+    },
+    {
+      "severity": "P1",
+      "id": "parallel_memberFingerprints_still_carry_975",
+      "blocksGlobalGo": false,
+      "transfer": "Q03",
+      "note": "Inspecteur parallèle : OV 612/660 OK, mais memberFingerprints.metricConsistency sum_mean_sample_mismatch total=975 sampleSize=8. Résidu métadonnée, pas le claim publié."
+    },
+    {
+      "severity": "info",
+      "id": "origin_localhost_vs_127_confirmed",
+      "blocksGlobalGo": false,
+      "note": "Toujours utiliser http://localhost:3001."
+    },
+    {
+      "severity": "P1",
+      "id": "hyper_repeated_across_horizons",
+      "blocksGlobalGo": false,
+      "transfer": "Q07",
+      "note": "Même thèse Hyperextension sur plusieurs horizons ; portée temporelle OK depuis 2C."
+    },
+    {
+      "severity": "P1",
+      "id": "dips_3m_editorial_relevance_totals_vs_means",
+      "blocksGlobalGo": false,
+      "transfer": "Q06",
+      "note": "384 vs 360 exact pour totaux ; 48 vs 32,7 reps/séance peut être plus instructif — jugement éditorial."
+    },
+    {
+      "severity": "info",
+      "id": "validator_coverage_partial_by_design",
+      "blocksGlobalGo": false,
+      "note": "Coverage validateurs partielle by design (not_evaluated / insufficient_fields documentés)."
+    },
+    {
+      "severity": "info",
+      "id": "m3_unsigned",
+      "note": "Mission 3 non signée / non rouverte. Aucun commit. Aucun nouveau producteur."
+    }
+  ]
+}

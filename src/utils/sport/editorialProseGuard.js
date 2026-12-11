@@ -114,9 +114,27 @@ export function auditCardProse(card = {}) {
 
   OVERCLAIM_PATTERNS.forEach((row) => {
     if (row.re.test(full)) {
+      // Vague 2C — ne pas traiter une négation / abstention comme overclaim.
+      if (row.id === 'personal_threshold_overclaim') {
+        const negated =
+          /ne (?:permet|permets|démontre|établit|prouve) pas[\s\S]{0,80}seuil (?:de sommeil )?personnel|pas (?:un|de) seuil (?:de sommeil )?personnel|seuil (?:de sommeil )?personnel[\s\S]{0,80}(?:non démontré|non établi|indisponible|non fiable|abstention)|sans (?:affirmer|établir|conclure)[\s\S]{0,60}seuil (?:de sommeil )?personnel/i.test(
+            full
+          );
+        if (negated) {
+          issues.push({
+            type: 'overclaim_negated',
+            id: row.id,
+            realDefect: false,
+            note: 'Mention du seuil personnel niée ou qualifiée — pas une affirmation excessive',
+            kind: card.kind || null
+          });
+          return;
+        }
+      }
       issues.push({
         type: 'overclaim',
         id: row.id,
+        realDefect: true,
         note: row.note,
         kind: card.kind || null
       });

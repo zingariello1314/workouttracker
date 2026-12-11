@@ -258,6 +258,10 @@ const INITIAL_WORKOUT_DATA = {
   calendarMonthPlanSnapshots: {},
   /** Instantanés figés du plan d’exercices par jour (YYYY-MM-DD). */
   calendarDayPlanSnapshots: {},
+  /** P3.4 — journal des révisions de programme. */
+  programRevisionLog: null,
+  /** APE — mémoire décisions / propositions. */
+  apeDecisionMemory: null,
   // homepageImages supprimé - maintenant géré par useHomepageImages indépendant
 };
 
@@ -1654,6 +1658,33 @@ export const useWorkoutData = (options = {}) => {
     const previous = current?.sessionFeedbacks?.[date];
     const payload = feedbackData && typeof feedbackData === 'object' ? feedbackData : {};
 
+    /**
+     * persistOnly : préférences / mémoire AF3 uniquement.
+     * Ne touche pas sessionFeedbacks[date] (pas de feedback vide, pas de brouillon réponses).
+     */
+    if (payload.persistOnly === true) {
+      const nextMemory =
+        payload.sessionFeedbackMemoryDraft !== undefined
+          ? payload.sessionFeedbackMemoryDraft
+          : current?.sessionFeedbackMemory;
+      const newData = {
+        ...current,
+        ...(nextMemory !== undefined ? { sessionFeedbackMemory: nextMemory } : {})
+      };
+      dataRef.current = newData;
+      setData(newData);
+      try {
+        // Exception ciblée : guest ephemeral sinon ne jamais écrire l’IDB.
+        // Clé = storageKey courant (`anonymous` | `user-*` | `main`) — pas de cross-profil.
+        await saveToDB(newData, { forcePersist: true });
+        workoutDataLog.debug('✅ Mémoire feedback (persistOnly) sauvegardée:', date);
+      } catch (error) {
+        console.error('❌ Erreur persistOnly mémoire feedback:', error);
+        autoSave(newData);
+      }
+      return;
+    }
+
     let stored;
     const hasCatalogDraft =
       payload.catalogDraft &&
@@ -1681,6 +1712,8 @@ export const useWorkoutData = (options = {}) => {
         catalogContext: _cc,
         useCatalogCommit: _uc,
         exerciseAssessmentsDraft: _ead,
+        sessionFeedbackMemoryDraft: _md,
+        persistOnly: _po,
         ...legacyFields
       } = payload;
       stored = commitSessionFeedback(previous, { ...legacyFields, date });
@@ -1734,8 +1767,9 @@ export const useWorkoutData = (options = {}) => {
     setData(newData);
 
     try {
-      // forcePersist : même en guest/éphémère, la mémoire AF3 et les feedbacks
-      // doivent atteindre IndexedDB (sinon prefs/votes disparaissent au reload).
+      // forcePersist : exception ciblée saveSessionFeedback uniquement.
+      // Guest → clé `anonymous` ; auth → `user-{id}` ; admin → `main`.
+      // Ne désactive pas ephemeral globalement ; cloud sync reste gated !ephemeral.
       await saveToDB(newData, { forcePersist: true });
       workoutDataLog.debug('✅ Feedback de session sauvegardé immédiatement:', date);
     } catch (error) {

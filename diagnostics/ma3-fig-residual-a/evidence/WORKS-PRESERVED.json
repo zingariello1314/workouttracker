@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "events": [
+    {
+      "step": "unlock_pre",
+      "status": 200
+    },
+    {
+      "step": "challenge1",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "step": "redeem1",
+      "status": 200,
+      "hasToken": true
+    },
+    {
+      "step": "create_conversation",
+      "status": 201,
+      "id": "9c6b9e674428422785c0aefcf20ea484"
+    },
+    {
+      "step": "works_before",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "step": "lock",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "step": "challenge_locked",
+      "status": 403,
+      "err": "owner_locked"
+    },
+    {
+      "step": "unlock",
+      "status": 200
+    },
+    {
+      "step": "challenge2",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "step": "redeem2",
+      "status": 200,
+      "hasToken": true
+    },
+    {
+      "step": "works_after",
+      "status": 200
+    }
+  ],
+  "ms": null
+}

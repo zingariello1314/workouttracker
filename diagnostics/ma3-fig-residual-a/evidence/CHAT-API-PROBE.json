@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "marker": "P47741",
+  "events": [
+    {
+      "challenge": 200,
+      "code": true
+    },
+    {
+      "redeem": 200,
+      "sess": true
+    },
+    {
+      "provider": 200,
+      "body": {
+        "protocol": "momentum.assistant.v1",
+        "protocolVersion": 1,
+        "compatible": [
+          1
+        ],
+        "requestId": "e812edd9eba749959f7fc3598689c9b0",
+        "sessionId": null,
+        "conversationId": null,
+        "type": "provider.status",
+        "timestamp": "2026-12-11T00:09:01.059919+00:00",
+        "ok": true,
+        "result": {
+          "provider": "ollama",
+          "available": true,
+          "modelConfigured": "qwen3.5:4b",
+          "localOnly": true,
+          "momentumDataAccess": false,
+          "capabilities": {
+            "streaming": true,
+            "tools": true,
+            "localOnly": true,
+            "models": [
+              "qwen3.5:4b"
+            ],
+            "details": {
+              "baseUrl": "http://127.0.0.1:11434",
+              "localOnly": true,
+              "modelCount": 1
+            }
+          },
+          "error": null,
+          "activeGeneration": false,
+          "metrics": {
+            "generations": 6,
+            "cancellations": 0,
+            "errors": 0,
+            "lastGeneration": {
+              "requestId": "a972b970612340c3b201e7c7073df06c",
+              "conversationId": "ef286e8dce5449f39d2c8417cb5fb38d",
+              "elapsedMs": 339,
+              "cancelled": false,
+              "error": false,
+              "chars": 10
+            }
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "conv": 201,
+      "cid": "6bbf3b5ab8da4655a906f530f9daff0b"
+    },
+    {
+      "stream_ms": 348,
+      "stream_len": 20,
+      "preview": "ACK_P47741ACK_P47741"
+    },
+    {
+      "list_status": 404,
+      "n": 0,
+      "last": null
+    }
+  ]
+}

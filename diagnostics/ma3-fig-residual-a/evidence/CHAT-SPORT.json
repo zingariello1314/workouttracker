@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "chat": {
+    "ok": true,
+    "preview": "ACK_Ri8gi9e",
+    "via": "api_sse",
+    "cid": "f3ada4931ec14bdc90865b8cf3f896fc",
+    "needle": "ACK_Ri8gi9e"
+  },
+  "sport": {
+    "baseline": [
+      {
+        "label": "baseline_0",
+        "navMs": 696,
+        "interactMs": 312,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "baseline_1",
+        "navMs": 594,
+        "interactMs": 311,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "baseline_2",
+        "navMs": 579,
+        "interactMs": 311,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "baseline_3",
+        "navMs": 595,
+        "interactMs": 324,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "baseline_4",
+        "navMs": 592,
+        "interactMs": 309,
+        "interacted": true,
+        "hasExercises": true
+      }
+    ],
+    "during": [
+      {
+        "label": "during_0",
+        "navMs": 572,
+        "interactMs": 312,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "during_1",
+        "navMs": 546,
+        "interactMs": 309,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "during_2",
+        "navMs": 531,
+        "interactMs": 320,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "during_3",
+        "navMs": 532,
+        "interactMs": 309,
+        "interacted": true,
+        "hasExercises": true
+      },
+      {
+        "label": "during_4",
+        "navMs": 540,
+        "interactMs": 313,
+        "interacted": true,
+        "hasExercises": true
+      }
+    ]
+  },
+  "ms": 25002,
+  "events": [
+    {
+      "t": "2026-12-11T00:13:44.907Z",
+      "step": "login_ok"
+    },
+    {
+      "t": "2026-12-11T00:13:45.457Z",
+      "step": "pair",
+      "ok": true,
+      "red": {
+        "status": 200,
+        "hasToken": true
+      },
+      "challengeStatus": 200
+    },
+    {
+      "t": "2026-12-11T00:13:47.770Z",
+      "step": "chat_ack",
+      "ok": true,
+      "preview": "ACK_Ri8gi9e",
+      "via": "api_sse",
+      "cid": "f3ada4931ec14bdc90865b8cf3f896fc",
+      "needle": "ACK_Ri8gi9e"
+    },
+    {
+      "t": "2026-12-11T00:13:57.093Z",
+      "step": "sport_baseline",
+      "n": 5,
+      "avgNav": 611.2
+    },
+    {
+      "t": "2026-12-11T00:13:58.088Z",
+      "step": "gen_started"
+    },
+    {
+      "t": "2026-12-11T00:14:02.373Z",
+      "step": "sport_during",
+      "n": 5,
+      "avgNav": 544.2
+    }
+  ]
+}

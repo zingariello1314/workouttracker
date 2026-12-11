@@ -1,0 +1,43 @@
+{
+  "schema": "momentum.vagueQ02.counterContracts.v1",
+  "fingerprint": "a58e35de",
+  "totals": {
+    "candidatesSum": 774,
+    "publishedPriorityPlusReserve": 805,
+    "deltaPublishedMinusCandidates": 31
+  },
+  "contracts": {
+    "candidates": {
+      "source": "vague-2c replay periodSummaries.candidates = (bundle.all || []).length",
+      "equals": "registry.raw length in eight-period dossier",
+      "meaning": "Catalogue de découvertes avant composition parallèle / revue P6 finale accessible"
+    },
+    "published": {
+      "source": "userAccessible.priority.length + userAccessible.reserve.length",
+      "equals": "insights short/medium/long + accessibleReserve après insightsFromP6",
+      "meaning": "Cartes réellement accessibles (priorité + réserve) post-composition et réconciliation"
+    },
+    "produced": {
+      "source": "registry.counters.produced",
+      "note": "Inclut les parents composedParallel ajoutés au pipeline"
+    },
+    "composedParallel": {
+      "source": "registry.counters.composedParallel",
+      "sumAcrossHorizons": 52,
+      "note": "1+5+10+12+8+8+8 = 52 = nombre de cartes parallèles du recensement 2C"
+    }
+  },
+  "perHorizon": [
+    { "period": "today", "candidates": 13, "raw": 13, "produced": 13, "composedParallel": 0, "published": 13, "deltaPubCand": 0, "countGap": 0, "reconciledStrict": true },
+    { "period": "7d", "candidates": 64, "raw": 64, "produced": 65, "composedParallel": 1, "published": 64, "deltaPubCand": 0, "countGap": 0, "reconciledStrict": true },
+    { "period": "30d", "candidates": 108, "raw": 108, "produced": 113, "composedParallel": 5, "published": 109, "deltaPubCand": 1, "countGap": 0, "reconciledStrict": true },
+    { "period": "3m", "candidates": 114, "raw": 114, "produced": 124, "composedParallel": 10, "published": 120, "deltaPubCand": 6, "countGap": 0, "reconciledStrict": true },
+    { "period": "6m", "candidates": 119, "raw": 119, "produced": 131, "composedParallel": 12, "published": 127, "deltaPubCand": 8, "countGap": 0, "reconciledStrict": true },
+    { "period": "1y", "candidates": 122, "raw": 122, "produced": 130, "composedParallel": 8, "published": 126, "deltaPubCand": 4, "countGap": 0, "reconciledStrict": true },
+    { "period": "2y", "candidates": 116, "raw": 116, "produced": 124, "composedParallel": 8, "published": 122, "deltaPubCand": 6, "countGap": 0, "reconciledStrict": true },
+    { "period": "all", "candidates": 118, "raw": 118, "produced": 126, "composedParallel": 8, "published": 124, "deltaPubCand": 6, "countGap": 0, "reconciledStrict": true }
+  ],
+  "explanation": "L’écart +31 n’est pas une anomalie d’intégrité. candidates/raw comptent le catalogue pré-composition ; published compte le catalogue accessible post-composition. Les parents disc_composed_parallel_trajectories entrent dans produced (+52 sur l’ensemble des horizons) tandis que des membres quittent l’accessible (fused/source_retained). Effet net agrégé published−candidates = +31. Chaque horizon a countGap=0 et reconciledStrict=true.",
+  "anomaly": false,
+  "verdict": "EXPLAINED_NOT_ANOMALY"
+}

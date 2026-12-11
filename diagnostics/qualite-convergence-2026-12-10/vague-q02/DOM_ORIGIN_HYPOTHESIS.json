@@ -1,0 +1,54 @@
+{
+  "schema": "momentum.vagueQ02.domOriginHypothesis.v1",
+  "verifiedAt": "2026-12-11T02:18:00+01:00",
+  "hypothesis": "L’échec DOM Q02 venait de l’ouverture de http://127.0.0.1:3001 (origine distincte) au lieu de http://localhost:3001.",
+  "verdict": "CONFIRMED",
+  "comparison": {
+    "localhost": {
+      "origin": "http://localhost:3001",
+      "urlOpened": "http://localhost:3001/",
+      "user": "zingariello1314",
+      "session": "SE DÉCONNECTER visible",
+      "navigation": "Sport → Recap → Analysis (activeView=analyse)",
+      "indexedDB": {
+        "dbCountObserved": 23,
+        "includesWorkoutTrackerDB": true,
+        "includesMomentumRecap": true
+      },
+      "analysesVisible": true,
+      "evidence": [
+        "evidence/USER_LOCALHOST_SPORT_TODAY.png",
+        "evidence/USER_LOCALHOST_RECAP_ANALYSIS_7D.png",
+        "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_7D.png",
+        "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_3M.png",
+        "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_6M.png"
+      ]
+    },
+    "loopbackIp": {
+      "origin": "http://127.0.0.1:3001",
+      "urlOpened": "http://127.0.0.1:3001/",
+      "user": null,
+      "session": "SE CONNECTER / Unlock the app (pas le profil connecté localhost)",
+      "analysesVisible": false,
+      "indexedDB": {
+        "dbCountObserved": 18,
+        "note": "Stockage d’origine distinct ; pas le même catalogue que localhost"
+      },
+      "evidence": [
+        "evidence/DOM_BROWSER_GUEST_DASHBOARD.png",
+        "evidence/AGENT_127_0_0_1_UNLOCK_GATE.png"
+      ]
+    }
+  },
+  "browserProfile": {
+    "agentUserAgent": "Cursor/3.30.14 Chrome/150… Electron webview",
+    "note": "L’onglet automatisation Cursor partage l’origine localhost avec la session épinglée une fois sur localhost:3001. 127.0.0.1 reste une origine séparée (cookies/IndexedDB/localStorage disjoints).",
+    "safeVerification": "Toujours cibler http://localhost:3001 sans #intelligence. Ne pas migrer ni copier IndexedDB entre origines. Ne pas réinitialiser les données personnelles."
+  },
+  "routeReached": {
+    "spaPath": "/",
+    "hash": "",
+    "uiState": "Sport selected + Recap selected + SNAPSHOT/ANALYSIS sidebar = analyse",
+    "localStorageActiveView": "analyse"
+  }
+}

@@ -1,0 +1,902 @@
+{
+  "generatedAt": "2026-12-10T21:23:50.672Z",
+  "revision": "AF3.1-post-forcePersist-persistOnly",
+  "base": "http://127.0.0.1:3001/index.html",
+  "isolation": "playwright_fresh_context_no_wipe_synth_seed",
+  "steps": [
+    {
+      "at": "2026-12-10T21:23:54.891Z",
+      "step": "idb_dump",
+      "label": "00-before-auth",
+      "rowIds": [
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:23:55.300Z",
+      "step": "seed_synth_auth",
+      "stores": [
+        "authState",
+        "userAvatars",
+        "users"
+      ],
+      "userId": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "at": "2026-12-10T21:24:54.393Z",
+      "step": "unlock_clicked",
+      "i": 31
+    },
+    {
+      "at": "2026-12-10T21:24:56.695Z",
+      "step": "reauth_who",
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "access": true,
+      "bodyHasUser": false
+    },
+    {
+      "at": "2026-12-10T21:25:04.739Z",
+      "step": "nav_today",
+      "url": "http://127.0.0.1:3001/index.html",
+      "feedbackVisible": true,
+      "tabs": [
+        "🏠Accueil",
+        "📊Tableau de bord",
+        "🏋️Sport",
+        "⚡Quêtes",
+        "📖Apprentissage",
+        "🧊Rubik's cube",
+        "📚Livres",
+        "🧠TikTop",
+        "💻Code",
+        "💰Finance",
+        "◈Momentum Intelligence",
+        "⚙️Paramètres",
+        "🫀Anatomie",
+        "🧠Récap",
+        "📅Aujourd'hui",
+        "✏️Saisie",
+        "🎯Programme",
+        "🚭Arrêt addiction",
+        "🥗Nutrition",
+        "💪Banque",
+        "📸Suivi Corporel",
+        "🏃Défis",
+        "🗓️Calendrier",
+        "📊Graphiques",
+        "🏆Performances"
+      ]
+    },
+    {
+      "at": "2026-12-10T21:25:04.743Z",
+      "step": "idb_dump",
+      "label": "01-after-auth",
+      "rowIds": [
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:25:09.872Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:25:10.902Z",
+      "step": "effort_9",
+      "nines": 5
+    },
+    {
+      "at": "2026-12-10T21:25:13.800Z",
+      "step": "vote_cycle"
+    },
+    {
+      "at": "2026-12-10T21:25:13.804Z",
+      "step": "idb_dump",
+      "label": "03-s1-before-save",
+      "rowIds": [
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:25:16.191Z",
+      "step": "saved"
+    },
+    {
+      "at": "2026-12-10T21:25:16.198Z",
+      "step": "idb_dump",
+      "label": "04-s1-after-save",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:25:24.586Z",
+      "step": "seed_synth_auth",
+      "stores": [
+        "authState",
+        "userAvatars",
+        "users"
+      ],
+      "userId": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "at": "2026-12-10T21:26:16.465Z",
+      "step": "unlock_clicked",
+      "i": 30
+    },
+    {
+      "at": "2026-12-10T21:26:19.015Z",
+      "step": "reauth_who",
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "access": true,
+      "bodyHasUser": false
+    },
+    {
+      "at": "2026-12-10T21:26:26.340Z",
+      "step": "nav_today",
+      "url": "http://127.0.0.1:3001/index.html",
+      "feedbackVisible": true,
+      "tabs": [
+        "🏠Accueil",
+        "📊Tableau de bord",
+        "🏋️Sport",
+        "⚡Quêtes",
+        "📖Apprentissage",
+        "🧊Rubik's cube",
+        "📚Livres",
+        "🧠TikTop",
+        "💻Code",
+        "💰Finance",
+        "◈Momentum Intelligence",
+        "⚙️Paramètres",
+        "🫀Anatomie",
+        "🧠Récap",
+        "📅Aujourd'hui",
+        "✏️Saisie",
+        "🎯Programme",
+        "🚭Arrêt addiction",
+        "🥗Nutrition",
+        "💪Banque",
+        "📸Suivi Corporel",
+        "🏃Défis",
+        "🗓️Calendrier",
+        "📊Graphiques",
+        "🏆Performances"
+      ]
+    },
+    {
+      "at": "2026-12-10T21:26:26.346Z",
+      "step": "idb_dump",
+      "label": "05-s1-after-reload",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:26:27.613Z",
+      "step": "previous_day"
+    },
+    {
+      "at": "2026-12-10T21:26:32.437Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:26:33.498Z",
+      "step": "effort_9",
+      "nines": 5
+    },
+    {
+      "at": "2026-12-10T21:26:35.515Z",
+      "step": "vote_useless"
+    },
+    {
+      "at": "2026-12-10T21:26:37.918Z",
+      "step": "saved"
+    },
+    {
+      "at": "2026-12-10T21:26:37.924Z",
+      "step": "idb_dump",
+      "label": "06-s2-after-save",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:26:46.233Z",
+      "step": "seed_synth_auth",
+      "stores": [
+        "authState",
+        "userAvatars",
+        "users"
+      ],
+      "userId": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "at": "2026-12-10T21:27:37.116Z",
+      "step": "unlock_clicked",
+      "i": 29
+    },
+    {
+      "at": "2026-12-10T21:27:39.482Z",
+      "step": "reauth_who",
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "access": true,
+      "bodyHasUser": false
+    },
+    {
+      "at": "2026-12-10T21:27:47.680Z",
+      "step": "nav_today",
+      "url": "http://127.0.0.1:3001/index.html",
+      "feedbackVisible": true,
+      "tabs": [
+        "🏠Accueil",
+        "📊Tableau de bord",
+        "🏋️Sport",
+        "⚡Quêtes",
+        "📖Apprentissage",
+        "🧊Rubik's cube",
+        "📚Livres",
+        "🧠TikTop",
+        "💻Code",
+        "💰Finance",
+        "◈Momentum Intelligence",
+        "⚙️Paramètres",
+        "🫀Anatomie",
+        "🧠Récap",
+        "📅Aujourd'hui",
+        "✏️Saisie",
+        "🎯Programme",
+        "🚭Arrêt addiction",
+        "🥗Nutrition",
+        "💪Banque",
+        "📸Suivi Corporel",
+        "🏃Défis",
+        "🗓️Calendrier",
+        "📊Graphiques",
+        "🏆Performances"
+      ]
+    },
+    {
+      "at": "2026-12-10T21:27:52.615Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:27:53.699Z",
+      "step": "effort_9",
+      "nines": 5
+    },
+    {
+      "at": "2026-12-10T21:27:55.310Z",
+      "step": "idb_dump",
+      "label": "07-s3",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:27:56.191Z",
+      "step": "closed_no_save"
+    },
+    {
+      "at": "2026-12-10T21:28:01.238Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:28:02.347Z",
+      "step": "effort_9",
+      "nines": 5
+    },
+    {
+      "at": "2026-12-10T21:28:02.906Z",
+      "step": "idb_dump",
+      "label": "08-s4",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:28:03.812Z",
+      "step": "closed_no_save"
+    },
+    {
+      "at": "2026-12-10T21:28:08.540Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:28:09.435Z",
+      "step": "closed_no_save"
+    },
+    {
+      "at": "2026-12-10T21:28:14.924Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:28:15.994Z",
+      "step": "effort_9",
+      "nines": 5
+    },
+    {
+      "at": "2026-12-10T21:28:19.445Z",
+      "step": "persistOnly_pref_disabled"
+    },
+    {
+      "at": "2026-12-10T21:28:20.879Z",
+      "step": "closed_no_save"
+    },
+    {
+      "at": "2026-12-10T21:28:20.884Z",
+      "step": "idb_dump",
+      "label": "02-after-persistOnly-close",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    },
+    {
+      "at": "2026-12-10T21:28:27.130Z",
+      "step": "feedback_open"
+    },
+    {
+      "at": "2026-12-10T21:28:28.042Z",
+      "step": "closed_no_save"
+    },
+    {
+      "at": "2026-12-10T21:28:28.047Z",
+      "step": "idb_dump",
+      "label": "02b-after-pref-reactivate",
+      "rowIds": [
+        "anonymous",
+        "user-0e7a14c7441c59128dde30b514f8b364"
+      ],
+      "err": null
+    }
+  ],
+  "idb": {
+    "00-before-auth": {
+      "rows": [
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "01-after-auth": {
+      "rows": [
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "03-s1-before-save": {
+      "rows": [
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "04-s1-after-save": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [
+            "2026-12-10"
+          ],
+          "feedbackCompletions": {
+            "2026-12-10": {
+              "completionState": "recorded",
+              "effort": 9,
+              "experience": null,
+              "answeredKeys": [
+                "difficulte",
+                "effort"
+              ]
+            }
+          },
+          "memory": {
+            "preferenceKeys": [],
+            "preferences": {},
+            "eventCount": 6,
+            "events": [
+              {
+                "type": "exposed",
+                "q": "effort_demand_reason",
+                "logicalKey": "2026-12-10:effort_demand_reason:exposed",
+                "proof": "direct_interaction",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:12.580Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-10",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:12.578Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useful",
+                "logicalKey": "utility:effort_demand_reason:2026-12-10",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:13.028Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-10",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:13.491Z"
+              }
+            ],
+            "effort": {
+              "exposures": 1,
+              "votesUseless": 1,
+              "votesUseful": 0,
+              "adaptiveState": "active",
+              "adaptiveStateByContext": {
+                "effort_need": "active"
+              },
+              "contextStats": {
+                "effort_need": {
+                  "informative": 0,
+                  "lowValue": 0,
+                  "votesUseful": 0,
+                  "votesUseless": 1,
+                  "votesRepetitive": 0
+                }
+              },
+              "lastUtilityVote": "useless_in_context"
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "05-s1-after-reload": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [
+            "2026-12-10"
+          ],
+          "feedbackCompletions": {
+            "2026-12-10": {
+              "completionState": "recorded",
+              "effort": 9,
+              "experience": null,
+              "answeredKeys": [
+                "difficulte",
+                "effort"
+              ]
+            }
+          },
+          "memory": {
+            "preferenceKeys": [],
+            "preferences": {},
+            "eventCount": 6,
+            "events": [
+              {
+                "type": "exposed",
+                "q": "effort_demand_reason",
+                "logicalKey": "2026-12-10:effort_demand_reason:exposed",
+                "proof": "direct_interaction",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:12.580Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-10",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:12.578Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useful",
+                "logicalKey": "utility:effort_demand_reason:2026-12-10",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:13.028Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-10",
+                "sessionDate": "2026-12-10",
+                "at": "2026-12-10T21:25:13.491Z"
+              }
+            ],
+            "effort": {
+              "exposures": 1,
+              "votesUseless": 1,
+              "votesUseful": 0,
+              "adaptiveState": "active",
+              "adaptiveStateByContext": {
+                "effort_need": "active"
+              },
+              "contextStats": {
+                "effort_need": {
+                  "informative": 0,
+                  "lowValue": 0,
+                  "votesUseful": 0,
+                  "votesUseless": 1,
+                  "votesRepetitive": 0
+                }
+              },
+              "lastUtilityVote": "useless_in_context"
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "06-s2-after-save": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [
+            "2026-12-09"
+          ],
+          "feedbackCompletions": {
+            "2026-12-09": {
+              "completionState": "recorded",
+              "effort": 9,
+              "experience": null,
+              "answeredKeys": [
+                "difficulte",
+                "effort"
+              ]
+            }
+          },
+          "memory": {
+            "preferenceKeys": [],
+            "preferences": {},
+            "eventCount": 4,
+            "events": [
+              {
+                "type": "exposed",
+                "q": "effort_demand_reason",
+                "logicalKey": "2026-12-09:effort_demand_reason:exposed",
+                "proof": "direct_interaction",
+                "sessionDate": "2026-12-09",
+                "at": "2026-12-10T21:26:35.143Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-09",
+                "sessionDate": "2026-12-09",
+                "at": "2026-12-10T21:26:35.142Z"
+              }
+            ],
+            "effort": {
+              "exposures": 1,
+              "votesUseless": 1,
+              "votesUseful": 0,
+              "adaptiveState": "active",
+              "adaptiveStateByContext": {
+                "effort_need": "active"
+              },
+              "contextStats": {
+                "effort_need": {
+                  "informative": 0,
+                  "lowValue": 0,
+                  "votesUseful": 0,
+                  "votesUseless": 1,
+                  "votesRepetitive": 0
+                }
+              },
+              "lastUtilityVote": "useless_in_context"
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "07-s3": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [
+            "2026-12-09"
+          ],
+          "feedbackCompletions": {
+            "2026-12-09": {
+              "completionState": "recorded",
+              "effort": 9,
+              "experience": null,
+              "answeredKeys": [
+                "difficulte",
+                "effort"
+              ]
+            }
+          },
+          "memory": {
+            "preferenceKeys": [],
+            "preferences": {},
+            "eventCount": 4,
+            "events": [
+              {
+                "type": "exposed",
+                "q": "effort_demand_reason",
+                "logicalKey": "2026-12-09:effort_demand_reason:exposed",
+                "proof": "direct_interaction",
+                "sessionDate": "2026-12-09",
+                "at": "2026-12-10T21:26:35.143Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-09",
+                "sessionDate": "2026-12-09",
+                "at": "2026-12-10T21:26:35.142Z"
+              }
+            ],
+            "effort": {
+              "exposures": 1,
+              "votesUseless": 1,
+              "votesUseful": 0,
+              "adaptiveState": "active",
+              "adaptiveStateByContext": {
+                "effort_need": "active"
+              },
+              "contextStats": {
+                "effort_need": {
+                  "informative": 0,
+                  "lowValue": 0,
+                  "votesUseful": 0,
+                  "votesUseless": 1,
+                  "votesRepetitive": 0
+                }
+              },
+              "lastUtilityVote": "useless_in_context"
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "08-s4": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [
+            "2026-12-09"
+          ],
+          "feedbackCompletions": {
+            "2026-12-09": {
+              "completionState": "recorded",
+              "effort": 9,
+              "experience": null,
+              "answeredKeys": [
+                "difficulte",
+                "effort"
+              ]
+            }
+          },
+          "memory": {
+            "preferenceKeys": [],
+            "preferences": {},
+            "eventCount": 4,
+            "events": [
+              {
+                "type": "exposed",
+                "q": "effort_demand_reason",
+                "logicalKey": "2026-12-09:effort_demand_reason:exposed",
+                "proof": "direct_interaction",
+                "sessionDate": "2026-12-09",
+                "at": "2026-12-10T21:26:35.143Z"
+              },
+              {
+                "type": "utility_vote",
+                "q": "effort_demand_reason",
+                "vote": "useless_in_context",
+                "logicalKey": "utility:effort_demand_reason:2026-12-09",
+                "sessionDate": "2026-12-09",
+                "at": "2026-12-10T21:26:35.142Z"
+              }
+            ],
+            "effort": {
+              "exposures": 1,
+              "votesUseless": 1,
+              "votesUseful": 0,
+              "adaptiveState": "active",
+              "adaptiveStateByContext": {
+                "effort_need": "active"
+              },
+              "contextStats": {
+                "effort_need": {
+                  "informative": 0,
+                  "lowValue": 0,
+                  "votesUseful": 0,
+                  "votesUseless": 1,
+                  "votesRepetitive": 0
+                }
+              },
+              "lastUtilityVote": "useless_in_context"
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "02-after-persistOnly-close": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": {
+            "preferenceKeys": [
+              "effort_demand_reason"
+            ],
+            "preferences": {
+              "effort_demand_reason": {
+                "questionId": "effort_demand_reason",
+                "kind": "auto_disable",
+                "enabled": true,
+                "at": "2026-12-10T21:28:17.593Z",
+                "reason": "user_explicit",
+                "scope": "global"
+              }
+            },
+            "eventCount": 1,
+            "events": [
+              {
+                "type": "preference",
+                "q": "effort_demand_reason",
+                "kind": "auto_disable",
+                "logicalKey": null,
+                "sessionDate": null,
+                "at": "2026-12-10T21:28:17.593Z"
+              }
+            ],
+            "effort": {
+              "exposures": 0,
+              "votesUseless": 0,
+              "votesUseful": 0,
+              "adaptiveState": "new",
+              "adaptiveStateByContext": {},
+              "contextStats": {},
+              "lastUtilityVote": null
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    },
+    "02b-after-pref-reactivate": {
+      "rows": [
+        {
+          "id": "anonymous",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": {
+            "preferenceKeys": [
+              "effort_demand_reason"
+            ],
+            "preferences": {
+              "effort_demand_reason": {
+                "questionId": "effort_demand_reason",
+                "kind": "auto_disable",
+                "enabled": true,
+                "at": "2026-12-10T21:28:17.593Z",
+                "reason": "user_explicit",
+                "scope": "global"
+              }
+            },
+            "eventCount": 1,
+            "events": [
+              {
+                "type": "preference",
+                "q": "effort_demand_reason",
+                "kind": "auto_disable",
+                "logicalKey": null,
+                "sessionDate": null,
+                "at": "2026-12-10T21:28:17.593Z"
+              }
+            ],
+            "effort": {
+              "exposures": 0,
+              "votesUseless": 0,
+              "votesUseful": 0,
+              "adaptiveState": "new",
+              "adaptiveStateByContext": {},
+              "contextStats": {},
+              "lastUtilityVote": null
+            }
+          }
+        },
+        {
+          "id": "user-0e7a14c7441c59128dde30b514f8b364",
+          "feedbackDates": [],
+          "feedbackCompletions": {},
+          "memory": null
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "synthUser": "figv_16440",
+    "synthUserId": "0e7a14c7441c59128dde30b514f8b364",
+    "authUiVisible": false,
+    "s1_contextual": true,
+    "s2_dayNav": true,
+    "s2_contextual": true,
+    "s3_contextualPresent": true,
+    "s3_snippet": "Feedback de séance\n\nRapide · 1/6 rapides\n\nCONTEXTE\n\nSéance du 10 décembre\n\nVolume enregistré non résolu\n\nMomentum n’a pas pu rattacher le volume à cette ouverture — les questions restent disponibles.\n\nAucune préférence explicite enregistrée pour le feedback.\n\nFEEDBACK RAPIDE\n\nComment as-tu vécu cette séance dans son ensemble ?\n\nNon renseigné\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\nComment juges-tu la qualité d’exécution de tes mouvements pendant cette séance ?\n\nPense notamment à ton amplitude, ton contrôle, ta p",
+    "s4_hasEquipmentUi": false,
+    "s4_contextualPresent": true,
+    "persistOnly_hadContextual": true,
+    "storageRowId": "user-0e7a14c7441c59128dde30b514f8b364",
+    "s1_votesUseless": null,
+    "s1_adaptive": null,
+    "s1_singleLogical": false,
+    "s2_votesUseless": null,
+    "s2_adaptive": null,
+    "s3_adaptive": null,
+    "persistOnly": {
+      "preferenceKeys": [],
+      "emptyFeedbackDates": [],
+      "draftExperienceSaved": false
+    },
+    "goAf3": false
+  }
+}

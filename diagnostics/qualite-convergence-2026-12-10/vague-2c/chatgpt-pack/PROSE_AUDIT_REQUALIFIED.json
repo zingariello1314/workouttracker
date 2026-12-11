@@ -1,0 +1,139 @@
+{
+  "schema": "momentum.vague2c.proseAuditRequalified.v1",
+  "summary": {
+    "findings": 13,
+    "realDefects": 1,
+    "requalifiedFalsePositives": 12
+  },
+  "findings": [
+    {
+      "period": "7d",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|3|aspect:default",
+      "title": "3 jours de renforcement consécutifs",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "7d",
+      "type": "overclaim_negated",
+      "id": "personal_threshold_overclaim",
+      "realDefect": false,
+      "note": "Mention du seuil personnel niée ou qualifiée — pas une affirmation excessive",
+      "kind": "disc_sleep_volume_abstain",
+      "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+      "requalification": "negation_or_abstention"
+    },
+    {
+      "period": "30d",
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|30d|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "30d",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "3m",
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|3m|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "3m",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": null,
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|6m|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "6m",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": null,
+      "type": "technical_leak",
+      "match": "pushPull",
+      "kind": "disc_th_pushPull_journey",
+      "id": "disc_th_pushPull_journey|period:activity|fact:pushPull|1y|push|aspect:default",
+      "title": "Le haut du corps travaille surtout en poussée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "1y",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "2y",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "all",
+      "type": "technical_leak",
+      "match": "streak",
+      "kind": "disc_rhythm_streak",
+      "id": "disc_rhythm_streak|period:global|fact:rhythm|streak|6|aspect:default",
+      "title": "Une série de 6 jours de renforcement d’affilée",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family"
+    },
+    {
+      "period": "7d",
+      "id": "disc_sleep_volume_abstain|period:global|ep:na|aspect:default|t:sommeil et volume : données historiques insuffis|e:nHigh=10 · nLow=4 · sample=recen",
+      "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+      "bodyExcerpt": "L’association ≥ 7 h 30 repose sur un échantillon historique apparié (10 vs 4 séances), distinct de la fenêtre 7 jours affichée. Un bras trop mince ou asymétrique n’établit ni relation spécifique à cette semaine, ni seuil personnel fiable. Abstention jusqu’à des populations mieux ",
+      "pattern": "personal_threshold_overclaim",
+      "realDefect": true,
+      "requalification": null
+    }
+  ]
+}

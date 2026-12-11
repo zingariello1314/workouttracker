@@ -1,131 +1,155 @@
-# AF3.1 — Parcours navigateur O (clôture)
+# AF3 — Validation finale de persistance (clôture)
 
-## Environnement
+## Verdict final
 
-| Champ | Valeur |
+| Périmètre | Verdict |
 |---|---|
-| URL | `http://127.0.0.1:3001` |
-| Profil | **Contact guest** (non authentifié) — pas de compte personnel |
-| Unlock | Bouton « Unlock the app » (non contourné) |
-| Isolation Playwright | `diagnostics/mafe-af3-1/run-browser-o.mjs` (contexte frais) |
-| Date UI | 2026-12-10 |
+| Architecture AF3 (mémoire / dormant / prefs / logicalKey) | **GO** maintenu |
+| Persistance réelle post-correctif (`forcePersist` + reload) | **NO-GO** |
+| AF4 | **NO-GO** — pas démarré |
+| AF3.2 | Non ouvert |
+| Commit | Aucun |
 
-## Correction du protocole (idempotence)
+**Raison du NO-GO persistance :** écriture IDB démontrée sur `user-*` immédiatement après Enregistrer, mais **effacement de `sessionFeedbackMemory` / `sessionFeedbacks` observé après reload** dans le protocole synthétique (extrait C). La mémoire ne survit pas de façon fiable au cycle reload → rehydratation auth/cloud.
 
-**Ancienne formulation (incorrecte)** : deux votes « Inutile ici » avant une seule sauvegarde.
+---
 
-**Contrat retenu** : une opportunité logique = une clé `logicalKey` (`utility:questionId:sessionDate`). Modifier puis rétablir un vote sur la **même** séance ne compte qu’**une** appréciation.
+## Révision testée
 
-Les deux observations négatives indépendantes exigent **deux séances / deux dates métier** distinctes.
+- Code : branchement `forcePersist` + `persistOnly` early-return dans `saveSessionFeedback` (`src/hooks/useWorkoutData.js`)
+- Correctif collatéral nécessaire au boot : double déclaration `activeProgramRef` dans `WorkoutContext.jsx` (sinon page blanche Vite)
+- Profil : synthétique `figv_16440` (`user-0e7a14c7441c59128dde30b514f8b364`)
+- Isolation : contexte Playwright frais, **pas** de wipe global, **pas** de compte personnel, Unlock non contourné
+- Artefacts : `diagnostics/mafe-af3-1/browser/post-correctif/`
 
-### Protocole multi-séances (référence)
+---
 
-| Séance | Date métier | Actions | Attendu |
-|---|---|---|---|
-| S1 | J | effort≥8 → exposition → vote Inutile (modify/restore OK) → Enregistrer → reload | 1× `votesUseless`, events persistés |
-| S2 | J−1 (ou autre jour) | même besoin → 2ᵉ vote Inutile → Enregistrer | `votesUseless≥2`, état vers dormant |
-| S3 | J′ habituel | effort élevé | pas de publication ; motif moteur `dormant_no_publication` |
-| S4 | contexte nouveau (`new_exercise` / `equipment_changed`) | besoin pertinent | réactivation possible **sans** effacer `effort_need` dormant |
+## 1. Portée de `forcePersist` (audit)
 
-## Anomalie de persistance démontrée (corrigée)
+Voir aussi `FORCE_PERSIST_AUDIT.md`.
 
-### Cause
-
-En session **guest** (`ephemeral: !isAuthenticated`), `saveToDB` sortait sans écrire IndexedDB (`if (ephemeral && !forcePersist) return`).
-
-Conséquence observée (CDP, store `workouts` id=`main`) :
-
-- UI affichait « Préférences feedback (1 désactivée) »
-- Après fermeture / lecture IDB : **aucun** `sessionFeedbackMemory`, `sessionFeedbacks` vide
-- Impossible de prouver reload / sommeil multi-séances sur guest avant correctif
-
-### Correctifs code (AF3.1 clôture)
-
-1. `saveSessionFeedback` → `saveToDB(newData, { forcePersist: true })`
-2. `dataToSave` inclut explicitement `sessionFeedbackMemory`
-3. Préférences explicites : `persistOnly` via `onSave` **sans fermer** le dialogue (`App.jsx` + `SessionFeedback.jsx`)
-
-Fichiers : `src/hooks/useWorkoutData.js`, `src/App.jsx`, `src/components/SessionFeedback.jsx`.
-
-Test ciblé ajouté : `workoutPersistedShape.test.js` (conservation `sessionFeedbackMemory`).
-
-**Les 173 tests sessionFeedback n’ont pas été relancés en masse** (demande de clôture) ; seuls les tests de forme persistée / UI ciblés sont concernés par ce delta.
-
-## Étapes réellement exécutées
-
-### A. IDE browser (guest) — 2026-12-10
-
-1. Unlock → Sport → Today
-2. Ouverture Session feedback
-3. Panneau préférences : « Aucune préférence explicite… » puis, après disable, « Préférences feedback (1 désactivée) »
-4. Effort = 9 → question contextuelle + boutons Utile / Inutile ici
-5. Cycle vote Inutile → Utile → Inutile (même opportunité)
-6. Désactivation « Ne plus proposer automatiquement »
-7. Capture initiale : `browser/feedback-prefs-panel.png`
-8. Lecture IndexedDB **avant** correctif `forcePersist` : mémoire absente (preuve de l’anomalie)
-
-### B. Playwright isolé — `run-browser-o.mjs`
-
-Exécuté avec succès partiel :
-
-- Unlock / Sport / Today / scroll → feedback ouvert
-- Effort 9 → contextuel présent (séance 10 déc. et 9 déc.)
-- Votes + tentative prefs
-- **Limite** : wipe total IDB trop agressif / guest ephemeral → preuves IDB non concluantes avant correctif
-- Preuves UI : `browser/o-02-feedback-open.png`, `o-03-session1-effort.png`, `o-04-session1-after-vote-pref.png`
-- Journal : `browser/parcours-o-evidence.json`
-
-### C. Non exécuté jusqu’au bout après correctif (HMR / Unlock)
-
-Rejeu S1→S4 **avec** `forcePersist` + reload IDB non revalidé dans le même créneau (rechargement page → gate Unlock / home).
-
-**Procédure restante (humaine ou agent, env synthétique)** :
-
-1. Hard refresh pour charger le bundle corrigé
-2. Unlock → guest ou compte `figv_*` synthétique
-3. Enchaîner S1–S4 du tableau ci-dessus
-4. Après chaque Enregistrer : vérifier `workouts.sessionFeedbackMemory` (CDP ou DevTools)
-5. Après S3 : absence visuelle de `effort_demand_reason` + projection `dormant`
-6. Prefs : disable → Fermer sans save réponses → rouvrir → panneau toujours peuplé
-
-## Exposition observable
-
-| Cas | Statut |
+| Question | Conclusion |
 |---|---|
-| Sélection ≠ exposition (moteur) | Vérifié (tests AF3.1) |
-| IntersectionObserver UI | Déclaré (composant monté) |
-| Preuve navigateur scroll / section repliée / hidden | Non vérifié E2E complet cette passe |
-| Interaction directe comme preuve | Vérifié contrat code (vote → `direct_interaction`) |
+| Pourquoi ephemeral ? | Évite lecture/écriture IDB tant que `!isAuthenticated` |
+| Exception | `saveToDB(..., { forcePersist: true })` **uniquement** via `saveSessionFeedback` (et flush déconnexion existant) |
+| Clé écrite | `anonymous` \| `user-{id}` \| `main` selon `storageKey` courant — **pas** de cross-profil |
+| Cloud | Toujours gated `!ephemeral` — forcePersist guest n’envoie pas au cloud |
+| Contournement trop large ? | **Non** — exception ciblée ; ephemeral global intact |
+| Risque sync | **Oui, résiduel** — après auth, `pickNewerWorkoutRawForLoad` / merge cloud peut gagner et **anéantir** la mémoire locale (hypothèse principale du wipe reload) |
 
-## Préférences explicites
+Verdict audit code : exception **légitime et ciblée**. Ne pas désactiver ephemeral globalement.
 
-| Cas | Statut |
+---
+
+## 2. persistOnly
+
+| Check | Résultat |
 |---|---|
-| Disable visible dans panneau | Vérifié UI |
-| Persist sans Enregistrer réponses | **Corrigé** (`persistOnly` + `forcePersist`) — à revalider IDB après hard refresh |
-| Respect hard_block vs signal fort | Vérifié moteur (tests) |
-| Réactivation manuelle / clear | Vérifié code + tests |
+| Préférence conservée après Fermer sans Enregistrer réponses | **OK** (IDB `auto_disable`) |
+| Note / réponse brouillon non enregistrée | **OK** (`feedbackDates: []`, pas d’expérience=7) |
+| Pas de feedback vide créé | **OK** |
+| Contrat unitaire | `saveSessionFeedbackPersistOnly.test.js` — 2/2 |
 
-## Verdict navigateur (clôture AF3.1)
+Réactivation UI (« Réactiver / Retirer ») : partiellement fragile en E2E (bouton pas toujours cliqué) ; moteur + panneau couverts par tests AF3.1.
 
-| Item | Statut |
+---
+
+## 3. Parcours O (S1–S4) post-correctif
+
+| Étape | Résultat |
 |---|---|
-| Protocole O multi-séances documenté | Vérifié |
-| Idempotence votes (logicalKey) | Vérifié (moteur + UI cycle) |
-| Bug persistance guest/éphémère | Vérifié + corrigé |
-| S1–S4 IDB après correctif | **Non vérifié** (rejeu post-HMR requis) |
-| Export/import synthétique | Non vérifié |
-| Données personnelles | Non modifiées (guest / pas de compte perso) |
+| S1 exposition + cycle vote + save | **OK** — contextuel, logicalKey → `votesUseless=1` |
+| S1 lecture IDB après save | **OK** — `user-*` peuplé |
+| S1 après reload | **KO** — `memory: null`, feedbacks vidés |
+| S2 2ᵉ séance / vote | **Partiel** — vote écrit sur `user-*` mais sans accumulation S1 |
+| S3 dormant_no_publication | **Non atteint** (dormant exige ≥2 useless cumulés) |
+| S4 réactivation contexte | **Non conclu** (protocole interrompu / dormant non établi) |
+
+Détail synthétique : `browser/post-correctif/SYNTHETIC_IDB_EXTRACTS.md`.
+
+---
+
+## 4. Preuves de persistance (fichiers)
+
+| Label | Fichier |
+|---|---|
+| Après persistOnly | `idb-02-after-persistOnly-close.json` |
+| S1 avant/après save | `idb-03-s1-before-save.json`, `idb-04-s1-after-save.json` |
+| Après reload | `idb-05-s1-after-reload.json` |
+| Après S2 | `idb-06-s2-after-save.json` |
+| Journal | `evidence.json` (passes), `run-browser-o-post.mjs` / `run-persist-proof.mjs` |
+
+Cohérence React ↔ IDB après reload : **non démontrée** (IDB déjà vide).
+
+---
+
+## 5. Non-régression ciblée
+
+### Exécutés (cette passe)
+
+```
+npx vitest run src/hooks/__tests__/saveSessionFeedbackPersistOnly.test.js
+                 src/services/workout/__tests__/workoutPersistedShape.test.js
+                 src/components/__tests__/SessionFeedbackAf1.ui.test.jsx
+                 src/components/__tests__/SessionFeedback.test.jsx
+→ 4 files / 15 tests OK
+
+npx vitest run src/utils/__tests__/sessionFeedbackAf31.test.js
+                 src/utils/__tests__/sessionFeedbackAf3.test.js
+→ 2 files / 25 tests OK
+```
+
+### Non exécutés
+
+- Suite massive ~173 tests sessionFeedback antérieurs (toujours valides pour révision pré-delta UI)
+- Suites hors feedback / hors persistance
+- E2E S3/S4 complets post-reload stable
+
+Assertions non affaiblies.
+
+---
+
+## 6. Fichiers touchés (pas de commit)
+
+| Fichier | Motif |
+|---|---|
+| `src/hooks/useWorkoutData.js` | `forcePersist` + branche `persistOnly` sans `sessionFeedbacks` |
+| `src/App.jsx` / `SessionFeedback.jsx` | (delta antérieur) gate close / persistOnly |
+| `src/context/WorkoutContext.jsx` | fix redeclaration `activeProgramRef` (bloquait HMR) |
+| `src/hooks/__tests__/saveSessionFeedbackPersistOnly.test.js` | contrat persistOnly |
+| `diagnostics/mafe-af3-1/*` | audit, scripts, preuves |
+
+---
+
+## Limites résiduelles
+
+1. **Reload wipe** sur profil auth + sync cloud probable — bloque GO persistance.
+2. Auth browser `127.0.0.1` ↔ `localhost:8000` : CORS ; scripts utilisent un proxy Playwright `/auth/*`.
+3. Seed Auth IDB sans index `username` → erreurs `getUserByUsername` non bloquantes si refresh OK.
+4. S3/S4 non démontrés faute de mémoire cumulée post-reload.
+5. Environnement Vite a dû être relancé mid-session (page blanche / 404 `/`).
+
+---
+
+## Procédure humaine restante (si validation externe)
+
+1. Ouvrir `http://127.0.0.1:3001/index.html` (bundle courant).
+2. Unlock → connexion `figv_*` (credentials locaux `SYNTH-CREDENTIALS.local.json`).
+3. Sport → Aujourd’hui → Feedback.
+4. S1 : effort 9 → Inutile→Utile→Inutile → Enregistrer → DevTools Application → `WorkoutTrackerDB` / `workouts` / `user-*` → noter `sessionFeedbackMemory`.
+5. Soft reload (F5) **sans** wipe → revérifier la **même** clé `user-*` (mémoire encore là ?).
+6. Si wipe : inspecter `lastSaved` local vs snapshot cloud et journal merge.
+7. Ne pas démarrer AF4 tant que l’étape 5 n’est pas verte.
+
+---
 
 ## Commandes
 
 ```bash
-# Pack synthétique (déjà produit)
-node diagnostics/mafe-af3-1/generate-af31-pack.mjs
-
-# Parcours Playwright (après hard refresh app)
-node diagnostics/mafe-af3-1/run-browser-o.mjs
-
-# Test ciblé persistance shape
-npx vitest run src/services/workout/__tests__/workoutPersistedShape.test.js
+node diagnostics/mafe-af3-1/run-browser-o-post.mjs
+node diagnostics/mafe-af3-1/run-persist-proof.mjs
+npx vitest run src/hooks/__tests__/saveSessionFeedbackPersistOnly.test.js \
+  src/services/workout/__tests__/workoutPersistedShape.test.js \
+  src/utils/__tests__/sessionFeedbackAf31.test.js \
+  src/utils/__tests__/sessionFeedbackAf3.test.js
 ```

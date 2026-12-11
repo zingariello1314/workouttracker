@@ -1,0 +1,315 @@
+{
+  "error": "Error: lock_button_missing_no_fallback_allowed\n    at main (file:///C:/Users/zinga/Desktop/momentum/scripts/ma3_fig_residual_a_chromium.mjs:762:11)",
+  "events": [
+    {
+      "t": "2026-12-10T22:01:41.017Z",
+      "step": "begin",
+      "base": "http://127.0.0.1:3001",
+      "isoHome": "assistant-home",
+      "ports": {
+        "3001": {
+          "ok": true,
+          "open": true,
+          "ms": 3
+        },
+        "8791": {
+          "ok": true,
+          "open": true,
+          "ms": 1
+        },
+        "11434": {
+          "ok": true,
+          "open": true,
+          "ms": 3
+        },
+        "api": {
+          "ok": true,
+          "open": true,
+          "ms": 1
+        }
+      },
+      "api": "http://127.0.0.1:8001"
+    },
+    {
+      "t": "2026-12-10T22:02:31.750Z",
+      "step": "home_ready",
+      "ready": "unlocked"
+    },
+    {
+      "t": "2026-12-10T22:02:49.099Z",
+      "step": "login_submitted",
+      "user": "figv_16440"
+    },
+    {
+      "t": "2026-12-10T22:02:52.144Z",
+      "step": "auth_state_after_real_login",
+      "access": true,
+      "accessLen": 221,
+      "remembered": null,
+      "bodyGuest": false,
+      "usernameHint": null
+    },
+    {
+      "t": "2026-12-10T22:02:52.145Z",
+      "step": "ASSERT_OK:auth_token_from_real_login",
+      "access": true,
+      "accessLen": 221,
+      "remembered": null,
+      "bodyGuest": false,
+      "usernameHint": null
+    },
+    {
+      "t": "2026-12-10T22:02:52.145Z",
+      "step": "ASSERT_OK:auth_not_guest",
+      "access": true,
+      "accessLen": 221,
+      "remembered": null,
+      "bodyGuest": false,
+      "usernameHint": null
+    },
+    {
+      "t": "2026-12-10T22:02:52.322Z",
+      "step": "ASSERT_OK:auth_remembered_user",
+      "remembered": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "t": "2026-12-10T22:02:53.390Z",
+      "step": "ensure_app_lock_pin",
+      "ok": true,
+      "userId": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "t": "2026-12-10T22:02:53.390Z",
+      "step": "ASSERT_OK:app_lock_pin_configured",
+      "ok": true,
+      "userId": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "t": "2026-12-10T22:03:51.908Z",
+      "step": "sport_fixture",
+      "ok": true,
+      "userId": "0e7a14c7441c59128dde30b514f8b364",
+      "today": "2026-12-10",
+      "exercises": 2,
+      "sets": 6
+    },
+    {
+      "t": "2026-12-10T22:05:43.066Z",
+      "step": "ASSERT_OK:identity_after_mi_nav",
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "guest": false
+    },
+    {
+      "t": "2026-12-10T22:06:35.160Z",
+      "step": "ASSERT_OK:identity_after_reload",
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "guest": false
+    },
+    {
+      "t": "2026-12-10T22:08:18.920Z",
+      "step": "pair_challenge_master",
+      "status": 200,
+      "codeLen": 6,
+      "ownerBound": true
+    },
+    {
+      "t": "2026-12-10T22:09:15.567Z",
+      "step": "pair_challenge_host_probe",
+      "status": 200,
+      "ok": true,
+      "codeLen": 6
+    },
+    {
+      "t": "2026-12-10T22:09:16.081Z",
+      "step": "pair_redeem_browser",
+      "status": 401,
+      "hasToken": false,
+      "error": {
+        "code": "pair_code_invalid",
+        "message": "appairage refusé",
+        "retryable": false
+      }
+    },
+    {
+      "t": "2026-12-10T22:09:16.083Z",
+      "step": "pair_session_present",
+      "session": false
+    },
+    {
+      "t": "2026-12-10T22:09:16.083Z",
+      "step": "ASSERT_FAIL:trinity_paired"
+    },
+    {
+      "t": "2026-12-10T22:09:16.088Z",
+      "step": "ASSERT_OK:challenge_before_lock_ok",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-10T22:09:16.730Z",
+      "step": "chat1_skipped",
+      "reason": "not_paired"
+    },
+    {
+      "t": "2026-12-10T22:09:16.730Z",
+      "step": "ASSERT_FAIL:qwen_ack_assistant_isolated",
+      "preview": ""
+    },
+    {
+      "t": "2026-12-10T22:09:17.043Z",
+      "step": "ASSERT_FAIL:session_token_a"
+    },
+    {
+      "t": "2026-12-10T22:09:17.049Z",
+      "step": "ASSERT_FAIL:works_list_before_lock",
+      "status": 401,
+      "ids": [],
+      "titles": []
+    },
+    {
+      "t": "2026-12-10T22:09:17.066Z",
+      "step": "messages_before_lock",
+      "ok": false
+    },
+    {
+      "t": "2026-12-10T22:10:39.256Z",
+      "step": "pair_challenge_master",
+      "status": 200,
+      "codeLen": 6,
+      "ownerBound": true
+    },
+    {
+      "t": "2026-12-10T22:11:57.469Z",
+      "step": "pair_challenge_host_probe",
+      "status": 200,
+      "ok": true,
+      "codeLen": 6
+    },
+    {
+      "t": "2026-12-10T22:11:57.926Z",
+      "step": "pair_redeem_browser",
+      "status": 401,
+      "hasToken": false,
+      "error": {
+        "code": "pair_code_invalid",
+        "message": "appairage refusé",
+        "retryable": false
+      }
+    },
+    {
+      "t": "2026-12-10T22:11:57.928Z",
+      "step": "pair_session_present",
+      "session": false
+    },
+    {
+      "t": "2026-12-10T22:11:57.928Z",
+      "step": "ASSERT_FAIL:tab2_paired"
+    },
+    {
+      "t": "2026-12-10T22:11:59.775Z",
+      "step": "auth_probe_before_lock",
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "bodyGuest": false
+    },
+    {
+      "t": "2026-12-10T22:11:59.775Z",
+      "step": "ASSERT_OK:auth_hydrated_before_lock",
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "bodyGuest": false
+    },
+    {
+      "t": "2026-12-10T22:11:59.796Z",
+      "step": "ASSERT_FAIL:lock_button_visible"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "auth_token_from_real_login",
+      "pass": true,
+      "access": true,
+      "accessLen": 221,
+      "remembered": null,
+      "bodyGuest": false,
+      "usernameHint": null
+    },
+    {
+      "name": "auth_not_guest",
+      "pass": true,
+      "access": true,
+      "accessLen": 221,
+      "remembered": null,
+      "bodyGuest": false,
+      "usernameHint": null
+    },
+    {
+      "name": "auth_remembered_user",
+      "pass": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "name": "app_lock_pin_configured",
+      "pass": true,
+      "ok": true,
+      "userId": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "name": "identity_after_mi_nav",
+      "pass": true,
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "guest": false
+    },
+    {
+      "name": "identity_after_reload",
+      "pass": true,
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "guest": false
+    },
+    {
+      "name": "trinity_paired",
+      "pass": false
+    },
+    {
+      "name": "challenge_before_lock_ok",
+      "pass": true,
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "name": "qwen_ack_assistant_isolated",
+      "pass": false,
+      "preview": ""
+    },
+    {
+      "name": "session_token_a",
+      "pass": false
+    },
+    {
+      "name": "works_list_before_lock",
+      "pass": false,
+      "status": 401,
+      "ids": [],
+      "titles": []
+    },
+    {
+      "name": "tab2_paired",
+      "pass": false
+    },
+    {
+      "name": "auth_hydrated_before_lock",
+      "pass": true,
+      "access": true,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364",
+      "bodyGuest": false
+    },
+    {
+      "name": "lock_button_visible",
+      "pass": false
+    }
+  ]
+}

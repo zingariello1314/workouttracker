@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "id": "user-0e7a14c7441c59128dde30b514f8b364",
+      "feedbackDates": [
+        "2026-12-09"
+      ],
+      "feedbackCompletions": {
+        "2026-12-09": {
+          "completionState": "recorded",
+          "effort": 9,
+          "experience": null,
+          "answeredKeys": [
+            "difficulte",
+            "effort"
+          ]
+        }
+      },
+      "memory": {
+        "preferenceKeys": [],
+        "preferences": {},
+        "eventCount": 4,
+        "events": [
+          {
+            "type": "exposed",
+            "q": "effort_demand_reason",
+            "logicalKey": "2026-12-09:effort_demand_reason:exposed",
+            "proof": "direct_interaction",
+            "sessionDate": "2026-12-09",
+            "at": "2026-12-10T21:45:42.228Z"
+          },
+          {
+            "type": "utility_vote",
+            "q": "effort_demand_reason",
+            "vote": "useless_in_context",
+            "logicalKey": "utility:effort_demand_reason:2026-12-09",
+            "sessionDate": "2026-12-09",
+            "at": "2026-12-10T21:45:42.225Z"
+          }
+        ],
+        "effort": {
+          "exposures": 1,
+          "votesUseless": 1,
+          "votesUseful": 0,
+          "adaptiveState": "active",
+          "adaptiveStateByContext": {
+            "effort_need": "active"
+          },
+          "contextStats": {
+            "effort_need": {
+              "informative": 0,
+              "lowValue": 0,
+              "votesUseful": 0,
+              "votesUseless": 1,
+              "votesRepetitive": 0
+            }
+          },
+          "lastUtilityVote": "useless_in_context"
+        }
+      }
+    }
+  ]
+}

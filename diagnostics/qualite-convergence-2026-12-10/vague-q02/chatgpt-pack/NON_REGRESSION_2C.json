@@ -1,0 +1,35 @@
+{
+  "schema": "momentum.vagueQ02.nonRegression2c.v1",
+  "fingerprint": "a58e35de",
+  "tests": {
+    "file": "src/utils/sport/__tests__/qualiteConvergenceP0P1.test.js",
+    "passed": 17,
+    "failed": 0,
+    "executedAt": "2026-12-10T22:46:50",
+    "includes2cAdversarial": true
+  },
+  "integrityFrom2cReplay": {
+    "schemaOk": true,
+    "integrityOk": true,
+    "cardCount": 805,
+    "claimCount": 805,
+    "parallelCensusPass": 52,
+    "parallelCensusFail": 0
+  },
+  "regressionScanOnPublishedParallelBodies": {
+    "fingerprintTotals528_975_1151": 0,
+    "legacyChacunProgressePhrase": 0,
+    "lesDeuxEmplacementsRestent": 0
+  },
+  "selectionPublication": {
+    "note": "Pas de rejeu Node complet Q02 (évite coût ~238s redondant) ; autorité = artefacts 2C + tests unitaires.",
+    "countGapPerHorizon": 0,
+    "reconciledStrict": true
+  },
+  "fluidity": {
+    "nodeReplayMs2c": 237878,
+    "browserLatency": "NOT_MEASURED_ON_a58e35de",
+    "note": "Coût Node ≠ latence UI"
+  },
+  "verdict": "PASS_NO_2C_REGRESSION_DETECTED"
+}

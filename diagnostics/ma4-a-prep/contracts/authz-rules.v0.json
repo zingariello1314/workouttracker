@@ -1,0 +1,45 @@
+{
+  "version": "ma4-a.authz.v0",
+  "status": "experimental_isolated",
+  "modelAuthority": "none",
+  "rules": [
+    {
+      "id": "identity.authenticated",
+      "check": "Bearer Momentum access token valid; durableOwnerId derived server-side"
+    },
+    {
+      "id": "grant.explicit",
+      "check": "User/session grant lists tool name; model choosing tool is insufficient"
+    },
+    {
+      "id": "scope.bounded",
+      "check": "tool + period + fields ⊆ grant.scope"
+    },
+    {
+      "id": "args.validated",
+      "check": "JSON schema / typed inputs before execution"
+    },
+    {
+      "id": "pre_exec.control",
+      "check": "authz engine approve before any snapshot read"
+    },
+    {
+      "id": "pre_publish.control",
+      "check": "re-check grant + revocation before returning tool result to generation"
+    },
+    {
+      "id": "revocation",
+      "check": "privacy lock / grant revoke aborts in-flight tool publication"
+    },
+    {
+      "id": "limits.volume_duration",
+      "check": "max rows / max window / max wall time per tool call"
+    }
+  ],
+  "nonGoals": [
+    "python_direct_IndexedDB",
+    "production_assistant_tool_registration",
+    "personal_data_gateway",
+    "new_business_http_routes"
+  ]
+}

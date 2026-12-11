@@ -1,0 +1,45 @@
+{
+  "schema": "momentum.vague2c.multiOccurrenceChecks.v1",
+  "cases": [
+    {
+      "period": "6m",
+      "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 39 séances",
+      "parallelCount": 3,
+      "body": "Sur 39 séances au total (6+11+22 sur les créneaux) (2026-01-13 → 2026-12-08), 38 restent à 36 répétitions par séance ; exception le 2026-07-18 (48). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence 1 : 36 reps/séance en moyenne sur 6 séances (historique distinct) ; occurrence 2 : 37.1 rep/séance en moyenne sur 11 séances (historique distinct) ; occurrence 3 : 36 reps/séance en moyenne sur 22 séances (historique distinct). Avec 3 occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides. Fenêtre d’observation 2026-01-13 → 2026-12-08 : plus large que la période affichée (2026-06-11 → 2026-12-10) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Ces 3 occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "twoPlacementOk": true,
+      "subComparisonAbstention": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Pompes déclinées : 4 occurrences distinctes à comparer (19 et 27 et 8 et 13 séances)",
+      "parallelCount": 4,
+      "body": "4 occurrences de Pompes déclinées sont regroupées pour comparaison ; chaque historique reste distinct, sans équivalence artificielle entre toutes les paires. occurrence vendredi : total de fenêtre 873 répétitions sur 19 séances ; occurrence lundi : total de fenêtre 912 répétitions sur 27 séances ; occurrence 3 : total de fenêtre 320 répétitions sur 8 séances ; occurrence 4 : total de fenêtre 576 répétitions sur 13 séances. Avec 4 occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides. Ces 4 occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "twoPlacementOk": true,
+      "subComparisonAbstention": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Pompes déclinées : 4 occurrences distinctes à comparer (19 et 27 et 8 et 13 séances)",
+      "parallelCount": 4,
+      "body": "4 occurrences de Pompes déclinées sont regroupées pour comparaison ; chaque historique reste distinct, sans équivalence artificielle entre toutes les paires. occurrence vendredi : total de fenêtre 873 répétitions sur 19 séances ; occurrence lundi : total de fenêtre 912 répétitions sur 27 séances ; occurrence 3 : total de fenêtre 320 répétitions sur 8 séances ; occurrence 4 : total de fenêtre 576 répétitions sur 13 séances. Avec 4 occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides. Ces 4 occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "twoPlacementOk": true,
+      "subComparisonAbstention": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Pompes déclinées : 4 occurrences distinctes à comparer (19 et 27 et 8 et 13 séances)",
+      "parallelCount": 4,
+      "body": "4 occurrences de Pompes déclinées sont regroupées pour comparaison ; chaque historique reste distinct, sans équivalence artificielle entre toutes les paires. occurrence vendredi : total de fenêtre 873 répétitions sur 19 séances ; occurrence lundi : total de fenêtre 912 répétitions sur 27 séances ; occurrence 3 : total de fenêtre 320 répétitions sur 8 séances ; occurrence 4 : total de fenêtre 576 répétitions sur 13 séances. Avec 4 occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides. Ces 4 occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "twoPlacementOk": true,
+      "subComparisonAbstention": true,
+      "verdict": "PASS"
+    }
+  ],
+  "summary": {
+    "n": 4,
+    "pass": 4
+  }
+}

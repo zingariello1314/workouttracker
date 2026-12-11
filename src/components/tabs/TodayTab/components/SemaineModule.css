@@ -72,6 +72,20 @@
 .wk-pg i.mid { background: var(--wk-amber); }
 .wk-pill.on { color: var(--wk-green); background: var(--wk-green-bg); border-color: var(--wk-green-line); font-weight: 600; }
 .wk-pill.on .wk-rg { color: var(--wk-green); opacity: .75; }
+.wk-pill.live:not(.on) {
+  color: var(--wk-text);
+  border-color: rgba(52, 224, 168, .45);
+  box-shadow: inset 0 0 0 1px rgba(52, 224, 168, .12);
+}
+.wk-pill.live .wk-rg { color: var(--wk-text-2); }
+.wk-pill.future {
+  opacity: .42;
+  color: var(--wk-text-3);
+  border-style: dashed;
+  cursor: default;
+}
+.wk-pill.future:hover { border-color: var(--wk-field-line); color: var(--wk-text-3); }
+.wk-pill.on.live { box-shadow: inset 0 -2px 0 var(--wk-green); }
 
 .wk-btn {
   flex: none; padding: 7px 14px; cursor: pointer; white-space: nowrap; font: 600 12.5px var(--wk-body);

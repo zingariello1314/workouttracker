@@ -1,0 +1,287 @@
+{
+  "ok": true,
+  "classification": {
+    "relockSourceCode": "HomePage.onUnlockHomeWelcome → lockNow() si lockReady (HomePage.jsx)",
+    "relockSourceBankFullCampaign": "waitHomeReady clique Unlock the app après PIN → même lockNow",
+    "verifiedNow": "header_lock_button",
+    "nature": "comportement_produit_AppLock_vers_host",
+    "bankMust": "apres_lock_produit_privacy_unlock_legitime_avant_pair",
+    "not": "pas_privacy-lock_direct_de_test_ni_contournement"
+  },
+  "ms": 25435,
+  "privacyHits": [
+    {
+      "t": 25069,
+      "status": 200,
+      "ok": true,
+      "url": "http://localhost:8000/api/v1/assistant-host/privacy-lock"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-10T23:54:51.400Z",
+      "step": "preflight_unlock",
+      "status": 200
+    },
+    {
+      "t": "2026-12-10T23:54:51.413Z",
+      "step": "challenge_before_browser",
+      "status": 200,
+      "hasCode": true,
+      "error": null
+    },
+    {
+      "t": "2026-12-10T23:54:54.179Z",
+      "step": "console",
+      "type": "error",
+      "text": "Access to fetch at 'https://goldpricez.com/api/rates/currency/eur/measure/gram' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin"
+    },
+    {
+      "t": "2026-12-10T23:54:58.641Z",
+      "step": "login_ok",
+      "guest": false,
+      "remembered": "0e7a14c7441c59128dde30b514f8b364"
+    },
+    {
+      "t": "2026-12-10T23:54:58.930Z",
+      "step": "pin_configured"
+    },
+    {
+      "t": "2026-12-10T23:55:01.344Z",
+      "step": "console",
+      "type": "error",
+      "text": "Access to fetch at 'https://goldpricez.com/api/rates/currency/eur/measure/gram' from origin 'http://127.0.0.1:3001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin"
+    },
+    {
+      "t": "2026-12-10T23:55:01.356Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadQuestsFromInd"
+    },
+    {
+      "t": "2026-12-10T23:55:01.357Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadUserData: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadUserDataFro"
+    },
+    {
+      "t": "2026-12-10T23:55:01.358Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadValidati"
+    },
+    {
+      "t": "2026-12-10T23:55:01.358Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadDa"
+    },
+    {
+      "t": "2026-12-10T23:55:01.358Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur saveQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveQuestsToIndex"
+    },
+    {
+      "t": "2026-12-10T23:55:01.359Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useQuietQuestEngine] ❌ Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveQuestsToInde"
+    },
+    {
+      "t": "2026-12-10T23:55:01.359Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadQuestsFromInd"
+    },
+    {
+      "t": "2026-12-10T23:55:01.360Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadUserData: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadUserDataFro"
+    },
+    {
+      "t": "2026-12-10T23:55:01.360Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadValidati"
+    },
+    {
+      "t": "2026-12-10T23:55:01.360Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur loadDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadDa"
+    },
+    {
+      "t": "2026-12-10T23:55:01.361Z",
+      "step": "console",
+      "type": "error",
+      "text": "[quietQuestIndexedDB] Erreur saveQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveQuestsToIndex"
+    },
+    {
+      "t": "2026-12-10T23:55:01.361Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useQuietQuestEngine] ❌ Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveQuestsToInde"
+    },
+    {
+      "t": "2026-12-10T23:55:01.361Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useApprentissageEngine] Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at http://127.0.0."
+    },
+    {
+      "t": "2026-12-10T23:55:01.362Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useApprentissageEngine] Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at http://127.0.0."
+    },
+    {
+      "t": "2026-12-10T23:55:01.363Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useApprentissageEngine] Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at http://127.0.0."
+    },
+    {
+      "t": "2026-12-10T23:55:01.363Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useApprentissageEngine] Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at http://127.0.0."
+    },
+    {
+      "t": "2026-12-10T23:55:01.364Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useApprentissageEngine] Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at http://127.0.0."
+    },
+    {
+      "t": "2026-12-10T23:55:01.364Z",
+      "step": "console",
+      "type": "error",
+      "text": "[useApprentissageEngine] Erreur migration: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at http://127.0.0."
+    },
+    {
+      "t": "2026-12-10T23:55:15.886Z",
+      "step": "lock_ready_header",
+      "lockReadyUi": true,
+      "diag": {
+        "remembered": "0e7a14c7441c59128dde30b514f8b364",
+        "guest": false,
+        "hasLockAria": true,
+        "idbRow": {
+          "userId": "0e7a14c7441c59128dde30b514f8b364",
+          "mode": "pin4",
+          "codeHash": "ffa738ade3b369bd036173be52421c8354d9f77537af12d93c8017dc2140b014",
+          "salt": "586fba56f5e47adfae79ad2b7ec256f7",
+          "updatedAt": "2026-12-10T23:54:58.835Z"
+        }
+      }
+    },
+    {
+      "t": 24606,
+      "step": "host_req",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/assistant-host/privacy-lock"
+    },
+    {
+      "t": "2026-12-10T23:55:15.991Z",
+      "step": "header_lock_dom_click",
+      "ok": true,
+      "tag": "BUTTON",
+      "disabled": false
+    },
+    {
+      "t": "2026-12-10T23:55:16.259Z",
+      "step": "console",
+      "type": "error",
+      "text": "❌ Erreur dans saveToDB: Error: WORKOUT_STORE_MISSING\n    at http://127.0.0.1:3001/src/services/workout/workoutDbGateway.js:149:13\n    at async withEphemeralWorkoutDb (http://127.0."
+    },
+    {
+      "t": "2026-12-10T23:55:16.259Z",
+      "step": "console",
+      "type": "error",
+      "text": "❌ Erreur lors de la sauvegarde dans updateData: Error: WORKOUT_STORE_MISSING\n    at http://127.0.0.1:3001/src/services/workout/workoutDbGateway.js:149:13\n    at async withEphemeral"
+    },
+    {
+      "t": 25069,
+      "step": "privacy_lock_http",
+      "status": 200,
+      "ok": true,
+      "url": "http://localhost:8000/api/v1/assistant-host/privacy-lock"
+    },
+    {
+      "t": "2026-12-10T23:55:16.514Z",
+      "step": "product_lock_invoked",
+      "via": "header_lock_button",
+      "appLockedEvt": true,
+      "lockUi": {
+        "appLockedEvt": true,
+        "privacyEpoch": "1796946915913",
+        "hasPinPad": false,
+        "bodySnippet": "Momentum - Home Page\n\nWelcome to Momentum. You can navigate to the Dashboard by swiping down on this page, scrolling dow"
+      },
+      "hostReqsAfter": [
+        {
+          "t": 24606,
+          "method": "POST",
+          "url": "http://localhost:8000/api/v1/assistant-host/privacy-lock"
+        }
+      ]
+    },
+    {
+      "t": "2026-12-10T23:55:16.516Z",
+      "step": "relock_after_product_lock",
+      "lockedByProduct": true,
+      "via": "header_lock_button",
+      "privacyHits": [
+        {
+          "t": 25069,
+          "status": 200,
+          "ok": true,
+          "url": "http://localhost:8000/api/v1/assistant-host/privacy-lock"
+        }
+      ],
+      "hostReqs": [
+        {
+          "t": 24606,
+          "method": "POST",
+          "url": "http://localhost:8000/api/v1/assistant-host/privacy-lock"
+        }
+      ],
+      "file": {
+        "lockedOwners": {
+          "0e7a14c7441c59128dde30b514f8b364": 1796946916.347562
+        },
+        "lockEpoch": {
+          "0e7a14c7441c59128dde30b514f8b364": 2
+        },
+        "updatedAt": 1796946916.3475647,
+        "contract": "host durable lock file — applied by PairingStore on assistant start"
+      },
+      "classificationHint": "produit_AppLock_host_ok"
+    },
+    {
+      "t": "2026-12-10T23:55:16.533Z",
+      "step": "challenge_while_product_locked",
+      "status": 403,
+      "errCode": "owner_locked"
+    },
+    {
+      "t": "2026-12-10T23:55:16.580Z",
+      "step": "owner_unlock",
+      "status": 200
+    },
+    {
+      "t": "2026-12-10T23:55:16.595Z",
+      "step": "challenge_after_owner_unlock",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-10T23:55:16.705Z",
+      "step": "redeem_browser",
+      "status": 200,
+      "hasToken": true
+    }
+  ]
+}

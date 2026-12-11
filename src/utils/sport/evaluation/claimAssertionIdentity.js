@@ -255,10 +255,106 @@ export function validateCardClaimConsistency(card, claim) {
     });
   }
 
+  const narrative = validateNarrativeAgainstObservedValues(card);
+  if (!narrative.ok) {
+    narrative.findings.forEach((f) => {
+      conflicts.push({
+        metric: f.kind,
+        card: f.mentioned ?? f.parallelCount ?? null,
+        claim: f.observedSlotTotals ?? f.detail ?? null,
+        note: f.kind
+      });
+    });
+  } else if (narrative.status === 'pass_verified') {
+    notes.push({
+      metric: 'narrative_slot_totals_verified',
+      severity: 'info',
+      note: 'text_window_totals_match_observedValues'
+    });
+  } else if (narrative.status === 'insufficient_fields') {
+    notes.push({
+      metric: 'narrative_check_insufficient_fields',
+      severity: 'info',
+      note: narrative.reason || 'no_comparable_window_total_mentions'
+    });
+  }
+
   return {
     ok: conflicts.length === 0,
     issue: conflicts.length ? 'card_claim_value_divergence' : null,
     conflicts,
-    notes
+    notes,
+    narrativeCheck: narrative
+  };
+}
+
+/**
+ * Fidélité texte ↔ observedValues pour totaux de fenêtre / multi-occurrences.
+ * Distingue vérification numérique réelle vs champs insuffisants.
+ */
+export function validateNarrativeAgainstObservedValues(card, { epsilon = 0.51 } = {}) {
+  const body = `${card?.title || ''} ${card?.body || ''}`;
+  const ovs = Array.isArray(card?.observedValues)
+    ? card.observedValues
+    : Array.isArray(card?.metrics?.observedValues)
+      ? card.metrics.observedValues
+      : [];
+  const findings = [];
+  const slotTotals = ovs
+    .filter((o) => /^slotWindowTotal:/.test(String(o?.id || '')))
+    .map((o) => Number(o.value))
+    .filter((n) => Number.isFinite(n));
+  const windowMentions = [
+    ...body.matchAll(/total de fenêtre\s+(\d+(?:[.,]\d+)?)/gi)
+  ].map((m) => Number(String(m[1]).replace(',', '.')));
+
+  if (slotTotals.length > 0 && windowMentions.length > 0) {
+    for (const mentioned of windowMentions) {
+      if (!Number.isFinite(mentioned)) continue;
+      const match = slotTotals.some((t) => Math.abs(t - mentioned) <= epsilon);
+      if (!match) {
+        findings.push({
+          kind: 'window_total_text_vs_observedValues',
+          mentioned,
+          observedSlotTotals: slotTotals
+        });
+      }
+    }
+  }
+
+  const parallelCount = Number(ovs.find((o) => o?.id === 'parallelCount')?.value);
+  if (
+    Number.isFinite(parallelCount) &&
+    parallelCount > 2 &&
+    /\bLes deux emplacements restent\b|\bentre les deux emplacements\b|\bdeux emplacements\b/i.test(
+      body
+    )
+  ) {
+    findings.push({
+      kind: 'two_occurrence_wording_with_n_gt_2',
+      parallelCount,
+      detail: 'body_assumes_two_placements'
+    });
+  }
+
+  if (findings.length) {
+    return { ok: false, status: 'fail', findings, reason: 'narrative_conflict' };
+  }
+  if (slotTotals.length > 0 && windowMentions.length > 0) {
+    return {
+      ok: true,
+      status: 'pass_verified',
+      findings: [],
+      reason: 'window_totals_match_observedValues'
+    };
+  }
+  return {
+    ok: true,
+    status: 'insufficient_fields',
+    findings: [],
+    reason:
+      slotTotals.length === 0
+        ? 'no_slotWindowTotal_observedValues'
+        : 'no_window_total_mentions_in_text'
   };
 }

@@ -120,12 +120,17 @@ export const AppLockProvider = ({ children }) => {
     void (async () => {
       try {
         const host = createAssistantHostClient();
-        const out = await host.privacyLock();
-        const ok = out?.status === 200 && out?.json?.ok === true;
+        let out = await host.privacyLock();
+        let ok = out?.status === 200 && out?.json?.ok === true;
+        // Une reprise unique si le pont n'a pas confirmé (réseau / course).
         if (!ok) {
-          // pendingFailureFlag ≠ confidentialité serveur : documente l'échec de transmission.
-          // Le jeton local est déjà purgé ; les jetons d'autres clients restent valides
-          // tant que /privacy/lock n'a pas abouti — ne pas qualifier cela d'« échec fermé ».
+          out = await host.privacyLock();
+          ok = out?.status === 200 && out?.json?.ok === true;
+        }
+        if (!ok) {
+          // UI reste verrouillée. closedOnFailure hôte = filet disque + refus prochaines
+          // validations session — ≠ purge sessionStorage seule.
+          const closedOnFailure = Boolean(out?.json?.closedOnFailure);
           try {
             localStorage.setItem(
               PRIVACY_PENDING_KEY,
@@ -134,6 +139,8 @@ export const AppLockProvider = ({ children }) => {
                 at: Date.now(),
                 reason: out?.json?.error || `http_${out?.status}`,
                 serverRevocationConfirmed: false,
+                closedOnFailure,
+                residualWindow: out?.json?.residualWindow || null,
                 localSessionCleared: true,
               }),
             );
@@ -147,6 +154,7 @@ export const AppLockProvider = ({ children }) => {
                 status: out?.status,
                 error: out?.json?.error || out?.json?.message,
                 serverRevocationConfirmed: false,
+                closedOnFailure,
               },
             }),
           );

@@ -64,6 +64,10 @@ export function createEmptyWorkoutAggregate() {
     garminActivityDateOverrides: {},
     /** P8 — journal des corrections (eventTime / knownAt). Absent ⇒ jamais inventé. */
     sportEventJournal: null,
+    /** P3.4 — journal des révisions de programme (structure / applicabilité). */
+    programRevisionLog: null,
+    /** APE — mémoire décisions / propositions / follow-ups (schema versionné). */
+    apeDecisionMemory: null,
     enduranceData: {
       sessions: {
         boxing: [],

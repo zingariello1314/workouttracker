@@ -1,0 +1,118 @@
+{
+  "source": "chromium-stdout.log (3e consolidation — assertions.json absent)",
+  "failed": true,
+  "count": 14,
+  "passCount": 13,
+  "failCount": 1,
+  "assertions": [
+    {
+      "pass": true,
+      "name": "auth_token_from_real_login",
+      "detail": {
+        "access": true,
+        "accessLen": 221,
+        "remembered": null,
+        "bodyGuest": false,
+        "usernameHint": null
+      }
+    },
+    {
+      "pass": true,
+      "name": "auth_not_guest",
+      "detail": {
+        "access": true,
+        "accessLen": 221,
+        "remembered": null,
+        "bodyGuest": false,
+        "usernameHint": null
+      }
+    },
+    {
+      "pass": true,
+      "name": "auth_remembered_user",
+      "detail": {
+        "remembered": "REDACTED_OWNER_ID"
+      }
+    },
+    {
+      "pass": true,
+      "name": "app_lock_pin_configured",
+      "detail": {
+        "ok": true,
+        "userId": "REDACTED_OWNER_ID"
+      }
+    },
+    {
+      "pass": true,
+      "name": "identity_after_mi_nav",
+      "detail": {
+        "access": true,
+        "remembered": "REDACTED_OWNER_ID",
+        "guest": false
+      }
+    },
+    {
+      "pass": true,
+      "name": "identity_after_reload",
+      "detail": {
+        "access": true,
+        "remembered": "REDACTED_OWNER_ID",
+        "guest": false
+      }
+    },
+    {
+      "pass": true,
+      "name": "trinity_paired",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "challenge_before_lock_ok",
+      "detail": {
+        "status": 200,
+        "hasCode": true
+      }
+    },
+    {
+      "pass": true,
+      "name": "qwen_ack_assistant_isolated",
+      "detail": {
+        "terminal": true,
+        "preview": "ACK_FIGR_mxi9fizoACK_FIGR_mxi9fizo"
+      }
+    },
+    {
+      "pass": true,
+      "name": "session_token_a",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "works_list_before_lock",
+      "detail": {
+        "raw": "{\"status\":200,\"ids\":[\"REDACTED_HEX32\",\"REDACTED_HEX32\",\"REDACTED_HEX32\",\"REDACTED_HEX32\",\"REDACTED_HEX32\",\"REDACTED_HEX32\",\"REDACTED_HEX32\",\"026bb6a67e924"
+      }
+    },
+    {
+      "pass": true,
+      "name": "tab2_paired",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "auth_hydrated_before_lock",
+      "detail": {
+        "access": true,
+        "remembered": "REDACTED_OWNER_ID",
+        "bodyGuest": false
+      }
+    },
+    {
+      "pass": false,
+      "name": "lock_button_visible",
+      "detail": {
+        "lockReadyHint": null
+      }
+    }
+  ]
+}

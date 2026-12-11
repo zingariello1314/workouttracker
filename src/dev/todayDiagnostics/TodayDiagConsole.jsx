@@ -20,6 +20,7 @@ const VIEWS = [
   ['tasks', 'Tâches longues'],
   ['frames', 'Frames'],
   ['memory', 'Mémoire'],
+  ['ape', 'APE'],
   ['export', 'Export']
 ];
 
@@ -46,6 +47,7 @@ export default function TodayDiagConsole() {
   const [probe, setProbe] = useState({ blur: true, animation: true, shadow: true });
   const [analysis, setAnalysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [apeDiag, setApeDiag] = useState(null);
 
   const runFullAnalysis = useCallback(() => {
     setAnalyzing(true);
@@ -129,6 +131,36 @@ export default function TodayDiagConsole() {
         </button>
         <button type="button" onClick={runFullAnalysis}>Actualiser l’analyse</button>
         <button type="button" onClick={download}>Exporter le dossier complet</button>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              const { buildApeDiagnosticExport } = await import('../../utils/sport/ape/apeDiagnosticExport.js');
+              const workout =
+                typeof window !== 'undefined' && window.__MOMENTUM_APE_DIAG_SNAPSHOT__
+                  ? window.__MOMENTUM_APE_DIAG_SNAPSHOT__
+                  : null;
+              const payload = buildApeDiagnosticExport({
+                workoutData: workout?.workoutData || null,
+                program: workout?.program || null,
+                sessionDay: workout?.sessionDay || null,
+                lastEvaluateResult: workout?.lastEvaluate || null
+              });
+              setApeDiag(payload);
+              const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = `momentum-ape-diagnostic-${stampName()}.json`;
+              link.click();
+              URL.revokeObjectURL(url);
+            } catch (error) {
+              setApeDiag({ error: String(error?.message || error) });
+            }
+          }}
+        >
+          Export APE
+        </button>
         <button type="button" onClick={() => setCompact((value) => !value)}>{compact ? 'Agrandir' : 'Réduire'}</button>
         <button
           type="button"
@@ -208,6 +240,31 @@ export default function TodayDiagConsole() {
             <li key={sample.t}>{Math.round(sample.t)} ms · {Math.round(sample.used / 1048576)} Mo utilisés / {Math.round(sample.total / 1048576)} Mo tas</li>
           ))}
         </ul>
+      ) : null}
+      {view === 'ape' ? (
+        <div style={{ fontSize: 12, color: '#c8c8c8' }}>
+          <p>
+            Diagnostic APE (§18). Alimenter <code>window.__MOMENTUM_APE_DIAG_SNAPSHOT__</code> depuis
+            Aujourd&apos;hui (workoutData, program, lastEvaluate) puis « Export APE ».
+          </p>
+          {apeDiag ? (
+            <pre style={{ maxHeight: 180, overflow: 'auto', background: '#111', padding: 8 }}>
+              {JSON.stringify(
+                {
+                  versions: apeDiag.versions,
+                  memorySummary: apeDiag.memorySummary,
+                  analyse: apeDiag.analyse,
+                  lastEvaluate: apeDiag.lastEvaluate,
+                  error: apeDiag.error || null
+                },
+                null,
+                2
+              )}
+            </pre>
+          ) : (
+            <p>Aucun export APE chargé dans cette session.</p>
+          )}
+        </div>
       ) : null}
       {view === 'export' ? (
         <div>

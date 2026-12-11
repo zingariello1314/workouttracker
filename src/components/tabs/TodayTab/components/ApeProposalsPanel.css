@@ -1,0 +1,227 @@
+.ape-panel {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #1b2a27;
+  background: #08110f;
+  color: #f2f6f4;
+  font: 13px 'Inter', system-ui, sans-serif;
+}
+.ape-panel__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ape-panel__eyebrow {
+  font: 400 10px 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6f7d78;
+}
+.ape-panel__eyebrow::before {
+  content: '— ';
+}
+.ape-panel__count {
+  font-variant-numeric: tabular-nums;
+  color: #34e0a8;
+  font-weight: 600;
+  font-size: 12px;
+}
+.ape-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ape-panel__item {
+  border: 1px solid #14231f;
+  border-radius: 10px;
+  background: #0b1514;
+}
+.ape-panel__item.is-open {
+  border-color: #1f8f6c;
+}
+.ape-panel__summary {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  display: grid;
+  gap: 2px;
+}
+.ape-panel__title {
+  font-weight: 600;
+  font-size: 13px;
+}
+.ape-panel__meta {
+  font-size: 11.5px;
+  color: #9aa8a3;
+}
+.ape-panel__detail {
+  padding: 0 10px 10px;
+  display: grid;
+  gap: 8px;
+}
+.ape-panel__explain {
+  margin: 0;
+  font-size: 12px;
+  color: #9aa8a3;
+  line-height: 1.4;
+}
+.ape-panel__rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 12px;
+}
+.ape-panel__label {
+  display: block;
+  color: #6f7d78;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+.ape-panel__targets {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.ape-panel__targets legend {
+  font-size: 11px;
+  color: #9aa8a3;
+  margin-bottom: 4px;
+}
+.ape-panel__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #f2f6f4;
+}
+.ape-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ape-panel__btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #1c4a7e;
+  background: #0e2038;
+  color: #4a9eff;
+  font: 600 12px inherit;
+  cursor: pointer;
+}
+.ape-panel__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ape-panel__btn--primary {
+  border-color: #1f8f6c;
+  background: #0b2a21;
+  color: #34e0a8;
+}
+.ape-panel__btn--ghost {
+  border-color: #2a3532;
+  background: transparent;
+  color: #9aa8a3;
+}
+.ape-panel__editor {
+  display: grid;
+  gap: 6px;
+}
+.ape-panel__editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+.ape-panel__editor label {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #9aa8a3;
+}
+.ape-panel__select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #1b2a27;
+  background: #06100e;
+  color: #f2f6f4;
+  font: 12px inherit;
+}
+.ape-panel__preview-series {
+  margin: 0;
+  font-size: 12px;
+  color: #9aa8a3;
+}
+.ape-panel__user-tag {
+  color: #f5b53d;
+  font-style: normal;
+  font-size: 11px;
+}
+.ape-panel__diff ul,
+.ape-panel__impact p {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #f2f6f4;
+}
+.ape-panel__diff li {
+  margin: 2px 0;
+}
+.ape-panel__diff code {
+  font-size: 11px;
+  color: #9aa8a3;
+}
+.ape-panel__date {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #9aa8a3;
+}
+.ape-panel__date input {
+  max-width: 180px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #1b2a27;
+  background: #06100e;
+  color: #f2f6f4;
+}
+.ape-panel__override {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #9aa8a3;
+  margin-top: 4px;
+}
+.ape-panel__override input {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid #1b2a27;
+  background: #06100e;
+  color: #f2f6f4;
+}
+.ape-panel__add-dest {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #9aa8a3;
+}
+.ape-panel__add-dest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.ape-panel--compact {
+  padding: 8px 10px;
+}

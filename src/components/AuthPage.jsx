@@ -252,8 +252,8 @@ const AuthPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'login' && (
               <>
-                <Input label="Nom d’utilisateur" value={username} onChange={(e) => setUsername(e.target.value)} required variant="glass" />
-                <Input label="Mot de passe" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required variant="glass" minLength={8} autoComplete="current-password" />
+                <Input label="Nom d’utilisateur" name="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required variant="glass" />
+                <Input label="Mot de passe" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required variant="glass" minLength={8} autoComplete="current-password" />
                 <label className="flex items-center gap-2 text-xs text-slate-300 mt-1">
                   <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="rounded border-slate-500 bg-slate-800 text-purple-400 focus:ring-purple-500" />
                   Se souvenir de moi sur cet appareil

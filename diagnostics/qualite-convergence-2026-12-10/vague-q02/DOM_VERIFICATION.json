@@ -1,0 +1,112 @@
+{
+  "schema": "momentum.vagueQ02.domVerification.v3",
+  "targetFingerprintNode": "a58e35de",
+  "uiCalendarEndObserved": "2026-12-11",
+  "nodeReplayCalendarEnd": "2026-12-11",
+  "timezone": "Europe/Paris",
+  "snapshotComparable": "ALIGNED_END_DATE — rejeu read-only end=2026-12-11, digest a58e35de inchangé, sources LIVE_INPUTS RO localhost",
+  "sameEndComparison": {
+    "fingerprintDigest": "a58e35de",
+    "sameDigestAs2c": true,
+    "integrityOk": true,
+    "cardCount": 788,
+    "artefacts": [
+      "REPLAY_END_2026-12-11_SUMMARY.json",
+      "REPLAY_END_2026-12-11_ACCESSIBLE_IDS.json",
+      "ANALYTICAL_AUDIT_END11.json",
+      "COUNTER_ID_DIFF_END11.json"
+    ],
+    "residualDiffNote": "Parité calendaire OK. Écarts résiduels = filtres UI ALL vs published Node (±1–2), pas une perte de contenu sur l’échantillon de titres."
+  },
+  "originHypothesis": "CONFIRMED — see DOM_ORIGIN_HYPOTHESIS.json",
+  "previousAttempt": {
+    "url": "http://127.0.0.1:3001/#intelligence",
+    "result": "NOT_EXECUTED_wrong_origin",
+    "evidence": "evidence/DOM_BROWSER_GUEST_DASHBOARD.png"
+  },
+  "currentAttempt": {
+    "url": "http://localhost:3001/",
+    "navigation": "Sport → Recap → Analysis",
+    "user": "zingariello1314",
+    "result": "EXECUTED",
+    "note": "H1–H8 bouclés sur localhost ; H4/H6 avec captures carte + inspecteur."
+  },
+  "hChecks": [
+    {
+      "id": "H1",
+      "status": "PASS_WITH_RESERVE",
+      "observedUiAll": { "7d": 58, "3m": 119, "6m": 125 },
+      "nodePublishedEnd11": { "7d": 60, "3m": 120, "6m": 126 },
+      "nodePriorityPlusReserveEnd11": { "7d": 60, "3m": 120, "6m": 126 },
+      "deltaUiVsNode": { "7d": -2, "3m": -1, "6m": -1 },
+      "idSample": "7 titres UI 6m (Curl/Dips/Hyper/répertoire/Mollets/Curl concentration) tous présents côté Node accessible",
+      "note": "Ne pas conclure à une perte : écart compteurs ALL UI vs published ; priorités/réserves Node documentées dans COUNTER_ID_DIFF_END11.json."
+    },
+    {
+      "id": "H2",
+      "status": "PASS",
+      "observed": {
+        "3m_parallel": "384 et 360 ; pas de 528 sur la carte parallèle",
+        "6m_parallel_body": "612 et 660 (fourchette proche, écart ~8%)",
+        "6m_inspector_ov": "slotWindowTotal:ex:503=612 ; slotWindowTotal:ex:103=660"
+      },
+      "caveat": "memberFingerprints de la carte parallèle portent encore recentReps:975 (producteur single-slot) — métadonnée dual-authority, distincte des OV parallèles publiés.",
+      "evidence": [
+        "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_3M.png",
+        "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_6M.png",
+        "evidence/H6_DIPS_PARALLEL_INSPECTOR.png",
+        "evidence/H6_DIPS_INSPECTOR_PREUVES_OV.png"
+      ]
+    },
+    {
+      "id": "H3",
+      "status": "PASS",
+      "observed": "Hyperextension 7d — Fenêtre d’observation 28 sept → 7 déc plus large que période affichée ; 18 séances = contexte"
+    },
+    {
+      "id": "H4",
+      "status": "PASS",
+      "observed": "Curl marteau 6m ouvert : 39 séances = 6+22+11 ; 3 occurrences distinctes ; niveau habituel 36 ; exception 18/07/2026 (48) ; raisonnement étendu visible (bouton RÉDUIRE)",
+      "evidence": ["evidence/H4_CURL_MARTEAU_6M_CARD.png"]
+    },
+    {
+      "id": "H5",
+      "status": "PASS",
+      "observed": "Today 11/12 : disc_pending_session (0 reps), pas disc_rest_day — séance planifiée non enregistrée ≠ repos",
+      "artefact": "REST_VS_PENDING_2026-12-11.json"
+    },
+    {
+      "id": "H6",
+      "status": "PASS",
+      "observed": "Inspecteur Dips parallèle 6m ouvert : body 612/660 ; OV slotWindowTotal 612/660 ; population occurrence_session_sum",
+      "evidence": [
+        "evidence/H6_DIPS_PARALLEL_INSPECTOR.png",
+        "evidence/H6_DIPS_INSPECTOR_PREUVES_OV.png"
+      ]
+    },
+    {
+      "id": "H7",
+      "status": "PASS",
+      "observed": "Sommeil 7d : nuance Garmin / abstention seuil personnel — pas de conclusion médicale abusive"
+    },
+    {
+      "id": "H8",
+      "status": "PASS_QUALITATIVE",
+      "observed": "Changements 7d→3m→6m fluides au ressenti ; pas d’instrumentation ms UI (non bloquant)"
+    }
+  ],
+  "domPassGlobal": false,
+  "domVerdict": "GO_WITH_RESERVES",
+  "reasonNoStrictGlobalPass": "H1 écart ±1–2 compteurs UI ALL ; résidu dual-authority 975 hors prose parallèle ; H8 non chronométré.",
+  "evidence": [
+    "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_7D.png",
+    "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_3M.png",
+    "evidence/AGENT_LOCALHOST_RECAP_ANALYSIS_6M.png",
+    "evidence/H4_CURL_MARTEAU_6M_CARD.png",
+    "evidence/H6_DIPS_PARALLEL_INSPECTOR.png",
+    "evidence/H6_DIPS_INSPECTOR_PREUVES_OV.png",
+    "evidence/AGENT_127_0_0_1_UNLOCK_GATE.png",
+    "evidence/USER_LOCALHOST_RECAP_ANALYSIS_7D.png",
+    "evidence/USER_LOCALHOST_SPORT_TODAY.png"
+  ]
+}

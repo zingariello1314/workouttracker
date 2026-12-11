@@ -1,0 +1,42 @@
+{
+  "schema": "momentum.vagueQ02.proseAuditReconciled.v1",
+  "source": "diagnostics/qualite-convergence-2026-12-10/vague-2c/PROSE_AUDIT_REQUALIFIED.json",
+  "problem": {
+    "description": "Le résumé annonçait realDefects=1 alors qu’un finding 7d sommeil était déjà requalifié overclaim_negated (realDefect=false). Un second enregistrement dupliqué (refresh pack) avait realDefect=true sans requalification.",
+    "duplicateIds": [
+      "personal_threshold_overclaim on disc_sleep_volume_abstain 7d"
+    ]
+  },
+  "authoritativeCardText": {
+    "period": "7d",
+    "title": "Sommeil et volume: données historiques insuffisantes pour conclure sur 7 jours",
+    "bodyExcerpt": "Un bras trop mince ou asymétrique n’établit ni relation spécifique à cette semaine, ni seuil personnel fiable. Abstention jusqu’à des populations mieux…",
+    "interpretation": "Négation / abstention explicite — pas une affirmation de seuil personnel."
+  },
+  "reconciledSummary": {
+    "findingsUnique": 12,
+    "realDefects": 0,
+    "requalifiedFalsePositives": 12,
+    "duplicatesRemoved": 1
+  },
+  "findings": [
+    {
+      "period": "7d",
+      "type": "overclaim_negated",
+      "id": "personal_threshold_overclaim",
+      "realDefect": false,
+      "requalification": "negation_or_abstention",
+      "note": "Texte d’abstention — compteur realDefects corrigé à 0 pour cet enregistrement."
+    },
+    {
+      "period": "multi",
+      "type": "technical_leak",
+      "match": "streak|pushPull",
+      "realDefect": false,
+      "requalification": "known_false_positive_pattern_family",
+      "count": 11,
+      "note": "Fuites lexicales sur kinds techniques ; pas des défauts factuels de narration utilisateur après polish."
+    }
+  ],
+  "verdict": "PASS_RECONCILED"
+}

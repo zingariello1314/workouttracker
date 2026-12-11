@@ -1,0 +1,30 @@
+{
+  "schema": "momentum.vague2c.openIssues.v1",
+  "items": [
+    {
+      "severity": "P1",
+      "id": "browser_render_not_automated",
+      "note": "Rendu navigateur non rejoué automatiquement dans ce script ; rejeu Node instrumenté uniquement."
+    },
+    {
+      "severity": "P1",
+      "id": "hyper_same_thesis_across_horizons",
+      "note": "Hyperextension reproduit la même thèse habituelle (18 séances, 2 exceptions) de 7d à all. La portée temporelle est désormais distinguée (observation vs période affichée). L’enrichissement différentiel inter-horizons reste partiel : les horizons longs n’ajoutent pas de preuve nouvelle distincte au-delà du même arc."
+    },
+    {
+      "severity": "info",
+      "id": "population_checks_mostly_not_evaluated",
+      "note": "739/805 cartes remain not_evaluated for numeric triple ; 17 verified, 49 absence_of_detected_conflict. Discriminant for parallel window totals now works when text cites « total de fenêtre »."
+    },
+    {
+      "severity": "info",
+      "id": "mission3_untouched",
+      "note": "Mission 3 non rouverte / non signée. Aucun commit."
+    },
+    {
+      "severity": "info",
+      "id": "relations_not_added",
+      "note": "prescribed_x_realized, load_x_sets_x_reps, session_x_cycle non ajoutées."
+    }
+  ]
+}

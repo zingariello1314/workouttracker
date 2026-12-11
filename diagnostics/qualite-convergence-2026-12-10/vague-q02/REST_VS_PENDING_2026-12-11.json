@@ -1,0 +1,37 @@
+{
+  "schema": "momentum.vagueQ02.restVsPending.v1",
+  "calendarDate": "2026-12-11",
+  "timezone": "Europe/Paris",
+  "uiObservation": {
+    "clockLabel": "VENDREDI 11 DÉCEMBRE 2026",
+    "todaySurface": "séance planifiée / aucune activité enregistrée (0 reps cochées)",
+    "evidence": "evidence/USER_LOCALHOST_SPORT_TODAY.png"
+  },
+  "engineObservation": {
+    "todayKindsPresent": [
+      "disc_pending_session",
+      "disc_pending_context"
+    ],
+    "todayKindsAbsent": [
+      "disc_rest_day"
+    ],
+    "pendingCard": {
+      "id": "disc_pending_session|period:global|ep:na|aspect:default|t:la séance d'aujourd'hui n'est pas encore commenc|e:dernière séance 8 décembre 2026 ",
+      "kind": "disc_pending_session",
+      "title": "La séance d'aujourd'hui n'est pas encore commencée",
+      "bodyLead": "Aujourd'hui, tu n'as encore rien coché (0 répétition). Ce n'est pas un jour vide d'analyse: c'est une séance en attente.",
+      "observedValues": {
+        "periodReps": 0,
+        "lastSessionReps": 232,
+        "recent7dReps": 623
+      }
+    }
+  },
+  "mechanics": {
+    "restRequires": "describeRestDay → jour effectif de repos programme === date calendaire",
+    "activityGate": "dayHasRecordedActivity / dayHasRecordedReps sur checkedExercises|reps|endurance sessions",
+    "pendingPath": "disc_pending_session quand séance attendue et 0 reps enregistrées"
+  },
+  "verdict": "PASS",
+  "conclusion": "Le moteur ne confond pas le vendredi 11 décembre (séance planifiée non enregistrée) avec un jour de repos programmé : publication disc_pending_session, absence de disc_rest_day."
+}

@@ -32,6 +32,7 @@ import { mergeGarminDataForRecap } from './recapGarminMerge';
 import { createRecapComputeScope, scopeStats } from './recapComputeScope';
 import { createRecapPerfTimer } from './recapPerfInstrumentation';
 import { coopGate } from './recapComputeCoop';
+import { buildApeAnalyseEnrichment } from './ape/apeAnalyseEnrichment.js';
 
 /** Candidat affichable dans les 3 colonnes (pas un fait isolé). */
 export function isColumnInterpretation(c) {
@@ -39,6 +40,7 @@ export function isColumnInterpretation(c) {
   if (c.type === 'hierarchical_comparison') return false;
   if (String(c.id || '').startsWith('cmp.')) return false;
   if (String(c.text).length < 80) return false;
+  if (c.source === 'ape' || String(c.id || '').startsWith('ape:')) return true;
   return String(c.id || '').startsWith('relation.') || c.pillar === 'interpretation';
 }
 
@@ -174,9 +176,20 @@ function buildComposedInterpretationPipelineSync(opts = {}) {
     priorState
   });
 
-  const candidates = allInterpretations
+  const baseCandidates = allInterpretations
     .map((interp) => interpretationToLegacyCandidate(interp))
     .filter((c) => isColumnInterpretation(c));
+
+  const apeEnrichment = perf.measure('apeEnrichment', () =>
+    buildApeAnalyseEnrichment(opts.snapshot, {
+      period: opts.period || '7d',
+      window: opts.window || null,
+      activeProgram: opts.activeProgram || null,
+      program: opts.activeProgram || null
+    })
+  );
+  const apeCandidates = (apeEnrichment.candidates || []).filter((c) => isColumnInterpretation(c));
+  const candidates = [...baseCandidates, ...apeCandidates];
 
   return {
     trainingState,
@@ -188,6 +201,7 @@ function buildComposedInterpretationPipelineSync(opts = {}) {
     eventBundle,
     interpretations: allInterpretations,
     candidates,
+    apeEnrichment,
     athleteIdentity,
     athleteJourney,
     phenomena,
@@ -328,9 +342,19 @@ async function buildComposedInterpretationPipelineCoop(opts = {}) {
     trainingState,
     priorState
   });
-  const candidates = allInterpretations
+  const baseCandidates = allInterpretations
     .map((interp) => interpretationToLegacyCandidate(interp))
     .filter((c) => isColumnInterpretation(c));
+  const apeEnrichment = perf.measure('apeEnrichment', () =>
+    buildApeAnalyseEnrichment(opts.snapshot, {
+      period: opts.period || '7d',
+      window: opts.window || null,
+      activeProgram: opts.activeProgram || null,
+      program: opts.activeProgram || null
+    })
+  );
+  const apeCandidates = (apeEnrichment.candidates || []).filter((c) => isColumnInterpretation(c));
+  const candidates = [...baseCandidates, ...apeCandidates];
 
   return {
     trainingState,
@@ -342,6 +366,7 @@ async function buildComposedInterpretationPipelineCoop(opts = {}) {
     eventBundle,
     interpretations: allInterpretations,
     candidates,
+    apeEnrichment,
     athleteIdentity,
     athleteJourney,
     phenomena,

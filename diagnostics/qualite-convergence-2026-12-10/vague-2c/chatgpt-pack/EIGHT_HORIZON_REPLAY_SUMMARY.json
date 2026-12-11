@@ -1,0 +1,136 @@
+{
+  "schema": "momentum.vague2c.eightHorizonReplaySummary.v1",
+  "generatedAt": "2026-12-10T20:51:34.577Z",
+  "executionMode": "instrumented_recompute",
+  "edition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "expectedFingerprint": "a58e35de",
+  "schemaOk": true,
+  "integrityOk": true,
+  "integrityErrors": [],
+  "cardCount": 805,
+  "claimCount": 805,
+  "parallelCardCount": 52,
+  "censusPass": 52,
+  "censusFail": 0,
+  "populationMetricChecks": {
+    "pass": 66,
+    "fail": 0,
+    "noncomparable": 0,
+    "not_evaluated": 739,
+    "recorded": 805,
+    "verified": 17,
+    "absence_of_detected_conflict": 49,
+    "detailRowsExported": 800,
+    "detailRowsTruncated": true
+  },
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "ms": 17316,
+      "candidates": 13,
+      "priority": 4,
+      "reserve": 9
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-04",
+        "end": "2026-12-10"
+      },
+      "ms": 24545,
+      "candidates": 64,
+      "priority": 11,
+      "reserve": 53
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-11",
+        "end": "2026-12-10"
+      },
+      "ms": 26845,
+      "candidates": 108,
+      "priority": 11,
+      "reserve": 98
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-10",
+        "end": "2026-12-10"
+      },
+      "ms": 24222,
+      "candidates": 114,
+      "priority": 11,
+      "reserve": 109
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-11",
+        "end": "2026-12-10"
+      },
+      "ms": 27313,
+      "candidates": 119,
+      "priority": 11,
+      "reserve": 116
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-11",
+        "end": "2026-12-10"
+      },
+      "ms": 27630,
+      "candidates": 122,
+      "priority": 11,
+      "reserve": 115
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-11",
+        "end": "2026-12-10"
+      },
+      "ms": 47016,
+      "candidates": 116,
+      "priority": 11,
+      "reserve": 111
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-10"
+      },
+      "ms": 42584,
+      "candidates": 118,
+      "priority": 11,
+      "reserve": 113
+    }
+  },
+  "elapsedMs": 237878,
+  "performanceNote": "elapsedMs includes Node discovery+audit instrumentation; not equal to browser fluidité cost."
+}

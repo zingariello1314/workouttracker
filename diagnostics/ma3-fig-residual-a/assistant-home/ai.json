@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "provider": "ollama",
+  "ollamaBaseUrl": "http://127.0.0.1:11434",
+  "model": "qwen3.5:4b",
+  "systemPromptId": "momentum-assistant-v2",
+  "numCtx": 4096,
+  "temperature": 0.7,
+  "topP": 0.9,
+  "keepAlive": "5m",
+  "maxHistoryMessages": 24,
+  "maxHistoryChars": 12000,
+  "generationTimeoutSeconds": 120.0,
+  "allowModelPull": false,
+  "think": false
+}

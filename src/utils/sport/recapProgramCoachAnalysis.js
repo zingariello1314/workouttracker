@@ -33,6 +33,7 @@ import {
 import { buildRunningSessionRows } from './runningCardioStatsAnalytics';
 import { balanceCoachProgramLevels } from './recapProgramCoachDedup';
 import { buildCoachVisionNarrative, computeGarminSleepAverage } from './recapCoachVision';
+import { buildApeProgressionContext } from './ape/apeProgressionContext.js';
 import { buildCoachVisionReport } from './recapCoachVisionReport';
 import { buildProgramStructureReport } from './recapProgramStructureReport';
 import { compareExoCompletionWeekBlocks } from './recapCompletionTruth';
@@ -429,8 +430,33 @@ function buildProgressionInsights(snapshot, window, getExerciseNameById, program
     .filter((r) => r.sessions.length >= 2)
     .sort((a, b) => b.total - a.total || b.sessions.length - a.sessions.length);
 
+  const apeCtx = buildApeProgressionContext(snapshot, { program, window });
+
   ranked.slice(0, 10).forEach(({ exId, sessions }) => {
-    out.push(...buildExerciseProgressionCandidates(exId, sessions, getExerciseNameById));
+    const cands = buildExerciseProgressionCandidates(exId, sessions, getExerciseNameById);
+    for (const c of cands) {
+      // §13.4 : ne pas publier une baisse de reps si APE voit une hausse de résistance.
+      if (c.id?.startsWith('prog.down.') && apeCtx) {
+        const related = apeCtx.byOccurrence.get(String(exId)) || [];
+        const resistance = related.some((f) => {
+          const dims = [
+            ...(f.measures?.mechanisms || []),
+            ...(f.measures?.strategies || []).map((s) => s.dimension || s)
+          ];
+          return dims.includes('resistance');
+        });
+        if (resistance) {
+          out.push({
+            ...c,
+            id: `prog.reframe.${exId}`,
+            signal: `ex:${exId}:load_context`,
+            text: `${c.text.replace(/— fatigue.*/, '')}— APE : baisse de reps compatible avec une hausse de résistance documentée (pas une régression isolée).`
+          });
+          continue;
+        }
+      }
+      out.push(c);
+    }
   });
 
   const sla = assessment?.sessionLoadAlignment28;

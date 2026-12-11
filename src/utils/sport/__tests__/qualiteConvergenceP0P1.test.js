@@ -333,3 +333,227 @@ describe('P0 — classification underexploration', () => {
     expect(classifyUnderexplorationRelation(row).status).not.toBe('executed_with_result');
   });
 });
+
+describe('Vague 2C — fidélité narration ↔ observedValues', () => {
+  it('FAIL si total de fenêtre du texte ≠ slotWindowTotal (528 vs 384, 48 vs 360)', async () => {
+    const { validateNarrativeAgainstObservedValues } = await import(
+      '../evaluation/claimAssertionIdentity.js'
+    );
+    const bad = validateNarrativeAgainstObservedValues({
+      title: 'Dips : deux occurrences',
+      body:
+        'occurrence du vendredi : total de fenêtre 528 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 48 répétitions sur 11 séances.',
+      observedValues: [
+        { id: 'slotWindowTotal:ex:503', value: 384, unit: 'reps_window_total' },
+        { id: 'slotWindowTotal:ex:103', value: 360, unit: 'reps_window_total' }
+      ]
+    });
+    expect(bad.ok).toBe(false);
+    expect(bad.status).toBe('fail');
+    expect(bad.findings.some((f) => f.kind === 'window_total_text_vs_observedValues')).toBe(true);
+  });
+
+  it('FAIL 612 vs 975 et 1187 vs 1151', async () => {
+    const { validateNarrativeAgainstObservedValues } = await import(
+      '../evaluation/claimAssertionIdentity.js'
+    );
+    expect(
+      validateNarrativeAgainstObservedValues({
+        body: 'occurrence : total de fenêtre 975 répétitions',
+        observedValues: [{ id: 'slotWindowTotal:ex:503', value: 612 }]
+      }).ok
+    ).toBe(false);
+    expect(
+      validateNarrativeAgainstObservedValues({
+        body: 'occurrence : total de fenêtre 1151 répétitions',
+        observedValues: [{ id: 'slotWindowTotal:ex:103', value: 1187 }]
+      }).ok
+    ).toBe(false);
+  });
+
+  it('PASS vérifié quand le texte reprend les slotWindowTotal', async () => {
+    const { validateNarrativeAgainstObservedValues } = await import(
+      '../evaluation/claimAssertionIdentity.js'
+    );
+    const ok = validateNarrativeAgainstObservedValues({
+      body:
+        'occurrence du vendredi : total de fenêtre 384 répétitions ; occurrence du lundi : total de fenêtre 360 répétitions.',
+      observedValues: [
+        { id: 'slotWindowTotal:ex:503', value: 384 },
+        { id: 'slotWindowTotal:ex:103', value: 360 }
+      ]
+    });
+    expect(ok.ok).toBe(true);
+    expect(ok.status).toBe('pass_verified');
+  });
+
+  it('FAIL wording « deux emplacements » si parallelCount > 2', async () => {
+    const { validateNarrativeAgainstObservedValues } = await import(
+      '../evaluation/claimAssertionIdentity.js'
+    );
+    const bad = validateNarrativeAgainstObservedValues({
+      body: 'Les deux emplacements restent des historiques distincts.',
+      observedValues: [{ id: 'parallelCount', value: 3 }]
+    });
+    expect(bad.ok).toBe(false);
+    expect(bad.findings[0].kind).toBe('two_occurrence_wording_with_n_gt_2');
+  });
+
+  it('composition publie les totaux de séances, pas le fingerprint recentReps', () => {
+    const snapshot = {
+      reps: {
+        // vendredi — 2×48 = 96
+        '2026-11-07_503': 48,
+        '2026-11-14_503': 48,
+        // lundi — 3×40 = 120
+        '2026-11-03_103': 40,
+        '2026-11-10_103': 40,
+        '2026-11-17_103': 40
+      }
+    };
+    const rows = [
+      {
+        discovery: {
+          kind: 'disc_structural_memory',
+          title: 'Dips A',
+          body: 'a',
+          informativeValue: 80,
+          metrics: {
+            exerciseId: '503',
+            name: 'Dips',
+            dates: ['2026-11-07', '2026-11-14'],
+            // fingerprint trompeur (style Vague 2B)
+            recentReps: 528,
+            prevReps: 447,
+            totalReps: 528,
+            sessionCount: 2
+          }
+        },
+        informativeValue: 80
+      },
+      {
+        discovery: {
+          kind: 'disc_format_consolidation',
+          title: 'Dips B',
+          body: 'b',
+          informativeValue: 78,
+          metrics: {
+            exerciseId: '103',
+            name: 'Dips',
+            dates: ['2026-11-03', '2026-11-10', '2026-11-17'],
+            recentReps: 48,
+            prevReps: 42,
+            totalReps: 48,
+            sessionCount: 3
+          }
+        },
+        informativeValue: 78
+      }
+    ];
+    const applied = applyParallelTrajectoryComposition(rows, {
+      voiceKey: 'quarter',
+      window: { start: '2026-09-10', end: '2026-12-10' },
+      snapshot
+    });
+    const composed = applied.rows.find(
+      (r) => r.discovery?.kind === 'disc_composed_parallel_trajectories'
+    );
+    expect(composed).toBeTruthy();
+    const body = composed.discovery.body || '';
+    expect(body).not.toMatch(/total de fenêtre 528/);
+    expect(body).not.toMatch(/total de fenêtre 48/);
+    expect(body).toMatch(/total de fenêtre 96|96 répétitions/);
+    expect(body).toMatch(/total de fenêtre 120|120 répétitions/);
+    expect(body).not.toMatch(/Chacun progresse par rapport à sa propre période antérieure/);
+    const ovs = composed.discovery.metrics?.observedValues || [];
+    expect(ovs.some((v) => v.id === 'slotWindowTotal:ex:503' && v.value === 96)).toBe(true);
+    expect(ovs.some((v) => v.id === 'slotWindowTotal:ex:103' && v.value === 120)).toBe(true);
+    expect(composed.discovery.metrics?.narrativeAuthority).toBe('slot_session_totals');
+  });
+
+  it('3 occurrences : pas de « deux emplacements » ni paires globales implicites', () => {
+    const snapshot = {
+      reps: {
+        '2026-06-02_1': 36,
+        '2026-07-02_1': 36,
+        '2026-08-02_1': 36,
+        '2026-09-02_1': 36,
+        '2026-10-02_1': 36,
+        '2026-11-02_1': 36,
+        '2026-06-03_2': 36,
+        '2026-07-03_2': 36,
+        '2026-08-03_2': 36,
+        '2026-09-03_2': 36,
+        '2026-10-03_2': 36,
+        '2026-11-03_2': 36,
+        '2026-06-04_3': 36,
+        '2026-07-04_3': 36,
+        '2026-08-04_3': 36,
+        '2026-09-04_3': 36,
+        '2026-10-04_3': 36,
+        '2026-11-04_3': 36,
+        '2026-11-11_3': 36,
+        '2026-11-18_3': 36,
+        '2026-11-25_3': 36,
+        '2026-12-02_3': 36,
+        '2026-12-08_3': 36
+      }
+    };
+    const mk = (id, dates, iv) => ({
+      discovery: {
+        kind: 'disc_structural_memory',
+        title: `Curl marteau ${id}`,
+        body: 'x',
+        informativeValue: iv,
+        metrics: {
+          exerciseId: id,
+          name: 'Curl marteau',
+          dates,
+          sessionCount: dates.length,
+          totalReps: dates.length * 36
+        }
+      },
+      informativeValue: iv
+    });
+    const applied = applyParallelTrajectoryComposition(
+      [
+        mk('1', ['2026-06-02', '2026-07-02', '2026-08-02', '2026-09-02', '2026-10-02', '2026-11-02'], 80),
+        mk('2', ['2026-06-03', '2026-07-03', '2026-08-03', '2026-09-03', '2026-10-03', '2026-11-03'], 78),
+        mk(
+          '3',
+          [
+            '2026-06-04',
+            '2026-07-04',
+            '2026-08-04',
+            '2026-09-04',
+            '2026-10-04',
+            '2026-11-04',
+            '2026-11-11',
+            '2026-11-18',
+            '2026-11-25',
+            '2026-12-02',
+            '2026-12-08'
+          ],
+          76
+        )
+      ],
+      {
+        voiceKey: 'half',
+        window: { start: '2026-06-11', end: '2026-12-10' },
+        snapshot
+      }
+    );
+    const composed = applied.rows.find(
+      (r) => r.discovery?.kind === 'disc_composed_parallel_trajectories'
+    );
+    expect(composed).toBeTruthy();
+    expect(composed.discovery.metrics?.observedValues?.find((v) => v.id === 'parallelCount')?.value).toBe(
+      3
+    );
+    expect(composed.discovery.body).not.toMatch(/Les deux emplacements restent/);
+    expect(composed.discovery.body).toMatch(/3 occurrences|ces 3 occurrences/i);
+    expect(composed.discovery.body).toMatch(/sous-comparaisons|aucune équivalence/i);
+    // Portée temporelle : obs commence avant publication
+    expect(composed.discovery.body).toMatch(/Fenêtre d’observation|contexte historique/i);
+  });
+});

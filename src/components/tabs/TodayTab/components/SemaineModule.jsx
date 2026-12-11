@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './SemaineModule.css';
 import { getWeekNumber, getDateStr, addDays } from '../../../../utils/dateUtils';
 import {
   startOfIsoWeek,
   endOfIsoWeek,
-  jumpToSameWeekdayInWeek
+  jumpToSameWeekdayInWeek,
+  buildIsoWeekStrip,
+  formatIsoWeekRangeLabel,
+  centerChildInScrollContainer
 } from '../../../../utils/sport/todayWeekNav';
 
 const DN = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-const MS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 
 const pad = (n) => String(n).padStart(2, '0');
 const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -17,12 +19,6 @@ const startDay = (d) => {
   x.setHours(12, 0, 0, 0);
   return x;
 };
-const fmtShort = (d) => `${d.getDate()} ${MS[d.getMonth()]}`;
-const fmtRange = (mon, sun) =>
-  mon.getMonth() === sun.getMonth()
-    ? `${mon.getDate()}–${sun.getDate()} ${MS[mon.getMonth()]}`
-    : `${fmtShort(mon)} – ${fmtShort(sun)}`;
-
 function weekProgress(sessions, mon, plannedPerWeek) {
   let done = 0;
   let part = 0;
@@ -86,7 +82,8 @@ export default function SemaineModule({
   onSaveProgramNote,
   plannedPerWeek = 6,
   restDays = [6],
-  weeksBack = 52
+  weeksBack = 52,
+  weeksForward = 8
 }) {
   const todayD = useMemo(() => startDay(today || new Date()), [today ? keyOf(startDay(today)) : 'now']); // eslint-disable-line react-hooks/exhaustive-deps
   const todayYmd = keyOf(todayD);
@@ -98,8 +95,11 @@ export default function SemaineModule({
   const selSun = endOfIsoWeek(sel);
   const selMonKey = keyOf(selMon);
   const thisMon = startOfIsoWeek(todayD);
-  const isCurrentWeek = keyOf(selMon) === keyOf(thisMon);
+  const thisMonKey = keyOf(thisMon);
+  const isCurrentWeek = selMonKey === thisMonKey;
   const weekNo = getWeekNumber(selMon);
+  const referenceYear = todayD.getFullYear();
+  const selectedRangeLabel = formatIsoWeekRangeLabel(selMon, selSun, { referenceYear });
 
   const [showJump, setShowJump] = useState(false);
   const [jumpVal, setJumpVal] = useState('');
@@ -107,34 +107,55 @@ export default function SemaineModule({
   const [noteDraft, setNoteDraft] = useState('');
   const pillsRef = useRef(null);
   const pillRefs = useRef({});
+  const lastCenteredKeyRef = useRef(null);
+  const userPickedWeekRef = useRef(false);
 
   const weeks = useMemo(() => {
-    const list = [];
-    for (let i = weeksBack; i >= 0; i--) {
-      const mon = addDays(thisMon, -i * 7);
-      mon.setHours(12, 0, 0, 0);
-      const sun = addDays(mon, 6);
-      const prog = weekProgress(sessions, mon, plannedPerWeek);
-      const mk = keyOf(mon);
-      list.push({
-        mon,
-        sun,
-        key: mk,
-        weekNo: getWeekNumber(mon),
-        range: fmtRange(mon, sun),
-        isLive: mk === keyOf(thisMon),
-        hasNote: Boolean(programNotes[mk]),
-        prog
-      });
-    }
-    return list;
-  }, [thisMon, weeksBack, sessions, plannedPerWeek, programNotes]);
+    const strip = buildIsoWeekStrip({
+      anchorMonday: thisMon,
+      weeksBack,
+      weeksForward,
+      referenceYear
+    });
+    return strip.map((w) => ({
+      ...w,
+      hasNote: Boolean(programNotes[w.key]),
+      prog: weekProgress(sessions, w.mon, plannedPerWeek)
+    }));
+  }, [thisMonKey, weeksBack, weeksForward, referenceYear, sessions, plannedPerWeek, programNotes]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const el = pillRefs.current[selMonKey];
-    if (el && typeof el.scrollIntoView === 'function') {
-      el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-    }
+  // Positionne le bandeau uniquement quand la semaine sélectionnée change
+  // (pas à chaque coche / save / re-render sessions).
+  useLayoutEffect(() => {
+    const container = pillsRef.current;
+    const child = pillRefs.current[selMonKey];
+    if (!container || !child) return undefined;
+
+    const preferSmooth = userPickedWeekRef.current || lastCenteredKeyRef.current != null;
+    const behavior =
+      preferSmooth && typeof window !== 'undefined' &&
+      !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+        ? 'smooth'
+        : 'auto';
+
+    let cancelled = false;
+    const run = () => {
+      if (cancelled) return;
+      if (centerChildInScrollContainer(container, child, { behavior })) {
+        lastCenteredKeyRef.current = selMonKey;
+        userPickedWeekRef.current = false;
+      }
+    };
+
+    run();
+    // 2e frame : largeur réelle après police / layout (évite bandeau collé à gauche au mount).
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(run);
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+    };
   }, [selMonKey]);
 
   const note = programNotes[selMonKey] || '';
@@ -159,26 +180,36 @@ export default function SemaineModule({
     if (!guard()) return;
     let next = startDay(d);
     if (keyOf(next) > todayYmd) next = todayD;
+    // Changement de jour : recentrer seulement si la semaine ISO change (effet via selMonKey).
+    userPickedWeekRef.current = true;
     onSelectDate?.(next);
   };
 
   const goWeek = (delta) => {
     if (!guard()) return;
     const targetMon = addDays(selMon, delta * 7);
-    if (delta > 0 && keyOf(targetMon) > keyOf(thisMon)) return;
+    if (delta > 0 && keyOf(targetMon) > thisMonKey) return;
     const oldest = addDays(thisMon, -weeksBack * 7);
     if (keyOf(targetMon) < keyOf(oldest)) return;
+    userPickedWeekRef.current = true;
     const next = jumpToSameWeekdayInWeek(sel, targetMon, todayD);
     onSelectDate?.(next);
   };
 
   const goCurrentWeek = () => {
     if (!guard()) return;
+    userPickedWeekRef.current = true;
     onSelectDate?.(todayD);
   };
 
-  const pickWeek = (mon) => {
+  const pickWeek = (mon, isFuture = false) => {
     if (!guard()) return;
+    if (isFuture) {
+      userPickedWeekRef.current = true;
+      onSelectDate?.(todayD);
+      return;
+    }
+    userPickedWeekRef.current = true;
     const next = jumpToSameWeekdayInWeek(sel, mon, todayD);
     onSelectDate?.(next);
   };
@@ -211,8 +242,8 @@ export default function SemaineModule({
     setNoteDraft('');
   };
 
-  const canNext = keyOf(selMon) < keyOf(thisMon);
-  const canPrev = keyOf(selMon) > keyOf(addDays(thisMon, -weeksBack * 7));
+  const canNext = selMonKey < thisMonKey;
+  const canPrev = selMonKey > keyOf(addDays(thisMon, -weeksBack * 7));
 
   return (
     <section className="wk" aria-label="Navigation semaine">
@@ -226,6 +257,15 @@ export default function SemaineModule({
             {weeks.map((w) => {
               const pct = Math.round(w.prog.score * 100);
               const barCls = pct >= 90 ? 'full' : pct >= 40 ? 'mid' : '';
+              const selected = w.key === selMonKey;
+              const cls = [
+                'wk-pill',
+                selected && 'on',
+                w.isLive && 'live',
+                w.isFuture && 'future'
+              ]
+                .filter(Boolean)
+                .join(' ');
               return (
                 <button
                   key={w.key}
@@ -234,9 +274,17 @@ export default function SemaineModule({
                   ref={(el) => {
                     pillRefs.current[w.key] = el;
                   }}
-                  className={`wk-pill${w.key === selMonKey ? ' on' : ''}`}
-                  onClick={() => pickWeek(w.mon)}
-                  aria-pressed={w.key === selMonKey}
+                  className={cls}
+                  onClick={() => pickWeek(w.mon, w.isFuture)}
+                  aria-pressed={selected}
+                  aria-current={w.isLive ? 'true' : undefined}
+                  title={
+                    w.isFuture
+                      ? 'Semaine à venir'
+                      : w.isLive
+                        ? 'Semaine en cours'
+                        : `Semaine ${w.weekNo}`
+                  }
                 >
                   <span className="wk-lbl">
                     <b>S{w.weekNo}</b>
@@ -245,7 +293,7 @@ export default function SemaineModule({
                     {w.hasNote ? <i className="wk-chg" title="Programme modifié" /> : null}
                   </span>
                   <span className="wk-pg" aria-hidden="true">
-                    <i className={barCls} style={{ width: `${pct}%` }} />
+                    <i className={barCls} style={{ width: `${w.isFuture ? 0 : pct}%` }} />
                   </span>
                 </button>
               );
@@ -265,9 +313,7 @@ export default function SemaineModule({
           Semaine {weekNo}
           {isCurrentWeek ? ' · en cours' : ''}
         </span>
-        <span>
-          {fmtShort(selMon)} – {fmtShort(selSun)} {selSun.getFullYear()}
-        </span>
+        <span>{selectedRangeLabel}</span>
         <span>
           <b>
             {stats.done + stats.part} / {plannedPerWeek}
@@ -359,6 +405,7 @@ export default function SemaineModule({
             value={jumpVal}
             onChange={(e) => {
               setJumpVal(e.target.value);
+              userPickedWeekRef.current = true;
               onJumpDate(e.target.value);
             }}
           />

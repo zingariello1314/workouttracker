@@ -1,0 +1,102 @@
+﻿diff --git a/assistant/momentum_assistant/pairing.py b/assistant/momentum_assistant/pairing.py
+index 20296383..65465171 100644
+--- a/assistant/momentum_assistant/pairing.py
++++ b/assistant/momentum_assistant/pairing.py
+@@ -117,11 +117,54 @@ class PairingStore:
+             # le contrat post-redémarrage ne peut pas être garanti — journalisé par l'appelant si besoin.
+             pass
+ 
++    def _refresh_durable_locks_from_disk(self) -> None:
++        """Relit privacy_locks.json écrit par le pont hôte même si lock_owner n'a pas abouti live.
++
++        Fenêtre résiduelle : au plus une requête déjà en cours ; le prochain get_session /
++        challenge voit le fichier. Ne remplace pas revoke_owner mémoire quand le POST live OK.
++        """
++        path = self._state_path
++        if path is None or not path.is_file():
++            return
++        try:
++            data = json.loads(path.read_text(encoding="utf-8"))
++        except (OSError, json.JSONDecodeError):
++            return
++        if not isinstance(data, dict):
++            return
++        locked = data.get("lockedOwners") or {}
++        epochs = data.get("lockEpoch") or {}
++        if not isinstance(locked, dict):
++            return
++        # Remplace l'ensemble pour refléter aussi les unlocks hôte.
++        next_locked: dict[str, float] = {}
++        for key, value in locked.items():
++            owner = str(key).strip()
++            if not owner:
++                continue
++            try:
++                next_locked[owner] = float(value)
++            except (TypeError, ValueError):
++                next_locked[owner] = time.time()
++        self._locked_owners = next_locked
++        if isinstance(epochs, dict):
++            next_epochs: dict[str, int] = {}
++            for key, value in epochs.items():
++                owner = str(key).strip()
++                if not owner:
++                    continue
++                try:
++                    next_epochs[owner] = int(value)
++                except (TypeError, ValueError):
++                    next_epochs[owner] = 1
++            self._lock_epoch = next_epochs
++
+     def is_owner_locked(self, durable_owner_id: str | None) -> bool:
+         owner = (durable_owner_id or "").strip()
+         if not owner:
+             return False
+         with self._lock:
++            self._refresh_durable_locks_from_disk()
+             return owner in self._locked_owners
+ 
+     def lock_epoch(self, durable_owner_id: str | None) -> int:
+@@ -179,6 +222,7 @@ class PairingStore:
+ 
+     def create_challenge(self, *, durable_owner_id: str | None = None) -> dict:
+         with self._lock:
++            self._refresh_durable_locks_from_disk()
+             owner = str(durable_owner_id) if durable_owner_id else None
+             if owner and owner in self._locked_owners:
+                 return {
+@@ -249,15 +293,12 @@ class PairingStore:
+             }, None
+ 
+     def validate_session(self, token: str, *, origin: str | None) -> bool:
+-        with self._lock:
+-            sess = self._sessions.get(token)
+-            if sess is None or sess.revoked:
+-                return False
+-            if time.time() > sess.expires_at:
+-                return False
+-            if origin and sess.origin != origin:
+-                return False
+-            return True
++        sess = self.get_session(token)
++        if sess is None:
++            return False
++        if origin and sess.origin != origin:
++            return False
++        return True
+ 
+     def get_session(self, token: str) -> BrowserSession | None:
+         with self._lock:
+@@ -266,6 +307,12 @@ class PairingStore:
+                 return None
+             if time.time() > sess.expires_at:
+                 return None
++            # Échec fermé proportionné : verrou disque hôte ⇒ session morte sans attendre restart.
++            self._refresh_durable_locks_from_disk()
++            owner = (sess.durable_owner_id or "").strip()
++            if owner and owner in self._locked_owners:
++                sess.revoked = True
++                return None
+             return sess
+ 
+     def durable_owner_id(self, token: str) -> str | None:

@@ -1,0 +1,43 @@
+{
+  "schema": "momentum.vagueQ02.summary.v3",
+  "generatedAt": "2026-12-11T02:45:00+01:00",
+  "fingerprintTargetNode": "a58e35de",
+  "verdict": "GO_WITH_RESERVES",
+  "verdictLabelFr": "GO avec réserves",
+  "verdictReason": "Parité calendaire end=2026-12-11 OK (digest a58e35de). H2–H7 PASS ; H4/H6 bouclés avec captures carte+inspecteur. H1 PASS_WITH_RESERVE (±1–2 UI ALL). Résidu documenté : 975 sur kinds non-parallèles + memberFingerprints. Pas de nouveau producteur, pas de mutation IDB, pas de commit, M3 inchangée.",
+  "hChecks": {
+    "H1": "PASS_WITH_RESERVE",
+    "H2": "PASS",
+    "H3": "PASS",
+    "H4": "PASS",
+    "H5": "PASS",
+    "H6": "PASS",
+    "H7": "PASS",
+    "H8": "PASS_QUALITATIVE"
+  },
+  "dom": {
+    "originHypothesis": "CONFIRMED",
+    "result": "EXECUTED",
+    "globalStrictPass": false,
+    "verdict": "GO_WITH_RESERVES"
+  },
+  "sameEndReplay": {
+    "end": "2026-12-11",
+    "timezone": "Europe/Paris",
+    "digest": "a58e35de",
+    "integrityOk": true
+  },
+  "reserves": [
+    "H1: UI ALL 58/119/125 vs Node published 60/120/126 — titres échantillonnés présents Node",
+    "975: disc_repertoire repsNow:ex:503 + disc_exercise_progress windowTotalReps — autre cumul single-slot ; ne pas supprimer sans preuve",
+    "memberFingerprints parallèle : recentReps 975 + sum_mean_sample_mismatch (métadonnée, OV parallèles 612/660 corrects)",
+    "H8: latence non instrumentée en ms"
+  ],
+  "proseRealDefectsReconciled": 0,
+  "counters774vs805": "EXPLAINED_NOT_ANOMALY",
+  "engineChangesThisPass": false,
+  "commit": false,
+  "m3": "unsigned_not_reopened",
+  "nextWaves": ["Q03", "Q04", "Q05"],
+  "chatgptPack": "diagnostics/qualite-convergence-2026-12-10/vague-q02/chatgpt-pack/"
+}

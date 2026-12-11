@@ -59,6 +59,7 @@ import { todayExerciseVisualGroup, todayFocusTags, uniqueTodayExerciseGroups } f
 import PushupChallengeTodayPanel from './TodayTab/components/PushupChallengeTodayPanel.jsx';
 import GtgTodaySchedulePanel from './TodayTab/components/GtgTodaySchedulePanel.jsx';
 import SemaineModule from './TodayTab/components/SemaineModule.jsx';
+import ApeProposalsPanel from './TodayTab/components/ApeProposalsPanel.jsx';
 import { buildSemaineModuleSessions } from '../../utils/sport/buildSemaineModuleSessions';
 import {
   getExerciseWeightUiMode,
@@ -1721,6 +1722,7 @@ const TodayTab = () => {
         restDays={semaineBundle.restDays}
         weeksBack={52}
       />
+      <ApeProposalsPanel dateStr={getDateStr(currentDate)} />
     </div>
   );
 

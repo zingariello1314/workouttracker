@@ -1,0 +1,52 @@
+{
+  "hit": [
+    {
+      "text": "Feedback de session",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "hasWorkoutChrome": true,
+  "sample": [
+    "Ffigv_16440",
+    "SE DÉCONNECTER",
+    "🏠Accueil",
+    "📊Tableau de bord",
+    "🏋️Sport",
+    "⚡Quêtes",
+    "📖Apprentissage",
+    "🧊Rubik's cube",
+    "📚Livres",
+    "🧠TikTop",
+    "💻Code",
+    "💰Finance",
+    "◈Momentum Intelligence",
+    "⚙️Paramètres",
+    "🫀Anatomie",
+    "🧠Récap",
+    "📅Aujourd'hui",
+    "✏️Saisie",
+    "🎯Programme",
+    "🚭Arrêt addiction",
+    "🥗Nutrition",
+    "💪Banque",
+    "📸Suivi Corporel",
+    "🏃Défis",
+    "🗓️Calendrier",
+    "📊Graphiques",
+    "🏆Performances",
+    "📉Analyses & prévisions",
+    "⌚Garmin",
+    "☰",
+    "Profil",
+    "SpotifyNon connecté",
+    "Aujourd'hui",
+    "7 jours",
+    "30 jours",
+    "3 mois",
+    "6 mois",
+    "1 an",
+    "2 ans",
+    "Toujours"
+  ]
+}

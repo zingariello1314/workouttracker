@@ -284,17 +284,35 @@ export function buildAnalyticalAudit({
           conflicts: check.conflicts
         });
       }
-      // Mission 32 — traçabilité pass / fail / noncomparable / not_evaluated
+      // Mission 32/2C — traçabilité discriminante :
+      // pass_verified | pass_no_conflict | fail | noncomparable | insufficient_fields | not_evaluated
       const hardSum = (check.conflicts || []).find((c) => c.metric === 'sum_mean_sample_consistency');
+      const narrConflict = (check.conflicts || []).find(
+        (c) =>
+          c.metric === 'window_total_text_vs_observedValues' ||
+          c.metric === 'two_occurrence_wording_with_n_gt_2' ||
+          c.metric === 'session_count_prose_vs_population'
+      );
       const noncomp = (check.notes || []).find((n) => n.metric === 'sum_mean_sample_noncomparable');
+      const narrVerified = (check.notes || []).find((n) => n.metric === 'narrative_slot_totals_verified');
+      const narrInsufficient = (check.notes || []).find(
+        (n) => n.metric === 'narrative_check_insufficient_fields'
+      );
       let status = 'not_evaluated';
       let reason = 'insufficient_numeric_triple';
-      if (hardSum) {
+      if (hardSum || narrConflict || !check.ok) {
         status = 'fail';
-        reason = hardSum.note || 'same_population_required';
+        reason =
+          hardSum?.note ||
+          narrConflict?.note ||
+          check.issue ||
+          'card_claim_or_narrative_conflict';
       } else if (noncomp) {
         status = 'noncomparable';
         reason = noncomp.note || 'populations_not_bound_skip_triple';
+      } else if (narrVerified) {
+        status = 'pass';
+        reason = 'narrative_slot_totals_verified';
       } else if (
         (slim?.metrics?.recentReps != null ||
           slim?.metrics?.windowTotalReps != null ||
@@ -311,9 +329,12 @@ export function buildAnalyticalAudit({
         (slim?.metrics?.windowMeanPerSession != null &&
           (slim?.metrics?.sessionCount != null || slim?.metrics?.windowSessionCount != null))
       ) {
-        // Totaux présents (y compris alias totalReps des producteurs) sans conflit hard.
+        // Totaux présents sans conflit hard — pas une exactitude démontrée du texte.
         status = 'pass';
-        reason = 'bound_or_no_conflict';
+        reason = 'no_known_conflict_not_fully_verified';
+      } else if (narrInsufficient) {
+        status = 'not_evaluated';
+        reason = 'insufficient_fields';
       }
       // Mission 33 — enregistrer aussi not_evaluated (preuves indisponibles)
       populationMetricChecks.push({
@@ -322,9 +343,27 @@ export function buildAnalyticalAudit({
         period: period || null,
         status,
         reason,
-        measures: hardSum?.card || noncomp?.card || null,
-        conflicts: hardSum ? [hardSum] : [],
-        notes: noncomp ? [noncomp] : []
+        verificationStrength:
+          reason === 'narrative_slot_totals_verified' || reason === 'bound_triple_consistent'
+            ? 'verified'
+            : reason === 'no_known_conflict_not_fully_verified'
+              ? 'absence_of_detected_conflict'
+              : status === 'fail'
+                ? 'conflict'
+                : 'insufficient',
+        measures: hardSum?.card || narrConflict || noncomp?.card || null,
+        conflicts: (check.conflicts || []).filter(
+          (c) =>
+            c.metric === 'sum_mean_sample_consistency' ||
+            c.metric === 'window_total_text_vs_observedValues' ||
+            c.metric === 'two_occurrence_wording_with_n_gt_2' ||
+            c.metric === 'session_count_prose_vs_population'
+        ),
+        notes: [
+          ...(noncomp ? [noncomp] : []),
+          ...(narrVerified ? [narrVerified] : []),
+          ...(narrInsufficient ? [narrInsufficient] : [])
+        ]
       });
     }
   };
@@ -741,16 +780,28 @@ export function buildAnalyticalAudit({
       cardClaimDivergences: cardClaimDivergences.slice(0, 80),
       cardClaimDivergenceCount: cardClaimDivergences.length,
       populationMetricChecks: {
-        schema: 'momentum.populationMetricChecks.v1',
-        note: 'Absence de fail ≠ exactitude prouvée. noncomparable = populations non liées (M31).',
+        schema: 'momentum.populationMetricChecks.v2',
+        note:
+          'pass avec reason=no_known_conflict_not_fully_verified ≠ exactitude démontrée. ' +
+          'pass + narrative_slot_totals_verified / bound_triple_consistent = vérification numérique. ' +
+          'noncomparable = populations non liées (M31). rows capped for export size.',
         counts: {
           pass: populationMetricChecks.filter((r) => r.status === 'pass').length,
           fail: populationMetricChecks.filter((r) => r.status === 'fail').length,
           noncomparable: populationMetricChecks.filter((r) => r.status === 'noncomparable').length,
           not_evaluated: populationMetricChecks.filter((r) => r.status === 'not_evaluated').length,
-          recorded: populationMetricChecks.length
+          recorded: populationMetricChecks.length,
+          verified: populationMetricChecks.filter((r) => r.verificationStrength === 'verified')
+            .length,
+          absence_of_detected_conflict: populationMetricChecks.filter(
+            (r) => r.verificationStrength === 'absence_of_detected_conflict'
+          ).length,
+          detailRowsExported: Math.min(populationMetricChecks.length, 800),
+          detailRowsTruncated: populationMetricChecks.length > 800
         },
-        rows: populationMetricChecks.slice(0, 400)
+        truncationNote:
+          'rows is capped at 800 for export size; counts.recorded is the full count.',
+        rows: populationMetricChecks.slice(0, 800)
       },
       multiWindowLegacyIds: [
         ...new Set(

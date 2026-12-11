@@ -5,6 +5,10 @@
 import { getExerciseVolumeFromLog } from '../exerciseLoadVolume';
 import { collectDedupedCheckedVolumeKeys } from '../trainingLoadUtils';
 import { isDateInRecapWindow } from './recapMuscleLoadEngine';
+import {
+  buildApeProgressionContext,
+  enrichProgressionInsightsWithApe
+} from './ape/apeProgressionContext.js';
 
 /** @typedef {'strength'|'hypertrophy'|'volume'|'technical'|'deload'|'fatigue_accumulated'|'stall'|'regression'|'neutral'} ProgressionType */
 
@@ -266,7 +270,7 @@ export function collectExerciseSessionSummaries(workoutData, exerciseId, window 
  * @param {(id: number|string) => string} [getExerciseNameById]
  * @returns {ProgressionInsight[]}
  */
-export function computeProgressionInsights(workoutData, window, getExerciseNameById) {
+export function computeProgressionInsights(workoutData, window, getExerciseNameById, opts = {}) {
   if (!workoutData) return [];
 
   const byEx = new Map();
@@ -307,7 +311,20 @@ export function computeProgressionInsights(workoutData, window, getExerciseNameB
     });
   }
 
-  return insights.sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+  let ranked = insights.sort((a, b) => (b.confidence || 0) - (a.confidence || 0));
+
+  // §13.4 — faits APE : ne pas publier une « régression » contredite par hausse de lest.
+  if (opts?.apeContext !== false) {
+    const apeContext =
+      opts.apeContext ||
+      buildApeProgressionContext(workoutData, {
+        program: opts.program || opts.activeProgram || null,
+        window
+      });
+    ranked = enrichProgressionInsightsWithApe(ranked, apeContext);
+  }
+
+  return ranked;
 }
 
 /** Progression utile au panneau Repères — pas les messages « stable / neutre ». */

@@ -1,0 +1,51 @@
+{
+  "schema": "momentum.vagueQ02.validatorCoverageTaxonomy.v1",
+  "fingerprint": "a58e35de",
+  "globalPopulationMetricChecks": {
+    "recorded": 805,
+    "detailRowsExported": 800,
+    "detailRowsTruncated": true,
+    "truncationNote": "5 lignes absentes du détail exporté ; counts.recorded fait foi",
+    "buckets": {
+      "verified_numeric": {
+        "count": 17,
+        "reason": "narrative_slot_totals_verified",
+        "meaning": "Égalité numérique texte « total de fenêtre N » ↔ slotWindowTotal réellement calculée"
+      },
+      "no_conflict_not_fully_verified": {
+        "count": 49,
+        "reason": "no_known_conflict_not_fully_verified",
+        "meaning": "Absence de conflit détectable ≠ exactitude démontrée"
+      },
+      "not_evaluated_insufficient_fields": {
+        "count": 739,
+        "reason": "insufficient_fields / insufficient_numeric_triple",
+        "meaning": "Triple total/mean/n non lié, ou pas de mention comparable dans le texte"
+      },
+      "fail": { "count": 0 }
+    }
+  },
+  "parallelNarrativeWindowTotalCheck": {
+    "cards": 52,
+    "pass_verified": 17,
+    "insufficient_fields": 35,
+    "fail": 0,
+    "insufficient_fields_breakdown": {
+      "count": 35,
+      "allHaveSlotWindowTotalsInOV": true,
+      "allAreHabitualOrStableThesis": true,
+      "noneCiteTotalDeFenetreInBody": true,
+      "classification": "not_applicable_for_window_total_equality_check",
+      "explanation": "Ces 35 cartes narrent niveau habituel / reps par séance. Les OV portent encore slotWindowTotal, mais le contrôle d’égalité « total de fenêtre » ne s’applique pas faute de mention textuelle. Ce n’est ni missing data ni FAIL."
+    },
+    "negativeTestsPreserved": [
+      "528 vs 384",
+      "48 vs 360",
+      "975 vs 612",
+      "1151 vs 1187",
+      "two_occurrence_wording_with_n_gt_2"
+    ]
+  },
+  "doNotTargetArtificial100Percent": true,
+  "verdict": "TAXONOMY_DOCUMENTED"
+}

@@ -47,6 +47,7 @@ import {
   isLegacyCircuitHeaderExercise
 } from '../utils/circuits/legacyCircuitProgramSync';
 import { purgeSoftRemovedExercisesFromProgram } from '../utils/programPersistenceUtils';
+import ApeProgramProposalsPanel from './program/ApeProgramProposalsPanel.jsx';
 import { useTranslation } from '../utils/translations';
 import { useLanguage } from '../context/LanguageContext';
 import { LANGUAGES } from '../utils/translations/constants';
@@ -2240,6 +2241,8 @@ const ProgramDetailView = ({ program: programFromParent, onBack, onUpdateProgram
           </CardContent>
         </Card>
       ) : null}
+
+      <ApeProgramProposalsPanel />
 
       {/* Recherche globale d'exercices (tous les jours + variantes salle) */}
       <Card variant="sport" className="prog-surface mb-6">

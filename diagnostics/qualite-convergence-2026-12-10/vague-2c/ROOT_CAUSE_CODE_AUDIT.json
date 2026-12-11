@@ -1,0 +1,106 @@
+{
+  "schema": "momentum.vague2c.rootCauseCodeAudit.v1",
+  "fingerprint": {
+    "version": 5,
+    "repKeys": 884,
+    "checkedKeys": 890,
+    "weightKeys": 625,
+    "setLogKeys": 674,
+    "durationKeys": 1,
+    "gtgSyncDays": 6,
+    "challengeKeys": 1,
+    "programId": "default-program",
+    "garminSleepDays": 416,
+    "nameMapSize": 119,
+    "nameMapDigest": "a51a5bdf",
+    "totalReps": 37727,
+    "digest": "a58e35de",
+    "firstRepKey": "2026-01-05_101",
+    "lastRepKey": "2026-12-08_complementary_endurance_pushups",
+    "sources": {
+      "weightsField": "exerciseWeights",
+      "setLogsField": "exerciseSetLogs",
+      "gtgField": "enduranceData.gtg",
+      "programField": "context.activeProgram",
+      "garminField": "garmin.dailyMetrics",
+      "nameMapField": "context.nameMap"
+    }
+  },
+  "expectedFingerprint": "a58e35de",
+  "fingerprintMatch": true,
+  "contradictions": [
+    {
+      "id": "dips_window_totals_fingerprint_vs_session_sum",
+      "symptoms": {
+        "3m": {
+          "text": [
+            528,
+            48
+          ],
+          "ov": [
+            384,
+            360
+          ],
+          "extras": [
+            447,
+            42
+          ]
+        },
+        "6m": {
+          "text": [
+            975,
+            "non_chiffre"
+          ],
+          "ov": [
+            612,
+            660
+          ]
+        },
+        "1y": {
+          "text": [
+            1151,
+            1087
+          ],
+          "ov": [
+            1187,
+            1087
+          ]
+        }
+      },
+      "producers": {
+        "textPath": "parallelTrajectoryComposition.js → trajBits / exactTotalsBit / proximityBit via trajectories[].recentReps (sessionFingerprint / extractWindowTotalReps)",
+        "observedValuesPath": "parallelTrajectoryComposition.js → slotPopulations.windowTotalReps (sum of sessionTotals / snapshot session reps)",
+        "claimsPath": "buildAnalyticalAudit slimCard copies metrics.observedValues"
+      },
+      "cause": "Narration used fingerprint window totals (or mean-as-total) while OV used occurrence session sums — two aggregations under the same prose label « total de fenêtre ».",
+      "fix": "trajBits, exactTotalsBit, proximityBit, meanReps narrative now read slotPopulations only; narrativeAuthority=slot_session_totals; prev fingerprint deltas omitted from body; population label occurrence_session_sum.",
+      "tests": {
+        "positive": "composition publie les totaux de séances, pas le fingerprint recentReps",
+        "negative": "FAIL si total de fenêtre du texte ≠ slotWindowTotal (528 vs 384, 48 vs 360)"
+      }
+    },
+    {
+      "id": "multi_occurrence_two_placement_template",
+      "cause": "Hardcoded « Les deux emplacements » / pairBit for any composition size.",
+      "fix": "occurrenceCount-aware wording; pairBit abstains for n>2.",
+      "tests": {
+        "positive": "3 occurrences : pas de « deux emplacements »",
+        "negative": "FAIL wording deux emplacements si parallelCount > 2"
+      }
+    },
+    {
+      "id": "unjustified_allRising_progress_sentence",
+      "cause": "allRising from fingerprint deltas → « Chacun progresse… » even under stability thesis.",
+      "fix": "provenAllRising from early/late session means only; suppressed under habitual thesis."
+    },
+    {
+      "id": "temporal_obs_vs_publication",
+      "cause": "obsStart/obsEnd from union of session dates could precede publication window without prose distinction.",
+      "fix": "historicalContext + temporalScopeBit when observationBeyondPublication."
+    }
+  ],
+  "validator": {
+    "file": "claimAssertionIdentity.js#validateNarrativeAgainstObservedValues",
+    "auditWiring": "buildAnalyticalAudit populationMetricChecks v2 with verificationStrength"
+  }
+}

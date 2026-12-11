@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "enabled": false,
+  "startMode": "manual",
+  "startWithWindows": false,
+  "keepAliveAfterHost": false,
+  "preloadModel": false,
+  "modelKeepAlive": "5m",
+  "localOnly": true,
+  "microphoneDefaultClosed": true,
+  "operationalNotes": {
+    "startWithWindows": "non opérationnel sans autorisation explicite",
+    "keepAliveAfterHost": "onglet fermé ≠ signal fiable d'arrêt",
+    "on_open": "préparé ; non activé par défaut"
+  }
+}

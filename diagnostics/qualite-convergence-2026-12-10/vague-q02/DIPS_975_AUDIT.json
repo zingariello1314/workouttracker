@@ -1,0 +1,724 @@
+{
+  "schema": "momentum.vagueQ02.dips975Audit.v1",
+  "question": "Les cartes non-parallèles citant 975 parlent-elles d'un autre cumul légitime, ou d'une affirmation incorrecte ?",
+  "parallelReference": [
+    {
+      "id": "parallel_traj|ex:103+ex:503|span:recent30|sess:4|cal:12d3107|2",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : niveau stable à 48 reps sur les deux créneaux",
+      "period": "30d",
+      "population": {
+        "id": "2_storage_trajectories",
+        "label": "2 trajectoires Dips"
+      },
+      "metric": "parallel|ex:103+ex:503|span:recent30|sess:4|cal:12d3107",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "parallelCount",
+          "value": 2,
+          "unit": "trajectories",
+          "aggregation": "count"
+        },
+        {
+          "id": "habitualModalLevel",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mode",
+          "population": "union_sessions_both_slots",
+          "n": 6
+        },
+        {
+          "id": "habitualSessionCount",
+          "value": 6,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "union_sessions_both_slots"
+        },
+        {
+          "id": "habitualExceptionCount",
+          "value": 0,
+          "unit": "sessions",
+          "aggregation": "count"
+        },
+        {
+          "id": "slotSessionCount:ex:503",
+          "value": 4,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:503",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 4
+        },
+        {
+          "id": "slotWindowTotal:ex:503",
+          "value": 192,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        },
+        {
+          "id": "slotSessionCount:ex:103",
+          "value": 2,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:103",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 2
+        },
+        {
+          "id": "slotWindowTotal:ex:103",
+          "value": 96,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        }
+      ],
+      "bodySnippet": "Sur 6 séances au total (4+2 sur les créneaux) (2026-11-13 → 2026-12-04), le niveau par séance reste à 48 répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre. occurrence du vendredi : 48 reps/séance",
+      "producer": null
+    },
+    {
+      "id": "parallel_traj|ex:103+ex:503|span:quarter|sess:8|cal:14gzxoz|2",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+      "period": "3m",
+      "population": {
+        "id": "2_storage_trajectories",
+        "label": "2 trajectoires Dips"
+      },
+      "metric": "parallel|ex:103+ex:503|span:quarter|sess:8|cal:14gzxoz",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "parallelCount",
+          "value": 2,
+          "unit": "trajectories",
+          "aggregation": "count"
+        },
+        {
+          "id": "habitualModalLevel",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mode",
+          "population": "union_sessions_both_slots",
+          "n": 19
+        },
+        {
+          "id": "habitualSessionCount",
+          "value": 19,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "union_sessions_both_slots"
+        },
+        {
+          "id": "habitualExceptionCount",
+          "value": 4,
+          "unit": "sessions",
+          "aggregation": "count"
+        },
+        {
+          "id": "slotSessionCount:ex:503",
+          "value": 8,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:503",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 8
+        },
+        {
+          "id": "slotWindowTotal:ex:503",
+          "value": 384,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        },
+        {
+          "id": "slotSessionCount:ex:103",
+          "value": 11,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:103",
+          "value": 32.7,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 11
+        },
+        {
+          "id": "slotWindowTotal:ex:103",
+          "value": 360,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        }
+      ],
+      "bodySnippet": "Les deux créneaux de Dips restent dans une fourchette proche (384 et 360 répétitions ; écart maximal d’environ 7 %) entre le 2026-10-02 et le 2026-12-04. occurrence du vendredi : total de fenêtre 384 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 360 répétitio",
+      "producer": null
+    },
+    {
+      "id": "parallel_traj|ex:103+ex:503|span:long|sess:8|cal:1kbiumk|2",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+      "period": "6m",
+      "population": {
+        "id": "2_storage_trajectories",
+        "label": "2 trajectoires Dips"
+      },
+      "metric": "parallel|ex:103+ex:503|span:long|sess:8|cal:1kbiumk",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "parallelCount",
+          "value": 2,
+          "unit": "trajectories",
+          "aggregation": "count"
+        },
+        {
+          "id": "habitualModalLevel",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mode",
+          "population": "union_sessions_both_slots",
+          "n": 32
+        },
+        {
+          "id": "habitualSessionCount",
+          "value": 32,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "union_sessions_both_slots"
+        },
+        {
+          "id": "habitualExceptionCount",
+          "value": 7,
+          "unit": "sessions",
+          "aggregation": "count"
+        },
+        {
+          "id": "slotSessionCount:ex:503",
+          "value": 13,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:503",
+          "value": 47.1,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 13
+        },
+        {
+          "id": "slotWindowTotal:ex:503",
+          "value": 612,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        },
+        {
+          "id": "slotSessionCount:ex:103",
+          "value": 19,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:103",
+          "value": 34.7,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 19
+        },
+        {
+          "id": "slotWindowTotal:ex:103",
+          "value": 660,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        }
+      ],
+      "bodySnippet": "Les deux créneaux de Dips restent dans une fourchette proche (612 et 660 répétitions ; écart maximal d’environ 8 %) entre le 2026-08-10 et le 2026-12-04. occurrence du vendredi : total de fenêtre 612 répétitions sur 13 séances ; occurrence du lundi : total de fenêtre 660 répétiti",
+      "producer": null
+    },
+    {
+      "id": "parallel_traj|ex:103+ex:503|span:long|sess:25|cal:xm2261|2",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (31 et 24 séances)",
+      "period": "1y",
+      "population": {
+        "id": "2_storage_trajectories",
+        "label": "2 trajectoires Dips"
+      },
+      "metric": "parallel|ex:103+ex:503|span:long|sess:25|cal:xm2261",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "parallelCount",
+          "value": 2,
+          "unit": "trajectories",
+          "aggregation": "count"
+        },
+        {
+          "id": "habitualModalLevel",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mode",
+          "population": "union_sessions_both_slots",
+          "n": 55
+        },
+        {
+          "id": "habitualSessionCount",
+          "value": 55,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "union_sessions_both_slots"
+        },
+        {
+          "id": "habitualExceptionCount",
+          "value": 21,
+          "unit": "sessions",
+          "aggregation": "count"
+        },
+        {
+          "id": "slotSessionCount:ex:103",
+          "value": 31,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:103",
+          "value": 38.3,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 31
+        },
+        {
+          "id": "slotWindowTotal:ex:103",
+          "value": 1187,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        },
+        {
+          "id": "slotSessionCount:ex:503",
+          "value": 24,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:503",
+          "value": 45.3,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 24
+        },
+        {
+          "id": "slotWindowTotal:ex:503",
+          "value": 1087,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        }
+      ],
+      "bodySnippet": "Les deux créneaux de Dips restent dans une fourchette proche (1187 et 1087 répétitions ; écart maximal d’environ 9 %) entre le 2026-01-05 et le 2026-12-04. occurrence du lundi : total de fenêtre 1187 répétitions sur 31 séances ; occurrence du vendredi : total de fenêtre 1087 répé",
+      "producer": null
+    },
+    {
+      "id": "parallel_traj|ex:103+ex:503|span:long|sess:25|cal:xm2261|2",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (31 et 24 séances)",
+      "period": "2y",
+      "population": {
+        "id": "2_storage_trajectories",
+        "label": "2 trajectoires Dips"
+      },
+      "metric": "parallel|ex:103+ex:503|span:long|sess:25|cal:xm2261",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "parallelCount",
+          "value": 2,
+          "unit": "trajectories",
+          "aggregation": "count"
+        },
+        {
+          "id": "habitualModalLevel",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mode",
+          "population": "union_sessions_both_slots",
+          "n": 55
+        },
+        {
+          "id": "habitualSessionCount",
+          "value": 55,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "union_sessions_both_slots"
+        },
+        {
+          "id": "habitualExceptionCount",
+          "value": 21,
+          "unit": "sessions",
+          "aggregation": "count"
+        },
+        {
+          "id": "slotSessionCount:ex:103",
+          "value": 31,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:103",
+          "value": 38.3,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 31
+        },
+        {
+          "id": "slotWindowTotal:ex:103",
+          "value": 1187,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        },
+        {
+          "id": "slotSessionCount:ex:503",
+          "value": 24,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:503",
+          "value": 45.3,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 24
+        },
+        {
+          "id": "slotWindowTotal:ex:503",
+          "value": 1087,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        }
+      ],
+      "bodySnippet": "Les deux créneaux de Dips restent dans une fourchette proche (1187 et 1087 répétitions ; écart maximal d’environ 9 %) entre le 2026-01-05 et le 2026-12-04. occurrence du lundi : total de fenêtre 1187 répétitions sur 31 séances ; occurrence du vendredi : total de fenêtre 1087 répé",
+      "producer": null
+    },
+    {
+      "id": "parallel_traj|ex:103+ex:503|span:long|sess:25|cal:xm2261|2",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (31 et 24 séances)",
+      "period": "all",
+      "population": {
+        "id": "2_storage_trajectories",
+        "label": "2 trajectoires Dips"
+      },
+      "metric": "parallel|ex:103+ex:503|span:long|sess:25|cal:xm2261",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "parallelCount",
+          "value": 2,
+          "unit": "trajectories",
+          "aggregation": "count"
+        },
+        {
+          "id": "habitualModalLevel",
+          "value": 48,
+          "unit": "reps_per_session",
+          "aggregation": "mode",
+          "population": "union_sessions_both_slots",
+          "n": 55
+        },
+        {
+          "id": "habitualSessionCount",
+          "value": 55,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "union_sessions_both_slots"
+        },
+        {
+          "id": "habitualExceptionCount",
+          "value": 21,
+          "unit": "sessions",
+          "aggregation": "count"
+        },
+        {
+          "id": "slotSessionCount:ex:103",
+          "value": 31,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:103",
+          "value": 38.3,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 31
+        },
+        {
+          "id": "slotWindowTotal:ex:103",
+          "value": 1187,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        },
+        {
+          "id": "slotSessionCount:ex:503",
+          "value": 24,
+          "unit": "sessions",
+          "aggregation": "count",
+          "population": "occurrence_sessions"
+        },
+        {
+          "id": "slotMeanPerSession:ex:503",
+          "value": 45.3,
+          "unit": "reps_per_session",
+          "aggregation": "mean",
+          "population": "occurrence_sessions",
+          "n": 24
+        },
+        {
+          "id": "slotWindowTotal:ex:503",
+          "value": 1087,
+          "unit": "reps_window_total",
+          "aggregation": "sum",
+          "population": "occurrence_session_sum"
+        }
+      ],
+      "bodySnippet": "Les deux créneaux de Dips restent dans une fourchette proche (1187 et 1087 répétitions ; écart maximal d’environ 9 %) entre le 2026-01-05 et le 2026-12-04. occurrence du lundi : total de fenêtre 1187 répétitions sur 31 séances ; occurrence du vendredi : total de fenêtre 1087 répé",
+      "producer": null
+    }
+  ],
+  "cardsMentioning975": [
+    {
+      "id": "disc_repertoire|period:global|ep:na|aspect:default|t:tes mouvements de référence commencent à dispose|e:Pompes endurance (complémentaire",
+      "kind": "disc_repertoire",
+      "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni",
+      "period": "6m",
+      "population": {
+        "id": "recorded_activity",
+        "label": null
+      },
+      "metric": "period:global|repertoire|5602",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "totalReps",
+          "value": 5602,
+          "unit": "reps"
+        },
+        {
+          "id": "totalRepsSleep",
+          "value": 5602,
+          "unit": "reps"
+        },
+        {
+          "id": "repsNow:ex:complementary_endurance_pushups",
+          "value": 2700,
+          "unit": "reps"
+        },
+        {
+          "id": "monthReps:ex:complementary_endurance_pushups",
+          "value": 600,
+          "unit": "reps"
+        },
+        {
+          "id": "sessions30:ex:complementary_endurance_pushups",
+          "value": 6,
+          "unit": "sessions"
+        },
+        {
+          "id": "repsNow:ex:503",
+          "value": 975,
+          "unit": "reps"
+        },
+        {
+          "id": "monthReps:ex:503",
+          "value": 192,
+          "unit": "reps"
+        },
+        {
+          "id": "sessions30:ex:503",
+          "value": 4,
+          "unit": "sessions"
+        },
+        {
+          "id": "repsNow:ex:106",
+          "value": 960,
+          "unit": "reps"
+        },
+        {
+          "id": "monthReps:ex:106",
+          "value": 120,
+          "unit": "reps"
+        },
+        {
+          "id": "sessions30:ex:106",
+          "value": 2,
+          "unit": "sessions"
+        }
+      ],
+      "bodySnippet": "Pompes endurance (complémentaire): 2 700 cette période sur 600 en 30 jours (6 expositions sur 30 jours). Dips: 975 cette période sur 192 en 30 jours (4 expositions sur 30 jours). Relevés de genoux à la barre: 960 cette période sur 120 en 30 jours (2 expositions sur 30 jours). Ce ",
+      "producer": null
+    },
+    {
+      "id": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "kind": "disc_exercise_progress",
+      "title": "Dips: fréquence et volume par séance évoluent ensemble",
+      "period": "6m",
+      "population": {
+        "id": "recorded_activity",
+        "label": null
+      },
+      "metric": "ex:503|exercise_progress|text:dips : fréquence et volume par séance évoluent ensemble|le volume par séance de dips reste autour de ≈48 répétitions, avec peu de variation d’une séance à l’autre. cette trajec",
+      "window": null,
+      "observedValues": [
+        {
+          "id": "recentReps",
+          "value": 975,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionCount",
+          "value": 21,
+          "unit": "sessions"
+        },
+        {
+          "id": "windowTotalReps",
+          "value": 975,
+          "unit": "reps"
+        },
+        {
+          "id": "prevWindowTotalReps",
+          "value": 112,
+          "unit": "reps"
+        },
+        {
+          "id": "windowMeanPerSession",
+          "value": 46.4,
+          "unit": "reps"
+        },
+        {
+          "id": "arcEarlyMean",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "arcLateMean",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-02",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-16",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-10-30",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-06",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-13",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-20",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-11-27",
+          "value": 48,
+          "unit": "reps"
+        },
+        {
+          "id": "sessionReps:2026-12-04",
+          "value": 48,
+          "unit": "reps"
+        }
+      ],
+      "bodySnippet": "Le volume par séance de Dips reste autour de ≈48 répétitions, avec peu de variation d’une séance à l’autre. Cette trajectoire (enregistrement distinct) s’arrête au 4 décembre 2026 — créneau typique: vendredi; une autre ligne porte le même nom sans être fusionnée. Le total change ",
+      "producer": null
+    }
+  ],
+  "claimsMentioning975": [],
+  "publishedMentionsFromSummary": [],
+  "interpretationNotes": [
+    {
+      "id": "disc_repertoire|period:global|ep:na|aspect:default|t:tes mouvements de référence commencent à dispose|e:Pompes endurance (complémentaire",
+      "verdict": "LEGITIMATE_OTHER_CUMUL_PENDING_CROSSCHECK",
+      "kind": "disc_repertoire",
+      "metric": "repsNow:ex:503",
+      "population": "recorded_activity / single storage id ex:503",
+      "window": "période carte 6m (texte « cette période ») vs monthReps=192 (30j)",
+      "proof": "OV repsNow:ex:503=975 ; body « Dips: 975 cette période sur 192 en 30 jours »",
+      "vsParallel6m": "slotWindowTotal:ex:503=612 (occurrence_session_sum, fenêtre obs. 2026-08-10→2026-12-04, 13 séances)",
+      "note": "Autre producteur, autre agrégat. Ne pas supprimer 975 sans démontrer que repsNow est faux pour ce kind."
+    },
+    {
+      "id": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format",
+      "verdict": "SINGLE_SLOT_WINDOW_TOTAL_WITH_INTERNAL_TENSION",
+      "kind": "disc_exercise_progress",
+      "metric": "windowTotalReps / recentReps",
+      "population": "ex:503 only",
+      "window": "OV: sessionCount=21, mean=46.4 → produit ≈975 ; body/dates listent 8 séances à ≈48",
+      "proof": "OV windowTotalReps=975 ; metricConsistency dans memberFingerprints parallèle: sum_mean_sample_mismatch (total 975 vs sampleSize 8)",
+      "vsParallel6m": "612 ≠ 975 — populations/fenêtres distinctes (21 vs 13 séances)",
+      "note": "Cumul single-slot distinct du parallèle. Tension interne body(8 séances) vs OV(21/975) à tracer en Q03 — pas une preuve pour effacer le nombre."
+    }
+  ],
+  "parallelInspectorResidue": {
+    "observed": "memberFingerprints portent encore recentReps:975 alors que slotWindowTotal publié = 612",
+    "impactOnPublishedClaim": "none — prose et OV parallèles restent 612/660",
+    "transfer": "Q03"
+  },
+  "doNotDelete975WithoutProof": true
+}

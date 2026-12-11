@@ -1,0 +1,626 @@
+{
+  "schema": "momentum.vague2c.temporalScopeChecks.v1",
+  "cases": [
+    {
+      "period": "7d",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": {
+        "start": "2026-12-04",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "30d",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": {
+        "start": "2026-11-11",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "30d",
+      "title": "Tractions pronation : niveau stable à 20 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-11-27",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "30d",
+      "title": "Relevés de genoux à la barre : deux occurrences distinctes à comparer (1 et 2 séances)",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-05-25",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": {
+        "start": "2026-11-11",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "30d",
+      "title": "Relevés de genoux aux parallèles : deux occurrences distinctes à comparer (1 séance chacune)",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-05-25",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": {
+        "start": "2026-11-11",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "30d",
+      "title": "Dips : niveau stable à 48 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-11-13",
+        "end": "2026-12-04"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Développé couché incliné aux haltères : niveau stable à 48 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-09-29",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Pompes inclinées : deux occurrences distinctes à comparer (6 séances chacune)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Curl concentration : niveau stable à 36 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-09-29",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Curl marteau : niveau stable à 36 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-06-02",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": {
+        "start": "2026-09-10",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 12 séances",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-10-30",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Relevés de genoux à la barre : niveau stable à 60 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-05-25",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": {
+        "start": "2026-09-10",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "3m",
+      "title": "Relevés de genoux aux parallèles : niveau stable à 40 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-05-25",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": {
+        "start": "2026-09-10",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 39 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-01-13",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": {
+        "start": "2026-06-11",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Pompes déclinées : niveau habituel 40 reps, 2 exceptions sur 14 séances",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-06-24",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Relevés de genoux à la barre : niveau stable à 60 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-01-19",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": {
+        "start": "2026-06-11",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Relevés de genoux aux parallèles : niveau stable à 40 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-01-19",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": {
+        "start": "2026-06-11",
+        "end": "2026-12-10"
+      },
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Développé couché incliné aux haltères : niveau stable à 48 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-29",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-04"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Pompes inclinées : deux occurrences distinctes à comparer (6 et 8 séances)",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-08-31",
+        "end": "2026-12-06"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Curl Zottman : niveau stable à 36 reps sur les deux créneaux",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-07-25",
+        "end": "2026-12-06"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-08-10",
+        "end": "2026-12-04"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Kickbacks triceps : niveau habituel 48 reps, 2 exceptions sur 7 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-08-09",
+        "end": "2026-12-02"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "6m",
+      "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-10-16",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Pompes déclinées : 4 occurrences distinctes à comparer (19 et 27 et 8 et 13 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Dips : deux occurrences distinctes à comparer (31 et 24 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Relevés de genoux à la barre : niveau stable à 60 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-05",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 33 séances",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-13",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Curl Zottman : deux occurrences distinctes à comparer (22 et 11 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Relevés de genoux aux parallèles : niveau stable à 40 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-19",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "1y",
+      "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-10-16",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Pompes déclinées : 4 occurrences distinctes à comparer (19 et 27 et 8 et 13 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Dips : deux occurrences distinctes à comparer (31 et 24 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Relevés de genoux à la barre : niveau stable à 60 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-05",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 33 séances",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-13",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Curl Zottman : deux occurrences distinctes à comparer (22 et 11 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Relevés de genoux aux parallèles : niveau stable à 40 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-19",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "2y",
+      "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-10-16",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Pompes déclinées : 4 occurrences distinctes à comparer (19 et 27 et 8 et 13 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Dips : deux occurrences distinctes à comparer (31 et 24 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Relevés de genoux à la barre : niveau stable à 60 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-05",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 33 séances",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-13",
+        "end": "2026-12-08"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Curl Zottman : deux occurrences distinctes à comparer (22 et 11 séances)",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": null,
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Relevés de genoux aux parallèles : niveau stable à 40 reps sur les deux créneaux",
+      "hasTemporalScopeProse": false,
+      "observationFromProse": {
+        "start": "2026-01-19",
+        "end": "2026-11-30"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-09-28",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    },
+    {
+      "period": "all",
+      "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+      "hasTemporalScopeProse": true,
+      "observationFromProse": {
+        "start": "2026-10-16",
+        "end": "2026-12-07"
+      },
+      "publicationFromProse": null,
+      "eighteenSessionsNotClaimedAsSevenDays": true,
+      "verdict": "PASS"
+    }
+  ],
+  "summary": {
+    "pass": 52
+  }
+}

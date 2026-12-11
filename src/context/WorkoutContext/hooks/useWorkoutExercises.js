@@ -25,6 +25,12 @@ import { yieldToNextPaint, scheduleTodayCheckIdle } from '../../../utils/todayCh
 import { spanTodayDiag } from '../../../dev/todayDiagnostics/todayDiag';
 import { readServerTokens } from '../../../utils/serverAuthApi';
 import { flushWorkoutAggregateCloudPushNow } from '../../../services/workout/workoutAggregateCloudSync';
+import {
+  buildSessionProvenanceEntry,
+  mergeSessionProvenance
+} from '../../../utils/sport/ape/apeSessionProvenance.js';
+import { scheduleApeEvaluateAfterSave } from '../../../utils/sport/ape/apeScheduleAfterSave.js';
+import { APE_MEMORY_KEY } from '../../../utils/sport/ape/apeDecisionStore.js';
 
 const AUTO_PERSIST_MS = 2000;
 
@@ -155,13 +161,18 @@ function sanitizeDraftForPersist(payload) {
  * @param {string} sessionCalendarDateStr
  * @param {Function} [cancelPendingAutoSave]
  * @param {string} [storageKey]
+ * @param {Function} [getSessionProvenanceContext]
+ * @param {Function} [getActiveProgram] — () => programme actif (APE post-save idle)
  */
 export const useWorkoutExercises = (
   persistedData,
   updateData,
   sessionCalendarDateStr = '',
   cancelPendingAutoSave = null,
-  storageKey = ''
+  storageKey = '',
+  /** () => ({ workoutDayOverride, calendarDayKey }) — capturé au save confirmé uniquement */
+  getSessionProvenanceContext = null,
+  getActiveProgram = null
 ) => {
   const [hasUnsavedExercises, setHasUnsavedExercises] = useState(false);
   const [hasUnsavedStretches, setHasUnsavedStretches] = useState(false);
@@ -174,6 +185,7 @@ export const useWorkoutExercises = (
   const autoPersistTimerRef = useRef(null);
   const persistTailRef = useRef(Promise.resolve());
   const draftRevisionRef = useRef(0);
+  const apeEvalCancelRef = useRef(null);
 
   const scheduleSessionDraftBump = useCallback(() => {
     if (pendingDraftBumpRef.current) return;
@@ -245,7 +257,7 @@ export const useWorkoutExercises = (
         cancelPendingAutoSave?.();
         await yieldToNextPaint();
         const prepareSpan = spanTodayDiag('state', 'Préparation des données');
-        const payload = overlayPersistedDayJustifications(
+        let payload = overlayPersistedDayJustifications(
           force ? normalizeWorkoutDraft(td) : td,
           persistedData
         );
@@ -259,6 +271,21 @@ export const useWorkoutExercises = (
             : sessionCalendarDateStr && /^\d{4}-\d{2}-\d{2}$/.test(sessionCalendarDateStr)
               ? sessionCalendarDateStr
               : getDateStr(new Date());
+        // APE : persister la provenance d'emprunt uniquement sur enregistrement confirmé (force).
+        // workoutDayOverride React est éphémère — sans ceci, pas de mutation ciblée fiable après reload.
+        if (force && typeof getSessionProvenanceContext === 'function') {
+          try {
+            const ctx = getSessionProvenanceContext() || {};
+            const entry = buildSessionProvenanceEntry({
+              dateStr: sessionDay,
+              workoutDayOverride: ctx.workoutDayOverride ?? null,
+              calendarDayKey: ctx.calendarDayKey ?? null
+            });
+            payload = mergeSessionProvenance(payload, sessionDay, entry);
+          } catch (provenanceError) {
+            console.warn('[APE] provenance séance non attachée:', provenanceError);
+          }
+        }
         const revisionAtWrite = draftRevisionRef.current;
         const writeSpan = spanTodayDiag('storage', 'Écriture locale');
         await updateData(payload, {
@@ -306,6 +333,71 @@ export const useWorkoutExercises = (
               });
             }
           }, 800);
+
+          // APE : évaluation hors chemin critique (idle), uniquement après save confirmé.
+          if (typeof getActiveProgram === 'function') {
+            const program = getActiveProgram();
+            if (program?.id && program?.schedule) {
+              if (typeof apeEvalCancelRef.current === 'function') {
+                apeEvalCancelRef.current();
+              }
+              apeEvalCancelRef.current = scheduleApeEvaluateAfterSave(
+                {
+                  workoutData: payload,
+                  program,
+                  sessionDay
+                },
+                (result) => {
+                  if (result?.error) {
+                    console.warn('[APE] évaluation post-save:', result.error);
+                    return;
+                  }
+                  if (!result?.proposals?.length) return;
+                  const nextMem = result?.workoutData?.[APE_MEMORY_KEY];
+                  if (!nextMem) return;
+                  // Fusionner uniquement la mémoire APE sur l'état courant —
+                  // ne jamais réécrire le payload de save (risque d'écraser une saisie post-idle).
+                  const latest =
+                    (typeof getWorkoutDataForSession === 'function'
+                      ? getWorkoutDataForSession()
+                      : null) || persistedData || payload;
+                  if (latest?.[APE_MEMORY_KEY] === nextMem) return;
+                  const merged = { ...latest, [APE_MEMORY_KEY]: nextMem };
+                  void updateData(merged, {
+                    skipReact: false,
+                    skipCloud: true,
+                    sessionDay
+                  }).catch((err) => {
+                    console.warn('[APE] persistance mémoire propositions:', err);
+                  });
+                  try {
+                    window.__MOMENTUM_APE_DIAG_SNAPSHOT__ = {
+                      workoutData: merged,
+                      program,
+                      sessionDay,
+                      lastEvaluate: {
+                        proposals: result.proposals,
+                        skipped: result.skipped,
+                        timing: result.timing,
+                        globalArbitration: result.globalArbitration || null
+                      }
+                    };
+                    window.dispatchEvent(
+                      new CustomEvent('momentum:ape-proposals', {
+                        detail: {
+                          sessionDay,
+                          count: result.proposals.length,
+                          timing: result.timing || null
+                        }
+                      })
+                    );
+                  } catch {
+                    /* ignore */
+                  }
+                }
+              );
+            }
+          }
         }
         return 'saved';
       } catch (error) {
@@ -325,7 +417,10 @@ export const useWorkoutExercises = (
       sessionCalendarDateStr,
       cancelPendingAutoSave,
       persistedData,
-      storageKey
+      storageKey,
+      getActiveProgram,
+      getSessionProvenanceContext,
+      getWorkoutDataForSession
     ]
   );
 

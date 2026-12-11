@@ -1,0 +1,57 @@
+{
+  "campaign": "MA3-FIG-RESIDUAL-A-REVOCATION-FAILURE",
+  "generatedAt": "2026-12-10T21:06:08Z",
+  "assistantUp": true,
+  "cases": [
+    {
+      "name": "challenge_before",
+      "status": 200,
+      "hasCode": true
+    },
+    {
+      "name": "redeem",
+      "status": 200,
+      "hasToken": true
+    },
+    {
+      "name": "works_before_simulated_failure",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "name": "old_token_forbidden_after_disk_lock_without_live_revoke",
+      "status": 401,
+      "pass": true,
+      "durable": {
+        "ok": true,
+        "path": "privacy_locks.json",
+        "epoch": 2
+      },
+      "residualWindowMsMeasured": 13.76,
+      "note": "Mesure : délai écriture fichier → première requête authentifiée. PairingStore.get_session relit privacy_locks.json."
+    },
+    {
+      "name": "challenge_owner_locked_http",
+      "status": 403,
+      "error": {
+        "code": "owner_locked",
+        "message": "propriétaire verrouillé — challenge refusé",
+        "retryable": false
+      },
+      "errorCode": "owner_locked",
+      "pass": true
+    },
+    {
+      "name": "cleanup_unlock",
+      "status": 200
+    }
+  ],
+  "pass": true,
+  "interpretation": {
+    "privacy_locks_consulted": "get_session + create_challenge (relecture disque)",
+    "service_reevaluates_while_running": true,
+    "old_token_after_transmission_failure": "refusé à la prochaine validation si filet disque posé",
+    "closed_failure_policy": "host closedOnFailure=true quand assistant up + durable ok ; fenêtre ≈ 1 requête en vol",
+    "not_claimed_as": "purge sessionStorage seule / relecture uniquement au redémarrage"
+  }
+}

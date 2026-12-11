@@ -1,0 +1,41 @@
+{
+  "schema": "momentum.vagueQ02.controlsExecuted.v2",
+  "executed": [
+    { "id": "read_2c_summary_and_prose_audit", "result": "DONE" },
+    { "id": "reconcile_prose_sleep_duplicate", "result": "DONE_realDefects_0" },
+    { "id": "explain_774_vs_805_counters", "result": "DONE_not_anomaly" },
+    { "id": "taxonomy_35_insufficient_and_739_not_evaluated", "result": "DONE" },
+    { "id": "sensitive_cases_from_analytical_audit", "result": "DONE" },
+    { "id": "unit_tests_qualiteConvergence_17", "result": "PASS" },
+    { "id": "parallel_body_regression_scan", "result": "PASS_0_leaks" },
+    { "id": "browser_attempt_guest", "result": "NOT_EXECUTED_wrong_origin_127" },
+    { "id": "origin_hypothesis_localhost_vs_127", "result": "CONFIRMED" },
+    { "id": "dom_localhost_sport_recap_analysis", "result": "EXECUTED" },
+    { "id": "replay_readonly_end_2026-12-11", "result": "DONE_digest_a58e35de_integrityOk" },
+    { "id": "counter_id_diff_end11", "result": "DONE_no_proven_loss" },
+    { "id": "h1_counters_same_end", "result": "PASS_WITH_RESERVE" },
+    { "id": "h2_dips_parallel_3m_6m", "result": "PASS" },
+    { "id": "h3_hyper_temporal_7d", "result": "PASS" },
+    { "id": "h4_curl_marteau_6m_card_open", "result": "PASS", "evidence": "evidence/H4_CURL_MARTEAU_6M_CARD.png" },
+    { "id": "h5_today_pending_not_rest", "result": "PASS", "artefact": "REST_VS_PENDING_2026-12-11.json" },
+    { "id": "h6_dips_inspector_ov_612_660", "result": "PASS", "evidence": ["evidence/H6_DIPS_PARALLEL_INSPECTOR.png", "evidence/H6_DIPS_INSPECTOR_PREUVES_OV.png"] },
+    { "id": "h7_sleep_nuance", "result": "PASS" },
+    { "id": "h8_latency_qualitative", "result": "PASS_QUALITATIVE" },
+    { "id": "dips_975_non_parallel_audit", "result": "DONE_retain_without_deletion", "artefact": "DIPS_975_AUDIT.json" }
+  ],
+  "not_executed": [
+    {
+      "id": "full_instrumented_recompute_q02",
+      "reason": "Redondant : rejeu end-11 + Vague 2C + tests ; pas de nouveau chantier moteur"
+    },
+    {
+      "id": "ui_latency_profiling_ms",
+      "reason": "H8 qualitatif seulement ; pas d’instrumentation ms"
+    },
+    {
+      "id": "destructive_idb_or_commit",
+      "reason": "Interdit par mandat Q02"
+    }
+  ],
+  "verdict": "GO_WITH_RESERVES"
+}

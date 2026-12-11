@@ -1,0 +1,89 @@
+{
+  "profile": "playwright-isolated-ape",
+  "personalChrome": false,
+  "startedAt": "2026-12-11T02:15:04.333Z",
+  "steps": {
+    "boot": {
+      "ok": true,
+      "user": "ape_vert_mxicsifu"
+    },
+    "seedProgramAndHistory": {
+      "ok": true
+    },
+    "proposalEval": {
+      "proposalCount": 1,
+      "memoryProposalCount": 1,
+      "statuses": [
+        "active"
+      ],
+      "skipped": [],
+      "memoryKey": "apeDecisionMemory"
+    },
+    "uiConfirm": {
+      "ok": true
+    }
+  },
+  "dom": {
+    "panelVisible": true,
+    "diffBeforeConfirm": "DIFF EXACT\nslot:lundi|main : 4×5 → 4×6",
+    "programTabHas4x6": false,
+    "programTabHas4x5": false
+  },
+  "storage": {
+    "mon": "4×6",
+    "fri": "4×5",
+    "revisionCount": 1,
+    "revisions": [
+      {
+        "id": "rev_mxicv25n_y0e53o",
+        "effectiveFrom": null,
+        "origin": "update"
+      }
+    ],
+    "apeOps": [
+      {
+        "operationId": "ape-op:prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive:1796955422812",
+        "status": "committed",
+        "proposalId": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
+        "revisionId": "rev_mxicv25n_y0e53o",
+        "error": null,
+        "updatedAt": "2026-12-11T02:17:03.205Z"
+      }
+    ],
+    "proposalStatuses": [
+      {
+        "id": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
+        "status": "applied_pending"
+      }
+    ],
+    "decisions": 1,
+    "afterReload": {
+      "mon": "4×6",
+      "fri": "4×5",
+      "historyPreserved": 12,
+      "sampleHistory": [
+        "2026-10-05_91001",
+        "2026-10-12_91001",
+        "2026-10-19_91001",
+        "2026-10-26_91001"
+      ],
+      "journalRevisions": 1
+    }
+  },
+  "business": {
+    "mondayIs4x6": true,
+    "fridayRemains4x5": true,
+    "reloadMonday4x6": true,
+    "reloadFriday4x5": true,
+    "oldRealizationsPreserved": true
+  },
+  "failures": [],
+  "endedAt": "2026-12-11T02:17:41.321Z",
+  "verdict": {
+    "panel": true,
+    "mondayEdited": true,
+    "fridayUntouched": true,
+    "historyOk": true,
+    "journalTouched": true
+  }
+}

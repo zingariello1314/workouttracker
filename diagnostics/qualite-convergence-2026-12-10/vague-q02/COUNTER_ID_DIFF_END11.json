@@ -1,0 +1,47 @@
+{
+  "schema": "momentum.vagueQ02.counterIdDiffEnd11.v1",
+  "end": "2026-12-11",
+  "timezone": "Europe/Paris",
+  "fingerprintDigest": "a58e35de",
+  "comparison": {
+    "7d": { "uiAll": 58, "nodePublished": 60, "nodePriority": 11, "nodeReserve": 49, "deltaUiMinusNode": -2 },
+    "3m": { "uiAll": 119, "nodePublished": 120, "nodePriority": 11, "nodeReserve": 109, "deltaUiMinusNode": -1 },
+    "6m": { "uiAll": 125, "nodePublished": 126, "nodePriority": 11, "nodeReserve": 115, "deltaUiMinusNode": -1 }
+  },
+  "interpretation": "Écarts stables −1/−2 après alignement de fin de calendrier. Ne pas conclure à une perte : filtre UI ALL ≠ inventaire Node published ; titres UI échantillonnés tous présents en priorité ou réserve Node.",
+  "uiTitlesFoundInNode": [
+    { "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement", "inNode": true },
+    { "title": "Curl concentration: volume par séance stable", "inNode": true },
+    { "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 39 séances", "inNode": true, "lane": "priority" },
+    { "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)", "inNode": true, "lane": "reserve" },
+    { "title": "Dips: fréquence et volume par séance évoluent ensemble", "inNode": true, "lane": "reserve" },
+    { "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni", "inNode": true, "lane": "reserve" },
+    { "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances", "inNode": true, "lane": "reserve" }
+  ],
+  "focusCards6m": [
+    {
+      "lane": "priority",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 39 séances",
+      "id": "parallel_traj|ex:1393146215+ex:204+ex:604|span:long|sess:6|cal:jgk485|3"
+    },
+    {
+      "lane": "reserve",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+      "id": "parallel_traj|ex:103+ex:503|span:long|sess:8|cal:1kbiumk|2"
+    },
+    {
+      "lane": "reserve",
+      "kind": "disc_exercise_progress",
+      "title": "Dips: fréquence et volume par séance évoluent ensemble",
+      "id": "disc_exercise_progress|ex:503|dates:2026-10-02,2026-10-16,2026-10-30,2026-11-06,2026-11-13,2026-11-20,2026-11-27,2026-12-04|stable_format"
+    },
+    {
+      "lane": "reserve",
+      "kind": "disc_repertoire",
+      "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni",
+      "id": "disc_repertoire|period:global|ep:na|aspect:default|t:tes mouvements de référence commencent à dispose|e:Pompes endurance (complémentaire"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "fixtureId": "ma4a-synth-volume-001",
+  "registryVersion": "ma4-a.tools.v0",
+  "note": "Données synthétiques isolées — aucun lien avec un compte personnel.",
+  "window": "7d",
+  "sessions": [
+    {
+      "date": "2026-12-04",
+      "exercises": [
+        { "id": "synth_squat", "name": "Squat synth", "reps": 15, "loadKg": 60 },
+        { "id": "synth_bench", "name": "Bench synth", "reps": 12, "loadKg": 40 }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "exercises": [
+        { "id": "synth_squat", "name": "Squat synth", "reps": 18, "loadKg": 62.5 },
+        { "id": "synth_row", "name": "Row synth", "reps": 20, "loadKg": 35 }
+      ]
+    }
+  ],
+  "expectedToolResults": {
+    "sport.sessions.completed": { "count": 2, "flags": [] },
+    "sport.volume.load": { "totalReps": 65, "flags": [] }
+  }
+}

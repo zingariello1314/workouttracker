@@ -294,7 +294,8 @@ def _assistant_master_post(path: str, payload: dict[str, Any], *, timeout: float
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "Host": "127.0.0.1",
+            # Port requis : certains parseurs Host / politiques locales attendent host:port.
+            "Host": "127.0.0.1:8791",
         },
         method="POST",
     )
@@ -401,30 +402,62 @@ def _write_durable_owner_lock(*, durable_owner_id: str, locked: bool) -> dict[st
         return {"ok": False, "error": "durable_lock_write_failed", "message": str(exc)}
 
 
+def _assistant_port_listening() -> bool:
+    import socket
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.settimeout(0.4)
+    try:
+        return sock.connect_ex(("127.0.0.1", 8791)) == 0
+    except OSError:
+        return False
+    finally:
+        try:
+            sock.close()
+        except OSError:
+            pass
+
+
 def _privacy_lock(*, durable_owner_id: str) -> dict[str, Any]:
     out = _assistant_master_post(
         "/v1/privacy/lock",
         {"durableOwnerId": str(durable_owner_id)},
         timeout=8,
     )
+    if not out.get("ok"):
+        # Une seule reprise si le service répond encore (timeout / course).
+        out = _assistant_master_post(
+            "/v1/privacy/lock",
+            {"durableOwnerId": str(durable_owner_id)},
+            timeout=10,
+        )
     if out.get("ok"):
-        # Double écriture disque : cohérent avec PairingStore (redondance inoffensive).
         durable = _write_durable_owner_lock(durable_owner_id=durable_owner_id, locked=True)
-        out = {**out, "durableLock": durable}
+        out = {
+            **out,
+            "durableLock": durable,
+            "serverRevocationConfirmed": True,
+            "closedOnFailure": False,
+        }
         return out
-    # Transmission échouée : ne pas prétendre un échec fermé mémoire, mais poser le verrou durable
-    # pour le prochain démarrage + documenter que les sessions live n'ont pas été révoquées.
+    # Transmission échouée : poser le verrou durable immédiatement.
+    # Si l'assistant écoute encore, PairingStore.get_session relit le fichier →
+    # fenêtre résiduelle ≈ 1 requête en vol (échec fermé proportionné, pas restart).
     durable = _write_durable_owner_lock(durable_owner_id=durable_owner_id, locked=True)
+    assistant_up = _assistant_port_listening()
     return {
         **out,
         "ok": False,
         "serverRevocationConfirmed": False,
         "durableLockQueued": bool(durable.get("ok")),
         "durableLock": durable,
-        "closedOnFailure": False,
+        "closedOnFailure": bool(assistant_up and durable.get("ok")),
+        "residualWindow": "next_authenticated_request_or_one_inflight" if assistant_up else "until_assistant_restart_loads_file",
         "note": (
-            "Révocation live non confirmée ; jeton local navigateur à purger côté client ; "
-            "verrou durable posé pour refuser un nouvel appairage après redémarrage assistant."
+            "Révocation live non confirmée. Verrou durable posé. "
+            "Si l'assistant reste actif, les sessions du propriétaire sont refusées "
+            "dès la prochaine validation (relecture privacy_locks.json) — "
+            "ce n'est pas une purge sessionStorage ni un simple filet au redémarrage."
         ),
     }
 

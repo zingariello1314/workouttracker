@@ -1,0 +1,82 @@
+{
+  "today": {
+    "window": {
+      "start": "2026-12-10",
+      "end": "2026-12-10"
+    },
+    "ms": 17316,
+    "candidates": 13,
+    "priority": 4,
+    "reserve": 9
+  },
+  "7d": {
+    "window": {
+      "start": "2026-12-04",
+      "end": "2026-12-10"
+    },
+    "ms": 24545,
+    "candidates": 64,
+    "priority": 11,
+    "reserve": 53
+  },
+  "30d": {
+    "window": {
+      "start": "2026-11-11",
+      "end": "2026-12-10"
+    },
+    "ms": 26845,
+    "candidates": 108,
+    "priority": 11,
+    "reserve": 98
+  },
+  "3m": {
+    "window": {
+      "start": "2026-09-10",
+      "end": "2026-12-10"
+    },
+    "ms": 24222,
+    "candidates": 114,
+    "priority": 11,
+    "reserve": 109
+  },
+  "6m": {
+    "window": {
+      "start": "2026-06-11",
+      "end": "2026-12-10"
+    },
+    "ms": 27313,
+    "candidates": 119,
+    "priority": 11,
+    "reserve": 116
+  },
+  "1y": {
+    "window": {
+      "start": "2025-12-11",
+      "end": "2026-12-10"
+    },
+    "ms": 27630,
+    "candidates": 122,
+    "priority": 11,
+    "reserve": 115
+  },
+  "2y": {
+    "window": {
+      "start": "2024-12-11",
+      "end": "2026-12-10"
+    },
+    "ms": 47016,
+    "candidates": 116,
+    "priority": 11,
+    "reserve": 111
+  },
+  "all": {
+    "window": {
+      "start": "2026-01-05",
+      "end": "2026-12-10"
+    },
+    "ms": 42584,
+    "candidates": 118,
+    "priority": 11,
+    "reserve": 113
+  }
+}

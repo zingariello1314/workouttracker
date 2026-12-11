@@ -195,17 +195,22 @@ const WorkoutProvider = ({ children }) => {
   const deferredProgramSaveTimerRef = useRef(null);
   const suppressProgramAutoSaveRef = useRef(false);
 
+  const buildProgramPersistSnapshot = useCallback(
+    (partial) => ({
+      programs: partial.programs,
+      activeProgram:
+        partial.activeProgram !== undefined ? partial.activeProgram : activeProgram,
+      programHistory,
+      weekVariant,
+      isGymMode
+    }),
+    [activeProgram, programHistory, weekVariant, isGymMode]
+  );
+
   const persistProgramsPartial = useCallback(
     (partial) => {
       programWriteEpochRef.current += 1;
-      const snapshot = {
-        programs: partial.programs,
-        activeProgram:
-          partial.activeProgram !== undefined ? partial.activeProgram : activeProgram,
-        programHistory,
-        weekVariant,
-        isGymMode,
-      };
+      const snapshot = buildProgramPersistSnapshot(partial);
       pendingProgramSnapshotRef.current = snapshot;
       if (deferredProgramSaveTimerRef.current) {
         clearTimeout(deferredProgramSaveTimerRef.current);
@@ -215,23 +220,51 @@ const WorkoutProvider = ({ children }) => {
         const snap = pendingProgramSnapshotRef.current;
         pendingProgramSnapshotRef.current = null;
         if (!snap) return;
-        const payload = {
-          ...snap,
-          programHistory: programHistoryRef.current ?? snap.programHistory,
-          weekVariant: weekVariantRef.current ?? snap.weekVariant,
-          isGymMode: isGymModeRef.current ?? snap.isGymMode,
-        };
         suppressProgramAutoSaveRef.current = true;
         setTimeout(() => {
           suppressProgramAutoSaveRef.current = false;
         }, 400);
-        Promise.resolve(flushAutoSave(payload, { allowEmptyPrograms: true })).catch((error) => {
+        Promise.resolve(flushAutoSave(snap, { allowEmptyPrograms: true })).catch((error) => {
           console.error('❌ [persistProgramsPartial] Échec persistance différée:', error);
         });
       }, 48);
     },
-    [flushAutoSave, activeProgram, programHistory, weekVariant, isGymMode]
+    [flushAutoSave, buildProgramPersistSnapshot]
   );
+
+  /** Persistance immédiate (APE) — attend IndexedDB, pas seulement le timer 48 ms. */
+  const persistProgramsPartialImmediate = useCallback(
+    async (partial) => {
+      programWriteEpochRef.current += 1;
+      if (deferredProgramSaveTimerRef.current) {
+        clearTimeout(deferredProgramSaveTimerRef.current);
+        deferredProgramSaveTimerRef.current = null;
+      }
+      pendingProgramSnapshotRef.current = null;
+      const snapshot = buildProgramPersistSnapshot(partial);
+      suppressProgramAutoSaveRef.current = true;
+      setTimeout(() => {
+        suppressProgramAutoSaveRef.current = false;
+      }, 400);
+      await flushAutoSave(snapshot, { allowEmptyPrograms: true });
+      return { ok: true, snapshot };
+    },
+    [flushAutoSave, buildProgramPersistSnapshot]
+  );
+
+  // APE : capture override de jour au moment du save confirmé (état React sinon perdu au reload).
+  const apeProvenanceCtxRef = useRef({ workoutDayOverride: null, calendarDayKey: null });
+  apeProvenanceCtxRef.current = {
+    workoutDayOverride,
+    calendarDayKey: getDayName(currentDate)
+  };
+  const getApeSessionProvenanceContext = useCallback(
+    () => ({ ...apeProvenanceCtxRef.current }),
+    []
+  );
+  const activeProgramRef = useRef(activeProgram);
+  activeProgramRef.current = activeProgram;
+  const getApeActiveProgram = useCallback(() => activeProgramRef.current, []);
 
   // ✅ PHASE 4 : brouillon exercices/étirements — état dans useWorkoutExercises uniquement (pas de miroir : getCurrentData lit le hook au même rendu)
   const {
@@ -252,7 +285,15 @@ const WorkoutProvider = ({ children }) => {
     cancelStretchChanges,
     resetDay,
     flushDirtySessionDraft,
-  } = useWorkoutExercises(data, updateData, getDateStr(currentDate), cancelPendingAutoSave, storageKey);
+  } = useWorkoutExercises(
+    data,
+    updateData,
+    getDateStr(currentDate),
+    cancelPendingAutoSave,
+    storageKey,
+    getApeSessionProvenanceContext,
+    getApeActiveProgram
+  );
 
   const getCurrentData = getWorkoutDataForSession;
 
@@ -283,7 +324,12 @@ const WorkoutProvider = ({ children }) => {
     } = {}) => {
       const todayYmd = getDateStr(new Date());
       const nowIso = new Date().toISOString();
-      const current = getCurrentData() || {};
+      // dataRef (getDataSnapshot) — pas getCurrentData/React, sinon course avec setState
+      // et perte du journal P3.4 au finalize APE suivant.
+      const current =
+        (typeof getDataSnapshot === 'function' ? getDataSnapshot() : null) ||
+        getCurrentData() ||
+        {};
       const bundle = prepareProgramMutationBundle({
         workoutData: current,
         previousActiveProgram,
@@ -298,7 +344,27 @@ const WorkoutProvider = ({ children }) => {
       });
 
       try {
-        await updateData(bundle.workoutData, { strict: true });
+        let nextWorkout = bundle.workoutData;
+        // APE : une édition Programme invalide les propositions devenues incompatibles.
+        try {
+          const { readApeDecisionMemory, withApeDecisionMemory, invalidateProposalsForProgramChange } =
+            await import('../utils/sport/ape/apeDecisionStore.js');
+          const mem = readApeDecisionMemory(nextWorkout);
+          const inv = invalidateProposalsForProgramChange(mem, {
+            programId:
+              nextProgramForRevision?.id ||
+              nextActiveProgram?.id ||
+              previousActiveProgram?.id ||
+              null,
+            structureFingerprint: null
+          });
+          if (inv.invalidated > 0) {
+            nextWorkout = withApeDecisionMemory(nextWorkout, inv.memory);
+          }
+        } catch (apeInvErr) {
+          console.warn('[APE] invalidation propositions après mutation programme:', apeInvErr);
+        }
+        await updateData(nextWorkout, { strict: true });
         return {
           ok: true,
           revisionWrote: bundle.revisionWrote,
@@ -326,7 +392,7 @@ const WorkoutProvider = ({ children }) => {
         return { ok: false, uncertain: true, error };
       }
     },
-    [activeProgram, getCurrentData, updateData]
+    [activeProgram, getCurrentData, getDataSnapshot, updateData]
   );
 
   // ✅ PHASE 4 : Utilisation du hook pour les programmes
@@ -336,6 +402,7 @@ const WorkoutProvider = ({ children }) => {
     deactivateProgram,
     deleteProgram,
     updateProgram,
+    updateProgramAsync,
     calculateRealUsageDays,
   } = useWorkoutPrograms(
     programs,
@@ -344,7 +411,29 @@ const WorkoutProvider = ({ children }) => {
     setActiveProgram,
     data,
     persistProgramsPartial,
-    prepareAndPersistBeforeMutation
+    prepareAndPersistBeforeMutation,
+    persistProgramsPartialImmediate
+  );
+
+  const readDurableProgram = useCallback(
+    async (programId) => {
+      try {
+        const { getContextRow } = await import('../services/workout/workoutContextGateway.js');
+        const row = await getContextRow(storageKey);
+        if (!row) return null;
+        const list = Array.isArray(row.programs) ? row.programs : [];
+        const fromList = list.find((p) => String(p?.id) === String(programId));
+        if (fromList) return fromList;
+        if (row.activeProgram && String(row.activeProgram.id) === String(programId)) {
+          return row.activeProgram;
+        }
+        return null;
+      } catch (error) {
+        console.warn('[APE] relecture durable programme échouée:', error);
+        return null;
+      }
+    },
+    [storageKey]
   );
 
   // ✅ PHASE 4 : Utilisation du hook pour les exercices exceptionnels
@@ -1813,6 +1902,7 @@ const WorkoutProvider = ({ children }) => {
     loadFromDB,
     saveToDB,
     getCurrentData,
+    getDataSnapshot,
     resetDay,
     
     // Gestion des modifications temporaires
@@ -1886,6 +1976,8 @@ const WorkoutProvider = ({ children }) => {
     deactivateProgram,
     deleteProgram,
     updateProgram,
+    updateProgramAsync,
+    readDurableProgram,
     calculateRealUsageDays,
     getExerciseNameById,
     
@@ -1960,7 +2052,7 @@ const WorkoutProvider = ({ children }) => {
   ]);
 
   const programsRef = useRef(programs);
-  const activeProgramRef = useRef(activeProgram);
+  // activeProgramRef déjà déclaré plus haut (APE) — ne pas redéclarer.
   const programHistoryRef = useRef(programHistory);
   const weekVariantRef = useRef(weekVariant);
   const isGymModeRef = useRef(isGymMode);

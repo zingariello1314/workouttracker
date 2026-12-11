@@ -895,6 +895,62 @@ export function applyParallelTrajectoryComposition(
       slotSessionCounts.length >= 2
         ? slotSessionCounts.map((n) => Math.round(n)).join('+')
         : null;
+    const occurrenceCount = uniqueSubjects.length;
+    const occurrenceNoun =
+      occurrenceCount === 2 ? 'les deux occurrences' : `ces ${occurrenceCount} occurrences`;
+    const creneauNoun =
+      occurrenceCount === 2 ? 'les deux créneaux' : `les ${occurrenceCount} créneaux`;
+
+    // Autorité narrative = mêmes totaux/moyennes que observedValues (sessionSum),
+    // jamais les fingerprint.recentReps (peuvent être mean ou autre agrégat).
+    const narrativeTotals = quantifiedSlots
+      .map((s) => s.windowTotalReps)
+      .filter((n) => Number.isFinite(n));
+    const narrativeMeans = quantifiedSlots
+      .map((s) => s.meanPerSession)
+      .filter((n) => Number.isFinite(n));
+    const narrativeVolumeBasis =
+      narrativeTotals.length >= 2
+        ? 'window_total'
+        : narrativeMeans.length >= 2
+          ? 'per_session_mean'
+          : volumeBasis;
+    const narrativeMeanReps =
+      narrativeVolumeBasis === 'window_total' && narrativeTotals.length >= 2
+        ? Math.round(narrativeTotals.reduce((s, n) => s + n, 0) / narrativeTotals.length)
+        : narrativeVolumeBasis === 'per_session_mean' && narrativeMeans.length >= 2
+          ? Math.round(narrativeMeans.reduce((s, n) => s + n, 0) / narrativeMeans.length)
+          : meanReps;
+    const narrativeCompare =
+      narrativeVolumeBasis === 'window_total' ? narrativeTotals : narrativeMeans;
+    const narrativeSpreadRatio =
+      narrativeCompare.length >= 2
+        ? Math.max(...narrativeCompare) / Math.min(...narrativeCompare)
+        : volumeSpreadRatio;
+    const narrativeTightlyConverged =
+      narrativeSpreadRatio != null && narrativeSpreadRatio <= 1.05;
+    const narrativeNearRange =
+      narrativeSpreadRatio != null && narrativeSpreadRatio <= 1.15;
+    const exactTotalsBit =
+      narrativeTotals.length >= 2
+        ? `${narrativeTotals.map((n) => Math.round(n)).join(' et ')} répétitions`
+        : null;
+
+    const slotMeanProgresses = (slot) => {
+      const sessions = sessionAnalysis.trajectories?.find((t) => t.subject === slot.subject)?.sessions;
+      const reps = (Array.isArray(sessions) ? sessions : [])
+        .map((s) => Number(s.reps))
+        .filter((n) => Number.isFinite(n) && n > 0);
+      if (reps.length < 4) return null;
+      const mid = Math.floor(reps.length / 2);
+      const early = reps.slice(0, mid).reduce((a, b) => a + b, 0) / mid;
+      const late = reps.slice(mid).reduce((a, b) => a + b, 0) / (reps.length - mid);
+      if (!(Number.isFinite(early) && Number.isFinite(late))) return null;
+      return late > early + 0.5;
+    };
+    const progressSignals = quantifiedSlots.map(slotMeanProgresses);
+    const provenAllRising =
+      progressSignals.length >= 2 && progressSignals.every((x) => x === true);
 
     const trajBits = trajectories
       .slice(0, 4)
@@ -911,7 +967,7 @@ export function applyParallelTrajectoryComposition(
                 ? 'première occurrence'
                 : 'seconde occurrence'
             : wd
-              ? `occurrence ${wd}`
+              ? `occurrence ${wd || idx + 1}`
               : `occurrence ${idx + 1}`;
         // Thèse habituelle / stabilité : narrer uniquement le niveau par séance du créneau.
         if (habitual?.ok && (habitual.isStableWithExceptions || habitual.isFullyStable)) {
@@ -920,44 +976,18 @@ export function applyParallelTrajectoryComposition(
           }
           return `${label} : volume par séance non chiffré sur cette occurrence`;
         }
-        let recent;
-        let prev = '';
-        // Hors thèse habituelle : ne pas présenter un total de fenêtre comme une séance.
-        if (t.meanPerSession != null && (t.recentReps == null || volumeBasis === 'per_session_mean')) {
-          recent = `${t.meanPerSession} répétitions par séance en moyenne`;
-        } else if (t.recentReps != null) {
-          recent = `total de fenêtre ${t.recentReps} répétitions`;
-          if (
-            t.prevReps != null &&
-            t.delta != null &&
-            t.delta !== 0 &&
-            Number(t.prevReps) !== Number(t.recentReps)
-          ) {
-            const deltaBit =
-              t.delta > 0
-                ? `, soit ${t.delta} de plus qu’auparavant`
-                : `, soit ${Math.abs(t.delta)} de moins qu’auparavant`;
-            prev = ` (total antérieur ${t.prevReps}${deltaBit})`;
+        // Hors thèse habituelle : chiffres = slotPopulations (même source que OV).
+        if (slot?.quantified) {
+          if (narrativeVolumeBasis === 'per_session_mean' || slot.windowTotalReps == null) {
+            return `${label} : ${slot.meanPerSession} répétitions par séance en moyenne sur ${slot.sessionCount} séance${slot.sessionCount > 1 ? 's' : ''}`;
           }
-        } else if (t.meanPerSession != null) {
-          recent = `${t.meanPerSession} répétitions par séance en moyenne`;
-        } else {
-          recent = 'volume récent non chiffré';
+          return `${label} : total de fenêtre ${Math.round(slot.windowTotalReps)} répétitions sur ${slot.sessionCount} séance${slot.sessionCount > 1 ? 's' : ''}`;
         }
-        const sess =
-          slot?.sessionCount > 0
-            ? ` sur ${slot.sessionCount} séances`
-            : t.sessions != null
-              ? ` sur ${t.sessions} séances`
-              : '';
-        return `${label} : ${recent}${prev}${sess}`;
+        return `${label} : volume d’occurrence non chiffré via les séances observées`;
       })
       .join(' ; ');
 
     const aspect = parallelPhenomenonAspect(fingerprints, obsSpan);
-    const totals = trajectories.map((t) => t.recentReps).filter((n) => Number.isFinite(n));
-    const exactTotalsBit =
-      totals.length >= 2 ? `${totals.map((n) => Math.round(n)).join(' et ')} répétitions` : null;
     const sessionCountsDistinct =
       slotSessionCounts.length >= 2 && new Set(slotSessionCounts.map((n) => Math.round(n))).size > 1;
     const equalSlotCounts =
@@ -982,23 +1012,26 @@ export function applyParallelTrajectoryComposition(
     if (habitualBothSlotsOk && habitual.isStableWithExceptions) {
       title = `${name} : niveau habituel ${habitual.modalLevel} reps, ${habitual.exceptionCount} exception${habitual.exceptionCount > 1 ? 's' : ''} sur ${habitual.sessionCount} séances`;
     } else if (habitualBothSlotsOk && habitual.isFullyStable) {
-      title = `${name} : niveau stable à ${habitual.modalLevel} reps sur les deux créneaux`;
+      title =
+        occurrenceCount === 2
+          ? `${name} : niveau stable à ${habitual.modalLevel} reps sur les deux créneaux`
+          : `${name} : niveau stable à ${habitual.modalLevel} reps sur ${occurrenceCount} créneaux`;
     } else if (habitualOneSlotOnly) {
       title = `${name} : niveau ${habitual.isFullyStable ? 'stable' : 'habituel'} à ${habitual.modalLevel} reps sur l’occurrence documentée`;
     } else if (programCtx.eligible && sessionAnalysis.canExplainShortened) {
       title = `${name} : régularité de programme préservée malgré une séance écourtée`;
-    } else if (programCtx.eligible && sessionAnalysis.shortSessions.length === 1) {
+    } else if (programCtx.eligible && sessionAnalysis.shortSessions.length === 1 && occurrenceCount === 2) {
       title = `${name} : réalisation proche sur deux créneaux, un écart ponctuel non expliqué`;
-    } else if (programCtx.eligible && nearRange) {
+    } else if (programCtx.eligible && narrativeNearRange && occurrenceCount === 2) {
       title = `${name} : réalisation régulière sur deux créneaux du programme${sessionBit}`;
-    } else if (uniqueSubjects.length === 2) {
+    } else if (occurrenceCount === 2) {
       title = `${name} : deux occurrences distinctes à comparer${sessionBit}`;
     } else {
-      title = `${name} : ${uniqueSubjects.length} occurrences distinctes à comparer${sessionBit}`;
+      title = `${name} : ${occurrenceCount} occurrences distinctes à comparer${sessionBit}`;
     }
 
     const volumeUnitLabel =
-      volumeBasis === 'per_session_mean' ? 'répétitions par séance' : 'répétitions sur la période';
+      narrativeVolumeBasis === 'per_session_mean' ? 'répétitions par séance' : 'répétitions sur la période';
     const ofName = /^[AEIOUÀÂÄÉÈÊËÎÏÔÖÙÛÜYaeiouàâäéèêëîïôöùûüy]/i.test(String(name || ''))
       ? `d’${name}`
       : `de ${name}`;
@@ -1008,9 +1041,9 @@ export function applyParallelTrajectoryComposition(
       const exDates = (habitual.exceptions || []).map((e) => e.date).filter(Boolean);
       const unionBit = slotCountBreakdown
         ? `${habitual.sessionCount} séances au total (${slotCountBreakdown} sur les créneaux)`
-        : `${habitual.sessionCount} séances au total sur les deux créneaux`;
+        : `${habitual.sessionCount} séances au total sur ${creneauNoun}`;
       proximityBit = habitual.isFullyStable
-        ? `Sur ${unionBit} (${obsStart} → ${obsEnd}), le niveau par séance reste à ${habitual.modalLevel} répétitions. Les historiques de stockage restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre.`
+        ? `Sur ${unionBit} (${obsStart} → ${obsEnd}), le niveau par séance reste à ${habitual.modalLevel} répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre.`
         : `Sur ${unionBit} (${obsStart} → ${obsEnd}), ${habitual.modalCount} restent à ${habitual.modalLevel} répétitions par séance${
             exDates.length
               ? ` ; exception${exDates.length > 1 ? 's' : ''} le ${exDates.join(', ')} (${(habitual.exceptions || [])
@@ -1020,7 +1053,7 @@ export function applyParallelTrajectoryComposition(
           }. La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts.`;
     } else if (habitualOneSlotOnly) {
       proximityBit = `Sur l’occurrence documentée (${quantifiedSlots[0].sessionCount} séance${quantifiedSlots[0].sessionCount > 1 ? 's' : ''}, ${obsStart} → ${obsEnd}), le niveau par séance reste autour de ${habitual.modalLevel} répétitions. L’autre créneau n’a pas de volume par séance admissible dans cette fenêtre : aucune stabilité commune n’est affirmée.`;
-    } else if (programCtx.eligible && exactTotalsBit) {
+    } else if (programCtx.eligible && exactTotalsBit && occurrenceCount === 2) {
       proximityBit = `Sur la période ${obsStart} → ${obsEnd}, les deux créneaux ${ofName} totalisent ${exactTotalsBit}${
         sessionAnalysis.plannedReps != null
           ? ` (prescription commune ${programCtx.sharedPrescription} = ${sessionAnalysis.plannedReps} reps/séance)`
@@ -1028,20 +1061,22 @@ export function applyParallelTrajectoryComposition(
             ? ` (prescription commune ${programCtx.sharedPrescription})`
             : ''
       }.`;
-    } else if (tightlyConverged && meanReps != null) {
-      proximityBit = `Les deux créneaux ${ofName} convergent vers environ ${meanReps} ${volumeUnitLabel} entre le ${obsStart} et le ${obsEnd}${
+    } else if (narrativeTightlyConverged && narrativeMeanReps != null && occurrenceCount === 2) {
+      proximityBit = `Les deux créneaux ${ofName} convergent vers environ ${narrativeMeanReps} ${volumeUnitLabel} entre le ${obsStart} et le ${obsEnd}${
         exactTotalsBit ? ` (${exactTotalsBit})` : ''
       }.`;
-    } else if (nearRange && meanReps != null) {
-      proximityBit = `Les deux créneaux ${ofName} restent dans une fourchette proche (${exactTotalsBit || `≈ ${meanReps} ${volumeUnitLabel}`} ; écart maximal d’environ ${Math.round(
-        (volumeSpreadRatio - 1) * 100
+    } else if (narrativeNearRange && narrativeMeanReps != null && occurrenceCount === 2) {
+      proximityBit = `Les deux créneaux ${ofName} restent dans une fourchette proche (${exactTotalsBit || `≈ ${narrativeMeanReps} ${volumeUnitLabel}`} ; écart maximal d’environ ${Math.round(
+        (narrativeSpreadRatio - 1) * 100
       )} %) entre le ${obsStart} et le ${obsEnd}.`;
+    } else if (occurrenceCount > 2) {
+      proximityBit = `${occurrenceCount} occurrences ${ofName} sont regroupées pour comparaison ; chaque historique reste distinct, sans équivalence artificielle entre toutes les paires.`;
     } else {
       proximityBit = `Les occurrences ${ofName} présentent des volumes distincts à comparer.`;
     }
 
     const programBit = programCtx.eligible
-      ? `La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre les deux emplacements.`
+      ? `La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre ${occurrenceNoun}.`
       : null;
     let exceptionBit = null;
     if (programCtx.eligible && sessionAnalysis.canExplainShortened) {
@@ -1076,6 +1111,10 @@ export function applyParallelTrajectoryComposition(
     }
 
     const pairBit = (() => {
+      // Les paires lundi–vendredi / min(left,right) ne décrivent que deux créneaux.
+      if (occurrenceCount > 2) {
+        return `Avec ${occurrenceCount} occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides.`;
+      }
       const wp = sessionAnalysis.weekdayPairs;
       if (wp && Number.isFinite(wp.completePairCount) && wp.completePairCount > 0) {
         const n = wp.completePairCount;
@@ -1105,18 +1144,30 @@ export function applyParallelTrajectoryComposition(
       return `Parmi les séances observées, ${paired} paire${paired > 1 ? 's' : ''} de créneaux sont comparables.${unpaired}`;
     })();
 
+    const pubStart = window?.start || null;
+    const pubEnd = window?.end || null;
+    const obsBeyondPublication =
+      pubStart &&
+      obsStart &&
+      String(obsStart) < String(pubStart);
+    const temporalScopeBit = obsBeyondPublication
+      ? `Fenêtre d’observation ${obsStart} → ${obsEnd} : plus large que la période affichée (${pubStart} → ${pubEnd || '…'}) ; les dates antérieures servent de contexte historique, pas de séances de la période courante.`
+      : temporalMismatch
+        ? `Cette lecture s’appuie sur une fenêtre d’observation (${obsStart} → ${obsEnd}) ; elle ne résume pas à elle seule l’horizon affiché.`
+        : null;
+    const distinctHistoriesBit = `${occurrenceNoun.charAt(0).toUpperCase()}${occurrenceNoun.slice(1)} restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires.`;
+
     const body = [
       proximityBit,
       trajBits ? `${trajBits}.` : null,
       programBit,
       pairBit,
       exceptionBit,
-      allRising && !programCtx.eligible
-        ? 'Chacun progresse par rapport à sa propre période antérieure.'
+      provenAllRising && !programCtx.eligible && !habitualBothSlotsOk
+        ? 'Chacun progresse en niveau par séance par rapport à sa propre moitié antérieure d’historique.'
         : null,
-      temporalMismatch
-        ? `Cette lecture s’appuie sur une fenêtre récente (${obsStart} → ${obsEnd}) ; elle ne résume pas à elle seule un horizon plus long.`
-        : 'Les deux emplacements restent des historiques distincts : on compare leur réalisation du programme, sans fusionner leurs trajectoires.',
+      temporalScopeBit,
+      distinctHistoriesBit,
       'Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.'
     ]
       .filter(Boolean)
@@ -1141,10 +1192,15 @@ export function applyParallelTrajectoryComposition(
         memberFingerprints: fingerprints,
         trajectories,
         meanSessions,
-        meanReps,
-        volumeBasis,
-        volumeUnit: volumeBasis === 'per_session_mean' ? 'reps_per_session' : 'reps_window_total',
-        narrativeAuthority: 'composition',
+        meanReps: narrativeMeanReps != null ? narrativeMeanReps : meanReps,
+        volumeBasis: narrativeVolumeBasis || volumeBasis,
+        fingerprintVolumeBasis: volumeBasis,
+        volumeUnit:
+          (narrativeVolumeBasis || volumeBasis) === 'per_session_mean'
+            ? 'reps_per_session'
+            : 'reps_window_total',
+        narrativeAuthority: 'slot_session_totals',
+        volumeSpreadRatio: narrativeSpreadRatio,
         thesis: 'parallel_storage_trajectories',
         exerciseId: null,
         prescription: programCtx.sharedPrescription || null,
@@ -1188,6 +1244,10 @@ export function applyParallelTrajectoryComposition(
         windowEnd: obsEnd,
         populationLabel: `${uniqueSubjects.length}_storage_trajectories`,
         observationWindow: { start: obsStart, end: obsEnd, spanDays: obsSpan },
+        publicationWindow: {
+          start: window?.start || null,
+          end: window?.end || null
+        },
         comparisonWindow: {
           start: window?.start || obsStart,
           end: window?.end || obsEnd
@@ -1196,8 +1256,17 @@ export function applyParallelTrajectoryComposition(
           start: window?.start || null,
           end: window?.end || null
         },
+        historicalContext: obsBeyondPublication
+          ? {
+              start: obsStart,
+              end: pubStart,
+              role: 'reference_outside_publication',
+              note: 'dates_before_publication_are_context_not_current_period_sessions'
+            }
+          : null,
         presentationHorizon: voiceKey || null,
         temporalMismatch: temporalMismatch || false,
+        observationBeyondPublication: Boolean(obsBeyondPublication),
         analyticalAspect: aspect,
         // Sujet canonique ≠ phénomène (dimension + épisode calendaire)
         phenomenonKey: `parallel|${uniqueSubjects.slice().sort().join('+')}|${aspect}`,
@@ -1256,7 +1325,7 @@ export function applyParallelTrajectoryComposition(
                 value: s.windowTotalReps,
                 unit: 'reps_window_total',
                 aggregation: 'sum',
-                population: 'fingerprint_window'
+                population: 'occurrence_session_sum'
               });
             }
             if (s.subject && s.prevWindowTotalReps != null) {

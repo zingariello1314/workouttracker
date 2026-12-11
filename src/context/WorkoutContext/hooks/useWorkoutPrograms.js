@@ -25,7 +25,8 @@ export const useWorkoutPrograms = (
   setActiveProgram,
   data,
   persistProgramsPartial,
-  prepareAndPersistBeforeMutation = null
+  prepareAndPersistBeforeMutation = null,
+  persistProgramsPartialImmediate = null
 ) => {
   const mutationChainRef = useRef(Promise.resolve());
 
@@ -42,6 +43,19 @@ export const useWorkoutPrograms = (
       });
     },
     [persistProgramsPartial]
+  );
+
+  const persistNowAwait = useCallback(
+    async (nextPrograms, nextActiveProgram) => {
+      const persistFn = persistProgramsPartialImmediate || persistProgramsPartial;
+      if (!persistFn) return { ok: false, reason: 'no_persist' };
+      await persistFn({
+        programs: nextPrograms,
+        activeProgram: nextActiveProgram
+      });
+      return { ok: true };
+    },
+    [persistProgramsPartial, persistProgramsPartialImmediate]
   );
 
   const enqueueMutation = useCallback((fn) => {
@@ -199,7 +213,7 @@ export const useWorkoutPrograms = (
 
   const updateProgram = useCallback(
     (updatedProgram) => {
-      void enqueueMutation(async () => {
+      return enqueueMutation(async () => {
         const touchesActive = Boolean(
           activeProgram && updatedProgram?.id && activeProgram.id === updatedProgram.id
         );
@@ -207,14 +221,31 @@ export const useWorkoutPrograms = (
           ...normalizeProgramRestConfig(purgeSoftRemovedExercisesFromProgram(updatedProgram)),
           updatedAt: new Date().toISOString()
         };
+        let journalOk = null;
+        let revisionId = null;
         if (touchesActive) {
-          await runPrepareBeforeMutation({
+          const prep = await runPrepareBeforeMutation({
             previousActiveProgram: activeProgram,
             nextActiveProgram: normalizedProgram,
             nextProgramForRevision: normalizedProgram,
             source: 'update',
             mutationKind: null // détecté via empreinte (structural vs metadata)
           });
+          if (prep?.ok === false) {
+            journalOk = false;
+            if (prep?.uncertain) {
+              // Limite P3.4 : ne pas inventer un succès journal.
+              journalOk = false;
+            }
+          } else if (prep?.skipped) {
+            journalOk = null;
+          } else {
+            journalOk = prep?.ok !== false;
+            revisionId = prep?.revisionId || null;
+            if (prep?.revisionWrote === false && prep?.revisionReason === 'metadata_only_skipped') {
+              journalOk = true; // pas d’entrée journal attendue
+            }
+          }
         }
         const nextActive =
           activeProgram && activeProgram.id === normalizedProgram.id
@@ -227,7 +258,27 @@ export const useWorkoutPrograms = (
         if (activeProgram && activeProgram.id === normalizedProgram.id) {
           setActiveProgram(normalizedProgram);
         }
-        persistNow(nextPrograms, nextActive);
+        let persistOk = true;
+        try {
+          const persisted = await persistNowAwait(nextPrograms, nextActive);
+          persistOk = persisted?.ok !== false;
+        } catch (error) {
+          console.error('❌ [useWorkoutPrograms] Échec flush programme:', error);
+          persistOk = false;
+          return {
+            ok: false,
+            journalOk,
+            program: normalizedProgram,
+            revisionId,
+            error
+          };
+        }
+        return {
+          ok: persistOk,
+          journalOk,
+          program: normalizedProgram,
+          revisionId
+        };
       });
     },
     [
@@ -235,7 +286,7 @@ export const useWorkoutPrograms = (
       setPrograms,
       activeProgram,
       setActiveProgram,
-      persistNow,
+      persistNowAwait,
       enqueueMutation,
       runPrepareBeforeMutation
     ]
@@ -285,6 +336,8 @@ export const useWorkoutPrograms = (
     deactivateProgram,
     deleteProgram,
     updateProgram,
+    /** Alias explicite : même chemin, promesse d’issue (APE / confirmations). */
+    updateProgramAsync: updateProgram,
     calculateRealUsageDays,
   };
 };
