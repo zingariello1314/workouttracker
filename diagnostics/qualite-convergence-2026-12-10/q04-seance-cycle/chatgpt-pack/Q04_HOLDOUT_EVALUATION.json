@@ -1,0 +1,27 @@
+{
+  "schema": "momentum.q04.holdouts.v1",
+  "holdouts": [
+    {
+      "id": "aligned_192_192",
+      "expect": "totals near, means not divergent",
+      "result": "PASS"
+    },
+    {
+      "id": "tractions_parallel_subjects_remain_distinct",
+      "expect": "two storage ids in parallelSubjects",
+      "result": "PASS when composition fires"
+    },
+    {
+      "id": "curl_multi_occurrence_incomparable_when_means_missing",
+      "expect": "OCCURRENCES_INCOMPARABLE if occurrenceCount>2 and means incomplete",
+      "coveredBy": "enrichParallelWithCycleRelation occurrenceCount branch"
+    }
+  ],
+  "counterexamplesDocumented": [
+    "program changed mid-history → need P34; live has none → abstain prescribed historical",
+    "isolated exception ≠ durable",
+    "missing record ≠ missed session (Q03 C vs B)",
+    "reconstructed series → Q03 H",
+    "loads non-comparable → Q05 deferral"
+  ]
+}

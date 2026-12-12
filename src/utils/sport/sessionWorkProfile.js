@@ -12,47 +12,15 @@ import { isDateInRecapWindow } from './recapMuscleLoadEngine';
 import { inferMuscleGroupsForExercise } from './recapMuscleInference';
 import { readTrustedSessionSets } from './exerciseTrajectoryAnalysis';
 import { classifyExerciseStanding } from './historicalOrphanExercises';
+import { readRecordedLoad } from './recordedLoad';
+
+export { readRecordedLoad };
 
 function movementNatureFromName(name) {
   const label = String(name || '').toLowerCase();
   if (/traction|pomp|dip|squat|soulev|develop|développ|rowing|tirage|fente|hip thrust/.test(label)) return 'polyarticular';
   if (/curl|extension|oiseau|élévation|elevation|kickback|écarté|ecarte/.test(label)) return 'localized';
   return 'other';
-}
-
-function readRecordedLoad(snapshot, date, exerciseId) {
-  const absent = { recorded: false, value: null, unit: null, mode: null, provenance: 'absent' };
-  const bag = snapshot?.exerciseWeights || null;
-  const key = `${date}_${exerciseId}`;
-  if (!bag) return absent;
-  const raw = bag[key] ?? bag[`${date}_${String(exerciseId)}`];
-  if (raw == null || raw === '') return absent;
-  const perArm = snapshot?.exerciseWeightPerArm?.[key] === true;
-  const inference = snapshot?.exerciseSetLogs?.[key]?.weightInference?.mode || null;
-  const replicated = inference === 'replicated' || inference === 'habit';
-  const mode = perArm ? 'per_arm' : 'total';
-  if (typeof raw === 'object') {
-    const value = Number(raw.kg ?? raw.value ?? raw.weight);
-    const known = Number.isFinite(value) && value > 0;
-    return {
-      recorded: known,
-      value: known ? value : null,
-      unit: known ? raw.unit || 'kg' : null,
-      mode: known ? raw.mode || mode : null,
-      provenance: replicated ? 'replicated' : raw.source || 'object',
-      assistance: raw.assistance === true
-    };
-  }
-  const parsed = typeof raw === 'number' ? raw : parseFloat(String(raw).trim().replace(',', '.'));
-  if (!Number.isFinite(parsed) || parsed <= 0) return absent;
-  return {
-    recorded: true,
-    value: parsed,
-    unit: 'kg',
-    mode,
-    provenance: replicated ? 'replicated' : 'entered',
-    assistance: false
-  };
 }
 
 function emptyDay(date) {

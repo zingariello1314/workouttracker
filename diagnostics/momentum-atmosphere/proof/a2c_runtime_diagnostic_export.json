@@ -1,0 +1,82 @@
+{
+  "mission": "A2C_RUNTIME_VALIDATION",
+  "generatedAt": "2026-12-12T00:30:00+01:00",
+  "contradictoryEvidence": {
+    "video": "C:/Users/zinga/Videos/Enregistrements d'écran/Enregistrement de l'écran 2026-12-12 000440.mp4",
+    "accessible": true,
+    "durationSecApprox": 76.93,
+    "observations": {
+      "Fournaise": ["3:01→3:02→3:00→3:05…"],
+      "DEADLINE": ["0:02→0:03→0:01→0:05…"]
+    }
+  },
+  "playbackClock": {
+    "hypothesis2800ms": "CONFIRMED",
+    "rootCause": "|err|>2800 treated lagged GSMTC (native behind estimate by ~3s) as seek → snap-back then catch_up jumps 4–5s",
+    "revisionLoadedInBrowser": "a2c-runtime-clock-v2",
+    "fix": {
+      "asymmetricReconcile": true,
+      "holdWhenNativeBehind": true,
+      "seekBackOnlyNativeJumpGe8sOrIntent": true,
+      "seekFwdOnlyWhenNativeAheadHard": true,
+      "catchUpStepCappedMs": 900,
+      "seekIntentFromMomentum": true,
+      "traceExport": "window.__ATM_CLOCK__.downloadTrace()"
+    },
+    "tests": {
+      "unit": { "file": "src/dev/atmosphereLab/playbackClock.test.js", "pass": 14, "fail": 0, "status": "unit_verified" },
+      "controlledSequence": {
+        "file": "diagnostics/momentum-atmosphere/proof/a2c_clock_position_graph.json",
+        "unjustifiedBacksteps": 0,
+        "status": "unit_verified"
+      },
+      "browserRevision": {
+        "file": "tests/e2e/atmosphere-clock-a2c.spec.js",
+        "result": "passed",
+        "status": "browser_verified"
+      },
+      "spotifyLiveMinutes": { "status": "not_tested", "note": "Nécessite observation humaine Spotify après rechargement hard" }
+    },
+    "verdict": "unit_verified+browser_revision; GO runtime conditionnel jusqu'à human_verified Spotify"
+  },
+  "anomalies": {
+    "VID-01": { "prev": "fixed_code_tested", "now": "unit_verified", "note": "Réouvert puis corrigé asymétrie" },
+    "VID-02": { "prev": "partial", "now": "partial", "note": "Dépend clock + LRC" },
+    "A2-01": { "prev": "partial", "now": "unit_verified", "note": "Faux seek 2800ms corrigé" },
+    "A2-13": { "prev": "partial", "now": "partial", "note": "Barre liée clock partagée" },
+    "A2C-01": { "prev": "new", "now": "unit_verified", "note": "HOLD native lag" },
+    "A2C-02": { "prev": "new", "now": "unit_verified", "note": "catch_up borné 900ms" },
+    "A2C-03": { "prev": "new", "now": "unit_verified", "note": "Plus de hard seek sur |err|" },
+    "A2C-04": { "prev": "new", "now": "implemented", "note": "textFit.js + priorité phrase active" },
+    "A2C-05": { "prev": "new", "now": "partial", "note": "Handles + taille % ; échelle contenu clock via fontPx" },
+    "A2C-06": { "prev": "new", "now": "implemented", "note": "describeCollision messages humains" },
+    "A2C-07": { "prev": "new", "now": "implemented", "note": "miniatures typographiques styles" },
+    "A2C-08": { "prev": "new", "now": "partial", "note": "fontsource local + CDN familles; WOFF2 complet ouvert" },
+    "A2C-09": { "prev": "new", "now": "implemented", "note": "stylePrefs par modèle" },
+    "A2C-10": { "prev": "new", "now": "implemented", "note": "chrome inset hors panneau studio" },
+    "A2C-11": { "prev": "new", "now": "open", "note": "Cover Flow profondeur" },
+    "A2C-12": { "prev": "new", "now": "partial", "note": "captures runtime studio/immersive" },
+    "A2C-13": { "prev": "new", "now": "not_tested", "note": "export/import aller-retour" },
+    "A2-14": { "prev": "fixed_code", "now": "partial", "note": "verify_ws_token smoke; négatifs WS incomplets" },
+    "A2-15": { "prev": "open", "now": "not_tested", "note": "perf 30 min non exécuté" }
+  },
+  "evidencePaths": [
+    "diagnostics/momentum-atmosphere/proof/a2c_clock_position_graph.json",
+    "diagnostics/momentum-atmosphere/proof/a2c_clock_position_graph.svg",
+    "diagnostics/momentum-atmosphere/proof/a2c_runtime_immersive.png",
+    "diagnostics/momentum-atmosphere/proof/a2c_runtime_studio.png",
+    "diagnostics/momentum-atmosphere/A2C_RUNTIME_VALIDATION_REPORT.md"
+  ],
+  "verdicts": {
+    "playbackClock": "conditionnel",
+    "lyricsSync": "conditionnel",
+    "lyricsStudio": "conditionnel",
+    "composition": "conditionnel",
+    "sceneStudio": "conditionnel",
+    "security": "conditionnel",
+    "performance": "NO-GO",
+    "nonRegression": "not_tested",
+    "a2Completeness": "conditionnel",
+    "proposeA3": false
+  }
+}

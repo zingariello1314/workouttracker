@@ -1,0 +1,46 @@
+{
+  "phase": "A0",
+  "project": "momentum-atmosphere",
+  "generatedAt": "2026-12-11T21:05:00Z",
+  "verdict": "GO_CONDITIONAL_A1",
+  "lab": {
+    "url": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "mount": "src/main.jsx#shouldMountAtmosphereLab",
+    "root": "src/dev/atmosphereLab/AtmosphereLabRoot.jsx",
+    "observedFpsApprox": "30-31",
+    "mediaBridgeInLab": "mock-contract-only",
+    "audioInLab": "simulated"
+  },
+  "gsmtc": {
+    "probe": "scripts/atmosphere/gsmtc_probe.py",
+    "proof": "diagnostics/momentum-atmosphere/proof/gsmtc_probe_a0.json",
+    "ok": true,
+    "sessionCount": 2,
+    "spotifyDetected": true,
+    "commandsSent": false
+  },
+  "audioFft": {
+    "probe": "scripts/atmosphere/audio_fft_probe.py",
+    "proof": "diagnostics/momentum-atmosphere/proof/audio_fft_test_a0.json",
+    "source": "test_tone",
+    "wasapi": false
+  },
+  "screenshots": [
+    "diagnostics/momentum-atmosphere/proof/atmosphere-a0-lab-w201.png",
+    "diagnostics/momentum-atmosphere/proof/atmosphere-a0-lab-w237.png"
+  ],
+  "constraintsPreserved": {
+    "noCommit": true,
+    "noAppLockBoundaryChange": true,
+    "noSportDataMutation": true,
+    "noWallpaperDeletion": true,
+    "labIsolated": true
+  },
+  "blockedOrPartial": [
+    "ffmpeg frame extract from reference videos",
+    "WASAPI real loopback capture",
+    "Media commands against live session (intentionally not sent)",
+    "FastAPI WebSocket bridge not wired yet",
+    "Cover Flow / lyrics not in A0"
+  ]
+}

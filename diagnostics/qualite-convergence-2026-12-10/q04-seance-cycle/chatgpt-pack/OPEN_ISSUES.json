@@ -1,0 +1,24 @@
+{
+  "schema": "momentum.q04.openIssues.v1",
+  "items": [
+    {
+      "id": "live_no_frozen_plans",
+      "severity": "known",
+      "note": "Prospective capture OK; historical compliance still abstains on a58e35de"
+    },
+    {
+      "id": "q03_situations_only_on_practice_card",
+      "severity": "P1",
+      "note": "When assessments empty or no practice card, q03Situations not persisted to audit export — acceptable (no flood)"
+    },
+    {
+      "id": "mission26_preexisting_failures",
+      "severity": "info",
+      "note": "Edition / body regex expectations drift — not introduced by Q04 enrichment"
+    },
+    {
+      "id": "q05_not_implemented",
+      "severity": "by_design"
+    }
+  ]
+}

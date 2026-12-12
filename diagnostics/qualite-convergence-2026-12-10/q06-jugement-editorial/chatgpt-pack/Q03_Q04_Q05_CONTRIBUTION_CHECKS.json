@@ -1,0 +1,48 @@
+{
+  "schema": "momentum.q06.q03q04q05Contribution.v1",
+  "fingerprintDigest": "a58e35de",
+  "end": "2026-12-11",
+  "mayClaimGlobalProgressConsumers": {
+    "verified": true,
+    "locations": [
+      "q05LoadSeriesRepsInteraction.js (producteur)",
+      "exerciseTrajectoryAnalysis.js (windowGate + findings stance + trajectoryToMetrics)",
+      "recapPeriodDetectDiscoveries.js (émission Q06)",
+      "recapEditorialSelection.js (boost/frein éditorial)",
+      "recapComposedNarration.js (préférence titre dimensionnel + préservation F4)"
+    ],
+    "abusiveGlobalProgressRisk": "low_not_demonstrated",
+    "note": "Le champ autorise une lecture dimensionnelle ; les titres/corps Q06 disent explicitement « pas une preuve automatique de progression sportive globale ». Aucun consommateur n’affirme une progression globale abusive."
+  },
+  "q03": {
+    "historicalPlansOnSnapshot": 0,
+    "note": "Abstentions prescrit/réalisé attendues ; pas de flood Q03.",
+    "usedInSelection": "n/a_absent_data"
+  },
+  "q04": {
+    "computedAndUsedInNarration": true,
+    "autoPriorityBonus": false,
+    "dips3m": {
+      "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+      "lane": "priority",
+      "hasMeansCorrection": true,
+      "stillOpensWithProximity": true,
+      "editorialNote": "Corps Q04 utilisé ; sélection ne force pas moyens vs totaux. Structure titre → Q07."
+    },
+    "silentInScoring": "cycleRelation.autoPriorityBonus=false — voulu ; pas de coefficient arbitraire Dips"
+  },
+  "q05": {
+    "beforeQ06": {
+      "computedInTrajectory": true,
+      "publishedAsMainThesis": false,
+      "gap": "load_up_reps_stable silencieux côté producteur/sélection"
+    },
+    "afterQ06": {
+      "emittedCards": ["Oiseaux 6m+", "Développé militaire unilatéral 6m+"],
+      "editorialInfluence": true,
+      "f4Preservation": true,
+      "3mAbstain": true,
+      "stillNotForcedPriority": true
+    }
+  }
+}

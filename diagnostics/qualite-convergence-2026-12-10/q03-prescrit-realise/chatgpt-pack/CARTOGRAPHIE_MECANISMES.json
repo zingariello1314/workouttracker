@@ -1,0 +1,57 @@
+{
+  "schema": "momentum.q03.mechanismsMap.v1",
+  "edition": "a58e35de",
+  "engines": [
+    {
+      "id": "plannedVsPerformed",
+      "file": "src/utils/sport/plannedVsPerformedAssessment.js",
+      "exports": ["assessPlannedVsPerformed", "assessHistoricalPlans", "programPracticeCard", "matchPrescription", "PLAN_PROVENANCE"],
+      "wiredFrom": ["recapPeriodDetectDiscoveries", "recapPeriodDiscoveries", "multidimensionalAdherence"],
+      "q03Role": "core_comparison_when_historical_snapshot"
+    },
+    {
+      "id": "planRealizationMatrix",
+      "file": "src/utils/sport/recapProgramAdherenceProgression.js",
+      "exports": ["buildDayPlanRealizationRow", "buildPlanRealizationMatrix", "resolveDayPlanReadOnly"],
+      "wiredFrom": ["recapProgramAdherenceDiscoveries", "recapMuscleLedgerP32a", "recapProgramRevisionP34"],
+      "q03Role": "day_row_planned_vs_realized_buckets"
+    },
+    {
+      "id": "adherenceDiscoveries",
+      "file": "src/utils/sport/recapProgramAdherenceDiscoveries.js",
+      "kinds": ["disc_plan_follow_rate", "disc_plan_recurring_skip", "disc_plan_data_insufficient"],
+      "q03Role": "publication_when_frozen_days_sufficient"
+    },
+    {
+      "id": "planCaptureP33",
+      "file": "src/utils/calendarPlanCaptureP33.js",
+      "exports": ["describeDayPlanProvenance", "isPlanCompareEligible"],
+      "q03Role": "historical_prescription_authority"
+    },
+    {
+      "id": "revisionJournalP34",
+      "file": "src/utils/programRevisionJournalP34.js",
+      "exports": ["resolveHistoricalDayPlanFromJournal", "appendProgramRevision", "appendDatedExceptionEvent"],
+      "q03Role": "dated_program_versions_and_exceptions"
+    },
+    {
+      "id": "q03Contract",
+      "file": "src/utils/sport/q03PrescribedRealizedContract.js",
+      "exports": ["classifyPrescribedRealizedDay", "evaluateDayPrescribedRealized", "Q03_SITUATION"],
+      "q03Role": "situation_A_H_classifier_no_second_truth",
+      "newInQ03": true
+    },
+    {
+      "id": "pendingVsRest",
+      "files": ["src/utils/sport/recapRestDayReading.js", "src/utils/sport/recapPeriodDetectDiscoveries.js"],
+      "kinds": ["disc_pending_session", "disc_rest_day"],
+      "q03Role": "situations_C_and_D"
+    }
+  ],
+  "liveSnapshota58e35de": {
+    "calendarDayPlanSnapshots": 0,
+    "programRevisionLog": false,
+    "activeProgramSchedule": true,
+    "consequence": "Only C/D/G-style conclusions publishable; A/B/E/F require frozen plans or journal"
+  }
+}

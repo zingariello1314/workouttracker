@@ -1,0 +1,71 @@
+{
+  "schema": "momentum.q06.ranking.v1",
+  "fingerprintDigest": "a58e35de",
+  "end": "2026-12-11",
+  "cases": [
+    {
+      "id": "dips_3m_priority_defensible",
+      "period": "3m",
+      "priority": {
+        "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+        "kind": "disc_composed_parallel_trajectories"
+      },
+      "bodyCarriesQ04Means": true,
+      "verdict": "keep_priority",
+      "reason": "Phénomène parallèle réel ; correctif moyens dans le corps. Amorce proximité → Q07, pas rétrogradation Q06."
+    },
+    {
+      "id": "hyper_3m_habitual_priority",
+      "period": "3m",
+      "priority": {
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "kind": "disc_composed_parallel_trajectories"
+      },
+      "verdict": "keep_priority",
+      "reason": "Stabilité+exceptions plus utile qu’une moyenne générale sur ce cas ; pas de règle auto-stabilité."
+    },
+    {
+      "id": "oiseaux_6m_vs_curl_concentration",
+      "period": "6m",
+      "priorityExample": {
+        "title": "Curl concentration: volume par séance stable",
+        "informativeValue": 117,
+        "lane": "priority"
+      },
+      "rival": {
+        "title": "Oiseaux: charge en hausse à répétitions stables",
+        "informativeValue": 110,
+        "lane": "reserve",
+        "reserveRank": 29,
+        "q06LoadDimensional": true
+      },
+      "verdict": "keep_rival_in_reserve_no_forced_swap",
+      "reason": "Après correctifs, Oiseaux n’est plus manqué. IV légèrement inférieur ; pas de coefficient arbitraire pour forcer la priorité. Découverte positive préservée en réserve accessible."
+    },
+    {
+      "id": "zottman_abstention_vs_positive_load",
+      "period": "1y",
+      "priorityOrReserve": "Curl Zottman s'installe (réserve) — abstention charge",
+      "positiveLoad": "Oiseaux/militaire charge↑ (réserve long horizons)",
+      "verdict": "both_defensible",
+      "reason": "Abstention méthodologique Zottman ne remplace pas les hausses de charge démontrées ; les deux coexistent sans masquer la découverte positive."
+    },
+    {
+      "id": "sample_3m_priority_block",
+      "period": "3m",
+      "priority": [
+        "Dips : deux occurrences distinctes…",
+        "Hyperextension : niveau habituel 48…",
+        "Tractions australiennes — prise serrée…"
+      ],
+      "reserveRivals": [
+        "Curl Zottman: volume par séance stable",
+        "Pompes déclinées: un niveau plus bas se stabilise",
+        "Bent-Arm Lateral… volume stable",
+        "Retour Tractions large pronation"
+      ],
+      "verdict": "order_mostly_defensible",
+      "questionAnswered": "Oui sur l’échantillon — pas de promotion automatique Q04/Q05."
+    }
+  ]
+}

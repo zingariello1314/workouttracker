@@ -1,0 +1,2506 @@
+{
+  "schema": "momentum.q05.recette.replay.v1",
+  "end": "2026-12-11",
+  "timezone": "Europe/Paris (windowFor)",
+  "fingerprintDigest": "a58e35de",
+  "sameDigestAsReference": true,
+  "analysisEdition": "audit=normalized-export-v13;claim=assertion-population-v4;classification=modality-authority-v1;coherence=inter-horizon-v4;collectiveReturn=session-episode-ledger-v7;composition=metric-population-v2;consolidation=narrative-coherence-v4;duration=paired-density-v3;editorial=p8-open-v3;facts=shared-facts-v2;fingerprint=multi-source-v5;gtg=classic-exclusive-v1;hierarchy=graph-before-publish-v1;identity=discovery-occurrence-v1;matching=session-slot-v3;memory=publication-registry-v1;narrativeAuthority=thesis-composition-v2;observability=reasoning-trace-v3;p7=human-language-closure-v5.2;p8=recap-listener-closure-prep-v3;populations=canonical-populations-v2;program=structural-context-v4;programReasoning=variant-mix-direction-v3;review=collective-pass4-v13;scope=short-window-anchor-v1;selection=consultable-reserve-v2;sleep=association-prose-v5;stimulus=challenge-unknown-v1;streak=window-range-v1;temporal=calendar-paris-v1",
+  "analysisEditionParts": {
+    "temporal": "calendar-paris-v1",
+    "streak": "window-range-v1",
+    "duration": "paired-density-v3",
+    "gtg": "classic-exclusive-v1",
+    "program": "structural-context-v4",
+    "identity": "discovery-occurrence-v1",
+    "scope": "short-window-anchor-v1",
+    "editorial": "p8-open-v3",
+    "p7": "human-language-closure-v5.2",
+    "p8": "recap-listener-closure-prep-v3",
+    "consolidation": "narrative-coherence-v4",
+    "stimulus": "challenge-unknown-v1",
+    "review": "collective-pass4-v13",
+    "claim": "assertion-population-v4",
+    "sleep": "association-prose-v5",
+    "audit": "normalized-export-v13",
+    "observability": "reasoning-trace-v3",
+    "composition": "metric-population-v2",
+    "coherence": "inter-horizon-v4",
+    "classification": "modality-authority-v1",
+    "matching": "session-slot-v3",
+    "hierarchy": "graph-before-publish-v1",
+    "programReasoning": "variant-mix-direction-v3",
+    "collectiveReturn": "session-episode-ledger-v7",
+    "narrativeAuthority": "thesis-composition-v2",
+    "populations": "canonical-populations-v2",
+    "fingerprint": "multi-source-v5",
+    "facts": "shared-facts-v2",
+    "memory": "publication-registry-v1",
+    "selection": "consultable-reserve-v2"
+  },
+  "schemaOk": true,
+  "integrityOk": true,
+  "cardCount": 788,
+  "claimCount": 788,
+  "periodSummaries": {
+    "today": {
+      "window": {
+        "start": "2026-12-11",
+        "end": "2026-12-11"
+      },
+      "ms": 6143,
+      "candidates": 15,
+      "priority": 6,
+      "reserve": 9,
+      "published": 15
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-05",
+        "end": "2026-12-11"
+      },
+      "ms": 7310,
+      "candidates": 59,
+      "priority": 11,
+      "reserve": 49,
+      "published": 60
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-12",
+        "end": "2026-12-11"
+      },
+      "ms": 10391,
+      "candidates": 100,
+      "priority": 11,
+      "reserve": 90,
+      "published": 101
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-11",
+        "end": "2026-12-11"
+      },
+      "ms": 10992,
+      "candidates": 114,
+      "priority": 11,
+      "reserve": 109,
+      "published": 120
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-12",
+        "end": "2026-12-11"
+      },
+      "ms": 12443,
+      "candidates": 118,
+      "priority": 11,
+      "reserve": 115,
+      "published": 126
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-12",
+        "end": "2026-12-11"
+      },
+      "ms": 13427,
+      "candidates": 120,
+      "priority": 11,
+      "reserve": 113,
+      "published": 124
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-12",
+        "end": "2026-12-11"
+      },
+      "ms": 15533,
+      "candidates": 114,
+      "priority": 11,
+      "reserve": 109,
+      "published": 120
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-11"
+      },
+      "ms": 13313,
+      "candidates": 116,
+      "priority": 11,
+      "reserve": 111,
+      "published": 122
+    }
+  },
+  "elapsedMs": 89728,
+  "cycleRelationStats": {
+    "parallelCards": 53,
+    "withCycleRelation": 0,
+    "thesisInfluencedNarration": 0,
+    "readings": {}
+  },
+  "loadSeriesRepsStats": {
+    "note": "metrics.loadSeriesReps may be slimmed in audit; bodyHits count narration prose",
+    "withMetricsInAudit": 0,
+    "bodyNarrationHits": 0,
+    "readingsInAudit": {},
+    "bodySample": []
+  },
+  "focus": {
+    "dips3m": [
+      {
+        "period": "3m",
+        "id": "parallel_traj|ex:103+ex:503|span:quarter|sess:11|cal:14gzxoz|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+        "body": "Les deux créneaux de Dips restent dans une fourchette proche (384 et 360 répétitions ; écart maximal d’environ 7 %) entre le 2026-10-02 et le 2026-12-04. La proximité des totaux (384 et 360) ne reflète pas le même niveau moyen par séance (48 vs 32.7) : fréquence et contenu par séance restent distincts. occurrence du vendredi : total de fenêtre 384 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 360 répétitions sur 11 séances. 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 19
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 19,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 4,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:503",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:503",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:503",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:103",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:103",
+            "value": 32.7,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:103",
+            "value": 360,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      }
+    ],
+    "dips6m": [
+      {
+        "period": "6m",
+        "id": "parallel_traj|ex:103+ex:503|span:long|sess:21|cal:1kbiumk|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+        "body": "Les deux créneaux de Dips restent dans une fourchette proche (612 et 660 répétitions ; écart maximal d’environ 8 %) entre le 2026-08-10 et le 2026-12-04. La proximité des totaux (612 et 660) ne reflète pas le même niveau moyen par séance (47.1 vs 34.7) : fréquence et contenu par séance restent distincts. occurrence du vendredi : total de fenêtre 612 répétitions sur 13 séances ; occurrence du lundi : total de fenêtre 660 répétitions sur 19 séances. 10 paires lundi–vendredi entièrement observées. Le lundi 2026-08-17 n’est pas apparié à un vendredi dans cette fenêtre. Chacun progresse en niveau par séance par rapport à sa propre moitié antérieure d’historique. Cette lecture s’appuie sur une fenêtre d’observation (2026-08-10 → 2026-12-04) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 32
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 32,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 7,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:503",
+            "value": 13,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:503",
+            "value": 47.1,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 13
+          },
+          {
+            "id": "slotWindowTotal:ex:503",
+            "value": 612,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:103",
+            "value": 19,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:103",
+            "value": 34.7,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 19
+          },
+          {
+            "id": "slotWindowTotal:ex:103",
+            "value": 660,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      }
+    ],
+    "hyper": [
+      {
+        "period": "7d",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:7|cal:1vazjk1|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Fenêtre d’observation 2026-09-28 → 2026-12-07 : plus large que la période affichée (2026-12-05 → 2026-12-11) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "30d",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:7|cal:1vazjk1|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Fenêtre d’observation 2026-09-28 → 2026-12-07 : plus large que la période affichée (2026-11-12 → 2026-12-11) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "3m",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:9|cal:16yeirw|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "6m",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:9|cal:16yeirw|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-09-28 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "1y",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:7|cal:1vazjk1|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-09-28 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "2y",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:7|cal:1vazjk1|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-09-28 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "all",
+        "id": "parallel_traj|ex:1979012181+ex:703294235|span:quarter|sess:7|cal:1vazjk1|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+        "body": "Sur 18 séances au total (10+8 sur les créneaux) (2026-09-28 → 2026-12-07), 16 restent à 48 répétitions par séance ; exceptions le 2026-11-23, 2026-12-07 (24/24). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du lundi : 43.2 reps/séance en moyenne sur 10 séances (historique distinct) ; occurrence du vendredi : 48 reps/séance en moyenne sur 8 séances (historique distinct). 8 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-09-28 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 18
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 18,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:703294235",
+            "value": 10,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:703294235",
+            "value": 43.2,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 10
+          },
+          {
+            "id": "slotWindowTotal:ex:703294235",
+            "value": 432,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1979012181",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1979012181",
+            "value": 48,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1979012181",
+            "value": 384,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      }
+    ],
+    "curl": [
+      {
+        "period": "3m",
+        "id": "parallel_traj|ex:1343403170+ex:2038578021|span:quarter|sess:7|cal:1yr7rcm|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl concentration : niveau stable à 36 reps sur les deux créneaux",
+        "body": "Sur 13 séances au total (7+6 sur les créneaux) (2026-09-29 → 2026-12-08), le niveau par séance reste à 36 répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre. première occurrence : 36 reps/séance en moyenne sur 7 séances (historique distinct) ; seconde occurrence : 36 reps/séance en moyenne sur 6 séances (historique distinct). Parmi les séances observées, 6 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 13
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 13,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 0,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:2038578021",
+            "value": 7,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:2038578021",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 7
+          },
+          {
+            "id": "slotWindowTotal:ex:2038578021",
+            "value": 252,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:1343403170",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1343403170",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:1343403170",
+            "value": 216,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "3m",
+        "id": "parallel_traj|ex:1393146215+ex:204|span:long|sess:6|cal:nq3h5j|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl marteau : niveau stable à 36 reps sur les deux créneaux",
+        "body": "Sur 12 séances au total (6+6 sur les créneaux) (2026-06-02 → 2026-12-08), le niveau par séance reste à 36 répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre. première occurrence : 36 reps/séance en moyenne sur 6 séances (historique distinct) ; seconde occurrence : 36 reps/séance en moyenne sur 6 séances (historique distinct). Parmi les séances observées, 6 paires de créneaux sont comparables. Fenêtre d’observation 2026-06-02 → 2026-12-08 : plus large que la période affichée (2026-09-11 → 2026-12-11) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 12
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 12,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 0,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:1393146215",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1393146215",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:1393146215",
+            "value": 216,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:204",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:204",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:204",
+            "value": 216,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "6m",
+        "id": "parallel_traj|ex:1393146215+ex:204+ex:604|span:long|sess:6|cal:jgk485|3",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 39 séances",
+        "body": "Sur 39 séances au total (6+11+22 sur les créneaux) (2026-01-13 → 2026-12-08), 38 restent à 36 répétitions par séance ; exception le 2026-07-18 (48). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence 1 : 36 reps/séance en moyenne sur 6 séances (historique distinct) ; occurrence 2 : 37.1 rep/séance en moyenne sur 11 séances (historique distinct) ; occurrence 3 : 36 reps/séance en moyenne sur 22 séances (historique distinct). Avec 3 occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides. Fenêtre d’observation 2026-01-13 → 2026-12-08 : plus large que la période affichée (2026-06-12 → 2026-12-11) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Ces 3 occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 3,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 39
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 39,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:1393146215",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1393146215",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:1393146215",
+            "value": 216,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:604",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:604",
+            "value": 37.1,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:604",
+            "value": 408,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:204",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:204",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:204",
+            "value": 792,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "6m",
+        "id": "parallel_traj|ex:298605878+ex:605|span:long|sess:6|cal:mk8nmy|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl Zottman : niveau stable à 36 reps sur les deux créneaux",
+        "body": "Sur 9 séances au total (6+3 sur les créneaux) (2026-07-25 → 2026-12-06), le niveau par séance reste à 36 répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre. première occurrence : 36 reps/séance en moyenne sur 6 séances (historique distinct) ; seconde occurrence : 36 reps/séance en moyenne sur 3 séances (historique distinct). Parmi les séances observées, 3 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-06) n’a pas de paire complète dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-07-25 → 2026-12-06) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 9
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 9,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 0,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:298605878",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:298605878",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:298605878",
+            "value": 216,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:605",
+            "value": 3,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:605",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 3
+          },
+          {
+            "id": "slotWindowTotal:ex:605",
+            "value": 108,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "1y",
+        "id": "parallel_traj|ex:204+ex:604|span:long|sess:22|cal:8skhr7|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 33 séances",
+        "body": "Sur 33 séances au total (22+11 sur les créneaux) (2026-01-13 → 2026-12-08), 32 restent à 36 répétitions par séance ; exception le 2026-07-18 (48). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. première occurrence : 36 reps/séance en moyenne sur 22 séances (historique distinct) ; seconde occurrence : 37.1 rep/séance en moyenne sur 11 séances (historique distinct). Parmi les séances observées, 11 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 33
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 33,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:204",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:204",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:204",
+            "value": 792,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:604",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:604",
+            "value": 37.1,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:604",
+            "value": 408,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "1y",
+        "id": "parallel_traj|ex:205+ex:605|span:long|sess:22|cal:8skhr7|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl Zottman : deux occurrences distinctes à comparer (22 et 11 séances)",
+        "body": "Les occurrences de Curl Zottman présentent des volumes distincts à comparer. première occurrence : total de fenêtre 762 répétitions sur 22 séances ; seconde occurrence : total de fenêtre 391 répétitions sur 11 séances. Parmi les séances observées, 11 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 33
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 33,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 12,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:205",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:205",
+            "value": 34.6,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:205",
+            "value": 762,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:605",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:605",
+            "value": 35.5,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:605",
+            "value": 391,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "2y",
+        "id": "parallel_traj|ex:204+ex:604|span:long|sess:22|cal:8skhr7|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 33 séances",
+        "body": "Sur 33 séances au total (22+11 sur les créneaux) (2026-01-13 → 2026-12-08), 32 restent à 36 répétitions par séance ; exception le 2026-07-18 (48). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. première occurrence : 36 reps/séance en moyenne sur 22 séances (historique distinct) ; seconde occurrence : 37.1 rep/séance en moyenne sur 11 séances (historique distinct). Parmi les séances observées, 11 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 33
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 33,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:204",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:204",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:204",
+            "value": 792,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:604",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:604",
+            "value": 37.1,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:604",
+            "value": 408,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "2y",
+        "id": "parallel_traj|ex:205+ex:605|span:long|sess:22|cal:8skhr7|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl Zottman : deux occurrences distinctes à comparer (22 et 11 séances)",
+        "body": "Les occurrences de Curl Zottman présentent des volumes distincts à comparer. première occurrence : total de fenêtre 762 répétitions sur 22 séances ; seconde occurrence : total de fenêtre 391 répétitions sur 11 séances. Parmi les séances observées, 11 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 33
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 33,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 12,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:205",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:205",
+            "value": 34.6,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:205",
+            "value": 762,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:605",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:605",
+            "value": 35.5,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:605",
+            "value": 391,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "all",
+        "id": "parallel_traj|ex:204+ex:604|span:long|sess:22|cal:8skhr7|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl marteau : niveau habituel 36 reps, 1 exception sur 33 séances",
+        "body": "Sur 33 séances au total (22+11 sur les créneaux) (2026-01-13 → 2026-12-08), 32 restent à 36 répétitions par séance ; exception le 2026-07-18 (48). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. première occurrence : 36 reps/séance en moyenne sur 22 séances (historique distinct) ; seconde occurrence : 37.1 rep/séance en moyenne sur 11 séances (historique distinct). Parmi les séances observées, 11 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 33
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 33,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:204",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:204",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:204",
+            "value": 792,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:604",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:604",
+            "value": 37.1,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:604",
+            "value": 408,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "all",
+        "id": "parallel_traj|ex:205+ex:605|span:long|sess:22|cal:8skhr7|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Curl Zottman : deux occurrences distinctes à comparer (22 et 11 séances)",
+        "body": "Les occurrences de Curl Zottman présentent des volumes distincts à comparer. première occurrence : total de fenêtre 762 répétitions sur 22 séances ; seconde occurrence : total de fenêtre 391 répétitions sur 11 séances. Parmi les séances observées, 11 paires de créneaux sont comparables. La dernière séance d’un créneau (2026-12-08) n’a pas de paire complète dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 33
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 33,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 12,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:205",
+            "value": 22,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:205",
+            "value": 34.6,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 22
+          },
+          {
+            "id": "slotWindowTotal:ex:205",
+            "value": 762,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:605",
+            "value": 11,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:605",
+            "value": 35.5,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 11
+          },
+          {
+            "id": "slotWindowTotal:ex:605",
+            "value": 391,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      }
+    ],
+    "tractions": [
+      {
+        "period": "30d",
+        "id": "parallel_traj|ex:101+ex:501|span:recent30|sess:na|cal:105xnjw|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions pronation : niveau stable à 20 reps sur les deux créneaux",
+        "body": "Sur 4 séances au total (2+2 sur les créneaux) (2026-11-27 → 2026-12-07), le niveau par séance reste à 20 répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre. occurrence du vendredi : 20 reps/séance en moyenne sur 2 séances (historique distinct) ; occurrence du lundi : 20 reps/séance en moyenne sur 2 séances (historique distinct). Une paire lundi–vendredi entièrement observée. Le lundi 2026-12-07 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 4
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 4,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 0,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:501",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:501",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 2
+          },
+          {
+            "id": "slotWindowTotal:ex:501",
+            "value": 40,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:101",
+            "value": 2,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:101",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 2
+          },
+          {
+            "id": "slotWindowTotal:ex:101",
+            "value": 40,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "3m",
+        "id": "parallel_traj|ex:1433469569+ex:146651247|span:quarter|sess:8|cal:113tqwv|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+        "body": "Les deux créneaux de Tractions australiennes — prise serrée supination restent dans une fourchette proche (304 et 276 répétitions ; écart maximal d’environ 10 %) entre le 2026-09-28 et le 2026-12-04. occurrence du lundi : total de fenêtre 304 répétitions sur 8 séances ; occurrence du vendredi : total de fenêtre 276 répétitions sur 8 séances. 7 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 16
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 16,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 5,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:1433469569",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1433469569",
+            "value": 38,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1433469569",
+            "value": 304,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:146651247",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:146651247",
+            "value": 34.5,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:146651247",
+            "value": 276,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "3m",
+        "id": "parallel_traj|ex:101+ex:501|span:quarter|sess:na|cal:shgms8|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 12 séances",
+        "body": "Sur 12 séances au total (6+6 sur les créneaux) (2026-10-30 → 2026-12-07), 11 restent à 20 répétitions par séance ; exception le 2026-11-09 (12). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du vendredi : 20 reps/séance en moyenne sur 6 séances (historique distinct) ; occurrence du lundi : 18.7 reps/séance en moyenne sur 6 séances (historique distinct). 5 paires lundi–vendredi entièrement observées. Le lundi 2026-12-07 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 12
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 12,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:501",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:501",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:501",
+            "value": 120,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:101",
+            "value": 6,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:101",
+            "value": 18.7,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 6
+          },
+          {
+            "id": "slotWindowTotal:ex:101",
+            "value": 112,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "6m",
+        "id": "parallel_traj|ex:1433469569+ex:146651247|span:quarter|sess:8|cal:113tqwv|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+        "body": "Les deux créneaux de Tractions australiennes — prise serrée supination restent dans une fourchette proche (304 et 276 répétitions ; écart maximal d’environ 10 %) entre le 2026-09-28 et le 2026-12-04. occurrence du lundi : total de fenêtre 304 répétitions sur 8 séances ; occurrence du vendredi : total de fenêtre 276 répétitions sur 8 séances. 7 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-09-28 → 2026-12-04) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 36,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 16
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 16,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 5,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:1433469569",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:1433469569",
+            "value": 38,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:1433469569",
+            "value": 304,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:146651247",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:146651247",
+            "value": 34.5,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:146651247",
+            "value": 276,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "6m",
+        "id": "parallel_traj|ex:101+ex:501|span:quarter|sess:na|cal:tqlw1o|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+        "body": "Sur 15 séances au total (7+8 sur les créneaux) (2026-10-16 → 2026-12-07), 14 restent à 20 répétitions par séance ; exception le 2026-11-09 (12). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du vendredi : 20 reps/séance en moyenne sur 7 séances (historique distinct) ; occurrence du lundi : 19 reps/séance en moyenne sur 8 séances (historique distinct). 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-10-16 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 15
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 15,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:501",
+            "value": 7,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:501",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 7
+          },
+          {
+            "id": "slotWindowTotal:ex:501",
+            "value": 140,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:101",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:101",
+            "value": 19,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:101",
+            "value": 152,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "1y",
+        "id": "parallel_traj|ex:101+ex:501|span:quarter|sess:na|cal:tqlw1o|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+        "body": "Sur 15 séances au total (7+8 sur les créneaux) (2026-10-16 → 2026-12-07), 14 restent à 20 répétitions par séance ; exception le 2026-11-09 (12). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du vendredi : 20 reps/séance en moyenne sur 7 séances (historique distinct) ; occurrence du lundi : 19 reps/séance en moyenne sur 8 séances (historique distinct). 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-10-16 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 15
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 15,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:501",
+            "value": 7,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:501",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 7
+          },
+          {
+            "id": "slotWindowTotal:ex:501",
+            "value": 140,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:101",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:101",
+            "value": 19,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:101",
+            "value": 152,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "2y",
+        "id": "parallel_traj|ex:101+ex:501|span:quarter|sess:na|cal:tqlw1o|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+        "body": "Sur 15 séances au total (7+8 sur les créneaux) (2026-10-16 → 2026-12-07), 14 restent à 20 répétitions par séance ; exception le 2026-11-09 (12). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du vendredi : 20 reps/séance en moyenne sur 7 séances (historique distinct) ; occurrence du lundi : 19 reps/séance en moyenne sur 8 séances (historique distinct). 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-10-16 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 15
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 15,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:501",
+            "value": 7,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:501",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 7
+          },
+          {
+            "id": "slotWindowTotal:ex:501",
+            "value": 140,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:101",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:101",
+            "value": 19,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:101",
+            "value": 152,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      },
+      {
+        "period": "all",
+        "id": "parallel_traj|ex:101+ex:501|span:quarter|sess:na|cal:tqlw1o|2",
+        "kind": "disc_composed_parallel_trajectories",
+        "title": "Tractions pronation : niveau habituel 20 reps, 1 exception sur 15 séances",
+        "body": "Sur 15 séances au total (7+8 sur les créneaux) (2026-10-16 → 2026-12-07), 14 restent à 20 répétitions par séance ; exception le 2026-11-09 (12). La moyenne des totaux de créneau n’est pas la meilleure thèse : le niveau habituel et l’exception le sont. Les historiques restent distincts. occurrence du vendredi : 20 reps/séance en moyenne sur 7 séances (historique distinct) ; occurrence du lundi : 19 reps/séance en moyenne sur 8 séances (historique distinct). 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Cette lecture s’appuie sur une fenêtre d’observation (2026-10-16 → 2026-12-07) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "lane": "consolidated",
+        "observedValues": [
+          {
+            "id": "parallelCount",
+            "value": 2,
+            "unit": "trajectories",
+            "aggregation": "count"
+          },
+          {
+            "id": "habitualModalLevel",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mode",
+            "population": "union_sessions_both_slots",
+            "n": 15
+          },
+          {
+            "id": "habitualSessionCount",
+            "value": 15,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "union_sessions_both_slots"
+          },
+          {
+            "id": "habitualExceptionCount",
+            "value": 1,
+            "unit": "sessions",
+            "aggregation": "count"
+          },
+          {
+            "id": "slotSessionCount:ex:501",
+            "value": 7,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:501",
+            "value": 20,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 7
+          },
+          {
+            "id": "slotWindowTotal:ex:501",
+            "value": 140,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          },
+          {
+            "id": "slotSessionCount:ex:101",
+            "value": 8,
+            "unit": "sessions",
+            "aggregation": "count",
+            "population": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:101",
+            "value": 19,
+            "unit": "reps_per_session",
+            "aggregation": "mean",
+            "population": "occurrence_sessions",
+            "n": 8
+          },
+          {
+            "id": "slotWindowTotal:ex:101",
+            "value": 152,
+            "unit": "reps_window_total",
+            "aggregation": "sum",
+            "population": "occurrence_session_sum"
+          }
+        ],
+        "cycleRelation": null,
+        "habitualLevel": null,
+        "thesisInfluenced": false,
+        "computedOnly": false
+      }
+    ]
+  },
+  "q02Compare": {
+    "available": true,
+    "mode": "observational_same_sources_same_end_digest_expected",
+    "q02ParallelCount": 53,
+    "q04ParallelCount": 53,
+    "changedCount": 2,
+    "changedSample": [
+      {
+        "key": "3m|Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+        "titleChanged": false,
+        "bodyChanged": true,
+        "beforeTitle": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+        "afterTitle": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+        "beforeBody": "Les deux créneaux de Dips restent dans une fourchette proche (384 et 360 répétitions ; écart maximal d’environ 7 %) entre le 2026-10-02 et le 2026-12-04. occurrence du vendredi : total de fenêtre 384 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 360 répétitions sur 11 séances. 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "afterBody": "Les deux créneaux de Dips restent dans une fourchette proche (384 et 360 répétitions ; écart maximal d’environ 7 %) entre le 2026-10-02 et le 2026-12-04. La proximité des totaux (384 et 360) ne reflète pas le même niveau moyen par séance (48 vs 32.7) : fréquence et contenu par séance restent distincts. occurrence du vendredi : total de fenêtre 384 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 360 répétitions sur 11 séances. 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "cycleRelation": null
+      },
+      {
+        "key": "6m|Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+        "titleChanged": false,
+        "bodyChanged": true,
+        "beforeTitle": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+        "afterTitle": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+        "beforeBody": "Les deux créneaux de Dips restent dans une fourchette proche (612 et 660 répétitions ; écart maximal d’environ 8 %) entre le 2026-08-10 et le 2026-12-04. occurrence du vendredi : total de fenêtre 612 répétitions sur 13 séances ; occurrence du lundi : total de fenêtre 660 répétitions sur 19 séances. 10 paires lundi–vendredi entièrement observées. Le lundi 2026-08-17 n’est pas apparié à un vendredi dans cette fenêtre. Chacun progresse en niveau par séance par rapport à sa propre moitié antérieure d’historique. Cette lecture s’appuie sur une fenêtre d’observation (2026-08-10 → 2026-12-04) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "afterBody": "Les deux créneaux de Dips restent dans une fourchette proche (612 et 660 répétitions ; écart maximal d’environ 8 %) entre le 2026-08-10 et le 2026-12-04. La proximité des totaux (612 et 660) ne reflète pas le même niveau moyen par séance (47.1 vs 34.7) : fréquence et contenu par séance restent distincts. occurrence du vendredi : total de fenêtre 612 répétitions sur 13 séances ; occurrence du lundi : total de fenêtre 660 répétitions sur 19 séances. 10 paires lundi–vendredi entièrement observées. Le lundi 2026-08-17 n’est pas apparié à un vendredi dans cette fenêtre. Chacun progresse en niveau par séance par rapport à sa propre moitié antérieure d’historique. Cette lecture s’appuie sur une fenêtre d’observation (2026-08-10 → 2026-12-04) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+        "cycleRelation": null
+      }
+    ]
+  }
+}

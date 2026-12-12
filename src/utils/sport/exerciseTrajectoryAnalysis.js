@@ -28,6 +28,7 @@ import {
   METRIC_UNIT
 } from './recapMetricContract';
 import { formatDayFr } from './recapTrainingTimeline';
+import { enrichTrajectoryWithLoadSeriesReps } from './q05LoadSeriesRepsInteraction';
 
 /** @typedef {'established'|'probable'|'watch'|'indeterminate'} Stance */
 
@@ -1075,10 +1076,23 @@ function buildFindings({
   mode,
   temporalScope = null,
   window = null,
-  sessionsTrace = []
+  sessionsTrace = [],
+  loadSeriesReps = null
 }) {
   const limits = [];
   const positions = [];
+  if (loadSeriesReps?.proseHint) {
+    positions.push({
+      claim: 'q05_load_series_reps',
+      stance: loadSeriesReps.mayClaimGlobalProgress
+        ? 'probable'
+        : loadSeriesReps.primaryReading === 'load_up_reps_down' ||
+            loadSeriesReps.primaryReading === 'load_down_reps_up'
+          ? 'indeterminate'
+          : 'established',
+      text: loadSeriesReps.proseHint
+    });
+  }
   const homonym = resolveHomonymDisplay(identity, sessionsTrace, peers);
   // Titres : nom désambiguïsé si homonyme ; prose interne garde le nom court.
   const label = homonym.titleName || identity.name;
@@ -1759,6 +1773,25 @@ function buildExerciseTrajectoryUncached({
   if (!peers.available) exclusions.push({ id: 'peers', reason: peers.reason });
 
   const sessionsTrace = arcSessions.slice(-40);
+  let loadSeriesReps = enrichTrajectoryWithLoadSeriesReps({
+    snapshot,
+    exerciseId: id,
+    sessions: mechSource,
+    setMechanism,
+    volumeAttribution: volume.attribution || null,
+    unit: 'reps'
+  });
+  // Q06 — une progression dimensionnelle hors fenêtre sélectionnée n’est pas publiable ici.
+  if (loadSeriesReps && !(Number(volume.windowSessionCount) > 0)) {
+    loadSeriesReps = {
+      ...loadSeriesReps,
+      mayClaimGlobalProgress: false,
+      mayClaimGlobalRegression: false,
+      windowGate: 'no_sessions_in_selected_window',
+      proseHint: null
+    };
+  }
+
   const findings = buildFindings({
     identity,
     volume,
@@ -1769,7 +1802,8 @@ function buildExerciseTrajectoryUncached({
     mode,
     temporalScope,
     window,
-    sessionsTrace
+    sessionsTrace,
+    loadSeriesReps
   });
   const homonymDisplay = resolveHomonymDisplay(identity, sessionsTrace, peers);
 
@@ -1800,6 +1834,7 @@ function buildExerciseTrajectoryUncached({
     },
     volume,
     setMechanism,
+    loadSeriesReps,
     shape,
     peers,
     installation,
@@ -1885,6 +1920,9 @@ export function renderExerciseTrajectoryCopy(trajectory, { legacyBits = {} } = {
   const scopeParts = [];
   if (f.pathNote?.text) scopeParts.push(f.pathNote.text);
   if (f.peerScope?.text) scopeParts.push(f.peerScope.text);
+  const q05Pos = (f.positions || []).find((p) => p.claim === 'q05_load_series_reps');
+  if (q05Pos?.text) scopeParts.push(q05Pos.text);
+  else if (trajectory.loadSeriesReps?.proseHint) scopeParts.push(trajectory.loadSeriesReps.proseHint);
   const introClaim = (f.positions || []).find((p) => p.claim === 'intro_vs_prev_window');
   if (introClaim?.text && !String(mainText).includes(String(trajectory.volume.windowTotal))) {
     scopeParts.push(introClaim.text);
@@ -2133,6 +2171,17 @@ export function trajectoryToMetrics(trajectory) {
         : null,
     volume: trajectory.volume,
     setMechanism: trajectory.setMechanism,
+    loadSeriesReps: trajectory.loadSeriesReps
+      ? {
+          schema: trajectory.loadSeriesReps.schema || null,
+          primaryReading: trajectory.loadSeriesReps.primaryReading || null,
+          mayClaimGlobalProgress: trajectory.loadSeriesReps.mayClaimGlobalProgress === true,
+          mayClaimGlobalRegression: trajectory.loadSeriesReps.mayClaimGlobalRegression === true,
+          reason: trajectory.loadSeriesReps.reason || null,
+          proseHint: trajectory.loadSeriesReps.proseHint || null,
+          dimensions: trajectory.loadSeriesReps.dimensions || null
+        }
+      : null,
     shape: trajectory.shape,
     peers: {
       verdict: trajectory.peers?.verdict,

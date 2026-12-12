@@ -1,0 +1,90 @@
+{
+  "schema": "momentum.q06.negativeHoldout.v1",
+  "definedBeforeFixes": true,
+  "results": [
+    {
+      "id": "H01_priority_maintained_dips",
+      "expectation": "Priorité Dips 3m maintenue",
+      "result": "pass",
+      "evidence": "Toujours priorité consolidée après rejeu"
+    },
+    {
+      "id": "H02_reserve_promoted_load",
+      "expectation": "Réserve légitimement promue si IV clairement supérieur",
+      "result": "partial_not_forced",
+      "evidence": "Oiseaux IV 110 vs Curl 117 — pas de swap forcé ; carte nouvellement accessible en réserve"
+    },
+    {
+      "id": "H03_priority_not_arbitrarily_demoted",
+      "expectation": "Pas de rétrogradation artificielle des priorités stables",
+      "result": "pass",
+      "evidence": "Hyper habituel, Dips, retours restent prioritaires"
+    },
+    {
+      "id": "H04_complementary_kept",
+      "expectation": "Deux conclusions complémentaires maintenues",
+      "result": "pass",
+      "evidence": "Parallèle Dips + consolidations format distinctes ; charge Q06 + autres trajectoires"
+    },
+    {
+      "id": "H05_redundant_deduped",
+      "expectation": "Redondances dédupliquées",
+      "result": "pass_preexisting",
+      "evidence": "findPhenomenonRival / collapseByPhenomenon inchangés dans leur principe"
+    },
+    {
+      "id": "H06_individual_preserved",
+      "expectation": "Analyse individuelle préservée",
+      "result": "pass",
+      "evidence": "Émission Q06 par exercice, pas d’orchestrateur collectif nouveau"
+    },
+    {
+      "id": "H07_positive_not_sacrificed_to_generic_reserve",
+      "expectation": "Découverte positive non sacrifiée à une réserve méthodologique générique",
+      "result": "pass",
+      "evidence": "Zottman abstention ≠ évince Oiseaux ; Oiseaux maintenant publié"
+    },
+    {
+      "id": "H08_abstention_kept",
+      "expectation": "Abstention nécessaire conservée",
+      "result": "pass",
+      "evidence": "3m Oiseaux mayClaim=false ; Zottman not_comparable"
+    },
+    {
+      "id": "H09_weak_variation_no_strong_thesis",
+      "expectation": "Variation trop faible ≠ thèse forte",
+      "result": "pass_preexisting",
+      "evidence": "Pas de nouveau seuil universel rigide"
+    },
+    {
+      "id": "H10_true_load_transform",
+      "expectation": "Véritable hausse de charge détectée et publiable",
+      "result": "pass",
+      "evidence": "6m/1y/2y/all : cartes charge↑ Oiseaux + militaire"
+    },
+    {
+      "id": "H11_ambiguous_load",
+      "expectation": "Évolution de charge ambiguë non forcée",
+      "result": "pass",
+      "evidence": "not_comparable / load_up_reps_down freinés si présentés comme progression"
+    },
+    {
+      "id": "H12_holdout_unresolved_name",
+      "expectation": "Pas d’émission sur libellé Exercice\\d+",
+      "result": "pass",
+      "evidence": "Filtre nom résolu dans producteur Q06 (après premier rejeu qui montrait 1323060471)"
+    },
+    {
+      "id": "H13_unknown_historical_program",
+      "expectation": "Programme historique inconnu → abstention Q03",
+      "result": "pass",
+      "evidence": "0 plans historiques a58e35de"
+    },
+    {
+      "id": "H14_no_recording_not_missed_session",
+      "expectation": "Absence d’enregistrement ≠ séance manquée forcée",
+      "result": "pass_preexisting",
+      "evidence": "Non modifié ; mécanismes Q03 existants"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { extrapolatePosition } from './mediaBridgeClient';
+
+function fmtMs(ms) {
+  if (ms == null || !Number.isFinite(ms)) return '–:––';
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
+function densityFromBox(w, h, layout) {
+  if (!w || !h) return 'standard';
+  if (layout === 'vertical' || h > w * 1.15) return 'tall';
+  if (w < 280 || h < 72) return 'compact';
+  if (w > 520 && h > 120) return 'wide';
+  return 'standard';
+}
+
+export default function MediaPlayer({
+  layout = 'floating',
+  selected,
+  bridgeMode = 'unavailable',
+  controlAllowed = false,
+  onCommand,
+  onRequestConsent,
+  hidden = false,
+  timeline: timelineProp = null,
+  onSeek = null,
+  layoutMode = 'auto', // auto | fixed — auto adapte la densité interne sans changer le style
+  onOpenConnection = null
+}) {
+  const rootRef = useRef(null);
+  const [tick, setTick] = useState(0);
+  const [density, setDensity] = useState('standard');
+
+  useEffect(() => {
+    if (timelineProp) return undefined;
+    if (!selected?.timelineReliable || selected?.state !== 'playing') return undefined;
+    const id = window.setInterval(() => setTick((t) => t + 1), 250);
+    return () => window.clearInterval(id);
+  }, [selected?.timelineReliable, selected?.state, selected?.positionMs, timelineProp]);
+
+  useLayoutEffect(() => {
+    if (layoutMode === 'fixed') return undefined;
+    const el = rootRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver((entries) => {
+      const cr = entries[0]?.contentRect;
+      if (!cr) return;
+      const next = densityFromBox(cr.width, cr.height, layout);
+      setDensity((prev) => (prev === next ? prev : next));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [layout, layoutMode]);
+
+  const timeline = useMemo(() => {
+    if (timelineProp) return timelineProp;
+    return extrapolatePosition(selected);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, tick, timelineProp]);
+
+  if (hidden) return null;
+
+  const empty = !selected || (!selected.title && !selected.artist && !selected.sourceAppId);
+  const controls = selected?.controls || {};
+  const live = bridgeMode === 'live' || bridgeMode === 'live-poll';
+  const can = (key) => Boolean(controlAllowed && controls[key] && live);
+  const progress =
+    !empty && timeline.reliable && timeline.durationMs
+      ? Math.min(100, (100 * timeline.positionMs) / timeline.durationMs)
+      : null;
+
+  const artStyle = selected?.thumbnailDataUrl
+    ? { backgroundImage: `url(${selected.thumbnailDataUrl})` }
+    : undefined;
+
+  const playDisabled = !(can('play') || can('pause'));
+  const needsConsent = live && !controlAllowed;
+  const showArt = density !== 'compact' || layout === 'cover' || layout === 'vertical';
+  const showProgress = !empty && (density !== 'compact' || layout === 'minimal');
+  const showSecondaryBtns = density !== 'compact' && layout !== 'minimal';
+  const noMeta = Boolean(selected && !selected.title && !selected.artist);
+
+  return (
+    <div
+      ref={rootRef}
+      className="atm-player"
+      data-layout={layout}
+      data-density={density}
+      data-mode={bridgeMode}
+      data-timeline={progress == null ? 'none' : 'ok'}
+      data-empty={empty || noMeta ? '1' : '0'}
+      data-testid="atmosphere-lab-player"
+    >
+      {showArt ? (
+        <div className="atm-player-art" style={artStyle} aria-hidden>
+          {!selected?.thumbnailDataUrl ? (
+            <span className="atm-player-art-empty">{noMeta || empty ? '?' : ''}</span>
+          ) : null}
+        </div>
+      ) : null}
+      <div className="atm-player-meta">
+        <strong className="atm-player-title">
+          {empty
+            ? 'Aucun lecteur connecté'
+            : noMeta
+              ? 'Métadonnées indisponibles'
+              : selected.title || 'Sans titre'}
+        </strong>
+        <span className="atm-player-artist">
+          {empty
+            ? 'Ouvrir Connexion musicale'
+            : noMeta
+              ? 'Choisir Spotify ou actualiser la source'
+              : `${selected.artist || 'Artiste inconnu'}${
+                  density !== 'compact' && selected.album ? ` · ${selected.album}` : ''
+                }`}
+        </span>
+        {(empty || noMeta) && onOpenConnection ? (
+          <button type="button" className="atm-chip" onClick={() => onOpenConnection()}>
+            Connexion musicale
+          </button>
+        ) : null}
+        {showProgress ? (
+          <div className="atm-player-progress">
+            <div
+              className="atm-player-bar"
+              data-unknown={progress == null ? '1' : '0'}
+              role={can('seek') && onSeek ? 'slider' : undefined}
+              onClick={
+                can('seek') && onSeek && timeline.durationMs
+                  ? (e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                      onSeek(Math.round(ratio * timeline.durationMs));
+                    }
+                  : undefined
+              }
+            >
+              {progress != null ? <i style={{ width: `${progress}%` }} /> : <i className="is-unknown" />}
+            </div>
+            <div className="atm-player-times">
+              {progress != null ? (
+                <>
+                  <span>{fmtMs(timeline.positionMs)}</span>
+                  <span>{fmtMs(timeline.durationMs)}</span>
+                </>
+              ) : (
+                <span className="atm-player-times-na">Progression indisponible</span>
+              )}
+            </div>
+          </div>
+        ) : null}
+      </div>
+      {layout !== 'minimal' ? (
+        <div className="atm-player-btns">
+          {showSecondaryBtns ? (
+            <button
+              type="button"
+              disabled={!can('previous')}
+              onClick={() => onCommand?.('previous')}
+              title={can('previous') ? 'Précédent' : 'Non disponible'}
+              aria-label="Précédent"
+            >
+              ⏮
+            </button>
+          ) : null}
+          <button
+            type="button"
+            disabled={playDisabled && !needsConsent}
+            onClick={() => {
+              if (needsConsent) {
+                onRequestConsent?.();
+                return;
+              }
+              onCommand?.(selected.state === 'playing' ? 'pause' : 'play');
+            }}
+            title={needsConsent ? 'Autoriser les commandes' : 'Lecture / pause'}
+            data-needs-consent={needsConsent ? '1' : '0'}
+            aria-label={needsConsent ? 'Autoriser les commandes' : 'Lecture ou pause'}
+          >
+            {needsConsent ? '🔓' : selected.state === 'playing' ? '⏸' : '▶'}
+          </button>
+          {showSecondaryBtns ? (
+            <button
+              type="button"
+              disabled={!can('next')}
+              onClick={() => onCommand?.('next')}
+              title={can('next') ? 'Suivant' : 'Non disponible'}
+              aria-label="Suivant"
+            >
+              ⏭
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -1,0 +1,41 @@
+{
+  "phase": "A1",
+  "project": "momentum-atmosphere",
+  "generatedAt": "2026-12-11T21:30:00Z",
+  "verdictTechnical": "GO_CONDITIONAL_A2",
+  "verdictArtistic": "GO_CONDITIONAL_HUMAN_REVIEW",
+  "lab": {
+    "url": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "immersiveDefault": true,
+    "mediaBridge": "live-gsmtc",
+    "audio": "simulated"
+  },
+  "gsmtc": {
+    "ok": true,
+    "spotifyPreferredOverWindowsCurrent": true,
+    "thumbnailDecoded": true,
+    "commandsVerified": ["pause", "play"],
+    "timelineReliable": false,
+    "proof": "diagnostics/momentum-atmosphere/proof/gsmtc_bridge_a1.json"
+  },
+  "wasapi": {
+    "ok": false,
+    "error": "pyaudiowpatch_not_installed",
+    "proof": "diagnostics/momentum-atmosphere/proof/wasapi_probe_a1.json"
+  },
+  "bugsFixedThisSession": [
+    "CoverFlow Rules of Hooks (early return before useCallback)"
+  ],
+  "screenshots": [
+    "diagnostics/momentum-atmosphere/proof/atmosphere-a1-immersive-live.png",
+    "diagnostics/momentum-atmosphere/proof/atmosphere-a1-comp-minimal.png",
+    "diagnostics/momentum-atmosphere/proof/atmosphere-a1-comp-momentum.png"
+  ],
+  "constraintsPreserved": {
+    "noCommit": true,
+    "noAppLockChange": true,
+    "noWelcomeGateReplace": true,
+    "noSportDataWrite": true,
+    "labIsolated": true
+  }
+}

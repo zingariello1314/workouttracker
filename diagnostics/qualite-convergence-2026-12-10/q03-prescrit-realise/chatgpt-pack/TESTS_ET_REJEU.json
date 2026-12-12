@@ -1,0 +1,43 @@
+{
+  "schema": "momentum.q03.testsReplay.v1",
+  "executed": [
+    {
+      "id": "q03PrescribedRealizedContract",
+      "file": "src/utils/sport/__tests__/q03PrescribedRealizedContract.test.js",
+      "result": "11/11 PASS",
+      "covers": ["A","B","C","D","E","F","G","H","homonyms","975_population_fix"]
+    },
+    {
+      "id": "recapProgramAdherenceDiscoveries",
+      "result": "PASS (suite existante)"
+    },
+    {
+      "id": "p5ProgramPractice",
+      "result": "PASS (suite existante)"
+    },
+    {
+      "id": "qualiteConvergenceP0P1",
+      "result": "17/17 PASS (non-régression 2C)"
+    },
+    {
+      "id": "recapProgramAdherenceProgression",
+      "result": "PASS"
+    }
+  ],
+  "not_executed": [
+    {
+      "id": "eight_horizon_full_recompute_q03",
+      "reason": "Pas de nouveau producteur ; digest a58e35de inchangé pour conclusions sportives ; correctif population n’altère que fingerprints/consistances"
+    },
+    {
+      "id": "dom_localhost_q03_new_cards",
+      "reason": "Aucune nouvelle carte publiable sans snapshots ; pending/insuff déjà validés Q02"
+    },
+    {
+      "id": "live_A_B_E_compliance_claims",
+      "reason": "0 frozen plan days on LIVE_INPUTS — would fabricate history"
+    }
+  ],
+  "holdouts": ["synthetic conforming/partial/overshoot/rest/pending/unknown in unit tests", "Dips 103 vs 503 homonym"],
+  "adversarial": ["current_only abstain", "arc dates must not invalidate windowTotal 975"]
+}

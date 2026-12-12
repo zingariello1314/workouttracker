@@ -1,0 +1,42 @@
+{
+  "schema": "momentum.q04.p33p34CaptureAudit.v1",
+  "freezeDayPlan": {
+    "file": "src/hooks/useWorkoutLogic.js",
+    "triggers": ["toggleCheck", "updateReps"],
+    "mechanism": "ensureDayPlanSnapshot — write-once if absent; never overwrite existing",
+    "wiredInWorkoutContext": true,
+    "freezeOpts": {
+      "getLiveExercisesForDate": "from getTodayWorkoutForFreezeRef",
+      "getActiveProgramId": "activeProgramIdRef"
+    },
+    "captureTriggerStamp": "performance",
+    "idempotent": true,
+    "noRetroactiveRewrite": true
+  },
+  "calendarHeatmap": {
+    "handleSave": "ensureDayPlanSnapshot on save path",
+    "file": "src/components/CalendarHeatmap.jsx"
+  },
+  "p33WriteGate": {
+    "file": "src/utils/calendarPlanCaptureP33.js",
+    "writeDayPlanSnapshotIfAllowed": "historical_immutable / provisional_promoted / created",
+    "sealPlanBeforeProgramChange": true,
+    "promoteDueProvisionalForecasts": true
+  },
+  "p34Journal": {
+    "file": "src/utils/programRevisionJournalP34.js",
+    "prepareProgramMutationBundle": "WorkoutContext.prepareAndPersistBeforeMutation before program mutations",
+    "events": ["appendProgramRevision", "appendActivationEvent", "appendDatedExceptionEvent"],
+    "persistFailure": "markPendingUncertain — no high proof invented",
+    "persistsAcrossReload": "via workoutData.programRevisionLog in IndexedDB aggregate"
+  },
+  "liveEditiona58e35de": {
+    "calendarDayPlanSnapshots": 0,
+    "programRevisionLog": false,
+    "explanation": "Capture paths exist but history predates / never triggered post-feature writes on this export. Not a missing code path requiring invented backfill."
+  },
+  "decision": {
+    "modifyCapture": false,
+    "reason": "Prospective capture already wired; inventing historical snapshots forbidden"
+  }
+}

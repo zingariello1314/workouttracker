@@ -44,6 +44,7 @@ import { familyFadeTitle, possessiveMuscleShare } from './recapPeriodVoice';
 import { isPluralExerciseLabel } from './recapComposedNarration';
 import { sameNameActiveDuringGap } from './movementIdentity';
 import { assessHistoricalPlans, programPracticeCard } from './plannedVsPerformedAssessment';
+import { classifyPrescribedRealizedDay } from './q03PrescribedRealizedContract.js';
 import { exploreSameFormatTimeChange } from './challengeFormatTimeAnalysis';
 import {
   COVERAGE as EXPLORE_COVERAGE,
@@ -1779,6 +1780,97 @@ export function detectDiscoveries(cmp, extras = {}) {
       })
     );
   });
+
+  // Q06 — progressions dimensionnelles de charge (Q05) à reps stables :
+  // le filtre |vsInitialPct|>=15 rate ces cas ; la consolidation format n’atteint
+  // souvent pas load_progression. Émettre seulement si séances dans la fenêtre.
+  {
+    const alreadyProgressIds = new Set(progressLeads.map((b) => String(b.id)));
+    for (const d of out) {
+      if (d?.family === 'exercise_progress' || d?.kind === 'disc_exercise_progress') {
+        const id = d?.metrics?.exerciseId ?? d?.metrics?.id;
+        if (id != null) alreadyProgressIds.add(String(id));
+      }
+    }
+    const weightBag = extras.snapshot?.exerciseWeights || {};
+    const winStart = p.window?.start || '';
+    const winEnd = p.window?.end || '';
+    const idsInWindow = new Set();
+    Object.keys(weightBag).forEach((key) => {
+      if (!/^\d{4}-\d{2}-\d{2}_/.test(key)) return;
+      const date = key.slice(0, 10);
+      if (winStart && date < winStart) return;
+      if (winEnd && date > winEnd) return;
+      const id = key.slice(11);
+      if (id) idsInWindow.add(String(id));
+    });
+    const loadCap = v.key === 'today' ? 1 : v.key === 'week' ? 2 : 3;
+    const candidates = [];
+    for (const exId of idsInWindow) {
+      if (alreadyProgressIds.has(exId)) continue;
+      const exName =
+        (typeof extras.getExerciseNameById === 'function' ? extras.getExerciseNameById(exId) : null) ||
+        '';
+      // Ne pas publier une thèse charge sur un libellé non résolu (« Exercice 123… »).
+      if (!exName || /^Exercice\s+\d+/i.test(exName) || exName === String(exId)) continue;
+      const traj = measureTraj(() =>
+        buildExerciseTrajectory({
+          snapshot: extras.snapshot,
+          exerciseId: exId,
+          exerciseName: exName,
+          window: p.window,
+          getExerciseNameById: extras.getExerciseNameById || null,
+          mode: 'progress',
+          computeScope: extras.computeScope || null
+        })
+      );
+      const winSessions =
+        traj?.volume?.windowSessionCount ?? traj?.temporalScope?.windowSessionCount ?? 0;
+      if (!(Number(winSessions) > 0)) continue;
+      const lsr = traj?.loadSeriesReps;
+      if (!lsr?.mayClaimGlobalProgress || !lsr?.proseHint) continue;
+      if (lsr.primaryReading !== 'load_up_reps_stable' && lsr.primaryReading !== 'reps_up_load_stable') {
+        continue;
+      }
+      candidates.push({ exId, exName, traj, lsr, winSessions: Number(winSessions) });
+    }
+    candidates.sort((a, b) => {
+      const rank = (c) => (c.lsr.primaryReading === 'load_up_reps_stable' ? 2 : 1);
+      return rank(b) - rank(a) || b.winSessions - a.winSessions;
+    });
+    for (const c of candidates.slice(0, loadCap)) {
+      const title =
+        c.lsr.primaryReading === 'load_up_reps_stable'
+          ? `${c.exName} : charge en hausse à répétitions stables`
+          : `${c.exName} : répétitions en hausse à charge comparable`;
+      const body = `${c.lsr.proseHint} Lecture dimensionnelle — pas une preuve automatique de progression sportive globale.`;
+      out.push(
+        discovery({
+          kind: 'disc_exercise_progress',
+          nature: 'trajectory',
+          family: 'exercise_progress',
+          title,
+          body,
+          evidence: `q05:${c.lsr.primaryReading}`,
+          weights: {
+            importance: 0.84,
+            reliability: 0.82,
+            novelty: 0.78,
+            fit: 0.9
+          },
+          metrics: {
+            exerciseId: c.exId,
+            exerciseName: c.exName,
+            name: c.exName,
+            q06LoadDimensional: true,
+            windowSessionCount: c.winSessions,
+            ...trajectoryToMetrics(c.traj)
+          }
+        })
+      );
+      alreadyProgressIds.add(c.exId);
+    }
+  }
 
   const night = sleepCtx?.night;
   const catalogNights = (catalog || [])
@@ -3945,9 +4037,17 @@ export function detectDiscoveries(cmp, extras = {}) {
 
   appendMilestoneDiscoveries(out, extras, v);
   if (extras?.snapshot && p.window?.start && p.window?.end) {
-    const practice = programPracticeCard(
-      assessHistoricalPlans(extras.snapshot, p.window, extras.today || parisTodayYmd())
+    const planAssessments = assessHistoricalPlans(
+      extras.snapshot,
+      p.window,
+      extras.today || parisTodayYmd()
     );
+    const practice = programPracticeCard(planAssessments);
+    // Q03 — contrat A–H branché en production sur les assessments (même sans carte publiée).
+    const q03Situations = (planAssessments || []).map((row) => ({
+      date: row?.date || null,
+      ...classifyPrescribedRealizedDay(row || {})
+    }));
     if (practice.card) {
       out.push(
         discovery({
@@ -3958,9 +4058,16 @@ export function detectDiscoveries(cmp, extras = {}) {
           body: practice.card.body,
           evidence: practice.card.evidence,
           weights: { importance: 0.84, reliability: 0.86, novelty: 0.7, fit: 0.9 },
-          metrics: practice.card.metrics
+          metrics: {
+            ...practice.card.metrics,
+            q03ContractVersion: 'q03.v1',
+            q03Situations
+          }
         })
       );
+    } else if (q03Situations.length > 0 && extras?.attachQ03ReliabilityNotes) {
+      // Optionnel : traces G sans carte — pas de flood ; défaut = métriques silence.
+      void q03Situations;
     }
   }
   out.forEach((row) => {

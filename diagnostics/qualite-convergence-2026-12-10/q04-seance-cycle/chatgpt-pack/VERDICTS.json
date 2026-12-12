@@ -1,0 +1,26 @@
+{
+  "schema": "momentum.q04.verdicts.v1",
+  "generatedAt": "2026-12-11T20:35:00+01:00",
+  "commit": false,
+  "m3": "unsigned_not_reopened",
+  "Q03_activation_prospective": {
+    "logique": "GO",
+    "branchement_production": "verified",
+    "capture_datee": "active",
+    "historique_live": "insufficient",
+    "limitations": "No frozen plans on a58e35de export; compliance claims remain abstention until prospective captures accumulate"
+  },
+  "Q04_seance_cycle": {
+    "sources": "GO",
+    "raisonnement": "GO",
+    "generalisation": "GO",
+    "publication": "PARTIAL",
+    "narration": "PARTIAL",
+    "non_regression": "GO"
+  },
+  "Q05_preparation": {
+    "sources_verifiees": true,
+    "mecanismes_existants": true,
+    "implementation": false
+  }
+}

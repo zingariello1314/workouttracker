@@ -1,0 +1,129 @@
+{
+  "mission": "A2_CONSOLIDATION",
+  "revision": "a2c-local-uncommitted",
+  "generatedAt": "2026-12-12T00:00:00+01:00",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "labUrl": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "api": "http://127.0.0.1:8000/api/v1/atmosphere",
+    "gitCommit": null
+  },
+  "rootCauses": [
+    {
+      "id": "RC-CLOCK-SOFT-RESYNC",
+      "anomaly": ["VID-01", "VID-02", "A2-01", "A2-13"],
+      "summary": "Soft-resync tirait l'estimation vers un GSMTC en retard → paliers / 0:04↔0:03",
+      "fix": "HOLD when native behind estimate; catch_up only when native ahead; hard seek |err|>2800ms",
+      "file": "src/dev/atmosphereLab/playbackClock.js",
+      "status": "fixed_code_tested"
+    },
+    {
+      "id": "RC-PRESET-COLLISION",
+      "anomaly": ["VID-05", "A2-02", "A2-03", "A2-10"],
+      "summary": "Preset Music centrait horloge+paroles+CF avec zIndex 10 identique",
+      "fix": "Zones disjointes + z distincts + repairCollidingMusicLayout au chargement + overflow contain",
+      "file": "src/dev/atmosphereLab/sceneSchema.js",
+      "status": "fixed_code_tested"
+    },
+    {
+      "id": "RC-STUDIO-CSS",
+      "anomaly": ["A2-04", "A2-05", "A2-07", "VID-11"],
+      "summary": "Studio overlay rudimentaire, JSON brut, contrôles presque natifs",
+      "fix": "Chrome studio graphite, onglets, sliders+num, diag utilisateur vs dev, aperçu inset",
+      "file": ["src/dev/atmosphereLab/SceneStudio.jsx", "src/dev/atmosphereLab/atmosphereLab.css"],
+      "status": "fixed_code_unverified_browser"
+    },
+    {
+      "id": "RC-WS-MEDIA-AUTH",
+      "anomaly": ["A2-14"],
+      "summary": "WS media acceptait Origin/loopback sans Bearer",
+      "fix": "verify_ws_token obligatoire + token query côté client",
+      "file": ["backend/api_v1_atmosphere.py", "src/dev/atmosphereLab/mediaBridgeClient.js"],
+      "status": "fixed_code_unverified_browser"
+    }
+  ],
+  "anomalies": {
+    "VID-01": { "status": "fixed_code_tested", "note": "HOLD/catch_up clock" },
+    "VID-02": { "status": "partial", "note": "logique corrigée; validation acoustique réelle encore humaine" },
+    "VID-03": { "status": "partial", "note": "8 styles Lyrics Studio ajoutés" },
+    "VID-04": { "status": "partial", "note": "transitions plus courtes + interruptibles" },
+    "VID-05": { "status": "fixed_code_tested", "note": "presets + detectCollisions" },
+    "VID-06": { "status": "partial", "note": "studio inset right, scène non entièrement occluse" },
+    "VID-07": { "status": "partial", "note": "mode solo sans hint technique; flow inchangé profondément" },
+    "VID-08": { "status": "open", "note": "formats player déclarés, polish DA limité" },
+    "VID-09": { "status": "open", "note": "politiques présentes, ambiances génératives faibles" },
+    "VID-10": { "status": "open", "note": "Edge styles existent, qualité artistique non reliftée" },
+    "VID-11": { "status": "partial", "note": "Scene Studio refondu UX" },
+    "VID-12": { "status": "partial", "note": "confirm LRCLIB encore native; import file stylé" },
+    "VID-13": { "status": "open", "note": "modèles clock OK, profondeur SPEC incomplete" },
+    "VID-14": { "status": "open", "note": "colorEngine adaptive inchangé" },
+    "VID-15": { "status": "partial", "note": "hint CF retiré en solo; diag JSON masqué par défaut" },
+    "VID-16": { "status": "partial", "note": "drag+resize+calques; pas Figma-complet" },
+    "A2-01": { "status": "partial", "note": "cause soft-resync corrigée; re-validation Spotify requise" },
+    "A2-02": { "status": "fixed_code_tested", "note": "layout music + repair" },
+    "A2-03": { "status": "partial", "note": "overflow/contain + min/max; mesures DOM légères" },
+    "A2-04": { "status": "partial", "note": "CSS studio graphite dédié" },
+    "A2-05": { "status": "partial", "note": "liste calques avec ordre/visibilité" },
+    "A2-06": { "status": "partial", "note": "thumbs via background-image si asset présent" },
+    "A2-07": { "status": "fixed_code_unverified_browser", "note": "diag user lisible; JSON derrière toggle" },
+    "A2-08": { "status": "partial", "note": "cartes scènes avec pastille preset" },
+    "A2-09": { "status": "partial", "note": "boutons import/export stylés; file input caché" },
+    "A2-10": { "status": "fixed_code_tested", "note": "CF déplacé + hideWhenSingle" },
+    "A2-11": { "status": "partial", "note": "overflow hidden zone paroles + word-break" },
+    "A2-12": { "status": "partial", "note": "drag/resize implémentés; démo vidéo non tournée" },
+    "A2-13": { "status": "partial", "note": "barre sans transition CSS trompeuse; clock partagée" },
+    "A2-14": { "status": "fixed_code_unverified_browser", "note": "WS media Bearer/token" },
+    "A2-15": { "status": "open", "note": "profilage 30 min non exécuté ce run" }
+  },
+  "tests": {
+    "playbackClock.test.js": { "pass": 5, "fail": 0 },
+    "sceneSchema.layout.test.js": { "pass": 3, "fail": 0 },
+    "continuity_graph_live": null,
+    "browser_visual_regression": null,
+    "perf_30min": null,
+    "app_lock_replay": null
+  },
+  "features": {
+    "sharedPlaybackClock": true,
+    "holdNativeLag": true,
+    "lyricsStyles": ["monumental", "flow", "cinema", "echo", "karaoke", "spread", "typewriter", "minimal"],
+    "scenePresets": ["ambient", "music", "lyrics-focus", "cover-focus", "training", "analytics", "custom"],
+    "directEditDragResize": true,
+    "collisionHints": true,
+    "wsMediaAuth": true,
+    "userLyricsDiag": true,
+    "devLyricsDiag": true
+  },
+  "security": {
+    "wsMedia": "token_required",
+    "wsAudio": "token_required",
+    "restLab": "bearer",
+    "residual": ["browser negative tests not re-run this consolidation"]
+  },
+  "performance": {
+    "status": "not_measured_this_run",
+    "prior": "a1c_perf.json ~3s samples"
+  },
+  "verdicts": {
+    "playbackClock": "GO",
+    "lyricsSync": "conditionnel",
+    "lyricsStudio": "conditionnel",
+    "composition": "conditionnel",
+    "sceneStudio": "conditionnel",
+    "personalization": "conditionnel",
+    "wallpapers": "conditionnel",
+    "playerCoverFlow": "conditionnel",
+    "colorEdge": "conditionnel",
+    "security": "conditionnel",
+    "performance": "NO-GO",
+    "nonRegression": "conditionnel",
+    "a2Completeness": "conditionnel"
+  },
+  "proposeA3": false,
+  "evidencePaths": [
+    "diagnostics/momentum-atmosphere/proof/a2c_user_233112.png",
+    "diagnostics/momentum-atmosphere/proof/a2c_user_233125.png",
+    "diagnostics/momentum-atmosphere/proof/a2c_user_233138.png",
+    "diagnostics/momentum-atmosphere/A2_CONSOLIDATION_REPORT.md"
+  ]
+}

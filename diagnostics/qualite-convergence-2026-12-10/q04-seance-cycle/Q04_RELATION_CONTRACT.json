@@ -1,0 +1,32 @@
+{
+  "schema": "momentum.q04.relationContract.v1",
+  "layers": {
+    "observed_cycle": "dates, occurrences, volumes, weekday patterns from recordings",
+    "prescribed_cycle_live_schedule": "activeProgram.schedule — NOT historical proof",
+    "prescribed_cycle_historical_proof": "calendarDayPlanSnapshots / P34 only when demonstrable"
+  },
+  "readings": {
+    "stability_across_slots": "habitual modal across occurrences — not auto program compliance",
+    "localized_exception": "few exceptions — not regression",
+    "durable_transformation": "repeated departure — mayClaimDurableChange",
+    "totals_near_means_diverge": "window totals close but per-session means differ — Dips 384/360 case",
+    "occurrences_incomparable": "missing slot data or mixed",
+    "cycle_incomplete_or_modified": "program change / missing records / incomplete window",
+    "abstain": "insufficient evidence"
+  },
+  "invariants": [
+    "sameNameNotSameMovement",
+    "sameMovementNotSameOccurrence",
+    "observedRecurrenceNotHistoricalPrescription",
+    "missingRecordNotMissedSession",
+    "restPrescribedNotUnrecordedDay",
+    "cycleTotalNotSessionMean",
+    "isolatedExceptionNotDurableChange",
+    "reconstructedPrescriptionNotFrozen"
+  ],
+  "editorial": {
+    "noCardPerRepeatedMove": true,
+    "noAutoPriorityBonus": true,
+    "enrichExistingParallel": true
+  }
+}

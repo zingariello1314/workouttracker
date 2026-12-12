@@ -1,0 +1,178 @@
+{
+  "schema": "momentum.q04.recette.effetReel.v1",
+  "note": "cycleRelation est calculé et injecté dans le corps quand publishAsPrimaryThesis; slimCard/audit retire metrics.cycleRelation — preuve produit = texte + OV, pas le champ métrique audit.",
+  "parallelCount": 53,
+  "cardsWithNarrationEffect": 2,
+  "effect": [
+    {
+      "period": "3m",
+      "id": "parallel_traj|ex:103+ex:503|span:quarter|sess:11|cal:14gzxoz|2",
+      "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+      "lane": "consolidated",
+      "metricsCycleRelationPresent": false,
+      "narrationUsesQ04Hint": true,
+      "bodyChangedVsQ02": true,
+      "computedInOV": {
+        "means": [
+          {
+            "id": "slotMeanPerSession:ex:503",
+            "value": 48,
+            "n": 8,
+            "pop": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:103",
+            "value": 32.7,
+            "n": 11,
+            "pop": "occurrence_sessions"
+          }
+        ],
+        "totals": [
+          {
+            "id": "slotWindowTotal:ex:503",
+            "value": 384
+          },
+          {
+            "id": "slotWindowTotal:ex:103",
+            "value": 360
+          }
+        ]
+      },
+      "thesisTitleUnchanged": true,
+      "beforeBody": "Les deux créneaux de Dips restent dans une fourchette proche (384 et 360 répétitions ; écart maximal d’environ 7 %) entre le 2026-10-02 et le 2026-12-04. occurrence du vendredi : total de fenêtre 384 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 360 répétitions sur 11 séances. 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "afterBody": "Les deux créneaux de Dips restent dans une fourchette proche (384 et 360 répétitions ; écart maximal d’environ 7 %) entre le 2026-10-02 et le 2026-12-04. La proximité des totaux (384 et 360) ne reflète pas le même niveau moyen par séance (48 vs 32.7) : fréquence et contenu par séance restent distincts. occurrence du vendredi : total de fenêtre 384 répétitions sur 8 séances ; occurrence du lundi : total de fenêtre 360 répétitions sur 11 séances. 6 paires lundi–vendredi entièrement observées. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "effectClass": "USED_IN_NARRATION"
+    },
+    {
+      "period": "6m",
+      "id": "parallel_traj|ex:103+ex:503|span:long|sess:21|cal:1kbiumk|2",
+      "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+      "lane": "consolidated",
+      "metricsCycleRelationPresent": false,
+      "narrationUsesQ04Hint": true,
+      "bodyChangedVsQ02": true,
+      "computedInOV": {
+        "means": [
+          {
+            "id": "slotMeanPerSession:ex:503",
+            "value": 47.1,
+            "n": 13,
+            "pop": "occurrence_sessions"
+          },
+          {
+            "id": "slotMeanPerSession:ex:103",
+            "value": 34.7,
+            "n": 19,
+            "pop": "occurrence_sessions"
+          }
+        ],
+        "totals": [
+          {
+            "id": "slotWindowTotal:ex:503",
+            "value": 612
+          },
+          {
+            "id": "slotWindowTotal:ex:103",
+            "value": 660
+          }
+        ]
+      },
+      "thesisTitleUnchanged": true,
+      "beforeBody": "Les deux créneaux de Dips restent dans une fourchette proche (612 et 660 répétitions ; écart maximal d’environ 8 %) entre le 2026-08-10 et le 2026-12-04. occurrence du vendredi : total de fenêtre 612 répétitions sur 13 séances ; occurrence du lundi : total de fenêtre 660 répétitions sur 19 séances. 10 paires lundi–vendredi entièrement observées. Le lundi 2026-08-17 n’est pas apparié à un vendredi dans cette fenêtre. Chacun progresse en niveau par séance par rapport à sa propre moitié antérieure d’historique. Cette lecture s’appuie sur une fenêtre d’observation (2026-08-10 → 2026-12-04) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "afterBody": "Les deux créneaux de Dips restent dans une fourchette proche (612 et 660 répétitions ; écart maximal d’environ 8 %) entre le 2026-08-10 et le 2026-12-04. La proximité des totaux (612 et 660) ne reflète pas le même niveau moyen par séance (47.1 vs 34.7) : fréquence et contenu par séance restent distincts. occurrence du vendredi : total de fenêtre 612 répétitions sur 13 séances ; occurrence du lundi : total de fenêtre 660 répétitions sur 19 séances. 10 paires lundi–vendredi entièrement observées. Le lundi 2026-08-17 n’est pas apparié à un vendredi dans cette fenêtre. Chacun progresse en niveau par séance par rapport à sa propre moitié antérieure d’historique. Cette lecture s’appuie sur une fenêtre d’observation (2026-08-10 → 2026-12-04) ; elle ne résume pas à elle seule l’horizon affiché. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection.",
+      "effectClass": "USED_IN_NARRATION"
+    }
+  ],
+  "selectionPriorityUnchanged": "editorial.autoPriorityBonus=false; titres inchangés; seuls 2 corps Dips 3m/6m changent vs Q02",
+  "periodCostsMs": {
+    "today": {
+      "window": {
+        "start": "2026-12-11",
+        "end": "2026-12-11"
+      },
+      "ms": 6209,
+      "candidates": 15,
+      "priority": 6,
+      "reserve": 9,
+      "published": 15
+    },
+    "7d": {
+      "window": {
+        "start": "2026-12-05",
+        "end": "2026-12-11"
+      },
+      "ms": 9415,
+      "candidates": 59,
+      "priority": 11,
+      "reserve": 49,
+      "published": 60
+    },
+    "30d": {
+      "window": {
+        "start": "2026-11-12",
+        "end": "2026-12-11"
+      },
+      "ms": 11135,
+      "candidates": 100,
+      "priority": 11,
+      "reserve": 90,
+      "published": 101
+    },
+    "3m": {
+      "window": {
+        "start": "2026-09-11",
+        "end": "2026-12-11"
+      },
+      "ms": 11046,
+      "candidates": 114,
+      "priority": 11,
+      "reserve": 109,
+      "published": 120
+    },
+    "6m": {
+      "window": {
+        "start": "2026-06-12",
+        "end": "2026-12-11"
+      },
+      "ms": 15201,
+      "candidates": 118,
+      "priority": 11,
+      "reserve": 115,
+      "published": 126
+    },
+    "1y": {
+      "window": {
+        "start": "2025-12-12",
+        "end": "2026-12-11"
+      },
+      "ms": 17341,
+      "candidates": 120,
+      "priority": 11,
+      "reserve": 113,
+      "published": 124
+    },
+    "2y": {
+      "window": {
+        "start": "2024-12-12",
+        "end": "2026-12-11"
+      },
+      "ms": 15132,
+      "candidates": 114,
+      "priority": 11,
+      "reserve": 109,
+      "published": 120
+    },
+    "all": {
+      "window": {
+        "start": "2026-01-05",
+        "end": "2026-12-11"
+      },
+      "ms": 12452,
+      "candidates": 116,
+      "priority": 11,
+      "reserve": 111,
+      "published": 122
+    }
+  },
+  "totalComputeMs": 97931
+}

@@ -1,0 +1,162 @@
+{
+  "mission": "A3",
+  "revision": "a3-local-uncommitted",
+  "generatedAt": "2026-12-12T01:10:00+01:00",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "labUrl": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "api": "http://127.0.0.1:8000/api/v1/atmosphere",
+    "browserTab": "054631",
+    "gitCommit": null
+  },
+  "humanValidationPreserved": {
+    "source": "Enregistrement de l'écran 2026-12-12 003336.mp4 (~123s) + confirmation utilisateur",
+    "scope": [
+      "paroles améliorées",
+      "synchronisation paroles améliorée",
+      "pas de retours arrière lecteur dans l'usage courant",
+      "progrès Atmosphere général"
+    ],
+    "doesNotProve": [
+      "tous les seeks externes",
+      "seeks arrière externes 3–7s GSMTC"
+    ],
+    "clockRevisionPreserved": "a2c-runtime-clock-v2"
+  },
+  "rootCauses": [
+    {
+      "id": "RC-UX-01-CHROME-POSITION",
+      "anomaly": ["UX-01", "UX-02", "UX-07"],
+      "summary": ".atm-chrome sans position:absolute → left/right edit ignorés → panneau studio recouvre Quitter",
+      "fix": "Chrome absolute + régions réservées (--atm-studio-w) + pied Studio persistant + dialogue dirty",
+      "files": [
+        "src/dev/atmosphereLab/atmosphereLab.css",
+        "src/dev/atmosphereLab/AtmosphereLabRoot.jsx",
+        "src/dev/atmosphereLab/SceneStudio.jsx"
+      ],
+      "status": "fixed_browser_verified",
+      "proof": "snapshot studio ouvert: Quitter (e8) + Fermer Studio + pied Enregistrer/Abandonner/Quitter Atmosphere"
+    },
+    {
+      "id": "RC-SIZE-FIXED-TYPO",
+      "anomaly": ["SIZE-01", "SIZE-02", "SIZE-03", "SIZE-04", "CLOCK-02"],
+      "summary": "Horloge fontPx fixe dans boîte redimensionnable → contenu petit ou rogné",
+      "fix": "widgetSizing contracts + ResizeObserver typo-fill (clock/date) + player density + lyrics fill existant",
+      "files": [
+        "src/dev/atmosphereLab/widgetSizing.js",
+        "src/dev/atmosphereLab/ClockFace.jsx",
+        "src/dev/atmosphereLab/DateFace.jsx",
+        "src/dev/atmosphereLab/MediaPlayer.jsx"
+      ],
+      "status": "fixed_code_tested",
+      "tests": "widgetSizing.test.js (6)"
+    },
+    {
+      "id": "RC-CLOCK-DATE-COUPLED",
+      "anomaly": ["CLOCK-01"],
+      "summary": "Date embarquée dans ClockFace",
+      "fix": "widget date indépendant + migrateClockDateSplit idempotente au load",
+      "files": [
+        "src/dev/atmosphereLab/DateFace.jsx",
+        "src/dev/atmosphereLab/sceneSchema.js",
+        "src/dev/atmosphereLab/sceneStore.js"
+      ],
+      "status": "fixed_browser_verified",
+      "proof": "calque Date plan 4 visible dans Scene Studio"
+    },
+    {
+      "id": "RC-WALL-TINY-BANK",
+      "anomaly": ["UX-06", "WALL-01"],
+      "summary": "MEDIA_BANK 5 entrées sans miniatures wallpaper-bank",
+      "fix": "loadWallpaperCatalog(manifest 334) + filtres rotation/like/preview + advancePolicy click/track + crossfade",
+      "files": [
+        "src/dev/atmosphereLab/wallpaperCatalog.js",
+        "src/dev/atmosphereLab/WallpaperStudioPanel.jsx"
+      ],
+      "status": "fixed_browser_verified",
+      "proof": "manifest 334 OK; grille interactive ~1000 thumbs; WALL-01 noir: fallback image + fade — à rejouer sur média défaillant"
+    },
+    {
+      "id": "RC-COLOR-LYRICS-LIGHT-BG",
+      "anomaly": ["COLOR-01"],
+      "summary": "Paroles blanches sur fond clair",
+      "fix": "contrastMode adaptive/veil/shadow/outline local (pas assombrir tout le fond)",
+      "files": [
+        "src/dev/atmosphereLab/LyricsPanel.jsx",
+        "src/dev/atmosphereLab/atmosphereLab.css"
+      ],
+      "status": "fixed_code_unverified_browser"
+    }
+  ],
+  "anomalyRegister": {
+    "UX-01": "closed",
+    "UX-02": "closed",
+    "UX-07": "closed",
+    "SIZE-01": "mitigated",
+    "SIZE-02": "mitigated",
+    "SIZE-03": "mitigated",
+    "SIZE-04": "mitigated",
+    "SIZE-05": "open_partial",
+    "CLOCK-01": "closed",
+    "CLOCK-02": "mitigated",
+    "UX-03": "open_partial",
+    "UX-04": "open_partial",
+    "UX-05": "open_partial",
+    "UX-06": "closed",
+    "COLOR-01": "mitigated",
+    "WALL-01": "investigated_open",
+    "A2C-clock": "preserved_human_ok",
+    "A2-14-ws": "tests_present_pytest_env_missing"
+  },
+  "widgets": {
+    "calendar": { "status": "fixture_ok", "canonicalLive": false },
+    "sessionToday": { "status": "fixture_ok", "canonicalLive": false },
+    "challenges": { "status": "fixture_ok", "canonicalLive": false },
+    "gtg": { "status": "fixture_ok", "canonicalLive": false },
+    "note": "Mutations fixture only — no personal profile writes; live branch gated by AppLock/auth"
+  },
+  "tests": {
+    "vitest": {
+      "widgetSizing.test.js": "6 passed",
+      "sportFixtures.test.js": "2 passed"
+    },
+    "pytest_ws": {
+      "file": "backend/tests/test_atmosphere_ws_auth_a2c.py",
+      "status": "not_run_pytest_missing_in_default_python"
+    },
+    "profiling_30min": {
+      "status": "not_run",
+      "reserve": "P03 SPEC — scénario reproductible à exécuter; pas de preuve 3s recyclée"
+    },
+    "short_external_seeks_3_7s": {
+      "status": "documented_unproven",
+      "clock": "a2c-runtime-clock-v2"
+    }
+  },
+  "security": {
+    "appLock": "unchanged_by_A3",
+    "welcomeGate": "unchanged_by_A3",
+    "sportWidgetsOnLock": "fixture auth flag only; no personal data on lock screen",
+    "wsQueryTokenResidual": "still used for browser WS; residual risk documented"
+  },
+  "performance": {
+    "observers": "localized ResizeObserver per widget; no scene-wide per-frame measure",
+    "calendarRebuildOnMusic": "fixture aggregate memoized on days/metric/window only",
+    "reserve": "30min profiling not executed"
+  },
+  "verdict": {
+    "compositionGate": "conditional_go",
+    "businessGate": "fixtures_only_no_live_canonical",
+    "securityGate": "partial_ws_tests_unexecuted_here",
+    "performanceGate": "reserve_profiling",
+    "artGate": "functional_foundations_ok_reserves_open",
+    "overall": "A3_CONDITIONAL — shell/sizing/wallpaper/date/fixtures livrés; branchements métier live + profiling 30min + seeks courts restent réserves"
+  },
+  "evidencePaths": [
+    "diagnostics/momentum-atmosphere/A3_CLOSURE_REPORT.md",
+    "diagnostics/momentum-atmosphere/proof/a3_diagnostic_export.json",
+    "src/dev/atmosphereLab/widgetSizing.js",
+    "src/dev/atmosphereLab/wallpaperCatalog.js",
+    "src/dev/atmosphereLab/sportFixtures.js"
+  ]
+}

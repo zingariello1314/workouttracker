@@ -988,3 +988,10 @@ try:
     register_assistant_host_routes(app, _auth_get_user_from_access_token)
 except Exception as _assistant_host_exc:
     print(f"[zlib_server] Routes assistant-host non chargées: {_assistant_host_exc}", flush=True)
+
+try:
+    from api_v1_atmosphere import register_atmosphere_routes
+
+    register_atmosphere_routes(app)
+except Exception as _atmosphere_exc:
+    print(f"[zlib_server] Routes Atmosphere non chargées: {_atmosphere_exc}", flush=True)

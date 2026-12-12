@@ -1,0 +1,160 @@
+{
+  "revision": "a2c-runtime-clock-v2",
+  "scenario": "Fournaise-lag-3s-controlled",
+  "hypothesis2800ms": {
+    "status": "CONFIRMED_as_root_cause_then_FIXED",
+    "detail": "Ancien modèle: |err|>2800ms → seek même si native derrière estimate. Nouveau: HOLD si native derrière; seek_back seulement si saut natif ≥8s ou intent."
+  },
+  "rows": [
+    {
+      "mono": 11000,
+      "displayedMs": 182000,
+      "native": 181000,
+      "event": "hold",
+      "reason": "native_lag_1000ms_hold"
+    },
+    {
+      "mono": 12000,
+      "displayedMs": 183000,
+      "native": 181000,
+      "event": "hold",
+      "reason": "native_lag_1000ms_hold"
+    },
+    {
+      "mono": 13000,
+      "displayedMs": 184000,
+      "native": 181000,
+      "event": "hold",
+      "reason": "native_lag_1000ms_hold"
+    },
+    {
+      "mono": 14000,
+      "displayedMs": 185000,
+      "native": 182000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 15000,
+      "displayedMs": 186000,
+      "native": 182000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 16000,
+      "displayedMs": 187000,
+      "native": 182000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 17000,
+      "displayedMs": 188000,
+      "native": 185000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 18000,
+      "displayedMs": 189000,
+      "native": 185000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 19000,
+      "displayedMs": 190000,
+      "native": 185000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 20000,
+      "displayedMs": 191000,
+      "native": 188000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 21000,
+      "displayedMs": 192000,
+      "native": 188000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 22000,
+      "displayedMs": 193000,
+      "native": 188000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 23000,
+      "displayedMs": 194000,
+      "native": 191000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 24000,
+      "displayedMs": 195000,
+      "native": 191000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 25000,
+      "displayedMs": 196000,
+      "native": 191000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 26000,
+      "displayedMs": 197000,
+      "native": 194000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 27000,
+      "displayedMs": 198000,
+      "native": 194000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 28000,
+      "displayedMs": 199000,
+      "native": 194000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 29000,
+      "displayedMs": 200000,
+      "native": 197000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    },
+    {
+      "mono": 30000,
+      "displayedMs": 201000,
+      "native": 197000,
+      "event": "hold",
+      "reason": "native_lag_3000ms_hold"
+    }
+  ],
+  "summary": {
+    "samples": 8,
+    "unjustifiedBacksteps": 0,
+    "maxUnjustifiedBackMs": 0,
+    "catchUpEvents": 0,
+    "falseSeekSuspects": 0,
+    "correctionEvents": 0,
+    "revision": "a2c-runtime-clock-v2"
+  },
+  "generatedAt": "2026-12-11T23:25:08.393Z"
+}

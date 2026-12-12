@@ -1,0 +1,73 @@
+{
+  "schema": "momentum.q06.missedDiscoveries.v1",
+  "fingerprintDigest": "a58e35de",
+  "end": "2026-12-11",
+  "items": [
+    {
+      "id": "miss_oiseaux_load_up_3m",
+      "status": "resolved_correct_abstain",
+      "evidence": {
+        "id": "305",
+        "name": "Oiseaux",
+        "window": "3m",
+        "windowSessionCount": 0,
+        "lastSession": "2026-08-27",
+        "afterGate": { "mayClaimGlobalProgress": false, "windowGate": "no_sessions_in_selected_window" }
+      },
+      "assessment": "Hors fenêtre 3m : abstention correcte après gate Q06. Ce n’était pas une découverte manquée sur 3m.",
+      "severity": "ok"
+    },
+    {
+      "id": "miss_oiseaux_load_up_6m",
+      "status": "fixed",
+      "evidenceBefore": {
+        "reading": "load_up_reps_stable",
+        "mayClaimGlobalProgress": true,
+        "publishedCard": false,
+        "cause": "filtre |vsInitialPct|>=15 + consolidation n’atteint pas load_progression"
+      },
+      "evidenceAfter": {
+        "cardInAll": true,
+        "title": "Oiseaux : charge en hausse à répétitions stables",
+        "lane": "reserve",
+        "reserveRank": 29,
+        "informativeValue": 110,
+        "q06LoadDimensional": true
+      },
+      "assessment": "Défaut démontré corrigé : carte émise, titre préservé, accessible en réserve. Pas forcée en priorité (IV 110 < Curl concentration 117 ; diversité familiale).",
+      "severity": "fixed_accessible_reserve"
+    },
+    {
+      "id": "miss_military_load_up_6m",
+      "status": "fixed",
+      "evidenceAfter": {
+        "title": "Développé militaire unilatéral : charge en hausse à répétitions stables",
+        "lane": "reserve",
+        "reserveRank": 59,
+        "informativeValue": 103
+      },
+      "assessment": "Idem Oiseaux.",
+      "severity": "fixed_accessible_reserve"
+    },
+    {
+      "id": "dips_thesis_hierarchy",
+      "status": "open_q07",
+      "evidence": {
+        "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+        "disposition": "consolidated",
+        "lane": "priority",
+        "hasMeansCorrection": true,
+        "stillOpensWithProximity": true
+      },
+      "assessment": "Distinction moyens publiée dans le corps (Q04). Hiérarchie structurelle du titre/amorce → Q07. Pas une absence de découverte.",
+      "severity": "editorial_structure_q07"
+    },
+    {
+      "id": "q05_instrumentation_gap",
+      "status": "open_q08",
+      "assessment": "bodyNarrationHits=0 vs corps Curl Zottman modifié : défaut d’instrumentation/export, pas d’absence fonctionnelle.",
+      "pipeline": "calculé → admissible → retenu → publié → exporté(✗ regex) → visible(✓)",
+      "severity": "observability_q08"
+    }
+  ]
+}

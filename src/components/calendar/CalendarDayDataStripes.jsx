@@ -2,16 +2,21 @@ import React, { useMemo } from 'react';
 import { sortCalendarDayStripes } from '../../utils/calendarDayMomentumStripes';
 import { filterCalendarStripesForYearView } from '../../utils/calendarPhysicalActivityStripes';
 
-/** Vue année : cases ~20px ; mois : place pour toutes les bandes demandées. */
-const MAX_VISIBLE = { compact: 3, normal: 10 };
+/** Vue année : cases ~20px ; mois : 4 bandes max (maquette) pour laisser la place aux badges. */
+const MAX_VISIBLE = { compact: 3, normal: 4 };
 
-/** Hauteur réservée sous le numéro du jour (px). */
+/** Hauteurs barres — année ×4 un peu plus épaisses pour GTG / activités physiques. */
+const STRIPE_METRICS = {
+  compact: { barH: 4, gap: 1, pad: 2 },
+  normal: { barH: 4, gap: 2, pad: 4 }
+};
+
+/** Hauteur réservée sous le numéro / badges (px). */
 export function calendarStripeReservePx(compact = false, stripeCount = 0) {
   const n = Math.min(stripeCount || 0, compact ? MAX_VISIBLE.compact : MAX_VISIBLE.normal);
   if (n <= 0) return 0;
-  const barH = compact ? 6 : 12;
-  const gap = compact ? 1 : 2;
-  return n * barH + (n - 1) * gap + (compact ? 3 : 6);
+  const { barH, gap, pad } = compact ? STRIPE_METRICS.compact : STRIPE_METRICS.normal;
+  return n * barH + (n - 1) * gap + pad;
 }
 
 /**
@@ -40,9 +45,8 @@ export default function CalendarDayDataStripes({ stripes, compact = false, physi
 
   if (!visible.length) return null;
 
-  const barH = compact ? 6 : 12;
-  const gap = compact ? 1 : 2;
-  const insetX = compact ? 1 : 3;
+  const { barH, gap } = compact ? STRIPE_METRICS.compact : STRIPE_METRICS.normal;
+  const insetX = compact ? 1 : 4;
   const insetBottom = compact ? 1 : 4;
 
   return (
@@ -66,9 +70,11 @@ export default function CalendarDayDataStripes({ stripes, compact = false, physi
               minHeight: barH,
               backgroundColor: stripe.color,
               borderRadius: compact ? 1 : 3,
-              border: '1px solid rgba(0,0,0,0.65)',
+              border: '1px solid rgba(0,0,0,0.55)',
               boxSizing: 'border-box',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.32)'
+              boxShadow: compact
+                ? `0 0 5px ${stripe.color}, inset 0 1px 0 rgba(255,255,255,0.35)`
+                : 'inset 0 1px 0 rgba(255,255,255,0.32)'
             }}
           />
         ))}

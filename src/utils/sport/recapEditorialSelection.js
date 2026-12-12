@@ -520,6 +520,49 @@ export function editorialValueAdjustments(d, voiceKey = 'week') {
     factors.push({ id: 'explanatory_format_or_exceptions', delta: 8 });
   }
 
+  // Q06 — progression dimensionnelle de charge (Q05) dans la fenêtre : valeur explicative,
+  // sans score universel ni bonus si hors fenêtre / non comparable.
+  const loadDim = m.loadSeriesReps;
+  const winN = Number(
+    m.windowSessionCount ??
+      m.sessionCount ??
+      m.temporalScope?.windowSessionCount ??
+      m.volume?.windowSessionCount ??
+      0
+  );
+  const loadDimProgress =
+    loadDim?.mayClaimGlobalProgress === true &&
+    winN > 0 &&
+    (loadDim.primaryReading === 'load_up_reps_stable' ||
+      loadDim.primaryReading === 'reps_up_load_stable');
+  if (loadDimProgress) {
+    // Carte qui porte explicitement la thèse dimensionnelle (producteur Q06 ou consolidation).
+    if (
+      m.q06LoadDimensional === true ||
+      /charge en hausse|charge monte|charge change|à charge comparable/i.test(
+        `${d?.title || ''} ${d?.body || ''}`
+      )
+    ) {
+      delta += 7;
+      factors.push({ id: 'dimensional_load_progress_in_window', delta: 7 });
+    } else if (/volume par séance stable|volume par séance récemment stable/i.test(String(d?.title || ''))) {
+      // Même signal Q05 présent, mais la thèse publiée ignore la charge → frein éditorial.
+      delta -= 14;
+      factors.push({ id: 'volume_flat_masks_dimensional_load', delta: -14 });
+    }
+  }
+  if (
+    loadDim?.primaryReading === 'not_comparable' ||
+    loadDim?.primaryReading === 'load_up_reps_down' ||
+    loadDim?.primaryReading === 'load_down_reps_up'
+  ) {
+    // Abstention / indéterminé : ne pas booster ; léger frein si la carte se présente comme progression globale.
+    if (/progressé|progression globale|plus fort/i.test(`${d?.title || ''} ${d?.body || ''}`)) {
+      delta -= 10;
+      factors.push({ id: 'load_incomparable_or_indeterminate_as_progress', delta: -10 });
+    }
+  }
+
   return { delta, factors, phenomenon: phen, phenomenonId: phenomenonIdentity(d) };
 }
 

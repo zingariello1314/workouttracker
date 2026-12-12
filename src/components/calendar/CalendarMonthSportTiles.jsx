@@ -19,14 +19,6 @@ import {
   setCalendarMonthExpanded
 } from '../../utils/calendarExpandedMonths';
 
-const ACCENTS = {
-  training: 'bg-blue-500',
-  running: 'bg-teal-400',
-  steps: 'bg-emerald-500',
-  energy: 'bg-amber-500',
-  recovery: 'bg-violet-500'
-};
-
 const SECTION_TITLES = {
   training: ['calendar.stats.monthSectionTraining', 'Musculation'],
   running: ['calendar.stats.monthSectionRunning', 'Course'],
@@ -90,36 +82,35 @@ function WeekHonorMark({ levels, metric }) {
   );
 }
 
-function SummaryStat({ dot, value, label, crowned }) {
+function SummaryStat({ value, label, crowned, tone = 'mus' }) {
   return (
-    <div className="min-w-0">
-      <div className="flex items-center gap-1.5">
-        <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} />
-        <span className="truncate text-[13px] font-semibold tabular-nums leading-none text-white">{value}</span>
-        {crowned ? <Crown className="h-3 w-3 shrink-0 text-amber-300" aria-hidden /> : null}
-      </div>
-      <div className="mt-1 truncate pl-3 text-[10px] leading-tight text-slate-400">{label}</div>
+    <div className="calendar-scorebook-compact-stat min-w-0" data-tone={tone}>
+      <b>
+        {value}
+        {crowned ? <Crown className="ml-1 inline h-3.5 w-3.5 text-[color:var(--csb-gold)]" aria-hidden /> : null}
+      </b>
+      <span>{label}</span>
     </div>
   );
 }
 
-function WeekBars({ values, formatValue, honors, metric, barClass }) {
-  const list = Array.isArray(values) && values.length > 0 ? values : [0];
-  const max = Math.max(...list, 0);
+/** Barres hebdo verticales — maquette `.wk` / `.w` (pas les barres horizontales legacy). */
+function WeekBars({ values, formatValue, honors, metric }) {
+  const list = Array.isArray(values) && values.length > 0 ? values : [0, 0, 0, 0];
+  const max = Math.max(...list, 1);
   return (
-    <div className="mt-3 space-y-1.5">
+    <div className="calendar-scorebook-wk" aria-hidden={false}>
       {list.map((value, i) => {
-        const pct = max > 0 ? Math.round((value / max) * 100) : 0;
+        const z = !value;
+        const hh = z ? 3 : Math.max(6, Math.round((value / max) * 62));
         return (
-          <div key={`s${i + 1}`} className="flex items-center gap-2">
-            <span className="w-5 shrink-0 text-[11px] text-slate-500">S{i + 1}</span>
-            <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-800/90">
-              <div className={`h-full rounded-full ${barClass}`} style={{ width: `${pct}%` }} />
-            </div>
-            <span className="flex shrink-0 items-center justify-end gap-1 text-[11px] tabular-nums text-slate-200">
+          <div key={`s${i + 1}`} className="calendar-scorebook-w">
+            <span className="calendar-scorebook-w-g">
               <WeekHonorMark levels={honors?.[i]} metric={metric} />
-              {formatValue(value)}
             </span>
+            <span className={`calendar-scorebook-w-v${z ? ' is-z' : ''}`}>{formatValue(value)}</span>
+            <i className={`calendar-scorebook-w-b${z ? ' is-z' : ''}`} style={{ height: hh }} />
+            <span className="calendar-scorebook-w-s">S{i + 1}</span>
           </div>
         );
       })}
@@ -134,12 +125,10 @@ function DetailRow({ label, children, onOpen }) {
     <Tag
       type={clickable ? 'button' : undefined}
       onClick={clickable ? onOpen : undefined}
-      className={`flex w-full items-baseline justify-between gap-3 border-t border-slate-800/90 py-1.5 text-left ${
-        clickable ? 'transition hover:text-white' : ''
-      }`}
+      className={`calendar-scorebook-row ${clickable ? 'is-link' : ''}`}
     >
-      <span className="text-[11px] text-slate-400">{label}</span>
-      <span className="text-right text-[11px] text-slate-100">{children}</span>
+      <span className="calendar-scorebook-row-l">{label}</span>
+      <span className="calendar-scorebook-row-r">{children}</span>
     </Tag>
   );
 }
@@ -149,50 +138,48 @@ function DatedValue({ value, dateYmd }) {
     <>
       <span className="font-semibold tabular-nums">{value}</span>
       {dateYmd ? (
-        <span className="ml-1.5 font-normal text-slate-400">{formatCalendarHighlightDayLabel(dateYmd)}</span>
+        <em>{formatCalendarHighlightDayLabel(dateYmd)}</em>
       ) : null}
     </>
   );
 }
 
-function BigStat({ value, label, crowned, align = 'left' }) {
+function BigStat({ value, label, crowned, align = 'left', suffix }) {
   return (
-    <div className={align === 'right' ? 'text-right' : 'text-left'}>
-      <div className={`flex items-center gap-1 ${align === 'right' ? 'justify-end' : ''}`}>
-        {crowned ? <Crown className="h-3 w-3 text-amber-300" aria-hidden /> : null}
-        <span className="text-[15px] font-semibold tabular-nums leading-none text-white">{value}</span>
-      </div>
-      <div className="mt-1 text-[10px] text-slate-400">{label}</div>
+    <div className={`calendar-scorebook-kpi${align === 'right' ? ' is-right' : ''}`}>
+      <b>
+        {value}
+        {suffix ? <small>{suffix}</small> : null}
+        {crowned ? <Crown className="calendar-scorebook-kpi-crown" aria-hidden /> : null}
+      </b>
+      <span>{label}</span>
     </div>
   );
 }
 
-function SectionFrame({ accent, title, children, editable, shown, onToggle, dragHandleProps, secKey }) {
+function SectionFrame({ title, children, editable, shown, onToggle, dragHandleProps, secKey }) {
   return (
     <section
       data-sec={secKey || undefined}
-      className={`calendar-scorebook-month-sec px-3 py-2.5 ${
-        shown ? '' : 'opacity-40'
-      }`}
+      className={`calendar-scorebook-month-sec${shown ? '' : ' is-dim'}`}
     >
-      <div className="mb-2 flex items-center gap-2">
+      <div className="calendar-scorebook-sec-head">
         {editable ? (
           <button
             type="button"
-            className="cursor-grab text-slate-500 active:cursor-grabbing"
+            className="cursor-grab text-[color:var(--csb-lbl)] active:cursor-grabbing"
             aria-label={`Déplacer ${title}`}
             {...dragHandleProps}
           >
             <GripVertical size={14} />
           </button>
         ) : null}
-        <span className={`h-2 w-2 shrink-0 rounded-[2px] ${accent}`} />
-        <span className="text-[12px] font-medium text-slate-100">{title}</span>
+        <h4 className="calendar-scorebook-sec-title">{title}</h4>
         {editable ? (
           <button
             type="button"
             onClick={onToggle}
-            className="ml-auto rounded-md border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300"
+            className="ml-auto rounded-[10px] border border-[color:var(--csb-line)] px-2 py-0.5 text-[10px] text-[color:var(--csb-accent)]"
           >
             {shown ? 'Masquer' : 'Afficher'}
           </button>
@@ -216,7 +203,9 @@ export default function CalendarMonthSportTiles({
   editable = false,
   layout,
   onLayoutChange,
-  defaultExpanded = false
+  defaultExpanded = false,
+  /** `scorebookGrid` = grille maquette mois (5 sections plates) ; sinon carte année repliable. */
+  presentation = 'yearCard'
 }) {
   const s = sportStats || {};
   const h = highlights || {};
@@ -289,15 +278,15 @@ export default function CalendarMonthSportTiles({
   const summary = [];
   if (shown.has('training')) {
     summary.push(
-      { key: 'reps', dot: 'bg-blue-500', value: formatInt(s.totalReps), label: t('calendar.stats.monthReps', 'Reps'), crowned: isRecord('totalReps') },
-      { key: 'kg', dot: 'bg-blue-500', value: formatInt(s.totalKg), label: t('calendar.stats.monthKgLifted', 'Kg soulevés'), crowned: isRecord('totalKg') },
-      { key: 'days', dot: 'bg-blue-500', value: formatInt(s.trainingDays), label: t('calendar.stats.monthTrainingDays', 'Jours entraînés'), crowned: isRecord('trainingDays') }
+      { key: 'reps', tone: 'mus', value: formatInt(s.totalReps), label: t('calendar.stats.monthReps', 'Reps'), crowned: isRecord('totalReps') },
+      { key: 'kg', tone: 'mus', value: formatInt(s.totalKg), label: t('calendar.stats.monthKgLifted', 'Kg soulevés'), crowned: isRecord('totalKg') },
+      { key: 'days', tone: 'mus', value: formatInt(s.trainingDays), label: t('calendar.stats.monthTrainingDays', 'Jours entraînés'), crowned: isRecord('trainingDays') }
     );
   }
   if (shown.has('steps')) {
     summary.push({
       key: 'steps',
-      dot: 'bg-emerald-500',
+      tone: 'pas',
       value: formatInt(s.totalSteps || h.totalSteps),
       label: t('calendar.stats.monthTotalSteps', 'Pas du mois'),
       crowned: isRecord('totalSteps')
@@ -306,7 +295,7 @@ export default function CalendarMonthSportTiles({
   if (shown.has('running')) {
     summary.push({
       key: 'km',
-      dot: 'bg-emerald-400',
+      tone: 'run',
       value: formatKm(s.runningKm),
       label: t('calendar.stats.monthRunningKm', 'Km courus'),
       crowned: isRecord('runningKm')
@@ -315,7 +304,7 @@ export default function CalendarMonthSportTiles({
   if (shown.has('recovery')) {
     summary.push({
       key: 'sleep',
-      dot: 'bg-violet-500',
+      tone: 'rec',
       value: formatSleep(h.avgSleepHours),
       label: t('calendar.stats.monthCardSleep', 'Sommeil moyen'),
       crowned: false
@@ -329,7 +318,7 @@ export default function CalendarMonthSportTiles({
     training: (
       <>
         {shown.has('training') ? (
-          <div className="grid grid-cols-3 gap-2">
+          <div className="calendar-scorebook-kpis">
             <BigStat value={formatInt(s.totalReps)} label={t('calendar.stats.monthReps', 'Reps')} crowned={isRecord('totalReps')} />
             <BigStat value={formatInt(s.totalKg)} label={t('calendar.stats.monthKgLifted', 'Kg soulevés')} crowned={isRecord('totalKg')} />
             <BigStat value={formatInt(s.trainingDays)} label={t('calendar.stats.monthTrainingDays', 'Jours entraînés')} crowned={isRecord('trainingDays')} />
@@ -341,27 +330,26 @@ export default function CalendarMonthSportTiles({
             formatValue={(value) => formatInt(value)}
             honors={honors.reps}
             metric="reps"
-            barClass="bg-blue-500"
           />
         ) : null}
         {shown.has('training') ? (
-          <div className="mt-2">
+          <div className="calendar-scorebook-rows">
             <DetailRow label={t('calendar.stats.monthCardExerciseTime', "Temps d'exercice")}>
               <span className="font-semibold tabular-nums">{formatDuration(s.otherExerciseMinutes)}</span>
-              {isRecord('otherExerciseMinutes') ? <Crown className="ml-1 inline h-3 w-3 text-amber-300" aria-hidden /> : null}
+              {isRecord('otherExerciseMinutes') ? <Crown className="ml-1 inline h-3.5 w-3.5 text-[color:var(--csb-gold)]" aria-hidden /> : null}
             </DetailRow>
             <DetailRow label={t('calendar.stats.monthTotalTime', 'Temps total')}>
               <span className="font-semibold tabular-nums">{formatDuration(s.totalMinutes)}</span>
-              {isRecord('totalMinutes') ? <Crown className="ml-1 inline h-3 w-3 text-amber-300" aria-hidden /> : null}
+              {isRecord('totalMinutes') ? <Crown className="ml-1 inline h-3.5 w-3.5 text-[color:var(--csb-gold)]" aria-hidden /> : null}
             </DetailRow>
             <DetailRow label={t('calendar.stats.monthCardStreak', 'Série max')}>
               <span className="font-semibold tabular-nums">{s.longestStreak || 0} j</span>
-              {isRecord('longestStreak') ? <Crown className="ml-1 inline h-3 w-3 text-amber-300" aria-hidden /> : null}
+              {isRecord('longestStreak') ? <Crown className="ml-1 inline h-3.5 w-3.5 text-[color:var(--csb-gold)]" aria-hidden /> : null}
             </DetailRow>
           </div>
         ) : null}
         {shown.has('highlights') ? (
-          <div className={shown.has('training') || shown.has('weekReps') ? 'mt-2' : ''}>
+          <div className="calendar-scorebook-rows">
             <DetailRow
               label={t('calendar.stats.monthCardBestReps', 'Meilleur jour en reps')}
               onOpen={bestReps ? () => open(bestReps.dateYmd, bestReps.scrollAnchor) : undefined}
@@ -378,9 +366,16 @@ export default function CalendarMonthSportTiles({
               />
             </DetailRow>
             <DetailRow label={t('calendar.stats.monthTopMuscles', 'Top muscles')}>
-              <span>
-                {h.topMuscles?.length ? h.topMuscles.map((m, i) => `${i + 1}. ${m.label}`).join(' ') : '—'}
-              </span>
+              <div className="calendar-scorebook-top3">
+                {h.topMuscles?.length
+                  ? h.topMuscles.map((m, i) => (
+                      <span key={m.label || i}>
+                        <b>{i + 1}</b>
+                        {m.label}
+                      </span>
+                    ))
+                  : '—'}
+              </div>
             </DetailRow>
           </div>
         ) : null}
@@ -390,8 +385,13 @@ export default function CalendarMonthSportTiles({
       <>
         {shown.has('running') ? (
           <>
-            <div className="grid grid-cols-3 gap-2">
-              <BigStat value={formatKm(s.runningKm)} label={t('calendar.stats.monthCardDistance', 'Distance')} crowned={isRecord('runningKm')} />
+            <div className="calendar-scorebook-kpis">
+              <BigStat
+                value={String(s.runningKm ?? 0).replace('.', ',')}
+                suffix="km"
+                label={t('calendar.stats.monthCardDistance', 'Distance')}
+                crowned={isRecord('runningKm')}
+              />
               <BigStat value={formatDuration(s.runningMinutes)} label={t('calendar.stats.monthCardRunTime', 'Temps')} crowned={isRecord('runningMinutes')} />
               <BigStat
                 value={formatInt(runs)}
@@ -409,11 +409,10 @@ export default function CalendarMonthSportTiles({
           <WeekBars
             values={weekKm}
             formatValue={(value) => formatKm(value)}
-            barClass="bg-teal-400"
           />
         ) : null}
         {shown.has('running') ? (
-          <div className="mt-2">
+          <div className="calendar-scorebook-rows">
             <DetailRow
               label={t('calendar.stats.monthBestRun', 'Meilleure course')}
               onOpen={bestRun ? () => open(bestRun.dateYmd, bestRun.scrollAnchor) : undefined}
@@ -426,14 +425,13 @@ export default function CalendarMonthSportTiles({
     ),
     steps: shown.has('steps') ? (
       <>
-        <div className="flex items-start justify-between gap-3">
+        <div className="calendar-scorebook-kpis calendar-scorebook-kpis-2">
           <BigStat
             value={formatInt(s.totalSteps || h.totalSteps)}
             label={t('calendar.stats.monthTotalSteps', 'Pas du mois')}
             crowned={isRecord('totalSteps')}
           />
           <BigStat
-            align="right"
             value={formatInt(h.avgStepsPerDay)}
             label={t('calendar.stats.monthCardAvgSteps', 'Moy. par jour actif')}
           />
@@ -443,9 +441,8 @@ export default function CalendarMonthSportTiles({
           formatValue={(value) => formatInt(value)}
           honors={honors.steps}
           metric="steps"
-          barClass="bg-emerald-500"
         />
-        <div className="mt-2">
+        <div className="calendar-scorebook-rows">
           <DetailRow
             label={t('calendar.stats.monthCardBestSteps', 'Jour le plus actif')}
             onOpen={bestSteps ? () => open(bestSteps.dateYmd, bestSteps.scrollAnchor) : undefined}
@@ -456,49 +453,59 @@ export default function CalendarMonthSportTiles({
       </>
     ) : null,
     energy: (
-      <div className={`grid gap-3 ${shown.has('dailyKcal') && shown.has('activityKcal') ? 'grid-cols-2' : 'grid-cols-1'}`}>
+      <div
+        className={`calendar-scorebook-two${
+          shown.has('dailyKcal') && shown.has('activityKcal') ? '' : ' is-single'
+        }`}
+      >
         {shown.has('dailyKcal') ? (
           <div>
-            <div className="text-[10px] text-slate-400">{t('calendar.stats.monthDailyKcalCol', 'Journée')}</div>
-            <div className="mt-0.5 flex items-center gap-1 text-[15px] font-semibold tabular-nums text-white">
-              {formatInt(s.activeKcal)} kcal
-              {isRecord('activeKcal') ? <Crown className="h-3 w-3 text-amber-300" aria-hidden /> : null}
+            <div className="calendar-scorebook-two-hd">{t('calendar.stats.monthDailyKcalCol', 'Journée')}</div>
+            <div className="calendar-scorebook-two-num">
+              {formatInt(s.activeKcal)}
+              <small>kcal</small>
+              {isRecord('activeKcal') ? <Crown className="calendar-scorebook-kpi-crown" aria-hidden /> : null}
             </div>
-            <DetailRow label={t('calendar.stats.monthAvgKcalShort', 'Moyenne')}>
-              <span className="font-semibold tabular-nums">{formatInt(h.avgKcalPerDay)}</span>
-            </DetailRow>
-            <DetailRow
-              label={t('calendar.stats.monthRecordShort', 'Record')}
-              onOpen={bestKcal ? () => open(bestKcal.dateYmd, bestKcal.scrollAnchor) : undefined}
-            >
-              <DatedValue value={bestKcal ? formatInt(bestKcal.value) : '—'} dateYmd={bestKcal?.dateYmd} />
-            </DetailRow>
+            <div className="calendar-scorebook-rows">
+              <DetailRow label={t('calendar.stats.monthAvgKcalShort', 'Moyenne')}>
+                <span className="font-semibold tabular-nums">{formatInt(h.avgKcalPerDay)}</span>
+              </DetailRow>
+              <DetailRow
+                label={t('calendar.stats.monthRecordShort', 'Record')}
+                onOpen={bestKcal ? () => open(bestKcal.dateYmd, bestKcal.scrollAnchor) : undefined}
+              >
+                <DatedValue value={bestKcal ? formatInt(bestKcal.value) : '—'} dateYmd={bestKcal?.dateYmd} />
+              </DetailRow>
+            </div>
           </div>
         ) : null}
         {shown.has('activityKcal') ? (
           <div>
-            <div className="text-[10px] text-slate-400">{t('calendar.stats.monthActivityKcalCol', 'Activités')}</div>
-            <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-white">
-              {formatInt(h.activityKcalTotal)} kcal
+            <div className="calendar-scorebook-two-hd">{t('calendar.stats.monthActivityKcalCol', 'Activités')}</div>
+            <div className="calendar-scorebook-two-num">
+              {formatInt(h.activityKcalTotal)}
+              <small>kcal</small>
             </div>
-            <DetailRow label={t('calendar.stats.monthAvgKcalShort', 'Moyenne')}>
-              <span className="font-semibold tabular-nums">{formatInt(h.avgActivityKcalPerDay)}</span>
-            </DetailRow>
-            <DetailRow
-              label={t('calendar.stats.monthRecordShort', 'Record')}
-              onOpen={bestActivityKcal ? () => open(bestActivityKcal.dateYmd, bestActivityKcal.scrollAnchor) : undefined}
-            >
-              <DatedValue
-                value={bestActivityKcal ? formatInt(bestActivityKcal.value) : '—'}
-                dateYmd={bestActivityKcal?.dateYmd}
-              />
-            </DetailRow>
+            <div className="calendar-scorebook-rows">
+              <DetailRow label={t('calendar.stats.monthAvgKcalShort', 'Moyenne')}>
+                <span className="font-semibold tabular-nums">{formatInt(h.avgActivityKcalPerDay)}</span>
+              </DetailRow>
+              <DetailRow
+                label={t('calendar.stats.monthRecordShort', 'Record')}
+                onOpen={bestActivityKcal ? () => open(bestActivityKcal.dateYmd, bestActivityKcal.scrollAnchor) : undefined}
+              >
+                <DatedValue
+                  value={bestActivityKcal ? formatInt(bestActivityKcal.value) : '—'}
+                  dateYmd={bestActivityKcal?.dateYmd}
+                />
+              </DetailRow>
+            </div>
           </div>
         ) : null}
       </div>
     ),
     recovery: shown.has('recovery') ? (
-      <div className="grid grid-cols-3 gap-2">
+      <div className="calendar-scorebook-kpis">
         <BigStat value={formatSleep(h.avgSleepHours)} label={t('calendar.stats.monthCardSleep', 'Sommeil moyen')} />
         <BigStat
           value={`${h.restDaysChecked || 0}/${h.restDaysPlanned || 0}`}
@@ -534,7 +541,6 @@ export default function CalendarMonthSportTiles({
     const toggles = editable && anyShown ? partToggles[section.id] : null;
     return (
       <SectionFrame
-        accent={ACCENTS[section.id]}
         title={t(SECTION_TITLES[section.id][0], SECTION_TITLES[section.id][1])}
         editable={editable}
         shown={anyShown}
@@ -570,9 +576,19 @@ export default function CalendarMonthSportTiles({
 
   if (!editable && visibleIds.length === 0) return null;
 
+  const flatSections = sections
+    .filter((section) => section.parts.some((id) => shown.has(id)))
+    .map((section) => <React.Fragment key={section.id}>{renderSection(section)}</React.Fragment>);
+
+  // Vue mois maquette : grille de sections (Musculation / Course / …) sans carte repliable.
+  if (presentation === 'scorebookGrid' && !editable) {
+    if (!flatSections.length) return null;
+    return <>{flatSections}</>;
+  }
+
   const summaryGrid =
     !expanded && summary.length > 0 ? (
-      <div className="mt-3 grid grid-cols-3 gap-x-2 gap-y-3">
+      <div className="calendar-scorebook-compact mt-3">
         {summary.map(({ key, ...item }) => (
           <SummaryStat key={key} {...item} />
         ))}
@@ -581,7 +597,7 @@ export default function CalendarMonthSportTiles({
 
   const sectionList = !expanded ? (
     editable ? (
-      <p className="mt-2 text-[11px] text-slate-500">
+      <p className="mt-2 text-[11px] text-[color:var(--csb-lbl)]">
         Déplie la carte pour masquer, réafficher ou réordonner les blocs.
       </p>
     ) : null
@@ -605,20 +621,13 @@ export default function CalendarMonthSportTiles({
       </Droppable>
     </DragDropContext>
   ) : (
-    <div className="mt-3 space-y-2">
-      {sections.map((section) => {
-        if (!section.parts.some((id) => shown.has(id))) return null;
-        return <React.Fragment key={section.id}>{renderSection(section)}</React.Fragment>;
-      })}
-    </div>
+    <div className="mt-3 space-y-2">{flatSections}</div>
   );
 
   return (
-    <div className="calendar-scorebook-month-card mt-2 px-3 py-2.5 text-left">
-      <div className="flex items-center justify-between gap-2">
-        <span className="calendar-scorebook-heading text-[13px] font-medium">
-          {t('calendar.stats.monthCardTitle', 'Stats du mois')}
-        </span>
+    <div className="calendar-scorebook-month-card mt-4 text-left">
+      <div className="calendar-scorebook-mbar-h">
+        <b>{t('calendar.stats.monthCardTitle', 'Stats du mois')}</b>
         <button
           type="button"
           onClick={() => {
@@ -627,7 +636,7 @@ export default function CalendarMonthSportTiles({
             if (!editable && userId) setCalendarMonthExpanded(userId, expandId, next);
           }}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-1 rounded-md border border-[color:var(--csb-line)] bg-[color:var(--csb-surface)] px-2 py-0.5 text-[11px] text-[color:var(--csb-accent)]"
+          className="calendar-scorebook-btn-r"
         >
           {expanded
             ? t('calendar.stats.monthCardCollapse', 'Réduire')

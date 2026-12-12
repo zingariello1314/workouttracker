@@ -24,7 +24,8 @@
   --csb-f-display: 'Big Shoulders Display', 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --csb-f-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --csb-b-o: oklch(0.75 0.18 calc(48 + var(--csb-tilt)));
-  --csb-b-g: oklch(0.88 0.15 calc(95 + var(--csb-tilt) * 0.3));
+  /* GTG : toujours vert (aligné barre calendrier), jamais jaune */
+  --csb-b-g: oklch(0.72 0.19 145);
   --csb-b-e: oklch(0.72 0.19 calc(352 + var(--csb-tilt)));
   --csb-b-m: oklch(0.78 0.05 var(--csb-H));
   --csb-b-s: oklch(0.7 0.17 calc(298 + var(--csb-tilt)));
@@ -35,23 +36,71 @@
   --csb-c-en: oklch(0.85 0.165 calc(88 + var(--csb-tilt) * 0.4));
   --csb-c-rec: oklch(0.73 0.165 calc(298 + var(--csb-tilt)));
   --csb-c-pk: oklch(0.73 0.165 calc(352 + var(--csb-tilt)));
+  /* Échelle intensité : vert → jaune → orange → rouge (pas de rose / violet) */
+  --csb-k1: oklch(calc(0.88 + var(--csb-cl)) 0.13 145);
+  --csb-k2: oklch(calc(0.8 + var(--csb-cl)) 0.16 138);
+  --csb-k3: oklch(calc(0.83 + var(--csb-cl) * 0.5) 0.17 112);
+  --csb-k4: oklch(calc(0.85 + var(--csb-cl) * 0.5) 0.18 95);
+  --csb-k5: oklch(calc(0.76 + var(--csb-cl)) 0.18 62);
+  --csb-k6: oklch(calc(0.64 + var(--csb-cl) * 0.5) 0.2 42);
+  --csb-k7: oklch(calc(0.48 + var(--csb-cl) * 0.5) 0.21 25);
+  /* Données présentes, aucune séance */
+  --csb-k-data: oklch(0.82 0.09 230);
+  --csb-kt-d: oklch(0.2 0.04 145);
+  --csb-kt-l: oklch(0.99 0.01 95);
 
   color: var(--csb-nums);
   font-family: var(--csb-f-body);
-  background:
-    radial-gradient(
-      900px 420px at 10% -6%,
-      color-mix(in oklab, var(--csb-accent) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      800px 380px at 100% 6%,
-      color-mix(in oklab, var(--csb-accent) 8%, transparent),
-      transparent 70%
-    ),
-    var(--csb-bg);
-  border-radius: 24px;
-  padding: 18px 16px 28px;
+  /* Pas de gros fond opaque : laisser voir le fond d’écran de l’app */
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+.calendar-scorebook-chrome {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 4px 2px 20px;
+}
+.calendar-scorebook-year-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+  /* Écarte le compteur du bandeau Mois/Année au-dessus */
+  margin-top: 1.25rem;
+}
+.calendar-scorebook-year-top {
+  margin: 0 0 0.35rem;
+}
+/* En-tête mois année — maquette .mh (« N séances ») */
+.calendar-scorebook-mh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.calendar-scorebook-mh b {
+  font: 800 clamp(22px, 2.4vw, 34px) / 1 var(--csb-f-display);
+  letter-spacing: 0.01em;
+  color: var(--csb-nums);
+  min-width: 0;
+}
+.calendar-scorebook-mh span {
+  font-size: 12.5px;
+  color: var(--csb-lbl);
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  margin-left: auto;
+}
+.calendar-scorebook-mh span em {
+  font: 700 20px var(--csb-f-display);
+  font-style: normal;
+  color: var(--csb-accent);
+  margin-right: 5px;
 }
 
 /* —— Plus de fond noir dans les modules scorebook —— */
@@ -165,6 +214,17 @@
   border: 1px solid var(--csb-line-soft) !important;
 }
 
+/* Données (Garmin / pas / kcal…) sans séance enregistrée */
+.calendar-scorebook-cell-data {
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--csb-k-data), white 14%),
+    color-mix(in oklab, var(--csb-k-data), black 10%)
+  ) !important;
+  border: 1px solid color-mix(in oklab, var(--csb-k-data) 55%, var(--csb-line)) !important;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28);
+}
+
 .calendar-scorebook-cell-planned-rest {
   background: var(--csb-cell-empty) !important;
   border: 1px solid var(--csb-b-s) !important;
@@ -251,9 +311,13 @@
   padding-bottom: 12px;
 }
 
-.calendar-scorebook-day-panel > *:not(.calendar-scorebook-dp-top) {
-  margin-left: 20px;
-  margin-right: 20px;
+.calendar-scorebook-dp-tabs .calendar-scorebook-seg-btn {
+  padding: 7px 8px !important;
+  font-size: 13px !important;
+}
+
+.calendar-scorebook-dp-body {
+  min-width: 0;
 }
 
 .calendar-scorebook-ib {
@@ -275,14 +339,55 @@
   border-color: var(--csb-accent);
 }
 
+/* Stats du mois — grille maquette (.mstats) */
 .calendar-scorebook-mstats {
-  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
 }
 
 .calendar-scorebook-mstats .calendar-scorebook-month-card {
   background: linear-gradient(180deg, var(--csb-surface-2), var(--csb-surface));
   border: 1px solid var(--csb-line);
   border-radius: 20px;
+  padding: 14px 16px 10px;
+}
+
+.calendar-scorebook-month-card {
+  background: linear-gradient(180deg, var(--csb-surface-2), var(--csb-surface));
+  border: 1px solid var(--csb-line);
+  border-radius: 20px;
+  padding: 14px 16px 10px;
+  --csb-cn: var(--csb-nums);
+  --csb-cd: var(--csb-lbl);
+}
+
+.calendar-scorebook-mbar-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.calendar-scorebook-mbar-h b {
+  font: 700 19px/1 var(--csb-f-display);
+  letter-spacing: 0.02em;
+  color: var(--csb-accent);
+}
+.calendar-scorebook-btn-r {
+  border: 1px solid var(--csb-line);
+  background: transparent;
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 12px;
+  color: var(--csb-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.calendar-scorebook-btn-r:hover {
+  border-color: var(--csb-accent);
 }
 
 .calendar-scorebook-month-sec {
@@ -293,7 +398,13 @@
     color-mix(in oklab, var(--csb-sec, var(--csb-accent)) 8%, var(--csb-surface)),
     var(--csb-surface) 70%
   );
-  padding: 14px 16px;
+  padding: 18px;
+  min-width: 0;
+  --csb-cn: var(--csb-nums);
+  --csb-cd: var(--csb-lbl);
+}
+.calendar-scorebook-month-sec.is-dim {
+  opacity: 0.4;
 }
 
 .calendar-scorebook-month-sec[data-sec='mus'] {
@@ -310,6 +421,283 @@
 }
 .calendar-scorebook-month-sec[data-sec='rec'] {
   --csb-sec: var(--csb-c-rec);
+}
+
+.calendar-scorebook-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.calendar-scorebook-sec-title {
+  margin: 0;
+  font: 700 19px/1 var(--csb-f-display);
+  letter-spacing: 0.02em;
+  color: var(--csb-sec, var(--csb-accent));
+}
+
+.calendar-scorebook-kpis {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.calendar-scorebook-kpis-2 {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: unset;
+}
+/* Badges case — maquette `.pf` : glyphes clipés, pas de drop-shadow qui « sort » */
+.calendar-scorebook-day-badges {
+  overflow: hidden;
+  contain: paint;
+}
+.calendar-scorebook-day-badge-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05em;
+  height: 1.05em;
+  line-height: 1;
+  overflow: hidden;
+  flex: none;
+}
+
+.calendar-scorebook-kpi b {
+  display: flex;
+  align-items: center;
+  font: 700 31px/1 var(--csb-f-display);
+  color: var(--csb-cn);
+  font-variant-numeric: tabular-nums;
+  gap: 4px;
+}
+.calendar-scorebook-kpi.is-right {
+  text-align: right;
+}
+.calendar-scorebook-kpi.is-right b {
+  justify-content: flex-end;
+}
+.calendar-scorebook-kpi b small {
+  font: 600 13px var(--csb-f-display);
+  color: var(--csb-cd);
+  margin-left: 2px;
+}
+.calendar-scorebook-kpi span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--csb-cd);
+}
+.calendar-scorebook-kpi-crown {
+  width: 14px;
+  height: 14px;
+  color: var(--csb-gold);
+  flex: none;
+  margin-left: 4px;
+}
+
+/* Barres hebdo verticales (maquette .wk) */
+.calendar-scorebook-wk {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 112px;
+  margin: 8px 0 12px;
+}
+.calendar-scorebook-w {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+.calendar-scorebook-w-g {
+  font-size: 12px;
+  line-height: 1;
+  height: 14px;
+  display: grid;
+  place-items: center;
+}
+.calendar-scorebook-w-v {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--csb-cn);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.calendar-scorebook-w-v.is-z {
+  color: var(--csb-cd);
+  opacity: 0.7;
+  font-weight: 500;
+}
+.calendar-scorebook-w-b {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(
+    180deg,
+    var(--csb-sec, var(--csb-accent)),
+    color-mix(in oklab, var(--csb-sec, var(--csb-accent)) 30%, transparent)
+  );
+}
+.calendar-scorebook-w-b.is-z {
+  background: color-mix(in oklab, var(--csb-sec, var(--csb-accent)) 22%, transparent);
+}
+.calendar-scorebook-w-s {
+  font-size: 10.5px;
+  color: var(--csb-cd);
+}
+
+.calendar-scorebook-rows {
+  display: flex;
+  flex-direction: column;
+}
+.calendar-scorebook-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid color-mix(in oklab, var(--csb-sec, var(--csb-accent)) 13%, transparent);
+  width: 100%;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.calendar-scorebook-row.is-link {
+  cursor: pointer;
+}
+.calendar-scorebook-row.is-link:hover .calendar-scorebook-row-r {
+  color: var(--csb-nums);
+}
+.calendar-scorebook-row-l {
+  color: var(--csb-cd);
+  font-size: 12.5px;
+}
+.calendar-scorebook-row-r {
+  color: var(--csb-cn);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.calendar-scorebook-row-r em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--csb-cd);
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.calendar-scorebook-top3 {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.calendar-scorebook-top3 span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--csb-cn);
+  padding: 2px 9px 2px 3px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--csb-sec, var(--csb-accent)) 14%, transparent);
+}
+.calendar-scorebook-top3 span b {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--csb-sec, var(--csb-accent));
+  color: var(--csb-accent-ink);
+  font: 800 10px/16px var(--csb-f-body);
+  text-align: center;
+}
+
+.calendar-scorebook-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.calendar-scorebook-two.is-single {
+  grid-template-columns: 1fr;
+}
+.calendar-scorebook-two-hd {
+  font-size: 12px;
+  color: var(--csb-cd);
+  margin-bottom: 2px;
+}
+.calendar-scorebook-two-num {
+  font: 700 29px/1.05 var(--csb-f-display);
+  color: var(--csb-cn);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-scorebook-two-num small {
+  font: 600 13px var(--csb-f-display);
+  color: var(--csb-cd);
+}
+
+.calendar-scorebook-compact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 8px;
+  margin-top: 16px;
+  padding-bottom: 8px;
+}
+.calendar-scorebook-compact-stat {
+  min-width: 0;
+  --csb-cn: var(--csb-nums);
+  --csb-cd: var(--csb-lbl);
+}
+/* Tons maquette .compact .c-mus / .c-pas / .c-run / .c-rec */
+.calendar-scorebook-compact-stat[data-tone='mus'] {
+  --csb-cn: color-mix(in oklab, var(--csb-c-mus) 28%, var(--csb-nums));
+  --csb-cd: color-mix(in oklab, var(--csb-c-mus) 45%, var(--csb-lbl));
+}
+.calendar-scorebook-compact-stat[data-tone='pas'] {
+  --csb-cn: var(--csb-c-pas);
+  --csb-cd: color-mix(in oklab, var(--csb-c-pas) 40%, var(--csb-lbl));
+}
+.calendar-scorebook-compact-stat[data-tone='run'] {
+  --csb-cn: var(--csb-c-run);
+  --csb-cd: color-mix(in oklab, var(--csb-c-run) 40%, var(--csb-lbl));
+}
+.calendar-scorebook-compact-stat[data-tone='rec'] {
+  --csb-cn: color-mix(in oklab, var(--csb-c-rec) 22%, var(--csb-nums));
+  --csb-cd: color-mix(in oklab, var(--csb-c-rec) 40%, var(--csb-lbl));
+}
+.calendar-scorebook-compact-stat[data-tone='en'] {
+  --csb-cn: var(--csb-c-en);
+  --csb-cd: color-mix(in oklab, var(--csb-c-en) 40%, var(--csb-lbl));
+}
+.calendar-scorebook-compact-stat b {
+  display: block;
+  font: 700 26px/1 var(--csb-f-display);
+  color: var(--csb-cn);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.calendar-scorebook-compact-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--csb-cd);
 }
 
 .calendar-scorebook-just-chip {
@@ -392,4 +780,947 @@
   .calendar-scorebook-cell-hover {
     transition: none !important;
   }
+}
+
+/* L�gende 3 colonnes (maquette) */
+.calendar-scorebook-legend-panel {
+  padding: 20px 22px;
+}
+.calendar-scorebook-legend-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 1.3fr;
+  gap: 0;
+}
+.calendar-scorebook-legend-grid > div {
+  padding: 0 22px;
+  border-left: 1px solid var(--csb-line);
+  min-width: 0;
+}
+.calendar-scorebook-legend-grid > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+/* Échelle intensité 1–7 — chiffres toujours noirs sur cases teintées */
+.calendar-scorebook .lv1,
+.calendar-scorebook .lv2,
+.calendar-scorebook .lv3,
+.calendar-scorebook .lv4,
+.calendar-scorebook .lv5,
+.calendar-scorebook .lv6,
+.calendar-scorebook .lv7 {
+  --csb-kt: var(--csb-kt-d);
+}
+.calendar-scorebook .lv1 { --csb-kc: var(--csb-k1); }
+.calendar-scorebook .lv2 { --csb-kc: var(--csb-k2); }
+.calendar-scorebook .lv3 { --csb-kc: var(--csb-k3); }
+.calendar-scorebook .lv4 { --csb-kc: var(--csb-k4); }
+.calendar-scorebook .lv5 { --csb-kc: var(--csb-k5); }
+.calendar-scorebook .lv6 { --csb-kc: var(--csb-k6); }
+.calendar-scorebook .lv7 { --csb-kc: var(--csb-k7); }
+
+.calendar-scorebook-ramp-cell {
+  flex: 1;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font: 700 12px var(--csb-f-body);
+  font-style: normal;
+  background: var(--csb-kc, var(--csb-accent));
+  color: var(--csb-kt, var(--csb-nums));
+}
+.calendar-scorebook-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--csb-lbl);
+  font-weight: 500;
+  cursor: pointer;
+}
+.calendar-scorebook-switch-tr {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--csb-line);
+  position: relative;
+  transition: background 0.2s;
+}
+.calendar-scorebook-switch-tr::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--csb-nums);
+  transition: transform 0.2s;
+}
+.calendar-scorebook-switch[aria-checked="true"] .calendar-scorebook-switch-tr {
+  background: var(--csb-accent);
+}
+.calendar-scorebook-switch[aria-checked="true"] .calendar-scorebook-switch-tr::after {
+  transform: translateX(18px);
+  background: var(--csb-accent-ink);
+}
+
+/* Mois en cours */
+.calendar-scorebook-curg {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 22px;
+  align-items: center;
+  margin-top: 8px;
+}
+.calendar-scorebook-strip {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 4px;
+}
+.calendar-scorebook-strip i {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid var(--csb-line-soft);
+  background: var(--csb-cell-empty);
+  display: grid;
+  place-items: center;
+  font: 600 10px var(--csb-f-body);
+  font-style: normal;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-strip i.on {
+  border-color: transparent;
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--csb-kc, var(--csb-accent)), white 16%),
+    color-mix(in oklab, var(--csb-kc, var(--csb-accent)), black 12%)
+  );
+  color: var(--csb-kt, var(--csb-nums));
+}
+.calendar-scorebook-strip i.jst {
+  border-color: var(--csb-j, var(--csb-rj));
+  background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--csb-j, var(--csb-rj)) 28%, transparent) 0 3px, color-mix(in oklab, var(--csb-j, var(--csb-rj)) 9%, transparent) 3px 6px);
+}
+.calendar-scorebook-strip i.td {
+  outline: 2px solid var(--csb-nums);
+  outline-offset: 1px;
+}
+.calendar-scorebook-strip i.fu {
+  opacity: 0.35;
+}
+.calendar-scorebook-curk {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.calendar-scorebook-ms {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, var(--csb-ms, var(--csb-accent)) 26%, var(--csb-line));
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--csb-ms, var(--csb-accent)) 11%, var(--csb-surface)),
+    var(--csb-surface) 78%
+  );
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+.calendar-scorebook-ms[data-tone='mus'],
+.calendar-scorebook-ms.c-mus { --csb-ms: var(--csb-c-mus); }
+.calendar-scorebook-ms[data-tone='run'],
+.calendar-scorebook-ms.c-run { --csb-ms: var(--csb-c-run); }
+.calendar-scorebook-ms[data-tone='pas'],
+.calendar-scorebook-ms.c-pas { --csb-ms: var(--csb-c-pas); }
+.calendar-scorebook-ms[data-tone='en'],
+.calendar-scorebook-ms.c-en { --csb-ms: var(--csb-c-en); }
+.calendar-scorebook-ms[data-tone='rec'],
+.calendar-scorebook-ms.c-rec { --csb-ms: var(--csb-c-rec); }
+.calendar-scorebook-ms[data-tone='pk'],
+.calendar-scorebook-ms.c-pk { --csb-ms: var(--csb-c-pk); }
+.calendar-scorebook-ms-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--csb-ms, var(--csb-accent)) 24%, transparent);
+  color: var(--csb-ms, var(--csb-accent));
+  flex: none;
+  font-style: normal;
+}
+.calendar-scorebook-ms > div {
+  min-width: 0;
+}
+.calendar-scorebook-ms b {
+  display: block;
+  font: 700 25px/1 var(--csb-f-display);
+  color: var(--csb-nums);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.calendar-scorebook-ms b small {
+  font: 600 14px var(--csb-f-display);
+  color: var(--csb-lbl);
+  margin-left: 3px;
+}
+.calendar-scorebook-ms span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--csb-lbl);
+}
+
+/* Compteur — version réduite (sumc) vs pleine (full) */
+.calendar-scorebook-cpt-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+/* Développé : cacher le résumé ; réduit : cacher le full */
+#calendar-session-counter:not(.calendar-scorebook-cpt-collapsed) .calendar-scorebook-cpt-sum {
+  display: none !important;
+}
+.calendar-scorebook-cpt-full.is-collapsed,
+#calendar-session-counter.calendar-scorebook-cpt-collapsed .calendar-scorebook-cpt-full {
+  display: none !important;
+}
+
+.calendar-scorebook-cpt-minis {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+  min-width: 0;
+}
+.calendar-scorebook-cpt-mg-block {
+  min-width: 0;
+}
+.calendar-scorebook-cpt-gl {
+  font: 700 17px/1 var(--csb-f-display);
+  letter-spacing: 0.02em;
+  color: var(--csb-lbl);
+  margin: 0 0 8px 2px;
+}
+.calendar-scorebook-cpt-mg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 1280px) {
+  .calendar-scorebook-cpt-mg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.calendar-scorebook-cpt-bestm,
+.calendar-scorebook-cpt-best-full {
+  --csb-best-c: var(--csb-gold);
+  --csb-best-cn: oklch(0.95 0.07 90);
+  --csb-best-cd: oklch(0.78 0.1 85);
+}
+.calendar-scorebook-cpt-bestm {
+  padding: 18px 18px 16px;
+  width: 100%;
+}
+.calendar-scorebook-cpt-best-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font: 700 18px/1 var(--csb-f-display);
+  letter-spacing: 0.02em;
+  color: var(--csb-best-c, var(--csb-gold));
+}
+.calendar-scorebook-cpt-date {
+  font: 800 clamp(2rem, 4.2vw, 3.4rem) / 0.95 var(--csb-f-display);
+  color: var(--csb-best-cn, var(--csb-nums));
+  margin: 2px 0 14px;
+}
+.calendar-scorebook-cpt-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+.calendar-scorebook-cpt-metrics b {
+  display: block;
+  font: 700 28px/1 var(--csb-f-display);
+  color: var(--csb-best-cn, var(--csb-nums));
+  font-variant-numeric: tabular-nums;
+}
+.calendar-scorebook-cpt-metrics span {
+  font-size: 12px;
+  color: var(--csb-best-cd, var(--csb-lbl));
+}
+.calendar-scorebook-cpt-metrics em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.calendar-scorebook-cpt-metrics em.is-pos {
+  color: oklch(0.82 0.14 75);
+}
+.calendar-scorebook-cpt-metrics em.is-neg {
+  color: oklch(0.74 0.18 12);
+}
+.calendar-scorebook-cpt-podium {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--csb-best-cd, var(--csb-lbl));
+}
+.calendar-scorebook-cpt-podium b {
+  color: var(--csb-best-cn, var(--csb-nums));
+  font-weight: 600;
+}
+.calendar-scorebook-cpt-hint {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--csb-best-cd, var(--csb-lbl));
+}
+
+.calendar-scorebook-cpt-best-full {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 30px;
+  align-items: start;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in oklab, var(--csb-gold) 40%, var(--csb-line));
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--csb-gold) 14%, var(--csb-surface)),
+    var(--csb-surface) 72%
+  );
+}
+.calendar-scorebook-cpt-best-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.calendar-scorebook-cpt-best-link:hover .calendar-scorebook-cpt-date {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--csb-gold);
+}
+.calendar-scorebook-cpt-bgrp {
+  margin-bottom: 12px;
+}
+.calendar-scorebook-cpt-bgrp > p {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--csb-best-cd, var(--csb-lbl));
+}
+.calendar-scorebook-cpt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.calendar-scorebook-cpt-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--csb-best-cn, var(--csb-nums));
+  background: color-mix(in oklab, var(--csb-gold) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--csb-gold) 30%, transparent);
+}
+.calendar-scorebook-cpt-chips span i {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1;
+}
+.calendar-scorebook-cpt-gt {
+  font: 700 21px/1 var(--csb-f-display);
+  letter-spacing: 0.02em;
+  color: var(--csb-lbl);
+  margin: 8px 0 12px;
+}
+.calendar-scorebook-cpt-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+.calendar-scorebook-cpt-three b {
+  display: block;
+  font: 700 30px/1 var(--csb-f-display);
+  color: var(--csb-nums);
+  font-variant-numeric: tabular-nums;
+}
+.calendar-scorebook-cpt-three span {
+  font-size: 12px;
+  color: var(--csb-lbl);
+}
+
+/* XP dans le panneau jour */
+.calendar-scorebook-xp-slot #calendar-xp-insights,
+.calendar-scorebook .calendar-scorebook-xp-slot > section {
+  border-color: color-mix(in oklab, var(--csb-accent) 32%, var(--csb-line)) !important;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--csb-accent) 10%, var(--csb-surface)), var(--csb-surface) 75%) !important;
+  box-shadow: none !important;
+}
+
+/* Résumé année (maquette .sum + spark) */
+.calendar-scorebook-sum {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  margin-top: 8px;
+  align-items: start;
+}
+.calendar-scorebook-sum > div,
+.calendar-scorebook-sum .calendar-scorebook-sum-jump {
+  padding: 4px 28px;
+  border-left: 1px solid var(--csb-line);
+  min-width: 0;
+}
+.calendar-scorebook-sum > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.calendar-scorebook-sum .calendar-scorebook-sum-k {
+  color: var(--csb-lbl);
+  font-weight: 500;
+  font-size: 13px;
+}
+.calendar-scorebook-sum .calendar-scorebook-sum-big {
+  display: block;
+  font: 800 clamp(2.75rem, 6.5vw, 5.5rem) / 0.95 var(--csb-f-display);
+  background: linear-gradient(180deg, var(--csb-nums), var(--csb-accent) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 6px 0 4px;
+}
+.calendar-scorebook-sum .calendar-scorebook-sum-u {
+  color: var(--csb-accent);
+  font-weight: 500;
+  font-size: 14px;
+}
+.calendar-scorebook-sum-jump {
+  display: block;
+  font: inherit;
+  background: none;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+  padding-left: 28px;
+}
+.calendar-scorebook-sum-jump:hover .calendar-scorebook-sum-big {
+  filter: brightness(1.25);
+}
+.calendar-scorebook-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 44px;
+  margin-top: 14px;
+  max-width: 300px;
+}
+.calendar-scorebook-spark i {
+  flex: 1;
+  border-radius: 3px 3px 1px 1px;
+  background: color-mix(in oklab, var(--csb-accent) 38%, transparent);
+  min-height: 2px;
+  font-style: normal;
+}
+.calendar-scorebook-spark i.top {
+  background: linear-gradient(180deg, var(--csb-gold), var(--csb-b-o));
+}
+.calendar-scorebook-spark-l {
+  display: flex;
+  gap: 5px;
+  max-width: 300px;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-spark-l span {
+  flex: 1;
+  text-align: center;
+}
+
+/* Compteur : forcer bordure scorebook (écrase Card sport teal) */
+#calendar-session-counter.calendar-scorebook-panel {
+  border: 1px solid var(--csb-line) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.04) !important;
+  background: linear-gradient(180deg, var(--csb-surface-2), var(--csb-surface)) !important;
+  padding: 0 !important;
+}
+
+/* « Ce qui colore une case » */
+.calendar-scorebook-why-top {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.15fr;
+  gap: 0;
+  margin-top: 14px;
+  padding: 4px 0;
+}
+.calendar-scorebook-why-top > div {
+  padding: 8px 22px;
+  border-left: 1px solid var(--csb-line);
+  min-width: 0;
+}
+.calendar-scorebook-why-top > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.calendar-scorebook-why-top h3 {
+  margin: 0 0 12px;
+  font: 600 13px / 1.2 var(--csb-f-body);
+  color: var(--csb-accent);
+}
+.calendar-scorebook-why-int {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.calendar-scorebook-why-rest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--csb-lbl);
+  flex: none;
+}
+.calendar-scorebook-why-rest i {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--csb-line);
+  background: var(--csb-surface);
+  font-style: normal;
+  display: block;
+}
+.calendar-scorebook-why-data,
+.calendar-scorebook-why-rest i.calendar-scorebook-why-data {
+  border-color: color-mix(in oklab, var(--csb-k-data) 65%, var(--csb-line));
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--csb-k-data), white 14%),
+    color-mix(in oklab, var(--csb-k-data), black 10%)
+  );
+}
+.calendar-scorebook-why-rest i.rj {
+  border-color: var(--csb-rj);
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--csb-rj) 28%, transparent) 0 3px,
+    color-mix(in oklab, var(--csb-rj) 9%, transparent) 3px 6px
+  );
+}
+.calendar-scorebook-why-ramp {
+  flex: 1;
+  min-width: 0;
+}
+.calendar-scorebook-why-ramp-bar {
+  display: flex;
+  gap: 3px;
+}
+.calendar-scorebook-why-ramp-tk {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-traits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px 18px;
+}
+.calendar-scorebook-traits span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-traits i {
+  width: 26px;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--csb-b, var(--csb-accent));
+  box-shadow: 0 0 10px var(--csb-b, var(--csb-accent));
+  font-style: normal;
+  flex: none;
+}
+.calendar-scorebook-why-just {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calendar-scorebook-why-just span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--csb-j);
+  background: color-mix(in oklab, var(--csb-j) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--csb-j) 55%, transparent);
+}
+.calendar-scorebook-why-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-explain {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 34px;
+  margin-top: 18px;
+}
+.calendar-scorebook-explain > div > p {
+  margin: 0 0 14px;
+  color: var(--csb-lbl);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.calendar-scorebook-explain ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.calendar-scorebook-explain li {
+  padding-left: 22px;
+  position: relative;
+  color: var(--csb-lbl);
+  line-height: 1.5;
+  font-size: 12.5px;
+}
+.calendar-scorebook-explain li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--csb-kc, var(--csb-accent));
+}
+.calendar-scorebook-vol {
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--csb-c-mus) 28%, var(--csb-line));
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--csb-c-mus) 12%, var(--csb-surface)),
+    var(--csb-surface) 78%
+  );
+  padding: 16px 18px;
+}
+.calendar-scorebook-vol h3 {
+  margin: 0 0 8px;
+  font: 600 14px / 1.2 var(--csb-f-body);
+  color: var(--csb-c-mus);
+}
+.calendar-scorebook-vol-rows {
+  margin: 6px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.calendar-scorebook-vol-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+.calendar-scorebook-vol-rows .l {
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-vol-rows .r {
+  color: var(--csb-nums);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.calendar-scorebook-vol small {
+  display: block;
+  color: color-mix(in oklab, var(--csb-lbl) 85%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+  .calendar-scorebook-legend-grid {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-legend-grid > div {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--csb-line);
+  }
+  .calendar-scorebook-legend-grid > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .calendar-scorebook-curg {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-curk {
+    grid-template-columns: 1fr 1fr;
+  }
+  .calendar-scorebook-cpt-sum,
+  .calendar-scorebook-cpt-best-full {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-cpt-mg {
+    grid-template-columns: 1fr 1fr;
+  }
+  .calendar-scorebook-sum {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-sum > div,
+  .calendar-scorebook-sum .calendar-scorebook-sum-jump {
+    border-left: 0;
+    border-top: 1px solid var(--csb-line);
+    padding: 18px 0;
+  }
+  .calendar-scorebook-sum > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .calendar-scorebook-why-top {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-why-top > div {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--csb-line);
+  }
+  .calendar-scorebook-why-top > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .calendar-scorebook-explain {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-hero {
+    grid-template-columns: 1fr;
+  }
+  .calendar-scorebook-stat4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Détail jour — hero note + stat4 (maquette) */
+.calendar-scorebook-hero {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 20px;
+  align-items: center;
+  --csb-cn: var(--csb-nums);
+  --csb-cd: var(--csb-lbl);
+}
+.calendar-scorebook-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+.calendar-scorebook-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.calendar-scorebook-ring .tr {
+  stroke: var(--csb-line);
+  fill: none;
+  stroke-width: 9;
+}
+.calendar-scorebook-ring .pg {
+  stroke: var(--csb-accent);
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--csb-accent) 60%, transparent));
+}
+.calendar-scorebook-ring > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.calendar-scorebook-ring b {
+  font: 800 44px/1 var(--csb-f-display);
+  color: var(--csb-nums);
+}
+.calendar-scorebook-ring span {
+  font-size: 12px;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-hero-t {
+  font-weight: 600;
+  color: var(--csb-accent);
+  margin-bottom: 10px;
+}
+.calendar-scorebook-stat4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  --csb-c: var(--csb-c-run);
+  --csb-cn: var(--csb-nums);
+  --csb-cd: var(--csb-lbl);
+}
+.calendar-scorebook-stat4 > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--csb-c) 10%, var(--csb-surface));
+  border: 1px solid color-mix(in oklab, var(--csb-c) 25%, var(--csb-line-soft));
+  min-width: 0;
+}
+.calendar-scorebook-stat4 b {
+  display: block;
+  font: 700 24px/1 var(--csb-f-display);
+  color: var(--csb-cn);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-scorebook-stat4 span {
+  font-size: 11.5px;
+  color: var(--csb-cd);
+}
+.calendar-scorebook-s4g {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.calendar-scorebook-s4g > div {
+  text-align: center;
+  min-width: 0;
+}
+.calendar-scorebook-s4g b {
+  display: block;
+  font: 700 22px/1 var(--csb-f-display);
+  color: var(--csb-cn, var(--csb-nums));
+  font-variant-numeric: tabular-nums;
+}
+.calendar-scorebook-s4g span {
+  font-size: 12px;
+  color: var(--csb-cd, var(--csb-lbl));
+}
+.calendar-scorebook-endu-c {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--csb-line);
+  background: var(--csb-surface);
+}
+.calendar-scorebook-endu-c b {
+  color: var(--csb-nums);
+}
+.calendar-scorebook-endu-c .m {
+  color: var(--csb-lbl);
+  font-size: 12.5px;
+}
+.calendar-scorebook-endu-c .m strong {
+  color: var(--csb-nums);
+}
+/* Défis jour : bandeau accompli AU-DESSUS du formulaire, jamais collé */
+.calendar-scorebook-challenge-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.calendar-scorebook-challenge-done-panel {
+  border-radius: 18px;
+  border: 1px solid color-mix(in oklab, var(--csb-gold) 42%, var(--csb-line));
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--csb-gold) 14%, var(--csb-surface-2)),
+    var(--csb-surface) 72%
+  );
+  padding: 16px 18px;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.04);
+  margin: 0;
+}
+.calendar-scorebook-challenge-done-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--csb-gold);
+  margin-bottom: 12px;
+}
+.calendar-scorebook-challenge-done-head .ttl {
+  font: 700 14px/1.25 var(--csb-f-body);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--csb-gold);
+}
+.calendar-scorebook-challenge-done-head .sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--csb-lbl);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.calendar-scorebook-challenge-done-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.calendar-scorebook-challenge-done {
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, var(--csb-gold) 28%, var(--csb-line));
+  background: color-mix(in oklab, var(--csb-bg) 35%, var(--csb-surface));
+  padding: 12px 14px;
+}
+.calendar-scorebook-challenge-done .hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 14px/1.2 var(--csb-f-body);
+  color: var(--csb-nums);
+  margin-bottom: 8px;
+}
+.calendar-scorebook-challenge-done .metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 13px;
+  color: var(--csb-lbl);
+}
+.calendar-scorebook-challenge-done .metrics strong {
+  color: var(--csb-nums);
+  font-variant-numeric: tabular-nums;
 }

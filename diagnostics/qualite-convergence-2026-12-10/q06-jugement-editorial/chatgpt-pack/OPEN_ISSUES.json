@@ -1,0 +1,35 @@
+{
+  "schema": "momentum.q06.openIssues.v1",
+  "issues": [
+    {
+      "id": "Q07_dips_title_hierarchy",
+      "severity": "q07",
+      "summary": "Titre/amorce Dips encore proximity-led alors que le corps porte la distinction des moyennes."
+    },
+    {
+      "id": "Q07_prose_quality",
+      "severity": "q07",
+      "summary": "Qualité L1/L2, formulations naturelles, répétition inter-horizons — hors mandat Q06."
+    },
+    {
+      "id": "Q08_bodyNarrationHits",
+      "severity": "q08",
+      "summary": "Instrumentation Q05 bodyNarrationHits=0 malgré corps modifié (Curl Zottman). Chaîne calculé→visible OK ; export regex défectueux."
+    },
+    {
+      "id": "Q08_loadSeriesReps_observability",
+      "severity": "q08",
+      "summary": "Métriques slim / audit export pour loadSeriesReps et cycleRelation encore minces."
+    },
+    {
+      "id": "Q06_reserve_depth_load_cards",
+      "severity": "accepted_residual",
+      "summary": "Cartes charge Q06 en réserve profonde (rangs 29+) : accessibles mais non prioritaires. IV compétitif sans dominance. Pas de coefficient arbitraire Oiseaux."
+    },
+    {
+      "id": "M3_unsigned",
+      "severity": "unchanged",
+      "summary": "Mission 3 non signée, non rouverte."
+    }
+  ]
+}

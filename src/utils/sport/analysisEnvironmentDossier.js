@@ -3,7 +3,7 @@
  * et expérience isolée : une seule séance ajoutée, sans réécrire l'historique.
  */
 
-import { analysisEditionKey } from './analysisEdition';
+import { analysisEditionKey } from './analysisEdition.js';
 import { RECAP_ADAPTIVE_WORKER_CONTRACT } from './recapAdaptiveWorkerContract';
 import { summarizePublicationLifecycle } from './publicationLifecycleTrace';
 import {

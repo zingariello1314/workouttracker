@@ -1,0 +1,27 @@
+{
+  "schema": "momentum.q03.realizationContract.v1",
+  "recorded": {
+    "reps": "snapshot.reps[date_id] when checkedExercises[date_id]===true",
+    "setLogs": "snapshot.exerciseSetLogs[date_id].sets[]",
+    "weights": "snapshot.exerciseWeights[date_id] + exerciseWeightPerArm + weightMode",
+    "authority": "type_3_recorded"
+  },
+  "reconstructed": {
+    "setBreakdownFromTotal": "documented_reconstructed / not manual confirmation",
+    "authority": "type_4_partial",
+    "rule": "Keep total authority; do not assert series format compliance from reconstruction alone (situation H)"
+  },
+  "incompleteSession": {
+    "definition": "Some planned storage ids realized, others not — situation B",
+    "notEqualTo": ["abandoned_session", "rest_day", "no_recording_absence_as_fact_of_rest"]
+  },
+  "pending": {
+    "definition": "Planned workout day, day open or today, 0 checked reps — situation C",
+    "kind": "disc_pending_session",
+    "example": "2026-12-11"
+  },
+  "identity": {
+    "matchKey": "storage id (and aliases originalId/storageId), never display name alone",
+    "homonyms": "ex:103 and ex:503 both Dips remain distinct realizations"
+  }
+}

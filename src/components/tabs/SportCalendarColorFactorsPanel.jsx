@@ -1,44 +1,151 @@
 import React from 'react';
 import { Info } from 'lucide-react';
+import {
+  JUSTIFICATION_ICONS,
+  JUSTIFICATION_LABELS,
+  JUSTIFICATION_REASONS,
+  SCOREBOOK_JUSTIFICATION_HUE
+} from '../../utils/dayJustificationUtils';
+import { CALENDAR_GTG_STRIPE_COLOR } from '../../utils/calendarGtgDay';
+import { CALENDAR_PHYSICAL_ACTIVITY_COLOR } from '../../utils/calendarPhysicalActivityStripes';
+
+const TRAIT_ROWS = [
+  { key: 'o', label: 'Activités physiques', swatch: CALENDAR_PHYSICAL_ACTIVITY_COLOR },
+  { key: 'e', label: 'Étirements', swatch: 'var(--csb-b-e)' },
+  { key: 's', label: 'Sommeil', swatch: 'var(--csb-b-s)' },
+  { key: 'g', label: 'Grease the Groove', swatch: CALENDAR_GTG_STRIPE_COLOR },
+  { key: 'm', label: 'Garmin marche', swatch: 'var(--csb-b-m)' },
+  { key: 'p', label: 'Pas', swatch: 'var(--csb-b-p)' }
+];
+
+const JUST_CHIPS = [
+  JUSTIFICATION_REASONS.MALADIE,
+  JUSTIFICATION_REASONS.FLEMME,
+  JUSTIFICATION_REASONS.PAS_LE_TEMPS,
+  JUSTIFICATION_REASONS.REPOS,
+  JUSTIFICATION_REASONS.AUTRE
+];
+
+const EXPLAIN_BULLETS = [
+  { kc: 'var(--csb-k1)', key: 'bulletLevel' },
+  { kc: 'var(--csb-k2)', key: 'bulletLoad' },
+  { kc: 'var(--csb-k3)', key: 'bulletGarmin' },
+  { kc: 'var(--csb-k4)', key: 'bulletProgram' },
+  { kc: 'var(--csb-k5)', key: 'bulletFeedback' },
+  { kc: 'var(--csb-k7)', key: 'bulletVolumeRel' }
+];
 
 /**
- * Encadré explicatif au-dessus du heatmap sport : signaux de teinte + volumes kg×reps (dédupliqués).
+ * Légende + facteurs de teinte (maquette « Ce qui colore une case ») — bas du calendrier année.
  */
 export default function SportCalendarColorFactorsPanel({ t, volume7dKg, volumeAllKg }) {
   const fmt = (n) =>
     Math.round(Number(n) || 0).toLocaleString('fr-FR', { maximumFractionDigits: 0 });
 
   return (
-    <div className="mb-4 rounded-xl border-2 border-[#0F4C5C]/65 bg-black/90 p-4 text-left shadow-inner shadow-black/30">
-      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-teal-100">
-        <Info className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden />
+    <section
+      className="calendar-scorebook-panel calendar-scorebook-panel-pad calendar-scorebook-color-factors"
+      data-testid="calendar-color-factors"
+      aria-labelledby="calendar-why-title"
+    >
+      <h2
+        id="calendar-why-title"
+        className="calendar-scorebook-heading m-0 flex items-center gap-2 text-[clamp(1.35rem,2.2vw,1.85rem)]"
+      >
+        <Info className="h-5 w-5 shrink-0 text-[color:var(--csb-accent)]" aria-hidden />
         {t('calendar.heatmapIntensityFactors.title')}
+      </h2>
+
+      <div className="calendar-scorebook-why-top">
+        <div>
+          <h3>{t('calendar.heatmap.intensity', 'Intensité')}</h3>
+          <div className="calendar-scorebook-why-int">
+            <div className="calendar-scorebook-why-rest">
+              <i />
+              Sans données
+            </div>
+            <div className="calendar-scorebook-why-rest">
+              <i className="calendar-scorebook-why-data" aria-hidden />
+              Données sans séance
+            </div>
+            <div className="calendar-scorebook-why-rest">
+              <i className="rj" />
+              Repos
+            </div>
+            <div className="calendar-scorebook-why-ramp">
+              <div className="calendar-scorebook-why-ramp-bar">
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <i key={n} className={`calendar-scorebook-ramp-cell lv${n}`}>
+                    {n}
+                  </i>
+                ))}
+              </div>
+              <div className="calendar-scorebook-why-ramp-tk">
+                <span>Léger</span>
+                <span>Modéré</span>
+                <span>Intense</span>
+                <span>Extrême</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Traits sous les cases</h3>
+          <div className="calendar-scorebook-traits">
+            {TRAIT_ROWS.map((row) => (
+              <span key={row.key}>
+                <i style={{ '--csb-b': row.swatch }} />
+                {row.label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3>{t('calendar.legend.title', 'Légende des justifications')}</h3>
+          <div className="calendar-scorebook-why-just">
+            {JUST_CHIPS.map((reason) => (
+              <span key={reason} style={{ '--csb-j': SCOREBOOK_JUSTIFICATION_HUE[reason] }}>
+                {JUSTIFICATION_ICONS[reason]} {JUSTIFICATION_LABELS[reason]}
+              </span>
+            ))}
+          </div>
+          <p className="calendar-scorebook-why-hint">
+            {t(
+              'calendar.legend.description',
+              'Cliquez sur un jour sans activité dans le calendrier pour le justifier.'
+            )}
+          </p>
+        </div>
       </div>
-      <p className="mb-3 text-xs leading-relaxed text-teal-200/80">
-        {t('calendar.heatmapIntensityFactors.intro')}
-      </p>
-      <ul className="mb-4 list-inside list-disc space-y-1.5 text-[11px] leading-snug text-teal-100/85">
-        <li>{t('calendar.heatmapIntensityFactors.bulletLevel')}</li>
-        <li>{t('calendar.heatmapIntensityFactors.bulletLoad')}</li>
-        <li>{t('calendar.heatmapIntensityFactors.bulletGarmin')}</li>
-        <li>{t('calendar.heatmapIntensityFactors.bulletProgram')}</li>
-        <li>{t('calendar.heatmapIntensityFactors.bulletFeedback')}</li>
-        <li>{t('calendar.heatmapIntensityFactors.bulletVolumeRel')}</li>
-      </ul>
-      <div className="rounded-lg border border-[#0F5C45]/45 bg-teal-950/20 px-3 py-2 text-[11px] text-teal-100/90">
-        <div className="mb-1 font-medium text-cyan-200/90">
-          {t('calendar.heatmapIntensityFactors.volumeHeading')}
+
+      <div className="calendar-scorebook-explain">
+        <div>
+          <p>{t('calendar.heatmapIntensityFactors.intro')}</p>
+          <ul>
+            {EXPLAIN_BULLETS.map((b) => (
+              <li key={b.key} style={{ '--csb-kc': b.kc }}>
+                {t(`calendar.heatmapIntensityFactors.${b.key}`)}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="tabular-nums text-white">
-          {t('calendar.heatmapIntensityFactors.volume7d', { kg: fmt(volume7dKg) })}
+        <div className="calendar-scorebook-vol">
+          <h3>{t('calendar.heatmapIntensityFactors.volumeHeading')}</h3>
+          <div className="calendar-scorebook-vol-rows">
+            <div>
+              <span className="l">7 derniers jours</span>
+              <span className="r">{fmt(volume7dKg)} kg×reps</span>
+            </div>
+            <div>
+              <span className="l">Tout l&apos;historique (dédupliqué)</span>
+              <span className="r">{fmt(volumeAllKg)} kg×reps</span>
+            </div>
+          </div>
+          <small>{t('calendar.heatmapIntensityFactors.volumeDedupeNote')}</small>
         </div>
-        <div className="mt-1 tabular-nums text-white">
-          {t('calendar.heatmapIntensityFactors.volumeAll', { kg: fmt(volumeAllKg) })}
-        </div>
-        <p className="mt-2 border-t border-[#0F4C5C]/40 pt-2 text-[10px] leading-snug text-teal-500/95">
-          {t('calendar.heatmapIntensityFactors.volumeDedupeNote')}
-        </p>
       </div>
-    </div>
+    </section>
   );
 }

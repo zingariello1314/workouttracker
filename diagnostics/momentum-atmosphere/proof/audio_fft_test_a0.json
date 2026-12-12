@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "source": "test_tone",
+  "ts": "2026-12-11T21:00:58.093174+00:00",
+  "python": "3.13.9",
+  "bands": [
+    1.0,
+    0.0941,
+    0.0355,
+    0.0256,
+    0.0206,
+    0.0172,
+    0.0147,
+    0.0129
+  ],
+  "energy": 0.5925,
+  "transient": 1.0,
+  "note": "Signal de test synth\u00e9tique \u2014 PAS une capture WASAPI."
+}

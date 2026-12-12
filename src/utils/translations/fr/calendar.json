@@ -345,6 +345,7 @@
       "enduranceDistance": "Distance",
       "enduranceJumps": "Sauts",
       "enduranceDuration": "Durée endurance",
+      "enduranceHoldDuration": "Durée holds (gainage, wall sit…)",
       "exercisesCompleted": "Exercices réalisés",
       "gtgTitle": "Grease the Groove",
       "gtgSummary": "{{doneSets}}/{{plannedSets}} mini-séries · {{doneReps}}/{{plannedReps}} reps",

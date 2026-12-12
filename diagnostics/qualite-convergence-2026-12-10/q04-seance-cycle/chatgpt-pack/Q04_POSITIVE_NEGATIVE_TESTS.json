@@ -1,0 +1,38 @@
+{
+  "schema": "momentum.q04.tests.v1",
+  "file": "src/utils/sport/__tests__/q04CycleRelationEngine.test.js",
+  "result": "9/9 PASS",
+  "positive": [
+    "Dips totals 384/360 + means 48/32.7 → TOTALS_NEAR_MEANS_DIVERGE",
+    "Hyperextension modal 48 + exception 24 → LOCALIZED_EXCEPTION no durable claim",
+    "Prescribed sketch available with historicalProof:false",
+    "Observed Monday pattern ≠ historical prescription claim",
+    "Parallel enrichment attaches cycleRelation schema"
+  ],
+  "negative": [
+    "Aligned totals+means → not means_diverge",
+    "successive lows → DURABLE_TRANSFORMATION mayClaimDurableChange",
+    "no autoPriorityBonus on enrichment"
+  ],
+  "alsoExecuted": [
+    { "id": "q03PrescribedRealizedContract", "result": "11/11 PASS" },
+    { "id": "qualiteConvergenceP0P1", "result": "17/17 PASS" },
+    { "id": "p5ProgramPractice", "result": "PASS" }
+  ],
+  "notBlockingPreexisting": [
+    {
+      "id": "mission26SemanticIntegrity",
+      "result": "3 FAIL pre-existing (edition p8-open-v3, body phrasing, diverge absorb)",
+      "q04Caused": false
+    },
+    {
+      "id": "mission30MetricPopulation body séance counts",
+      "result": "FAIL body phrasing — fixture sessionTotals shape",
+      "q04Caused": false
+    }
+  ],
+  "eightHorizonRecompute": {
+    "executed": false,
+    "reason": "No new producer; enrichment of parallel metrics + Q03 hook; targeted tests first per mandate"
+  }
+}

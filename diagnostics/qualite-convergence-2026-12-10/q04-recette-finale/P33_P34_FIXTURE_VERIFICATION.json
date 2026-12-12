@@ -1,0 +1,15 @@
+{
+  "schema": "momentum.q04.recette.p33p34Fixtures.v1",
+  "personalIdbTouched": false,
+  "results": {
+    "firstFreezeWrote": true,
+    "idempotentNoOverwrite": true,
+    "writeAllowedDeniedReason": "historical_immutable",
+    "writeAllowedWrote": false,
+    "journalRevisionWrote": true,
+    "revisionCount": 1,
+    "activationCount": 0,
+    "noRetroactivePastSealsWithSealPastDays0": true
+  },
+  "verdict": "PASS"
+}

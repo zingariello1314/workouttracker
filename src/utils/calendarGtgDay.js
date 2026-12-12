@@ -10,9 +10,8 @@ import {
 } from '../services/endurance/gtgWorkoutSync';
 import { getDayName } from './dateUtils';
 
-/** Orange dédié GTG, distinct du orange des autres activités physiques (#ff5c00). */
-/** Barre calendrier GTG — vert foncé (distinct des autres activités). */
-export const CALENDAR_GTG_STRIPE_COLOR = '#166534';
+/** Barre calendrier GTG — vert vif, lisible en vue année ×4 (jamais jaune). */
+export const CALENDAR_GTG_STRIPE_COLOR = '#16a34a';
 
 function dayRecordHasDoneSlot(day) {
   if (!day || typeof day !== 'object') return false;

@@ -87,7 +87,11 @@ describe('comparaison de séances', () => {
   });
 
   it('lit une charge saisie en texte et refuse par bras contre total', () => {
-    const sets = { sets: [{ reps: 5 }, { reps: 5 }, { reps: 5 }, { reps: 5 }] };
+    // Authority manuelle requise pour setsRecorded (legacy_unknown ≠ séries enregistrées).
+    const sets = {
+      sets: [{ reps: 5 }, { reps: 5 }, { reps: 5 }, { reps: 5 }],
+      inference: { method: 'manual' }
+    };
     const snapshot = {
       exerciseDisplayNames: { '12': 'Dips', '14': 'Curl' },
       checkedExercises: {

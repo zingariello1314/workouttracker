@@ -1,0 +1,44 @@
+{
+  "schema": "momentum.q03.verdicts.v1",
+  "generatedAt": "2026-12-11T20:10:00+01:00",
+  "edition": "a58e35de",
+  "commit": false,
+  "m3": "unsigned_not_reopened",
+  "verdicts": {
+    "Q03_sources_provenance": {
+      "status": "GO",
+      "note": "Chemins, autorités et types 1–6 documentés depuis le code ; live = G dominant."
+    },
+    "Q03_logique_sportive": {
+      "status": "GO",
+      "note": "Situations A–H classifiées ; moteurs existants + contrat ; pas de falsification d’historique."
+    },
+    "Q03_publication": {
+      "status": "PARTIAL",
+      "note": "Publication A/B/E/F impossible sur live sans snaps ; C/D/G déjà publiés. Pas de flood de cartes."
+    },
+    "Q03_narration": {
+      "status": "PARTIAL",
+      "note": "Narrations adhérence/pending existantes ; classifier pas encore injecté dans les textes live."
+    },
+    "Q03_non_regression": {
+      "status": "GO",
+      "note": "qualiteConvergence 17/17 + adhérence + practice ; correctif population borné."
+    },
+    "Q04_conception": {
+      "status": "partielle",
+      "note": "Parallèles + graphe de séances + Q03 comme prérequis ; pas d’implémentation."
+    },
+    "Q05_conception": {
+      "status": "partielle",
+      "note": "loadsAreComparable + setMechanism + modes ; pas de score global."
+    }
+  },
+  "globalGoNotDeclared": true,
+  "nextStep": "Activer la capture/journal de plans historiques (populations admissibles) puis brancher Q04 sur prescriptions démontrables — sans nouvelle mission générale.",
+  "codeChanges": [
+    "src/utils/sport/recapMetricContract.js",
+    "src/utils/sport/q03PrescribedRealizedContract.js",
+    "src/utils/sport/__tests__/q03PrescribedRealizedContract.test.js"
+  ]
+}

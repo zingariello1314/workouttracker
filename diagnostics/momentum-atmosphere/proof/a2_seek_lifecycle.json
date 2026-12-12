@@ -1,0 +1,70 @@
+{
+  "log": [
+    {
+      "step": "session",
+      "status": 200
+    },
+    {
+      "step": "before",
+      "title": "Vuelve",
+      "positionMs": 14130,
+      "durationMs": 197855,
+      "seek": true,
+      "state": "playing"
+    },
+    {
+      "step": "seek",
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "targetMs": 69249,
+      "observedPositionMs": 69259,
+      "observedState": "playing"
+    },
+    {
+      "step": "audio_on",
+      "status": 200,
+      "running": true
+    },
+    {
+      "step": "audio_stop",
+      "status": 200,
+      "running": false
+    },
+    {
+      "step": "audio_restart",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "consent": true,
+        "mode": "process",
+        "running": true,
+        "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 28028).",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_process",
+          "bands": [
+            1.0,
+            0.3799,
+            0.0973,
+            0.151,
+            0.0712,
+            0.0599,
+            0.0658,
+            0.0606
+          ],
+          "energy": 0.2267,
+          "rmsRaw": 0.08517,
+          "transient": 0.017,
+          "silence": false,
+          "ts": 1797028053.8686945,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-11T22:27:33.877470+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0"
+      }
+    }
+  ]
+}

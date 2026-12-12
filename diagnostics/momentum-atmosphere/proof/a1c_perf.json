@@ -1,0 +1,79 @@
+{
+    "capturedAt":  "2026-12-11T22:04:15.064Z",
+    "note":  "Profilage Chromium DevTools Protocol complet (frame times p95/p99, Long Tasks, GPU) nécessite une session navigateur instrumentée. Mesures REST ci-dessous + compteur rAF lab (UI).",
+    "rest":  {
+                 "method":  "rest_latency",
+                 "healthMs":  31.14,
+                 "snapshotMs":  14.8,
+                 "health":  {
+                                "ok":  true,
+                                "surface":  "atmosphere-lab",
+                                "gsmtcAvailable":  true,
+                                "controlAllowed":  false,
+                                "audio":  {
+                                              "ok":  true,
+                                              "consent":  false,
+                                              "mode":  "off",
+                                              "running":  false,
+                                              "scopeNote":  "Capture ciblée processus « Spotify.exe » (pid 28028).",
+                                              "error":  null,
+                                              "lastFeatures":  {
+                                                                   "source":  "wasapi_process",
+                                                                   "bands":  [
+                                                                                 1,
+                                                                                 0.3499,
+                                                                                 0.1482,
+                                                                                 0.139,
+                                                                                 0.0731,
+                                                                                 0.1112,
+                                                                                 0.0704,
+                                                                                 0.0572
+                                                                             ],
+                                                                   "energy":  0.2566,
+                                                                   "rmsRaw":  0.09294,
+                                                                   "transient":  0.0081,
+                                                                   "silence":  false,
+                                                                   "ts":  1797026538.3647332,
+                                                                   "rate":  48000,
+                                                                   "channels":  2
+                                                               },
+                                              "updatedAt":  "2026-12-11T22:04:15.043940+00:00",
+                                              "package":  "capture-system-or-process-audio",
+                                              "license":  "Apache-2.0"
+                                          },
+                                "labSessionActive":  true,
+                                "mediaSubscribers":  1,
+                                "audioSubscribers":  0
+                            },
+                 "selectedTitle":  "Valentino",
+                 "timelineReliable":  true
+             },
+    "chromiumTrace":  {
+                          "status":  "partial_injected",
+                          "note":  "Mesure rAF 3s via CDP Runtime.evaluate (pas de trace Performance.timeline complète 20 min)."
+                      },
+    "configsRecommended":  [
+                               "Fond fixe",
+                               "Fond animé",
+                               "Horloge",
+                               "Lecteur live",
+                               "Audio réel",
+                               "Edge Lighting",
+                               "Cover Flow",
+                               "Scène complète"
+                           ],
+    "rafSample3s":  {
+                        "fps":  60.1,
+                        "maxMs":  17.1,
+                        "samples":  181,
+                        "method":  "injected_rAF",
+                        "p95Ms":  16.9,
+                        "medianMs":  16.7,
+                        "scene":  "lab_default_alchimie",
+                        "p99Ms":  17.1
+                    },
+    "heapSample":  {
+                       "usedJSHeapMB":  123.1,
+                       "totalJSHeapMB":  125.8
+                   }
+}

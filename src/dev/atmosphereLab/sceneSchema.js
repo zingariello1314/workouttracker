@@ -1,0 +1,749 @@
+/**
+ * Scene schema A2 — configurations complètes, versionnées, migrables.
+ * Aucun secret / consentement / donnée sportive.
+ */
+
+export const SCENE_SCHEMA_VERSION = 3;
+
+export const WIDGET_TYPES = {
+  clock: {
+    id: 'clock',
+    label: 'Horloge',
+    capabilities: ['visual', 'time'],
+    defaultSize: { w: 0.36, h: 0.28 },
+    variants: ['monumental', 'apple', 'editorial', 'vertical', 'vertical-rotated', 'momentum']
+  },
+  date: {
+    id: 'date',
+    label: 'Date',
+    capabilities: ['visual', 'time'],
+    defaultSize: { w: 0.28, h: 0.08 },
+    variants: ['long', 'short', 'numeric', 'weekday', 'day', 'editorial', 'vertical']
+  },
+  player: {
+    id: 'player',
+    label: 'Lecteur',
+    capabilities: ['media', 'controls'],
+    defaultSize: { w: 0.42, h: 0.14 },
+    variants: ['floating', 'cover', 'minimal', 'compact', 'vertical']
+  },
+  lyrics: {
+    id: 'lyrics',
+    label: 'Paroles',
+    capabilities: ['media', 'lyrics'],
+    defaultSize: { w: 0.55, h: 0.28 },
+    variants: [
+      'monumental',
+      'flow',
+      'scroll',
+      'cinema',
+      'editorial',
+      'echo',
+      'karaoke',
+      'spread',
+      'typewriter',
+      'minimal',
+      'compact'
+    ]
+  },
+  coverFlow: {
+    id: 'coverFlow',
+    label: 'Cover Flow',
+    capabilities: ['media', 'visual'],
+    defaultSize: { w: 0.28, h: 0.22 },
+    variants: ['solo', 'history', 'flow']
+  },
+  edge: {
+    id: 'edge',
+    label: 'Edge Lighting',
+    capabilities: ['fx', 'audio-reactive'],
+    defaultSize: { w: 1, h: 1 },
+    variants: ['ambient', 'liquid', 'pulse', 'aurora', 'spectrum', 'minimal']
+  },
+  background: {
+    id: 'background',
+    label: 'Fond',
+    capabilities: ['background'],
+    defaultSize: { w: 1, h: 1 },
+    variants: ['image', 'video', 'animated', 'cover']
+  },
+  // A3 — fixtures isolées (branchements métier sensibles conditionnés aux portes)
+  calendar: {
+    id: 'calendar',
+    label: 'Calendrier',
+    capabilities: ['sport', 'read'],
+    defaultSize: { w: 0.32, h: 0.4 },
+    variants: ['heatmap', 'month', 'stats'],
+    demoOnly: false
+  },
+  sessionToday: {
+    id: 'sessionToday',
+    label: "Séance d'aujourd'hui",
+    capabilities: ['sport', 'mutate-fixture'],
+    defaultSize: { w: 0.3, h: 0.36 },
+    variants: ['compact', 'standard', 'extended'],
+    demoOnly: false
+  },
+  challenges: {
+    id: 'challenges',
+    label: 'Défis',
+    capabilities: ['sport', 'mutate-fixture'],
+    defaultSize: { w: 0.28, h: 0.28 },
+    variants: ['compact', 'standard', 'extended'],
+    demoOnly: false
+  },
+  gtg: {
+    id: 'gtg',
+    label: 'GTG',
+    capabilities: ['sport', 'mutate-fixture'],
+    defaultSize: { w: 0.28, h: 0.24 },
+    variants: ['compact', 'standard', 'extended'],
+    demoOnly: false
+  }
+};
+
+/** Position relative 0..1 + ancrage */
+export function defaultItem(type, overrides = {}) {
+  const meta = WIDGET_TYPES[type] || { defaultSize: { w: 0.2, h: 0.2 }, variants: ['default'] };
+  const id = overrides.id || `${type}-${Math.random().toString(36).slice(2, 9)}`;
+  return {
+    id,
+    type,
+    visible: true,
+    locked: false,
+    zIndex: 10,
+    anchor: { x: 'center', y: 'center' }, // left|center|right · top|center|bottom
+    // logical box: center-relative coords in 0..1 of stage
+    x: 0.5,
+    y: 0.5,
+    w: meta.defaultSize.w,
+    h: meta.defaultSize.h,
+    minW: 0.08,
+    minH: 0.06,
+    maxW: 0.95,
+    maxH: 0.9,
+    rotation: 0,
+    props: {},
+    ...overrides
+  };
+}
+
+export function createDefaultScene(preset = 'music') {
+  const base = {
+    schemaVersion: SCENE_SCHEMA_VERSION,
+    id: `scene-${preset}-${Date.now().toString(36)}`,
+    name: presetLabel(preset),
+    preset,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    background: {
+      mode: 'fixed',
+      rotationSec: 0,
+      shuffle: false,
+      mediaIds: ['w201'],
+      musicPolicy: 'keep',
+      pausePolicy: 'keep',
+      returnDelaySec: 0,
+      associations: []
+    },
+    colors: {
+      mode: 'adaptive',
+      lockedRoles: [],
+      manualAccent: null
+    },
+    motion: {
+      reduced: false,
+      profile: 'balanced'
+    },
+    rules: {
+      launchSceneId: null,
+      onPlaySceneId: null,
+      returnPrevious: true,
+      timeRanges: [],
+      manualOverridesAuto: true
+    },
+    items: []
+  };
+
+  if (preset === 'ambient') {
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('edge', {
+        id: 'edge',
+        zIndex: 1,
+        x: 0.5,
+        y: 0.5,
+        w: 1,
+        h: 1,
+        props: { style: 'minimal', intensity: 0.35 }
+      }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 20,
+        x: 0.5,
+        y: 0.42,
+        w: 0.55,
+        h: 0.32,
+        anchor: { x: 'center', y: 'center' },
+        props: { model: 'editorial', sizingMode: 'auto', showDate: false }
+      }),
+      defaultItem('date', {
+        id: 'date',
+        zIndex: 21,
+        x: 0.5,
+        y: 0.62,
+        w: 0.4,
+        h: 0.07,
+        anchor: { x: 'center', y: 'center' },
+        props: { format: 'long', uppercase: true }
+      })
+    ];
+  } else if (preset === 'lyrics-focus') {
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('edge', {
+        id: 'edge',
+        zIndex: 1,
+        x: 0.5,
+        y: 0.5,
+        w: 1,
+        h: 1,
+        props: { style: 'aurora', intensity: 0.55 }
+      }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 15,
+        x: 0.06,
+        y: 0.06,
+        w: 0.22,
+        h: 0.14,
+        anchor: { x: 'left', y: 'top' },
+        props: { model: 'apple', fontPx: 64, scaleX: 0.85, scaleY: 1 }
+      }),
+      defaultItem('lyrics', {
+        id: 'lyrics',
+        zIndex: 30,
+        x: 0.5,
+        y: 0.46,
+        w: 0.72,
+        h: 0.42,
+        props: { model: 'monumental', emptyMode: 'hide', showPrevNext: true, maxLines: 5 }
+      }),
+      defaultItem('player', {
+        id: 'player',
+        zIndex: 40,
+        x: 0.5,
+        y: 0.92,
+        w: 0.36,
+        h: 0.09,
+        anchor: { x: 'center', y: 'bottom' },
+        props: { layout: 'minimal' }
+      })
+    ];
+    base.background.musicPolicy = 'cover';
+  } else if (preset === 'cover-focus') {
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('edge', {
+        id: 'edge',
+        zIndex: 1,
+        x: 0.5,
+        y: 0.5,
+        w: 1,
+        h: 1,
+        props: { style: 'pulse', intensity: 0.7 }
+      }),
+      defaultItem('coverFlow', {
+        id: 'cf',
+        zIndex: 25,
+        x: 0.5,
+        y: 0.38,
+        w: 0.42,
+        h: 0.38,
+        props: { mode: 'solo' }
+      }),
+      defaultItem('player', {
+        id: 'player',
+        zIndex: 40,
+        x: 0.5,
+        y: 0.78,
+        w: 0.34,
+        h: 0.2,
+        props: { layout: 'cover' }
+      }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 20,
+        x: 0.08,
+        y: 0.08,
+        w: 0.2,
+        h: 0.12,
+        anchor: { x: 'left', y: 'top' },
+        props: { model: 'apple', fontPx: 56 }
+      })
+    ];
+    base.background.musicPolicy = 'cover';
+  } else if (preset === 'training' || preset === 'analytics') {
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('edge', {
+        id: 'edge',
+        zIndex: 1,
+        x: 0.5,
+        y: 0.5,
+        w: 1,
+        h: 1,
+        props: { style: 'ambient', intensity: 0.4 }
+      }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 20,
+        x: 0.06,
+        y: 0.1,
+        w: 0.28,
+        h: 0.2,
+        anchor: { x: 'left', y: 'top' },
+        props: { model: 'apple', fontPx: 88 }
+      }),
+      defaultItem('player', {
+        id: 'player',
+        zIndex: 40,
+        x: 0.82,
+        y: 0.9,
+        w: 0.3,
+        h: 0.1,
+        anchor: { x: 'center', y: 'bottom' },
+        props: { layout: 'compact' }
+      }),
+      defaultItem('calendar', {
+        id: 'cal',
+        zIndex: 25,
+        x: 0.78,
+        y: 0.36,
+        w: 0.34,
+        h: 0.42,
+        props: { view: 'heatmap', window: 'rolling-90', metric: 'reps', surface: 'glass' },
+        visible: true
+      }),
+      defaultItem('sessionToday', {
+        id: 'session',
+        zIndex: 26,
+        x: 0.22,
+        y: 0.48,
+        w: 0.32,
+        h: 0.4,
+        props: { surface: 'glass' },
+        visible: preset === 'training'
+      }),
+      defaultItem('challenges', {
+        id: 'challenges',
+        zIndex: 27,
+        x: 0.5,
+        y: 0.72,
+        w: 0.28,
+        h: 0.26,
+        props: { surface: 'glass' },
+        visible: preset === 'training'
+      }),
+      defaultItem('gtg', {
+        id: 'gtg',
+        zIndex: 28,
+        x: 0.78,
+        y: 0.78,
+        w: 0.28,
+        h: 0.22,
+        props: { surface: 'glass' },
+        visible: preset === 'training'
+      })
+    ];
+    base.name = preset === 'training' ? 'Training' : 'Analytics';
+  } else if (preset === 'custom') {
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 20,
+        x: 0.5,
+        y: 0.4,
+        w: 0.4,
+        h: 0.28,
+        props: { model: 'monumental', fontPx: 120 }
+      })
+    ];
+  } else {
+    // music — zones disjointes (horloge haut-gauche, paroles centre-bas, lecteur bas, CF optionnel)
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('edge', {
+        id: 'edge',
+        zIndex: 1,
+        x: 0.5,
+        y: 0.5,
+        w: 1,
+        h: 1,
+        props: { style: 'ambient', intensity: 0.75 }
+      }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 20,
+        x: 0.04,
+        y: 0.08,
+        w: 0.34,
+        h: 0.22,
+        anchor: { x: 'left', y: 'top' },
+        props: { model: 'monumental', sizingMode: 'auto', showDate: false }
+      }),
+      defaultItem('date', {
+        id: 'date',
+        zIndex: 21,
+        x: 0.04,
+        y: 0.28,
+        w: 0.28,
+        h: 0.06,
+        anchor: { x: 'left', y: 'top' },
+        props: { format: 'long', uppercase: true }
+      }),
+      defaultItem('lyrics', {
+        id: 'lyrics',
+        zIndex: 30,
+        x: 0.5,
+        y: 0.52,
+        w: 0.62,
+        h: 0.26,
+        anchor: { x: 'center', y: 'center' },
+        props: {
+          model: 'flow',
+          userOffsetMs: 0,
+          emptyMode: 'hide',
+          showPrevNext: true,
+          maxLines: 3
+        }
+      }),
+      defaultItem('coverFlow', {
+        id: 'cf',
+        zIndex: 25,
+        x: 0.82,
+        y: 0.42,
+        w: 0.22,
+        h: 0.22,
+        anchor: { x: 'center', y: 'center' },
+        visible: true,
+        props: { hideWhenSingle: true }
+      }),
+      defaultItem('player', {
+        id: 'player',
+        zIndex: 40,
+        x: 0.5,
+        y: 0.9,
+        w: 0.42,
+        h: 0.11,
+        anchor: { x: 'center', y: 'bottom' },
+        props: { layout: 'floating' }
+      })
+    ];
+    base.background.musicPolicy = 'keep';
+  }
+  return base;
+}
+
+function presetLabel(p) {
+  return (
+    {
+      ambient: 'Ambient',
+      music: 'Music',
+      'lyrics-focus': 'Lyrics Focus',
+      'cover-focus': 'Cover Focus',
+      training: 'Training',
+      analytics: 'Analytics',
+      custom: 'Personnalisé'
+    }[p] || 'Scène'
+  );
+}
+
+/**
+ * Répare UNIQUEMENT les anciennes scènes Music « pile centrale z10 » (A2C).
+ * Idempotent : ignore si `_layoutRepairedAt` déjà posé ou si preset custom modifié.
+ * Ne réécrit pas une composition personnalisée volontairement collante.
+ */
+export function repairCollidingMusicLayout(scene) {
+  if (!scene?.items?.length) return scene;
+  if (scene._layoutRepairedAt) return scene;
+  if (scene.preset === 'custom' && scene._userEdited) return scene;
+  const clock = scene.items.find((i) => i.type === 'clock');
+  const lyrics = scene.items.find((i) => i.type === 'lyrics');
+  if (!clock || !lyrics) return scene;
+  const hits = detectCollisions(scene.items);
+  const clockLyricsHit = hits.some(
+    ([, , ta, tb]) =>
+      (ta === 'clock' && tb === 'lyrics') || (ta === 'lyrics' && tb === 'clock')
+  );
+  // Signature stricte de l'ancien preset Music défaillant
+  const legacySignature =
+    (clock.zIndex || 10) === 10 &&
+    (lyrics.zIndex || 10) === 10 &&
+    Math.abs((clock.x ?? 0.5) - 0.5) < 0.12 &&
+    Math.abs((lyrics.x ?? 0.5) - 0.5) < 0.12 &&
+    Math.abs((clock.y ?? 0.5) - (lyrics.y ?? 0.5)) < 0.22;
+  if (!clockLyricsHit || !legacySignature) return scene;
+
+  const template = createDefaultScene('music');
+  const byType = Object.fromEntries(template.items.map((i) => [i.type, i]));
+  const nextItems = scene.items.map((it) => {
+    const t = byType[it.type];
+    if (!t) return it;
+    if (it.type === 'clock' || it.type === 'lyrics' || it.type === 'coverFlow' || it.type === 'player') {
+      return {
+        ...it,
+        x: t.x,
+        y: t.y,
+        w: t.w,
+        h: t.h,
+        zIndex: t.zIndex,
+        anchor: t.anchor,
+        props: { ...t.props, ...it.props }
+      };
+    }
+    if (it.type === 'edge' || it.type === 'background') {
+      return { ...it, zIndex: t.zIndex, x: t.x, y: t.y, w: t.w, h: t.h };
+    }
+    return it;
+  });
+  return {
+    ...scene,
+    items: nextItems,
+    _layoutRepairedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+/**
+ * Migre prefs lab v1/v2 → pack scènes v3.
+ */
+export function migratePrefsToScenes(raw) {
+  const prefs = raw && typeof raw === 'object' ? raw : {};
+  const version = Number(prefs.version || prefs.schemaVersion || 1);
+  const scene = createDefaultScene(
+    prefs.composition === 'minimal' ? 'ambient' : prefs.composition === 'momentum' ? 'custom' : 'music'
+  );
+  const clock = scene.items.find((i) => i.type === 'clock');
+  const player = scene.items.find((i) => i.type === 'player');
+  const lyrics = scene.items.find((i) => i.type === 'lyrics');
+  const edge = scene.items.find((i) => i.type === 'edge');
+  const cf = scene.items.find((i) => i.type === 'coverFlow');
+
+  if (clock) {
+    clock.visible = prefs.showClock !== false;
+    clock.props = {
+      ...clock.props,
+      model: prefs.clockModel || clock.props.model,
+      fontPx: prefs.fontPx ?? clock.props.fontPx,
+      scaleX: prefs.scaleX,
+      scaleY: prefs.scaleY
+    };
+  }
+  if (player) {
+    player.visible = prefs.showPlayer !== false;
+    player.props = { ...player.props, layout: prefs.playerLayout || 'floating' };
+  }
+  if (lyrics) {
+    lyrics.visible = Boolean(prefs.showLyrics);
+    lyrics.props = {
+      ...lyrics.props,
+      allowLrclib: Boolean(prefs.allowLrclib),
+      emptyMode: prefs.lyricsEmptyMode || 'hide',
+      localLrcText: prefs.localLrcText || '',
+      userOffsetMs: prefs.lyricsOffsetMs || 0,
+      model: prefs.lyricsModel || 'monumental'
+    };
+  }
+  if (edge) {
+    edge.visible = prefs.showEdge !== false;
+    edge.props = {
+      ...edge.props,
+      style: prefs.edgeStyle || 'ambient',
+      intensity: prefs.edgeIntensity,
+      speed: prefs.edgeSpeed,
+      width: prefs.edgeWidth
+    };
+  }
+  if (cf) cf.visible = prefs.showCoverFlow !== false;
+
+  scene.background = {
+    ...scene.background,
+    mode: prefs.wallpaperMode || 'fixed',
+    rotationSec: prefs.wallpaperRotationSec ?? Math.round((prefs.wallpaperRotationMs || 0) / 1000),
+    musicPolicy: prefs.musicBgPolicy || 'keep',
+    pausePolicy: prefs.pauseBgPolicy || 'keep'
+  };
+  scene.colors = { ...scene.colors, mode: prefs.colorMode || 'adaptive' };
+  scene.motion = { reduced: Boolean(prefs.reducedMotion), profile: 'balanced' };
+
+  return {
+    schemaVersion: SCENE_SCHEMA_VERSION,
+    activeSceneId: scene.id,
+    launchSceneId: scene.id,
+    scenes: [scene],
+    migratedFrom: version,
+    labFlags: {
+      forceMock: Boolean(prefs.forceMock),
+      simAudio: Boolean(prefs.simAudio),
+      showAudioDiag: Boolean(prefs.showAudioDiag),
+      showLyricsDiag: Boolean(prefs.showLyricsDiag)
+    }
+  };
+}
+
+/**
+ * Migration A3 idempotente : extrait la date embarquée de l'horloge
+ * vers un widget `date` indépendant, sans doublon.
+ */
+export function migrateClockDateSplit(scene) {
+  if (!scene || !Array.isArray(scene.items)) return scene;
+  if (scene._a3DateSplit) return scene;
+  const hasDate = scene.items.some((i) => i.type === 'date');
+  const clock = scene.items.find((i) => i.type === 'clock');
+  if (!clock) {
+    return { ...scene, _a3DateSplit: true };
+  }
+  const showDate = clock.props?.showDate !== false && clock.props?.embeddedDate !== false;
+  let items = scene.items.map((it) => {
+    if (it.type !== 'clock') return it;
+    return {
+      ...it,
+      props: {
+        ...it.props,
+        showDate: false,
+        sizingMode: it.props?.sizingMode || (it.props?.fontPx ? 'manual' : 'auto')
+      }
+    };
+  });
+  if (!hasDate && showDate) {
+    const dateItem = defaultItem('date', {
+      id: `${clock.id}-date`,
+      zIndex: (clock.zIndex || 20) + 1,
+      x: clock.x,
+      y: Math.min(0.95, clock.y + (clock.h || 0.2) * 0.55),
+      w: Math.min(0.5, Math.max(0.16, (clock.w || 0.3) * 0.9)),
+      h: 0.06,
+      anchor: clock.anchor || { x: 'center', y: 'center' },
+      visible: clock.visible !== false,
+      props: {
+        format: 'long',
+        uppercase: true,
+        color: clock.props?.color || null,
+        opacity: clock.props?.opacity ?? 1
+      }
+    });
+    items = [...items, dateItem];
+  }
+  return { ...scene, items, _a3DateSplit: true };
+}
+
+export function validateScenePack(pack) {
+  if (!pack || typeof pack !== 'object') return { ok: false, error: 'pack_invalid' };
+  if (!Array.isArray(pack.scenes) || pack.scenes.length === 0) {
+    return { ok: false, error: 'no_scenes' };
+  }
+  for (const s of pack.scenes) {
+    if (!s.id || !Array.isArray(s.items)) return { ok: false, error: 'scene_malformed' };
+    for (const it of s.items) {
+      if (!it.id || !it.type) return { ok: false, error: 'item_malformed' };
+      if (typeof it.x !== 'number' || typeof it.y !== 'number') return { ok: false, error: 'item_coords' };
+    }
+  }
+  return { ok: true };
+}
+
+/** Convert logical item → CSS for stage (percent-based). */
+export function itemToStyle(item) {
+  const w = Math.min(item.maxW ?? 1, Math.max(item.minW ?? 0.05, item.w)) * 100;
+  const h = Math.min(item.maxH ?? 1, Math.max(item.minH ?? 0.05, item.h)) * 100;
+  const left = item.x * 100;
+  const top = item.y * 100;
+  const ax = item.anchor?.x === 'left' ? '0' : item.anchor?.x === 'right' ? '100%' : '50%';
+  const ay = item.anchor?.y === 'top' ? '0' : item.anchor?.y === 'bottom' ? '100%' : '50%';
+  const tx = ax === '0' ? '0%' : ax === '100%' ? '-100%' : '-50%';
+  const ty = ay === '0' ? '0%' : ay === '100%' ? '-100%' : '-50%';
+  return {
+    position: 'absolute',
+    left: `${left}%`,
+    top: `${top}%`,
+    width: `${w}%`,
+    height: `${h}%`,
+    transform: `translate(${tx}, ${ty})`,
+    zIndex: item.zIndex ?? 10,
+    visibility: item.visible === false ? 'hidden' : 'visible',
+    overflow:
+      item.type === 'edge' || item.type === 'background'
+        ? 'visible'
+        : item.type === 'lyrics'
+          ? 'hidden'
+          : 'hidden',
+    boxSizing: 'border-box',
+    contain: item.type === 'lyrics' || item.type === 'clock' ? 'layout paint' : undefined
+  };
+}
+
+/** Libellés humains pour collisions (UI). */
+export function describeCollision([idA, idB, typeA, typeB]) {
+  const label = (t) =>
+    ({
+      clock: 'horloge',
+      date: 'date',
+      lyrics: 'paroles',
+      player: 'lecteur',
+      coverFlow: 'Cover Flow',
+      edge: 'lumières',
+      background: 'fond',
+      calendar: 'calendrier',
+      sessionToday: 'séance',
+      challenges: 'défis',
+      gtg: 'GTG'
+    })[t] || t;
+  return {
+    ids: [idA, idB],
+    types: [typeA, typeB],
+    message: `Les ${label(typeA)} et ${label(typeB) === 'Cover Flow' ? 'le Cover Flow' : `les ${label(typeB)}`} occupent partiellement le même espace.`
+  };
+}
+
+/** Bounding boxes 0..1 for collision hints (axis-aligned). */
+export function itemBounds(item) {
+  const w = item.w;
+  const h = item.h;
+  const ax = item.anchor?.x === 'left' ? 0 : item.anchor?.x === 'right' ? 1 : 0.5;
+  const ay = item.anchor?.y === 'top' ? 0 : item.anchor?.y === 'bottom' ? 1 : 0.5;
+  const left = item.x - w * ax;
+  const top = item.y - h * ay;
+  return { left, top, right: left + w, bottom: top + h, id: item.id, type: item.type };
+}
+
+export function detectCollisions(items, { ignoreTypes = ['background', 'edge'] } = {}) {
+  const boxes = items
+    .filter((i) => i.visible !== false && !ignoreTypes.includes(i.type))
+    .map(itemBounds);
+  const hits = [];
+  for (let i = 0; i < boxes.length; i += 1) {
+    for (let j = i + 1; j < boxes.length; j += 1) {
+      const a = boxes[i];
+      const b = boxes[j];
+      const overlap =
+        a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      if (overlap) hits.push([a.id, b.id, a.type, b.type]);
+    }
+  }
+  return hits;
+}
+
+export function exportSceneSafe(scene) {
+  const clone = JSON.parse(JSON.stringify(scene));
+  // Strip any accidental secrets / large LRC blobs optional
+  for (const it of clone.items || []) {
+    if (it.props?.localLrcText && it.props.localLrcText.length > 20000) {
+      it.props.localLrcText = '';
+      it.props.localLrcOmitted = true;
+    }
+  }
+  delete clone._token;
+  return clone;
+}

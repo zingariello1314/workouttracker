@@ -1,0 +1,21 @@
+{
+  "schema": "momentum.q04.q03ProductionWiring.v1",
+  "edition": "a58e35de",
+  "questions": {
+    "contractInvokedInProduction": {
+      "beforeQ04": false,
+      "afterQ04": true,
+      "detail": "classifyPrescribedRealizedDay was only called from tests + evaluateDayPrescribedRealized. Now invoked in detectDiscoveries when assessHistoricalPlans runs."
+    },
+    "callSite": "src/utils/sport/recapPeriodDetectDiscoveries.js — after assessHistoricalPlans / programPracticeCard",
+    "whenCardPublished": "q03Situations attached to disc_program_practice metrics",
+    "whenNoHistoricalSnapshots": "planAssessments=[] → q03Situations=[] ; no fabricated compliance"
+  },
+  "decision": {
+    "algorithmicLogic": "GO",
+    "productionWiring": "verified_after_q04_hook",
+    "prospectiveCapture": "active_see_P33_P34_audit",
+    "liveHistoricalData": "insufficient",
+    "publicationDemonstratedOnLive": "abstention_G_only_via_disc_plan_data_insufficient"
+  }
+}

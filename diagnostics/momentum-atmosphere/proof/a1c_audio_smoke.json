@@ -1,0 +1,176 @@
+{
+  "log": [
+    {
+      "step": "session",
+      "status": 200
+    },
+    {
+      "step": "consent_on",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "consent": true,
+        "mode": "process",
+        "running": true,
+        "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 28028).",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_process",
+          "bands": [
+            0.4123,
+            1.0,
+            0.3309,
+            0.1855,
+            0.1906,
+            0.0351,
+            0.2682,
+            0.1703
+          ],
+          "energy": 0.1788,
+          "rmsRaw": 0.04786,
+          "transient": 0.0,
+          "silence": false,
+          "ts": 1797026537.135895,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-11T22:02:17.136782+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0",
+        "audioCaptureAllowed": true,
+        "message": "Capture audio processus/sortie autorisée (pas de micro, pas d'enregistrement PCM)."
+      }
+    },
+    {
+      "step": "features",
+      "status": 200,
+      "feat": {
+        "source": "wasapi_process",
+        "bands": [
+          1.0,
+          0.2892,
+          0.3465,
+          0.1773,
+          0.1322,
+          0.1731,
+          0.0727,
+          0.0972
+        ],
+        "energy": 0.2451,
+        "rmsRaw": 0.09972,
+        "transient": 0.0448,
+        "silence": false,
+        "ts": 1797026538.3446534,
+        "rate": 48000,
+        "channels": 2
+      }
+    },
+    {
+      "step": "status_running",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "consent": true,
+        "mode": "process",
+        "running": true,
+        "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 28028).",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_process",
+          "bands": [
+            1.0,
+            0.2892,
+            0.3465,
+            0.1773,
+            0.1322,
+            0.1731,
+            0.0727,
+            0.0972
+          ],
+          "energy": 0.2451,
+          "rmsRaw": 0.09972,
+          "transient": 0.0448,
+          "silence": false,
+          "ts": 1797026538.3446534,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-11T22:02:18.351629+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "step": "consent_off",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "consent": false,
+        "mode": "off",
+        "running": false,
+        "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 28028).",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_process",
+          "bands": [
+            1.0,
+            0.3499,
+            0.1482,
+            0.139,
+            0.0731,
+            0.1112,
+            0.0704,
+            0.0572
+          ],
+          "energy": 0.2566,
+          "rmsRaw": 0.09294,
+          "transient": 0.0081,
+          "silence": false,
+          "ts": 1797026538.3647332,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-11T22:02:18.375689+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0",
+        "audioCaptureAllowed": false,
+        "message": "Capture audio révoquée — flux libéré."
+      }
+    },
+    {
+      "step": "status_after_revoke",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "consent": false,
+        "mode": "off",
+        "running": false,
+        "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 28028).",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_process",
+          "bands": [
+            1.0,
+            0.3499,
+            0.1482,
+            0.139,
+            0.0731,
+            0.1112,
+            0.0704,
+            0.0572
+          ],
+          "energy": 0.2566,
+          "rmsRaw": 0.09294,
+          "transient": 0.0081,
+          "silence": false,
+          "ts": 1797026538.3647332,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-11T22:02:18.892831+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0"
+      }
+    }
+  ]
+}

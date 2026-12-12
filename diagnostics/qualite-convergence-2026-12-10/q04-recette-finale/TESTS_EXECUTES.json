@@ -1,0 +1,47 @@
+{
+  "schema": "momentum.q04.recette.tests.v1",
+  "executedAt": "2026-12-11T19:51:23Z",
+  "batches": [
+    {
+      "name": "q04CycleRelationEngine",
+      "path": "src/utils/sport/__tests__/q04CycleRelationEngine.test.js",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "name": "q03PrescribedRealizedContract",
+      "path": "src/utils/sport/__tests__/q03PrescribedRealizedContract.test.js",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "name": "qualiteConvergenceP0P1",
+      "path": "src/utils/sport/__tests__/qualiteConvergenceP0P1.test.js",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "p33p34FixturesIsolated",
+      "path": "diagnostics/qualite-convergence-2026-12-10/q04-recette-finale/_verify_p33_p34_fixtures.mjs",
+      "passed": 1,
+      "failed": 0,
+      "personalIdbTouched": false,
+      "artifact": "P33_P34_FIXTURE_VERIFICATION.json"
+    },
+    {
+      "name": "instrumented_recompute_eight_horizons",
+      "path": "scripts/_q04_final_recipe_replay.mjs",
+      "passed": 1,
+      "failed": 0,
+      "fingerprint": "a58e35de",
+      "integrityOk": true,
+      "elapsedMs": 98100
+    }
+  ],
+  "totals": {
+    "unitTests": 37,
+    "fixtures": 1,
+    "replay": 1
+  },
+  "allGreen": true
+}

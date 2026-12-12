@@ -1,0 +1,222 @@
+{
+  "mission": "A3.2",
+  "revision": "a3.2-local-uncommitted",
+  "generatedAt": "2026-12-12T02:30:00+01:00",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "labUrl": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "api": "http://127.0.0.1:8000/api/v1/atmosphere",
+    "gitCommit": null,
+    "videoEvidence": "Enregistrement de l'écran 2026-12-12 015737.mp4 (~262s)"
+  },
+  "preservedAcquis": {
+    "playbackClock": "a2c-runtime-clock-v2",
+    "lyricsEngine": "preserved",
+    "wallpaperBankApprox": 334,
+    "mediaBridge": "GSMTC",
+    "welcomeGateVsAppLock": "preserved-distinct"
+  },
+  "mediaLinkRootCause": {
+    "id": "RC-MEDIA-EMPTY-WHILE-LIVE",
+    "observationIds": ["MEDIA-01", "MEDIA-02", "MEDIA-03", "MEDIA-04", "MEDIA-05"],
+    "cause": "Session GSMTC sélectionnée (souvent Chrome / session vide) sans métadonnées, pendant que Spotify joue ailleurs. Badge live = bridge OK, pas = métadonnées OK. La sauvegarde de scène n'était pas la cause : elle coïncidait avec une re-préférenciation manuelle via le chrome / liste de sessions.",
+    "fix": [
+      "Scoring backend : métadonnées vides −120, preferredAppHint +180",
+      "Auto-heal LabRoot vers Spotify / famille préférée sans save scène",
+      "Media Connection Studio (politiques auto/préférée/manuelle/off)",
+      "États diagnostiques séparés (diagnoseMediaLink)",
+      "Renommage Chrome UI → Interface",
+      "Suppression liste titres flottants (MEDIA-06) → un chip Connexion musicale"
+    ],
+    "files": [
+      "backend/atmosphere_media_bridge.py",
+      "src/dev/atmosphereLab/mediaConnectionPrefs.js",
+      "src/dev/atmosphereLab/MediaConnectionStudio.jsx",
+      "src/dev/atmosphereLab/AtmosphereLabRoot.jsx",
+      "src/dev/atmosphereLab/MediaPlayer.jsx"
+    ],
+    "status": "fixed_code_awaiting_human_replay"
+  },
+  "calendar": {
+    "source": "IndexedDB workout aggregate via createWorkoutRepository + buildCalendarDayAllStripes",
+    "intensityColors": {
+      "4": "#7f1d1d",
+      "3": "#ea580c",
+      "2": "#eab308",
+      "1": "#a7f3d0",
+      "0": "#000000"
+    },
+    "physicalActivityStripe": "#ff5c00",
+    "periods": [1, 2, 3],
+    "periodKind": "civil-months",
+    "views": ["sport", "heatmap", "stats"],
+    "equivalenceTests": "sportDataGateway.test.js (vitest)",
+    "status": "canonical-readonly-wired"
+  },
+  "sportWidgets": {
+    "session": {
+      "sourcePriority": ["sportBundle.canonical", "sportFixture"],
+      "mutations": "blocked (canMutate:false, allowPersist:false) until isolated mutation gate",
+      "autofill": "draft-only when canMutate",
+      "exceptional": "read from dailyVariations; add UI gated"
+    },
+    "challenges": {
+      "source": "enduranceData.challenges",
+      "typesMapped": ["ponctuel", "recurrent", "periode", "pushups_cumul"],
+      "manualBump": "fixture-only when canMutate"
+    },
+    "gtg": {
+      "source": "enduranceData.gtg via normalizeGtgData + buildGtgDayPlan",
+      "independence": "preserved"
+    }
+  },
+  "security": {
+    "wsAuthTests": {
+      "file": "backend/tests/test_atmosphere_ws_auth_a2c.py",
+      "result": "4 passed",
+      "depsInstalled": ["httpx", "pytest-asyncio"],
+      "notes": "httpx was missing from prior .venv; added to requirements-dev.txt"
+    },
+    "appLock": {
+      "status": "preserved-distinct-from-welcome-gate",
+      "sportMutations": "refused at widget auth layer (canMutate false on canonical bundle)"
+    }
+  },
+  "performance": {
+    "scenario30min": {
+      "status": "not_executed_this_turn",
+      "reason": "Runner ready deferred; focus on media+calendar+canonical wiring",
+      "residualRisk": "open"
+    },
+    "isolation": {
+      "mediaTickVsCalendar": "separate loaders; calendar load once on mount",
+      "clockTickVsIdb": "clock does not query IDB"
+    }
+  },
+  "unitTests": {
+    "sportDataGateway": "5 passed",
+    "sportFixtures": "included in 13",
+    "widgetSizing": "included in 13",
+    "totalAtmSportBatch": "13 passed"
+  },
+  "anomalyRegister": [
+    {
+      "id": "MEDIA-01",
+      "status": "mitigated",
+      "cause": "empty GSMTC session selected while bridge live"
+    },
+    {
+      "id": "MEDIA-02",
+      "status": "mitigated",
+      "cause": "same as MEDIA-01"
+    },
+    {
+      "id": "MEDIA-03",
+      "status": "closed",
+      "fix": "Media Connection Studio multi-entry"
+    },
+    {
+      "id": "MEDIA-04",
+      "status": "mitigated",
+      "cause": "heal/prefer no longer requires scene save"
+    },
+    {
+      "id": "MEDIA-05",
+      "status": "mitigated",
+      "fix": "empty/noMeta player states + art fallback"
+    },
+    {
+      "id": "MEDIA-06",
+      "status": "closed",
+      "cause": "atm-sessions-mini rendered title chips over stage",
+      "fix": "single Connexion musicale chip"
+    },
+    {
+      "id": "CAL-01",
+      "status": "mitigated",
+      "fix": "Sport calendar cells/colors/stripes/day numbers"
+    },
+    {
+      "id": "CAL-02",
+      "status": "mitigated",
+      "fix": "dayNum + orange stripe from buildCalendarDayAllStripes"
+    },
+    {
+      "id": "CAL-03",
+      "status": "closed",
+      "fix": "1/2/3 civil months in widget + inspector"
+    },
+    {
+      "id": "CAL-04",
+      "status": "mitigated",
+      "fix": "flex fill month grids / layout row|stack|two-plus-one"
+    },
+    {
+      "id": "SIZE-06",
+      "status": "mitigated",
+      "fix": "manual clock still measures box; clip policy pending artistic option"
+    },
+    {
+      "id": "SIZE-07",
+      "status": "mitigated",
+      "fix": "session list scrolls; sticky actions; all exercises kept"
+    },
+    {
+      "id": "SIZE-08",
+      "status": "open_partial"
+    },
+    {
+      "id": "UX-08",
+      "status": "open_partial"
+    },
+    {
+      "id": "UX-09",
+      "status": "mitigated",
+      "fix": "inspector calendar/session/challenges/gtg/player fields"
+    },
+    {
+      "id": "UX-10",
+      "status": "open_partial",
+      "note": "Appearance Studio surface props started (surface); full studio deferred"
+    },
+    {
+      "id": "UX-11",
+      "status": "open_partial",
+      "note": "selection-box vs content collision distinction not fully UX'd"
+    },
+    {
+      "id": "SPORT-01",
+      "status": "mitigated",
+      "fix": "canonical readonly bundle; fixture fallback only"
+    },
+    {
+      "id": "SPORT-02",
+      "status": "open_partial",
+      "note": "consultation réelle OK; mutations persistantes bloquées volontairement"
+    },
+    {
+      "id": "SPORT-03",
+      "status": "mitigated",
+      "fix": "map types from enduranceData.challenges"
+    },
+    {
+      "id": "SPORT-04",
+      "status": "mitigated",
+      "fix": "GTG from normalizeGtgData/buildGtgDayPlan readonly"
+    }
+  ],
+  "a4": {
+    "started": false,
+    "blockedUntil": "explicit user authorization after A3.2 gates"
+  },
+  "verdicts": {
+    "technical": "GO_CONDITIONAL",
+    "media": "GO_CONDITIONAL_HUMAN_REPLAY",
+    "calendar": "GO_CONDITIONAL_EQUIVALENCE_PARTIAL",
+    "businessMutations": "NO_GO_UNTIL_ISOLATED_PERSIST",
+    "securityWs": "GO_TESTS_PASS",
+    "performance30m": "NO_GO_NOT_RUN",
+    "artistic": "RESERVES_PRESERVED",
+    "a4": "FORBIDDEN"
+  }
+}

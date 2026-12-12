@@ -1,0 +1,141 @@
+{
+  "schema": "momentum.q05.exemplesAvantApres.v1",
+  "publishedCard": {
+    "period": "1y",
+    "title": "Curl Zottman s'installe dans ton entraînement",
+    "bodyChanged": true,
+    "beforeBody": "Curl Zottman apparaît sur 22 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Le volume par séance passe d’environ 3 × 12 à environ 3 × 12 (0 %), et ce format se maintient sur les séances suivantes. Au total, 762 répétitions sur la période, contre aucune sur la période précédente comparable. Ces 762 répétitions font 18,4 % des 4 152 répétitions de biceps de la période. Contexte de séance probable: mardi (chevauchement 67 %).",
+    "afterBody": "Curl Zottman apparaît sur 22 séances réparties sur 329 jours — première présence connue dans l’historique disponible. Le volume par séance passe d’environ 3 × 12 à environ 3 × 12 (0 %), et ce format se maintient sur les séances suivantes. Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable. Au total, 762 répétitions sur la période, contre aucune sur la période précédente comparable. Ces 762 répétitions font 18,4 % des 4 152 répétitions de biceps de la période. Contexte de séance probable: mardi (chevauchement 67 %)."
+  },
+  "trajectoryProbeExamples": [
+    {
+      "id": "203",
+      "name": "Curl assis dos calé",
+      "weightSpan": [
+        8,
+        7
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "204",
+      "name": "Curl marteau",
+      "weightSpan": [
+        8,
+        7
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "205",
+      "name": "Curl Zottman",
+      "weightSpan": [
+        6,
+        5
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "304",
+      "name": "Élévations latérales",
+      "weightSpan": [
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "more_sets_same_reps",
+      "hasQ05Position": true
+    },
+    {
+      "id": "307",
+      "name": "Extension triceps debout avec haltère",
+      "weightSpan": [
+        7,
+        11,
+        12
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "same_sets_fewer_reps",
+      "hasQ05Position": true
+    },
+    {
+      "id": "308",
+      "name": "Kickbacks triceps",
+      "weightSpan": [
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "fewer_sets_more_reps",
+      "hasQ05Position": true
+    },
+    {
+      "id": "305",
+      "name": "Oiseaux",
+      "weightSpan": [
+        2,
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "load_up_reps_stable",
+      "mayClaimGlobalProgress": true,
+      "proseHint": "Charge en hausse (3.5 → 4 kg) à volume de répétitions stable (45) — format/modalité comparables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "303",
+      "name": "Développé militaire unilatéral",
+      "weightSpan": [
+        7,
+        11,
+        8
+      ],
+      "ok": true,
+      "reading": "load_up_reps_stable",
+      "mayClaimGlobalProgress": true,
+      "proseHint": "Charge en hausse (7 → 8 kg) à volume de répétitions stable (30) — format/modalité comparables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "1323060471",
+      "name": "Exercice 1323060471",
+      "weightSpan": [
+        7,
+        8
+      ],
+      "ok": true,
+      "reading": "load_up_reps_stable",
+      "mayClaimGlobalProgress": true,
+      "proseHint": "Charge en hausse (7 → 8 kg) à volume de répétitions stable (60) — format/modalité comparables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    }
+  ]
+}

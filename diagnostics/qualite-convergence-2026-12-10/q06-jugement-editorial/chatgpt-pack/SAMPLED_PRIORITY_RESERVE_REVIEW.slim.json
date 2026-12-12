@@ -1,0 +1,613 @@
+{
+  "schema": "momentum.q06.sampledReview.v1",
+  "fingerprintDigest": "a58e35de",
+  "end": "2026-12-11",
+  "sampleSize": 63,
+  "laneSplit": {
+    "priority": 31,
+    "reserve": 32
+  },
+  "periodCoverage": [
+    {
+      "period": "today",
+      "n": 13
+    },
+    {
+      "period": "7d",
+      "n": 8
+    },
+    {
+      "period": "30d",
+      "n": 10
+    },
+    {
+      "period": "3m",
+      "n": 9
+    },
+    {
+      "period": "6m",
+      "n": 5
+    },
+    {
+      "period": "1y",
+      "n": 6
+    },
+    {
+      "period": "2y",
+      "n": 6
+    },
+    {
+      "period": "all",
+      "n": 6
+    }
+  ],
+  "sample": [
+    {
+      "sampleId": "S01",
+      "reason": "focus:dips_parallel",
+      "period": "30d",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : niveau stable à 48 reps sur les deux créneaux",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S02",
+      "reason": "focus:dips_parallel",
+      "period": "3m",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (8 et 11 séances)",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S03",
+      "reason": "focus:dips_parallel",
+      "period": "6m",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Dips : deux occurrences distinctes à comparer (13 et 19 séances)",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S04",
+      "reason": "focus:hyper_habitual",
+      "period": "7d",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S05",
+      "reason": "focus:hyper_habitual",
+      "period": "30d",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S06",
+      "reason": "focus:hyper_habitual",
+      "period": "3m",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Hyperextension : niveau habituel 48 reps, 2 exceptions sur 18 séances",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S07",
+      "reason": "focus:curl_zottman",
+      "period": "7d",
+      "kind": "disc_collective_return",
+      "title": "La reprise collective se poursuit cette semaine",
+      "lane": "reserve",
+      "disposition": "demoted_memory_familiarity"
+    },
+    {
+      "sampleId": "S08",
+      "reason": "focus:curl_zottman",
+      "period": "30d",
+      "kind": "disc_collective_return",
+      "title": "Une composante de ton entraînement se réinstalle",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S09",
+      "reason": "focus:curl_zottman",
+      "period": "3m",
+      "kind": "disc_emergence",
+      "title": "Curl Zottman: volume par séance stable",
+      "lane": "reserve",
+      "disposition": "family_cap_reserve"
+    },
+    {
+      "sampleId": "S10",
+      "reason": "focus:oiseaux",
+      "period": "1y",
+      "kind": "disc_emergence",
+      "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S11",
+      "reason": "focus:oiseaux",
+      "period": "2y",
+      "kind": "disc_emergence",
+      "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S12",
+      "reason": "focus:oiseaux",
+      "period": "all",
+      "kind": "disc_emergence",
+      "title": "Tractions australiennes — prise large pronation: volume compatible avec une série supplémentaire",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S13",
+      "reason": "focus:military",
+      "period": "1y",
+      "kind": "disc_freq_progress_low",
+      "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S14",
+      "reason": "focus:military",
+      "period": "2y",
+      "kind": "disc_freq_progress_low",
+      "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S15",
+      "reason": "focus:military",
+      "period": "all",
+      "kind": "disc_freq_progress_low",
+      "title": "Pompes pseudo-planche: volume compatible avec une série supplémentaire",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S16",
+      "reason": "focus:tractions",
+      "period": "7d",
+      "kind": "disc_session_family_variant",
+      "title": "Deux modèles de séance apparentés redistribuent un socle commun",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S17",
+      "reason": "focus:tractions",
+      "period": "30d",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S18",
+      "reason": "focus:tractions",
+      "period": "3m",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Tractions australiennes — prise serrée supination : deux occurrences distinctes à comparer (8 séances chacune)",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S19",
+      "reason": "focus:curl_marteau",
+      "period": "3m",
+      "kind": "disc_composed_parallel_trajectories",
+      "title": "Curl marteau : niveau stable à 36 reps sur les deux créneaux",
+      "lane": "priority",
+      "disposition": "consolidated"
+    },
+    {
+      "sampleId": "S20",
+      "reason": "focus:format_consol",
+      "period": "7d",
+      "kind": "disc_format_consolidation",
+      "title": "Pompes déclinées: un niveau plus bas se stabilise",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S21",
+      "reason": "focus:format_consol",
+      "period": "30d",
+      "kind": "disc_format_consolidation",
+      "title": "Pompes déclinées: un niveau plus bas se stabilise",
+      "lane": "reserve",
+      "disposition": "secondary_to_structure"
+    },
+    {
+      "sampleId": "S22",
+      "reason": "focus:format_consol",
+      "period": "3m",
+      "kind": "disc_format_consolidation",
+      "title": "Pompes déclinées: un niveau plus bas se stabilise",
+      "lane": "reserve",
+      "disposition": "secondary_to_structure"
+    },
+    {
+      "sampleId": "S23",
+      "reason": "focus:emergence",
+      "period": "30d",
+      "kind": "disc_emergence",
+      "title": "Mollets debout revient après une interruption",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S24",
+      "reason": "focus:emergence",
+      "period": "1y",
+      "kind": "disc_emergence",
+      "title": "Curl Zottman s'installe dans ton entraînement",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S25",
+      "reason": "focus:emergence",
+      "period": "2y",
+      "kind": "disc_emergence",
+      "title": "Curl Zottman s'installe dans ton entraînement",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S26",
+      "reason": "focus:sleep",
+      "period": "today",
+      "kind": "disc_sleep_volume",
+      "title": "Dans ton historique, les séances après ≥ 7 h 30 se séparent déjà des autres",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S27",
+      "reason": "focus:sleep",
+      "period": "7d",
+      "kind": "disc_sleep_night",
+      "title": "Une nuit plus longue que ton niveau récent",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S28",
+      "reason": "focus:sleep",
+      "period": "30d",
+      "kind": "disc_best_month",
+      "title": "novembre 2026 (portion dans la fenêtre) concentre la part la plus productive de la période",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S29",
+      "reason": "focus:volume_freq",
+      "period": "today",
+      "kind": "disc_session_family_structure",
+      "title": "Ton programme s'organise en 3 familles de séances apparentées",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S30",
+      "reason": "focus:volume_freq",
+      "period": "7d",
+      "kind": "disc_volume_shape",
+      "title": "Peu de journées portent le volume",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S31",
+      "reason": "focus:return",
+      "period": "3m",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S32",
+      "reason": "focus:pending",
+      "period": "today",
+      "kind": "disc_pending_session",
+      "title": "La séance d'aujourd'hui n'est pas encore commencée",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S33",
+      "reason": "focus:q05_charge_prose",
+      "period": "all",
+      "kind": "disc_emergence",
+      "title": "Curl Zottman s'installe dans ton entraînement",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S34",
+      "reason": "strata:priority:today",
+      "period": "today",
+      "kind": "disc_th_concentration_now",
+      "title": "La dernière séance pèse encore sur les 7 jours",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S35",
+      "reason": "strata:reserve:today",
+      "period": "today",
+      "kind": "disc_structural_memory",
+      "title": "Hyperextension: contexte des 30 derniers jours (hors événement d'aujourd'hui)",
+      "lane": "reserve",
+      "disposition": "historical_followup_context"
+    },
+    {
+      "sampleId": "S36",
+      "reason": "strata:reserve:today",
+      "period": "today",
+      "kind": "disc_plan_data_insufficient",
+      "title": "Suivi de plan: preuve historique indisponible",
+      "lane": "reserve",
+      "disposition": "secondary_autonomous"
+    },
+    {
+      "sampleId": "S37",
+      "reason": "strata:priority:7d",
+      "period": "7d",
+      "kind": "disc_th_concentration_now",
+      "title": "Le 8 décembre 2026 porte une grande part de ces 7 jours",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S38",
+      "reason": "strata:reserve:7d",
+      "period": "7d",
+      "kind": "disc_th_composition_now",
+      "title": "Les biceps portent une part nette de ces 7 jours",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S39",
+      "reason": "strata:reserve:30d",
+      "period": "30d",
+      "kind": "disc_muscle_exposure_shift",
+      "title": "Triceps: moins de jours d’exposition primaire qu’en période précédente",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S40",
+      "reason": "strata:reserve:30d",
+      "period": "30d",
+      "kind": "disc_program_family_volume_decomposition",
+      "title": "La baisse de volume se lit dans la composition des familles de séances",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S41",
+      "reason": "strata:reserve:3m",
+      "period": "3m",
+      "kind": "disc_emergence",
+      "title": "Bent-Arm Lateral Dumbbell Raise: volume par séance stable",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S42",
+      "reason": "strata:reserve:3m",
+      "period": "3m",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+      "lane": "reserve",
+      "disposition": "family_cap_reserve"
+    },
+    {
+      "sampleId": "S43",
+      "reason": "strata:priority:6m",
+      "period": "6m",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S44",
+      "reason": "strata:priority:6m",
+      "period": "6m",
+      "kind": "disc_emergence",
+      "title": "Curl concentration: volume par séance stable",
+      "lane": "priority",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S45",
+      "reason": "strata:reserve:6m",
+      "period": "6m",
+      "kind": "disc_emergence",
+      "title": "Bent-Arm Lateral Dumbbell Raise: volume par séance stable",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S46",
+      "reason": "strata:reserve:6m",
+      "period": "6m",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Tractions australiennes — prise large pronation après 28 jours d'absence",
+      "lane": "reserve",
+      "disposition": "family_cap_reserve"
+    },
+    {
+      "sampleId": "S47",
+      "reason": "strata:priority:1y",
+      "period": "1y",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S48",
+      "reason": "strata:reserve:1y",
+      "period": "1y",
+      "kind": "disc_emergence",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S49",
+      "reason": "strata:reserve:1y",
+      "period": "1y",
+      "kind": "disc_quarter_arc",
+      "title": "Les trois derniers mois ont une trajectoire interne",
+      "lane": "reserve",
+      "disposition": "promoted_over_legacy"
+    },
+    {
+      "sampleId": "S50",
+      "reason": "strata:priority:2y",
+      "period": "2y",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S51",
+      "reason": "strata:reserve:2y",
+      "period": "2y",
+      "kind": "disc_emergence",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S52",
+      "reason": "strata:reserve:2y",
+      "period": "2y",
+      "kind": "disc_ratio_structure",
+      "title": "La structure de ces deux années se lit dans les ratios, pas seulement dans le total",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S53",
+      "reason": "strata:priority:all",
+      "period": "all",
+      "kind": "disc_ms_return",
+      "title": "Tu reprends Mollets debout après 45 jours sans enregistrement comparable de ce mouvement",
+      "lane": "priority",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S54",
+      "reason": "strata:reserve:all",
+      "period": "all",
+      "kind": "disc_emergence",
+      "title": "Face pull: volume compatible avec une série supplémentaire",
+      "lane": "reserve",
+      "disposition": "deepening_of_collective"
+    },
+    {
+      "sampleId": "S55",
+      "reason": "strata:reserve:all",
+      "period": "all",
+      "kind": "disc_ratio_structure",
+      "title": "La structure du parcours se lit dans les ratios, pas seulement dans le total",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S56",
+      "reason": "coverage:kind:disc_exercise_progress",
+      "period": "30d",
+      "kind": "disc_exercise_progress",
+      "title": "Élévations latérales: volume compatible avec une série supplémentaire",
+      "lane": "reserve",
+      "disposition": "autonomous"
+    },
+    {
+      "sampleId": "S57",
+      "reason": "coverage:kind:disc_muscle_ledger_limits",
+      "period": "today",
+      "kind": "disc_muscle_ledger_limits",
+      "title": "Limites du compte musculaire sur cette fenêtre",
+      "lane": "reserve",
+      "disposition": "secondary_autonomous"
+    },
+    {
+      "sampleId": "S58",
+      "reason": "coverage:kind:disc_program_revision_journal_limit",
+      "period": "today",
+      "kind": "disc_program_revision_journal_limit",
+      "title": "Historique de révisions de programme indisponible",
+      "lane": "reserve",
+      "disposition": "secondary_autonomous"
+    },
+    {
+      "sampleId": "S59",
+      "reason": "coverage:kind:disc_sleep_assoc",
+      "period": "today",
+      "kind": "disc_sleep_assoc",
+      "title": "Autour de 7 h 30, les journées fortes et les journées courtes ne se répartissent pas pareil",
+      "lane": "reserve",
+      "disposition": "demoted_sleep_redundancy"
+    },
+    {
+      "sampleId": "S60",
+      "reason": "coverage:kind:disc_sleep_architecture",
+      "period": "today",
+      "kind": "disc_sleep_architecture",
+      "title": "La continuité du sommeil accompagne tes journées à fort volume",
+      "lane": "reserve",
+      "disposition": "demoted_sleep_redundancy"
+    },
+    {
+      "sampleId": "S61",
+      "reason": "coverage:kind:disc_sleep_family",
+      "period": "today",
+      "kind": "disc_sleep_family",
+      "title": "Après une nuit courte, poussée et tirage ne conservent pas le même volume relatif",
+      "lane": "reserve",
+      "disposition": "demoted_sleep_redundancy"
+    },
+    {
+      "sampleId": "S62",
+      "reason": "coverage:kind:disc_sleep_zones",
+      "period": "today",
+      "kind": "disc_sleep_zones",
+      "title": "Cette séance s'inscrit dans trois zones de sommeil déjà visibles",
+      "lane": "reserve",
+      "disposition": "demoted_sleep_redundancy"
+    },
+    {
+      "sampleId": "S63",
+      "reason": "coverage:kind:disc_sleep_quarter",
+      "period": "today",
+      "kind": "disc_sleep_quarter",
+      "title": "Les journées à fort volume suivent plus souvent de longues nuits",
+      "lane": "reserve",
+      "disposition": "demoted_sleep_redundancy"
+    }
+  ]
+}

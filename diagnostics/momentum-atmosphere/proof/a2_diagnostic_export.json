@@ -1,0 +1,86 @@
+{
+  "surface": "atmosphere-a2",
+  "revision": "A2-2026-12-11",
+  "capturedAt": "2026-12-11T22:30:00+00:00",
+  "report": "diagnostics/momentum-atmosphere/A2_CLOSURE_REPORT.md",
+  "environment": {
+    "os": "Windows 10.0.26300 (26H2)",
+    "python": "3.13.9 64-bit (.venv)",
+    "labUrl": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "api": "http://127.0.0.1:8000/api/v1/atmosphere"
+  },
+  "userLyricsIssue": {
+    "videoProvided": false,
+    "rootCauses": [
+      "lyrics_timeline_no_tick_usememo",
+      "wall_clock_extrapolation",
+      "lrclib_first_match_no_duration_score",
+      "non_interruptible_single_line_presentation"
+    ],
+    "fixes": [
+      "src/dev/atmosphereLab/playbackClock.js",
+      "src/dev/atmosphereLab/lyricsEngine.js",
+      "src/dev/atmosphereLab/LyricsPanel.jsx",
+      "backend/atmosphere_media_bridge.py (seek ticks)"
+    ],
+    "detail": "proof/a2_lyrics_root_cause.md"
+  },
+  "lyricsMetrics": {
+    "unitTestsPassed": 15,
+    "fixtureContinuousNoUnjustifiedSkip": true,
+    "seekLogicalJumpAllowed": true,
+    "acousticSyncClaimedMs": null,
+    "note": "Mesures fixtures logiques uniquement ; pas de claim acoustique 100ms"
+  },
+  "seek": {
+    "verified": true,
+    "targetMs": 69249,
+    "observedPositionMs": 69259,
+    "nativeUnit": "100ns_ticks_int"
+  },
+  "audioLifecycle": {
+    "processCapture": "Spotify.exe",
+    "stopSetsRunningFalse": true,
+    "restartAfterStop": true,
+    "pageHideStopsNative": true
+  },
+  "sceneStudio": {
+    "schemaVersion": 3,
+    "presets": ["ambient", "music", "training", "analytics", "custom"],
+    "widgetRegistry": true,
+    "migrationFromPrefsV1V2": true
+  },
+  "security": {
+    "labBearerCommands": true,
+    "audioWsRequiresToken": true,
+    "mediaWsOriginLoopback": true,
+    "mediaWsBearer": false
+  },
+  "performance": {
+    "longProfile30min": "not_tested",
+    "baselineRafA1c": { "fps": 60.1, "p95Ms": 16.9 }
+  },
+  "testsNotRun": [
+    "App Lock full path",
+    "Chromium trace 30min",
+    "lyrics video capture transitions",
+    "iBaila exhaustive frame compare"
+  ],
+  "artifacts": [
+    "a2_lyrics_root_cause.md",
+    "a2_seek_lifecycle.json",
+    "a2_scene_studio.png",
+    "a2_diagnostic_export.json"
+  ],
+  "verdicts": {
+    "lyricsLogic": "GO",
+    "lyricsArt": "GO_CONDITIONAL",
+    "sceneStudio": "GO",
+    "wallpaperScenes": "GO",
+    "securityLifecycle": "GO_CONDITIONAL",
+    "performance": "RESERVE",
+    "a2Closure": "GO_CONDITIONAL",
+    "a3Proposal": "GO_CONDITIONAL",
+    "a3Started": false
+  }
+}

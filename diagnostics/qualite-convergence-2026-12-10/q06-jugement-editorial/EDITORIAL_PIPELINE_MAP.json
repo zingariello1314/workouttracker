@@ -1,0 +1,121 @@
+{
+  "schema": "momentum.q06.editorialPipelineMap.v1",
+  "fingerprintDigest": "a58e35de",
+  "end": "2026-12-11",
+  "updatedAfterFixes": true,
+  "stages": [
+    {
+      "id": 1,
+      "name": "phénomène_observable",
+      "functions": ["buildSessionCatalog", "buildPeriodComparisons", "buildExerciseBaselines", "readRecordedLoad"],
+      "inputs": ["snapshot.reps", "checkedExercises", "exerciseWeights", "garmin", "program"],
+      "outputs": ["sessions", "baselines", "weights", "sleep nights"],
+      "decisions": ["fenêtre calendaire", "jours entraînés vs renforcement"]
+    },
+    {
+      "id": 2,
+      "name": "fait_calculé",
+      "functions": [
+        "buildExerciseTrajectory",
+        "classifySetMechanism",
+        "enrichParallelWithCycleRelation",
+        "enrichTrajectoryWithLoadSeriesReps",
+        "classifyVolumeAttribution"
+      ],
+      "outputs": ["trajectory", "setMechanism", "cycleRelation", "loadSeriesReps", "volumeAttribution"],
+      "decisions": [
+        "Q06 windowGate: mayClaimGlobalProgress=false si windowSessionCount=0",
+        "comparabilité des charges (loadsAreComparable)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "explication_candidate",
+      "functions": [
+        "detectDiscoveries",
+        "runExerciseFormatConsolidationShadow",
+        "buildFindings",
+        "renderExerciseTrajectoryCopy",
+        "runAhpDiscoveryPass"
+      ],
+      "outputs": ["discovery candidates (kinds)"],
+      "decisions": [
+        "progressLeads: |vsInitialPct|>=15",
+        "Q06: émission plafonnée disc_exercise_progress si load_up_reps_stable / reps_up_load_stable in-window et nom résolu"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "explication_évaluée",
+      "functions": [
+        "discoveryInformativeValue",
+        "editorialValueAdjustments",
+        "applyEditorialInformativeValue",
+        "collapseByPhenomenon",
+        "applyComposedNarrationToDiscovery"
+      ],
+      "outputs": ["informativeValue", "editorial factors", "F4 title/body"],
+      "decisions": [
+        "+7 dimensional_load_progress_in_window si thèse charge portée",
+        "−14 volume_flat_masks_dimensional_load si titre volume stable masque load↑",
+        "préservation F4 des cartes q06LoadDimensional",
+        "titre composé préfère lecture charge dimensionnelle"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "conclusion_admissible",
+      "functions": ["selectPeriodDiscoveriesWithTrace", "applyEditorialGate", "applyParallelTrajectoryComposition"],
+      "outputs": ["selected pool + parallel consolidated"]
+    },
+    {
+      "id": 6,
+      "name": "carte_candidate",
+      "functions": ["consolidateConclusions", "selectCollectively", "reviewCollectively"],
+      "outputs": ["priority[]", "reserve[]", "p6Disposition"]
+    },
+    {
+      "id": 7,
+      "name": "priorité",
+      "functions": ["applyP6", "insightsFromP6"],
+      "outputs": ["published priority lane"]
+    },
+    {
+      "id": 8,
+      "name": "réserve",
+      "functions": ["selectCollectively reserve paths", "consultable-reserve-v2"],
+      "outputs": ["accessible reserve"]
+    },
+    {
+      "id": 9,
+      "name": "carte_UI",
+      "functions": ["p6Publication", "recap UI consumers"],
+      "outputs": ["visible cards"]
+    }
+  ],
+  "gates": {
+    "disc_exercise_progress_baseline": "|vsInitialPct| >= 15 AND windowSessionCount > 0",
+    "disc_exercise_progress_q06_load": "loadSeriesReps.mayClaimGlobalProgress AND primaryReading in {load_up_reps_stable, reps_up_load_stable} AND windowSessionCount > 0 AND resolved name AND cap(today=1,week=2,else=3)",
+    "format_consolidation_load": "terminal cluster weights — souvent bloqué avant load_progression",
+    "q05_mayClaimGlobalProgress": "calculé sur l’arc ; forcé false hors fenêtre sélectionnée (Q06)"
+  },
+  "strengths": [
+    "Séparation priorité/réserve réelle (p6Disposition)",
+    "Déduplication phénomène + return episodes",
+    "Q04 prose injectée sur Dips sans flood",
+    "Progress cards refusées hors fenêtre",
+    "Q05 load dimensionnel désormais émis, titré et influent sur le score éditorial"
+  ],
+  "lacunes_avant_correctifs": [
+    "Q05 load_up_reps_stable 6m Oiseaux/militaire sans carte",
+    "mayClaimGlobalProgress vrai hors fenêtre 3m",
+    "editorialValueAdjustments ignorait loadSeriesReps",
+    "F4 volume-flat écrasait les titres charge"
+  ],
+  "lacunes_restantes": [
+    "Dips : amorce proximité des totaux (structure narrative → Q07)",
+    "Cartes charge Q06 accessibles en réserve 6m (rangs ~29/59) sans promotion forcée en priorité — IV compétitif mais non dominant vs Curl concentration volume stable (117 vs 110)",
+    "bodyNarrationHits=0 Q05 = instrumentation export (Q08)",
+    "cycleRelation.autoPriorityBonus reste false (voulu Q04)"
+  ]
+}

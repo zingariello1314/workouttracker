@@ -339,7 +339,8 @@ export function programPracticeCard(assessments) {
     const abstained = (assessments || []).filter((row) => row?.abstained);
     return {
       card: null,
-      abstentions: abstained.map((row) => ({ date: row.date, reason: row.reason }))
+      abstentions: abstained.map((row) => ({ date: row.date, reason: row.reason })),
+      assessments: assessments || []
     };
   }
   const planned = usable.reduce((sum, row) => sum + (row.plannedTotal || 0), 0);
@@ -385,6 +386,7 @@ export function programPracticeCard(assessments) {
       .map((row) => ({
         date: row.date,
         reason: row.abstained ? row.reason : row.limit || 'partial_reconstruction_not_historical_proof'
-      }))
+      })),
+    assessments: assessments || []
   };
 }

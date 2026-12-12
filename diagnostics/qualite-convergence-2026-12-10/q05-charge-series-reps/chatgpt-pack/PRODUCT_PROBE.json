@@ -1,0 +1,230 @@
+{
+  "schema": "momentum.q05.productProbe.v1",
+  "fingerprintDigest": "a58e35de",
+  "end": "2026-12-11",
+  "candidates": 15,
+  "withReading": 15,
+  "withProgressClaim": 3,
+  "readings": {
+    "not_comparable": 6,
+    "load_up_reps_stable": 3,
+    "load_stable_reps_stable": 2,
+    "inconclusive": 2,
+    "more_sets_documented": 2
+  },
+  "sample": [
+    {
+      "id": "203",
+      "name": "Curl assis dos calé",
+      "weightSpan": [
+        8,
+        7
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "204",
+      "name": "Curl marteau",
+      "weightSpan": [
+        8,
+        7
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "205",
+      "name": "Curl Zottman",
+      "weightSpan": [
+        6,
+        5
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "304",
+      "name": "Élévations latérales",
+      "weightSpan": [
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "more_sets_same_reps",
+      "hasQ05Position": true
+    },
+    {
+      "id": "307",
+      "name": "Extension triceps debout avec haltère",
+      "weightSpan": [
+        7,
+        11,
+        12
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "same_sets_fewer_reps",
+      "hasQ05Position": true
+    },
+    {
+      "id": "308",
+      "name": "Kickbacks triceps",
+      "weightSpan": [
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "not_comparable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge reconstruite ou répliquée — ne pas la traiter comme saisie manuelle comparable.",
+      "setMech": "fewer_sets_more_reps",
+      "hasQ05Position": true
+    },
+    {
+      "id": "305",
+      "name": "Oiseaux",
+      "weightSpan": [
+        2,
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "load_up_reps_stable",
+      "mayClaimGlobalProgress": true,
+      "proseHint": "Charge en hausse (3.5 → 4 kg) à volume de répétitions stable (45) — format/modalité comparables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "303",
+      "name": "Développé militaire unilatéral",
+      "weightSpan": [
+        7,
+        11,
+        8
+      ],
+      "ok": true,
+      "reading": "load_up_reps_stable",
+      "mayClaimGlobalProgress": true,
+      "proseHint": "Charge en hausse (7 → 8 kg) à volume de répétitions stable (30) — format/modalité comparables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "603",
+      "name": "Curl concentration assis",
+      "weightSpan": [
+        7,
+        8
+      ],
+      "ok": true,
+      "reading": "load_stable_reps_stable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge et répétitions stables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "604",
+      "name": "Curl marteau",
+      "weightSpan": [
+        7,
+        8
+      ],
+      "ok": true,
+      "reading": "inconclusive",
+      "mayClaimGlobalProgress": false,
+      "proseHint": null,
+      "setMech": "stable_format",
+      "hasQ05Position": false
+    },
+    {
+      "id": "605",
+      "name": "Curl Zottman",
+      "weightSpan": [
+        5,
+        6
+      ],
+      "ok": true,
+      "reading": "load_stable_reps_stable",
+      "mayClaimGlobalProgress": false,
+      "proseHint": "Charge et répétitions stables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    },
+    {
+      "id": "703",
+      "name": "Développé militaire unilatéral assis",
+      "weightSpan": [
+        7,
+        8
+      ],
+      "ok": true,
+      "reading": "inconclusive",
+      "mayClaimGlobalProgress": false,
+      "proseHint": null,
+      "setMech": "same_sets_more_reps",
+      "hasQ05Position": false
+    },
+    {
+      "id": "704",
+      "name": "Élévations frontales",
+      "weightSpan": [
+        3,
+        4
+      ],
+      "ok": true,
+      "reading": "more_sets_documented",
+      "mayClaimGlobalProgress": false,
+      "proseHint": null,
+      "setMech": "more_sets_same_reps",
+      "hasQ05Position": false
+    },
+    {
+      "id": "705",
+      "name": "Oiseaux penché",
+      "weightSpan": [
+        2,
+        4
+      ],
+      "ok": true,
+      "reading": "more_sets_documented",
+      "mayClaimGlobalProgress": false,
+      "proseHint": null,
+      "setMech": "more_sets_same_reps",
+      "hasQ05Position": false
+    },
+    {
+      "id": "1323060471",
+      "name": "Exercice 1323060471",
+      "weightSpan": [
+        7,
+        8
+      ],
+      "ok": true,
+      "reading": "load_up_reps_stable",
+      "mayClaimGlobalProgress": true,
+      "proseHint": "Charge en hausse (7 → 8 kg) à volume de répétitions stable (60) — format/modalité comparables.",
+      "setMech": "stable_format",
+      "hasQ05Position": true
+    }
+  ]
+}

@@ -7,6 +7,10 @@
   "scripts": {
     "dev": "concurrently -n vite,api -c blue,green \"vite --port 3001\" \"node scripts/start-backend.js\"",
     "dev:frontend": "vite --port 3001",
+    "dev:atmosphere-lab": "vite --port 3001 --open /?atmosphereLab=1",
+    "atmosphere:gsmtc-probe": "node -e \"console.log('Use: .venv\\\\Scripts\\\\python.exe scripts/atmosphere/gsmtc_probe.py')\"",
+    "atmosphere:snapshot": "node -e \"require('child_process').spawnSync(require('path').join('.venv','Scripts','python.exe'),['scripts/atmosphere/snapshot_once.py'],{stdio:'inherit'})\"",
+    "atmosphere:wasapi-probe": "node -e \"require('child_process').spawnSync(require('path').join('.venv','Scripts','python.exe'),['scripts/atmosphere/wasapi_probe.py','--json','diagnostics/momentum-atmosphere/proof/wasapi_probe_a1.json'],{stdio:'inherit'})\"",
     "dev:backend": "node scripts/start-backend.js",
     "build": "vite build",
     "preview": "vite preview",

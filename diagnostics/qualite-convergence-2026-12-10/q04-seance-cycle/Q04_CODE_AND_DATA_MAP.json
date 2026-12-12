@@ -1,0 +1,46 @@
+{
+  "schema": "momentum.q04.codeAndDataMap.v1",
+  "existingReusable": [
+    {
+      "relation": "parallel occurrences same display name",
+      "functions": ["applyParallelTrajectoryComposition", "assessHabitualLevelAcrossSlots", "relateExerciseIdentities"],
+      "gapFilledByQ04": "totals_near_means_diverge reading + cycleRelation metrics"
+    },
+    {
+      "relation": "prescribed session families A/B/C",
+      "functions": ["buildProgramSessionGraph", "composeStructuralProgramDiscoveries"],
+      "gap": "labeled as live schedule only — not historical proof",
+      "q04": "buildPrescribedCycleSketch warns historicalProof:false"
+    },
+    {
+      "relation": "observed weekday recurrence",
+      "functions": ["weekdayPairs in parallel sessionAnalysis"],
+      "gap": "could be read as prescription",
+      "q04": "buildObservedWeekdayPattern invariant note"
+    },
+    {
+      "relation": "program practice vs realized",
+      "functions": ["assessPlannedVsPerformed", "Q03 classifyPrescribedRealizedDay"],
+      "gap": "contract not previously in detectDiscoveries",
+      "q04": "wired"
+    }
+  ],
+  "newModule": {
+    "file": "src/utils/sport/q04CycleRelationEngine.js",
+    "exports": [
+      "compareTotalsProximityVsMeans",
+      "classifyCycleStabilityReading",
+      "buildPrescribedCycleSketch",
+      "buildObservedWeekdayPattern",
+      "enrichParallelWithCycleRelation"
+    ],
+    "secondTrajectoryEngine": false
+  },
+  "liveProgramCycleExample": {
+    "lundi": ["Tractions*", "Hyperextension", "Dips:103"],
+    "mardi": ["Curl*"],
+    "jeudi": "empty/rest-like",
+    "vendredi": ["Tractions*", "Hyperextension", "Dips:503"],
+    "note": "Current schedule sketch only — not historical applicability proof"
+  }
+}

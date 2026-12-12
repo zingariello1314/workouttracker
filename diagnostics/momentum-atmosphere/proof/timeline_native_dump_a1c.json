@@ -1,0 +1,229 @@
+{
+  "ts": "2026-12-11T22:01:07.381561+00:00",
+  "sessionCount": 2,
+  "sessions": [
+    {
+      "sourceAppId": "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
+      "title": "Valentino",
+      "playbackStatus": "5",
+      "timelineType": "GlobalSystemMediaTransportControlsSessionTimelineProperties",
+      "fields": {
+        "position": {
+          "label": "position",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(seconds=32, microseconds=841000)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "841000",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "32"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "start_time": {
+          "label": "start_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(0)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "0",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "0"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "end_time": {
+          "label": "end_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(seconds=160, microseconds=587000)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "587000",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "160"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "min_seek_time": {
+          "label": "min_seek_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(0)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "0",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "0"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "max_seek_time": {
+          "label": "max_seek_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(seconds=160, microseconds=587000)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "587000",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "160"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        }
+      },
+      "last_updated_time": {
+        "label": "last_updated_time",
+        "pythonType": "datetime",
+        "repr": "datetime.datetime(2026, 12, 11, 22, 1, 7, 227226, tzinfo=datetime.timezone.utc)",
+        "attrs": {
+          "day": "11",
+          "fold": "0",
+          "hour": "22",
+          "max": "datetime.datetime(9999, 12, 31, 23, 59, 59, 999999)",
+          "microsecond": "227226",
+          "min": "datetime.datetime(1, 1, 1, 0, 0)",
+          "minute": "1",
+          "month": "12",
+          "resolution": "datetime.timedelta(microseconds=1)",
+          "second": "7",
+          "tzinfo": "datetime.timezone.utc",
+          "year": "2026"
+        },
+        "durationAttr": null,
+        "asInt": null,
+        "msViaDuration": null
+      },
+      "playback_rate": null
+    },
+    {
+      "sourceAppId": "308046B0AF4A39CB",
+      "title": "Ven1 - YEMA [exclu]",
+      "playbackStatus": "5",
+      "timelineType": "GlobalSystemMediaTransportControlsSessionTimelineProperties",
+      "fields": {
+        "position": {
+          "label": "position",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(seconds=32, microseconds=135666)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "135666",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "32"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "start_time": {
+          "label": "start_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(0)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "0",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "0"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "end_time": {
+          "label": "end_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(seconds=213, microseconds=118447)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "118447",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "213"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "min_seek_time": {
+          "label": "min_seek_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(0)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "0",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "0"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        },
+        "max_seek_time": {
+          "label": "max_seek_time",
+          "pythonType": "timedelta",
+          "repr": "datetime.timedelta(seconds=213, microseconds=118447)",
+          "attrs": {
+            "days": "0",
+            "max": "datetime.timedelta(days=999999999, seconds=86399, microseconds=999999)",
+            "microseconds": "118447",
+            "min": "datetime.timedelta(days=-999999999)",
+            "resolution": "datetime.timedelta(microseconds=1)",
+            "seconds": "213"
+          },
+          "durationAttr": null,
+          "asInt": null,
+          "msViaDuration": null
+        }
+      },
+      "last_updated_time": {
+        "label": "last_updated_time",
+        "pythonType": "datetime",
+        "repr": "datetime.datetime(2026, 12, 11, 21, 10, 24, 847642, tzinfo=datetime.timezone.utc)",
+        "attrs": {
+          "day": "11",
+          "fold": "0",
+          "hour": "21",
+          "max": "datetime.datetime(9999, 12, 31, 23, 59, 59, 999999)",
+          "microsecond": "847642",
+          "min": "datetime.datetime(1, 1, 1, 0, 0)",
+          "minute": "10",
+          "month": "12",
+          "resolution": "datetime.timedelta(microseconds=1)",
+          "second": "24",
+          "tzinfo": "datetime.timezone.utc",
+          "year": "2026"
+        },
+        "durationAttr": null,
+        "asInt": null,
+        "msViaDuration": null
+      },
+      "playback_rate": 0.0
+    }
+  ],
+  "note": "Investigation native WinRT timeline — aucune commande envoyée."
+}

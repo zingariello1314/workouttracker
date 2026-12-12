@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect, useRef, startTransition } from 'react';
-import { Calendar, Activity, Target, Flame, Zap, Clock, Dumbbell, Repeat, Crown } from 'lucide-react';
+import { Calendar, Activity, Target, Flame, Zap, Clock, Dumbbell, Repeat, Crown, Footprints } from 'lucide-react';
 import { useWorkout } from '../../context/WorkoutContext';
 import { useAppNavigation } from '../../context/NavigationContext';
 import { useAuth } from '../../context/AuthContext';
@@ -32,10 +32,6 @@ import {
   mergeRunningSessionsWithGarmin
 } from '../../utils/sport/runningVolumeTruth';
 import { getTotalRepsFromData } from '../../context/WorkoutContext/utils/workoutHistoryUtils';
-import {
-  JUSTIFICATION_REASONS,
-  JUSTIFICATION_ICONS,
-} from '../../utils/dayJustificationUtils';
 import { useTranslation } from '../../utils/translations';
 import { markCalendarViewPrepared } from '../../utils/preloadTabs';
 import { calendarSportScorebookBackground } from '../../utils/calendarHeatmapTint';
@@ -71,6 +67,8 @@ const CalendarTab = () => {
   const t = useTranslation();
   const [jumpToCalendarDate, setJumpToCalendarDate] = useState(null);
   const [calendarScrollAnchor, setCalendarScrollAnchor] = useState(null);
+  /** Aligné sur la maquette : compteur replié par défaut (affiché via yearTopSlot). */
+  const [counterCollapsed, setCounterCollapsed] = useState(true);
 
   useEffect(() => {
     markCalendarViewPrepared();
@@ -460,6 +458,45 @@ const CalendarTab = () => {
     }
   };
 
+  const formatChampionDateShort = (ymd) => {
+    if (!ymd) return '—';
+    try {
+      return new Date(`${ymd}T12:00:00`).toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'short'
+      });
+    } catch {
+      return ymd;
+    }
+  };
+
+  const pctClass = (pct) => {
+    if (pct == null || !Number.isFinite(pct)) return '';
+    return pct < 0 ? 'is-neg' : 'is-pos';
+  };
+
+  const badgeLegendGroups = useMemo(
+    () => [
+      {
+        title: 'Meilleurs jours',
+        items: calendarBadgeLegendItems().filter((item) =>
+          ['crown', 'champion2', 'champion3', 'steps', 'monthSteps', 'kcal', 'volume', 'run', 'intensity'].includes(
+            item.key
+          )
+        )
+      },
+      {
+        title: 'Meilleures semaines · pas',
+        items: calendarBadgeLegendItems().filter((item) => String(item.key).startsWith('weekSteps'))
+      },
+      {
+        title: 'Meilleures semaines · reps',
+        items: calendarBadgeLegendItems().filter((item) => String(item.key).startsWith('weekReps'))
+      }
+    ],
+    []
+  );
+
   // Calculer les statistiques des séances
   const sessionStats = useMemo(() => {
     const sessions = Object.values(getSessionsCount);
@@ -486,6 +523,12 @@ const CalendarTab = () => {
       last7Days
     };
   }, [getSessionsCount]);
+
+  const weekExerciseStats = useMemo(() => {
+    const total = sessionStats.last7Days.reduce((a, b) => a + b, 0);
+    const active = sessionStats.last7Days.filter((count) => count > 0).length;
+    return { total, active };
+  }, [sessionStats.last7Days]);
 
   // ✅ FIX : Ref pour éviter le nettoyage multiple (boucle infinie)
   const hasCleanedMockSessionsRef = useRef(false);
@@ -521,8 +564,8 @@ const CalendarTab = () => {
 
   return (
     <div className="relative min-h-screen">
-      {/* Contenu avec z-index relatif — chrome scorebook (esthétique Sport) */}
-      <div className="calendar-scorebook relative z-10 space-y-5 p-4 sm:p-6">
+      {/* Tokens scorebook sans gros fond opaque — laisse voir le fond d’écran */}
+      <div className="calendar-scorebook calendar-scorebook-chrome relative z-10">
       <CalendarHeatmap
         workoutHistory={workoutHistory}
         garminData={garminData}
@@ -536,118 +579,384 @@ const CalendarTab = () => {
         onExternalSelectHandled={() => setJumpToCalendarDate(null)}
         externalScrollAnchor={calendarScrollAnchor}
         onExternalScrollHandled={() => setCalendarScrollAnchor(null)}
-      />
-
-        {/* Module Compteur de Séances */}
-      <Card variant="sport" className="calendar-scorebook-panel border-0 shadow-none">
-        <CardHeader className="border-b border-[color:var(--csb-line)]">
+        yearTopSlot={
+      <Card
+        variant="sport"
+        className={`calendar-scorebook-panel shadow-none${counterCollapsed ? ' calendar-scorebook-cpt-collapsed' : ''}`}
+        id="calendar-session-counter"
+      >
+        <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-[color:var(--csb-line)]">
           <CardTitle className="calendar-scorebook-heading flex items-center gap-2 text-[color:var(--csb-nums)]">
             <Activity className="text-[color:var(--csb-accent)]" size={24} />
             {t('calendar.sessionCounter.title')}
           </CardTitle>
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-[color:var(--csb-line)] px-3 py-1.5 text-xs font-semibold text-[color:var(--csb-accent)]"
+            aria-expanded={!counterCollapsed}
+            onClick={() => setCounterCollapsed((c) => !c)}
+          >
+            {counterCollapsed
+              ? t('calendar.sessionCounter.expand', 'Tout voir')
+              : t('calendar.sessionCounter.collapse', 'Réduire')}
+          </button>
         </CardHeader>
         <CardContent>
-          {(championForYear ||
-            longestStreakRange.length > 0 ||
-            yearDayBadges.stepsTopThree.length > 0) && (
-            <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Version réduite — maquette .sumc (cachée si Tout voir) */}
+          <div className="calendar-scorebook-cpt-sum">
+            {championForYear ? (
+              <button
+                type="button"
+                onClick={() => setJumpToCalendarDate(championForYear.date)}
+                className="calendar-scorebook-counter-best calendar-scorebook-cpt-bestm text-left transition hover:brightness-110"
+              >
+                <h3 className="calendar-scorebook-cpt-best-title">
+                  <Crown className="h-5 w-5 shrink-0" aria-hidden />
+                  Meilleur jour
+                </h3>
+                <div className="calendar-scorebook-cpt-date">{formatChampionDate(championForYear.date)}</div>
+                <div className="calendar-scorebook-cpt-metrics">
+                  <div>
+                    <b>
+                      {championForYear.breakdown.reps}
+                      <em className={pctClass(championForYear.vsAverage?.reps)}>
+                        {formatPctVsAverage(championForYear.vsAverage?.reps)}
+                      </em>
+                    </b>
+                    <span>Reps</span>
+                  </div>
+                  <div>
+                    <b>
+                      {Number(championForYear.breakdown.volumeKg || 0).toLocaleString('fr-FR')} kg
+                      <em className={pctClass(championForYear.vsAverage?.volumeKg)}>
+                        {formatPctVsAverage(championForYear.vsAverage?.volumeKg)}
+                      </em>
+                    </b>
+                    <span>Volume</span>
+                  </div>
+                  <div>
+                    <b>
+                      {championForYear.breakdown.runningKm} km
+                      <em className={pctClass(championForYear.vsAverage?.runningKm)}>
+                        {formatPctVsAverage(championForYear.vsAverage?.runningKm)}
+                      </em>
+                    </b>
+                    <span>Course</span>
+                  </div>
+                  <div>
+                    <b>
+                      {championForYear.breakdown.activeKcal}
+                      <em className={pctClass(championForYear.vsAverage?.activeKcal)}>
+                        {formatPctVsAverage(championForYear.vsAverage?.activeKcal)}
+                      </em>
+                    </b>
+                    <span>Kcal</span>
+                  </div>
+                </div>
+                {yearDayBadges.championTopThree[1] || yearDayBadges.championTopThree[2] ? (
+                  <div className="calendar-scorebook-cpt-podium">
+                    {yearDayBadges.championTopThree[1] ? (
+                      <span>
+                        {CALENDAR_BADGE_EMOJI.champion2}{' '}
+                        <b>{formatChampionDate(yearDayBadges.championTopThree[1].date)}</b>
+                      </span>
+                    ) : null}
+                    {yearDayBadges.championTopThree[2] ? (
+                      <span>
+                        {CALENDAR_BADGE_EMOJI.champion3}{' '}
+                        <b>{formatChampionDate(yearDayBadges.championTopThree[2].date)}</b>
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+                <p className="calendar-scorebook-cpt-hint">
+                  Touchez pour ouvrir ce jour sur le calendrier (performances en bas à gauche ; au-dessus des
+                  barres ; repos en haut à droite).
+                </p>
+              </button>
+            ) : (
+              <div className="calendar-scorebook-counter-best calendar-scorebook-cpt-bestm">
+                <h3 className="calendar-scorebook-cpt-best-title">
+                  <Crown className="h-5 w-5 shrink-0" aria-hidden />
+                  Meilleur jour
+                </h3>
+                <p className="calendar-scorebook-cpt-hint">Pas encore de jour champion pour cette année.</p>
+              </div>
+            )}
+
+            <div className="calendar-scorebook-cpt-minis">
+              <div className="calendar-scorebook-cpt-mg-block">
+                <div className="calendar-scorebook-cpt-gl">Séances</div>
+                <div className="calendar-scorebook-cpt-mg">
+                  <div className="calendar-scorebook-ms" data-tone="rec">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Calendar size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{sessionStats.totalSessions}</b>
+                      <span>{t('calendar.sessionCounter.totalSessions')}</span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="mus">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Target size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{sessionStats.totalExercises}</b>
+                      <span>{t('calendar.sessionCounter.totalExercises')}</span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="pk">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Activity size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{sessionStats.avgExercisesPerSession}</b>
+                      <span>{t('calendar.sessionCounter.exercisesPerSession')}</span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="en">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Flame size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{sessionStats.sessionsThisWeek}</b>
+                      <span>{t('calendar.sessionCounter.thisWeek')}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="calendar-scorebook-cpt-mg-block">
+                <div className="calendar-scorebook-cpt-gl">Records et charge</div>
+                <div className="calendar-scorebook-cpt-mg">
+                  <div className="calendar-scorebook-ms" data-tone="run">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Flame size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>
+                        {longestStreakRange.length || 0}
+                        <small>j</small>
+                      </b>
+                      <span>
+                        Meilleure série
+                        {longestStreakRange.startDate && longestStreakRange.endDate
+                          ? ` · ${formatChampionDateShort(longestStreakRange.startDate)} → ${formatChampionDateShort(longestStreakRange.endDate)}`
+                          : ''}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="pas">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Footprints size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>
+                        {yearDayBadges.stepsTopThree[0]
+                          ? yearDayBadges.stepsTopThree[0].steps.toLocaleString('fr-FR')
+                          : '—'}
+                      </b>
+                      <span>
+                        Pas, record
+                        {yearDayBadges.stepsTopThree[0]
+                          ? ` · ${formatChampionDateShort(yearDayBadges.stepsTopThree[0].date)}`
+                          : ''}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="mus">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Repeat size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.totalStreetReps.toLocaleString('fr-FR')}</b>
+                      <span>
+                        Reps programme
+                        {enduranceStats.totalStreetVolumeKg > 0
+                          ? ` · ${Math.round(enduranceStats.totalStreetVolumeKg).toLocaleString('fr-FR')} kg×reps`
+                          : ''}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="rec">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Zap size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{weekExerciseStats.total}</b>
+                      <span>
+                        Exercices sur 7 jours · {weekExerciseStats.active} jour
+                        {weekExerciseStats.active > 1 ? 's' : ''} actif
+                        {weekExerciseStats.active > 1 ? 's' : ''}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="calendar-scorebook-cpt-mg-block">
+                <div className="calendar-scorebook-cpt-gl">Endurance</div>
+                <div className="calendar-scorebook-cpt-mg">
+                  <div className="calendar-scorebook-ms" data-tone="run">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Clock size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>
+                        {Number(enduranceStats.totalEnduranceMinutes || 0).toLocaleString('fr-FR', {
+                          maximumFractionDigits: 2
+                        })}
+                      </b>
+                      <span>Minutes sport</span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="run">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Clock size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{runningTimeCumulativeLabel}</b>
+                      <span>Temps total course</span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="mus">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Zap size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.pushups.sessions}</b>
+                      <span>
+                        Défi Pompes
+                        {enduranceStats.byActivity.pushups.reps > 0
+                          ? ` · ${enduranceStats.byActivity.pushups.reps} reps`
+                          : ''}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="calendar-scorebook-ms" data-tone="run">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Flame size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.running.sessions}</b>
+                      <span>
+                        Défi Course
+                        {runningDistanceChallengeLabel ? ` · ${runningDistanceChallengeLabel}` : ''}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className={`calendar-scorebook-cpt-full${counterCollapsed ? ' is-collapsed' : ''}`} data-cpt-full>
+          {/* Meilleur jour + légende badges — maquette .best (version développée) */}
+          <div className="calendar-scorebook-cpt-best-full mb-6">
+            <div>
               {championForYear ? (
                 <button
                   type="button"
                   onClick={() => setJumpToCalendarDate(championForYear.date)}
-                  className="calendar-scorebook-counter-best p-4 text-left transition hover:brightness-110"
+                  className="calendar-scorebook-cpt-best-link w-full text-left"
                 >
-                  <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-amber-200">
-                    <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide">
-                      <Crown className="h-5 w-5 text-amber-300" aria-hidden />
-                      Meilleur jour
-                    </span>
-                    <span className="text-[11px] font-normal normal-case text-amber-100/75">
-                      {calendarBadgeLegendItems().map((item, idx) => (
-                        <span key={item.key}>
-                          {idx > 0 ? ' · ' : ''}
-                          {item.crown ? (
-                            <>
-                              <Crown className="mr-0.5 inline h-3 w-3 text-amber-300" aria-hidden />
-                              {item.label}
-                            </>
-                          ) : (
-                            <>
-                              {item.emoji} {item.label}
-                            </>
-                          )}
-                        </span>
-                      ))}
-                    </span>
-                  </div>
-                  <div className="text-lg font-bold text-white">
-                    {formatChampionDate(championForYear.date)}
-                  </div>
-                  <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-amber-100/90">
-                    <span>
-                      Reps {championForYear.breakdown.reps}{' '}
-                      <span className="text-amber-400">
-                        ({formatPctVsAverage(championForYear.vsAverage?.reps)})
-                      </span>
-                    </span>
-                    <span>
-                      Volume {championForYear.breakdown.volumeKg} kg{' '}
-                      <span className="text-amber-400">
-                        ({formatPctVsAverage(championForYear.vsAverage?.volumeKg)})
-                      </span>
-                    </span>
-                    <span>
-                      Course {championForYear.breakdown.runningKm} km{' '}
-                      <span className="text-amber-400">
-                        ({formatPctVsAverage(championForYear.vsAverage?.runningKm)})
-                      </span>
-                    </span>
-                    <span>
-                      Kcal {championForYear.breakdown.activeKcal}{' '}
-                      <span className="text-amber-400">
-                        ({formatPctVsAverage(championForYear.vsAverage?.activeKcal)})
-                      </span>
-                    </span>
+                  <h3 className="calendar-scorebook-cpt-best-title">
+                    <Crown className="h-5 w-5 shrink-0" aria-hidden />
+                    Meilleur jour
+                  </h3>
+                  <div className="calendar-scorebook-cpt-date">{formatChampionDate(championForYear.date)}</div>
+                  <div className="calendar-scorebook-cpt-metrics">
+                    <div>
+                      <b>
+                        {championForYear.breakdown.reps}
+                        <em className={pctClass(championForYear.vsAverage?.reps)}>
+                          {formatPctVsAverage(championForYear.vsAverage?.reps)}
+                        </em>
+                      </b>
+                      <span>Reps</span>
+                    </div>
+                    <div>
+                      <b>
+                        {Number(championForYear.breakdown.volumeKg || 0).toLocaleString('fr-FR')} kg
+                        <em className={pctClass(championForYear.vsAverage?.volumeKg)}>
+                          {formatPctVsAverage(championForYear.vsAverage?.volumeKg)}
+                        </em>
+                      </b>
+                      <span>Volume</span>
+                    </div>
+                    <div>
+                      <b>
+                        {championForYear.breakdown.runningKm} km
+                        <em className={pctClass(championForYear.vsAverage?.runningKm)}>
+                          {formatPctVsAverage(championForYear.vsAverage?.runningKm)}
+                        </em>
+                      </b>
+                      <span>Course</span>
+                    </div>
+                    <div>
+                      <b>
+                        {championForYear.breakdown.activeKcal}
+                        <em className={pctClass(championForYear.vsAverage?.activeKcal)}>
+                          {formatPctVsAverage(championForYear.vsAverage?.activeKcal)}
+                        </em>
+                      </b>
+                      <span>Kcal</span>
+                    </div>
                   </div>
                   {yearDayBadges.championTopThree[1] || yearDayBadges.championTopThree[2] ? (
-                    <p className="mt-2 text-[11px] text-amber-400/90">
-                      {yearDayBadges.championTopThree[1]
-                        ? `${CALENDAR_BADGE_EMOJI.champion2} ${formatChampionDate(yearDayBadges.championTopThree[1].date)}`
-                        : ''}
-                      {yearDayBadges.championTopThree[1] && yearDayBadges.championTopThree[2]
-                        ? ' — '
-                        : ''}
-                      {yearDayBadges.championTopThree[2]
-                        ? `${CALENDAR_BADGE_EMOJI.champion3} ${formatChampionDate(yearDayBadges.championTopThree[2].date)}`
-                        : ''}
-                    </p>
+                    <div className="calendar-scorebook-cpt-podium">
+                      {yearDayBadges.championTopThree[1] ? (
+                        <span>
+                          {CALENDAR_BADGE_EMOJI.champion2}{' '}
+                          <b>{formatChampionDate(yearDayBadges.championTopThree[1].date)}</b>
+                        </span>
+                      ) : null}
+                      {yearDayBadges.championTopThree[2] ? (
+                        <span>
+                          {CALENDAR_BADGE_EMOJI.champion3}{' '}
+                          <b>{formatChampionDate(yearDayBadges.championTopThree[2].date)}</b>
+                        </span>
+                      ) : null}
+                    </div>
                   ) : null}
-                  <p className="mt-2 text-[11px] text-amber-500/90">
-                    Touchez pour ouvrir ce jour sur le calendrier (performances en bas à gauche, au-dessus des barres ; repos en haut à droite).
+                  <p className="calendar-scorebook-cpt-hint">
+                    Touchez pour ouvrir ce jour sur le calendrier (performances en bas à gauche ; au-dessus des
+                    barres ; repos en haut à droite).
                   </p>
                 </button>
-              ) : yearDayBadges.stepsTopThree.length > 0 ? (
-                <div className="calendar-scorebook-tile p-4">
-                  <div className="calendar-scorebook-label mb-2 text-[11px]">
-                    {calendarBadgeLegendItems().map((item, idx) => (
-                      <span key={item.key}>
-                        {idx > 0 ? ' · ' : ''}
-                        {item.crown ? (
-                          <>
-                            <Crown className="mr-0.5 inline h-3 w-3 text-amber-300" aria-hidden />
-                            {item.label}
-                          </>
-                        ) : (
-                          <>
-                            {item.emoji} {item.label}
-                          </>
-                        )}
+              ) : (
+                <div>
+                  <h3 className="calendar-scorebook-cpt-best-title">
+                    <Crown className="h-5 w-5 shrink-0" aria-hidden />
+                    Meilleur jour
+                  </h3>
+                  <p className="calendar-scorebook-cpt-hint">Pas encore de jour champion pour cette année.</p>
+                </div>
+              )}
+            </div>
+            <div className="calendar-scorebook-cpt-badges" aria-label="Légende des badges calendrier">
+              {badgeLegendGroups.map((group) => (
+                <div key={group.title} className="calendar-scorebook-cpt-bgrp">
+                  <p>{group.title}</p>
+                  <div className="calendar-scorebook-cpt-chips">
+                    {group.items.map((item) => (
+                      <span key={item.key} title={`${group.title} · ${item.label}`}>
+                        <i>
+                          {item.crown ? <Crown className="inline h-3.5 w-3.5 text-[color:var(--csb-gold)]" aria-hidden /> : item.emoji}
+                        </i>
+                        {item.label}
                       </span>
                     ))}
                   </div>
-                  <p className="text-sm text-slate-400">Symboles sur les cases du calendrier ci-dessous.</p>
                 </div>
-              ) : null}
+              ))}
+            </div>
+          </div>
+
+          <div className="calendar-scorebook-cpt-gt">Records</div>
+          {(yearDayBadges.stepsTopThree[0] || longestStreakRange.length > 0) && (
+            <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {yearDayBadges.stepsTopThree[0] ? (
                 <button
                   type="button"
@@ -702,50 +1011,47 @@ const CalendarTab = () => {
               ) : null}
             </div>
           )}
-
-          {/* Statistiques principales */}
-          <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
-            {/* Total des séances */}
-            <div className="calendar-scorebook-tile p-4 text-center">
-              <div className="mb-2 flex items-center justify-center">
-                <Calendar className="mr-2 text-[color:var(--csb-accent)]" size={20} />
-                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.totalSessions')}</span>
+          <div className="calendar-scorebook-cpt-gt">Totaux</div>
+          <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="calendar-scorebook-ms" data-tone="rec">
+              <i className="calendar-scorebook-ms-ic">
+                <Calendar size={17} aria-hidden />
+              </i>
+              <div>
+                <b>{sessionStats.totalSessions}</b>
+                <span>{t('calendar.sessionCounter.totalSessions')}</span>
               </div>
-              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.totalSessions}</div>
-              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.trainingDays')}</div>
             </div>
-
-            {/* Total des exercices */}
-            <div className="calendar-scorebook-tile p-4 text-center">
-              <div className="mb-2 flex items-center justify-center">
-                <Target className="mr-2 text-[color:var(--csb-accent)]" size={20} />
-                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.totalExercises')}</span>
+            <div className="calendar-scorebook-ms" data-tone="mus">
+              <i className="calendar-scorebook-ms-ic">
+                <Target size={17} aria-hidden />
+              </i>
+              <div>
+                <b>{sessionStats.totalExercises}</b>
+                <span>{t('calendar.sessionCounter.totalExercises')}</span>
               </div>
-              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.totalExercises}</div>
-              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.exercisesCompleted')}</div>
             </div>
-
-            {/* Moyenne par séance */}
-            <div className="calendar-scorebook-tile p-4 text-center">
-              <div className="mb-2 flex items-center justify-center">
-                <Activity className="mr-2 text-[color:var(--csb-gold)]" size={20} />
-                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.avgPerSession')}</span>
+            <div className="calendar-scorebook-ms" data-tone="pk">
+              <i className="calendar-scorebook-ms-ic">
+                <Activity size={17} aria-hidden />
+              </i>
+              <div>
+                <b>{sessionStats.avgExercisesPerSession}</b>
+                <span>{t('calendar.sessionCounter.exercisesPerSession')}</span>
               </div>
-              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.avgExercisesPerSession}</div>
-              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.exercisesPerSession')}</div>
             </div>
-
-            {/* Séances cette semaine */}
-            <div className="calendar-scorebook-tile p-4 text-center">
-              <div className="mb-2 flex items-center justify-center">
-                <Flame className="mr-2 text-[color:var(--csb-b-o)]" size={20} />
-                <span className="calendar-scorebook-label text-sm">{t('calendar.sessionCounter.thisWeek')}</span>
+            <div className="calendar-scorebook-ms" data-tone="en">
+              <i className="calendar-scorebook-ms-ic">
+                <Flame size={17} aria-hidden />
+              </i>
+              <div>
+                <b>{sessionStats.sessionsThisWeek}</b>
+                <span>{t('calendar.sessionCounter.thisWeek')}</span>
               </div>
-              <div className="calendar-scorebook-tile-num text-3xl">{sessionStats.sessionsThisWeek}</div>
-              <div className="calendar-scorebook-label mt-1 text-xs">{t('calendar.sessionCounter.sessionsPer7Days')}</div>
             </div>
           </div>
 
+          <div className="calendar-scorebook-cpt-gt">Volume et endurance</div>
           {showCumulativeSummaryRow && (
             <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
               <div className="calendar-scorebook-tile p-4 text-center">
@@ -792,81 +1098,98 @@ const CalendarTab = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
                 {/* Boxe */}
                 {enduranceStats.byActivity.boxing.sessions > 0 && (
-                  <div className="bg-red-900/30 border border-red-500/30 rounded-lg p-3 text-center">
-                    <div className="flex items-center justify-center mb-1">
-                      <Dumbbell className="text-red-400 mr-1" size={16} />
-                      <span className="text-red-300 text-xs font-medium">{t('calendar.enduranceChallenges.boxing')}</span>
+                  <div className="calendar-scorebook-ms" data-tone="pk">
+                    <i className="calendar-scorebook-ms-ic">
+                      <Dumbbell size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.boxing.sessions}</b>
+                      <span>
+                        {t('calendar.enduranceChallenges.boxing')} · {enduranceStats.byActivity.boxing.reps}{' '}
+                        {t('calendar.enduranceChallenges.reps')}
+                      </span>
                     </div>
-                    <div className="text-lg font-bold text-white">{enduranceStats.byActivity.boxing.sessions}</div>
-                    <div className="text-xs text-red-400">{enduranceStats.byActivity.boxing.reps} {t('calendar.enduranceChallenges.reps')}</div>
                   </div>
                 )}
 
-                {/* Pompes */}
                 {(enduranceStats.byActivity.pushups.sessions > 0 ||
                   enduranceStats.byActivity.pushups.reps > 0) && (
                   <button
                     type="button"
                     onClick={() => requestOpenEnduranceSubTab('pushups')}
-                    className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3 text-center w-full cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition-all"
+                    className="calendar-scorebook-ms w-full text-left transition hover:brightness-110"
+                    data-tone="mus"
                   >
-                    <div className="flex items-center justify-center mb-1">
-                      <Activity className="text-blue-400 mr-1" size={16} />
-                      <span className="text-blue-300 text-xs font-medium">{t('calendar.enduranceChallenges.pushups')}</span>
+                    <i className="calendar-scorebook-ms-ic">
+                      <Activity size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.pushups.sessions}</b>
+                      <span>
+                        {t('calendar.enduranceChallenges.pushups')} · {enduranceStats.byActivity.pushups.reps}{' '}
+                        {t('calendar.enduranceChallenges.reps')}
+                      </span>
                     </div>
-                    <div className="text-lg font-bold text-white">{enduranceStats.byActivity.pushups.sessions}</div>
-                    <div className="text-xs text-blue-400">{enduranceStats.byActivity.pushups.reps} {t('calendar.enduranceChallenges.reps')}</div>
                   </button>
                 )}
 
-                {/* Natation */}
                 {enduranceStats.byActivity.swimming.sessions > 0 && (
                   <button
                     type="button"
                     onClick={() => requestOpenEnduranceSubTab('swimming')}
-                    className="bg-cyan-900/30 border border-cyan-500/30 rounded-lg p-3 text-center w-full cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 transition-all"
+                    className="calendar-scorebook-ms w-full text-left transition hover:brightness-110"
+                    data-tone="pas"
                   >
-                    <div className="flex items-center justify-center mb-1">
-                      <Target className="text-cyan-400 mr-1" size={16} />
-                      <span className="text-cyan-300 text-xs font-medium">{t('calendar.enduranceChallenges.swimming')}</span>
-                    </div>
-                    <div className="text-lg font-bold text-white">{enduranceStats.byActivity.swimming.sessions}</div>
-                    <div className="text-xs text-cyan-400">
-                      {Math.round(enduranceStats.byActivity.swimming.distance)}
-                      {t('calendar.enduranceChallenges.meters')}
+                    <i className="calendar-scorebook-ms-ic">
+                      <Target size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.swimming.sessions}</b>
+                      <span>
+                        {t('calendar.enduranceChallenges.swimming')} ·{' '}
+                        {Math.round(enduranceStats.byActivity.swimming.distance)}
+                        {t('calendar.enduranceChallenges.meters')}
+                      </span>
                     </div>
                   </button>
                 )}
 
-                {/* Corde à sauter */}
                 {enduranceStats.byActivity.jumprope.sessions > 0 && (
                   <button
                     type="button"
                     onClick={() => requestOpenEnduranceSubTab('jumprope')}
-                    className="bg-green-900/30 border border-green-500/30 rounded-lg p-3 text-center w-full cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-green-400/50 transition-all"
+                    className="calendar-scorebook-ms w-full text-left transition hover:brightness-110"
+                    data-tone="en"
                   >
-                    <div className="flex items-center justify-center mb-1">
-                      <Zap className="text-green-400 mr-1" size={16} />
-                      <span className="text-green-300 text-xs font-medium">{t('calendar.enduranceChallenges.jumpropeShort')}</span>
+                    <i className="calendar-scorebook-ms-ic">
+                      <Zap size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.jumprope.sessions}</b>
+                      <span>
+                        {t('calendar.enduranceChallenges.jumpropeShort')} ·{' '}
+                        {enduranceStats.byActivity.jumprope.jumps} {t('calendar.enduranceChallenges.jumps')}
+                      </span>
                     </div>
-                    <div className="text-lg font-bold text-white">{enduranceStats.byActivity.jumprope.sessions}</div>
-                    <div className="text-xs text-green-400">{enduranceStats.byActivity.jumprope.jumps} {t('calendar.enduranceChallenges.jumps')}</div>
                   </button>
                 )}
 
-                {/* Course */}
                 {enduranceStats.byActivity.running.sessions > 0 && (
                   <button
                     type="button"
                     onClick={() => requestOpenEnduranceSubTab('running')}
-                    className="bg-orange-900/30 border border-orange-500/30 rounded-lg p-3 text-center w-full cursor-pointer hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-orange-400/50 transition-all"
+                    className="calendar-scorebook-ms w-full text-left transition hover:brightness-110"
+                    data-tone="run"
                   >
-                    <div className="flex items-center justify-center mb-1">
-                      <Flame className="text-orange-400 mr-1" size={16} />
-                      <span className="text-orange-300 text-xs font-medium">{t('calendar.enduranceChallenges.running')}</span>
+                    <i className="calendar-scorebook-ms-ic">
+                      <Flame size={17} aria-hidden />
+                    </i>
+                    <div>
+                      <b>{enduranceStats.byActivity.running.sessions}</b>
+                      <span>
+                        {t('calendar.enduranceChallenges.running')} · {runningDistanceChallengeLabel}
+                      </span>
                     </div>
-                    <div className="text-lg font-bold text-white">{enduranceStats.byActivity.running.sessions}</div>
-                    <div className="text-xs text-orange-400">{runningDistanceChallengeLabel}</div>
                   </button>
                 )}
               </div>
@@ -939,85 +1262,37 @@ const CalendarTab = () => {
               </div>
               
               {/* Statistiques résumées */}
-              <div className="mt-4 border-t border-[#0F4C5C]/40 pt-4">
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <div className="text-lg font-bold text-white">{sessionStats.last7Days.reduce((a, b) => a + b, 0)}</div>
-                    <div className="text-xs text-teal-600">{t('calendar.activityChart.totalExercises')}</div>
-                  </div>
-                  <div>
-                    <div className="text-lg font-bold text-white">{sessionStats.last7Days.filter(count => count > 0).length}</div>
-                    <div className="text-xs text-teal-600">{t('calendar.activityChart.activeDays')}</div>
-                  </div>
-                  <div>
-                    <div className="text-lg font-bold text-white">
-                      {sessionStats.last7Days.length > 0 ? Math.round(sessionStats.last7Days.reduce((a, b) => a + b, 0) / sessionStats.last7Days.length) : 0}
-                    </div>
-                    <div className="text-xs text-teal-600">{t('calendar.activityChart.avgPerDay')}</div>
-                  </div>
+              <div className="calendar-scorebook-cpt-three mt-4 border-t border-[color:var(--csb-line)] pt-4">
+                <div>
+                  <b>{weekExerciseStats.total}</b>
+                  <span>{t('calendar.activityChart.totalExercises')}</span>
+                </div>
+                <div>
+                  <b>{weekExerciseStats.active}</b>
+                  <span>{t('calendar.activityChart.activeDays')}</span>
+                </div>
+                <div>
+                  <b>
+                    {sessionStats.last7Days.length > 0
+                      ? Math.round(weekExerciseStats.total / sessionStats.last7Days.length)
+                      : 0}
+                  </b>
+                  <span>{t('calendar.activityChart.avgPerDay')}</span>
                 </div>
               </div>
             </div>
           </div>
+          </div>
         </CardContent>
       </Card>
-
-      {/* Calendrier existant */}
-      {/* ✅ NOUVEAU : Légende des justifications */}
-      <Card variant="sport" className="calendar-scorebook-panel border-0 shadow-none">
-        <CardHeader className="border-b border-[color:var(--csb-line)]">
-          <CardTitle className="calendar-scorebook-heading text-sm">{t('calendar.legend.title')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="mb-3 flex flex-wrap items-center gap-3">
-            <div className="calendar-scorebook-label flex items-center gap-2 text-xs">
-              <i
-                className="inline-block rounded-lg border border-[color:var(--csb-line)] bg-[color:var(--csb-surface)]"
-                style={{ width: 26, height: 26 }}
-              />
-              Sans données
-            </div>
-            <div className="calendar-scorebook-label flex items-center gap-2 text-xs">
-              <i className="calendar-scorebook-legend-rest inline-block" />
-              Repos
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {Object.entries(JUSTIFICATION_REASONS).map(([, reason]) => {
-              const label = t(`justification.${reason}`);
-              const icon = JUSTIFICATION_ICONS[reason];
-              const hue =
-                reason === JUSTIFICATION_REASONS.MALADIE
-                  ? 'oklch(0.7 0.2 22)'
-                  : reason === JUSTIFICATION_REASONS.FLEMME
-                    ? 'oklch(0.77 0.17 55)'
-                    : reason === JUSTIFICATION_REASONS.PAS_LE_TEMPS
-                      ? 'oklch(0.88 0.16 95)'
-                      : reason === JUSTIFICATION_REASONS.REPOS
-                        ? 'oklch(0.73 0.15 245)'
-                        : 'oklch(0.72 0.17 300)';
-              return (
-                <div
-                  key={reason}
-                  className="calendar-scorebook-just-chip"
-                  style={{ '--csb-j': hue }}
-                >
-                  <span aria-hidden="true">{icon}</span>
-                  <span>{label}</span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="calendar-scorebook-label mt-3 text-xs">
-            {t('calendar.legend.description')}
-          </p>
-        </CardContent>
-      </Card>
-
-      <SportCalendarColorFactorsPanel
-        t={t}
-        volume7dKg={calendarLiftVolumeWindow.vol7}
-        volumeAllKg={calendarLiftVolumeWindow.allVol}
+        }
+        yearBottomSlot={
+          <SportCalendarColorFactorsPanel
+            t={t}
+            volume7dKg={calendarLiftVolumeWindow.vol7}
+            volumeAllKg={calendarLiftVolumeWindow.allVol}
+          />
+        }
       />
       </div>
     </div>

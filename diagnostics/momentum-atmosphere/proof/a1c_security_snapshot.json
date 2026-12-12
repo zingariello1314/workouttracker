@@ -1,0 +1,116 @@
+{
+  "results": [
+    {
+      "case": "cmd_no_token",
+      "status": 401,
+      "body": "{\"detail\":\"jeton Atmosphere lab requis\"}"
+    },
+    {
+      "case": "snapshot_bad_origin",
+      "status": 403,
+      "body": "{\"detail\":\"Origin non autorisée\"}"
+    },
+    {
+      "case": "lab_session",
+      "status": 200,
+      "hasToken": true
+    },
+    {
+      "case": "cmd_no_consent",
+      "status": 403,
+      "body": "{\"detail\":\"consentement commandes requis\"}"
+    },
+    {
+      "case": "audio_no_consent",
+      "status": 403,
+      "body": "{\"detail\":\"consentement audio requis\"}"
+    },
+    {
+      "case": "cmd_bad_token",
+      "status": 401,
+      "body": "{\"detail\":\"jeton Atmosphere invalide\"}"
+    },
+    {
+      "case": "snapshot_ok",
+      "status": 200,
+      "selected": {
+        "title": "Valentino",
+        "artist": "AM La Scampia",
+        "positionMs": 32841,
+        "durationMs": 160587,
+        "timelineReliable": true,
+        "nativeTypes": {
+          "position": "timedelta",
+          "end": "timedelta"
+        },
+        "controls": {
+          "play": true,
+          "pause": false,
+          "next": true,
+          "previous": true,
+          "seek": true
+        },
+        "state": "paused"
+      }
+    },
+    {
+      "case": "grant_control",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "controlAllowed": true,
+        "updatedAt": "2026-12-11T22:01:51.207471+00:00",
+        "message": "Commandes autorisées."
+      }
+    },
+    {
+      "case": "cmd_pause",
+      "status": 200,
+      "ok": false,
+      "error": "command_not_supported",
+      "nativeAccepted": null,
+      "observedState": null
+    },
+    {
+      "case": "cmd_play",
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "nativeAccepted": true,
+      "observedState": "playing"
+    },
+    {
+      "case": "cmd_next",
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "nativeAccepted": true,
+      "observedState": "playing"
+    },
+    {
+      "case": "cmd_previous",
+      "status": 200,
+      "ok": true,
+      "error": null,
+      "nativeAccepted": true,
+      "observedState": "playing"
+    },
+    {
+      "case": "revoke_control",
+      "status": 200
+    },
+    {
+      "case": "kill",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "killed": true
+      }
+    },
+    {
+      "case": "cmd_after_kill",
+      "status": 401,
+      "body": "{\"detail\":\"session lab expirée ou absente\"}"
+    }
+  ]
+}

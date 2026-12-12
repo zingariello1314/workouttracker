@@ -1,0 +1,26 @@
+{
+  "schema": "momentum.q03.prescriptionContract.v1",
+  "authorityOrder": [
+    "calendarDayPlanSnapshots with planCompareEligible / proven",
+    "programRevisionLog revision applicable at date (P34 DEMONSTRATED/PROBABLE)",
+    "never: live activeProgram.schedule applied backward (CURRENT_ONLY → abstain)"
+  ],
+  "types": {
+    "1_dated_demonstrable": "Frozen snapshot eligible or journal-proven revision at dateStr",
+    "2_current_without_historical_proof": "activeProgram.schedule / UI program",
+    "5_absent": "No snapshot, before journalIntroducedAt, no activation coverage",
+    "6_hypothesis": "Reconstructed / provisional forecast — not for compliance claims"
+  },
+  "fieldsRequiredForComplianceClaim": [
+    "dateStr",
+    "programId or programIdentity",
+    "planned exercises with storage ids",
+    "planCompareEligible or DAY_PLAN_PROOF.DEMONSTRATED",
+    "capturedAt or revision.effectiveFrom"
+  ],
+  "liveEdition": {
+    "fingerprint": "a58e35de",
+    "demonstrableHistoricalPrescriptions": 0,
+    "publishedAbstentionKinds": ["disc_plan_data_insufficient", "disc_program_revision_journal_limit"]
+  }
+}

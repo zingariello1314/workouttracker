@@ -1,0 +1,30 @@
+{
+  "schema": "momentum.q04.beforeAfter.v1",
+  "cases": [
+    {
+      "id": "q03_contract_wiring",
+      "before": "classifyPrescribedRealizedDay only in unit tests",
+      "after": "invoked in detectDiscoveries; q03Situations on disc_program_practice when historical plans exist"
+    },
+    {
+      "id": "p33_p34_capture",
+      "before": "already wired (freezeDayPlan + prepareProgramMutationBundle)",
+      "after": "unchanged — no invented history"
+    },
+    {
+      "id": "dips_totals_vs_means",
+      "before": "parallel could say fourchette proche on window totals only",
+      "after": "cycleRelation.proseHint when totals near & means diverge (publishAsPrimaryThesis)"
+    },
+    {
+      "id": "hyper_stability",
+      "before": "habitual thesis in parallel 2C",
+      "after": "classifyCycleStabilityReading exposes LOCALIZED_EXCEPTION vs DURABLE_TRANSFORMATION explicitly"
+    },
+    {
+      "id": "observed_vs_prescribed",
+      "before": "risk of reading weekday pairs as forever-prescribed A days",
+      "after": "explicit layers OBSERVED vs PRESCRIBED_LIVE vs PRESCRIBED_HISTORICAL"
+    }
+  ]
+}

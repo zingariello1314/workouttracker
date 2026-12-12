@@ -778,7 +778,11 @@ export function narrateFromComposedEvidence(composed, discovery = {}, { getExerc
   const lexicon = composed.lexicon || { maySayPerformance: false };
   const dir = resolveVolumeDirection(composed);
 
+  // Q06 — si Q05 démontre une hausse dimensionnelle de charge (reps stables),
+  // ne pas laisser la direction volume-flat dicter le titre.
+  const dimensionalTitle = dimensionalLoadTitleFromMetrics(discovery, name);
   let title =
+    dimensionalTitle ||
     titleFromComposedEvidence(composed, { name }) ||
     discovery.title ||
     name;
@@ -942,6 +946,27 @@ function shouldPreserveProgramThesis(discovery) {
   );
 }
 
+/** Q06 — carte émise pour thèse dimensionnelle : ne pas laisser F4 (volume flat) l’écraser. */
+function shouldPreserveDimensionalLoadThesis(discovery) {
+  return discovery?.metrics?.q06LoadDimensional === true;
+}
+
+function dimensionalLoadTitleFromMetrics(discovery, name) {
+  const lsr = discovery?.metrics?.loadSeriesReps;
+  if (!lsr?.mayClaimGlobalProgress) return null;
+  const reading = String(lsr.primaryReading || '');
+  if (reading !== 'load_up_reps_stable' && reading !== 'reps_up_load_stable') return null;
+  const label =
+    name ||
+    discovery?.metrics?.name ||
+    discovery?.metrics?.exerciseName ||
+    'Cet exercice';
+  if (reading === 'reps_up_load_stable') {
+    return `${label} : répétitions en hausse à charge comparable`;
+  }
+  return `${label} : charge en hausse à répétitions stables`;
+}
+
 export function applyComposedNarrationToDiscovery(discovery, { getExerciseNameById = null } = {}) {
   if (!discovery?.metrics?.composedEvidence?.composed) return discovery;
   if (shouldPreserveProgramThesis(discovery)) {
@@ -953,6 +978,22 @@ export function applyComposedNarrationToDiscovery(discovery, { getExerciseNameBy
           used: false,
           abstained: true,
           abstainReasons: ['preserve_structural_body'],
+          depth: 'none'
+        }
+      }
+    };
+  }
+  if (shouldPreserveDimensionalLoadThesis(discovery)) {
+    return {
+      ...discovery,
+      title: discovery.title || dimensionalLoadTitleFromMetrics(discovery) || discovery.title,
+      body: discovery.body,
+      metrics: {
+        ...(discovery.metrics || {}),
+        f4Narration: {
+          used: false,
+          abstained: true,
+          abstainReasons: ['preserve_dimensional_load_thesis'],
           depth: 'none'
         }
       }

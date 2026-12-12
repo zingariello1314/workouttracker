@@ -1,0 +1,25 @@
+{
+  "schema": "momentum.q03.openIssues.v1",
+  "items": [
+    {
+      "id": "no_frozen_plans_on_live_edition",
+      "severity": "blocker_for_full_q03_publication",
+      "note": "a58e35de has schedule but 0 calendarDayPlanSnapshots and no programRevisionLog. Compliance claims must abstain (G)."
+    },
+    {
+      "id": "progress_card_lists_arc_sessionReps_in_ov",
+      "severity": "P1_editorial",
+      "note": "disc_exercise_progress OV still lists 8 sessionReps dates while sessionCount=21 — dual referent OK but inspection UX can confuse; not a wrong 975."
+    },
+    {
+      "id": "q03_classifier_not_yet_consumed_by_detectDiscoveries",
+      "severity": "P1",
+      "note": "Contract module exists and is tested; optional wiring into narrative metrics can wait until frozen plans exist to avoid empty ceremony."
+    },
+    {
+      "id": "q04_q05_not_implemented",
+      "severity": "by_design",
+      "note": "Conception only — see Q04_CONCEPTION_CYCLE.md and Q05_CONCEPTION_CHARGE_SERIES_REPS.md"
+    }
+  ]
+}

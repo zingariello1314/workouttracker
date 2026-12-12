@@ -1,0 +1,37 @@
+{
+  "surface": "atmosphere-a1-consolidation",
+  "capturedAt": "2026-12-11T22:05:00+00:00",
+  "report": "diagnostics/momentum-atmosphere/A1_CONSOLIDATION_REPORT.md",
+  "environment": {
+    "os": "Windows 10.0.26300 (26H2)",
+    "python": "3.13.9 64-bit (.venv)",
+    "audioPackage": "capture-system-or-process-audio==1.4.1",
+    "audioLicense": "Apache-2.0"
+  },
+  "artifacts": [
+    "a1c_security_snapshot.json",
+    "a1c_audio_smoke.json",
+    "a1c_audio_matrix.md",
+    "timeline_native_dump_a1c.json",
+    "a1c_perf.json",
+    "a1c_capture_1.png",
+    "a1c_capture_2.png",
+    "a1c_capture_3.png"
+  ],
+  "verdicts": {
+    "musicalBridge": "GO",
+    "realAudio": "GO",
+    "timeline": "GO",
+    "security": "GO",
+    "performance": "GO_CONDITIONAL",
+    "art": "GO_CONDITIONAL",
+    "a1Closure": "GO",
+    "a2Started": false
+  },
+  "highlights": {
+    "timelineReliableLive": true,
+    "spotifyProcessCapture": "Spotify.exe",
+    "commandsVerified": ["play", "next", "previous"],
+    "negativeSecurity": ["401_no_token", "403_bad_origin", "403_no_consent", "401_after_kill"]
+  }
+}

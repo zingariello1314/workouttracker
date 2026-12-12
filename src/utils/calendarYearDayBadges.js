@@ -245,20 +245,27 @@ function appendWeekHonorBadges(items, dateStr, badges) {
 
 /** Échelle de taille des emojis : plus de colonnes année → plus petit (surtout 3–5 colonnes). */
 export function calendarBadgeSizeScale({ compact = false, yearColumns = 3, isMonthView = false } = {}) {
-  if (isMonthView) return 1.38;
-  if (!compact) return 1.25;
+  // Mois : ~1.0 → ~11px (maquette `.pf` ≈ cfs-2). Le clip case+glyph évite le débordement.
+  if (isMonthView) return 1;
+  if (!compact) return 1.05;
   const cols = Math.max(1, Math.min(5, Number(yearColumns) || 3));
-  if (cols <= 2) return 0.98;
-  return Math.max(0.5, 0.9 - (cols - 3) * 0.11);
+  if (cols <= 2) return 0.92;
+  return Math.max(0.52, 0.86 - (cols - 3) * 0.1);
 }
 
-/** Réduction supplémentaire quand plusieurs badges sur une petite case (vue année). */
-export function calendarBadgeCountScale(badgeCount, { compact = false } = {}) {
+/** Réduction quand plusieurs badges sur une petite case (mois + année). */
+export function calendarBadgeCountScale(badgeCount, { compact = false, isMonthView = false } = {}) {
   const n = Math.max(0, Number(badgeCount) || 0);
-  if (!compact || n <= 1) return 1;
-  if (n >= 4) return 0.58;
-  if (n >= 3) return 0.68;
-  return 0.84;
+  if (n <= 1) return 1;
+  if (isMonthView) {
+    if (n >= 4) return 0.72;
+    if (n >= 3) return 0.84;
+    return 0.94;
+  }
+  if (!compact) return n >= 3 ? 0.8 : 0.92;
+  if (n >= 4) return 0.62;
+  if (n >= 3) return 0.74;
+  return 0.88;
 }
 
 function formatSteps(n) {

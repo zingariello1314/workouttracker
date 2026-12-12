@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Award, ChevronDown, ChevronUp, RefreshCw, Save, Settings2, Zap } from 'lucide-react';
+import { Award, ChevronDown, ChevronUp, Flag, RefreshCw, Save, Settings2, Zap } from 'lucide-react';
 import { useWorkout } from '../../../../context/WorkoutContext';
 import { useTranslation } from '../../../../utils/translations';
 import { getDateStr } from '../../../../utils/dateUtils';
@@ -18,13 +18,23 @@ import {
 import { buildWorkoutAfterEnduranceSession } from '../../../../services/endurance/enduranceSessionPersist';
 import {
   defaultPushupFormFromChallenge,
-  resolvePushupChallengePlannedReps
+  formatPushupSessionBreakdown,
+  resolvePushupChallengePlannedReps,
+  resolvePushupSessionTotalReps
 } from '../../../../services/endurance/pushupSessionUtils';
 import { createDefaultFormState } from '../../../../services/endurance/enduranceFormSchema';
 import EnduranceSessionForm from '../../EnduranceTab/components/EnduranceSessionForm.jsx';
 import { hasExerciseVariations } from '../../../../utils/exerciseVariationResolver';
 import { invalidateSportXpCache } from '../../../../hooks/useSportXP';
 import { isConfirmedSave, saveOutcomeNotice } from '../../../../services/workout/saveOutcome';
+import {
+  readGarminActivityDateOverrides,
+  resolveSessionCalendarDate
+} from '../../../../utils/sessionCalendarDate';
+import {
+  formatMinSecLabel,
+  resolveEnduranceDurationSeconds
+} from '../../../../utils/sport/durationInputUtils';
 
 function plannedHintForChallenge(challenge) {
   const sets = challenge.goalSetCount;
@@ -374,6 +384,15 @@ export default function PushupChallengeTodayPanel({ date }) {
   const allShown = useMemo(() => [...due, ...offSchedule], [due, offSchedule]);
   const offScheduleIds = useMemo(() => new Set(offSchedule.map((c) => String(c.id))), [offSchedule]);
 
+  const sessionsDoneToday = useMemo(() => {
+    const list = data?.enduranceData?.sessions?.pushups || [];
+    const overrides = readGarminActivityDateOverrides(data);
+    return list.filter((s) => {
+      const y = resolveSessionCalendarDate(s, overrides) || String(s?.date || '').slice(0, 10);
+      return y === dateStr;
+    });
+  }, [data, dateStr]);
+
   useEffect(() => {
     setForms((prev) => {
       const next = { ...prev };
@@ -496,78 +515,162 @@ export default function PushupChallengeTodayPanel({ date }) {
     );
   }
 
-  if (allShown.length === 0) return null;
+  if (allShown.length === 0 && sessionsDoneToday.length === 0) return null;
 
-  return (
-    <div className="today-module-card today-pushup-panel rounded-xl border-2 border-amber-500/35 bg-black p-5 shadow-lg space-y-4">
-      <div className="flex items-center gap-2">
-        <Award className="h-5 w-5 text-amber-300" />
-          <h3 className="text-lg font-semibold text-white">
-            {t('today.pushupChallenge.title', 'Défis pompes — aujourd’hui')}
-          </h3>
-      </div>
-      <p className="text-xs text-slate-400 max-w-2xl">
-        {t(
-          'today.pushupChallenge.hint',
-          'Enregistre ta séance (séries × reps modifiables). Tu peux aussi t’entraîner un jour « repos » et recaler le rythme.'
+  const doneBanner =
+    sessionsDoneToday.length > 0 ? (
+      <section
+        className="calendar-scorebook-challenge-done-panel"
+        data-testid="pushup-challenge-done-banner"
+        aria-label={t(
+          'today.pushupChallenge.doneTodayTitle',
+          'Défi accompli ce jour — séance(s) enregistrée(s)'
         )}
-      </p>
-      {saveNotice ? (
-        <p className="text-sm text-amber-200" role="status">
-          {saveNotice}
-        </p>
-      ) : null}
-
-      {due.map((challenge) => {
-        const id = String(challenge.id);
-        const form = forms[id];
-        if (!form) return null;
-        return (
-          <PushupChallengeCard
-            key={challenge.id}
-            challenge={challenge}
-            dateStr={dateStr}
-            data={data}
-            form={form}
-            setForms={setForms}
-            saving={saving}
-            onSave={onSave}
-            offSchedule={false}
-            t={t}
-            setSelectedExercise={setSelectedExercise}
-            setShowExerciseVariations={setShowExerciseVariations}
-          />
-        );
-      })}
-
-      {offSchedule.length > 0 ? (
-        <div className="space-y-3 pt-1">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-            {t('today.pushupChallenge.offScheduleSection', 'Hors planning — séance possible')}
+      >
+        <div className="calendar-scorebook-challenge-done-head">
+          <Flag className="h-4 w-4 shrink-0" aria-hidden />
+          <div>
+            <div className="ttl">
+              {t(
+                'today.pushupChallenge.doneTodayTitle',
+                'Défi accompli ce jour — séance(s) enregistrée(s)'
+              )}
+            </div>
+            <p className="sub">
+              {t(
+                'today.pushupChallenge.doneTodayHint',
+                'Tu peux enregistrer une autre séance ci-dessous si tu veux.'
+              )}
+            </p>
           </div>
-          {offSchedule.map((challenge) => {
-            const id = String(challenge.id);
-            const form = forms[id];
-            if (!form) return null;
+        </div>
+        <div className="calendar-scorebook-challenge-done-list">
+          {sessionsDoneToday.map((session, idx) => {
+            const total = resolvePushupSessionTotalReps(session);
+            const breakdown = formatPushupSessionBreakdown(session);
+            const durationSec = resolveEnduranceDurationSeconds(session.duration);
+            const durationLabel =
+              durationSec > 0 ? formatMinSecLabel(durationSec, '') : '';
             return (
-              <PushupChallengeCard
-                key={challenge.id}
-                challenge={challenge}
-                dateStr={dateStr}
-                data={data}
-                form={form}
-                setForms={setForms}
-                saving={saving}
-                onSave={onSave}
-                offSchedule={offScheduleIds.has(id)}
-                t={t}
-                setSelectedExercise={setSelectedExercise}
-                setShowExerciseVariations={setShowExerciseVariations}
-              />
+              <article
+                key={`done-${session.id || idx}`}
+                className="calendar-scorebook-challenge-done"
+              >
+                <div className="hd">
+                  <Award className="h-4 w-4" aria-hidden />
+                  {session.time
+                    ? `${session.date || dateStr} · ${session.time}`
+                    : session.date || dateStr}
+                </div>
+                <div className="metrics">
+                  <span>
+                    Total <strong>{total} reps</strong>
+                  </span>
+                  {breakdown ? (
+                    <span>
+                      Séries × reps <strong>{breakdown}</strong>
+                    </span>
+                  ) : null}
+                  {durationLabel ? (
+                    <span>
+                      Durée <strong>{durationLabel}</strong>
+                    </span>
+                  ) : null}
+                </div>
+              </article>
             );
           })}
         </div>
-      ) : null}
+      </section>
+    ) : null;
+
+  if (allShown.length === 0) {
+    return doneBanner;
+  }
+
+  return (
+    <div className="calendar-scorebook-challenge-stack" data-testid="pushup-challenge-day-stack">
+      {doneBanner}
+      <div className="today-module-card today-pushup-panel calendar-scorebook-panel calendar-scorebook-panel-pad space-y-4 border border-[color:var(--csb-line)] shadow-none">
+        <div className="flex items-center gap-2">
+          <Award className="h-5 w-5 text-[color:var(--csb-gold)]" />
+          <h3 className="calendar-scorebook-heading m-0 text-lg normal-case tracking-normal">
+            {sessionsDoneToday.length > 0
+              ? t(
+                  'today.pushupChallenge.titleAnother',
+                  'Enregistrer une autre séance'
+                )
+              : t('today.pushupChallenge.title', 'Défis pompes — aujourd’hui')}
+          </h3>
+        </div>
+        <p className="calendar-scorebook-label m-0 max-w-2xl text-xs">
+          {sessionsDoneToday.length > 0
+            ? t(
+                'today.pushupChallenge.hintAnother',
+                'Le défi du jour est déjà coché ci-dessus. Tu peux quand même saisir une séance supplémentaire ici.'
+              )
+            : t(
+                'today.pushupChallenge.hint',
+                'Enregistre ta séance (séries × reps modifiables). Tu peux aussi t’entraîner un jour « repos » et recaler le rythme.'
+              )}
+        </p>
+        {saveNotice ? (
+          <p className="text-sm text-amber-200" role="status">
+            {saveNotice}
+          </p>
+        ) : null}
+
+        {due.map((challenge) => {
+          const id = String(challenge.id);
+          const form = forms[id];
+          if (!form) return null;
+          return (
+            <PushupChallengeCard
+              key={challenge.id}
+              challenge={challenge}
+              dateStr={dateStr}
+              data={data}
+              form={form}
+              setForms={setForms}
+              saving={saving}
+              onSave={onSave}
+              offSchedule={false}
+              t={t}
+              setSelectedExercise={setSelectedExercise}
+              setShowExerciseVariations={setShowExerciseVariations}
+            />
+          );
+        })}
+
+        {offSchedule.length > 0 ? (
+          <div className="space-y-3 pt-1">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-[color:var(--csb-lbl)]">
+              {t('today.pushupChallenge.offScheduleSection', 'Hors planning — séance possible')}
+            </div>
+            {offSchedule.map((challenge) => {
+              const id = String(challenge.id);
+              const form = forms[id];
+              if (!form) return null;
+              return (
+                <PushupChallengeCard
+                  key={challenge.id}
+                  challenge={challenge}
+                  dateStr={dateStr}
+                  data={data}
+                  form={form}
+                  setForms={setForms}
+                  saving={saving}
+                  onSave={onSave}
+                  offSchedule={offScheduleIds.has(id)}
+                  t={t}
+                  setSelectedExercise={setSelectedExercise}
+                  setShowExerciseVariations={setShowExerciseVariations}
+                />
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

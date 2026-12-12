@@ -1,0 +1,16 @@
+{
+  "schema": "momentum.q03.repoRevision.v1",
+  "committed": false,
+  "m3": "not_signed_not_reopened",
+  "filesAdded": [
+    "src/utils/sport/q03PrescribedRealizedContract.js",
+    "src/utils/sport/__tests__/q03PrescribedRealizedContract.test.js",
+    "diagnostics/qualite-convergence-2026-12-10/q03-prescrit-realise/*"
+  ],
+  "filesModified": [
+    "src/utils/sport/recapMetricContract.js"
+  ],
+  "destructiveIdb": false,
+  "newProducer": false,
+  "editionStill": "a58e35de"
+}

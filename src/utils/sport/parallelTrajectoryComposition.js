@@ -13,6 +13,7 @@ import {
 } from './recapMetricContract';
 import { ASSERTION_SCOPE, KINSHIP_CONFIDENCE, attachAssertionScope } from './movementIdentity';
 import { getDayPlanSnapshot } from '../calendarDayPlanSnapshot';
+import { enrichParallelWithCycleRelation } from './q04CycleRelationEngine.js';
 
 /**
  * Lit la prescription historique depuis calendarDayPlanSnapshots pour un storageId.
@@ -885,6 +886,7 @@ export function applyParallelTrajectoryComposition(
         windowTotalReps: sessionSum != null ? sessionSum : fp.reps ?? null,
         prevWindowTotalReps: sessionSum != null ? null : fp.prevReps ?? null,
         fingerprintSessionCount: fp.sessionCount ?? null,
+        sessions,
         quantified: reps.length > 0
       };
     });
@@ -1075,6 +1077,18 @@ export function applyParallelTrajectoryComposition(
       proximityBit = `Les occurrences ${ofName} présentent des volumes distincts à comparer.`;
     }
 
+    // Q04 — lecture cycle observé (totaux proches ≠ mêmes moyennes / stabilité / exceptions).
+    const cycleRelation = enrichParallelWithCycleRelation({
+      slotPopulations,
+      habitual,
+      narrativeVolumeBasis,
+      planProvenance: programCtx.planProvenance || null,
+      occurrenceCount
+    });
+    if (cycleRelation.proseHint && cycleRelation.publishAsPrimaryThesis) {
+      proximityBit = `${proximityBit} ${cycleRelation.proseHint}`;
+    }
+
     const programBit = programCtx.eligible
       ? `La proximité reflète surtout la fidélité à une même prescription de programme, pas automatiquement une divergence de progression entre ${occurrenceNoun}.`
       : null;
@@ -1235,6 +1249,7 @@ export function applyParallelTrajectoryComposition(
                   : 'unstable_or_mixed'
             }
           : null,
+        cycleRelation,
         slotPopulations,
         // Sujet = trajectoires réelles, pas period_activity
         subjectKey: `parallel:${uniqueSubjects.slice().sort().join('+')}`,

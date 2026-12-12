@@ -1,0 +1,51 @@
+{
+  "schema": "momentum.q03.dips975.v1",
+  "fingerprint": "a58e35de",
+  "rawProofFromLIVE_INPUTS": {
+    "exerciseId": "503",
+    "name": "Dips",
+    "lifetimeSessions": 24,
+    "lifetimeReps": 1087,
+    "window6m": { "start": "2026-06-12", "end": "2026-12-11", "sessions": 21, "reps": 975 },
+    "parallelObservation": { "start": "2026-08-10", "end": "2026-12-04", "sessions": 13, "reps": 612 },
+    "narrativeArcLast8": {
+      "dates": ["2026-10-02","2026-10-16","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04"],
+      "repsEach": 48,
+      "sum": 384,
+      "role": "arc_stability_subset_not_window_population"
+    }
+  },
+  "cards": {
+    "disc_repertoire": {
+      "metric": "repsNow:ex:503=975",
+      "population": "single_storage_id in presentation period 6m",
+      "verdict": "LEGITIMATE",
+      "note": "Same 6m window sum as progress windowTotalReps"
+    },
+    "disc_exercise_progress": {
+      "metric": "windowTotalReps=975 sessionCount=21 mean=46.4",
+      "bodyMentions": "≈48/session stability + frequency 3→21; lists 8 sessionReps dates",
+      "verdict": "LEGITIMATE_DUAL_REFERENT",
+      "note": "8 dates = interpreting arc (progress mode slice); 21 = primary window. Not a narration error if referents stay distinct."
+    },
+    "disc_composed_parallel_trajectories": {
+      "metric": "slotWindowTotal:ex:503=612 (13 sessions)",
+      "population": "occurrence_session_sum in observation window Aug10–Dec04",
+      "verdict": "LEGITIMATE_OTHER_POPULATION",
+      "note": "Must not be used to declare 975 incorrect"
+    }
+  },
+  "memberFingerprints": {
+    "observedResidue": "sum_mean_sample_mismatch total=975 mean=46.4 sampleSize=8",
+    "cause": "truncated inSelectedWindow date list (arc) overrode explicit sessionCount=21 in resolvePrimaryWindowSessionPopulation",
+    "consumers": ["parallelTrajectoryComposition.sessionFingerprint", "inspector metrics dump", "validateSumMeanSampleConsistency"],
+    "publishedClaimImpact": "none — parallel OV remain 612/660",
+    "fix": {
+      "file": "src/utils/sport/recapMetricContract.js",
+      "change": "authoritative sessionCount overrides truncated inSelectedWindow / windowDates lists",
+      "test": "src/utils/sport/__tests__/q03PrescribedRealizedContract.test.js"
+    }
+  },
+  "doNotDelete975": true,
+  "q02Reopen": false
+}

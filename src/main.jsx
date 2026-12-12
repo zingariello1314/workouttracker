@@ -12,6 +12,16 @@ function shouldMountAnatomyPreviewCapture() {
   const h = window.location.hostname
   return h === 'localhost' || h === '127.0.0.1'
 }
+
+/** Laboratoire Atmosphere (A0) — n’écrase pas l’écran de verrouillage / Welcome Gate. */
+function shouldMountAtmosphereLab() {
+  if (typeof window === 'undefined') return false
+  const q = new URLSearchParams(window.location.search)
+  if (q.get('atmosphereLab') !== '1') return false
+  if (import.meta.env.DEV) return true
+  const h = window.location.hostname
+  return h === 'localhost' || h === '127.0.0.1'
+}
 import './styles/sidebar-dashboard-offset.css'
 import './styles/sidebar-module-themes.css'
 
@@ -233,7 +243,11 @@ if (typeof window !== 'undefined') {
 
 const rootEl = document.getElementById('root')
 
-if (shouldMountAnatomyPreviewCapture()) {
+if (shouldMountAtmosphereLab()) {
+  import('./dev/atmosphereLab/AtmosphereLabRoot.jsx').then(({ default: AtmosphereLabRoot }) => {
+    ReactDOM.createRoot(rootEl).render(<AtmosphereLabRoot />)
+  })
+} else if (shouldMountAnatomyPreviewCapture()) {
   import('./dev/AnatomyPreviewCaptureRoot.jsx').then(({ default: AnatomyPreviewCaptureRoot }) => {
     ReactDOM.createRoot(rootEl).render(<AnatomyPreviewCaptureRoot />)
   })

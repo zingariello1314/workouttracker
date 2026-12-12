@@ -1,0 +1,81 @@
+{
+  "schema": "momentum.q06.competingHypotheses.v1",
+  "fingerprintDigest": "a58e35de",
+  "note": "Statuts distincts : evaluated / rejected / not_examined. Aucune exécution inventée.",
+  "cases": [
+    {
+      "id": "dips_3m_totals_vs_means",
+      "phenomenon": "Dips vendredi vs lundi (384/8 vs 360/11)",
+      "hypotheses": [
+        {
+          "id": "totals_proximity",
+          "status": "evaluated_published",
+          "result": "Totaux proches — vrai ; reste amorce structurelle du titre consolidé"
+        },
+        {
+          "id": "means_gap",
+          "status": "evaluated_published_in_body",
+          "result": "Moyennes 48 vs 32,7 — Q04 injecté dans le corps ; autoPriorityBonus=false"
+        },
+        {
+          "id": "force_means_as_main_title",
+          "status": "not_examined_as_auto_rule",
+          "result": "Pas de règle universelle « toujours les moyennes » — cas inverse à préserver ; titre → Q07"
+        }
+      ]
+    },
+    {
+      "id": "oiseaux_6m_load_vs_volume_flat",
+      "phenomenon": "Charge 3,5→4 kg, reps stables",
+      "hypotheses": [
+        {
+          "id": "volume_per_session_stable",
+          "status": "evaluated_demoted_when_masking_load",
+          "result": "Vrai sur les reps ; −14 éditorial si c’est la thèse principale alors que load↑ est démontré"
+        },
+        {
+          "id": "load_up_reps_stable",
+          "status": "evaluated_published",
+          "result": "Carte q06LoadDimensional émise ; F4 préservé ; réserve 6m rang 29"
+        },
+        {
+          "id": "global_sport_progress",
+          "status": "rejected",
+          "result": "mayClaimGlobalProgress ≠ progression globale ; prose explicite"
+        }
+      ]
+    },
+    {
+      "id": "curl_zottman_load",
+      "phenomenon": "Charge reconstruite / non comparable",
+      "hypotheses": [
+        {
+          "id": "claim_load_progress",
+          "status": "rejected",
+          "result": "not_comparable — abstention correcte"
+        },
+        {
+          "id": "installation_emergence",
+          "status": "evaluated_published_reserve",
+          "result": "Carte installation/émergence légitime sans affirmation de charge"
+        }
+      ]
+    },
+    {
+      "id": "hyper_habitual_vs_mean",
+      "phenomenon": "Hyperextension ~48 avec exceptions 24",
+      "hypotheses": [
+        {
+          "id": "habitual_with_exceptions",
+          "status": "evaluated_published_priority",
+          "result": "Thèse stabilité/exceptions publiée — plus informative qu’une moyenne seule"
+        },
+        {
+          "id": "auto_prefer_stability",
+          "status": "not_installed",
+          "result": "Pas de préférence automatique universelle pour la stabilité"
+        }
+      ]
+    }
+  ]
+}

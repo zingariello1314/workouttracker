@@ -15,18 +15,21 @@ const STOPS = [
 ];
 
 /**
- * Palette Sport « carnet de scores » (maquette) : froid → chaud, sans vert.
- * Alignée sur l’échelle oklch du mockup (--k1…--k7).
+ * Palette Sport intensité : vert → jaune → orange → rouge (lisible au premier coup d’œil).
+ * Plus de cyan / violet / rose sur l’échelle d’intensité.
  */
 const SPORT_SCOREBOOK_STOPS = [
-  { u: 0, L: 0.92, C: 0.06, H: 215 },
-  { u: 0.16, L: 0.8, C: 0.13, H: 238 },
-  { u: 0.32, L: 0.62, C: 0.2, H: 275 },
-  { u: 0.48, L: 0.6, C: 0.25, H: 328 },
-  { u: 0.64, L: 0.79, C: 0.17, H: 62 },
-  { u: 0.8, L: 0.64, C: 0.25, H: 36 },
-  { u: 1, L: 0.46, C: 0.23, H: 20 }
+  { u: 0, L: 0.88, C: 0.13, H: 145 },
+  { u: 0.16, L: 0.8, C: 0.16, H: 138 },
+  { u: 0.32, L: 0.83, C: 0.17, H: 112 },
+  { u: 0.48, L: 0.85, C: 0.18, H: 95 },
+  { u: 0.64, L: 0.76, C: 0.18, H: 62 },
+  { u: 0.8, L: 0.64, C: 0.2, H: 42 },
+  { u: 1, L: 0.48, C: 0.21, H: 25 }
 ];
+
+/** Jour avec données (Garmin / pas / kcal…) mais sans séance enregistrée. */
+export const CALENDAR_SPORT_DATA_ONLY_COLOR = 'oklch(0.82 0.09 230)';
 
 function lerp(a, b, w) {
   return a + (b - a) * w;
@@ -54,7 +57,7 @@ export function calendarHeatmapCompositeBackground(u) {
   });
 }
 
-/** Fond des cases Sport (calendrier heatmap) — esthétique scorebook. */
+/** Fond des cases Sport (calendrier heatmap) — intensité verte → rouge. */
 export function calendarSportScorebookBackground(u) {
   return sampleStops(SPORT_SCOREBOOK_STOPS, u, (a, b, w) => {
     const L = lerp(a.L, b.L, w);
@@ -66,9 +69,9 @@ export function calendarSportScorebookBackground(u) {
 
 /**
  * Numéro de jour lisible sur la teinte scorebook.
- * Zones claires (cyan / ambre) → encre sombre ; zones saturées sombres → encre claire.
+ * Vert / jaune clairs → encre sombre ; rouge foncé aussi sombre (contraste forcé côté UI).
  */
 export function calendarSportScorebookUsesDarkNumber(u) {
   const t = Math.max(0, Math.min(1, Number(u) || 0));
-  return t < 0.28 || (t >= 0.55 && t < 0.72);
+  return t < 0.82;
 }

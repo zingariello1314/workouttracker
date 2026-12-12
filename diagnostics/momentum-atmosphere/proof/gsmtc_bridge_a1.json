@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "contractVersion": 1,
+  "bridge": "gsmtc",
+  "controlAllowed": false,
+  "sessionCount": 2,
+  "sessions": [
+    {
+      "sourceAppId": "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
+      "isWindowsCurrent": true,
+      "title": "Casanegra",
+      "artist": "Mocro Stars",
+      "album": "Casanegra",
+      "playbackStatus": "playing",
+      "state": "playing",
+      "hasThumbnail": false,
+      "thumbnailHash": null,
+      "thumbnailError": null,
+      "positionMs": null,
+      "durationMs": null,
+      "timelineReliable": false,
+      "controls": {
+        "play": false,
+        "pause": true,
+        "next": true,
+        "previous": true,
+        "seek": true
+      },
+      "hasThumbnailData": false
+    },
+    {
+      "sourceAppId": "308046B0AF4A39CB",
+      "isWindowsCurrent": false,
+      "title": "Ven1 - YEMA [exclu]",
+      "artist": "jklg",
+      "album": null,
+      "playbackStatus": "paused",
+      "state": "paused",
+      "hasThumbnail": true,
+      "thumbnailHash": null,
+      "thumbnailError": null,
+      "positionMs": null,
+      "durationMs": null,
+      "timelineReliable": false,
+      "controls": {
+        "play": true,
+        "pause": false,
+        "next": true,
+        "previous": true,
+        "seek": true
+      },
+      "hasThumbnailData": false
+    }
+  ],
+  "selected": {
+    "sourceAppId": "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
+    "isWindowsCurrent": true,
+    "title": "Casanegra",
+    "artist": "Mocro Stars",
+    "album": "Casanegra",
+    "playbackStatus": "playing",
+    "state": "playing",
+    "hasThumbnail": false,
+    "thumbnailDataUrl": null,
+    "thumbnailHash": null,
+    "thumbnailError": null,
+    "positionMs": null,
+    "durationMs": null,
+    "timelineReliable": false,
+    "controls": {
+      "play": false,
+      "pause": true,
+      "next": true,
+      "previous": true,
+      "seek": true
+    }
+  },
+  "state": "playing",
+  "updatedAt": "2026-12-11T21:30:12.477444+00:00",
+  "preferredSourceId": null
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Atmosphere A1 — extraction frames vidéo (navigateur)</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 24px;
+        background: #111;
+        color: #eee;
+      }
+      video {
+        max-width: 640px;
+        background: #000;
+      }
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      canvas {
+        width: 160px;
+        height: auto;
+        border: 1px solid #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Extraction frames (sans ffmpeg)</h1>
+    <p>Choisir une vidéo locale (ex. enregistrement iBaila). Les frames restent dans le navigateur.</p>
+    <input id="file" type="file" accept="video/*" />
+    <div>
+      <button id="grab" type="button">Capturer frame courante</button>
+      <label>Seek s <input id="seek" type="number" step="0.5" value="2" /></label>
+      <button id="seekBtn" type="button">Aller + capturer</button>
+    </div>
+    <video id="v" controls></video>
+    <div class="grid" id="out"></div>
+    <script>
+      const v = document.getElementById('v');
+      const out = document.getElementById('out');
+      document.getElementById('file').onchange = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        v.src = URL.createObjectURL(f);
+      };
+      function capture() {
+        const c = document.createElement('canvas');
+        c.width = v.videoWidth || 640;
+        c.height = v.videoHeight || 360;
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        const wrap = document.createElement('div');
+        const meta = document.createElement('div');
+        meta.textContent = `t=${v.currentTime.toFixed(2)}s`;
+        wrap.appendChild(c);
+        wrap.appendChild(meta);
+        out.prepend(wrap);
+      }
+      document.getElementById('grab').onclick = capture;
+      document.getElementById('seekBtn').onclick = async () => {
+        const t = Number(document.getElementById('seek').value) || 0;
+        v.currentTime = t;
+        await new Promise((r) => v.addEventListener('seeked', r, { once: true }));
+        capture();
+      };
+    </script>
+  </body>
+</html>

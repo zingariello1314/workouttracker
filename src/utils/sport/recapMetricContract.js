@@ -209,7 +209,24 @@ export function resolvePrimaryWindowSessionPopulation(metrics = {}) {
   const ovCount = Number(ovSession?.value);
   const hasOvCount = Number.isFinite(ovCount) && ovCount > 0 ? Math.round(ovCount) : null;
 
+  // Effectif explicite (sessionCount / OV / metricFacts) prime sur une liste de dates
+  // tronquée (souvent l’arc narratif de 5–8 séances) mal étiquetée inSelectedWindow.
+  // Sinon memberFingerprints comparent windowTotalReps (ex. 975 / 21) à mean×8.
+  const authoritativeCount = hasExplicit ?? hasOvCount ?? hasFactSample ?? null;
+
   if (windowSessionDates.length > 0) {
+    if (authoritativeCount != null && windowSessionDates.length < authoritativeCount) {
+      return {
+        dates: windowSessionDates,
+        sessionCount: authoritativeCount,
+        source: 'metrics.sessionCount_overrides_truncated_inSelectedWindow',
+        referent: METRIC_REFERENT.PRIMARY_WINDOW,
+        distinctFromArc: true,
+        comparableForSumMean: true,
+        truncatedDateList: true,
+        dateListCount: windowSessionDates.length
+      };
+    }
     return {
       dates: windowSessionDates,
       sessionCount: windowSessionDates.length,
@@ -220,6 +237,18 @@ export function resolvePrimaryWindowSessionPopulation(metrics = {}) {
     };
   }
   if (windowDatesFromScope.length > 0) {
+    if (authoritativeCount != null && windowDatesFromScope.length < authoritativeCount) {
+      return {
+        dates: windowDatesFromScope,
+        sessionCount: authoritativeCount,
+        source: 'metrics.sessionCount_overrides_truncated_windowDates',
+        referent: METRIC_REFERENT.PRIMARY_WINDOW,
+        distinctFromArc: true,
+        comparableForSumMean: true,
+        truncatedDateList: true,
+        dateListCount: windowDatesFromScope.length
+      };
+    }
     return {
       dates: windowDatesFromScope,
       sessionCount: windowDatesFromScope.length,

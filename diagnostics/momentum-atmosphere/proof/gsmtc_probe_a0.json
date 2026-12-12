@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "ts": "2026-12-11T20:59:00.444736+00:00",
+  "python": "3.13.9",
+  "session_count": 2,
+  "sessions": [
+    {
+      "source_app_user_model_id": "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
+      "is_current": false,
+      "title": "Le monde par ma fenêtre",
+      "artist": "Zamdane",
+      "album_title": "Couleur de ma peine",
+      "has_thumbnail": true,
+      "playback_status": "5",
+      "controls": {
+        "play": true,
+        "pause": false,
+        "next": true,
+        "previous": true,
+        "seek": true
+      },
+      "timeline": {
+        "position_ticks": null,
+        "start_ticks": null,
+        "end_ticks": null
+      }
+    },
+    {
+      "source_app_user_model_id": "308046B0AF4A39CB",
+      "is_current": true,
+      "title": "Jul - acharné (ft. Mehdi yz, moubarak)",
+      "artist": "Gon",
+      "album_title": "",
+      "has_thumbnail": true,
+      "playback_status": "4",
+      "controls": {
+        "play": false,
+        "pause": true,
+        "next": true,
+        "previous": true,
+        "seek": true
+      },
+      "timeline": {
+        "position_ticks": null,
+        "start_ticks": null,
+        "end_ticks": null
+      }
+    }
+  ],
+  "note": "Métadonnées locales GSMTC uniquement. Aucune commande envoyée."
+}
