@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   APE_MEMORY_KEY,
@@ -42,5 +44,38 @@ describe('APE Trinity / Intelligence consumer contract', () => {
     expect(exportDiag.thresholds).toBeTruthy();
     expect(exportDiag.analyse).toHaveProperty('silentFactCount');
     expect(JSON.stringify(exportDiag)).not.toMatch(/password|token|email/i);
+  });
+
+  it('lecture seule : getAdaptationFacts ne mute pas une mémoire gelée en profondeur', () => {
+    const mem = emptyApeDecisionMemory();
+    mem.decisions.d1 = {
+      id: 'd1',
+      action: 'accept_revision',
+      proposalId: 'p1',
+      decidedAt: '2026-12-10T12:00:00.000Z',
+      persistStatus: 'committed'
+    };
+    const deepFreeze = (o) => {
+      Object.values(o).forEach((v) => v && typeof v === 'object' && deepFreeze(v));
+      return Object.freeze(o);
+    };
+    expect(() => getAdaptationFacts(deepFreeze({ [APE_MEMORY_KEY]: mem }))).not.toThrow();
+  });
+
+  it('Trinity / modules Intelligence : aucun import APE ni écriture programme (lecture seule)', () => {
+    const files = [];
+    const walk = (dir) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.(jsx?|mjs)$/.test(name) && !/__tests__/.test(p)) files.push(p);
+      }
+    };
+    walk(join(process.cwd(), 'src/modules/intelligence'));
+    expect(files.length).toBeGreaterThan(10);
+    const offenders = files.filter((p) =>
+      /sport\/ape|apeDecisionStore|commitApe|updateProgram/.test(readFileSync(p, 'utf8'))
+    );
+    expect(offenders).toEqual([]);
   });
 });

@@ -9,9 +9,12 @@ import AtmosphereCalendarWidget from './widgets/AtmosphereCalendarWidget';
 import AtmosphereSessionWidget from './widgets/AtmosphereSessionWidget';
 import AtmosphereChallengesWidget from './widgets/AtmosphereChallengesWidget';
 import AtmosphereGtgWidget from './widgets/AtmosphereGtgWidget';
+import UnlockButton from './unlock/UnlockButton';
+import WidgetErrorBoundary from './WidgetErrorBoundary';
 import { itemToStyle } from './sceneSchema';
 import { getStylePrefs } from './lyricsStylePrefs';
 import { getSizingContract } from './widgetSizing';
+import { resolveUnlockAppearance } from './unlock/unlockModels';
 
 const HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 
@@ -46,7 +49,12 @@ export default function AtmosphereStage({
   sportFixture = null,
   onSportFixtureChange = null,
   sportBundle = null,
-  onOpenMediaConnection = null
+  onOpenMediaConnection = null,
+  unlockAppearance = null,
+  appLock = null,
+  isAuthenticated = true,
+  onRequireAuth = null,
+  unlockPreviewOnly = false
 }) {
   const dragRef = useRef(null);
   const items = [...(scene?.items || [])].sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0));
@@ -174,13 +182,14 @@ export default function AtmosphereStage({
         if (item.type === 'background') return null;
         const style = itemToStyle(item);
         const selected = selectedItemId === item.id;
+        const layerKey = item.id;
         const common = {
-          key: item.id,
           className: `atm-layer atm-layer-${item.type}${selected ? ' is-selected' : ''}${
             item.locked ? ' is-locked' : ''
           }${item.visible === false ? ' is-hidden' : ''}`,
           style,
           'data-item-id': item.id,
+          'data-sizing': getSizingContract(item.type)?.resizePolicy || undefined,
           onMouseDown: (e) => {
             if (!editMode) return;
             beginDrag(e, item);
@@ -205,8 +214,7 @@ export default function AtmosphereStage({
 
         if (item.type === 'edge') {
           return (
-            <div
-              {...common}
+            <div key={layerKey} {...common}
               style={{
                 ...style,
                 inset: 0,
@@ -237,8 +245,7 @@ export default function AtmosphereStage({
 
         if (item.type === 'clock') {
           return (
-            <div
-              {...common}
+            <div key={layerKey} {...common}
               className={`${common.className || ''} atm-layer-fill`.trim()}
               data-sizing={getSizingContract('clock').resizePolicy}
             >
@@ -263,8 +270,7 @@ export default function AtmosphereStage({
 
         if (item.type === 'date') {
           return (
-            <div
-              {...common}
+            <div key={layerKey} {...common}
               className={`${common.className || ''} atm-layer-fill`.trim()}
               data-sizing={getSizingContract('date').resizePolicy}
             >
@@ -286,19 +292,21 @@ export default function AtmosphereStage({
 
         if (item.type === 'player') {
           return (
-            <div {...common}>
-              <MediaPlayer
-                layout={item.props?.layout || 'floating'}
-                layoutMode={item.props?.layoutMode || 'auto'}
-                selected={mediaState || null}
-                bridgeMode={previewPlayback ? 'mock' : bridgeMode}
-                controlAllowed={editMode || previewPlayback ? false : controlAllowed}
-                onCommand={editMode || previewPlayback ? undefined : onCommand}
-                onRequestConsent={onRequestConsent}
-                timeline={timeline}
-                onSeek={editMode || previewPlayback ? null : (ms) => onCommand?.('seek', ms)}
-                onOpenConnection={onOpenMediaConnection}
-              />
+            <div key={layerKey} {...common}>
+              <WidgetErrorBoundary label="Lecteur">
+                <MediaPlayer
+                  layout={item.props?.layout || 'floating'}
+                  layoutMode={item.props?.layoutMode || 'auto'}
+                  selected={mediaState || null}
+                  bridgeMode={previewPlayback ? 'mock' : bridgeMode}
+                  controlAllowed={editMode || previewPlayback ? false : controlAllowed}
+                  onCommand={editMode || previewPlayback ? undefined : onCommand}
+                  onRequestConsent={onRequestConsent}
+                  timeline={timeline}
+                  onSeek={editMode || previewPlayback ? null : (ms) => onCommand?.('seek', ms)}
+                  onOpenConnection={onOpenMediaConnection}
+                />
+              </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Lecteur</span> : null}
               {handles}
             </div>
@@ -309,7 +317,7 @@ export default function AtmosphereStage({
           const model = item.props?.model || 'flow';
           const sp = getStylePrefs(item.props, model);
           return (
-            <div {...common}>
+            <div key={layerKey} {...common}>
               <LyricsPanel
                 model={model}
                 positionMs={timeline?.reliable ? timeline.positionMs : null}
@@ -349,7 +357,7 @@ export default function AtmosphereStage({
             item.props?.hideWhenSingle && hist.length <= 1 && !editMode;
           if (hideSolo) return null;
           return (
-            <div {...common}>
+            <div key={layerKey} {...common}>
               <CoverFlow
                 items={hist}
                 activeHash={mediaState?.thumbnailHash}
@@ -363,13 +371,18 @@ export default function AtmosphereStage({
 
         if (item.type === 'calendar') {
           return (
-            <div {...common}>
-              <AtmosphereCalendarWidget
-                fixture={sportFixture}
-                view={item.props?.view || 'sport'}
-                monthCount={item.props?.monthCount || 1}
-                surface={item.props?.surface || 'glass'}
-              />
+            <div key={layerKey} {...common}>
+              <WidgetErrorBoundary label="Calendrier">
+                <AtmosphereCalendarWidget
+                  sportBundle={sportBundle}
+                  demoMode={Boolean(item.props?.demoMode)}
+                  view={item.props?.view || 'sport'}
+                  monthCount={item.props?.monthCount || 1}
+                  surface={item.props?.surface || 'glass'}
+                  statsMode={item.props?.statsMode || 'sessions'}
+                  emptyPolicy={item.props?.emptyPolicy || 'compact'}
+                />
+              </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Calendrier</span> : null}
               {handles}
             </div>
@@ -377,19 +390,24 @@ export default function AtmosphereStage({
         }
 
         if (item.type === 'sessionToday') {
-          const session = sportBundle?.session || sportFixture?.session;
-          const auth = sportBundle?.auth || sportFixture?.auth || { canMutate: false };
+          const session = sportBundle?.session || (item.props?.demoMode ? sportFixture?.session : null);
+          const auth = sportBundle?.auth || { canMutate: false, allowPersist: false };
           return (
-            <div {...common}>
-              <AtmosphereSessionWidget
-                session={session}
-                auth={auth}
-                surface={item.props?.surface || 'glass'}
-                detail={item.props?.detail || 'auto'}
-                onChange={(nextSession) =>
-                  onSportFixtureChange?.({ ...(sportFixture || {}), session: nextSession })
-                }
-              />
+            <div key={layerKey} {...common}>
+              <WidgetErrorBoundary label="Séance">
+                <AtmosphereSessionWidget
+                  session={session}
+                  auth={auth}
+                  sportBundle={sportBundle}
+                  availability={sportBundle?.availability}
+                  emptyPolicy={item.props?.emptyPolicy || 'compact'}
+                  surface={item.props?.surface || 'glass'}
+                  detail={item.props?.detail || 'auto'}
+                  onChange={(nextSession) =>
+                    onSportFixtureChange?.({ ...(sportFixture || {}), session: nextSession })
+                  }
+                />
+              </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Séance</span> : null}
               {handles}
             </div>
@@ -397,19 +415,24 @@ export default function AtmosphereStage({
         }
 
         if (item.type === 'challenges') {
-          const challenges = sportBundle?.challenges || sportFixture?.challenges || [];
-          const auth = sportBundle?.auth || sportFixture?.auth || { canMutate: false };
+          const challenges =
+            sportBundle?.challenges ||
+            (item.props?.demoMode ? sportFixture?.challenges : null) ||
+            [];
+          const auth = sportBundle?.auth || { canMutate: false };
           return (
-            <div {...common}>
-              <AtmosphereChallengesWidget
-                challenges={challenges}
-                auth={auth}
-                surface={item.props?.surface || 'glass'}
-                showCompleted={Boolean(item.props?.showCompleted)}
-                onChange={(next) =>
-                  onSportFixtureChange?.({ ...(sportFixture || {}), challenges: next })
-                }
-              />
+            <div key={layerKey} {...common}>
+              <WidgetErrorBoundary label="Défis">
+                <AtmosphereChallengesWidget
+                  challenges={challenges}
+                  auth={auth}
+                  surface={item.props?.surface || 'glass'}
+                  showCompleted={Boolean(item.props?.showCompleted)}
+                  onChange={(next) =>
+                    onSportFixtureChange?.({ ...(sportFixture || {}), challenges: next })
+                  }
+                />
+              </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Défis</span> : null}
               {handles}
             </div>
@@ -417,17 +440,43 @@ export default function AtmosphereStage({
         }
 
         if (item.type === 'gtg') {
-          const gtg = sportBundle?.gtg || sportFixture?.gtg;
-          const auth = sportBundle?.auth || sportFixture?.auth || { canMutate: false };
+          const gtg = sportBundle?.gtg || (item.props?.demoMode ? sportFixture?.gtg : null);
+          const auth = sportBundle?.auth || { canMutate: false };
           return (
-            <div {...common}>
-              <AtmosphereGtgWidget
-                gtg={gtg}
-                auth={auth}
-                surface={item.props?.surface || 'glass'}
-                onChange={(next) => onSportFixtureChange?.({ ...(sportFixture || {}), gtg: next })}
-              />
+            <div key={layerKey} {...common}>
+              <WidgetErrorBoundary label="GTG">
+                <AtmosphereGtgWidget
+                  gtg={gtg}
+                  auth={auth}
+                  surface={item.props?.surface || 'glass'}
+                  onChange={(next) => onSportFixtureChange?.({ ...(sportFixture || {}), gtg: next })}
+                />
+              </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">GTG</span> : null}
+              {handles}
+            </div>
+          );
+        }
+
+        if (item.type === 'unlockButton') {
+          const appearance = resolveUnlockAppearance({
+            ...(unlockAppearance || {}),
+            ...(item.props?.appearance || {}),
+            modelId: item.props?.modelId || item.variant || unlockAppearance?.modelId || 'U02'
+          });
+          return (
+            <div key={layerKey} {...common}>
+              <WidgetErrorBoundary label="Déverrouiller">
+                <UnlockButton
+                  appearance={appearance}
+                  editMode={editMode}
+                  previewOnly={unlockPreviewOnly || Boolean(item.props?.previewOnly)}
+                  appLock={appLock}
+                  isAuthenticated={isAuthenticated}
+                  onRequireAuth={onRequireAuth}
+                />
+              </WidgetErrorBoundary>
+              {editMode && selected ? <span className="atm-layer-label">Déverrouiller</span> : null}
               {handles}
             </div>
           );
@@ -435,7 +484,7 @@ export default function AtmosphereStage({
 
         if (item.props?.demo) {
           return (
-            <div {...common}>
+            <div key={layerKey} {...common}>
               <div className="atm-demo-widget">
                 <strong>{item.type}</strong>
                 <span>Emplacement démo</span>
@@ -446,7 +495,7 @@ export default function AtmosphereStage({
         }
 
         return (
-          <div {...common}>
+          <div key={layerKey} {...common}>
             <div className="atm-demo-widget">{item.type}</div>
             {handles}
           </div>

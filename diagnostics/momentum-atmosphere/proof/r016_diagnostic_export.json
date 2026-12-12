@@ -1,0 +1,157 @@
+{
+  "revision": "R016",
+  "capturedAt": "2026-12-12T05:12:00.000Z",
+  "commit": null,
+  "verdicts": {
+    "program": "GO_PARTIAL",
+    "actualisation": "PARTIAL",
+    "calendrier": "PARTIAL",
+    "layout": "PARTIAL",
+    "mutations": "PARTIAL_ISOLATED",
+    "persistance": "NO-GO_LIVE",
+    "securite": "PARTIAL_A4_PREP",
+    "performances": "NO-GO",
+    "A3_globale": "NO-GO",
+    "audit_A4": "GO_AUDIT",
+    "unlock_studio": "GO_EXPERIMENTAL",
+    "prototype_verrouillage": "GO_EXPERIMENTAL",
+    "equivalence_historique": "PARTIAL",
+    "integration_definitive": "NO-GO"
+  },
+  "A_program": {
+    "source": "WorkoutTrackerContextDB / context:{scope}",
+    "resolve": "sportProgramResolve.loadSportProgramContext + buildTodaySessionFromActiveProgram",
+    "invalidationBus": "sportInvalidationBus + persistProgramsPartial",
+    "reconcile": {
+      "fn": "reconcileSessionPrescriptions",
+      "tests": "sportProgramResolve.reconcile.test.js 2/2",
+      "distinguishes": ["prescription", "autofill", "draft", "saved-history"]
+    },
+    "e2eAutoRefresh": "open — bus wired; full Sport↔Atmosphere E2E still required",
+    "unitTests": {
+      "sportProgramResolve.test.js": "pass",
+      "sportProgramResolve.reconcile.test.js": "2/2"
+    }
+  },
+  "B_calendar": {
+    "visualModel": "computeCalendarDayVisualContext",
+    "stripes": "buildCalendarDayAllStripes",
+    "garmin": {
+      "load": "peekGarminAllDataCache / loadAllData via loadAtmosphereSportBundle",
+      "inputs": ["steps", "activeKcal", "intensityMinutesTotal", "stepsRefMedian", "kcalRefMedian"],
+      "statusField": "garminStatus",
+      "parity": "PARTIAL — same model functions; full day-by-day Sport diff not re-measured this pass"
+    },
+    "stats": ["sessions", "totalReps", "activeDays", "steps", "activeKcal"],
+    "layoutPrior": {
+      "cellCount": 92,
+      "cellPx": 21,
+      "overlapCount": 0,
+      "note": "single scenario; matrix 1/2/3 months still open"
+    }
+  },
+  "C_mutations": {
+    "liveGate": { "canMutate": false, "allowPersist": false, "reason": "canonical-readonly-until-mutation-gate" },
+    "isolatedHost": {
+      "flag": "atmosphereMutateIsolated=1 or localStorage momentum.atmosphere.mutateIsolated=1",
+      "scope": "test-isolated",
+      "repo": "MemoryWorkoutRepository",
+      "ops": [
+        "toggleCheck",
+        "setReps",
+        "setWeight",
+        "setDuration",
+        "addExceptional",
+        "saveDraftSnapshot",
+        "restoreDraft",
+        "completeSession",
+        "gtgAddPass",
+        "challengeTick"
+      ],
+      "xpDedup": true,
+      "tests": "sportMutationGateway.test.js 5/5"
+    },
+    "personalProfileWrites": false
+  },
+  "D_unlock_audit": {
+    "files": [
+      "src/components/appLock/LockScreen.jsx",
+      "src/context/AppLockContext.jsx",
+      "src/services/appLock/appLockStorage.js",
+      "src/components/appLock/AppLockSettingsPanel.jsx",
+      "src/components/appLock/LockForgotRecovery.jsx",
+      "src/components/HomePage.jsx (onUnlockHomeWelcome)",
+      "src/hooks/useWelcomeGateSignals.js"
+    ],
+    "modes": {
+      "disabled": "Mode A — bouton → navigateToMomentumHome `/`",
+      "pin4_pin6_alphanumeric": "Mode B — UnlockPinPanel → unlockWithCode",
+      "unauthenticated": "Mode C — redirect /?returnAtmosphere=1"
+    },
+    "destination": "/",
+    "welcomeEvent": "momentum:home-unlocked",
+    "appLockEvents": ["momentum:app-locked", "momentum:app-unlocked"],
+    "storage": "STORE_APP_LOCK_BY_USER only — never scenes",
+    "map": "src/dev/atmosphereLab/unlock/unlockSecurityBridge.js UNLOCK_AUDIT_MAP"
+  },
+  "E_unlock_studio": {
+    "models": ["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09"],
+    "appearanceStore": "momentum.atmosphere.unlockAppearance.v1 (scrubbed)",
+    "forbiddenKeys": ["code", "pin", "password", "salt", "codeHash", "hash", "plainCode"],
+    "experimentalFlag": "atmosphereLockPreview=1 | atmosphereExperimentalLock=1 | localStorage momentum.atmosphere.experimentalLock",
+    "emergencyAccess": "atm-unlock-emergency chrome button → navigateToMomentumHome",
+    "widgetType": "unlockButton",
+    "studioTab": "Scene Studio → Déverrouillage",
+    "previewIsolated": true,
+    "reversible": true,
+    "productionSwap": false
+  },
+  "F_security": {
+    "secondPinSystem": false,
+    "codeInScenes": false,
+    "previewUnlocksApp": false,
+    "appLockProviderInLab": true,
+    "tests": {
+      "unlockAppearanceStore.test.js": "pass",
+      "positiveNegativeLivePin": "not run on personal account"
+    }
+  },
+  "G_perf": {
+    "runner30m": "not executed",
+    "websocketCampaign": "open",
+    "residualRisk": "PERF-01 / WS remaining"
+  },
+  "H_registry_new": {
+    "UNLOCK-01": "wired_experimental",
+    "UNLOCK-02": "wired_experimental",
+    "UNLOCK-03": "wired_experimental",
+    "UNLOCK-04": "wired_experimental",
+    "UNLOCK-05": "audited_partial",
+    "UNLOCK-06": "delivered_U01-U09",
+    "UNLOCK-07": "delivered_studio",
+    "UNLOCK-08": "via_scene_item_geometry",
+    "UNLOCK-09": "emergency_chrome",
+    "UNLOCK-10": "partial_click_swipe",
+    "UNLOCK-11": "partial_transitions_T01-T06",
+    "UNLOCK-12": "pin_presentations",
+    "UNLOCK-13": "enforced_scrub",
+    "UNLOCK-14": "live_mutate_still_false",
+    "UNLOCK-15": "partial",
+    "UNLOCK-16": "flags_reversible",
+    "UNLOCK-17": "previewOnly",
+    "LOAD-01": "open",
+    "LOAD-02": "open",
+    "LOAD-03": "open",
+    "PROG-03": "reconcile_fn_delivered",
+    "CAL-14": "garmin_inputs_wired_partial"
+  },
+  "I_user_instructions": {
+    "lab": "http://localhost:3001/?atmosphereLab=1",
+    "a4Preview": "ajouter &atmosphereLockPreview=1",
+    "mutationsIsolated": "ajouter &atmosphereMutateIsolated=1 (Memory only)",
+    "unlockStudio": "Scene Studio → onglet Déverrouillage",
+    "addButton": "Éléments → Déverrouiller",
+    "emergency": "chrome → Déverrouiller (secours)",
+    "never": "ne pas tester de vrai PIN personnel dans les aperçus; aperçu utilise démo isolée"
+  }
+}

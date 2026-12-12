@@ -3,9 +3,9 @@ import {
   buildCanonicalChallenges,
   buildCanonicalGtg,
   buildCanonicalTodaySession,
-  buildSportCalendarMonths,
-  SPORT_INTENSITY_COLORS
+  buildSportCalendarMonths
 } from './sportDataGateway';
+import { SCOREBOOK_RAMP_SWATCHES } from './atmosphereCalendarCells';
 
 const SAMPLE = {
   programs: [{ id: 'p1', name: 'Cycle test', active: true, schedule: {} }],
@@ -72,9 +72,8 @@ const SAMPLE = {
 };
 
 describe('sportDataGateway A3.2', () => {
-  it('expose les couleurs d’intensité Sport', () => {
-    expect(SPORT_INTENSITY_COLORS[4].bg).toBe('#7f1d1d');
-    expect(SPORT_INTENSITY_COLORS[0].bg).toBe('#000000');
+  it('utilise la rampe scorebook 1–7 (pas 0–4 heatmap)', () => {
+    expect(SCOREBOOK_RAMP_SWATCHES).toHaveLength(7);
   });
 
   it('construit des mois civils avec jours numérotés', () => {

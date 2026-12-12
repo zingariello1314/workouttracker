@@ -19,16 +19,27 @@ export function isSessionSaveTimeoutError(error) {
 }
 
 const IDB_OPERATION_TIMEOUT_MS = 8000;
+/** Recette Playwright isolée : seed historique plus lourd, éviter faux timeout. */
+const IDB_OPERATION_TIMEOUT_RECIPE_MS = 30000;
+
+function resolveIdbTimeoutMs(timeoutMs) {
+  if (timeoutMs != null) return timeoutMs;
+  if (typeof window !== 'undefined' && window.__P8_RECIPE_ENABLE__) {
+    return IDB_OPERATION_TIMEOUT_RECIPE_MS;
+  }
+  return IDB_OPERATION_TIMEOUT_MS;
+}
 
 /**
  * Évite qu’une transaction IndexedDB bloquée fige l’UI indéfiniment.
  * @param {Promise<unknown>} promise
  * @param {number} [timeoutMs]
  */
-export function withIdbOperationTimeout(promise, timeoutMs = IDB_OPERATION_TIMEOUT_MS) {
+export function withIdbOperationTimeout(promise, timeoutMs) {
+  const ms = resolveIdbTimeoutMs(timeoutMs);
   let timer;
   const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error('IDB_OPERATION_TIMEOUT')), timeoutMs);
+    timer = setTimeout(() => reject(new Error('IDB_OPERATION_TIMEOUT')), ms);
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }

@@ -11,6 +11,10 @@ import { listWidgetTypes } from './widgetRegistry';
 import { LYRIC_STYLE_META, getStylePrefs, setStylePrefs } from './lyricsStylePrefs';
 import WallpaperStudioPanel from './WallpaperStudioPanel';
 import { DATE_FORMAT_OPTIONS } from './DateFace';
+import UnlockStudioPanel from './unlock/UnlockStudioPanel';
+import { UNLOCK_MODELS } from './unlock/unlockModels';
+import LoadingStudioPanel from './loading/LoadingStudioPanel';
+import { loadLoadingAppearance, saveLoadingAppearance } from './loading/loadingAppearanceStore';
 
 const PRESETS = [
   'ambient',
@@ -95,11 +99,15 @@ export default function SceneStudio({
   onSave,
   onSaveAndClose,
   onDiscardAndClose,
-  onExitLab
+  onExitLab,
+  unlockAppearance = null,
+  onUnlockAppearanceChange = null,
+  appLock = null
 }) {
   const [tab, setTab] = useState('layers');
   const [devDiag, setDevDiag] = useState(false);
   const [importMsg, setImportMsg] = useState('');
+  const [loadingAppearance, setLoadingAppearance] = useState(() => loadLoadingAppearance());
   const item = scene?.items?.find((i) => i.id === selectedItemId) || null;
   const types = useMemo(() => listWidgetTypes({ includeDemo: true }), []);
   const collisions = useMemo(() => detectCollisions(scene?.items || []), [scene?.items]);
@@ -173,6 +181,8 @@ export default function SceneStudio({
           ['layers', 'Calques'],
           ['library', 'Éléments'],
           ['wallpaper', 'Fonds'],
+          ['unlock', 'Déverrouillage'],
+          ['loading', 'Chargement'],
           ['inspect', 'Inspecteur'],
           ['lyrics', 'Paroles']
         ].map(([id, label]) => (
@@ -359,6 +369,27 @@ export default function SceneStudio({
 
       {tab === 'wallpaper' ? (
         <WallpaperStudioPanel background={scene.background} onPatch={patchBg} />
+      ) : null}
+
+      {tab === 'unlock' ? (
+        <UnlockStudioPanel
+          appearance={unlockAppearance}
+          onChange={onUnlockAppearanceChange}
+          appLock={appLock}
+          onOpenSecuritySettings={() => {
+            window.location.href = '/?openAppLockSettings=1';
+          }}
+        />
+      ) : null}
+
+      {tab === 'loading' ? (
+        <LoadingStudioPanel
+          appearance={loadingAppearance}
+          onChange={(next) => {
+            const saved = saveLoadingAppearance(next);
+            setLoadingAppearance(saved);
+          }}
+        />
       ) : null}
 
       {(tab === 'inspect' || (tab === 'layers' && item)) && item ? (
@@ -633,6 +664,42 @@ export default function SceneStudio({
                 <option value="solid">Unie</option>
               </select>
             </Field>
+          ) : null}
+
+          {item.type === 'unlockButton' ? (
+            <>
+              <Field label="Modèle">
+                <select
+                  className="atm-select"
+                  value={item.props?.modelId || item.variant || 'U02'}
+                  onChange={(e) => {
+                    const modelId = e.target.value;
+                    const defaults = UNLOCK_MODELS[modelId]?.defaults || {};
+                    patchItem({
+                      variant: modelId,
+                      props: { ...item.props, modelId, appearance: { ...defaults, modelId } }
+                    });
+                    onUnlockAppearanceChange?.({ ...unlockAppearance, modelId, ...defaults });
+                  }}
+                >
+                  {Object.values(UNLOCK_MODELS).map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.id} · {m.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Aperçu seul (ne navigue pas)">
+                <input
+                  type="checkbox"
+                  checked={Boolean(item.props?.previewOnly)}
+                  onChange={(e) => patchProps({ previewOnly: e.target.checked })}
+                />
+              </Field>
+              <p className="atm-field-hint">
+                Personnalisation complète dans l’onglet Déverrouillage. Sécurité = App Lock.
+              </p>
+            </>
           ) : null}
 
           {item.type === 'edge' ? (

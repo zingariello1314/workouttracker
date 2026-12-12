@@ -139,11 +139,14 @@ export default function SemaineModule({
         : 'auto';
 
     let cancelled = false;
+    // Instant du 1er centrage réussi (largeur non nulle) ; null tant que l'onglet est masqué.
+    let centeredAt = null;
     const run = () => {
       if (cancelled) return;
       if (centerChildInScrollContainer(container, child, { behavior })) {
         lastCenteredKeyRef.current = selMonKey;
         userPickedWeekRef.current = false;
+        if (centeredAt == null) centeredAt = Date.now();
       }
     };
 
@@ -152,9 +155,55 @@ export default function SemaineModule({
     const raf = requestAnimationFrame(() => {
       requestAnimationFrame(run);
     });
+    // Onglet monté masqué / largeur 0 au 1er passage : on retente à chaque changement de taille
+    // du conteneur tant que CETTE semaine n'a pas été centrée (clé = selMonKey → jamais de
+    // recentrage lié à un save ou à un re-render de sessions).
+    // Fenêtre de stabilisation bornée à 1,5 s APRÈS le 1er centrage réussi (polices) ; tant que le
+    // conteneur est masqué (largeur 0) on attend sans limite. Passé la fenêtre : plus de recentrage.
+    const withinSettle = () => centeredAt == null || Date.now() - centeredAt <= 1500;
+    let userScrolled = false;
+    const markUserScroll = () => {
+      userScrolled = true;
+    };
+    container.addEventListener('wheel', markUserScroll, { passive: true });
+    container.addEventListener('touchstart', markUserScroll, { passive: true });
+    container.addEventListener('pointerdown', markUserScroll, { passive: true });
+    let observer = null;
+    if (typeof ResizeObserver === 'function') {
+      let lastWidth = null;
+      observer = new ResizeObserver(() => {
+        if (cancelled || userScrolled) {
+          observer?.disconnect();
+          return;
+        }
+        const width = Math.round(container.getBoundingClientRect().width);
+        const widthChanged = lastWidth !== width;
+        lastWidth = width;
+        // Largeur du conteneur modifiée (mise en page : onglet affiché, colonne, fenêtre) →
+        // recentrage légitime même tardif. Taille d'un enfant (polices) → fenêtre bornée seulement.
+        // Un save/re-render de sessions ne change ni l'un ni l'autre → aucun recentrage.
+        if (widthChanged || withinSettle()) run();
+      });
+      observer.observe(container);
+      observer.observe(child);
+      if (container.firstElementChild) observer.observe(container.firstElementChild);
+    }
+    // Polices web : la largeur des pills change après chargement → un dernier recentrage initial.
+    const fontsReady = typeof document !== 'undefined' ? document.fonts?.ready : null;
+    if (fontsReady) {
+      fontsReady
+        .then(() => {
+          if (!cancelled && !userScrolled && withinSettle()) run();
+        })
+        .catch(() => {});
+    }
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      observer?.disconnect();
+      container.removeEventListener('wheel', markUserScroll);
+      container.removeEventListener('touchstart', markUserScroll);
+      container.removeEventListener('pointerdown', markUserScroll);
     };
   }, [selMonKey]);
 

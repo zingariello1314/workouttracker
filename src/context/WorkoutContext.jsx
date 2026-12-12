@@ -36,6 +36,7 @@ import { useAuth } from './AuthContext';
 import { registerAppPersistenceFlush } from '../services/persistence/appPersistenceFlush';
 import { applyLiveCoachToExercises } from '../features/profileQuestionnaire/quizLiveCoach';
 import { sidebarEvents, SIDEBAR_EVENTS } from '../utils/sidebarEvents';
+import { publishSportInvalidation } from '../services/sport/sportInvalidationBus.js';
 
 // ✅ PHASE 4 : Hooks personnalisés extraits
 import { useWorkoutExercises } from './WorkoutContext/hooks/useWorkoutExercises';
@@ -224,9 +225,11 @@ const WorkoutProvider = ({ children }) => {
         setTimeout(() => {
           suppressProgramAutoSaveRef.current = false;
         }, 400);
-        Promise.resolve(flushAutoSave(snap, { allowEmptyPrograms: true })).catch((error) => {
-          console.error('❌ [persistProgramsPartial] Échec persistance différée:', error);
-        });
+        Promise.resolve(flushAutoSave(snap, { allowEmptyPrograms: true }))
+          .then(() => publishSportInvalidation({ kind: 'program' }))
+          .catch((error) => {
+            console.error('❌ [persistProgramsPartial] Échec persistance différée:', error);
+          });
       }, 48);
     },
     [flushAutoSave, buildProgramPersistSnapshot]
@@ -247,6 +250,7 @@ const WorkoutProvider = ({ children }) => {
         suppressProgramAutoSaveRef.current = false;
       }, 400);
       await flushAutoSave(snapshot, { allowEmptyPrograms: true });
+      publishSportInvalidation({ kind: 'program' });
       return { ok: true, snapshot };
     },
     [flushAutoSave, buildProgramPersistSnapshot]
@@ -320,7 +324,8 @@ const WorkoutProvider = ({ children }) => {
       nextActiveProgram = null,
       nextProgramForRevision = null,
       source = 'update',
-      mutationKind = null
+      mutationKind = null,
+      applicableFrom = null
     } = {}) => {
       const todayYmd = getDateStr(new Date());
       const nowIso = new Date().toISOString();
@@ -337,6 +342,7 @@ const WorkoutProvider = ({ children }) => {
         nextProgramForRevision,
         todayYmd,
         nowIso,
+        applicableFrom,
         source,
         mutationKind,
         reliability: REVISION_RELIABILITY.RECORDED,
@@ -2412,6 +2418,12 @@ const WorkoutProvider = ({ children }) => {
       flushPendingSaveNow,
       /** Persist explicite du brouillon séance (équivalent bouton Enregistrer). */
       saveExerciseChanges,
+      /** Brouillon séance + flags dirty — requis pour déclenchement APE naturel post-save. */
+      writeExerciseDraftCell,
+      updateTempExerciseData,
+      patchSessionExerciseDraft,
+      /** Navigation calendrier séance (recettes isolées). */
+      changeSessionCalendarDate,
       /** État programme (séparé du blob workout) — requis pour Today. */
       getActiveProgram: () => activeProgram,
       getPrograms: () => programs,
@@ -2440,6 +2452,10 @@ const WorkoutProvider = ({ children }) => {
     setSportObjectivePrefs,
     flushPendingSaveNow,
     saveExerciseChanges,
+    writeExerciseDraftCell,
+    updateTempExerciseData,
+    patchSessionExerciseDraft,
+    changeSessionCalendarDate,
     activeProgram,
     programs,
     setPrograms,

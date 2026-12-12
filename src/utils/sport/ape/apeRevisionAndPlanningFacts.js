@@ -113,23 +113,28 @@ function findTrialRealization(workoutData, decision) {
 /** 2.7 — révision durable traçable (pas seulement accept) */
 function buildEffectiveRevisionFacts(memory, journal, window) {
   const facts = [];
+  // P3.4 canonique : structure + applicableFrom (pas « effectiveFrom » legacy).
   const durableRevisions = (journal.revisions || []).filter(
-    (r) => r && (r.after || r.afterStructure || r.structureAfter)
+    (r) => r && (r.structure || r.after || r.afterStructure || r.structureAfter)
   );
   for (const rev of durableRevisions) {
     const before = rev.before || rev.beforeStructure || rev.structureBefore || null;
-    const after = rev.after || rev.afterStructure || rev.structureAfter || null;
+    const after = rev.structure || rev.after || rev.afterStructure || rev.structureAfter || null;
+    const applicable =
+      rev.applicableFrom || rev.applicableFromYmd || rev.effectiveFrom || rev.applicabilityDate || null;
     facts.push(
       packet({
-        phenomenonId: `rev:effective:${rev.id || rev.revisionId || rev.at}`,
+        phenomenonId: `rev:effective:${rev.revisionId || rev.id || rev.at}`,
         family: APE_FACT_FAMILIES.EFFECTIVE_REVISION,
         window,
         revisions: [
           {
-            revisionId: rev.id || rev.revisionId,
-            at: rev.at || rev.effectiveFrom || rev.applicabilityDate || null,
-            effectiveFrom: rev.effectiveFrom || rev.applicabilityDate || null,
-            origin: rev.origin || rev.source || rev.kind || null,
+            revisionId: rev.revisionId || rev.id,
+            at: rev.recordedAt || rev.at || applicable,
+            effectiveFrom: applicable,
+            applicableFrom: applicable,
+            applicableFromYmd: rev.applicableFromYmd || null,
+            origin: rev.origin || rev.source || rev.mutationKind || null,
             scope: rev.scope || rev.targets || null
           }
         ],
@@ -137,9 +142,10 @@ function buildEffectiveRevisionFacts(memory, journal, window) {
           hasBefore: Boolean(before),
           hasAfter: Boolean(after),
           durable: true,
-          decisionAlone: false
+          decisionAlone: false,
+          structureFingerprint: rev.structureFingerprint || null
         },
-        limitations: before && after ? [] : ['partial_structure_trace']
+        limitations: after ? [] : ['partial_structure_trace']
       })
     );
   }

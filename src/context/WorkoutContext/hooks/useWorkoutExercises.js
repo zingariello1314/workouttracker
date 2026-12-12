@@ -17,12 +17,17 @@ import {
 } from '../../../utils/dayJustificationUtils';
 import {
   bumpSessionDraft,
+  bumpSessionStats,
   bumpExerciseUi,
   bumpSessionCommitEpoch,
   setSessionCommitDirty
 } from '../sessionDraftStore';
 import { yieldToNextPaint, scheduleTodayCheckIdle } from '../../../utils/todayCheckMeasure';
 import { spanTodayDiag } from '../../../dev/todayDiagnostics/todayDiag';
+import {
+  noteTodayIntegrity,
+  summarizeRepsForKeys
+} from '../../../dev/todayDiagnostics/todayIntegrityDiag';
 import { readServerTokens } from '../../../utils/serverAuthApi';
 import { flushWorkoutAggregateCloudPushNow } from '../../../services/workout/workoutAggregateCloudSync';
 import {
@@ -31,6 +36,12 @@ import {
 } from '../../../utils/sport/ape/apeSessionProvenance.js';
 import { scheduleApeEvaluateAfterSave } from '../../../utils/sport/ape/apeScheduleAfterSave.js';
 import { APE_MEMORY_KEY } from '../../../utils/sport/ape/apeDecisionStore.js';
+import {
+  exerciseIdFromStorageKey,
+  resolveSessionViewData,
+  sessionRealizationFingerprint,
+  shouldClearPersistBridge
+} from './sessionViewResolve.js';
 
 const AUTO_PERSIST_MS = 2000;
 
@@ -186,6 +197,12 @@ export const useWorkoutExercises = (
   const persistTailRef = useRef(Promise.resolve());
   const draftRevisionRef = useRef(0);
   const apeEvalCancelRef = useRef(null);
+  /** Pont post-save : payload confirmé servi tant que React `persistedData` n’a pas rattrapé (skipReact). */
+  const lastConfirmedPersistRef = useRef(null);
+  /** Dernier jour de session du pont (évite clear/cross-date). */
+  const lastConfirmedSessionDayRef = useRef('');
+  /** Écriture IDB réussie sur la tentative courante (même si stale UI ensuite). */
+  const lastWriteAckedPayloadRef = useRef(null);
 
   const scheduleSessionDraftBump = useCallback(() => {
     if (pendingDraftBumpRef.current) return;
@@ -203,12 +220,59 @@ export const useWorkoutExercises = (
     }, delayMs);
   }, []);
 
+  /**
+   * Notification brouillon.
+   * - `silent: true` : pas de bump global (listes / XP) — usage légitime frappe rapide.
+   * - `exerciseId` / `storageKey` : bump carte même si silent (évite total stale après séries).
+   * Sans id : silent = aucune notif UI (ex. poids par série au fil de la frappe).
+   */
+  const notifyExerciseDraftMutation = useCallback((options = {}) => {
+    draftRevisionRef.current += 1;
+    dirtyFlagsRef.current = { ...dirtyFlagsRef.current, exercises: true };
+    setSessionCommitDirty({ exercises: true });
+    const exId =
+      options.exerciseId != null && String(options.exerciseId) !== ''
+        ? String(options.exerciseId)
+        : options.storageKey
+          ? exerciseIdFromStorageKey(options.storageKey)
+          : '';
+    const silent = options.silent === true;
+    const urgentXp = options.urgentXp === true;
+    // Différer les bumps UI : un bump sync pendant un setState (séries) provoquait
+    // re-entrancy / courses avec Enregistrer (stale → SESSION_DRAFT_STILL_DIRTY).
+    queueMicrotask(() => {
+      if (exId) {
+        bumpExerciseUi(exId);
+        bumpSessionStats();
+      }
+      if (!silent) {
+        bumpSessionDraft({ urgentXp });
+      }
+    });
+    noteTodayIntegrity('draft_mutate', {
+      exerciseId: exId || undefined,
+      storageKey: options.storageKey,
+      origin: options.origin,
+      notify: exId
+        ? silent
+          ? 'card+stats'
+          : 'card+global+stats'
+        : silent
+          ? 'none'
+          : 'global+stats',
+      draftRev: draftRevisionRef.current
+    });
+  }, []);
+
   const clearDraftState = useCallback(() => {
     if (autoPersistTimerRef.current) {
       window.clearTimeout(autoPersistTimerRef.current);
       autoPersistTimerRef.current = null;
     }
     tempDataRef.current = null;
+    lastConfirmedPersistRef.current = null;
+    lastConfirmedSessionDayRef.current = '';
+    lastWriteAckedPayloadRef.current = null;
     dirtyFlagsRef.current = { exercises: false, stretches: false };
     setHasUnsavedExercises(false);
     setHasUnsavedStretches(false);
@@ -222,14 +286,33 @@ export const useWorkoutExercises = (
     clearDraftState();
   }, [storageKey, clearDraftState]);
 
-  /** Données affichées : brouillon seulement si les flags « sale » le disent (évite barre / lecture fantômes). */
-  const getWorkoutDataForSession = useCallback(() => {
-    const dirty = dirtyFlagsRef.current;
-    const td = tempDataRef.current;
-    if (td && (dirty.exercises || dirty.stretches)) {
-      return overlayPersistedDayJustifications(td, persistedData);
+  /** Lâche le pont quand React a rattrapé la réalisation (reps+séries+charges), pas seulement les totaux. */
+  useEffect(() => {
+    const bridge = lastConfirmedPersistRef.current;
+    const day = lastConfirmedSessionDayRef.current;
+    if (!bridge || !persistedData || !day) return;
+    if (shouldClearPersistBridge(bridge, persistedData, day)) {
+      lastConfirmedPersistRef.current = null;
+      lastConfirmedSessionDayRef.current = '';
+      noteTodayIntegrity('persist_bridge_cleared', {
+        origin: 'react_caught_up',
+        dateStr: day,
+        sampleKeys: Object.keys(bridge.reps || {})
+          .filter((k) => String(k).startsWith(`${day}_`))
+          .slice(0, 8)
+      });
     }
-    return persistedData;
+  }, [persistedData]);
+
+  /** Données affichées : brouillon sale, sinon pont post-save, sinon persisté React. */
+  const getWorkoutDataForSession = useCallback(() => {
+    return resolveSessionViewData({
+      dirty: dirtyFlagsRef.current,
+      draft: tempDataRef.current,
+      persisted: persistedData,
+      lastConfirmed: lastConfirmedPersistRef.current,
+      overlay: overlayPersistedDayJustifications
+    });
   }, [persistedData]);
 
   const persistFullDraft = useCallback(
@@ -287,6 +370,28 @@ export const useWorkoutExercises = (
           }
         }
         const revisionAtWrite = draftRevisionRef.current;
+        const integrityKeys = Object.keys(payload?.reps || {}).filter((k) =>
+          String(k).startsWith(String(sessionDay))
+        );
+        noteTodayIntegrity('save_payload', {
+          origin: force ? 'force_save' : 'auto_persist',
+          dateStr: sessionDay,
+          draftRev: revisionAtWrite,
+          sampleKeys: integrityKeys,
+          ...(() => {
+            const sample = summarizeRepsForKeys(payload, integrityKeys.slice(0, 4));
+            const firstKey = integrityKeys[0];
+            const first = firstKey ? sample[firstKey] : null;
+            return first
+              ? {
+                  storageKey: firstKey,
+                  repsAfter: first.reps,
+                  setsSum: first.setsSum,
+                  setCount: first.setCount
+                }
+              : {};
+          })()
+        });
         const writeSpan = spanTodayDiag('storage', 'Écriture locale');
         await updateData(payload, {
           strict: true,
@@ -296,21 +401,57 @@ export const useWorkoutExercises = (
           applyReactAfterPaint: force
         });
         writeSpan.end();
+        lastWriteAckedPayloadRef.current = payload;
+        noteTodayIntegrity('save_acked', {
+          origin: force ? 'force_save' : 'auto_persist',
+          dateStr: sessionDay,
+          draftRev: draftRevisionRef.current,
+          persistResult: 'acked'
+        });
 
-        if (
+        const drifted =
           draftRevisionRef.current !== revisionAtWrite ||
-          (tempDataRef.current && tempDataRef.current !== td)
-        ) {
-          return 'stale';
+          (tempDataRef.current != null && tempDataRef.current !== td);
+
+        let treatAsCleanForce = force && !drifted;
+        if (drifted) {
+          // IDB a déjà le payload : pont immédiat. Brouillon dirty seulement si réalisation diffère.
+          lastConfirmedPersistRef.current = payload;
+          lastConfirmedSessionDayRef.current = sessionDay;
+          const current = tempDataRef.current || td;
+          const sameRealization =
+            sessionRealizationFingerprint(current, sessionDay) ===
+            sessionRealizationFingerprint(payload, sessionDay);
+          noteTodayIntegrity('save_stale', {
+            origin: force ? 'force_save' : 'auto_persist',
+            dateStr: sessionDay,
+            draftRev: draftRevisionRef.current,
+            persistResult: sameRealization ? 'stale_same_realization' : 'stale_after_ack'
+          });
+          if (force && sameRealization) {
+            treatAsCleanForce = true;
+          } else {
+            return 'stale';
+          }
         }
 
-        if (force) {
+        if (treatAsCleanForce) {
+          // Pont : éviter de réafficher l’ancien persisted React avant applyReactAfterPaint.
+          lastConfirmedPersistRef.current = payload;
+          lastConfirmedSessionDayRef.current = sessionDay;
           tempDataRef.current = null;
           dirtyFlagsRef.current = { exercises: false, stretches: false };
           setHasUnsavedExercises(false);
           setHasUnsavedStretches(false);
           setTempData(null);
           setSessionCommitDirty({ exercises: false, stretches: false });
+          bumpSessionCommitEpoch();
+          bumpSessionDraft();
+          noteTodayIntegrity('save_rehydrate_bridge', {
+            origin: 'force_save',
+            dateStr: sessionDay,
+            sampleKeys: integrityKeys.slice(0, 8)
+          });
           const emitTypeResolved =
             emitType ||
             (dirtyAtStart.exercises && dirtyAtStart.stretches
@@ -428,6 +569,7 @@ export const useWorkoutExercises = (
 
   /** Enregistrement explicite : toujours le ref en priorité (évite closure React périmée sur le clic). */
   const saveSessionDraft = useCallback(async () => {
+    lastWriteAckedPayloadRef.current = null;
     for (let attempt = 0; attempt < 4; attempt += 1) {
       const dirtyAtClick = { ...dirtyFlagsRef.current };
       const snapshot = tempDataRef.current ?? tempData ?? null;
@@ -439,6 +581,15 @@ export const useWorkoutExercises = (
 
       if (!snapshot) {
         console.warn('[useWorkoutExercises] Enregistrer : brouillon manquant malgré modifications signalées.');
+        // Si une écriture a déjà été acquittée, ne pas effacer à tort l’état confirmé.
+        if (lastWriteAckedPayloadRef.current) {
+          lastConfirmedPersistRef.current = lastWriteAckedPayloadRef.current;
+          dirtyFlagsRef.current = { exercises: false, stretches: false };
+          setSessionCommitDirty({ exercises: false, stretches: false });
+          bumpSessionCommitEpoch();
+          bumpSessionDraft();
+          return;
+        }
         clearDraftState();
         return;
       }
@@ -451,6 +602,25 @@ export const useWorkoutExercises = (
       if (result !== 'stale') return;
     }
     if (dirtyFlagsRef.current.exercises || dirtyFlagsRef.current.stretches) {
+      // Écriture IDB réussie mais dérive UI persistante : servir le dernier payload ack, garder brouillon.
+      if (lastWriteAckedPayloadRef.current) {
+        lastConfirmedPersistRef.current = lastWriteAckedPayloadRef.current;
+        bumpSessionCommitEpoch();
+        bumpSessionDraft();
+        const err = new Error('SESSION_DRAFT_STILL_DIRTY_AFTER_ACK');
+        err.cause = { persistAcked: true };
+        noteTodayIntegrity('save_error', {
+          origin: 'force_save',
+          persistResult: 'still_dirty_after_ack',
+          draftRev: draftRevisionRef.current
+        });
+        throw err;
+      }
+      noteTodayIntegrity('save_error', {
+        origin: 'force_save',
+        persistResult: 'still_dirty',
+        draftRev: draftRevisionRef.current
+      });
       throw new Error('SESSION_DRAFT_STILL_DIRTY');
     }
   }, [tempData, persistFullDraft, clearDraftState]);
@@ -509,60 +679,70 @@ export const useWorkoutExercises = (
     return draft;
   }, []);
 
-  const writeExerciseDraftCell = useCallback((mapKey, storageKey, value) => {
-    if (!storageKey) return;
-    const persisted = persistMapsRef.current || {};
-    if (!tempDataRef.current || !dirtyFlagsRef.current.exercises) {
-      tempDataRef.current = { ...(tempDataRef.current || persisted) };
-    }
-    const draft = tempDataRef.current;
-    let map = draft[mapKey];
-    if (!map || typeof map !== 'object' || Array.isArray(map) || map === persisted[mapKey]) {
-      const source =
-        map && typeof map === 'object' && !Array.isArray(map) ? map : persisted[mapKey];
-      map = { ...(source && typeof source === 'object' && !Array.isArray(source) ? source : {}) };
-      draft[mapKey] = map;
-    }
-    if (String(map[storageKey] ?? '') === String(value ?? '')) return;
-    map[storageKey] = value;
-    draftRevisionRef.current += 1;
-    dirtyFlagsRef.current = { ...dirtyFlagsRef.current, exercises: true };
-    setSessionCommitDirty({ exercises: true });
-  }, []);
+  const writeExerciseDraftCell = useCallback(
+    (mapKey, storageKey, value) => {
+      if (!storageKey) return;
+      const persisted = persistMapsRef.current || {};
+      if (!tempDataRef.current || !dirtyFlagsRef.current.exercises) {
+        tempDataRef.current = { ...(tempDataRef.current || persisted) };
+      }
+      const draft = tempDataRef.current;
+      let map = draft[mapKey];
+      if (!map || typeof map !== 'object' || Array.isArray(map) || map === persisted[mapKey]) {
+        const source =
+          map && typeof map === 'object' && !Array.isArray(map) ? map : persisted[mapKey];
+        map = { ...(source && typeof source === 'object' && !Array.isArray(source) ? source : {}) };
+        draft[mapKey] = map;
+      }
+      if (String(map[storageKey] ?? '') === String(value ?? '')) return;
+      const repsBefore = mapKey === 'reps' ? map[storageKey] : undefined;
+      map[storageKey] = value;
+      // Cellule unitaire : dirty sans bump carte (frappe) — appelants chauds restent silencieux.
+      draftRevisionRef.current += 1;
+      dirtyFlagsRef.current = { ...dirtyFlagsRef.current, exercises: true };
+      setSessionCommitDirty({ exercises: true });
+      noteTodayIntegrity('draft_cell', {
+        storageKey,
+        origin: `writeCell:${mapKey}`,
+        repsBefore: repsBefore != null ? String(repsBefore) : undefined,
+        repsAfter: mapKey === 'reps' ? String(value ?? '') : undefined,
+        draftRev: draftRevisionRef.current,
+        notify: 'none'
+      });
+    },
+    []
+  );
 
   const patchSessionExerciseDraft = useCallback(
     (mutator, options = {}) => {
       const draft = ensureMutableExerciseDraft();
       const changed = mutator(draft);
       if (changed === false) return draft;
-      draftRevisionRef.current += 1;
-      dirtyFlagsRef.current = { ...dirtyFlagsRef.current, exercises: true };
-      setSessionCommitDirty({ exercises: true });
-      if (options.exerciseId != null && options.exerciseId !== '') {
-        bumpExerciseUi(options.exerciseId);
-        return draft;
-      }
-      if (!options.silent) {
-        bumpSessionDraft({ urgentXp: options.urgentXp === true });
-      }
+      notifyExerciseDraftMutation({
+        exerciseId: options.exerciseId,
+        storageKey: options.storageKey,
+        silent: options.silent === true,
+        urgentXp: options.urgentXp === true,
+        origin: options.origin || 'patchSessionExerciseDraft'
+      });
       return draft;
     },
-    [ensureMutableExerciseDraft]
+    [ensureMutableExerciseDraft, notifyExerciseDraftMutation]
   );
 
-  const updateTempExerciseData = useCallback((newData, options = {}) => {
-    tempDataRef.current = newData;
-    draftRevisionRef.current += 1;
-    dirtyFlagsRef.current = { ...dirtyFlagsRef.current, exercises: true };
-    setSessionCommitDirty({ exercises: true });
-    if (options.exerciseId != null && options.exerciseId !== '') {
-      bumpExerciseUi(options.exerciseId);
-      return;
-    }
-    if (!options.silent) {
-      bumpSessionDraft({ urgentXp: options.urgentXp === true });
-    }
-  }, []);
+  const updateTempExerciseData = useCallback(
+    (newData, options = {}) => {
+      tempDataRef.current = newData;
+      notifyExerciseDraftMutation({
+        exerciseId: options.exerciseId,
+        storageKey: options.storageKey,
+        silent: options.silent === true,
+        urgentXp: options.urgentXp === true,
+        origin: options.origin || 'updateTempExerciseData'
+      });
+    },
+    [notifyExerciseDraftMutation]
+  );
 
   const updateTempStretchData = useCallback((newData, options = {}) => {
     tempDataRef.current = newData;
@@ -581,6 +761,9 @@ export const useWorkoutExercises = (
   const replaceDraftWorkoutData = useCallback((snapshot) => {
     if (!snapshot || typeof snapshot !== 'object') return;
     tempDataRef.current = snapshot;
+    lastConfirmedPersistRef.current = null;
+    lastConfirmedSessionDayRef.current = '';
+    lastWriteAckedPayloadRef.current = null;
     dirtyFlagsRef.current = { exercises: false, stretches: false };
     setTempData(snapshot);
     setHasUnsavedExercises(false);

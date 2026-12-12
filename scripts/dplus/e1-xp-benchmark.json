@@ -8,34 +8,34 @@
       "officialBonus": {
         "runs": 3,
         "stoppedEarly": false,
-        "medianMs": 8.25,
+        "medianMs": 23.31,
         "samplesMs": [
-          7.48,
-          8.25,
-          13.05
+          12.45,
+          23.31,
+          29.31
         ],
-        "lastHeapDeltaBytes": 4182448,
+        "lastHeapDeltaBytes": 4169040,
         "value": 0
       },
       "indexedBonus": {
         "runs": 3,
         "stoppedEarly": false,
-        "medianMs": 3.38,
+        "medianMs": 10.48,
         "samplesMs": [
-          2.89,
-          3.38,
-          4.83
+          6.53,
+          10.48,
+          31.07
         ],
-        "lastHeapDeltaBytes": 2165568,
+        "lastHeapDeltaBytes": 2165272,
         "value": 0
       },
       "officialEngine": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 44.83,
+        "medianMs": 175.31,
         "samplesMs": [
-          26.09,
-          44.83
+          78.4,
+          175.31
         ],
         "totalXP": 9288,
         "bonusXp": 0
@@ -47,34 +47,34 @@
       "officialBonus": {
         "runs": 3,
         "stoppedEarly": false,
-        "medianMs": 50.13,
+        "medianMs": 132.86,
         "samplesMs": [
-          40.36,
-          50.13,
-          65.36
+          129.77,
+          132.86,
+          193.68
         ],
-        "lastHeapDeltaBytes": -33992640,
+        "lastHeapDeltaBytes": 32895240,
         "value": 0
       },
       "indexedBonus": {
         "runs": 3,
         "stoppedEarly": false,
-        "medianMs": 6.09,
+        "medianMs": 26.77,
         "samplesMs": [
-          5.89,
-          6.09,
-          7.92
+          23.04,
+          26.77,
+          30.19
         ],
-        "lastHeapDeltaBytes": 7260328,
+        "lastHeapDeltaBytes": 7238664,
         "value": 0
       },
       "officialEngine": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 68.48,
+        "medianMs": 150.05,
         "samplesMs": [
-          53.16,
-          68.48
+          108.3,
+          150.05
         ],
         "totalXP": 30960,
         "bonusXp": 0
@@ -86,32 +86,32 @@
       "officialBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 186.06,
+        "medianMs": 578.02,
         "samplesMs": [
-          184.52,
-          186.06
+          525.84,
+          578.02
         ],
-        "lastHeapDeltaBytes": -14219016,
+        "lastHeapDeltaBytes": -13962480,
         "value": 0
       },
       "indexedBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 26.46,
+        "medianMs": 50.03,
         "samplesMs": [
-          19.3,
-          26.46
+          35.96,
+          50.03
         ],
-        "lastHeapDeltaBytes": 14303216,
+        "lastHeapDeltaBytes": -53699816,
         "value": 0
       },
       "officialEngine": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 397.9,
+        "medianMs": 170.59,
         "samplesMs": [
-          289.77,
-          397.9
+          163.17,
+          170.59
         ],
         "totalXP": 61920,
         "bonusXp": 0
@@ -123,32 +123,32 @@
       "officialBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 904.22,
+        "medianMs": 2266.65,
         "samplesMs": [
-          883.82,
-          904.22
+          2125.08,
+          2266.65
         ],
-        "lastHeapDeltaBytes": 3103272,
+        "lastHeapDeltaBytes": 3093800,
         "value": 0
       },
       "indexedBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 27.6,
+        "medianMs": 97.75,
         "samplesMs": [
-          21.29,
-          27.6
+          90.81,
+          97.75
         ],
-        "lastHeapDeltaBytes": 26123176,
+        "lastHeapDeltaBytes": 26118336,
         "value": 0
       },
       "officialEngine": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 1197.27,
+        "medianMs": 347.55,
         "samplesMs": [
-          1012.71,
-          1197.27
+          330.98,
+          347.55
         ],
         "totalXP": 123840,
         "bonusXp": 0
@@ -160,23 +160,23 @@
       "officialBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 4542.46,
+        "medianMs": 10677.18,
         "samplesMs": [
-          4123.5,
-          4542.46
+          10116.34,
+          10677.18
         ],
-        "lastHeapDeltaBytes": 1344688,
+        "lastHeapDeltaBytes": 1344672,
         "value": 0
       },
       "indexedBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 65.07,
+        "medianMs": 215,
         "samplesMs": [
-          55.06,
-          65.07
+          201.29,
+          215
         ],
-        "lastHeapDeltaBytes": -15541128,
+        "lastHeapDeltaBytes": 52060768,
         "value": 0
       },
       "officialEngine": {
@@ -184,7 +184,7 @@
         "stoppedEarly": false,
         "medianMs": null,
         "samplesMs": [
-          4647.77
+          667.46
         ],
         "totalXP": 247680,
         "bonusXp": 0
@@ -194,25 +194,24 @@
       "days": 2000,
       "keys": 24000,
       "officialBonus": {
-        "runs": 2,
-        "stoppedEarly": false,
-        "medianMs": 35293.17,
+        "runs": 1,
+        "stoppedEarly": true,
+        "medianMs": null,
         "samplesMs": [
-          30444.57,
-          35293.17
+          139044.92
         ],
-        "lastHeapDeltaBytes": 67723240,
+        "lastHeapDeltaBytes": -5937768,
         "value": 0
       },
       "indexedBonus": {
         "runs": 2,
         "stoppedEarly": false,
-        "medianMs": 158.24,
+        "medianMs": 627.66,
         "samplesMs": [
-          137.43,
-          158.24
+          596.21,
+          627.66
         ],
-        "lastHeapDeltaBytes": 7624128,
+        "lastHeapDeltaBytes": 7762400,
         "value": 0
       },
       "officialEngine": {
@@ -220,7 +219,7 @@
         "stoppedEarly": false,
         "medianMs": null,
         "samplesMs": [
-          29557.43
+          1951.99
         ],
         "totalXP": 619200,
         "bonusXp": 0

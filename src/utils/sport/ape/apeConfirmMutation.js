@@ -138,6 +138,30 @@ export function finalizeApeMutationMemory(memory, intent, persistStatus, { revis
   };
   next = recordDecision(next, decision);
 
+  // Après décision : applied_pending = en cours de finalisation.
+  // Une fois committed, la proposition ne doit plus apparaître comme à confirmer.
+  if (intent.proposalId && next.proposals?.[intent.proposalId]) {
+    const terminalStatus =
+      persistStatus === 'committed'
+        ? 'applied'
+        : persistStatus === 'failed'
+          ? 'apply_failed'
+          : 'applied_uncertain';
+    next = {
+      ...next,
+      proposals: {
+        ...next.proposals,
+        [intent.proposalId]: {
+          ...next.proposals[intent.proposalId],
+          status: terminalStatus,
+          persistStatus,
+          resultingRevisionId: revisionId,
+          finalizedAt: new Date().toISOString()
+        }
+      }
+    };
+  }
+
   if (persistStatus === 'committed') {
     const fu = beginFollowUp(next, {
       revisionId,

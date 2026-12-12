@@ -17,9 +17,13 @@ function densityFromBox(w, h, layout) {
   return 'standard';
 }
 
+/**
+ * Contrat états musicaux — selected peut être null (MEDIA-07).
+ * Pas de faux titre / fausse durée pour masquer l'indisponibilité.
+ */
 export default function MediaPlayer({
   layout = 'floating',
-  selected,
+  selected = null,
   bridgeMode = 'unavailable',
   controlAllowed = false,
   onCommand,
@@ -27,7 +31,7 @@ export default function MediaPlayer({
   hidden = false,
   timeline: timelineProp = null,
   onSeek = null,
-  layoutMode = 'auto', // auto | fixed — auto adapte la densité interne sans changer le style
+  layoutMode = 'auto',
   onOpenConnection = null
 }) {
   const rootRef = useRef(null);
@@ -57,18 +61,20 @@ export default function MediaPlayer({
 
   const timeline = useMemo(() => {
     if (timelineProp) return timelineProp;
+    if (!selected) return { positionMs: 0, durationMs: 0, reliable: false };
     return extrapolatePosition(selected);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, tick, timelineProp]);
 
   if (hidden) return null;
 
+  const playbackState = selected?.state || 'paused';
   const empty = !selected || (!selected.title && !selected.artist && !selected.sourceAppId);
   const controls = selected?.controls || {};
   const live = bridgeMode === 'live' || bridgeMode === 'live-poll';
   const can = (key) => Boolean(controlAllowed && controls[key] && live);
   const progress =
-    !empty && timeline.reliable && timeline.durationMs
+    !empty && timeline?.reliable && timeline.durationMs
       ? Math.min(100, (100 * timeline.positionMs) / timeline.durationMs)
       : null;
 
@@ -175,13 +181,29 @@ export default function MediaPlayer({
                 onRequestConsent?.();
                 return;
               }
-              onCommand?.(selected.state === 'playing' ? 'pause' : 'play');
+              if (!selected) {
+                onOpenConnection?.();
+                return;
+              }
+              onCommand?.(playbackState === 'playing' ? 'pause' : 'play');
             }}
-            title={needsConsent ? 'Autoriser les commandes' : 'Lecture / pause'}
+            title={
+              needsConsent
+                ? 'Autoriser les commandes'
+                : !selected
+                  ? 'Connexion musicale'
+                  : 'Lecture / pause'
+            }
             data-needs-consent={needsConsent ? '1' : '0'}
-            aria-label={needsConsent ? 'Autoriser les commandes' : 'Lecture ou pause'}
+            aria-label={
+              needsConsent
+                ? 'Autoriser les commandes'
+                : !selected
+                  ? 'Ouvrir Connexion musicale'
+                  : 'Lecture ou pause'
+            }
           >
-            {needsConsent ? '🔓' : selected.state === 'playing' ? '⏸' : '▶'}
+            {needsConsent ? '🔓' : playbackState === 'playing' ? '⏸' : '▶'}
           </button>
           {showSecondaryBtns ? (
             <button

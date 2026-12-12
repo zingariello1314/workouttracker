@@ -31,7 +31,11 @@ function coerceOccurrenceNumericId(exerciseOccurrenceId) {
     return exerciseOccurrenceId;
   }
   const raw = String(exerciseOccurrenceId ?? '');
-  if (/^\d+$/.test(raw)) return parseInt(raw, 10);
+  // Digit-string canonique uniquement si parseInt ne perd pas de zéros initiaux
+  // (évite collision « 091001 » ↔ 91001). « 0 » reste 0.
+  if (/^\d+$/.test(raw) && String(parseInt(raw, 10)) === raw) {
+    return parseInt(raw, 10);
+  }
   return convertToStableNumericId(exerciseOccurrenceId);
 }
 

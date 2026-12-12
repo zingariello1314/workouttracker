@@ -14,6 +14,8 @@ import Navigation from './components/layout/Navigation';
 import HomePage from './components/HomePage';
 import HomePageScrollTransition from './components/HomePageScrollTransition';
 import AuthPage from './components/AuthPage';
+/** Liste Programme hors Suspense — le détail reste lazy dans ProgramTab. */
+import ProgramTab from './components/tabs/ProgramTab';
 
 // Lazy loading des onglets (chargés à la demande)
 const RecapTab = lazy(() => import('./components/tabs/RecapTab'));
@@ -23,7 +25,6 @@ const DataEntryTab = lazy(() => import('./components/tabs/DataEntryTab'));
 const ProgressTab = lazy(() => import('./components/tabs/ProgressTab'));
 const EnduranceTab = lazy(() => import('./components/tabs/EnduranceTab'));
 const CalendarTab = lazy(() => import('./components/tabs/CalendarTab'));
-const ProgramTab = lazy(() => import('./components/tabs/ProgramTab'));
 const AddictionQuitTab = lazy(() => import('./components/tabs/AddictionQuitTab'));
 const ChartsTab = lazy(() => import('./components/tabs/ChartsTab'));
 const PerformanceChallengesTab = lazy(() => import('./components/tabs/PerformanceChallengesTab'));

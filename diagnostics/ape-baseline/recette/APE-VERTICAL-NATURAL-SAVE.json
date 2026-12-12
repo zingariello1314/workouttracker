@@ -1,0 +1,261 @@
+{
+  "profile": "playwright-isolated-ape-natural",
+  "startedAt": "2026-12-12T03:07:36.328Z",
+  "steps": {
+    "naturalSave": {
+      "beforeHadProposals": false,
+      "found": [
+        {
+          "id": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
+          "status": "active",
+          "maturity": "consolidated"
+        }
+      ],
+      "diag": {
+        "proposals": [
+          {
+            "id": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
+            "kind": "reactive",
+            "phenomenonId": "ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw",
+            "basisSignature": "ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw::ape-policy-v1.0::::::n:4",
+            "targets": [
+              {
+                "programId": "ape_vert_prog",
+                "slotId": "slot:lundi|main",
+                "exerciseOccurrenceId": "91001"
+              },
+              {
+                "programId": "ape_vert_prog",
+                "slotId": "slot:vendredi|main",
+                "exerciseOccurrenceId": "91001"
+              }
+            ],
+            "status": "active",
+            "maturity": "consolidated",
+            "intervention": "revision_priority",
+            "reasons": [],
+            "coverage": {
+              "comparable": 4,
+              "concordant": 4,
+              "windowSize": 4,
+              "perTarget": {
+                "slot:lundi|main": {
+                  "concordant": 2,
+                  "dates": [
+                    "2026-11-09",
+                    "2026-11-16"
+                  ]
+                },
+                "slot:vendredi|main": {
+                  "concordant": 2,
+                  "dates": [
+                    "2026-11-06",
+                    "2026-11-13"
+                  ]
+                }
+              },
+              "lastConcordant": true
+            },
+            "candidateSignature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ],
+              "total": 25,
+              "display": "5×5",
+              "volumeMode": "reps",
+              "structureProof": "confirmed",
+              "reason": null
+            },
+            "expectedRevisionId": null,
+            "expectedStructureFingerprint": null,
+            "policyVersion": "ape-policy-v1.0",
+            "createdAt": "2026-12-12T03:08:36.408Z",
+            "schemaVersion": 1,
+            "arbitration": {
+              "action": "reactive_revision",
+              "suppressed": {
+                "reactive": false,
+                "anticipative": true
+              },
+              "reasons": []
+            },
+            "impact": {
+              "selectedPatchCount": 1,
+              "dimensions": {
+                "reps": {
+                  "before": 40,
+                  "after": 50,
+                  "delta": 10,
+                  "comparablePatches": 1
+                },
+                "sets": {
+                  "before": 8,
+                  "after": 10,
+                  "delta": 2,
+                  "comparablePatches": 1
+                },
+                "durationSeconds": {
+                  "before": 0,
+                  "after": 0,
+                  "delta": 0,
+                  "comparablePatches": 0
+                }
+              },
+              "byExercise": {
+                "unknown": {
+                  "reps": {
+                    "before": 40,
+                    "after": 50,
+                    "delta": 10,
+                    "comparablePatches": 1
+                  },
+                  "sets": {
+                    "before": 8,
+                    "after": 10,
+                    "delta": 2,
+                    "comparablePatches": 1
+                  },
+                  "durationSeconds": {
+                    "before": 0,
+                    "after": 0,
+                    "delta": 0,
+                    "comparablePatches": 0
+                  }
+                }
+              },
+              "bySession": {
+                "unknown": {
+                  "reps": {
+                    "before": 40,
+                    "after": 50,
+                    "delta": 10,
+                    "comparablePatches": 1
+                  },
+                  "sets": {
+                    "before": 8,
+                    "after": 10,
+                    "delta": 2,
+                    "comparablePatches": 1
+                  },
+                  "durationSeconds": {
+                    "before": 0,
+                    "after": 0,
+                    "delta": 0,
+                    "comparablePatches": 0
+                  }
+                }
+              },
+              "cycle": {
+                "selectedPatchCount": 1,
+                "dimensions": {
+                  "reps": {
+                    "before": 40,
+                    "after": 50,
+                    "delta": 10,
+                    "comparablePatches": 1
+                  },
+                  "sets": {
+                    "before": 8,
+                    "after": 10,
+                    "delta": 2,
+                    "comparablePatches": 1
+                  },
+                  "durationSeconds": {
+                    "before": 0,
+                    "after": 0,
+                    "delta": 0,
+                    "comparablePatches": 0
+                  }
+                }
+              },
+              "physiologyClaimed": false
+            },
+            "beforeSignature": {
+              "kind": "uniform_reps",
+              "sets": 4,
+              "repsPerSet": 5,
+              "vector": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "total": 20,
+              "display": "4×5",
+              "volumeMode": "reps",
+              "reason": null
+            },
+            "updatedAt": "2026-12-12T03:08:36.408Z"
+          }
+        ],
+        "skipped": [],
+        "timing": {
+          "evaluateMs": 9.7
+        },
+        "globalArbitration": {
+          "warnings": [],
+          "cumulativeImpact": {
+            "selectedPatchCount": 0,
+            "dimensions": {
+              "reps": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              },
+              "sets": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              },
+              "durationSeconds": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              }
+            },
+            "byExercise": {},
+            "bySession": {},
+            "cycle": {
+              "selectedPatchCount": 0,
+              "dimensions": {
+                "reps": {
+                  "before": 0,
+                  "after": 0,
+                  "delta": 0,
+                  "comparablePatches": 0
+                },
+                "sets": {
+                  "before": 0,
+                  "after": 0,
+                  "delta": 0,
+                  "comparablePatches": 0
+                },
+                "durationSeconds": {
+                  "before": 0,
+                  "after": 0,
+                  "delta": 0,
+                  "comparablePatches": 0
+                }
+              }
+            },
+            "physiologyClaimed": false
+          },
+          "sessionImpacts": {},
+          "suppressedCount": 1
+        }
+      },
+      "calledSaveExerciseChanges": true,
+      "usedDraftPath": true
+    }
+  }
+}

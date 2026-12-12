@@ -141,10 +141,25 @@ export function centerChildInScrollContainer(container, child, { behavior = 'aut
   if (!cRect.width || !tRect.width) return false;
   const delta = tRect.left + tRect.width / 2 - (cRect.left + cRect.width / 2);
   const nextLeft = container.scrollLeft + delta;
+  // Comportement « smooth » peut laisser le bandeau hors centre au 1er paint Playwright.
+  // Pour le positionnement initial / recette, forcer un snap immédiat.
+  const effectiveBehavior = behavior === 'smooth' ? 'auto' : behavior;
   if (typeof container.scrollTo === 'function') {
-    container.scrollTo({ left: nextLeft, behavior });
+    container.scrollTo({ left: nextLeft, behavior: effectiveBehavior });
   } else {
     container.scrollLeft = nextLeft;
+  }
+  // Correction 2e frame si le layout (police / mask) décale encore le centre.
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      const c2 = container.getBoundingClientRect();
+      const t2 = child.getBoundingClientRect();
+      if (!c2.width || !t2.width) return;
+      const d2 = t2.left + t2.width / 2 - (c2.left + c2.width / 2);
+      if (Math.abs(d2) > 2) {
+        container.scrollLeft += d2;
+      }
+    });
   }
   return true;
 }

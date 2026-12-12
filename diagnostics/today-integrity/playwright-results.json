@@ -1,0 +1,136 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\zinga\\Desktop\\momentum\\playwright.today-integrity.config.js",
+    "rootDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "diagnostics/today-integrity/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/zinga/Desktop/momentum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "today-integrity-save.spec.js"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --host 127.0.0.1 --port 3028 --strictPort",
+      "port": 3028,
+      "timeout": 120000,
+      "reuseExistingServer": false,
+      "env": {
+        "NODE_ENV": "test",
+        "VITE_AUTH_MODE": "local"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "today-integrity-save.spec.js",
+      "file": "today-integrity-save.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Today integrity — save après séries",
+          "file": "today-integrity-save.spec.js",
+          "line": 226,
+          "column": 6,
+          "specs": [
+            {
+              "title": "séries seules puis Enregistrer conserve 30/20/48 (IDB isolée)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 218598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T04:55:03.633Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\today-integrity-save-Today-dabff-nserve-30-20-48-IDB-isolée-\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "821bfe6ec0c7e9abacc9-74c207b0b6900d2b2c3b",
+              "file": "today-integrity-save.spec.js",
+              "line": 227,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T04:54:59.095Z",
+    "duration": 227525.049,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

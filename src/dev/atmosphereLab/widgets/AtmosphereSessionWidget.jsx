@@ -7,10 +7,14 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 export default function AtmosphereSessionWidget({
   session,
   auth = { canMutate: false, allowPersist: false },
+  availability = null,
+  sportBundle = null,
+  emptyPolicy = 'keep',
   onChange,
   surface = 'glass',
   detail = 'auto',
-  onRequestExceptional
+  onRequestExceptional,
+  onRetry = null
 }) {
   const rootRef = useRef(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -36,15 +40,58 @@ export default function AtmosphereSessionWidget({
 
   const density = useMemo(() => {
     if (detail && detail !== 'auto') return detail;
-    if (box.h < 140 || box.w < 200) return 'compact';
-    if (box.h > 320) return 'extended';
+    if (box.h < 160 || box.w < 220) return 'compact';
+    if (box.h > 420 && box.w > 280) return 'extended';
     return 'standard';
   }, [detail, box.h, box.w]);
 
-  if (!session) {
+  const avail =
+    availability ||
+    sportBundle?.availability ||
+    (session ? 'available' : sportBundle ? sportBundle.mode || 'source_unavailable' : 'loading');
+  const sourceUnavailable =
+    !session &&
+    avail !== 'available' &&
+    avail !== 'empty_history' &&
+    sportBundle?.mode !== 'canonical-readonly';
+
+  if (sourceUnavailable) {
+    if (emptyPolicy === 'hide') return null;
+    const msg = sportBundle?.userMessage;
     return (
-      <div className="atm-sport-widget" data-surface={surface}>
+      <div
+        className={`atm-sport-widget atm-session-unavailable${emptyPolicy === 'compact' ? ' is-compact' : ''}`}
+        data-surface={surface}
+        data-availability={avail}
+        data-testid="atm-session-widget"
+      >
+        <strong>{msg?.title || 'Impossible d’accéder à tes données Sport.'}</strong>
+        <p>{msg?.body || 'La séance du jour ne peut pas être confirmée tant que la source est indisponible.'}</p>
+        <button
+          type="button"
+          className="atm-chip"
+          onClick={() => {
+            if (typeof onRetry === 'function') onRetry();
+            else window.dispatchEvent(new CustomEvent('atm-sport-retry'));
+          }}
+        >
+          Réessayer
+        </button>
+      </div>
+    );
+  }
+
+  if (!session) {
+    if (emptyPolicy === 'hide') return null;
+    return (
+      <div
+        className={`atm-sport-widget${emptyPolicy === 'compact' ? ' is-compact' : ''}`}
+        data-surface={surface}
+        data-availability="available"
+        data-testid="atm-session-widget"
+      >
         <em>Aucune séance prévue</em>
+        <small>Source Sport disponible — jour sans séance planifiée.</small>
       </div>
     );
   }
@@ -121,7 +168,7 @@ export default function AtmosphereSessionWidget({
           </small>
         </div>
         <span className="atm-sport-badge" data-status={session.status}>
-          {source === 'canonical-readonly' ? 'canonique' : session.status}
+          {source === 'active-program' || source === 'canonical-readonly' ? 'programme' : session.status}
         </span>
       </header>
 

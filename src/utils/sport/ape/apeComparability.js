@@ -38,6 +38,10 @@ export function hardExcludeEvidence(row) {
   if (['max', 'gtg', 'complement', 'warmup', 'échauffement', 'exceptional'].includes(work)) {
     return { excluded: true, reason: 'non_classic_work' };
   }
+  if (row.structureProof === APE_PROOF.RECONSTRUCTED) {
+    // Autofill / inférence non confirmée par l'utilisateur : jamais une preuve de structure.
+    return { excluded: true, reason: 'unconfirmed_structure' };
+  }
   if (row.signature?.kind === 'contradictory') {
     return { excluded: true, reason: APE_REASON.UNKNOWN_SET_STRUCTURE };
   }
@@ -213,3 +217,4 @@ export function partitionEvidenceWindow(rows, candidateSignature, candidateLoad 
     }
   };
 }
+

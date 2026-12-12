@@ -1,0 +1,73 @@
+{
+  "revision": "a3.3-adaptive-business",
+  "capturedAt": "2026-12-12T04:48:00.000Z",
+  "commit": null,
+  "verdict": {
+    "A3": "NO-GO",
+    "A4": "NO-GO",
+    "programActive": "GO_PARTIAL",
+    "calendarColors": "PARTIAL",
+    "calendarLayout": "PARTIAL",
+    "mutationsLive": "NO-GO",
+    "perf30m": "NO-GO"
+  },
+  "A_program": {
+    "rootCause": "buildCanonicalTodaySession used workout aggregate programs (empty) → fallback workoutProgram Cycle 3+1; active program lives in WorkoutTrackerContextDB",
+    "store": "WorkoutTrackerContextDB / contextData / context:main",
+    "activeObserved": {
+      "id": "default-program",
+      "name": "Programme Cycle 3+1",
+      "status": "active",
+      "saturdayExerciseCount": 9
+    },
+    "atmosphereSession": {
+      "source": "active-program",
+      "programName": "Programme Cycle 3+1",
+      "exerciseCount": 9
+    },
+    "invalidation": {
+      "bus": "src/services/sport/sportInvalidationBus.js",
+      "publishFrom": "WorkoutContext.persistProgramsPartial*"
+    },
+    "tests": { "sportProgramResolve.test.js": "2/2" },
+    "files": [
+      "src/dev/atmosphereLab/sportProgramResolve.js",
+      "src/dev/atmosphereLab/sportDataGateway.js",
+      "src/services/sport/sportInvalidationBus.js",
+      "src/context/WorkoutContext.jsx"
+    ]
+  },
+  "B_calendar": {
+    "colorCause": "missing visualContext.composite01; only reps→level 0-4",
+    "colorFix": "computeCalendarDayVisualContext per day",
+    "layoutCause": "aspect-ratio + min-height overflow / then crush",
+    "layoutFix": "--atm-cal-cell bounded 12-36px",
+    "measure": {
+      "months": ["Octobre 16", "Novembre 20", "Décembre 6"],
+      "cellCount": 92,
+      "cellPx": 21,
+      "widgetBox": { "w": 562, "h": 356 },
+      "overlapCount": 0
+    }
+  },
+  "C_adaptive": {
+    "sessionDensity": "compact/standard CSS",
+    "challengesLabels": "user-facing",
+    "authCta": "Se connecter if auth_identity_missing; localhost CTA only if !matchesPreferred"
+  },
+  "D_mutations": {
+    "memoryHarness": "3/3",
+    "canMutate": false,
+    "allowPersist": false
+  },
+  "H_registry": {
+    "PROG-01": "fixed",
+    "PROG-02": "partial",
+    "CAL-14": "partial",
+    "CAL-15": "fixed_measure",
+    "SIZE-09": "fixed_measure",
+    "AUTH-01": "fixed",
+    "SPORT-05": "open",
+    "PERF-01": "open"
+  }
+}

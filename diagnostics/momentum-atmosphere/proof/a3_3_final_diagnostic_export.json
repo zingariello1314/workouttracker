@@ -1,0 +1,199 @@
+{
+  "revision": "a3.3-context-align",
+  "capturedAt": "2026-12-12T04:03:35.628Z",
+  "commit": null,
+  "verdict": {
+    "A3": "NO-GO",
+    "A4": "NO-GO",
+    "contextMetier": "GO",
+    "calendarParity": "PARTIAL",
+    "mutations": "NO-GO",
+    "security": "PARTIAL",
+    "performance30m": "NO-GO",
+    "resilience": "PARTIAL"
+  },
+  "A_contextMetier": {
+    "rootCause": {
+      "id": "DATA-03/DATA-04",
+      "summary": "IndexedDB isolé par origin : Atmosphere Lab validé sur http://127.0.0.1:3001 alors que Sport utilisait http://localhost:3001. Première divergence = origin. Seconde = Lab sans AuthProvider / pickBestScope hors identité Momentum.",
+      "firstDivergence": "origin (localhost vs 127.0.0.1)",
+      "secondDivergence": "sélection de scope (pickBestScope richesse vs storageKey Auth)"
+    },
+    "comparativeMap": {
+      "Sport": {
+        "origin": "http://localhost:3001",
+        "browserProfile": "Cursor Chromium tab c37354",
+        "providers": ["AuthProvider", "WorkoutProvider / WorkoutContext"],
+        "sessionAuthorized": true,
+        "identity": "admin → scope main",
+        "repository": "LocalWorkoutRepository",
+        "database": "WorkoutTrackerDB",
+        "schemaVersion": 15,
+        "objectStore": "workouts",
+        "scope": "main",
+        "selectionStrategy": "WorkoutContext.storageKey (isAdmin→main)",
+        "init": "useWorkoutData ephemeral=false when authenticated",
+        "readResult": {
+          "checkedTrue": 882,
+          "dayCount": 125,
+          "firstDay": "2026-01-05",
+          "lastDay": "2026-12-08"
+        }
+      },
+      "Atmosphere_before_fix": {
+        "origin": "http://127.0.0.1:3001",
+        "providers": ["aucun Auth / Workout"],
+        "selectionStrategy": "pickBestScope (richesse)",
+        "readResult": "profil distinct (670 checked, lastDay ~2026-10-27) ou no_workout_row selon navigateur utilisateur"
+      },
+      "Atmosphere_after_fix": {
+        "origin": "http://localhost:3001",
+        "providers": ["AuthProvider (Lab)"],
+        "sessionAuthorized": true,
+        "identity": {
+          "isAdmin": true,
+          "scopeKey": "main",
+          "identityFingerprint": "fp:ab9f3eef"
+        },
+        "repository": "LocalWorkoutRepository",
+        "database": "WorkoutTrackerDB",
+        "objectStore": "workouts",
+        "scope": "main",
+        "selectionStrategy": "auth-identity-scope",
+        "readResult": {
+          "checkedTrue": 882,
+          "dayCount": 125,
+          "firstDay": "2026-01-05",
+          "lastDay": "2026-12-08"
+        },
+        "uiMonths": [
+          "Octobre 2026 · 16 séances",
+          "Novembre 2026 · 20 séances",
+          "Décembre 2026 · 6 séances"
+        ],
+        "todaySession": "Cycle 3+1 · 0/6 · canonical"
+      }
+    },
+    "fixes": [
+      "main.jsx: redirect 127.0.0.1 → localhost pour ?atmosphereLab=1",
+      "AuthProvider enveloppe AtmosphereLabRoot",
+      "sportDataGateway: resolveWorkoutScopeKey aligné WorkoutContext (plus de pickBestScope)",
+      "messages utilisateur + détails techniques séparés",
+      "DATA-06: Aujourd'hui n'affiche plus « aucune séance » si source indisponible"
+    ],
+    "tests": [
+      "src/dev/atmosphereLab/atmosphereOrigin.test.js",
+      "src/dev/atmosphereLab/sportIdentity.test.js",
+      "src/dev/atmosphereLab/sportDataGateway.test.js"
+    ],
+    "limits": [
+      "Profil Chrome utilisateur non rejoué ici — utiliser localhost + même session Auth",
+      "Opt-out redirect: ?atmosphereOrigin=keep",
+      "Aucune copie / migration de base entre origins"
+    ]
+  },
+  "B_calendar": {
+    "sharedComponent": "AtmosphereCalendarWidget + calendarSportScorebookBackground / resolveAtmosphereSportCell",
+    "source": "sportBundle canonical main (localhost)",
+    "levels": "1–7 scorebook",
+    "monthsObserved": {
+      "octobre": 16,
+      "novembre": 20,
+      "decembre": 6
+    },
+    "stats": "sessions + reps (kg/pas/sommeil/km : ouvert CAL-10)",
+    "periodControls": "1/2/3 mois + navigation",
+    "dayDetail": "résumé compact (consultation riche partielle)",
+    "equivalence": "même coverage Sport/Atmosphere sur localhost (882/125) — parité visuelle pixel-perfect non close",
+    "retryButtonsInErrorState": 0
+  },
+  "C_today_challenges_gtg": {
+    "today": {
+      "source": "buildCanonicalTodaySession",
+      "observed": "Cycle 3+1 0/6",
+      "mutations": false,
+      "canMutate": false,
+      "allowPersist": false
+    },
+    "challenges": { "read": true, "mutate": false },
+    "gtg": { "read": true, "mutate": false },
+    "DATA-06": "corrigé — indisponibilité ≠ absence de séance",
+    "isolatedHarness": {
+      "file": "src/dev/atmosphereLab/sportMutationGateway.js",
+      "tests": 3,
+      "status": "GO isolé / NO-GO live"
+    }
+  },
+  "D_music": {
+    "playbackClock": "a2c-runtime-clock-v2 conservé",
+    "nullState": "selected?.state || 'paused' (rendu interne)",
+    "cover": "MEDIA-08 ouvert (investigation pochette)",
+    "lyrics": "LYRICS-01 ouvert (source non sync possible)"
+  },
+  "E_ergonomie": {
+    "emptyPolicy": "compact sur calendrier/session",
+    "CAL-12": "un seul Réessayer dans l'état erreur",
+    "CAL-13": "contrôles wrap + libellés Sport/Stats",
+    "visibilityHide": "emptyPolicy=hide supporté, non forcé"
+  },
+  "F_security": {
+    "appLock": "Lab reste hors Welcome Gate / App Lock (A4)",
+    "websocket": "campagne négative complète non rejouée cette passe",
+    "noBypassAppLockForData": true
+  },
+  "G_performance": {
+    "scenario30m": "non exécuté",
+    "runner": "prévu — réserve A1 ouverte"
+  },
+  "H_registry": {
+    "DATA-03": {
+      "observation": "no_workout_row navigateur utilisateur / Lab 127",
+      "cause": "origin IndexedDB distincte + absence identité Auth",
+      "fix": "redirect localhost + AuthProvider + scope identité",
+      "files": [
+        "src/main.jsx",
+        "src/dev/atmosphereLab/atmosphereOrigin.js",
+        "src/dev/atmosphereLab/sportDataGateway.js",
+        "src/dev/atmosphereLab/AtmosphereLabRoot.jsx"
+      ],
+      "test": "atmosphereOrigin.test.js",
+      "proof": "localhost coverage 882/125 = Sport",
+      "validationScope": "Cursor Chromium localhost — à confirmer Chrome utilisateur",
+      "status": "corrigé (périmètre Cursor)",
+      "reserve": "validation Chrome utilisateur obligatoire"
+    },
+    "DATA-04": {
+      "observation": "divergence contexte Sport/Atmosphere",
+      "cause": "Lab alternatif sans Auth + pickBestScope",
+      "fix": "auth-identity-scope",
+      "status": "corrigé",
+      "reserve": null
+    },
+    "DATA-05": {
+      "observation": "profil 127 Cursor distinct (670 / fin oct)",
+      "status": "documenté",
+      "reserve": "ne plus valider A3 sur 127 seul"
+    },
+    "DATA-06": {
+      "observation": "Aujourd'hui « aucune séance » vs calendrier indisponible",
+      "cause": "session null traitée comme absence",
+      "fix": "AtmosphereSessionWidget sourceUnavailable",
+      "status": "corrigé",
+      "file": "src/dev/atmosphereLab/widgets/AtmosphereSessionWidget.jsx"
+    },
+    "EMPTY-01": { "status": "partiel", "fix": "emptyPolicy compact" },
+    "EMPTY-02": { "status": "partiel", "fix": "emptyPolicy keep|compact|hide" },
+    "CAL-12": { "status": "corrigé", "fix": "un seul Réessayer" },
+    "CAL-13": { "status": "partiel", "fix": "wrap + libellés" },
+    "MEDIA-08": { "status": "ouvert" },
+    "LYRICS-01": { "status": "investigation" },
+    "CAL-06": { "status": "corrigé Cursor — non universel", "reserve": "ne pas clôturer comme preuve universelle" },
+    "DATA-01": { "status": "corrigé (pas de fixture silencieuse)", "reserve": "périmètre Lab" }
+  },
+  "I_userInstructions": {
+    "openLab": "http://localhost:3001/?atmosphereLab=1 (pas 127.0.0.1)",
+    "atmosphereDiag": "await window.__ATM_EXPORT_SPORT_DIAG__()",
+    "sportDiag": "coller diagnostics/momentum-atmosphere/proof/sport_atmosphere_diag_snippet.js dans la console Sport",
+    "verify": "comparer origin + coverage.checkedTrue / dayCount / firstDay / lastDay"
+  }
+}

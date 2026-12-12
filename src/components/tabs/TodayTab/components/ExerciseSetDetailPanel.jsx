@@ -114,7 +114,8 @@ export default function ExerciseSetDetailPanel({
           }
           return s;
         });
-        persist(next);
+        // Persister hors de l’updater : évite re-entrancy (bump carte) pendant setState.
+        queueMicrotask(() => persist(next));
         return next;
       });
     },
@@ -124,13 +125,13 @@ export default function ExerciseSetDetailPanel({
   const removeSet = useCallback(
     (idx) => {
       setDraftSets((prev) => {
+        let next;
         if (prev.length <= 1) {
-          const cleared = [{ reps: 0, weight: prev[0]?.weight ?? null, weightMode: perArm ? 'perHand' : 'total' }];
-          persist(cleared);
-          return cleared;
+          next = [{ reps: 0, weight: prev[0]?.weight ?? null, weightMode: perArm ? 'perHand' : 'total' }];
+        } else {
+          next = prev.filter((_, i) => i !== idx);
         }
-        const next = prev.filter((_, i) => i !== idx);
-        persist(next);
+        queueMicrotask(() => persist(next));
         return next;
       });
     },
@@ -152,7 +153,7 @@ export default function ExerciseSetDetailPanel({
           weightMode: seed.weightMode || (perArm ? 'perHand' : 'total')
         }
       ];
-      persist(next);
+      queueMicrotask(() => persist(next));
       return next;
     });
   }, [persist, perArm]);

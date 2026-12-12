@@ -1,0 +1,1426 @@
+{
+  "note": "Échantillon généré depuis des données synthétiques isolées (aucun profil réel). Pipeline réel : evaluate → commit (persistance simulée en mémoire) → export V2.",
+  "scenario": {
+    "seededRows": [
+      {
+        "date": "2026-10-05",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": true,
+        "weight": 10,
+        "inference": null
+      },
+      {
+        "date": "2026-10-09",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": true,
+        "weight": 10,
+        "inference": null
+      },
+      {
+        "date": "2026-10-12",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": true,
+        "weight": 10,
+        "inference": null
+      },
+      {
+        "date": "2026-10-16",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": true,
+        "weight": 10,
+        "inference": null
+      },
+      {
+        "date": "2026-10-19",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": false,
+        "weight": null,
+        "inference": null
+      },
+      {
+        "date": "2026-10-23",
+        "sets": null,
+        "total": 25,
+        "checked": true,
+        "weight": null,
+        "inference": null
+      },
+      {
+        "date": "2026-10-26",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": true,
+        "weight": null,
+        "inference": {
+          "method": "autofill",
+          "confidence": 0.5
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "sets": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": null,
+        "checked": false,
+        "weight": null,
+        "inference": null
+      }
+    ],
+    "commit": {
+      "status": "committed",
+      "durableMatches": true,
+      "untouchedPreserved": true
+    },
+    "durableAfter": {
+      "lundi": "5×5",
+      "vendredi": "4×5"
+    }
+  },
+  "export": {
+    "schema": "momentum.apeDiagnostic.v2",
+    "exportedAt": "2026-12-12T02:50:11.114Z",
+    "privacy": "Ids d’occurrence pseudonymisés ; séries/charges techniques pour audit des calculs ; pas de noms utilisateur.",
+    "versions": {
+      "apeSchema": 1,
+      "apePolicy": "ape-policy-v1.0",
+      "resolvedPolicy": "ape-policy-v1.0"
+    },
+    "thresholds": {
+      "reactiveWindowSize": 4,
+      "repeatedMinConcordant": 2,
+      "consolidatedMinConcordantOf4": 3,
+      "belowMinConcordantOf4": 3,
+      "largeJumpRelative": 0.3
+    },
+    "sessionDay": "2026-10-16",
+    "program": {
+      "id": "pE",
+      "dayKeys": [
+        "lundi",
+        "vendredi"
+      ],
+      "exerciseOccurrenceCount": 2
+    },
+    "memorySummary": {
+      "proposals": 1,
+      "decisions": 1,
+      "trials": 0,
+      "locks": 0,
+      "followUps": 1,
+      "operations": 1,
+      "preferences": 0
+    },
+    "mutationStates": [
+      {
+        "operationId": "ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+        "status": "committed",
+        "proposalId": "prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive"
+      }
+    ],
+    "evidenceAudit": [
+      {
+        "exerciseOccurrenceId": "occ:gi3v",
+        "prescriptions": [
+          {
+            "slotId": "slot:lundi|main",
+            "series": "5×5"
+          },
+          {
+            "slotId": "slot:vendredi|main",
+            "series": "4×5"
+          }
+        ],
+        "windowSize": 4,
+        "rows": [
+          {
+            "date": "2026-10-05",
+            "variant": "main",
+            "confirmed": true,
+            "structureProof": "confirmed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "added",
+              "weight": 10,
+              "fingerprint": "load:added:10"
+            },
+            "included": true,
+            "exclusionReason": null,
+            "inWindow": true
+          },
+          {
+            "date": "2026-10-09",
+            "variant": "main",
+            "confirmed": true,
+            "structureProof": "confirmed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "added",
+              "weight": 10,
+              "fingerprint": "load:added:10"
+            },
+            "included": true,
+            "exclusionReason": null,
+            "inWindow": true
+          },
+          {
+            "date": "2026-10-12",
+            "variant": "main",
+            "confirmed": true,
+            "structureProof": "confirmed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "added",
+              "weight": 10,
+              "fingerprint": "load:added:10"
+            },
+            "included": true,
+            "exclusionReason": null,
+            "inWindow": true
+          },
+          {
+            "date": "2026-10-16",
+            "variant": "main",
+            "confirmed": true,
+            "structureProof": "confirmed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "added",
+              "weight": 10,
+              "fingerprint": "load:added:10"
+            },
+            "included": true,
+            "exclusionReason": null,
+            "inWindow": true
+          },
+          {
+            "date": "2026-10-19",
+            "variant": "main",
+            "confirmed": false,
+            "structureProof": "confirmed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "bodyweight",
+              "weight": null,
+              "fingerprint": "load:bw"
+            },
+            "included": false,
+            "exclusionReason": "unconfirmed_source",
+            "inWindow": false
+          },
+          {
+            "date": "2026-10-23",
+            "variant": "main",
+            "confirmed": true,
+            "structureProof": "total_only",
+            "signature": {
+              "kind": "total_only",
+              "sets": null,
+              "repsPerSet": null,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "25 reps",
+              "fingerprint": null,
+              "vector": null
+            },
+            "load": {
+              "mode": "bodyweight",
+              "weight": null,
+              "fingerprint": "load:bw"
+            },
+            "included": false,
+            "exclusionReason": "total_without_sets",
+            "inWindow": false
+          },
+          {
+            "date": "2026-10-26",
+            "variant": "main",
+            "confirmed": true,
+            "structureProof": "reconstructed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "bodyweight",
+              "weight": null,
+              "fingerprint": "load:bw"
+            },
+            "included": false,
+            "exclusionReason": "unconfirmed_structure",
+            "inWindow": false
+          },
+          {
+            "date": "2026-12-21",
+            "variant": "main",
+            "confirmed": false,
+            "structureProof": "confirmed",
+            "signature": {
+              "kind": "uniform_reps",
+              "sets": 5,
+              "repsPerSet": 5,
+              "total": 25,
+              "volumeMode": "reps",
+              "display": "5×5",
+              "fingerprint": "fmt:uniform_reps:5x5",
+              "vector": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            },
+            "load": {
+              "mode": "bodyweight",
+              "weight": null,
+              "fingerprint": "load:bw"
+            },
+            "included": false,
+            "exclusionReason": "unconfirmed_source",
+            "inWindow": false
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive",
+        "kind": "reactive",
+        "status": "applied",
+        "maturity": "consolidated",
+        "intervention": "revision_priority",
+        "reasons": [],
+        "coverage": {
+          "comparable": 4,
+          "concordant": 4,
+          "windowSize": 4,
+          "perTarget": {
+            "slot:lundi|main": {
+              "concordant": 2,
+              "dates": [
+                "2026-10-05",
+                "2026-10-12"
+              ]
+            },
+            "slot:vendredi|main": {
+              "concordant": 2,
+              "dates": [
+                "2026-10-09",
+                "2026-10-16"
+              ]
+            }
+          },
+          "lastConcordant": true
+        },
+        "targetCount": 2,
+        "targets": [
+          {
+            "slotId": "slot:lundi|main",
+            "exerciseOccurrenceId": "occ:gi3v",
+            "programId": "pE"
+          },
+          {
+            "slotId": "slot:vendredi|main",
+            "exerciseOccurrenceId": "occ:gi3v",
+            "programId": "pE"
+          }
+        ],
+        "phenomenonId": "ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10",
+        "policyVersion": "ape-policy-v1.0",
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 4,
+            "repsPerSet": 5,
+            "total": 20,
+            "volumeMode": "reps",
+            "display": "4×5",
+            "fingerprint": "fmt:uniform_reps:4x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "fingerprintBefore": "fmt:uniform_reps:4x5",
+          "fingerprintAfter": "fmt:uniform_reps:5x5"
+        },
+        "impact": {
+          "selectedPatchCount": 1,
+          "dimensions": {
+            "reps": {
+              "before": 40,
+              "after": 50,
+              "delta": 10,
+              "comparablePatches": 1
+            },
+            "sets": {
+              "before": 8,
+              "after": 10,
+              "delta": 2,
+              "comparablePatches": 1
+            },
+            "durationSeconds": {
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "comparablePatches": 0
+            }
+          },
+          "byExercise": {
+            "unknown": {
+              "reps": {
+                "before": 40,
+                "after": 50,
+                "delta": 10,
+                "comparablePatches": 1
+              },
+              "sets": {
+                "before": 8,
+                "after": 10,
+                "delta": 2,
+                "comparablePatches": 1
+              },
+              "durationSeconds": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              }
+            }
+          },
+          "bySession": {
+            "unknown": {
+              "reps": {
+                "before": 40,
+                "after": 50,
+                "delta": 10,
+                "comparablePatches": 1
+              },
+              "sets": {
+                "before": 8,
+                "after": 10,
+                "delta": 2,
+                "comparablePatches": 1
+              },
+              "durationSeconds": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              }
+            }
+          },
+          "cycle": {
+            "selectedPatchCount": 1,
+            "dimensions": {
+              "reps": {
+                "before": 40,
+                "after": 50,
+                "delta": 10,
+                "comparablePatches": 1
+              },
+              "sets": {
+                "before": 8,
+                "after": 10,
+                "delta": 2,
+                "comparablePatches": 1
+              },
+              "durationSeconds": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              }
+            }
+          },
+          "physiologyClaimed": false
+        },
+        "arbitration": {
+          "action": "reactive_revision",
+          "suppressed": {
+            "reactive": false,
+            "anticipative": true
+          },
+          "reasons": []
+        }
+      }
+    ],
+    "facts": [
+      {
+        "phenomenonId": "silent:progression:pE|occ:gi3v|5×5",
+        "family": "ape_progression_mechanism",
+        "occurrenceIds": [
+          "occ:gi3v"
+        ],
+        "counts": {
+          "eligible": 4,
+          "episodeMaturity": "repeated",
+          "episodeCount": 4
+        },
+        "measures": {
+          "mechanisms": [],
+          "independentOfDecisions": true,
+          "source": "realizations_only"
+        },
+        "limitations": [
+          "silent_observation",
+          "decision_independent"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isSilentObservation": true,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false
+        },
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "silent:episode:pE|occ:gi3v|5×5:fmt:uniform_reps:5x5:2026-10-05",
+        "family": "ape_format_emergence",
+        "occurrenceIds": [
+          "occ:gi3v"
+        ],
+        "counts": {
+          "episodeCount": 4,
+          "maturity": "repeated",
+          "abandoned": 0,
+          "returnToPrior": 0
+        },
+        "measures": {
+          "maturity": "repeated",
+          "startDate": "2026-10-05",
+          "endDate": "2026-10-16",
+          "fingerprint": "fmt:uniform_reps:5x5"
+        },
+        "limitations": [
+          "silent_observation",
+          "history_only"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false,
+          "isSilentObservation": true
+        },
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "silent:mismatch:pE|occ:gi3v|4×5",
+        "family": "ape_program_practice_mismatch",
+        "occurrenceIds": [
+          "occ:gi3v"
+        ],
+        "counts": {
+          "eligible": 4,
+          "concordant": 0,
+          "dominantCount": 4,
+          "dominantShare": 1,
+          "excluded": 2,
+          "planRespectCount": 0
+        },
+        "measures": {
+          "dominantFingerprint": "fmt:uniform_reps:5x5",
+          "recentDominant": "fmt:uniform_reps:5x5",
+          "rule": "dominant_share_not_requiring_zero_concordance"
+        },
+        "limitations": [
+          "silent_observation",
+          "no_recommendation"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isSilentObservation": true,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false
+        },
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 4,
+            "repsPerSet": 5,
+            "total": 20,
+            "volumeMode": "reps",
+            "display": "4×5",
+            "fingerprint": "fmt:uniform_reps:4x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": {
+          "excluded": 2
+        }
+      },
+      {
+        "phenomenonId": "silent:progression:pE|occ:gi3v|4×5",
+        "family": "ape_progression_mechanism",
+        "occurrenceIds": [
+          "occ:gi3v"
+        ],
+        "counts": {
+          "eligible": 4,
+          "episodeMaturity": "repeated",
+          "episodeCount": 4
+        },
+        "measures": {
+          "mechanisms": [
+            "sets",
+            "total_volume"
+          ],
+          "independentOfDecisions": true,
+          "source": "realizations_only"
+        },
+        "limitations": [
+          "silent_observation",
+          "decision_independent"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isSilentObservation": true,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false
+        },
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 4,
+            "repsPerSet": 5,
+            "total": 20,
+            "volumeMode": "reps",
+            "display": "4×5",
+            "fingerprint": "fmt:uniform_reps:4x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "silent:episode:pE|occ:gi3v|4×5:fmt:uniform_reps:5x5:2026-10-05",
+        "family": "ape_format_emergence",
+        "occurrenceIds": [
+          "occ:gi3v"
+        ],
+        "counts": {
+          "episodeCount": 4,
+          "maturity": "repeated",
+          "abandoned": 0,
+          "returnToPrior": 0
+        },
+        "measures": {
+          "maturity": "repeated",
+          "startDate": "2026-10-05",
+          "endDate": "2026-10-16",
+          "fingerprint": "fmt:uniform_reps:5x5"
+        },
+        "limitations": [
+          "silent_observation",
+          "history_only"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false,
+          "isSilentObservation": true
+        },
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 4,
+            "repsPerSet": 5,
+            "total": 20,
+            "volumeMode": "reps",
+            "display": "4×5",
+            "fingerprint": "fmt:uniform_reps:4x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "adoption:fu:rev-x",
+        "family": "ape_adoption_after_revision",
+        "occurrenceIds": [
+          "occ:gi3v"
+        ],
+        "counts": {
+          "eligible": 0,
+          "full": 0,
+          "partial": 0,
+          "missingSlotsOrDates": 1,
+          "coverageBySlot": {}
+        },
+        "measures": {
+          "followUpStatus": "following",
+          "missingIsNotFailure": true
+        },
+        "limitations": [
+          "no_post_revision_data"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": false,
+          "isRevision": true,
+          "isRealization": false,
+          "isSilentObservation": true
+        },
+        "compared": {
+          "before": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "after": {
+            "kind": "uniform_reps",
+            "sets": 5,
+            "repsPerSet": 5,
+            "total": 25,
+            "volumeMode": "reps",
+            "display": "5×5",
+            "fingerprint": "fmt:uniform_reps:5x5",
+            "vector": [
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [
+          {
+            "revisionId": "rev-x"
+          }
+        ],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "traj:empty",
+        "family": "ape_program_trajectories",
+        "occurrenceIds": [],
+        "counts": {
+          "revisions": 0
+        },
+        "measures": {
+          "richEnough": false
+        },
+        "limitations": [
+          "non_reconstructible_or_empty",
+          "p34_limits"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false,
+          "isSilentObservation": true
+        },
+        "compared": {
+          "before": null,
+          "after": null,
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "planqual:abstain",
+        "family": "ape_planning_quality",
+        "occurrenceIds": [],
+        "counts": {},
+        "measures": {
+          "abstain": true,
+          "reason": "insufficient_revision_anchor"
+        },
+        "limitations": [
+          "plan_proof_insufficient_is_abstention_not_family_result"
+        ],
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": false,
+          "isRevision": false,
+          "isRealization": false,
+          "isSilentObservation": true
+        },
+        "compared": {
+          "before": null,
+          "after": null,
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [],
+        "revisions": [],
+        "exclusions": null
+      },
+      {
+        "phenomenonId": "decision:dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+        "family": "ape_effective_revision",
+        "occurrenceIds": [],
+        "counts": {},
+        "measures": {
+          "decisionAlone": false,
+          "acceptTrialIsNotRealization": false
+        },
+        "limitations": [],
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": true,
+          "isRevision": true,
+          "isRealization": false
+        },
+        "compared": {
+          "before": null,
+          "after": null,
+          "evidenceAsOf": null,
+          "window": null
+        },
+        "decisions": [
+          {
+            "id": "dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+            "action": "accept_revision",
+            "decidedAt": "2026-12-12T02:50:11.109Z",
+            "persistStatus": "committed",
+            "resultingRevisionId": "rev-x"
+          }
+        ],
+        "revisions": [
+          {
+            "revisionId": "rev-x",
+            "at": "2026-12-12T02:50:11.109Z"
+          }
+        ],
+        "exclusions": null
+      }
+    ],
+    "lastEvaluate": {
+      "proposalCount": 1,
+      "skipped": [],
+      "timing": {
+        "evaluateMs": 4
+      },
+      "globalArbitration": {
+        "warnings": [],
+        "cumulativeImpact": {
+          "selectedPatchCount": 0,
+          "dimensions": {
+            "reps": {
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "comparablePatches": 0
+            },
+            "sets": {
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "comparablePatches": 0
+            },
+            "durationSeconds": {
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "comparablePatches": 0
+            }
+          },
+          "byExercise": {},
+          "bySession": {},
+          "cycle": {
+            "selectedPatchCount": 0,
+            "dimensions": {
+              "reps": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              },
+              "sets": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              },
+              "durationSeconds": {
+                "before": 0,
+                "after": 0,
+                "delta": 0,
+                "comparablePatches": 0
+              }
+            }
+          },
+          "physiologyClaimed": false
+        },
+        "sessionImpacts": {},
+        "suppressedCount": 1
+      }
+    },
+    "analyse": {
+      "factCount": 9,
+      "publishedFamilies": [
+        "ape_progression_mechanism",
+        "ape_format_emergence",
+        "ape_program_practice_mismatch",
+        "ape_adoption_after_revision",
+        "ape_program_trajectories",
+        "ape_planning_quality",
+        "ape_effective_revision"
+      ],
+      "candidateCount": 9,
+      "silentFactCount": 8,
+      "consumption": [
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:pE|occ:gi3v|5×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "relevance": 0.8,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "silent:progression:pE|occ:gi3v|5×5",
+          "textLength": 184
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:pE|occ:gi3v|5×5:fmt:uniform_reps:5x5:2026-10-05",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "relevance": 0.55,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "silent:episode:pE|occ:gi3v|5×5:fmt:uniform_reps:5x5:2026-10-05",
+          "textLength": 201
+        },
+        {
+          "id": "ape:ape_program_practice_mismatch:silent:mismatch:pE|occ:gi3v|4×5",
+          "family": "ape_program_practice_mismatch",
+          "title": "Adéquation programme / pratique",
+          "relevance": 0.55,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "silent:mismatch:pE|occ:gi3v|4×5",
+          "textLength": 188
+        },
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:pE|occ:gi3v|4×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "relevance": 0.8,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "silent:progression:pE|occ:gi3v|4×5",
+          "textLength": 184
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:pE|occ:gi3v|4×5:fmt:uniform_reps:5x5:2026-10-05",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "relevance": 0.55,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "silent:episode:pE|occ:gi3v|4×5:fmt:uniform_reps:5x5:2026-10-05",
+          "textLength": 201
+        },
+        {
+          "id": "ape:ape_adoption_after_revision:adoption:fu:rev-x",
+          "family": "ape_adoption_after_revision",
+          "title": "Adoption après modification",
+          "relevance": 0.88,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "adoption:fu:rev-x",
+          "textLength": 187
+        },
+        {
+          "id": "ape:ape_program_trajectories:traj:empty",
+          "family": "ape_program_trajectories",
+          "title": "Trajectoire de programme",
+          "relevance": 0.55,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "traj:empty",
+          "textLength": 161
+        },
+        {
+          "id": "ape:ape_planning_quality:planqual:abstain",
+          "family": "ape_planning_quality",
+          "title": "Qualité de planification",
+          "relevance": 0.55,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "planqual:abstain",
+          "textLength": 176
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "relevance": 0.92,
+          "period": "30d",
+          "status": "candidate",
+          "evidencePhenomenonId": "decision:dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+          "textLength": 103
+        }
+      ]
+    },
+    "snapshotWindow": {
+      "note": "Export ponctuel — ne conserve pas de copie du journal complet",
+      "memoryKey": "apeDecisionMemory",
+      "limitedToDiagnosticContext": true
+    }
+  },
+  "trinityReadOnlyPacket": {
+    "schemaVersion": 1,
+    "families": [
+      "ape_program_practice_mismatch",
+      "ape_progression_mechanism",
+      "ape_format_emergence",
+      "ape_slot_specialization",
+      "ape_format_variability",
+      "ape_experimentation",
+      "ape_effective_revision",
+      "ape_adoption_after_revision",
+      "ape_session_content_interaction",
+      "ape_persistent_below",
+      "ape_progression_strategies",
+      "ape_program_trajectories",
+      "ape_planning_quality"
+    ],
+    "factCount": 1,
+    "facts": [
+      {
+        "schemaVersion": 1,
+        "kind": "adaptation_fact",
+        "family": "ape_effective_revision",
+        "phenomenonId": "decision:dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+        "movementId": null,
+        "occurrenceIds": [],
+        "window": null,
+        "evidenceAsOf": null,
+        "planProof": null,
+        "formatBefore": null,
+        "formatAfter": null,
+        "counts": {},
+        "measures": {
+          "decisionAlone": false,
+          "acceptTrialIsNotRealization": false
+        },
+        "decisions": [
+          {
+            "id": "dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+            "action": "accept_revision",
+            "decidedAt": "2026-12-12T02:50:11.109Z",
+            "persistStatus": "committed",
+            "resultingRevisionId": "rev-x"
+          }
+        ],
+        "revisions": [
+          {
+            "revisionId": "rev-x",
+            "at": "2026-12-12T02:50:11.109Z"
+          }
+        ],
+        "limitations": [],
+        "policyVersion": null,
+        "epistemic": {
+          "isRecommendation": false,
+          "isDecision": true,
+          "isRevision": true,
+          "isRealization": false
+        }
+      }
+    ]
+  },
+  "analyseConsumption": {
+    "candidates": [
+      {
+        "id": "ape:ape_progression_mechanism:silent:progression:pE|occ:gi3v|5×5",
+        "family": "ape_progression_mechanism",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 184
+      },
+      {
+        "id": "ape:ape_format_emergence:silent:episode:pE|occ:gi3v|5×5:fmt:uniform_reps:5x5:2026-10-05",
+        "family": "ape_format_emergence",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 201
+      },
+      {
+        "id": "ape:ape_program_practice_mismatch:silent:mismatch:pE|occ:gi3v|4×5",
+        "family": "ape_program_practice_mismatch",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 188
+      },
+      {
+        "id": "ape:ape_progression_mechanism:silent:progression:pE|occ:gi3v|4×5",
+        "family": "ape_progression_mechanism",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 184
+      },
+      {
+        "id": "ape:ape_format_emergence:silent:episode:pE|occ:gi3v|4×5:fmt:uniform_reps:5x5:2026-10-05",
+        "family": "ape_format_emergence",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 201
+      },
+      {
+        "id": "ape:ape_adoption_after_revision:adoption:fu:rev-x",
+        "family": "ape_adoption_after_revision",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 187
+      },
+      {
+        "id": "ape:ape_program_trajectories:traj:empty",
+        "family": "ape_program_trajectories",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 161
+      },
+      {
+        "id": "ape:ape_planning_quality:planqual:abstain",
+        "family": "ape_planning_quality",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 176
+      },
+      {
+        "id": "ape:ape_effective_revision:decision:dec:ape-op:prop:ape:ph:pE|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:added:10:reactive:1797043811109",
+        "family": "ape_effective_revision",
+        "period": "30d",
+        "source": "ape",
+        "textLength": 103
+      }
+    ],
+    "publishedFamilies": [
+      "ape_progression_mechanism",
+      "ape_format_emergence",
+      "ape_program_practice_mismatch",
+      "ape_adoption_after_revision",
+      "ape_program_trajectories",
+      "ape_planning_quality",
+      "ape_effective_revision"
+    ]
+  }
+}

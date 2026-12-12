@@ -990,7 +990,10 @@
 
 .atm-cal-grid {
   display: grid;
-  justify-content: start;
+  grid-template-columns: repeat(7, minmax(14px, 1fr));
+  gap: 3px;
+  width: 100%;
+  min-height: 120px;
 }
 
 .atm-cal-cell {
@@ -998,6 +1001,9 @@
   border-radius: 3px;
   padding: 0;
   cursor: pointer;
+  min-width: 14px;
+  min-height: 14px;
+  aspect-ratio: 1;
   background: color-mix(in oklab, var(--atm-accent) 70%, oklch(0.35 0.04 140));
 }
 
@@ -1171,9 +1177,34 @@
   mask-image: linear-gradient(to bottom, #000 85%, transparent);
 }
 
+.atm-session[data-density='compact'] .atm-session-list {
+  gap: 2px;
+  justify-content: flex-start;
+}
+.atm-session[data-density='compact'] .atm-session-row {
+  min-height: 28px;
+  padding: 2px 0;
+}
+.atm-session[data-density='standard'] .atm-session-list {
+  gap: 4px;
+  justify-content: flex-start;
+}
+.atm-session[data-density='standard'] .atm-session-row {
+  min-height: 34px;
+}
+
 /* Calendrier Sport */
 .atm-cal-sport {
-  --atm-cal-gap: 3px;
+  --atm-cal-gap: 2px;
+}
+.atm-cal-sport[data-density='compact'] {
+  --atm-cal-gap: 1px;
+}
+.atm-cal-sport[data-density='compact'] .atm-sport-controls {
+  display: none;
+}
+.atm-cal-sport[data-density='compact'] .atm-cal-ramp {
+  display: none;
 }
 
 .atm-cal-months {
@@ -1216,33 +1247,79 @@
 
 .atm-cal-weekdays {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, var(--atm-cal-cell, 1fr));
   gap: var(--atm-cal-gap);
   font-size: 9px;
   opacity: 0.65;
   text-align: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .atm-cal-sport-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, var(--atm-cal-cell, minmax(0, 1fr)));
+  grid-auto-rows: var(--atm-cal-cell, minmax(12px, 1fr));
   gap: var(--atm-cal-gap);
-  flex: 1;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  align-content: start;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.atm-cal-month {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .atm-cal-sport-pad {
-  aspect-ratio: 1;
+  min-width: 0;
   min-height: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: unset;
 }
 
 .atm-cal-sport-cell {
   position: relative;
-  aspect-ratio: 1;
-  min-height: 22px;
-  border-radius: 4px;
+  box-sizing: border-box;
+  width: var(--atm-cal-cell, 100%);
+  height: var(--atm-cal-cell, 100%);
+  min-width: 0;
+  min-height: 0;
+  border-radius: 3px;
   padding: 0;
   cursor: pointer;
   overflow: hidden;
+  border: 1px solid oklch(1 0 0 / 0.08);
+  background: oklch(0.16 0.02 250 / 0.55);
+  color: oklch(0.82 0.04 230);
+  contain: layout paint;
+}
+.atm-cal-sport-pad {
+  width: var(--atm-cal-cell, 100%);
+  height: var(--atm-cal-cell, 100%);
+}
+
+.atm-cal-sport-cell.is-empty {
+  background: oklch(0.14 0.015 250 / 0.7);
+  border-color: oklch(0.55 0.08 250 / 0.45);
+}
+
+.atm-cal-sport-cell.is-rest {
+  background: oklch(0.22 0.04 230 / 0.55);
+  border-color: oklch(0.65 0.1 230 / 0.5);
+}
+
+.atm-cal-sport-cell.is-data-only {
+  border-color: transparent;
 }
 
 .atm-cal-daynum {
@@ -1250,8 +1327,66 @@
   left: 3px;
   top: 2px;
   z-index: 4;
-  font-size: 10px;
+  font-size: clamp(8px, 1.8cqw, 11px);
   font-weight: 700;
+}
+
+.atm-cal-daynum[data-dark='1'] {
+  color: #000;
+}
+
+.atm-cal-ramp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 9px;
+  opacity: 0.85;
+}
+
+.atm-cal-ramp-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 8px;
+  font-weight: 700;
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+
+.atm-cal-ramp-swatch.is-empty {
+  background: oklch(0.14 0.015 250 / 0.7);
+}
+
+.atm-cal-ramp-swatch.is-rest {
+  background: oklch(0.22 0.04 230 / 0.55);
+}
+
+.atm-cal-unavailable {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: oklch(0.2 0.04 30 / 0.35);
+  border: 1px solid oklch(0.7 0.12 50 / 0.35);
+  font-size: 12px;
+}
+
+.atm-widget-error {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: oklch(0.22 0.06 25 / 0.55);
+  border: 1px solid oklch(0.65 0.14 35 / 0.45);
+  font-size: 12px;
+  height: 100%;
+  align-content: center;
+}
+
+.atm-cal-daynum {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: inherit;
@@ -2374,4 +2509,388 @@
 .atm-lyrics-follow {
   margin-top: 10px;
   font-size: 11px !important;
+}
+
+/* DATA-03/04 + EMPTY-01 â€” contexte mÃ©tier / Ã©tats compact */
+.atm-sport-context-banner {
+  position: absolute;
+  top: 52px;
+  left: 12px;
+  right: 12px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: oklch(0.22 0.04 40 / 0.88);
+  border: 1px solid oklch(0.7 0.12 50 / 0.45);
+  color: oklch(0.96 0.02 90);
+  font-size: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.atm-sport-context-banner strong {
+  font-size: 13px;
+}
+
+.atm-sport-context-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.atm-sport-details summary {
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.atm-sport-details code,
+.atm-cal-tech {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  opacity: 0.8;
+  word-break: break-all;
+}
+
+.atm-cal-unavailable.is-compact,
+.atm-session-unavailable.is-compact,
+.atm-sport-widget.is-compact {
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+}
+
+.atm-cal-unavailable.is-compact p,
+.atm-session-unavailable.is-compact p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.atm-cal-unavailable-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.atm-sport-controls.is-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atm-sport-controls.is-compact .atm-select {
+  min-width: 0;
+  flex: 1 1 96px;
+}
+
+/* ——— Unlock Studio / bouton Déverrouiller (R016) ——— */
+.atm-unlock-btn {
+  appearance: none;
+  border: var(--u-border, 1px) solid color-mix(in oklab, var(--atm-accent) 55%, transparent);
+  border-radius: var(--u-radius, 999px);
+  padding: var(--u-pad-y, 12px) var(--u-pad-x, 24px);
+  opacity: var(--u-opacity, 0.9);
+  font-size: var(--u-fs, 15px);
+  font-weight: var(--u-fw, 560);
+  letter-spacing: var(--u-ls, 0.03em);
+  color: var(--atm-text);
+  cursor: pointer;
+  background: transparent;
+  backdrop-filter: blur(var(--u-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--u-blur, 0px));
+  box-shadow: 0 0 calc(28px * var(--u-glow, 0)) color-mix(in oklab, var(--atm-accent) 50%, transparent);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+  min-width: 44px;
+  min-height: 44px;
+}
+.atm-unlock-btn[data-surface='glass'] {
+  background: color-mix(in oklab, var(--atm-surface) 80%, transparent);
+}
+.atm-unlock-btn[data-surface='solid'] {
+  background: color-mix(in oklab, var(--atm-accent) 78%, #111);
+  color: #0a0a0c;
+  border-color: transparent;
+}
+.atm-unlock-btn[data-surface='none'] {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.atm-unlock-btn[data-underline='1'] .atm-unlock-label {
+  border-bottom: 1px solid color-mix(in oklab, currentColor 55%, transparent);
+  padding-bottom: 2px;
+}
+.atm-unlock-btn:hover,
+.atm-unlock-btn[data-state='hover'],
+.atm-unlock-btn[data-state='focus'] {
+  transform: scale(var(--u-scale, 1.03));
+}
+.atm-unlock-btn[data-state='success'] {
+  border-color: oklch(0.78 0.14 145);
+}
+.atm-unlock-btn[data-state='error'] {
+  border-color: oklch(0.65 0.18 25);
+}
+.atm-unlock-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.atm-unlock-btn[data-visibility='hover'][data-revealed='0'],
+.atm-unlock-btn[data-visibility='focus'][data-revealed='0'] {
+  opacity: 0.18;
+}
+
+.atm-unlock-pin {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: oklch(0.08 0.02 280 / 0.45);
+  backdrop-filter: blur(8px);
+}
+.atm-unlock-pin[data-presentation='minimal'] {
+  background: oklch(0.08 0.02 280 / 0.22);
+}
+.atm-unlock-pin-card {
+  width: min(360px, 92vw);
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--atm-surface) 92%, transparent);
+  border: 1px solid oklch(1 0 0 / 0.12);
+  display: grid;
+  gap: 12px;
+}
+.atm-unlock-pin-card header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-unlock-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+.atm-unlock-pin-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.14);
+  background: oklch(0.12 0.02 280 / 0.65);
+  color: var(--atm-text);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.atm-unlock-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.atm-unlock-key {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.1);
+  background: oklch(0.18 0.02 280 / 0.5);
+  color: var(--atm-text);
+  cursor: pointer;
+}
+.atm-unlock-pin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.atm-unlock-error {
+  margin: 0;
+  color: oklch(0.78 0.14 25);
+  font-size: 13px;
+}
+
+.atm-unlock-studio {
+  display: grid;
+  gap: 14px;
+  padding: 8px 4px 24px;
+}
+.atm-unlock-studio-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.atm-unlock-studio-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-unlock-preview-stage {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 110px;
+  border-radius: 16px;
+  border: 1px dashed oklch(1 0 0 / 0.14);
+  background:
+    radial-gradient(ellipse at 30% 20%, color-mix(in oklab, var(--atm-accent) 22%, transparent), transparent 55%),
+    oklch(0.14 0.03 280 / 0.55);
+}
+.atm-unlock-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.atm-unlock-models {
+  display: grid;
+  gap: 8px;
+}
+.atm-unlock-model-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.1);
+  background: oklch(0.16 0.02 280 / 0.45);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+.atm-unlock-model-card[data-on='1'] {
+  border-color: color-mix(in oklab, var(--atm-accent) 70%, transparent);
+  background: color-mix(in oklab, var(--atm-accent) 12%, transparent);
+}
+.atm-unlock-model-card span {
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-pre {
+  max-height: 180px;
+  overflow: auto;
+  font-size: 11px;
+  padding: 8px;
+  border-radius: 8px;
+  background: oklch(0.1 0.02 280 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atm-unlock-btn {
+    transition: none;
+  }
+  .atm-unlock-btn:hover,
+  .atm-unlock-btn[data-state='hover'] {
+    transform: none;
+  }
+}
+
+/* ——— Loading Studio (R017 / A4.2) ——— */
+.atm-loading-studio {
+  display: grid;
+  gap: 14px;
+  padding: 8px 4px 24px;
+}
+.atm-loading-studio header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-loading-preview {
+  display: grid;
+  gap: 8px;
+}
+.atm-loading-preview-stage {
+  position: relative;
+  min-height: 160px;
+  border-radius: 16px;
+  border: 1px dashed oklch(1 0 0 / 0.14);
+  background:
+    radial-gradient(ellipse at 40% 30%, color-mix(in oklab, var(--atm-accent) 18%, transparent), transparent 60%),
+    oklch(0.12 0.02 280 / 0.7);
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 20px;
+}
+.atm-loading-brand {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+.atm-loading-clock {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+.atm-loading-date {
+  font-size: 13px;
+  color: var(--atm-muted);
+}
+.atm-loading-line {
+  width: min(220px, 70%);
+  height: 2px;
+  border-radius: 99px;
+  background: oklch(1 0 0 / 0.12);
+  overflow: hidden;
+  margin: 8px auto 0;
+}
+.atm-loading-line span {
+  display: block;
+  height: 100%;
+  background: var(--atm-accent);
+}
+.atm-loading-glow {
+  position: absolute;
+  inset: 20% 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--atm-accent) 40%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.atm-loading-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, oklch(0.08 0.02 280 / 0.55));
+  pointer-events: none;
+}
+.atm-loading-label {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.atm-loading-label.is-subtle {
+  opacity: 0.7;
+  font-size: 12px;
+}
+.atm-loading-steps {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  font-size: 10px;
+  opacity: 0.75;
+}
+.atm-loading-steps li[data-status='ready'] {
+  color: oklch(0.78 0.12 145);
+}
+.atm-loading-steps li[data-status='pending'] {
+  color: var(--atm-muted);
+}
+@keyframes atm-load-indeterminate {
+  0% { transform: translateX(-60%); }
+  100% { transform: translateX(160%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atm-loading-line span {
+    animation: none !important;
+  }
 }

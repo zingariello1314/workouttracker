@@ -1,12 +1,8 @@
 {
   "profile": "playwright-isolated-ape",
   "personalChrome": false,
-  "startedAt": "2026-12-11T02:15:04.333Z",
+  "startedAt": "2026-12-12T03:03:58.508Z",
   "steps": {
-    "boot": {
-      "ok": true,
-      "user": "ape_vert_mxicsifu"
-    },
     "seedProgramAndHistory": {
       "ok": true
     },
@@ -15,9 +11,7 @@
       "memoryProposalCount": 1,
       "statuses": [
         "active"
-      ],
-      "skipped": [],
-      "memoryKey": "apeDecisionMemory"
+      ]
     },
     "uiConfirm": {
       "ok": true
@@ -25,65 +19,120 @@
   },
   "dom": {
     "panelVisible": true,
+    "effectiveFromUi": "2026-12-12",
     "diffBeforeConfirm": "DIFF EXACT\nslot:lundi|main : 4×5 → 4×6",
-    "programTabHas4x6": false,
-    "programTabHas4x5": false
+    "firstOccurrenceBlock": "INITIAL (MOTEUR)\n5×5\nPRESCRIPTION ACTUELLE (EX.)\n4×5\nAPPLICABILITÉ\n2026-12-12\n1ʳᵉ OCCURRENCE ESTIMÉE\n2026-12-14",
+    "lundi": {
+      "series": "4×6",
+      "name": "Tractions pronation"
+    },
+    "vendredi": {
+      "series": "4×5",
+      "name": "Tractions pronation"
+    },
+    "panelAfterReloadCount": 0
   },
   "storage": {
+    "historyFingerprintBefore": {
+      "count": 12,
+      "sha256": "742af531afe7886494791a00ec2ab8439096239a4f47ca1e0c35ff2ff9b9af6e"
+    },
     "mon": "4×6",
     "fri": "4×5",
+    "monName": "Tractions pronation",
+    "friName": "Tractions pronation",
     "revisionCount": 1,
-    "revisions": [
+    "revision": {
+      "id": "rev_mxju2uet_u3p5he",
+      "recordedAt": "2026-12-12T03:06:45.748Z",
+      "applicableFrom": "2026-12-12",
+      "applicableFromYmd": "2026-12-12",
+      "source": "update",
+      "mutationKind": "structural",
+      "structureFingerprint": "5be22784",
+      "hasStructure": true
+    },
+    "proposalStatuses": [
       {
-        "id": "rev_mxicv25n_y0e53o",
-        "effectiveFrom": null,
-        "origin": "update"
+        "id": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
+        "status": "applied"
       }
     ],
     "apeOps": [
       {
-        "operationId": "ape-op:prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive:1796955422812",
+        "operationId": "ape-op:prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive:1797044805684",
         "status": "committed",
         "proposalId": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
-        "revisionId": "rev_mxicv25n_y0e53o",
+        "revisionId": "rev_mxju2uet_u3p5he",
         "error": null,
-        "updatedAt": "2026-12-11T02:17:03.205Z"
+        "updatedAt": "2026-12-12T03:06:46.034Z"
       }
     ],
-    "proposalStatuses": [
+    "futurePlans": [
       {
-        "id": "prop:ape:ph:ape_vert_prog|slot:lundi|main+slot:vendredi|main|format|fmt:uniform_reps:5x5|load:bw:reactive",
-        "status": "applied_pending"
+        "dateStr": "2026-12-14",
+        "dayHint": "lundi",
+        "proof": "non_reconstructible",
+        "monSeries": "4×6",
+        "friSeries": "4×5"
+      },
+      {
+        "dateStr": "2026-12-15",
+        "dayHint": "mardi",
+        "proof": "non_reconstructible",
+        "monSeries": "4×6",
+        "friSeries": "4×5"
+      },
+      {
+        "dateStr": "2026-12-18",
+        "dayHint": "vendredi",
+        "proof": "non_reconstructible",
+        "monSeries": "4×6",
+        "friSeries": "4×5"
+      },
+      {
+        "dateStr": "2026-12-21",
+        "dayHint": "lundi",
+        "proof": "non_reconstructible",
+        "monSeries": "4×6",
+        "friSeries": "4×5"
+      },
+      {
+        "dateStr": "2026-12-25",
+        "dayHint": "vendredi",
+        "proof": "non_reconstructible",
+        "monSeries": "4×6",
+        "friSeries": "4×5"
       }
     ],
-    "decisions": 1,
+    "pastRevisionId": null,
+    "futureRevisionId": "rev_mxju2uet_u3p5he",
+    "applicable": "2026-12-12",
     "afterReload": {
       "mon": "4×6",
       "fri": "4×5",
-      "historyPreserved": 12,
-      "sampleHistory": [
-        "2026-10-05_91001",
-        "2026-10-12_91001",
-        "2026-10-19_91001",
-        "2026-10-26_91001"
+      "monName": "Tractions pronation",
+      "journalRevisions": 1,
+      "applicableFrom": "2026-12-12",
+      "proposalStatuses": [
+        "applied"
       ],
-      "journalRevisions": 1
+      "historyFingerprint": {
+        "count": 12,
+        "sha256": "742af531afe7886494791a00ec2ab8439096239a4f47ca1e0c35ff2ff9b9af6e"
+      }
     }
   },
-  "business": {
-    "mondayIs4x6": true,
-    "fridayRemains4x5": true,
-    "reloadMonday4x6": true,
-    "reloadFriday4x5": true,
-    "oldRealizationsPreserved": true
-  },
+  "business": {},
   "failures": [],
-  "endedAt": "2026-12-11T02:17:41.321Z",
+  "endedAt": "2026-12-12T03:07:35.816Z",
   "verdict": {
     "panel": true,
     "mondayEdited": true,
     "fridayUntouched": true,
-    "historyOk": true,
-    "journalTouched": true
+    "programDomTargeted": true,
+    "historyFingerprintStable": true,
+    "journalApplicableFrom": true,
+    "proposalTerminal": true
   }
 }

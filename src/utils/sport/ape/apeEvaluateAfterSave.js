@@ -169,6 +169,7 @@ export function evaluateApeAfterConfirmedSave({
           reasons: verdict.reasons || []
         };
         proposal.impact = impact;
+        proposal.beforeSignature = group.prescription || reactive.prescription || null;
         const gate = shouldSuppressProposal(memory, proposal, { policy: pol });
         if (gate.suppress) {
           skipped.push({ occurrenceId, reason: gate.reason, arbitration: verdict.action });
@@ -198,6 +199,7 @@ export function evaluateApeAfterConfirmedSave({
         });
         proposal.status = 'active';
         proposal.proposeTrial = true;
+        proposal.beforeSignature = group.prescription || null;
         proposal.arbitration = {
           action: verdict.action,
           suppressed: verdict.suppressed || null,

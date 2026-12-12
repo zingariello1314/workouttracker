@@ -3,25 +3,25 @@
   "note": "Clés synthétiques date_index, pas un historique personnel. Le totalXP n’est pas une valeur utilisateur.",
   "S": {
     "runs": 5,
-    "medianMs": 26,
-    "minMs": 15.13,
-    "maxMs": 60.59,
+    "medianMs": 62.36,
+    "minMs": 28.49,
+    "maxMs": 148.39,
     "totalXP": 6192,
     "checkedKeys": 240
   },
   "M": {
     "runs": 3,
-    "medianMs": 222.95,
-    "minMs": 216.76,
-    "maxMs": 309.45,
+    "medianMs": 415.61,
+    "minMs": 292.46,
+    "maxMs": 442,
     "totalXP": 123840,
     "checkedKeys": 4800
   },
   "L": {
     "runs": 1,
-    "medianMs": 1172.44,
-    "minMs": 1172.44,
-    "maxMs": 1172.44,
+    "medianMs": 2015.42,
+    "minMs": 2015.42,
+    "maxMs": 2015.42,
     "totalXP": 619200,
     "checkedKeys": 24000
   }

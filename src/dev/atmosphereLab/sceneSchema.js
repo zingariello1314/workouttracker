@@ -99,6 +99,14 @@ export const WIDGET_TYPES = {
     defaultSize: { w: 0.28, h: 0.24 },
     variants: ['compact', 'standard', 'extended'],
     demoOnly: false
+  },
+  unlockButton: {
+    id: 'unlockButton',
+    label: 'Déverrouiller',
+    capabilities: ['shell', 'unlock-appearance'],
+    defaultSize: { w: 0.22, h: 0.08 },
+    variants: ['U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'U07', 'U08', 'U09'],
+    demoOnly: false
   }
 };
 

@@ -1,0 +1,146 @@
+{
+  "RICH|today": {
+    "boundedWithFutureHash": "acb5610c1f9d",
+    "boundedWithoutFutureHash": "acb5610c1f9d",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|7d": {
+    "boundedWithFutureHash": "63d1522882f0",
+    "boundedWithoutFutureHash": "63d1522882f0",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|30d": {
+    "boundedWithFutureHash": "e7b0947e30e3",
+    "boundedWithoutFutureHash": "e7b0947e30e3",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|3m": {
+    "boundedWithFutureHash": "ab4a88ec5709",
+    "boundedWithoutFutureHash": "ab4a88ec5709",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|6m": {
+    "boundedWithFutureHash": "d4130e07a2cc",
+    "boundedWithoutFutureHash": "d4130e07a2cc",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|1y": {
+    "boundedWithFutureHash": "a3866edc44ca",
+    "boundedWithoutFutureHash": "a3866edc44ca",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|2y": {
+    "boundedWithFutureHash": "a3866edc44ca",
+    "boundedWithoutFutureHash": "a3866edc44ca",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH|all": {
+    "boundedWithFutureHash": "a3866edc44ca",
+    "boundedWithoutFutureHash": "a3866edc44ca",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "01c4eab2c8e0",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|today": {
+    "boundedWithFutureHash": "cf736475c2db",
+    "boundedWithoutFutureHash": "cf736475c2db",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|7d": {
+    "boundedWithFutureHash": "930c909a98c6",
+    "boundedWithoutFutureHash": "930c909a98c6",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|30d": {
+    "boundedWithFutureHash": "2372fe475bda",
+    "boundedWithoutFutureHash": "2372fe475bda",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|3m": {
+    "boundedWithFutureHash": "709954b016f4",
+    "boundedWithoutFutureHash": "709954b016f4",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|6m": {
+    "boundedWithFutureHash": "8b2aafe9b4b0",
+    "boundedWithoutFutureHash": "8b2aafe9b4b0",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|1y": {
+    "boundedWithFutureHash": "5271469c1e8b",
+    "boundedWithoutFutureHash": "5271469c1e8b",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|2y": {
+    "boundedWithFutureHash": "5271469c1e8b",
+    "boundedWithoutFutureHash": "5271469c1e8b",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  },
+  "RICH_LEGACY_DUAL_FIELDS|all": {
+    "boundedWithFutureHash": "5271469c1e8b",
+    "boundedWithoutFutureHash": "5271469c1e8b",
+    "boundedIdentical": true,
+    "rawEngineWithFutureHash": "6ae77f089cbe",
+    "rawEngineLeaksFuture": true,
+    "maxEvidenceDateBounded": "2026-12-12",
+    "maxEvidenceDateRaw": "2027-03-01"
+  }
+}

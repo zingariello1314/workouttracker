@@ -1,0 +1,2339 @@
+{
+  "schema": "momentum.apeHorizonsRecette.horizon.v1",
+  "horizon": "6m",
+  "label": "6m",
+  "knowledgeDate": "2026-12-12",
+  "fixtures": {
+    "RICH": {
+      "fixture": {
+        "name": "RICH",
+        "purpose": "Historique 2 ans, 13 familles justifiées par les données, données futures injectées (>= 2027-01-01).",
+        "knowledgeDate": "2026-12-12",
+        "futureDataInjected": true
+      },
+      "window": {
+        "start": "2026-06-13",
+        "end": "2026-12-12"
+      },
+      "canonicalTotals": {
+        "sessionsInWindow": 53,
+        "evidenceMinDate": "2026-06-15",
+        "evidenceMaxDate": "2026-12-12",
+        "engineEvidenceCapMaxDaysPerOccurrence": 84,
+        "maxSessionsPerOccurrenceInWindow": 53,
+        "sessionsInFixtureAll": 267,
+        "decisionsKnown": 4,
+        "revisionsKnown": 2
+      },
+      "candidateConclusions": {
+        "count": 24,
+        "byFamily": {
+          "ape_progression_mechanism": 3,
+          "ape_format_emergence": 2,
+          "ape_format_variability": 2,
+          "ape_progression_strategies": 1,
+          "ape_slot_specialization": 1,
+          "ape_program_practice_mismatch": 1,
+          "ape_persistent_below": 2,
+          "ape_experimentation": 3,
+          "ape_effective_revision": 6,
+          "ape_adoption_after_revision": 1,
+          "ape_program_trajectories": 1,
+          "ape_planning_quality": 1
+        },
+        "familiesPresent": [
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_format_variability",
+          "ape_progression_strategies",
+          "ape_slot_specialization",
+          "ape_program_practice_mismatch",
+          "ape_persistent_below",
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_adoption_after_revision",
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "familiesAbsent": [
+          "ape_session_content_interaction"
+        ]
+      },
+      "publishedConclusions": {
+        "note": "Le moteur (buildApeAnalyseEnrichment) publie 1 candidat par fait, SANS porte de publication. Le champ harnessGate applique des règles explicites de la recette.",
+        "engineCandidateCount": 24,
+        "engineFamilies": [
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_format_variability",
+          "ape_progression_strategies",
+          "ape_slot_specialization",
+          "ape_program_practice_mismatch",
+          "ape_persistent_below",
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_adoption_after_revision",
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "harnessGatePublishedCount": 16
+      },
+      "mergedReservedExcluded": {
+        "merged": [],
+        "reserved": [
+          {
+            "phenomenonId": "rev:decision-only:d3",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "proposal-sup-prog:ph:ape-hz|91001",
+            "family": "ape_progression_mechanism",
+            "reason": "supplemental_proposal",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "proposal-sup:ph:ape-hz|91002",
+            "family": "ape_format_variability",
+            "reason": "supplemental_proposal",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "proposal-sup-below:ph:ape-hz|91002",
+            "family": "ape_persistent_below",
+            "reason": "supplemental_proposal",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:d2",
+            "family": "ape_experimentation",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:d3",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:d4",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          }
+        ],
+        "excluded": [
+          {
+            "phenomenonId": "planqual:abstain-nodate",
+            "family": "ape_planning_quality",
+            "reason": "abstention:no_applicability_date",
+            "enginePublishedAnyway": true
+          }
+        ]
+      },
+      "exactTexts": [
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Format concerné : 4×5. Limites : silent_observation, decision_independent. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:ape-hz-prog|91001|4×5:fmt:uniform_reps:4x5:2026-10-30",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "text": "Constat (Émergence de format). Maturité observée : repeated. Format concerné : 4×5. Limites : silent_observation, history_only. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_format_variability:silent:variability:ape-hz-prog|91001|4×5",
+          "family": "ape_format_variability",
+          "title": "Variabilité de formats",
+          "text": "Constat (Variabilité de formats). Format concerné : 4×5. Limites : silent_observation. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.62
+        },
+        {
+          "id": "ape:ape_progression_strategies:silent:strategies:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_strategies",
+          "title": "Stratégies de progression",
+          "text": "Constat (Stratégies de progression). Limites : silent_observation, not_a_declared_preference. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_slot_specialization:silent:specialization:ape-hz-prog|91001|4×5",
+          "family": "ape_slot_specialization",
+          "title": "Spécialisation de séance",
+          "text": "Constat (Spécialisation de séance). Limites : silent_observation, practice_diverged. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_program_practice_mismatch:silent:mismatch:ape-hz-prog|91002|4×5",
+          "family": "ape_program_practice_mismatch",
+          "title": "Adéquation programme / pratique",
+          "text": "Constat (Adéquation programme / pratique). Format concerné : 3×5. Limites : silent_observation, no_recommendation. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:ape-hz-prog|91002|4×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Format concerné : 3×5. Limites : silent_observation, decision_independent. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:ape-hz-prog|91002|4×5:fmt:uniform_reps:3x5:2026-06-15",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "text": "Constat (Émergence de format). Maturité observée : consolidated. Format concerné : 3×5. Limites : silent_observation, history_only. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_persistent_below:silent:below:ape-hz-prog|91002|4×5",
+          "family": "ape_persistent_below",
+          "title": "Écart persistant à la baisse",
+          "text": "Constat (Écart persistant à la baisse). Limites : silent_observation. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.78
+        },
+        {
+          "id": "ape:ape_experimentation:exp:proposed:p2",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : proposal_is_not_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_experimentation:exp:accepted:d2",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : decision_plus_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:effective:rev_mxjsszjn_tzwyu0",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:effective:rev_mxjsszk7_c4h3s2",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:decision-only:d3",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_adoption_after_revision:adoption:fu1",
+          "family": "ape_adoption_after_revision",
+          "title": "Adoption après modification",
+          "text": "Constat (Adoption après modification). Suivi : observing. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.88
+        },
+        {
+          "id": "ape:ape_program_trajectories:traj:chain:2",
+          "family": "ape_program_trajectories",
+          "title": "Trajectoire de programme",
+          "text": "Constat (Trajectoire de programme). Limites : p34_limits. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_planning_quality:planqual:abstain-nodate",
+          "family": "ape_planning_quality",
+          "title": "Qualité de planification",
+          "text": "Constat (Qualité de planification). Limites : plan_proof_insufficient_is_abstention_not_family_result. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_progression_mechanism:proposal-sup-prog:ph:ape-hz|91001",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Maturité observée : repeated. Limites : proposal_supplemental_not_primary. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_variability:proposal-sup:ph:ape-hz|91002",
+          "family": "ape_format_variability",
+          "title": "Variabilité de formats",
+          "text": "Constat (Variabilité de formats). Limites : below_prescription, proposal_supplemental_not_primary. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.62
+        },
+        {
+          "id": "ape:ape_persistent_below:proposal-sup-below:ph:ape-hz|91002",
+          "family": "ape_persistent_below",
+          "title": "Écart persistant à la baisse",
+          "text": "Constat (Écart persistant à la baisse). Limites : below_prescription, proposal_supplemental_not_primary. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.78
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:d1",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_experimentation:decision:d2",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : accept_trial_is_not_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:d3",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : persist_uncertain, decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:d4",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        }
+      ],
+      "evidenceAndDenominators": [
+        {
+          "phenomenonId": "silent:progression:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 53,
+            "episodeMaturity": "repeated",
+            "episodeCount": 3
+          },
+          "measures": {
+            "mechanisms": [],
+            "independentOfDecisions": true,
+            "source": "realizations_only"
+          },
+          "limitations": [
+            "silent_observation",
+            "decision_independent"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:episode:ape-hz-prog|91001|4×5:fmt:uniform_reps:4x5:2026-10-30",
+          "family": "ape_format_emergence",
+          "counts": {
+            "episodeCount": 3,
+            "maturity": "repeated",
+            "abandoned": 1,
+            "returnToPrior": 1
+          },
+          "measures": {
+            "maturity": "repeated",
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-06",
+            "fingerprint": "fmt:uniform_reps:4x5"
+          },
+          "limitations": [
+            "silent_observation",
+            "history_only"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:variability:ape-hz-prog|91001|4×5",
+          "family": "ape_format_variability",
+          "counts": {
+            "eligible": 53,
+            "distinctFormats": 4,
+            "dominantShare": 0.51,
+            "maxVariantShare": 0.38,
+            "formats": {
+              "fmt:uniform_reps:4x5": 27,
+              "fmt:uniform_reps:5x5": 20,
+              "fmt:uniform_reps:4x7": 5,
+              "fmt:uniform_reps:4x6": 1
+            }
+          },
+          "measures": {
+            "punctualOnly": false,
+            "coexistenceDurable": true,
+            "dominantFingerprint": "fmt:uniform_reps:4x5"
+          },
+          "limitations": [
+            "silent_observation"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:strategies:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_strategies",
+          "counts": {
+            "steps": 52,
+            "reps": 31,
+            "sets": 19
+          },
+          "measures": {
+            "strategies": [
+              {
+                "dimension": "reps",
+                "steps": 31,
+                "proportion": 0.5961538461538461,
+                "kind": "observed_behavior"
+              },
+              {
+                "dimension": "sets",
+                "steps": 19,
+                "proportion": 0.36538461538461536,
+                "kind": "observed_behavior"
+              }
+            ],
+            "epistemic": "observed_behavior_not_preference"
+          },
+          "limitations": [
+            "silent_observation",
+            "not_a_declared_preference"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:specialization:ape-hz-prog|91001|4×5",
+          "family": "ape_slot_specialization",
+          "counts": {
+            "slots": 2,
+            "distinctPracticeFormats": 2,
+            "plannedDistinctPrescriptions": 0
+          },
+          "measures": {
+            "bySlot": [
+              {
+                "slotId": "slot:lundi|main",
+                "fingerprint": "fmt:uniform_reps:5x5",
+                "count": 20,
+                "n": 27
+              },
+              {
+                "slotId": "slot:vendredi|main",
+                "fingerprint": "fmt:uniform_reps:4x5",
+                "count": 26,
+                "n": 26
+              }
+            ],
+            "progressiveSpecialization": true,
+            "plannedDifferentiation": false
+          },
+          "limitations": [
+            "silent_observation",
+            "practice_diverged"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:mismatch:ape-hz-prog|91002|4×5",
+          "family": "ape_program_practice_mismatch",
+          "counts": {
+            "eligible": 26,
+            "concordant": 0,
+            "dominantCount": 26,
+            "dominantShare": 1,
+            "excluded": 0,
+            "planRespectCount": 0
+          },
+          "measures": {
+            "dominantFingerprint": "fmt:uniform_reps:3x5",
+            "recentDominant": "fmt:uniform_reps:3x5",
+            "rule": "dominant_share_not_requiring_zero_concordance"
+          },
+          "limitations": [
+            "silent_observation",
+            "no_recommendation"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:progression:ape-hz-prog|91002|4×5",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 26,
+            "episodeMaturity": "consolidated",
+            "episodeCount": 26
+          },
+          "measures": {
+            "mechanisms": [],
+            "independentOfDecisions": true,
+            "source": "realizations_only"
+          },
+          "limitations": [
+            "silent_observation",
+            "decision_independent"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:episode:ape-hz-prog|91002|4×5:fmt:uniform_reps:3x5:2026-06-15",
+          "family": "ape_format_emergence",
+          "counts": {
+            "episodeCount": 26,
+            "maturity": "consolidated",
+            "abandoned": 0,
+            "returnToPrior": 0
+          },
+          "measures": {
+            "maturity": "consolidated",
+            "startDate": "2026-06-15",
+            "endDate": "2026-12-07",
+            "fingerprint": "fmt:uniform_reps:3x5"
+          },
+          "limitations": [
+            "silent_observation",
+            "history_only"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:below:ape-hz-prog|91002|4×5",
+          "family": "ape_persistent_below",
+          "counts": {
+            "below": 26,
+            "eligible": 26,
+            "share": 1,
+            "recentBelow": 3
+          },
+          "measures": {
+            "rule": "share_and_recency_not_raw_count_2"
+          },
+          "limitations": [
+            "silent_observation"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "exp:proposed:p2",
+          "family": "ape_experimentation",
+          "counts": {},
+          "measures": {
+            "stage": "proposed",
+            "proposalId": "p2",
+            "realized": false
+          },
+          "limitations": [
+            "proposal_is_not_realization"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "exp:accepted:d2",
+          "family": "ape_experimentation",
+          "counts": {
+            "eligible": 30,
+            "full": 0,
+            "partial": 30
+          },
+          "measures": {
+            "stage": "accepted_and_realized",
+            "realized": true,
+            "partial": true,
+            "autonomous": false
+          },
+          "limitations": [
+            "decision_plus_realization"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "rev:effective:rev_mxjsszjn_tzwyu0",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "hasBefore": false,
+            "hasAfter": true,
+            "durable": true,
+            "decisionAlone": false,
+            "structureFingerprint": "7dece1ea"
+          },
+          "limitations": [],
+          "decisions": 0,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "rev:effective:rev_mxjsszk7_c4h3s2",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "hasBefore": false,
+            "hasAfter": true,
+            "durable": true,
+            "decisionAlone": false,
+            "structureFingerprint": "ddedb4f0"
+          },
+          "limitations": [],
+          "decisions": 0,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "rev:decision-only:d3",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "durable": false,
+            "decisionAlone": true,
+            "persistStatus": "uncertain"
+          },
+          "limitations": [
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "adoption:fu1",
+          "family": "ape_adoption_after_revision",
+          "counts": {
+            "eligible": 53,
+            "full": 0,
+            "partial": 53,
+            "missingSlotsOrDates": 0,
+            "coverageBySlot": {
+              "slot:lundi|main": {
+                "eligible": 27,
+                "full": 0,
+                "partial": 27
+              },
+              "slot:vendredi|main": {
+                "eligible": 26,
+                "full": 0,
+                "partial": 26
+              }
+            }
+          },
+          "measures": {
+            "followUpStatus": "observing",
+            "missingIsNotFailure": true
+          },
+          "limitations": [],
+          "decisions": 0,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "traj:chain:2",
+          "family": "ape_program_trajectories",
+          "counts": {
+            "revisions": 2
+          },
+          "measures": {
+            "richEnough": true,
+            "spanStart": null,
+            "spanEnd": null
+          },
+          "limitations": [
+            "p34_limits"
+          ],
+          "decisions": 0,
+          "revisions": 2
+        },
+        {
+          "phenomenonId": "planqual:abstain-nodate",
+          "family": "ape_planning_quality",
+          "counts": {},
+          "measures": {
+            "abstain": true,
+            "reason": "no_applicability_date"
+          },
+          "limitations": [
+            "plan_proof_insufficient_is_abstention_not_family_result"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "proposal-sup-prog:ph:ape-hz|91001",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 10
+          },
+          "measures": {
+            "maturity": "repeated",
+            "intervention": "revision_prudent",
+            "source": "active_proposal_supplemental",
+            "independentOfDecisions": false
+          },
+          "limitations": [
+            "proposal_supplemental_not_primary"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "proposal-sup:ph:ape-hz|91002",
+          "family": "ape_format_variability",
+          "counts": {
+            "eligible": 8
+          },
+          "measures": {
+            "source": "active_proposal_supplemental"
+          },
+          "limitations": [
+            "below_prescription",
+            "proposal_supplemental_not_primary"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "proposal-sup-below:ph:ape-hz|91002",
+          "family": "ape_persistent_below",
+          "counts": {
+            "eligible": 8
+          },
+          "measures": {},
+          "limitations": [
+            "below_prescription",
+            "proposal_supplemental_not_primary"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:d1",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": false,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [],
+          "decisions": 1,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "decision:d2",
+          "family": "ape_experimentation",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": true
+          },
+          "limitations": [
+            "accept_trial_is_not_realization"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:d3",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [
+            "persist_uncertain",
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:d4",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        }
+      ],
+      "beforeAfterIdenticalData": {
+        "definition": "before = moteur tel quel (window = étiquette, aucun bornage) ; after = mêmes données, bornées [start, min(end, connaissance)] avec décisions/révisions <= end",
+        "before": {
+          "factCount": 28,
+          "families": {
+            "ape_progression_mechanism": 3,
+            "ape_format_emergence": 3,
+            "ape_format_variability": 2,
+            "ape_progression_strategies": 1,
+            "ape_slot_specialization": 1,
+            "ape_program_practice_mismatch": 1,
+            "ape_persistent_below": 2,
+            "ape_experimentation": 5,
+            "ape_effective_revision": 7,
+            "ape_adoption_after_revision": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": "2027-03-01",
+          "evidenceN": 218,
+          "ms": 50.41
+        },
+        "after": {
+          "factCount": 24,
+          "families": {
+            "ape_progression_mechanism": 3,
+            "ape_format_emergence": 2,
+            "ape_format_variability": 2,
+            "ape_progression_strategies": 1,
+            "ape_slot_specialization": 1,
+            "ape_program_practice_mismatch": 1,
+            "ape_persistent_below": 2,
+            "ape_experimentation": 3,
+            "ape_effective_revision": 6,
+            "ape_adoption_after_revision": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": "2026-12-12",
+          "evidenceN": 53,
+          "ms": 4.68
+        },
+        "deltaFactCount": -4
+      },
+      "temporalChecks": {
+        "allEvidenceInsideWindow": true,
+        "noEvidenceAfterKnowledge": true,
+        "futureLeak": {
+          "boundedWithFutureHash": "d4130e07a2cc",
+          "boundedWithoutFutureHash": "d4130e07a2cc",
+          "boundedIdentical": true,
+          "rawEngineWithFutureHash": "01c4eab2c8e0",
+          "rawEngineLeaksFuture": true,
+          "maxEvidenceDateBounded": "2026-12-12",
+          "maxEvidenceDateRaw": "2027-03-01"
+        },
+        "factDecisionIndependence": {
+          "silentFactsIdenticalWhenAllDecisionsDeclined": true,
+          "silentFactCount": 9,
+          "onlyInAccept": [],
+          "onlyInDecline": [],
+          "scope": "familles des collecteurs silencieux, hors proposal-sup (suppléments de propositions)"
+        }
+      },
+      "computeMs": 4.68
+    },
+    "RICH_LEGACY_DUAL_FIELDS": {
+      "fixture": {
+        "name": "RICH_LEGACY_DUAL_FIELDS",
+        "purpose": "Même données que RICH, mais révisions P3.4 enrichies de effectiveFrom/at (diagnostic d’incohérence de vocabulaire).",
+        "knowledgeDate": "2026-12-12",
+        "futureDataInjected": true
+      },
+      "window": {
+        "start": "2026-06-13",
+        "end": "2026-12-12"
+      },
+      "canonicalTotals": {
+        "sessionsInWindow": 53,
+        "evidenceMinDate": "2026-06-15",
+        "evidenceMaxDate": "2026-12-12",
+        "engineEvidenceCapMaxDaysPerOccurrence": 84,
+        "maxSessionsPerOccurrenceInWindow": 53,
+        "sessionsInFixtureAll": 267,
+        "decisionsKnown": 4,
+        "revisionsKnown": 2
+      },
+      "candidateConclusions": {
+        "count": 25,
+        "byFamily": {
+          "ape_progression_mechanism": 3,
+          "ape_format_emergence": 2,
+          "ape_format_variability": 2,
+          "ape_progression_strategies": 1,
+          "ape_slot_specialization": 1,
+          "ape_program_practice_mismatch": 1,
+          "ape_persistent_below": 2,
+          "ape_experimentation": 3,
+          "ape_effective_revision": 6,
+          "ape_adoption_after_revision": 1,
+          "ape_program_trajectories": 1,
+          "ape_planning_quality": 1,
+          "ape_session_content_interaction": 1
+        },
+        "familiesPresent": [
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_format_variability",
+          "ape_progression_strategies",
+          "ape_slot_specialization",
+          "ape_program_practice_mismatch",
+          "ape_persistent_below",
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_adoption_after_revision",
+          "ape_program_trajectories",
+          "ape_planning_quality",
+          "ape_session_content_interaction"
+        ],
+        "familiesAbsent": []
+      },
+      "publishedConclusions": {
+        "note": "Le moteur (buildApeAnalyseEnrichment) publie 1 candidat par fait, SANS porte de publication. Le champ harnessGate applique des règles explicites de la recette.",
+        "engineCandidateCount": 25,
+        "engineFamilies": [
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_format_variability",
+          "ape_progression_strategies",
+          "ape_slot_specialization",
+          "ape_program_practice_mismatch",
+          "ape_persistent_below",
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_adoption_after_revision",
+          "ape_program_trajectories",
+          "ape_planning_quality",
+          "ape_session_content_interaction"
+        ],
+        "harnessGatePublishedCount": 16
+      },
+      "mergedReservedExcluded": {
+        "merged": [],
+        "reserved": [
+          {
+            "phenomenonId": "rev:decision-only:d3",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "proposal-sup-prog:ph:ape-hz|91001",
+            "family": "ape_progression_mechanism",
+            "reason": "supplemental_proposal",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "proposal-sup:ph:ape-hz|91002",
+            "family": "ape_format_variability",
+            "reason": "supplemental_proposal",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "proposal-sup-below:ph:ape-hz|91002",
+            "family": "ape_persistent_below",
+            "reason": "supplemental_proposal",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:d2",
+            "family": "ape_experimentation",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:d3",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:d4",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          }
+        ],
+        "excluded": [
+          {
+            "phenomenonId": "planqual:abstain-coverage",
+            "family": "ape_planning_quality",
+            "reason": "abstention:incomparable_windows",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "sessionix:2026-06-01",
+            "family": "ape_session_content_interaction",
+            "reason": "abstention:insufficient_multi_exercise_comparability",
+            "enginePublishedAnyway": true
+          }
+        ]
+      },
+      "exactTexts": [
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Format concerné : 4×5. Limites : silent_observation, decision_independent. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:ape-hz-prog|91001|4×5:fmt:uniform_reps:4x5:2026-10-30",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "text": "Constat (Émergence de format). Maturité observée : repeated. Format concerné : 4×5. Limites : silent_observation, history_only. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_format_variability:silent:variability:ape-hz-prog|91001|4×5",
+          "family": "ape_format_variability",
+          "title": "Variabilité de formats",
+          "text": "Constat (Variabilité de formats). Format concerné : 4×5. Limites : silent_observation. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.62
+        },
+        {
+          "id": "ape:ape_progression_strategies:silent:strategies:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_strategies",
+          "title": "Stratégies de progression",
+          "text": "Constat (Stratégies de progression). Limites : silent_observation, not_a_declared_preference. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_slot_specialization:silent:specialization:ape-hz-prog|91001|4×5",
+          "family": "ape_slot_specialization",
+          "title": "Spécialisation de séance",
+          "text": "Constat (Spécialisation de séance). Limites : silent_observation, practice_diverged. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_program_practice_mismatch:silent:mismatch:ape-hz-prog|91002|4×5",
+          "family": "ape_program_practice_mismatch",
+          "title": "Adéquation programme / pratique",
+          "text": "Constat (Adéquation programme / pratique). Format concerné : 3×5. Limites : silent_observation, no_recommendation. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:ape-hz-prog|91002|4×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Format concerné : 3×5. Limites : silent_observation, decision_independent. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:ape-hz-prog|91002|4×5:fmt:uniform_reps:3x5:2026-06-15",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "text": "Constat (Émergence de format). Maturité observée : consolidated. Format concerné : 3×5. Limites : silent_observation, history_only. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_persistent_below:silent:below:ape-hz-prog|91002|4×5",
+          "family": "ape_persistent_below",
+          "title": "Écart persistant à la baisse",
+          "text": "Constat (Écart persistant à la baisse). Limites : silent_observation. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.78
+        },
+        {
+          "id": "ape:ape_experimentation:exp:proposed:p2",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : proposal_is_not_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_experimentation:exp:accepted:d2",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : decision_plus_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:effective:rev_mxjst0ct_m9jqgh",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:effective:rev_mxjst0cu_jm958s",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:decision-only:d3",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_adoption_after_revision:adoption:fu1",
+          "family": "ape_adoption_after_revision",
+          "title": "Adoption après modification",
+          "text": "Constat (Adoption après modification). Suivi : observing. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.88
+        },
+        {
+          "id": "ape:ape_program_trajectories:traj:chain:2",
+          "family": "ape_program_trajectories",
+          "title": "Trajectoire de programme",
+          "text": "Constat (Trajectoire de programme). Limites : p34_limits. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_planning_quality:planqual:abstain-coverage",
+          "family": "ape_planning_quality",
+          "title": "Qualité de planification",
+          "text": "Constat (Qualité de planification). Limites : insufficient_comparable_before_after. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_session_content_interaction:sessionix:2026-06-01",
+          "family": "ape_session_content_interaction",
+          "title": "Interaction entre exercices",
+          "text": "Constat (Interaction entre exercices). Limites : no_physiological_causality. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_progression_mechanism:proposal-sup-prog:ph:ape-hz|91001",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Maturité observée : repeated. Limites : proposal_supplemental_not_primary. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_variability:proposal-sup:ph:ape-hz|91002",
+          "family": "ape_format_variability",
+          "title": "Variabilité de formats",
+          "text": "Constat (Variabilité de formats). Limites : below_prescription, proposal_supplemental_not_primary. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.62
+        },
+        {
+          "id": "ape:ape_persistent_below:proposal-sup-below:ph:ape-hz|91002",
+          "family": "ape_persistent_below",
+          "title": "Écart persistant à la baisse",
+          "text": "Constat (Écart persistant à la baisse). Limites : below_prescription, proposal_supplemental_not_primary. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.78
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:d1",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_experimentation:decision:d2",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : accept_trial_is_not_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:d3",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : persist_uncertain, decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:d4",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        }
+      ],
+      "evidenceAndDenominators": [
+        {
+          "phenomenonId": "silent:progression:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 53,
+            "episodeMaturity": "repeated",
+            "episodeCount": 3
+          },
+          "measures": {
+            "mechanisms": [],
+            "independentOfDecisions": true,
+            "source": "realizations_only"
+          },
+          "limitations": [
+            "silent_observation",
+            "decision_independent"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:episode:ape-hz-prog|91001|4×5:fmt:uniform_reps:4x5:2026-10-30",
+          "family": "ape_format_emergence",
+          "counts": {
+            "episodeCount": 3,
+            "maturity": "repeated",
+            "abandoned": 1,
+            "returnToPrior": 1
+          },
+          "measures": {
+            "maturity": "repeated",
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-06",
+            "fingerprint": "fmt:uniform_reps:4x5"
+          },
+          "limitations": [
+            "silent_observation",
+            "history_only"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:variability:ape-hz-prog|91001|4×5",
+          "family": "ape_format_variability",
+          "counts": {
+            "eligible": 53,
+            "distinctFormats": 4,
+            "dominantShare": 0.51,
+            "maxVariantShare": 0.38,
+            "formats": {
+              "fmt:uniform_reps:4x5": 27,
+              "fmt:uniform_reps:5x5": 20,
+              "fmt:uniform_reps:4x7": 5,
+              "fmt:uniform_reps:4x6": 1
+            }
+          },
+          "measures": {
+            "punctualOnly": false,
+            "coexistenceDurable": true,
+            "dominantFingerprint": "fmt:uniform_reps:4x5"
+          },
+          "limitations": [
+            "silent_observation"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:strategies:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_strategies",
+          "counts": {
+            "steps": 52,
+            "reps": 31,
+            "sets": 19
+          },
+          "measures": {
+            "strategies": [
+              {
+                "dimension": "reps",
+                "steps": 31,
+                "proportion": 0.5961538461538461,
+                "kind": "observed_behavior"
+              },
+              {
+                "dimension": "sets",
+                "steps": 19,
+                "proportion": 0.36538461538461536,
+                "kind": "observed_behavior"
+              }
+            ],
+            "epistemic": "observed_behavior_not_preference"
+          },
+          "limitations": [
+            "silent_observation",
+            "not_a_declared_preference"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:specialization:ape-hz-prog|91001|4×5",
+          "family": "ape_slot_specialization",
+          "counts": {
+            "slots": 2,
+            "distinctPracticeFormats": 2,
+            "plannedDistinctPrescriptions": 0
+          },
+          "measures": {
+            "bySlot": [
+              {
+                "slotId": "slot:lundi|main",
+                "fingerprint": "fmt:uniform_reps:5x5",
+                "count": 20,
+                "n": 27
+              },
+              {
+                "slotId": "slot:vendredi|main",
+                "fingerprint": "fmt:uniform_reps:4x5",
+                "count": 26,
+                "n": 26
+              }
+            ],
+            "progressiveSpecialization": true,
+            "plannedDifferentiation": false
+          },
+          "limitations": [
+            "silent_observation",
+            "practice_diverged"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:mismatch:ape-hz-prog|91002|4×5",
+          "family": "ape_program_practice_mismatch",
+          "counts": {
+            "eligible": 26,
+            "concordant": 0,
+            "dominantCount": 26,
+            "dominantShare": 1,
+            "excluded": 0,
+            "planRespectCount": 0
+          },
+          "measures": {
+            "dominantFingerprint": "fmt:uniform_reps:3x5",
+            "recentDominant": "fmt:uniform_reps:3x5",
+            "rule": "dominant_share_not_requiring_zero_concordance"
+          },
+          "limitations": [
+            "silent_observation",
+            "no_recommendation"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:progression:ape-hz-prog|91002|4×5",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 26,
+            "episodeMaturity": "consolidated",
+            "episodeCount": 26
+          },
+          "measures": {
+            "mechanisms": [],
+            "independentOfDecisions": true,
+            "source": "realizations_only"
+          },
+          "limitations": [
+            "silent_observation",
+            "decision_independent"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:episode:ape-hz-prog|91002|4×5:fmt:uniform_reps:3x5:2026-06-15",
+          "family": "ape_format_emergence",
+          "counts": {
+            "episodeCount": 26,
+            "maturity": "consolidated",
+            "abandoned": 0,
+            "returnToPrior": 0
+          },
+          "measures": {
+            "maturity": "consolidated",
+            "startDate": "2026-06-15",
+            "endDate": "2026-12-07",
+            "fingerprint": "fmt:uniform_reps:3x5"
+          },
+          "limitations": [
+            "silent_observation",
+            "history_only"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:below:ape-hz-prog|91002|4×5",
+          "family": "ape_persistent_below",
+          "counts": {
+            "below": 26,
+            "eligible": 26,
+            "share": 1,
+            "recentBelow": 3
+          },
+          "measures": {
+            "rule": "share_and_recency_not_raw_count_2"
+          },
+          "limitations": [
+            "silent_observation"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "exp:proposed:p2",
+          "family": "ape_experimentation",
+          "counts": {},
+          "measures": {
+            "stage": "proposed",
+            "proposalId": "p2",
+            "realized": false
+          },
+          "limitations": [
+            "proposal_is_not_realization"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "exp:accepted:d2",
+          "family": "ape_experimentation",
+          "counts": {
+            "eligible": 30,
+            "full": 0,
+            "partial": 30
+          },
+          "measures": {
+            "stage": "accepted_and_realized",
+            "realized": true,
+            "partial": true,
+            "autonomous": false
+          },
+          "limitations": [
+            "decision_plus_realization"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "rev:effective:rev_mxjst0ct_m9jqgh",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "hasBefore": false,
+            "hasAfter": true,
+            "durable": true,
+            "decisionAlone": false,
+            "structureFingerprint": "7dece1ea"
+          },
+          "limitations": [],
+          "decisions": 0,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "rev:effective:rev_mxjst0cu_jm958s",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "hasBefore": false,
+            "hasAfter": true,
+            "durable": true,
+            "decisionAlone": false,
+            "structureFingerprint": "ddedb4f0"
+          },
+          "limitations": [],
+          "decisions": 0,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "rev:decision-only:d3",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "durable": false,
+            "decisionAlone": true,
+            "persistStatus": "uncertain"
+          },
+          "limitations": [
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "adoption:fu1",
+          "family": "ape_adoption_after_revision",
+          "counts": {
+            "eligible": 53,
+            "full": 0,
+            "partial": 53,
+            "missingSlotsOrDates": 0,
+            "coverageBySlot": {
+              "slot:lundi|main": {
+                "eligible": 27,
+                "full": 0,
+                "partial": 27
+              },
+              "slot:vendredi|main": {
+                "eligible": 26,
+                "full": 0,
+                "partial": 26
+              }
+            }
+          },
+          "measures": {
+            "followUpStatus": "observing",
+            "missingIsNotFailure": true
+          },
+          "limitations": [],
+          "decisions": 0,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "traj:chain:2",
+          "family": "ape_program_trajectories",
+          "counts": {
+            "revisions": 2
+          },
+          "measures": {
+            "richEnough": true,
+            "spanStart": "2025-06-01",
+            "spanEnd": "2026-06-01"
+          },
+          "limitations": [
+            "p34_limits"
+          ],
+          "decisions": 0,
+          "revisions": 2
+        },
+        {
+          "phenomenonId": "planqual:abstain-coverage",
+          "family": "ape_planning_quality",
+          "counts": {
+            "beforeN": 0,
+            "afterN": 79
+          },
+          "measures": {
+            "abstain": true,
+            "reason": "incomparable_windows"
+          },
+          "limitations": [
+            "insufficient_comparable_before_after"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "sessionix:2026-06-01",
+          "family": "ape_session_content_interaction",
+          "counts": {},
+          "measures": {
+            "abstain": true,
+            "reason": "insufficient_multi_exercise_comparability"
+          },
+          "limitations": [
+            "no_physiological_causality"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "proposal-sup-prog:ph:ape-hz|91001",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 10
+          },
+          "measures": {
+            "maturity": "repeated",
+            "intervention": "revision_prudent",
+            "source": "active_proposal_supplemental",
+            "independentOfDecisions": false
+          },
+          "limitations": [
+            "proposal_supplemental_not_primary"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "proposal-sup:ph:ape-hz|91002",
+          "family": "ape_format_variability",
+          "counts": {
+            "eligible": 8
+          },
+          "measures": {
+            "source": "active_proposal_supplemental"
+          },
+          "limitations": [
+            "below_prescription",
+            "proposal_supplemental_not_primary"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "proposal-sup-below:ph:ape-hz|91002",
+          "family": "ape_persistent_below",
+          "counts": {
+            "eligible": 8
+          },
+          "measures": {},
+          "limitations": [
+            "below_prescription",
+            "proposal_supplemental_not_primary"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:d1",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": false,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [],
+          "decisions": 1,
+          "revisions": 1
+        },
+        {
+          "phenomenonId": "decision:d2",
+          "family": "ape_experimentation",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": true
+          },
+          "limitations": [
+            "accept_trial_is_not_realization"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:d3",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [
+            "persist_uncertain",
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:d4",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        }
+      ],
+      "beforeAfterIdenticalData": {
+        "definition": "before = moteur tel quel (window = étiquette, aucun bornage) ; after = mêmes données, bornées [start, min(end, connaissance)] avec décisions/révisions <= end",
+        "before": {
+          "factCount": 29,
+          "families": {
+            "ape_progression_mechanism": 3,
+            "ape_format_emergence": 3,
+            "ape_format_variability": 2,
+            "ape_progression_strategies": 1,
+            "ape_slot_specialization": 1,
+            "ape_program_practice_mismatch": 1,
+            "ape_persistent_below": 2,
+            "ape_experimentation": 5,
+            "ape_effective_revision": 7,
+            "ape_adoption_after_revision": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1,
+            "ape_session_content_interaction": 1
+          },
+          "evidenceMax": "2027-03-01",
+          "evidenceN": 218,
+          "ms": 27.05
+        },
+        "after": {
+          "factCount": 25,
+          "families": {
+            "ape_progression_mechanism": 3,
+            "ape_format_emergence": 2,
+            "ape_format_variability": 2,
+            "ape_progression_strategies": 1,
+            "ape_slot_specialization": 1,
+            "ape_program_practice_mismatch": 1,
+            "ape_persistent_below": 2,
+            "ape_experimentation": 3,
+            "ape_effective_revision": 6,
+            "ape_adoption_after_revision": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1,
+            "ape_session_content_interaction": 1
+          },
+          "evidenceMax": "2026-12-12",
+          "evidenceN": 53,
+          "ms": 8.17
+        },
+        "deltaFactCount": -4
+      },
+      "temporalChecks": {
+        "allEvidenceInsideWindow": true,
+        "noEvidenceAfterKnowledge": true,
+        "futureLeak": {
+          "boundedWithFutureHash": "8b2aafe9b4b0",
+          "boundedWithoutFutureHash": "8b2aafe9b4b0",
+          "boundedIdentical": true,
+          "rawEngineWithFutureHash": "6ae77f089cbe",
+          "rawEngineLeaksFuture": true,
+          "maxEvidenceDateBounded": "2026-12-12",
+          "maxEvidenceDateRaw": "2027-03-01"
+        },
+        "factDecisionIndependence": null
+      },
+      "computeMs": 8.17
+    },
+    "SPARSE_RECENT": {
+      "fixture": {
+        "name": "SPARSE_RECENT",
+        "purpose": "Trois séances récentes seulement, pas de journal : peu/pas de familles attendues.",
+        "knowledgeDate": "2026-12-12",
+        "futureDataInjected": true
+      },
+      "window": {
+        "start": "2026-06-13",
+        "end": "2026-12-12"
+      },
+      "canonicalTotals": {
+        "sessionsInWindow": 3,
+        "evidenceMinDate": "2026-12-07",
+        "evidenceMaxDate": "2026-12-12",
+        "engineEvidenceCapMaxDaysPerOccurrence": 84,
+        "maxSessionsPerOccurrenceInWindow": 3,
+        "sessionsInFixtureAll": 4,
+        "decisionsKnown": 0,
+        "revisionsKnown": 0
+      },
+      "candidateConclusions": {
+        "count": 4,
+        "byFamily": {
+          "ape_progression_mechanism": 1,
+          "ape_format_emergence": 1,
+          "ape_program_trajectories": 1,
+          "ape_planning_quality": 1
+        },
+        "familiesPresent": [
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "familiesAbsent": [
+          "ape_program_practice_mismatch",
+          "ape_slot_specialization",
+          "ape_format_variability",
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_adoption_after_revision",
+          "ape_session_content_interaction",
+          "ape_persistent_below",
+          "ape_progression_strategies"
+        ]
+      },
+      "publishedConclusions": {
+        "note": "Le moteur (buildApeAnalyseEnrichment) publie 1 candidat par fait, SANS porte de publication. Le champ harnessGate applique des règles explicites de la recette.",
+        "engineCandidateCount": 4,
+        "engineFamilies": [
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "harnessGatePublishedCount": 2
+      },
+      "mergedReservedExcluded": {
+        "merged": [],
+        "reserved": [
+          {
+            "phenomenonId": "traj:empty",
+            "family": "ape_program_trajectories",
+            "reason": "trajectory_not_rich",
+            "enginePublishedAnyway": true
+          }
+        ],
+        "excluded": [
+          {
+            "phenomenonId": "planqual:abstain",
+            "family": "ape_planning_quality",
+            "reason": "abstention:insufficient_revision_anchor",
+            "enginePublishedAnyway": true
+          }
+        ]
+      },
+      "exactTexts": [
+        {
+          "id": "ape:ape_progression_mechanism:silent:progression:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_mechanism",
+          "title": "Mécanisme de progression",
+          "text": "Constat (Mécanisme de progression). Format concerné : 4×5. Limites : silent_observation, decision_independent. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.8
+        },
+        {
+          "id": "ape:ape_format_emergence:silent:episode:ape-hz-prog|91001|4×5:fmt:uniform_reps:4x5:2026-12-07",
+          "family": "ape_format_emergence",
+          "title": "Émergence de format",
+          "text": "Constat (Émergence de format). Maturité observée : repeated. Format concerné : 4×5. Limites : silent_observation, history_only. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_program_trajectories:traj:empty",
+          "family": "ape_program_trajectories",
+          "title": "Trajectoire de programme",
+          "text": "Constat (Trajectoire de programme). Limites : non_reconstructible_or_empty, p34_limits. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_planning_quality:planqual:abstain",
+          "family": "ape_planning_quality",
+          "title": "Qualité de planification",
+          "text": "Constat (Qualité de planification). Limites : plan_proof_insufficient_is_abstention_not_family_result. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        }
+      ],
+      "evidenceAndDenominators": [
+        {
+          "phenomenonId": "silent:progression:ape-hz-prog|91001|4×5",
+          "family": "ape_progression_mechanism",
+          "counts": {
+            "eligible": 3,
+            "episodeMaturity": "repeated",
+            "episodeCount": 3
+          },
+          "measures": {
+            "mechanisms": [],
+            "independentOfDecisions": true,
+            "source": "realizations_only"
+          },
+          "limitations": [
+            "silent_observation",
+            "decision_independent"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "silent:episode:ape-hz-prog|91001|4×5:fmt:uniform_reps:4x5:2026-12-07",
+          "family": "ape_format_emergence",
+          "counts": {
+            "episodeCount": 3,
+            "maturity": "repeated",
+            "abandoned": 0,
+            "returnToPrior": 0
+          },
+          "measures": {
+            "maturity": "repeated",
+            "startDate": "2026-12-07",
+            "endDate": "2026-12-12",
+            "fingerprint": "fmt:uniform_reps:4x5"
+          },
+          "limitations": [
+            "silent_observation",
+            "history_only"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "traj:empty",
+          "family": "ape_program_trajectories",
+          "counts": {
+            "revisions": 0
+          },
+          "measures": {
+            "richEnough": false
+          },
+          "limitations": [
+            "non_reconstructible_or_empty",
+            "p34_limits"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "planqual:abstain",
+          "family": "ape_planning_quality",
+          "counts": {},
+          "measures": {
+            "abstain": true,
+            "reason": "insufficient_revision_anchor"
+          },
+          "limitations": [
+            "plan_proof_insufficient_is_abstention_not_family_result"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        }
+      ],
+      "beforeAfterIdenticalData": {
+        "definition": "before = moteur tel quel (window = étiquette, aucun bornage) ; after = mêmes données, bornées [start, min(end, connaissance)] avec décisions/révisions <= end",
+        "before": {
+          "factCount": 6,
+          "families": {
+            "ape_progression_mechanism": 1,
+            "ape_format_emergence": 1,
+            "ape_format_variability": 1,
+            "ape_progression_strategies": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": "2027-01-04",
+          "evidenceN": 4,
+          "ms": 0.23
+        },
+        "after": {
+          "factCount": 4,
+          "families": {
+            "ape_progression_mechanism": 1,
+            "ape_format_emergence": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": "2026-12-12",
+          "evidenceN": 3,
+          "ms": 0.13
+        },
+        "deltaFactCount": -2
+      },
+      "temporalChecks": {
+        "allEvidenceInsideWindow": true,
+        "noEvidenceAfterKnowledge": true,
+        "futureLeak": null,
+        "factDecisionIndependence": null
+      },
+      "computeMs": 0.13
+    },
+    "OLD_ARC_ONLY": {
+      "fixture": {
+        "name": "OLD_ARC_ONLY",
+        "purpose": "Arc historique en 2023 : visible uniquement sur Toujours.",
+        "knowledgeDate": "2026-12-12",
+        "futureDataInjected": false
+      },
+      "window": {
+        "start": "2026-06-13",
+        "end": "2026-12-12"
+      },
+      "canonicalTotals": {
+        "sessionsInWindow": 0,
+        "evidenceMinDate": null,
+        "evidenceMaxDate": null,
+        "engineEvidenceCapMaxDaysPerOccurrence": 84,
+        "maxSessionsPerOccurrenceInWindow": 0,
+        "sessionsInFixtureAll": 26,
+        "decisionsKnown": 0,
+        "revisionsKnown": 0
+      },
+      "candidateConclusions": {
+        "count": 2,
+        "byFamily": {
+          "ape_program_trajectories": 1,
+          "ape_planning_quality": 1
+        },
+        "familiesPresent": [
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "familiesAbsent": [
+          "ape_program_practice_mismatch",
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_slot_specialization",
+          "ape_format_variability",
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_adoption_after_revision",
+          "ape_session_content_interaction",
+          "ape_persistent_below",
+          "ape_progression_strategies"
+        ]
+      },
+      "publishedConclusions": {
+        "note": "Le moteur (buildApeAnalyseEnrichment) publie 1 candidat par fait, SANS porte de publication. Le champ harnessGate applique des règles explicites de la recette.",
+        "engineCandidateCount": 2,
+        "engineFamilies": [
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "harnessGatePublishedCount": 0
+      },
+      "mergedReservedExcluded": {
+        "merged": [],
+        "reserved": [
+          {
+            "phenomenonId": "traj:empty",
+            "family": "ape_program_trajectories",
+            "reason": "trajectory_not_rich",
+            "enginePublishedAnyway": true
+          }
+        ],
+        "excluded": [
+          {
+            "phenomenonId": "planqual:abstain",
+            "family": "ape_planning_quality",
+            "reason": "abstention:insufficient_revision_anchor",
+            "enginePublishedAnyway": true
+          }
+        ]
+      },
+      "exactTexts": [
+        {
+          "id": "ape:ape_program_trajectories:traj:empty",
+          "family": "ape_program_trajectories",
+          "title": "Trajectoire de programme",
+          "text": "Constat (Trajectoire de programme). Limites : non_reconstructible_or_empty, p34_limits. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_planning_quality:planqual:abstain",
+          "family": "ape_planning_quality",
+          "title": "Qualité de planification",
+          "text": "Constat (Qualité de planification). Limites : plan_proof_insufficient_is_abstention_not_family_result. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        }
+      ],
+      "evidenceAndDenominators": [
+        {
+          "phenomenonId": "traj:empty",
+          "family": "ape_program_trajectories",
+          "counts": {
+            "revisions": 0
+          },
+          "measures": {
+            "richEnough": false
+          },
+          "limitations": [
+            "non_reconstructible_or_empty",
+            "p34_limits"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "planqual:abstain",
+          "family": "ape_planning_quality",
+          "counts": {},
+          "measures": {
+            "abstain": true,
+            "reason": "insufficient_revision_anchor"
+          },
+          "limitations": [
+            "plan_proof_insufficient_is_abstention_not_family_result"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        }
+      ],
+      "beforeAfterIdenticalData": {
+        "definition": "before = moteur tel quel (window = étiquette, aucun bornage) ; after = mêmes données, bornées [start, min(end, connaissance)] avec décisions/révisions <= end",
+        "before": {
+          "factCount": 5,
+          "families": {
+            "ape_program_practice_mismatch": 1,
+            "ape_progression_mechanism": 1,
+            "ape_format_emergence": 1,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": "2023-06-26",
+          "evidenceN": 26,
+          "ms": 0.82
+        },
+        "after": {
+          "factCount": 2,
+          "families": {
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": null,
+          "evidenceN": 0,
+          "ms": 0.03
+        },
+        "deltaFactCount": -3
+      },
+      "temporalChecks": {
+        "allEvidenceInsideWindow": true,
+        "noEvidenceAfterKnowledge": true,
+        "note": "aucune séance dans la fenêtre",
+        "futureLeak": null,
+        "factDecisionIndependence": null
+      },
+      "computeMs": 0.03
+    },
+    "DECISION_ONLY": {
+      "fixture": {
+        "name": "DECISION_ONLY",
+        "purpose": "Décisions sans réalisations : décision ≠ fait sportif.",
+        "knowledgeDate": "2026-12-12",
+        "futureDataInjected": false
+      },
+      "window": {
+        "start": "2026-06-13",
+        "end": "2026-12-12"
+      },
+      "canonicalTotals": {
+        "sessionsInWindow": 0,
+        "evidenceMinDate": null,
+        "evidenceMaxDate": null,
+        "engineEvidenceCapMaxDaysPerOccurrence": 84,
+        "maxSessionsPerOccurrenceInWindow": 0,
+        "sessionsInFixtureAll": 0,
+        "decisionsKnown": 2,
+        "revisionsKnown": 0
+      },
+      "candidateConclusions": {
+        "count": 6,
+        "byFamily": {
+          "ape_experimentation": 2,
+          "ape_effective_revision": 2,
+          "ape_program_trajectories": 1,
+          "ape_planning_quality": 1
+        },
+        "familiesPresent": [
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "familiesAbsent": [
+          "ape_program_practice_mismatch",
+          "ape_progression_mechanism",
+          "ape_format_emergence",
+          "ape_slot_specialization",
+          "ape_format_variability",
+          "ape_adoption_after_revision",
+          "ape_session_content_interaction",
+          "ape_persistent_below",
+          "ape_progression_strategies"
+        ]
+      },
+      "publishedConclusions": {
+        "note": "Le moteur (buildApeAnalyseEnrichment) publie 1 candidat par fait, SANS porte de publication. Le champ harnessGate applique des règles explicites de la recette.",
+        "engineCandidateCount": 6,
+        "engineFamilies": [
+          "ape_experimentation",
+          "ape_effective_revision",
+          "ape_program_trajectories",
+          "ape_planning_quality"
+        ],
+        "harnessGatePublishedCount": 0
+      },
+      "mergedReservedExcluded": {
+        "merged": [],
+        "reserved": [
+          {
+            "phenomenonId": "exp:accepted:dx",
+            "family": "ape_experimentation",
+            "reason": "trial_not_realized",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "rev:decision-only:dy",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "traj:empty",
+            "family": "ape_program_trajectories",
+            "reason": "trajectory_not_rich",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:dx",
+            "family": "ape_experimentation",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          },
+          {
+            "phenomenonId": "decision:dy",
+            "family": "ape_effective_revision",
+            "reason": "decision_alone_not_sport_fact",
+            "enginePublishedAnyway": true
+          }
+        ],
+        "excluded": [
+          {
+            "phenomenonId": "planqual:abstain",
+            "family": "ape_planning_quality",
+            "reason": "abstention:insufficient_revision_anchor",
+            "enginePublishedAnyway": true
+          }
+        ]
+      },
+      "exactTexts": [
+        {
+          "id": "ape:ape_experimentation:exp:accepted:dx",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : accept_trial_is_not_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_effective_revision:rev:decision-only:dy",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        },
+        {
+          "id": "ape:ape_program_trajectories:traj:empty",
+          "family": "ape_program_trajectories",
+          "title": "Trajectoire de programme",
+          "text": "Constat (Trajectoire de programme). Limites : non_reconstructible_or_empty, p34_limits. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_planning_quality:planqual:abstain",
+          "family": "ape_planning_quality",
+          "title": "Qualité de planification",
+          "text": "Constat (Qualité de planification). Limites : plan_proof_insufficient_is_abstention_not_family_result. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.55
+        },
+        {
+          "id": "ape:ape_experimentation:decision:dx",
+          "family": "ape_experimentation",
+          "title": "Expérimentation",
+          "text": "Constat (Expérimentation). Limites : accept_trial_is_not_realization. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.74
+        },
+        {
+          "id": "ape:ape_effective_revision:decision:dy",
+          "family": "ape_effective_revision",
+          "title": "Révision effective",
+          "text": "Constat (Révision effective). Limites : persist_uncertain, decision_is_not_durable_revision. Implication : distinguer fait observé, hypothèse et décision utilisateur.",
+          "relevance": 0.92
+        }
+      ],
+      "evidenceAndDenominators": [
+        {
+          "phenomenonId": "exp:accepted:dx",
+          "family": "ape_experimentation",
+          "counts": {
+            "eligible": 0
+          },
+          "measures": {
+            "stage": "accepted_not_realized",
+            "realized": false,
+            "partial": false,
+            "autonomous": false
+          },
+          "limitations": [
+            "accept_trial_is_not_realization"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "rev:decision-only:dy",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "durable": false,
+            "decisionAlone": true,
+            "persistStatus": "uncertain"
+          },
+          "limitations": [
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "traj:empty",
+          "family": "ape_program_trajectories",
+          "counts": {
+            "revisions": 0
+          },
+          "measures": {
+            "richEnough": false
+          },
+          "limitations": [
+            "non_reconstructible_or_empty",
+            "p34_limits"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "planqual:abstain",
+          "family": "ape_planning_quality",
+          "counts": {},
+          "measures": {
+            "abstain": true,
+            "reason": "insufficient_revision_anchor"
+          },
+          "limitations": [
+            "plan_proof_insufficient_is_abstention_not_family_result"
+          ],
+          "decisions": 0,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:dx",
+          "family": "ape_experimentation",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": true
+          },
+          "limitations": [
+            "accept_trial_is_not_realization"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        },
+        {
+          "phenomenonId": "decision:dy",
+          "family": "ape_effective_revision",
+          "counts": {},
+          "measures": {
+            "decisionAlone": true,
+            "acceptTrialIsNotRealization": false
+          },
+          "limitations": [
+            "persist_uncertain",
+            "decision_is_not_durable_revision"
+          ],
+          "decisions": 1,
+          "revisions": 0
+        }
+      ],
+      "beforeAfterIdenticalData": {
+        "definition": "before = moteur tel quel (window = étiquette, aucun bornage) ; after = mêmes données, bornées [start, min(end, connaissance)] avec décisions/révisions <= end",
+        "before": {
+          "factCount": 6,
+          "families": {
+            "ape_experimentation": 2,
+            "ape_effective_revision": 2,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": null,
+          "evidenceN": 0,
+          "ms": 0.04
+        },
+        "after": {
+          "factCount": 6,
+          "families": {
+            "ape_experimentation": 2,
+            "ape_effective_revision": 2,
+            "ape_program_trajectories": 1,
+            "ape_planning_quality": 1
+          },
+          "evidenceMax": null,
+          "evidenceN": 0,
+          "ms": 0.04
+        },
+        "deltaFactCount": 0
+      },
+      "temporalChecks": {
+        "allEvidenceInsideWindow": true,
+        "noEvidenceAfterKnowledge": true,
+        "note": "aucune séance dans la fenêtre",
+        "futureLeak": null,
+        "factDecisionIndependence": null
+      },
+      "computeMs": 0.04
+    }
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "title": "Momentum - Suivi d'Entraînement",
+  "today": "2026-12-12T02:54:10.432Z",
+  "inputs": [
+    {
+      "type": "range",
+      "ph": "",
+      "aria": "Volume Spotify",
+      "cls": "w-16 accent-white disabled:opacity-45",
+      "name": "",
+      "id": "",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "rounded border-[#0F5C45]/60 bg-black",
+      "name": "",
+      "id": "",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "exercise_91001",
+      "id": "today-ex-check-91001",
+      "testid": null
+    },
+    {
+      "type": "text",
+      "ph": "Reps",
+      "aria": null,
+      "cls": "w-full bg-black/30 border-2 rounded-lg text-slate-200 placeh",
+      "name": "",
+      "id": ":r5n:",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "weighted_91001",
+      "id": "checkbox-weighted_91001",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "exercise_91002",
+      "id": "today-ex-check-91002",
+      "testid": null
+    },
+    {
+      "type": "text",
+      "ph": "Reps",
+      "aria": null,
+      "cls": "w-full bg-black/30 border-2 rounded-lg text-slate-200 placeh",
+      "name": "",
+      "id": ":r5p:",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "weighted_91002",
+      "id": "checkbox-weighted_91002",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_matin_9111",
+      "id": "checkbox-stretch_matin_9111",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_matin_9112",
+      "id": "checkbox-stretch_matin_9112",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_matin_9113",
+      "id": "checkbox-stretch_matin_9113",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_matin_9114",
+      "id": "checkbox-stretch_matin_9114",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_midi_9121",
+      "id": "checkbox-stretch_midi_9121",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_midi_9122",
+      "id": "checkbox-stretch_midi_9122",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_midi_9123",
+      "id": "checkbox-stretch_midi_9123",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_soir_9131",
+      "id": "checkbox-stretch_soir_9131",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_soir_9132",
+      "id": "checkbox-stretch_soir_9132",
+      "testid": null
+    },
+    {
+      "type": "checkbox",
+      "ph": "",
+      "aria": null,
+      "cls": "h-4 w-4 rounded border-2 border-[#0F4C5C]/70 bg-black accent",
+      "name": "stretch_soir_9133",
+      "id": "checkbox-stretch_soir_9133",
+      "testid": null
+    }
+  ],
+  "buttons": [
+    {
+      "t": "A\nape_vert_mxjtkwo4_v6y",
+      "aria": null,
+      "cls": "relative flex items-center space-x-2 px-3 py-1.5 r",
+      "testid": null
+    },
+    {
+      "t": "SE DÉCONNECTER",
+      "aria": null,
+      "cls": "relative px-4 py-2 rounded-lg font-semibold text-s",
+      "testid": null
+    },
+    {
+      "t": "🏠\nHome",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "📊\nDashboard",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "🏋️\nSport",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "⚡\nQuests",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "📖\nLearning",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "🧊\nRubik's cube",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "📚\nBooks",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "🧠\nTikTop",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "💻\nCode",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "💰\nFinance",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "◈\nMomentum Intelligence",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "⚙️\nSettings",
+      "aria": null,
+      "cls": "\n                flex items-center space-x-1 px-1.",
+      "testid": null
+    },
+    {
+      "t": "🫀\nAnatomy",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🧠\nRecap",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "📅\nToday",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "✏️\nData Entry",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🎯\nProgram",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🚭\nQuit addictions",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🥗\nNutrition",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "💪\nLibrary",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "📸\nBody Tracking",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🏃\nChallenges",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🗓️\nCalendar",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "📊\nCharts",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "🏆\nPerformance",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "📉\nAnalytics & forecasts",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "⌚\nGarmin",
+      "aria": null,
+      "cls": "\n                  flex items-center space-x-1 px-",
+      "testid": null
+    },
+    {
+      "t": "☰",
+      "aria": "Ouvrir la sidebar",
+      "cls": "sidebar-mobile-toggle ",
+      "testid": null
+    },
+    {
+      "t": "Profil",
+      "aria": "Contact ape_vert_mxjtkwo4_v6y",
+      "cls": "pc-contact-btn",
+      "testid": null
+    },
+    {
+      "t": "Spotify\n\nNon connecté",
+      "aria": null,
+      "cls": "flex min-w-0 flex-1 items-center gap-3 rounded-xl ",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Replier le module Spotify",
+      "cls": "rounded-full bg-black/40 p-2 text-emerald-100/90 t",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Aller aux paramètres Spotify",
+      "cls": "rounded-full bg-black/40 p-2 text-emerald-100/90 t",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Précédent",
+      "cls": "rounded-full p-1.5 hover:bg-white/10 disabled:opac",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Lecture",
+      "cls": "rounded-full bg-white p-2 text-black disabled:opac",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Suivant",
+      "cls": "rounded-full p-1.5 hover:bg-white/10 disabled:opac",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Violet",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Rose",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Rouge",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Orange",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Ambre",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Vert",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Cyan",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Bleu",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Argent",
+      "cls": "",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "See details in Recap → Grades",
+      "cls": "_gradeBtn_1krml_893",
+      "testid": null
+    },
+    {
+      "t": "GRADE\nNOVICE\nTIER II\nNIVEAU 4",
+      "aria": null,
+      "cls": "_gradeBtn_1krml_893 _grd_1krml_1649",
+      "testid": null
+    },
+    {
+      "t": "XP TOTAL\n1 984",
+      "aria": null,
+      "cls": "_tot_1krml_707 _gradeBtn_1krml_893",
+      "testid": null
+    },
+    {
+      "t": "",
+      "aria": "Détails",
+      "cls": "_tg_1krml_753",
+      "testid": null
+    },
+    {
+      "t": "GRADE MÉRITÉ\nNovice · Tier II\n\nidentique",
+      "aria": null,
+      "cls": "_box_1krml_871 _gradeBtn_1krml_893",
+      "testid": null
+    },
+    {
+      "t": "ENTRAÎNEMENT & DÉFIS\n1 984 XP100,0 %",
+      "aria": null,
+      "cls": "_linkish_1krml_1337",
+      "testid": null
+    },
+    {
+      "t": "ACTIVITÉ & NUTRITION\n0 XP0,0 %",
+      "aria": null,
+      "cls": "_linkish_1krml_1337",
+      "testid": null
+    },
+    {
+      "t": "TROPHÉES\n0 XP0,0 %",
+      "aria": null,
+      "cls": "_linkish_1krml_1337",
+      "testid": null
+    },
+    {
+      "t": "Séances cumulées 0m",
+      "aria": null,
+      "cls": "_linkish_1krml_1337",
+      "testid": null
+    },
+    {
+      "t": "0 paliers · 0 trophées avec au moins un ",
+      "aria": null,
+      "cls": "_linkish_1krml_1337",
+      "testid": null
+    },
+    {
+      "t": "🏠 Home",
+      "aria": null,
+      "cls": "today-mode-chip today-mode-home is-on",
+      "testid": null
+    },
+    {
+      "t": "🏋️ Gym",
+      "aria": null,
+      "cls": "today-mode-chip today-mode-gym ",
+      "testid": null
+    },
+    {
+      "t": "Lun",
+      "aria": null,
+      "cls": "today-day-pill is-today",
+      "testid": null
+    },
+    {
+      "t": "Mar",
+      "aria": null,
+      "cls": "today-day-pill ",
+      "testid": null
+    }
+  ],
+  "dataAttrs": [
+    "data-vite-dev-id",
+    "data-sidebar-clock-isolated",
+    "data-sidebar-clock",
+    "data-module-id",
+    "data-module-type",
+    "data-module-position",
+    "data-sidebar-theme",
+    "data-a",
+    "data-today-filter",
+    "data-today-group"
+  ],
+  "text": "MOMENTUM\nMOMENTUM\nA\nape_vert_mxjtkwo4_v6y\nSE DÉCONNECTER\n🏠\nHome\n📊\nDashboard\n🏋️\nSport\n⚡\nQuests\n📖\nLearning\n🧊\nRubik's cube\n📚\nBooks\n🧠\nTikTop\n💻\nCode\n💰\nFinance\n◈\nMomentum Intelligence\n⚙️\nSettings\n🫀\nAnatomy\n🧠\nRecap\n📅\nToday\n✏️\nData Entry\n🎯\nProgram\n🚭\nQuit addictions\n🥗\nNutrition\n💪\nLibrary\n📸\nBody Tracking\n🏃\nChallenges\n🗓️\nCalendar\n📊\nCharts\n🏆\nPerformance\n📉\nAnalytics & forecasts\n⌚\nGarmin\nAller au contenu principal\n03:54:09\n03:54:09\nSAMEDI 12 DÉCEMBRE\n2026\n2026\n\nUtilisateur\n\n@ape_vert_mxjtkwo4_v6y\nProfil\nSYSTÈME\nActif\n🌙\nMODE\nNuit\n📡\nCONNEXION\nEn ligne\n🔋\nFOCUS\n0%\n\nSpotify\n\nNon connecté\n\nSearch for music and podcasts, browse your library, and control playback.\n\nAucun son en cours\n\nConnecte Spotify pour voir la lecture\n\n0:00 / 0:00\n\nLiez Spotify dans Paramètres pour activer ce module.\n\nCourse (Garmin)\n▼\n📋\nSport · séance prévue\n▼\n📅\nSport · calendrier\n▼\n🏆\nQuêtes du jour\n▼\nMuscu (enregistré)\n▼\nCorps et charges\n▼\nFinance\n▼\n✏️\nLecture · session\n▼\n📖\nLecture · livre focus\n▼\n📊\nLecture · récap\n▼\nCOULEUR\n4\nGRADE\nNOVICE\nTIER II\nNIVEAU 4\nNIVEAU 4\nNIVEAU 5\n196XP RESTANTS\n67 % · 394 / 590 XP\nXP TOTAL\n1 984\nAUJOURD'HUI\n+0\nD'où vient ton XP\n1 984XP au total\n\nChaque ligne : ce que tu as fait → l'XP que ça t'a rapporté. Ordre personnalisable dans Apparence. Entraînement + Activité hors trophées : 1 984 XP.\n\nGRADE MÉRITÉ\nNovice · Tier II\n\nidentique à la progression\n\nXP SUR LE PALIER NIVEAU 4\n394 / 590 XP\n\nEncore 196 XP jusqu'au niveau 5\n\nENTRAÎNEMENT & DÉFIS\n1 984 XP100,0 %\nACTIVITÉ "
+}

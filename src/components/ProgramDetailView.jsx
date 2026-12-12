@@ -249,15 +249,20 @@ const STRETCH_MOMENTS = ['matin', 'midi', 'soir'];
 
 function PrescriptionDisplayGrid({ exercise }) {
   const { setsLabel, repsLabel } = getPrescriptionDisplayParts(exercise);
+  const compact = compactSetsReps(exercise);
   return (
     <>
-      <div>
+      <div data-prog-prescription={compact || ''} data-prog-series-raw={String(exercise?.series || '')}>
         <span className="text-slate-400">Séries:</span>
-        <div className="font-medium">{setsLabel}</div>
+        <div className="font-medium" data-prog-sets>
+          {setsLabel}
+        </div>
       </div>
       <div>
         <span className="text-slate-400">Reps:</span>
-        <div className="font-medium">{repsLabel}</div>
+        <div className="font-medium" data-prog-reps>
+          {repsLabel}
+        </div>
       </div>
     </>
   );
@@ -2309,6 +2314,7 @@ const ProgramDetailView = ({ program: programFromParent, onBack, onUpdateProgram
               key={dayKey}
               type="button"
               role="tab"
+              data-program-day={dayKey}
               aria-selected={selectedDayKey === dayKey}
               className={`prog-day-chip${selectedDayKey === dayKey ? ' is-active' : ''}${isRest ? ' is-rest' : ''}`}
               onClick={() => setSelectedDayKey(dayKey)}
@@ -2683,6 +2689,9 @@ const ProgramDetailView = ({ program: programFromParent, onBack, onUpdateProgram
                             key={exercise.id}
                             id={mainAnchorId}
                             data-prog-ex-day={dayKey}
+                            data-prog-ex-id={String(exercise.id)}
+                            data-prog-ex-name={String(exercise.name || '')}
+                            data-prog-ex-series={String(exercise.series || '')}
                             data-prog-ex-index={index}
                             data-today-group={visualGroup}
                             className={`prog-ex-card ${isEditing ? 'is-editing' : ''} ${

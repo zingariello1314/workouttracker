@@ -1,0 +1,129 @@
+{
+  "section": "13.3",
+  "generatedBy": "apeSection133Residual.test.js",
+  "examples": {
+    "weighted_specialization": {
+      "bySlot": [
+        {
+          "slotId": "slot:lundi|main",
+          "fingerprint": "fmt:uniform_reps:5x3",
+          "count": 3,
+          "n": 4
+        },
+        {
+          "slotId": "slot:vendredi|main",
+          "fingerprint": "fmt:uniform_reps:3x12",
+          "count": 3,
+          "n": 3
+        }
+      ],
+      "counts": {
+        "slots": 2,
+        "distinctPracticeFormats": 2,
+        "plannedDistinctPrescriptions": 0
+      }
+    },
+    "trajectories": {
+      "revisions": [
+        {
+          "revisionId": "r1",
+          "at": "2026-09-01",
+          "effectiveFrom": "2026-09-01",
+          "origin": "manual"
+        },
+        {
+          "revisionId": "r2",
+          "at": "2026-10-06",
+          "effectiveFrom": "2026-10-06",
+          "origin": "ape_accept"
+        },
+        {
+          "revisionId": "r3",
+          "at": "2026-11-03",
+          "effectiveFrom": "2026-11-03",
+          "origin": "manual"
+        }
+      ],
+      "span": [
+        "2026-09-01",
+        "2026-11-03"
+      ]
+    },
+    "progression_resistance": {
+      "strategies": [
+        {
+          "dimension": "resistance",
+          "steps": 4,
+          "proportion": 1,
+          "kind": "observed_behavior"
+        }
+      ]
+    },
+    "partial_experiment": {
+      "stage": "accepted_and_realized",
+      "counts": {
+        "eligible": 1,
+        "full": 0,
+        "partial": 1
+      }
+    },
+    "adoption_by_occurrence": {
+      "eligible": 3,
+      "full": 2,
+      "partial": 1,
+      "missingSlotsOrDates": 1,
+      "coverageBySlot": {
+        "slot:lundi|main": {
+          "eligible": 3,
+          "full": 2,
+          "partial": 1
+        }
+      }
+    },
+    "interaction": {
+      "pattern": "redistribution_possible",
+      "counts": {
+        "exercisesCompared": 2,
+        "ups": 1,
+        "downs": 1
+      }
+    },
+    "planning_quality_positive": {
+      "beforeN": 2,
+      "afterN": 2,
+      "beforeMeanGap": 5,
+      "afterMeanGap": 0,
+      "beforeDispersion": 0,
+      "afterDispersion": 0,
+      "improved": true,
+      "gapDelta": 5
+    },
+    "planning_quality_negative": {
+      "beforeN": 2,
+      "afterN": 2,
+      "beforeMeanGap": 0,
+      "afterMeanGap": 5,
+      "beforeDispersion": 0,
+      "afterDispersion": 0,
+      "improved": false
+    },
+    "dominance_contextualized": {
+      "counts": {
+        "eligible": 6,
+        "concordant": 2,
+        "dominantCount": 4,
+        "dominantShare": 0.67,
+        "excluded": 0,
+        "planRespectCount": 2
+      },
+      "rule": "dominant_share_not_requiring_zero_concordance",
+      "epistemic": {
+        "isRecommendation": false,
+        "isSilentObservation": true,
+        "isDecision": false,
+        "isRevision": false,
+        "isRealization": false
+      }
+    }
+  }
+}

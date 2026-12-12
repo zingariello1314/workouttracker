@@ -1,0 +1,11 @@
+{
+  "schema": "momentum.apeNonRegression.v1",
+  "generatedAt": "2026-12-12T04:41:08.281Z",
+  "command": "npx vitest run src/utils/sport/ape src/utils/__tests__/programRevisionJournalP34.test.js",
+  "totalTests": 193,
+  "passed": 193,
+  "failed": 0,
+  "suites": 72,
+  "success": true,
+  "failedTests": []
+}

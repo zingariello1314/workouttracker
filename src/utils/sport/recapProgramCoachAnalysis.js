@@ -33,7 +33,7 @@ import {
 import { buildRunningSessionRows } from './runningCardioStatsAnalytics';
 import { balanceCoachProgramLevels } from './recapProgramCoachDedup';
 import { buildCoachVisionNarrative, computeGarminSleepAverage } from './recapCoachVision';
-import { buildApeProgressionContext } from './ape/apeProgressionContext.js';
+import { buildApeProgressionContext, explainTrendResistanceContext } from './ape/apeProgressionContext.js';
 import { buildCoachVisionReport } from './recapCoachVisionReport';
 import { buildProgramStructureReport } from './recapProgramStructureReport';
 import { compareExoCompletionWeekBlocks } from './recapCompletionTruth';
@@ -437,14 +437,7 @@ function buildProgressionInsights(snapshot, window, getExerciseNameById, program
     for (const c of cands) {
       // §13.4 : ne pas publier une baisse de reps si APE voit une hausse de résistance.
       if (c.id?.startsWith('prog.down.') && apeCtx) {
-        const related = apeCtx.byOccurrence.get(String(exId)) || [];
-        const resistance = related.some((f) => {
-          const dims = [
-            ...(f.measures?.mechanisms || []),
-            ...(f.measures?.strategies || []).map((s) => s.dimension || s)
-          ];
-          return dims.includes('resistance');
-        });
+        const resistance = explainTrendResistanceContext(exId, apeCtx, sessions.length).resistanceUpRepsDown;
         if (resistance) {
           out.push({
             ...c,

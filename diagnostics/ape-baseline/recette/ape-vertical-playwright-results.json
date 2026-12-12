@@ -76,12 +76,12 @@
         {
           "title": "APE recette verticale isolée",
           "file": "ape-vertical-recette.spec.js",
-          "line": 117,
+          "line": 244,
           "column": 6,
           "specs": [
             {
-              "title": "4×5 → 5×5 → proposition → edit 4×6 lundi → Programme + durable + P3.4 + reload",
-              "ok": true,
+              "title": "4×5 → edit 4×6 lundi → Programme ciblé + P3.4 + historique fingerprint + reload",
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -94,29 +94,131 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 159929,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 207273,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-program-view=\"ape_vert_prog\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-program-view=\"ape_vert_prog\"]') to be visible\u001b[22m\n\n    at openProgramExerciseDay (C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:232:17)\n    at C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:429:21",
+                        "location": {
+                          "file": "C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js",
+                          "column": 17,
+                          "line": 232
+                        },
+                        "snippet": "  230 |   await page.waitForTimeout(800);\n  231 |   const viewBtn = page.locator(`[data-program-view=\"ape_vert_prog\"]`);\n> 232 |   await viewBtn.waitFor({ state: 'visible', timeout: 20000 });\n      |                 ^\n  233 |   await viewBtn.click();\n  234 |   await page.waitForTimeout(600);\n  235 |   await page.locator(`[data-program-day=\"${dayKey}\"]`).click();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js",
+                            "column": 17,
+                            "line": 232
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-program-view=\"ape_vert_prog\"]') to be visible\u001b[22m\n\n\n  230 |   await page.waitForTimeout(800);\n  231 |   const viewBtn = page.locator(`[data-program-view=\"ape_vert_prog\"]`);\n> 232 |   await viewBtn.waitFor({ state: 'visible', timeout: 20000 });\n      |                 ^\n  233 |   await viewBtn.click();\n  234 |   await page.waitForTimeout(600);\n  235 |   await page.locator(`[data-program-day=\"${dayKey}\"]`).click();\n    at openProgramExerciseDay (C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:232:17)\n    at C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:429:21"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T02:15:04.047Z",
+                      "startTime": "2026-12-12T02:11:56.430Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\ape-vertical-recette-APE-r-a360c-ogramme-durable-P3-4-reload\\test-finished-1.png"
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\ape-vertical-recette-APE-r-0de63-storique-fingerprint-reload\\test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\ape-vertical-recette-APE-r-0de63-storique-fingerprint-reload\\trace.zip"
                         }
-                      ]
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js",
+                        "column": 17,
+                        "line": 232
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
-              "id": "c68f46286e068d71a991-a9b62eb9e87f81857dd8",
+              "id": "c68f46286e068d71a991-7901cce92cbdc5f8a2a7",
               "file": "ape-vertical-recette.spec.js",
-              "line": 118,
+              "line": 245,
+              "column": 3
+            },
+            {
+              "title": "déclenchement naturel post-save Aujourd’hui sans evaluate manuel",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 97935,
+                      "error": {
+                        "message": "Error: page.evaluate: Error: IDB_OPERATION_TIMEOUT\n    at http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js:31:37",
+                        "stack": "Error: page.evaluate: Error: IDB_OPERATION_TIMEOUT\n    at http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js:31:37\n    at http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js:31:37\n    at seedProgramAndHistory (C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:144:14)\n    at C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:563:11",
+                        "location": {
+                          "file": "http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js",
+                          "column": 37,
+                          "line": 31
+                        }
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js",
+                            "column": 37,
+                            "line": 31
+                          },
+                          "message": "Error: page.evaluate: Error: IDB_OPERATION_TIMEOUT\n    at http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js:31:37\n    at http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js:31:37\n    at seedProgramAndHistory (C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:144:14)\n    at C:\\Users\\zinga\\Desktop\\momentum\\tests\\e2e\\ape-vertical-recette.spec.js:563:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T02:15:28.959Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\ape-vertical-recette-APE-r-e5f8e-rd’hui-sans-evaluate-manuel\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\ape-vertical-recette-APE-r-e5f8e-rd’hui-sans-evaluate-manuel\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\zinga\\Desktop\\momentum\\test-results\\ape-vertical-recette-APE-r-e5f8e-rd’hui-sans-evaluate-manuel\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "http://127.0.0.1:3013/src/utils/sessionSaveTimeout.js",
+                        "column": 37,
+                        "line": 31
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c68f46286e068d71a991-5f5152c81933135518b6",
+              "file": "ape-vertical-recette.spec.js",
+              "line": 554,
               "column": 3
             }
           ]
@@ -126,11 +228,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T02:15:01.701Z",
-    "duration": 163235.486,
-    "expected": 1,
+    "startTime": "2026-12-12T02:11:49.896Z",
+    "duration": 319293.03500000003,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 2,
     "flaky": 0
   }
 }

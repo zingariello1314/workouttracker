@@ -212,7 +212,7 @@ export const useWorkoutPrograms = (
   );
 
   const updateProgram = useCallback(
-    (updatedProgram) => {
+    (updatedProgram, opts = {}) => {
       return enqueueMutation(async () => {
         const touchesActive = Boolean(
           activeProgram && updatedProgram?.id && activeProgram.id === updatedProgram.id
@@ -229,7 +229,8 @@ export const useWorkoutPrograms = (
             nextActiveProgram: normalizedProgram,
             nextProgramForRevision: normalizedProgram,
             source: 'update',
-            mutationKind: null // détecté via empreinte (structural vs metadata)
+            mutationKind: null, // détecté via empreinte (structural vs metadata)
+            applicableFrom: opts.applicableFrom || opts.effectiveFrom || null
           });
           if (prep?.ok === false) {
             journalOk = false;

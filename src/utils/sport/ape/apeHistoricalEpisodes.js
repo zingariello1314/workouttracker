@@ -220,6 +220,6 @@ export function detectObservedProgressionStrategies({
 
 function loadWeight(load) {
   if (!load || typeof load !== 'object') return null;
-  const v = load.kg ?? load.addedKg ?? load.totalKg ?? load.value;
+  const v = load.weight ?? load.kg ?? load.addedKg ?? load.totalKg ?? load.value;
   return Number.isFinite(Number(v)) ? Number(v) : null;
 }

@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useCallback, useRef, startTransition, memo } from 'react';
 import { Play, Square, CheckCircle, Clock, Target, Flame, Zap, MessageSquare, Save, X, Award, Plus, Trash2, BarChart3, PenLine, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useWorkout } from '../../context/WorkoutContext';
-import { useSessionDraftVersion, useExerciseUiVersion, useSessionCommitDirty, useSessionCommitEpoch, getSessionCommitDirty } from '../../context/WorkoutContext/sessionDraftStore';
+import { useSessionDraftVersion, useSessionStatsVersion, useExerciseUiVersion, useSessionCommitDirty, useSessionCommitEpoch, getSessionCommitDirty } from '../../context/WorkoutContext/sessionDraftStore';
 import { startTodayCheckMeasure, scheduleTodayCheckIdle, yieldToNextPaint } from '../../utils/todayCheckMeasure';
 import {
   beginTodayInteraction,
@@ -13,6 +13,7 @@ import {
   registerTodayDimensions,
   spanTodayDiag
 } from '../../dev/todayDiagnostics/todayDiag';
+import { noteTodayIntegrity } from '../../dev/todayDiagnostics/todayIntegrityDiag';
 import { markTodayViewPrepared } from '../../utils/preloadTabs';
 import { useToast } from '../../components/ui/Toast';
 import { workoutProgram } from '../../data/workoutProgram';
@@ -1014,28 +1015,47 @@ const TodayTab = () => {
     const interactionId = beginTodayInteraction('reps', 'Modification de répétitions');
     const repsSpan = spanTodayDiag('state', 'Écriture répétition');
     // Contrat L1E : le total validé ne doit pas laisser un autofill prescription/habit contradictoire.
-    patchSessionExerciseDraft((draft) => {
-      const exerciseStub = {
-        id: String(storageKey).split('_').slice(1).join('_').replace(/_semaine[AB]$/, ''),
-        series: null,
-        name: draft.exerciseDisplayNames?.[String(storageKey).split('_')[1]] || null
-      };
-      // Chercher la série prescrite dans le workout du jour si dispo
-      try {
-        const dayWorkout = typeof getTodayWorkout === 'function' ? getTodayWorkout() : null;
-        const exId = exerciseStub.id;
-        const found = (dayWorkout?.exercices || []).find(
-          (ex) => String(ex.id) === String(exId) || String(ex.originalId) === String(exId)
-        );
-        if (found?.series) exerciseStub.series = found.series;
-        if (found?.name) exerciseStub.name = found.name;
-      } catch {
-        /* ignore */
-      }
-      const next = reconcileRepsTotalEdit(draft, storageKey, exerciseStub, reps);
-      Object.assign(draft, next);
-      return true;
-    });
+    const exerciseId = String(storageKey)
+      .split('_')
+      .slice(1)
+      .join('_')
+      .replace(/_semaine[AB]$/i, '');
+    patchSessionExerciseDraft(
+      (draft) => {
+        const before = draft?.reps?.[storageKey];
+        const exerciseStub = {
+          id: exerciseId,
+          series: null,
+          name: draft.exerciseDisplayNames?.[String(storageKey).split('_')[1]] || null
+        };
+        try {
+          const dayWorkout = typeof getTodayWorkout === 'function' ? getTodayWorkout() : null;
+          const found = (dayWorkout?.exercices || []).find(
+            (ex) => String(ex.id) === String(exerciseId) || String(ex.originalId) === String(exerciseId)
+          );
+          if (found?.series) exerciseStub.series = found.series;
+          if (found?.name) exerciseStub.name = found.name;
+        } catch {
+          /* ignore */
+        }
+        const next = reconcileRepsTotalEdit(draft, storageKey, exerciseStub, reps);
+        Object.assign(draft, next);
+        const sets = next?.exerciseSetLogs?.[storageKey]?.sets;
+        noteTodayIntegrity('reps_edit', {
+          storageKey,
+          exerciseId,
+          origin: 'updateLocalReps',
+          repsBefore: before != null ? String(before) : undefined,
+          repsAfter: String(next?.reps?.[storageKey] ?? ''),
+          setCount: Array.isArray(sets) ? sets.length : 0,
+          setsSum: Array.isArray(sets)
+            ? sets.reduce((s, x) => s + Math.max(0, Number(x?.reps) || 0), 0)
+            : undefined
+        });
+        return true;
+      },
+      { storageKey, exerciseId, origin: 'updateLocalReps' }
+    );
     repsSpan.end();
     endTodayInteraction(interactionId);
   };
@@ -1045,17 +1065,25 @@ const TodayTab = () => {
     const interactionId = beginTodayInteraction('weight', 'Modification d’une charge');
     const weightSpan = spanTodayDiag('state', 'Écriture charge et notification globale');
     pauseLastExerciseWeightIndex();
-    patchSessionExerciseDraft((draft) => {
-      if (!draft.exerciseWeights || typeof draft.exerciseWeights !== 'object') {
-        draft.exerciseWeights = {};
-      }
-      draft.exerciseWeights[storageKey] = weightStr;
-      if (draft.exerciseSetLogs?.[storageKey]?.sets?.length) {
-        const synced = syncExerciseSetLogWeightsFromLegacy(draft, storageKey);
-        draft.exerciseSetLogs[storageKey] = synced.exerciseSetLogs[storageKey];
-      }
-      return true;
-    });
+    const exerciseId = String(storageKey)
+      .split('_')
+      .slice(1)
+      .join('_')
+      .replace(/_semaine[AB]$/i, '');
+    patchSessionExerciseDraft(
+      (draft) => {
+        if (!draft.exerciseWeights || typeof draft.exerciseWeights !== 'object') {
+          draft.exerciseWeights = {};
+        }
+        draft.exerciseWeights[storageKey] = weightStr;
+        if (draft.exerciseSetLogs?.[storageKey]?.sets?.length) {
+          const synced = syncExerciseSetLogWeightsFromLegacy(draft, storageKey);
+          draft.exerciseSetLogs[storageKey] = synced.exerciseSetLogs[storageKey];
+        }
+        return true;
+      },
+      { storageKey, exerciseId, origin: 'updateLocalExerciseWeight' }
+    );
     noteLastExerciseWeightFromKey(storageKey, weightStr);
     weightSpan.end();
     endTodayInteraction(interactionId);
@@ -1207,15 +1235,30 @@ const TodayTab = () => {
         );
         return;
       }
-      showError(t('today.messages.errorSavingExercises'), {
-        title: t('today.messages.saveFailed'),
-        message: t('today.messages.errorMessage'),
-        suggestions: [
-          t('today.messages.suggestions.checkInternet'),
-          t('today.messages.suggestions.refresh'),
-          t('today.messages.suggestions.contactSupport')
-        ]
-      });
+      const code = error?.message || '';
+      const acked = code === 'SESSION_DRAFT_STILL_DIRTY_AFTER_ACK' || error?.cause?.persistAcked;
+      showError(
+        acked
+          ? t(
+              'today.messages.saveAckedButDraftDirty',
+              'Enregistrement local réussi, mais des modifications sont encore en cours. Réessaie Enregistrer.'
+            )
+          : t('today.messages.errorSavingExercises'),
+        {
+          title: t('today.messages.saveFailed'),
+          message: acked
+            ? t(
+                'today.messages.saveAckedButDraftDirtyDetail',
+                'Tes séries n’ont pas été perdues. Le brouillon reste ouvert pour une nouvelle tentative.'
+              )
+            : t('today.messages.errorMessage'),
+          suggestions: [
+            t('today.messages.suggestions.checkInternet'),
+            t('today.messages.suggestions.refresh'),
+            t('today.messages.suggestions.contactSupport')
+          ]
+        }
+      );
     } finally {
       savingLockRef.current = false;
       endTodayInteraction(interactionId);
@@ -1779,9 +1822,11 @@ const TodayTab = () => {
     setExerciseGroupFilter('all');
   }, [dateStr, workoutDayOverride]);
 
+  // Charge séance : suit le brouillon (statsVersion = invalidation fine, sans XP global).
+  const sessionStatsVersionForScore = useSessionStatsVersion();
   const todaySessionComplexity = useMemo(
     () => computeTodaySessionComplexity(currentDate, workout, getCurrentData(), isGymMode),
-    [currentDate, workout, isGymMode, getCurrentData, data, hasUnsavedExercises]
+    [currentDate, workout, isGymMode, getCurrentData, data, sessionStatsVersionForScore]
   );
 
   const handleSessionFeedback = (options = {}) => {
@@ -2734,7 +2779,15 @@ const TodayTab = () => {
                       storageKey={readKey}
                       exercise={exercise}
                       getWorkoutData={getCurrentData}
-                      onApply={(next) => updateTempExerciseData(next, { silent: true })}
+                      onApply={(next) =>
+                        updateTempExerciseData(next, {
+                          // silent = pas de bump global XP/listes ; exerciseId = rafraîchir le total de la carte
+                          silent: true,
+                          exerciseId: exercise.id,
+                          storageKey: readKey,
+                          origin: 'ExerciseSetDetailPanel'
+                        })
+                      }
                       perArm={resolveExerciseWeightPerArm(currentData, keys, readKey)}
                       onPerArmChange={(checked) =>
                         updateLocalExerciseWeightPerArm(primaryKeyForStars, checked, exercise.id)

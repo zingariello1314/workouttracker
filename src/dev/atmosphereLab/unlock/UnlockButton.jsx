@@ -1,0 +1,264 @@
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { resolveUnlockAppearance } from './unlockModels.js';
+import UnlockPinPanel from './UnlockPinPanel.jsx';
+import {
+  beginCanonicalUnlock,
+  completeCanonicalUnlockWithCode,
+  executeAuthorizedExit
+} from './unlockCanonicalFlow.js';
+import { resolveAtmosphereUnlockMode } from './unlockModes.js';
+
+function Icon({ name }) {
+  if (name === 'lock') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  if (name === 'lock-open') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M8 11V8a4 4 0 0 1 7.5-2" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  if (name === 'arrow') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  if (name === 'chevron') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  return null;
+}
+
+/**
+ * Bouton Déverrouiller — converge vers beginCanonicalUnlock (UNLOCK-18).
+ */
+export default function UnlockButton({
+  appearance: appearanceIn,
+  editMode = false,
+  previewOnly = false,
+  appLock = null,
+  isAuthenticated = true,
+  onRequireAuth = null,
+  onUnlocked = null,
+  intent = 'unlock'
+}) {
+  const appearance = useMemo(() => resolveUnlockAppearance(appearanceIn || {}), [appearanceIn]);
+  const [pinOpen, setPinOpen] = useState(false);
+  const [state, setState] = useState('idle');
+  const [revealed, setRevealed] = useState(appearance.visibility === 'always');
+  const swipeRef = useRef({ x: 0, active: false });
+  const mode = resolveAtmosphereUnlockMode();
+  const effectivePreview = previewOnly || mode === 'preview' || editMode;
+
+  const visibleLabel = useMemo(() => {
+    if (appearance.hideVisibleLabel || appearance.labelPreset === 'hidden') return '';
+    if (appearance.labelPreset === 'enter') return 'Entrer';
+    if (appearance.labelPreset === 'open') return 'Ouvrir Momentum';
+    if (appearance.labelPreset === 'custom') return appearance.customLabel || 'Déverrouiller';
+    return 'Déverrouiller';
+  }, [appearance]);
+
+  const ariaLabel = visibleLabel || 'Déverrouiller Momentum';
+
+  const finishAuthorized = useCallback(
+    (reason) => {
+      setState('success');
+      onUnlocked?.({ reason, preview: effectivePreview });
+      if (effectivePreview) {
+        window.setTimeout(() => setState('idle'), appearance.animationMs || 280);
+        return;
+      }
+      const delay =
+        appearance.transition === 'T06' ? 0 : Math.min(900, appearance.transitionMs || 420);
+      window.setTimeout(() => {
+        executeAuthorizedExit('navigate-home', { reason });
+      }, delay);
+    },
+    [appearance, effectivePreview, onUnlocked]
+  );
+
+  const beginUnlock = useCallback(
+    async (fromIntent = intent) => {
+      if (editMode && !previewOnly && mode !== 'experimental') {
+        setState('press');
+        window.setTimeout(() => setState('idle'), 180);
+        return;
+      }
+
+      const decision = await beginCanonicalUnlock({
+        appLock,
+        isAuthenticated,
+        mode: effectivePreview ? 'preview' : mode,
+        previewOnly: effectivePreview,
+        intent: fromIntent,
+        treatAsLockScreen: true
+      });
+
+      if (decision.action === 'preview-ok') {
+        finishAuthorized(decision.reason);
+        return;
+      }
+      if (decision.action === 'require-auth') {
+        setState('auth');
+        onRequireAuth?.();
+        return;
+      }
+      if (decision.action === 'show-pin') {
+        setPinOpen(true);
+        return;
+      }
+      if (decision.action === 'navigate-home') {
+        finishAuthorized(decision.reason);
+        return;
+      }
+      if (decision.action === 'return-context') {
+        executeAuthorizedExit('return-context', { returnPath: decision.path });
+        return;
+      }
+      setState('error');
+    },
+    [
+      appLock,
+      isAuthenticated,
+      mode,
+      effectivePreview,
+      editMode,
+      previewOnly,
+      intent,
+      finishAuthorized,
+      onRequireAuth
+    ]
+  );
+
+  const onPinSubmit = useCallback(
+    async (codeOrPreview) => {
+      if (effectivePreview || (codeOrPreview && typeof codeOrPreview === 'object')) {
+        if (codeOrPreview?.success) {
+          setPinOpen(false);
+          finishAuthorized('preview-pin');
+        }
+        return codeOrPreview;
+      }
+      const res = await completeCanonicalUnlockWithCode(appLock, codeOrPreview);
+      if (res?.success) {
+        setPinOpen(false);
+        finishAuthorized('app-lock-code');
+      }
+      return res;
+    },
+    [appLock, effectivePreview, finishAuthorized]
+  );
+
+  const style = {
+    '--u-radius': `${appearance.radius}px`,
+    '--u-pad-x': `${appearance.paddingX}px`,
+    '--u-pad-y': `${appearance.paddingY}px`,
+    '--u-border': `${appearance.borderWidth}px`,
+    '--u-opacity': appearance.opacity,
+    '--u-blur': `${appearance.blur}px`,
+    '--u-glow': appearance.glow,
+    '--u-fs': `${appearance.fontSize}px`,
+    '--u-fw': appearance.fontWeight,
+    '--u-ls': `${appearance.letterSpacing}em`,
+    '--u-scale': appearance.hoverScale,
+    fontFamily: appearance.fontFamily,
+    textTransform: appearance.textTransform,
+    color: appearance.customColor || undefined
+  };
+
+  const iconOnly = appearance.iconPosition === 'only' || appearance.circular;
+  const showIcon = appearance.icon && appearance.icon !== 'none';
+
+  return (
+    <>
+      <button
+        type="button"
+        className="atm-unlock-btn"
+        data-model={appearance.modelId}
+        data-surface={appearance.surface}
+        data-state={state}
+        data-visibility={appearance.visibility}
+        data-revealed={revealed ? '1' : '0'}
+        data-underline={appearance.underline ? '1' : '0'}
+        data-testid="atm-unlock-button"
+        style={style}
+        aria-label={ariaLabel}
+        title={ariaLabel}
+        onMouseEnter={() => {
+          setState('hover');
+          if (appearance.visibility === 'hover') setRevealed(true);
+        }}
+        onMouseLeave={() => setState('idle')}
+        onFocus={() => {
+          setState('focus');
+          if (appearance.visibility === 'focus') setRevealed(true);
+        }}
+        onBlur={() => setState('idle')}
+        onPointerDown={(e) => {
+          setState('press');
+          if (appearance.allowSwipe || appearance.interaction === 'swipe') {
+            swipeRef.current = { x: e.clientX, active: true };
+          }
+        }}
+        onPointerUp={(e) => {
+          if (swipeRef.current.active) {
+            const dx = e.clientX - swipeRef.current.x;
+            swipeRef.current.active = false;
+            if (dx > 48) {
+              beginUnlock('swipe');
+              return;
+            }
+          }
+          beginUnlock(intent);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            beginUnlock('keyboard');
+          }
+        }}
+      >
+        <span className="atm-unlock-btn-inner">
+          {showIcon && (appearance.iconPosition === 'before' || iconOnly) ? (
+            <Icon name={appearance.icon} />
+          ) : null}
+          {!iconOnly && visibleLabel ? <span className="atm-unlock-label">{visibleLabel}</span> : null}
+          {showIcon && appearance.iconPosition === 'after' && !iconOnly ? (
+            <Icon name={appearance.icon} />
+          ) : null}
+        </span>
+      </button>
+
+      <UnlockPinPanel
+        open={pinOpen}
+        mode={effectivePreview ? 'pin4' : appLock?.record?.mode || 'pin4'}
+        presentation={appearance.pinPresentation}
+        previewOnly={effectivePreview}
+        lockoutRemainingMs={appLock?.lockoutRemainingMs || 0}
+        shakeToken={appLock?.shakeToken || 0}
+        onSubmit={onPinSubmit}
+        onCancel={() => setPinOpen(false)}
+        onForgot={
+          effectivePreview
+            ? null
+            : () => {
+                window.dispatchEvent(new CustomEvent('momentum:atmosphere-lock-forgot'));
+              }
+        }
+      />
+    </>
+  );
+}

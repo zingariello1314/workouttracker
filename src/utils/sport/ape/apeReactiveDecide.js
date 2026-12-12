@@ -10,7 +10,7 @@ import {
   APE_REASON,
   APE_SCHEMA_VERSION
 } from './apeConstants.js';
-import { partitionEvidenceWindow } from './apeComparability.js';
+import { hardExcludeEvidence, partitionEvidenceWindow } from './apeComparability.js';
 import {
   formatFingerprint,
   formatsConcordant,
@@ -102,7 +102,9 @@ export function decideReactiveAdaptation(args = {}) {
   }
 
   const partition = partitionEvidenceWindow(windowRows, candidate.signature, candidate.load);
-  const last = windowRows[windowRows.length - 1];
+  const last =
+    [...windowRows].reverse().find((row) => !hardExcludeEvidence(row).excluded) ||
+    windowRows[windowRows.length - 1];
   const lastConcordant = formatsConcordant(
     last?.signature,
     last?.load,
@@ -311,7 +313,16 @@ export function decideReactiveAdaptation(args = {}) {
 
 function takeDecisionWindow(evidence, policy) {
   const sorted = [...(evidence || [])].sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  return sorted.slice(-policy.reactiveWindowSize);
+  // La fenêtre compte des PREUVES : une ligne exclue (non confirmée, total seul, autofill…)
+  // ne doit pas évincer une preuve valide. On garde les exclues postérieures au début de fenêtre
+  // pour que excludedCounts reste traçable.
+  const usable = sorted.filter((row) => !hardExcludeEvidence(row).excluded);
+  const kept = usable.slice(-policy.reactiveWindowSize);
+  if (!kept.length) return sorted.slice(-policy.reactiveWindowSize);
+  const startDate = String(kept[0].date);
+  return sorted.filter(
+    (row) => String(row.date) >= startDate && (kept.includes(row) || hardExcludeEvidence(row).excluded)
+  );
 }
 
 function resolveCandidate(args, windowRows, prescription) {
@@ -328,8 +339,8 @@ function resolveCandidate(args, windowRows, prescription) {
   // Dernière réalisation avec structure confirmée, différente du plan
   for (let i = windowRows.length - 1; i >= 0; i -= 1) {
     const row = windowRows[i];
-    const hard = row.confirmed === false;
-    if (hard) continue;
+    // Le candidat ne peut venir que d'une preuve non exclue (autofill reconstruit, total seul, etc.).
+    if (row.confirmed === false || hardExcludeEvidence(row).excluded) continue;
     if (!row.signature || row.signature.kind === 'total_only' || row.signature.kind === 'contradictory') {
       continue;
     }
@@ -424,3 +435,4 @@ function abstainDecision({ reasons, prescription, targets, policy, candidateSign
 function unique(arr) {
   return [...new Set((arr || []).filter(Boolean))];
 }
+

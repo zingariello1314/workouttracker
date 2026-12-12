@@ -1,0 +1,227 @@
+{
+  "generatedAt": "2026-12-12T04:55:05.366Z",
+  "day": "2026-12-11",
+  "steps": [
+    {
+      "consoleError": "Access to fetch at 'https://goldpricez.com/api/rates/currency/eur/measure/gram' from origin 'http://127.0.0.1:3028' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "consoleError": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "consoleError": "Failed to load resource: the server responded with a status of 403 ()"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadQuestsFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:68:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:400:37)"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadUserData: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadUserDataFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:204:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:401:35)"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadValidationsFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:136:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:402:42)"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadDailyPerformancesFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:257:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:403:36)"
+    },
+    {
+      "boot": "ok",
+      "afterSeed": {
+        "prono": {
+          "key": "2026-12-11_91011",
+          "reps": null,
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": false
+        },
+        "supi": {
+          "key": "2026-12-11_91012",
+          "reps": null,
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": false
+        },
+        "hyper": {
+          "key": "2026-12-11_91013",
+          "reps": null,
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": false
+        },
+        "dirty": null
+      }
+    },
+    {
+      "afterAutofill": {
+        "prono": {
+          "key": "2026-12-11_91011",
+          "reps": "20",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "supi": {
+          "key": "2026-12-11_91012",
+          "reps": "19",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "hyper": {
+          "key": "2026-12-11_91013",
+          "reps": "48",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "dirty": null
+      }
+    },
+    {
+      "beforeSave": {
+        "prono": {
+          "key": "2026-12-11_91011",
+          "reps": "30",
+          "setCount": 6,
+          "setsSum": 30,
+          "checked": true
+        },
+        "supi": {
+          "key": "2026-12-11_91012",
+          "reps": "20",
+          "setCount": 4,
+          "setsSum": 20,
+          "checked": true
+        },
+        "hyper": {
+          "key": "2026-12-11_91013",
+          "reps": "48",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "dirty": null
+      }
+    },
+    {
+      "saveResult": {
+        "ok": true
+      }
+    },
+    {
+      "afterSave": {
+        "prono": {
+          "key": "2026-12-11_91011",
+          "reps": "30",
+          "setCount": 6,
+          "setsSum": 30,
+          "checked": true
+        },
+        "supi": {
+          "key": "2026-12-11_91012",
+          "reps": "20",
+          "setCount": 4,
+          "setsSum": 20,
+          "checked": true
+        },
+        "hyper": {
+          "key": "2026-12-11_91013",
+          "reps": "48",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "dirty": null
+      }
+    },
+    {
+      "consoleError": "Access to fetch at 'https://goldpricez.com/api/rates/currency/eur/measure/gram' from origin 'http://127.0.0.1:3028' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "consoleError": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadValidations: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at loadValidationsFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:136:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:402:42)"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadDailyPerformances: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at loadDailyPerformancesFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:257:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:403:36)"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadValidations: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at loadValidationsFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:136:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:402:42)"
+    },
+    {
+      "consoleError": "[quietQuestIndexedDB] Erreur loadDailyPerformances: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at loadDailyPerformancesFromIndexedDB (http://127.0.0.1:3028/src/utils/quietQuestIndexedDB.js:257:28)\n    at loadData (http://127.0.0.1:3028/src/hooks/useQuietQuestEngine.js:403:36)"
+    },
+    {
+      "consoleError": "[useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:99:10)\n    at http://127.0.0.1:3028/src/hooks/useApprentissageEngine.js:193:40\n    at async loadData (http://127.0.0.1:3028/src/hooks/useApprentissageEn"
+    },
+    {
+      "consoleError": "[useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:99:10)\n    at http://127.0.0.1:3028/src/hooks/useApprentissageEngine.js:193:40\n    at async loadData (http://127.0.0.1:3028/src/hooks/useApprentissageEn"
+    },
+    {
+      "consoleError": "[useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:99:10)\n    at http://127.0.0.1:3028/src/hooks/useApprentissageEngine.js:193:40\n    at async loadData (http://127.0.0.1:3028/src/hooks/useApprentissageEn"
+    },
+    {
+      "consoleError": "[useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:99:10)\n    at http://127.0.0.1:3028/src/hooks/useApprentissageEngine.js:193:40\n    at async loadData (http://127.0.0.1:3028/src/hooks/useApprentissageEn"
+    },
+    {
+      "consoleError": "[useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:99:10)\n    at http://127.0.0.1:3028/src/hooks/useApprentissageEngine.js:193:40\n    at async loadData (http://127.0.0.1:3028/src/hooks/useApprentissageEn"
+    },
+    {
+      "consoleError": "[useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:100:28\n    at new Promise (<anonymous>)\n    at loadProgressionFromIndexedDB (http://127.0.0.1:3028/src/utils/apprentissageIndexedDB.js:99:10)\n    at http://127.0.0.1:3028/src/hooks/useApprentissageEngine.js:193:40\n    at async loadData (http://127.0.0.1:3028/src/hooks/useApprentissageEn"
+    },
+    {
+      "afterReload": {
+        "prono": {
+          "key": "2026-12-11_91011",
+          "reps": "30",
+          "setCount": 6,
+          "setsSum": 30,
+          "checked": true
+        },
+        "supi": {
+          "key": "2026-12-11_91012",
+          "reps": "20",
+          "setCount": 4,
+          "setsSum": 20,
+          "checked": true
+        },
+        "hyper": {
+          "key": "2026-12-11_91013",
+          "reps": "48",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "dirty": null
+      }
+    },
+    {
+      "afterNav": {
+        "prono": {
+          "key": "2026-12-11_91011",
+          "reps": "30",
+          "setCount": 6,
+          "setsSum": 30,
+          "checked": true
+        },
+        "supi": {
+          "key": "2026-12-11_91012",
+          "reps": "20",
+          "setCount": 4,
+          "setsSum": 20,
+          "checked": true
+        },
+        "hyper": {
+          "key": "2026-12-11_91013",
+          "reps": "48",
+          "setCount": 0,
+          "setsSum": 0,
+          "checked": true
+        },
+        "dirty": null
+      }
+    }
+  ],
+  "error": null,
+  "verdict": "PASS"
+}

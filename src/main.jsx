@@ -22,6 +22,25 @@ function shouldMountAtmosphereLab() {
   const h = window.location.hostname
   return h === 'localhost' || h === '127.0.0.1'
 }
+
+/** DATA-03/04 : IndexedDB isolé — aligner le Lab sur l’origin habituelle (localhost). */
+function redirectAtmosphereLabOriginIfNeeded() {
+  if (typeof window === 'undefined') return false
+  try {
+    // Import synchrone évité : logique inline minimale (même règle que atmosphereOrigin.js)
+    const q = new URLSearchParams(window.location.search)
+    if (q.get('atmosphereLab') !== '1') return false
+    if (q.get('atmosphereOrigin') === 'keep') return false
+    const h = window.location.hostname
+    if (h !== '127.0.0.1' && h !== '[::1]') return false
+    const port = window.location.port ? `:${window.location.port}` : ''
+    const next = `${window.location.protocol}//localhost${port}${window.location.pathname}${window.location.search}${window.location.hash}`
+    window.location.replace(next)
+    return true
+  } catch {
+    return false
+  }
+}
 import './styles/sidebar-dashboard-offset.css'
 import './styles/sidebar-module-themes.css'
 
@@ -244,9 +263,11 @@ if (typeof window !== 'undefined') {
 const rootEl = document.getElementById('root')
 
 if (shouldMountAtmosphereLab()) {
-  import('./dev/atmosphereLab/AtmosphereLabRoot.jsx').then(({ default: AtmosphereLabRoot }) => {
-    ReactDOM.createRoot(rootEl).render(<AtmosphereLabRoot />)
-  })
+  if (!redirectAtmosphereLabOriginIfNeeded()) {
+    import('./dev/atmosphereLab/AtmosphereLabRoot.jsx').then(({ default: AtmosphereLabRoot }) => {
+      ReactDOM.createRoot(rootEl).render(<AtmosphereLabRoot />)
+    })
+  }
 } else if (shouldMountAnatomyPreviewCapture()) {
   import('./dev/AnatomyPreviewCaptureRoot.jsx').then(({ default: AnatomyPreviewCaptureRoot }) => {
     ReactDOM.createRoot(rootEl).render(<AnatomyPreviewCaptureRoot />)

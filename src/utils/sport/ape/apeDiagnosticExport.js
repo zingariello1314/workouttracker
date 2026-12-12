@@ -10,6 +10,10 @@ import { buildApeAnalyseEnrichment } from './apeAnalyseEnrichment.js';
 import { resolveApePolicy, DEFAULT_APE_POLICY } from './apePolicy.js';
 import { seriesTextFromSignature } from './apePrescriptionPatch.js';
 import { structureFingerprint } from './apeFormatSignature.js';
+import { buildEvidenceRowFromStorageKey } from './apeEvidenceFromWorkout.js';
+import { hardExcludeEvidence } from './apeComparability.js';
+import { resolveExerciseOccurrenceId } from './apeOccurrenceKeys.js';
+import { convertToStableNumericId } from '../../workoutExerciseIdResolve.js';
 
 /**
  * @param {object} opts
@@ -98,7 +102,7 @@ export function buildApeDiagnosticExport({
     textLength: (c.text || '').length
   }));
 
-  return {
+  const result = {
     schema: 'momentum.apeDiagnostic.v2',
     exportedAt: new Date().toISOString(),
     privacy:
@@ -137,6 +141,7 @@ export function buildApeDiagnosticExport({
       status: op.status,
       proposalId: op.proposalId || null
     })),
+    evidenceAudit: buildEvidenceAudit(workoutData, program, resolvePolicyWindow(policy)),
     proposals,
     facts,
     lastEvaluate: lastEvaluateResult
@@ -163,6 +168,7 @@ export function buildApeDiagnosticExport({
       limitedToDiagnosticContext: true
     }
   };
+  return pseudonymizeDeep(result, collectProgramOccurrenceIds(program, workoutData));
 }
 
 function summarizeSignature(sig) {
@@ -214,4 +220,98 @@ function countOccurrences(program) {
     }
   }
   return n;
+}
+
+function resolvePolicyWindow(policy) {
+  return Number(policy?.reactiveWindowSize ?? DEFAULT_APE_POLICY.reactiveWindowSize ?? 4);
+}
+
+/**
+ * Audit ligne à ligne des preuves : valeurs comparées, inclusion/exclusion + raison,
+ * fenêtre retenue (N dernières incluses). Lecture seule, ids pseudonymisés.
+ */
+function buildEvidenceAudit(workoutData, program, windowSize) {
+  if (!workoutData || !program?.schedule) return [];
+  const occurrences = new Map();
+  for (const [dayKey, day] of Object.entries(program.schedule)) {
+    for (const [variant, list] of [
+      ['main', day?.exercises],
+      ['semaineA', day?.salleVariants?.semaineA?.exercises],
+      ['semaineB', day?.salleVariants?.semaineB?.exercises]
+    ]) {
+      if (!Array.isArray(list)) continue;
+      for (const ex of list) {
+        const occ = resolveExerciseOccurrenceId(ex);
+        if (!occ) continue;
+        if (!occurrences.has(occ)) occurrences.set(occ, { prescriptions: [] });
+        occurrences.get(occ).prescriptions.push({ slotId: `slot:${dayKey}|${variant}`, series: ex.series || null });
+      }
+    }
+  }
+  const keys = new Set([
+    ...Object.keys(workoutData.checkedExercises || {}),
+    ...Object.keys(workoutData.exerciseSetLogs || {}),
+    ...Object.keys(workoutData.reps || {})
+  ]);
+  const audit = [];
+  for (const [occ, info] of occurrences) {
+    const numeric = /^\d+$/.test(occ) ? occ : String(convertToStableNumericId(occ));
+    const rows = [];
+    for (const key of [...keys].sort()) {
+      const rest = String(key).slice(11).replace(/_semaine[AB]$/, '');
+      if (rest !== numeric) continue;
+      const row = buildEvidenceRowFromStorageKey(workoutData, key, { requireChecked: false, bodyweightKnown: true });
+      if (!row) continue;
+      const hard = hardExcludeEvidence(row);
+      rows.push({
+        date: row.date,
+        variant: row.variant,
+        confirmed: row.confirmed,
+        structureProof: row.structureProof,
+        signature: summarizeSignature(row.signature),
+        load: row.load || null,
+        included: !hard.excluded,
+        exclusionReason: hard.reason
+      });
+    }
+    const included = rows.filter((r) => r.included);
+    const inWindow = new Set(included.slice(-windowSize).map((r) => r.date + r.variant));
+    audit.push({
+      exerciseOccurrenceId: pseudonymizeOcc(occ),
+      prescriptions: info.prescriptions,
+      windowSize,
+      rows: rows.map((r) => ({ ...r, inWindow: inWindow.has(r.date + r.variant) }))
+    });
+  }
+  return audit;
+}
+
+/** Ids d'occurrence bruts (programme + mémoire) à masquer dans toute chaîne de l'export. */
+function collectProgramOccurrenceIds(program, workoutData) {
+  const ids = new Set();
+  for (const day of Object.values(program?.schedule || {})) {
+    for (const list of [day?.exercises, day?.salleVariants?.semaineA?.exercises, day?.salleVariants?.semaineB?.exercises]) {
+      for (const ex of Array.isArray(list) ? list : []) {
+        const occ = resolveExerciseOccurrenceId(ex);
+        if (occ) ids.add(String(occ));
+      }
+    }
+  }
+  const mem = readApeDecisionMemory(workoutData || {});
+  for (const p of Object.values(mem.proposals || {})) {
+    for (const t of p.targets || []) if (t.exerciseOccurrenceId != null) ids.add(String(t.exerciseOccurrenceId));
+  }
+  return [...ids].filter((id) => id.length >= 3 && !/^occ:/.test(id)).sort((a, b) => b.length - a.length);
+}
+
+function pseudonymizeDeep(value, ids) {
+  if (!ids.length) return value;
+  const swap = (s) => ids.reduce((acc, id) => (acc.includes(id) ? acc.split(id).join(pseudonymizeOcc(id)) : acc), s);
+  const walk = (v) => {
+    if (typeof v === 'string') return swap(v);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [swap(k), walk(x)]));
+    return v;
+  };
+  return walk(value);
 }

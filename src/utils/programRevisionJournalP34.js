@@ -801,12 +801,14 @@ export function prepareProgramMutationBundle({
   nextProgramForRevision = null,
   todayYmd,
   nowIso = null,
+  applicableFrom = null,
   source = 'update',
   mutationKind = null,
   reliability = REVISION_RELIABILITY.RECORDED,
   sealPastDays = 3
 } = {}) {
   const recordedAt = nowIso || new Date().toISOString();
+  const applicabilityIso = applicableFrom || recordedAt;
   let data = workoutData || {};
   const notes = [];
 
@@ -905,7 +907,7 @@ export function prepareProgramMutationBundle({
       program: targetProgram,
       previousProgram: previousActiveProgram,
       recordedAt,
-      applicableFrom: recordedAt,
+      applicableFrom: applicabilityIso,
       source,
       mutationKind: mutationKind || null,
       reliability

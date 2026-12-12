@@ -1,0 +1,1041 @@
+{
+  "schema": "momentum.apeCostIsolation.run.v1",
+  "label": "APE cost isolation (pas de baseline pré-APE historique)",
+  "mode": "off",
+  "runId": "2",
+  "startedAt": "2026-12-12T03:28:37.965Z",
+  "profile": "playwright-isolated-synthetic",
+  "port": "3014",
+  "fixture": {
+    "mondays": 97,
+    "exercises": 2
+  },
+  "steps": {
+    "boot": {
+      "ms": 50878
+    },
+    "cold": {
+      "firstMount": {
+        "name": "cold_first_mount_today",
+        "wallMs": 1419,
+        "longTasks": [
+          433,
+          392,
+          382
+        ],
+        "longTaskCount": 3,
+        "longTaskOver50": 3,
+        "nextPaintMs": [],
+        "eventTimingMs": [],
+        "apeEvents": []
+      },
+      "rowsVisible": {
+        "name": "cold_workout_rows_visible",
+        "wallMs": 68,
+        "longTasks": [],
+        "longTaskCount": 0,
+        "longTaskOver50": 0,
+        "nextPaintMs": [],
+        "eventTimingMs": [],
+        "apeEvents": []
+      },
+      "note": "cold = premier rendu après login+seed dans un contexte neuf ; serveur Vite déjà démarré (compilation dev non comprise si déjà en cache)"
+    },
+    "checkUncheck": {
+      "steps": [
+        {
+          "name": "check_0",
+          "wallMs": 270,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            76.7,
+            73.4
+          ],
+          "eventTimingMs": [],
+          "apeEvents": [],
+          "autofill": {
+            "waitMs": 20,
+            "value": "20"
+          }
+        },
+        {
+          "name": "uncheck_0",
+          "wallMs": 311,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            51.4,
+            50.3
+          ],
+          "eventTimingMs": [
+            112,
+            112,
+            112,
+            112,
+            112
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "check_1",
+          "wallMs": 167,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            45.2,
+            43.9
+          ],
+          "eventTimingMs": [],
+          "apeEvents": [],
+          "autofill": {
+            "waitMs": 31,
+            "value": "20"
+          }
+        },
+        {
+          "name": "uncheck_1",
+          "wallMs": 352,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            49.5,
+            46.2
+          ],
+          "eventTimingMs": [
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "check_2",
+          "wallMs": 292,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            51.5,
+            39.8
+          ],
+          "eventTimingMs": [],
+          "apeEvents": [],
+          "autofill": {
+            "waitMs": 29,
+            "value": "20"
+          }
+        },
+        {
+          "name": "uncheck_2",
+          "wallMs": 289,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            84.4,
+            83.6
+          ],
+          "eventTimingMs": [
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "check_3",
+          "wallMs": 157,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            42.4,
+            41.7
+          ],
+          "eventTimingMs": [],
+          "apeEvents": [],
+          "autofill": {
+            "waitMs": 7,
+            "value": "20"
+          }
+        },
+        {
+          "name": "uncheck_3",
+          "wallMs": 333,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            50.8,
+            50.1
+          ],
+          "eventTimingMs": [
+            152,
+            152,
+            152,
+            152,
+            152
+          ],
+          "apeEvents": []
+        }
+      ]
+    },
+    "typing": {
+      "steps": [
+        {
+          "name": "typing_0",
+          "wallMs": 496,
+          "longTasks": [
+            50
+          ],
+          "longTaskCount": 1,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            31.8,
+            86.1,
+            83.6,
+            74.5,
+            72.9,
+            49.6,
+            47.4
+          ],
+          "eventTimingMs": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            168,
+            160,
+            168,
+            168
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "typing_1",
+          "wallMs": 305,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            44.5,
+            73.6,
+            71.4,
+            58.6,
+            57.5,
+            46.3,
+            44.4
+          ],
+          "eventTimingMs": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            120,
+            144,
+            112,
+            112,
+            112,
+            112
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "typing_2",
+          "wallMs": 358,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            41.3,
+            54.8,
+            53.4,
+            65.7,
+            64.1,
+            52.1,
+            50.7
+          ],
+          "eventTimingMs": [
+            96,
+            96,
+            96,
+            96,
+            96,
+            136,
+            136,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "typing_3",
+          "wallMs": 267,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            48.9,
+            69.9,
+            68.9,
+            79.9,
+            78.4,
+            32.5,
+            31.5
+          ],
+          "eventTimingMs": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "apeEvents": []
+        }
+      ]
+    },
+    "saveCascade": {
+      "steps": [
+        {
+          "name": "save_0",
+          "wallMs": 4127,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            68.7,
+            156.2,
+            107.9,
+            107,
+            49.5,
+            48.8,
+            51.9,
+            51.1,
+            88.2,
+            87.5
+          ],
+          "eventTimingMs": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            152,
+            152,
+            152,
+            152,
+            152,
+            152,
+            152,
+            152,
+            152,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            304,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            128,
+            128,
+            128,
+            128,
+            128,
+            144,
+            144,
+            144,
+            144,
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "apeEvents": [
+            "scheduled_noop"
+          ],
+          "saveUiMs": 276,
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 107.89999999850988,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 51.900000002235174,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_1",
+          "wallMs": 6986,
+          "longTasks": [
+            80
+          ],
+          "longTaskCount": 1,
+          "longTaskOver50": 1,
+          "nextPaintMs": [
+            24.5,
+            109.8,
+            109.1,
+            45.2,
+            44.5,
+            78.7,
+            78.2,
+            50.5,
+            49.6
+          ],
+          "eventTimingMs": [
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            96,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            120,
+            120,
+            120,
+            120,
+            120,
+            128,
+            128,
+            128,
+            128,
+            128,
+            136,
+            136,
+            136,
+            136,
+            136
+          ],
+          "apeEvents": [
+            "scheduled_noop"
+          ],
+          "saveUiMs": 403,
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 109.80000000074506,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 78.70000000298023,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_2",
+          "wallMs": 7044,
+          "longTasks": [],
+          "longTaskCount": 0,
+          "longTaskOver50": 0,
+          "nextPaintMs": [
+            68.4,
+            98.3,
+            97.3,
+            58.1,
+            57.3,
+            54.2,
+            53.4,
+            44.9,
+            44.2
+          ],
+          "eventTimingMs": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            128,
+            128,
+            128,
+            128,
+            128,
+            112,
+            112,
+            112,
+            112,
+            112,
+            136,
+            136,
+            136,
+            136,
+            136
+          ],
+          "apeEvents": [
+            "scheduled_noop"
+          ],
+          "saveUiMs": 336,
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 98.30000000074506,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 54.19999999925494,
+              "apeEventsInWindow": []
+            }
+          ]
+        }
+      ]
+    },
+    "navigation": {
+      "steps": [
+        {
+          "name": "nav_/^Ven\\s*11/",
+          "wallMs": 967,
+          "longTasks": [
+            100
+          ],
+          "longTaskCount": 1,
+          "longTaskOver50": 1,
+          "nextPaintMs": [
+            166.8
+          ],
+          "eventTimingMs": [
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            168,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56,
+            56
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "nav_/^Jeu\\s*10/",
+          "wallMs": 897,
+          "longTasks": [
+            102
+          ],
+          "longTaskCount": 1,
+          "longTaskOver50": 1,
+          "nextPaintMs": [
+            135.9
+          ],
+          "eventTimingMs": [
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "nav_/^Ven\\s*11/",
+          "wallMs": 949,
+          "longTasks": [
+            109
+          ],
+          "longTaskCount": 1,
+          "longTaskOver50": 1,
+          "nextPaintMs": [
+            141.3
+          ],
+          "eventTimingMs": [
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "apeEvents": []
+        },
+        {
+          "name": "nav_/^Sam\\s*12/",
+          "wallMs": 937,
+          "longTasks": [
+            106,
+            152
+          ],
+          "longTaskCount": 2,
+          "longTaskOver50": 2,
+          "nextPaintMs": [
+            147.1
+          ],
+          "eventTimingMs": [
+            216,
+            216,
+            216,
+            216,
+            216,
+            104,
+            104,
+            104,
+            104,
+            104,
+            104,
+            104
+          ],
+          "apeEvents": []
+        }
+      ]
+    },
+    "warm": {
+      "remount": {
+        "name": "warm_remount_today",
+        "wallMs": 920,
+        "longTasks": [
+          149,
+          121,
+          51,
+          54
+        ],
+        "longTaskCount": 4,
+        "longTaskOver50": 4,
+        "nextPaintMs": [],
+        "eventTimingMs": [
+          280,
+          280,
+          280,
+          280,
+          280,
+          280,
+          280,
+          280,
+          280,
+          280,
+          280
+        ],
+        "apeEvents": []
+      },
+      "reloadToTodayVisibleMs": 76990,
+      "navTiming": {
+        "domContentLoaded": 29134.29999999702,
+        "load": 29205.199999999255,
+        "responseEnd": 26724
+      }
+    }
+  },
+  "notes": [],
+  "cdpMetricsDelta": {
+    "TaskDuration": 15.394,
+    "ScriptDuration": 4.584,
+    "LayoutDuration": 0.169,
+    "RecalcStyleDuration": 2.634,
+    "JSHeapUsedSize": 13914736,
+    "Nodes": 792,
+    "LayoutCount": 143
+  },
+  "phaseMs": 38026,
+  "flightRecorder": {
+    "available": true,
+    "interactionCount": 0,
+    "snapshotEvents": 403,
+    "droppedEvents": 0,
+    "note": "capture démarrée après le montage Today ; perdue au reload (export avant reload non effectué)"
+  },
+  "aggregates": {
+    "checkNextPaintMs": {
+      "n": 8,
+      "min": 42.4,
+      "p50": 50.8,
+      "p95": 76.7,
+      "max": 84.4,
+      "mean": 56.49
+    },
+    "autofillWaitMs": {
+      "n": 4,
+      "min": 7,
+      "p50": 20,
+      "p95": 29,
+      "max": 31,
+      "mean": 21.75
+    },
+    "typingKeyNextPaintMs": {
+      "n": 8,
+      "min": 31.5,
+      "p50": 50.7,
+      "p95": 72.9,
+      "max": 78.4,
+      "mean": 55.86
+    },
+    "typingEventTimingDurationMs": {
+      "n": 64,
+      "min": 96,
+      "p50": 128,
+      "p95": 160,
+      "max": 168,
+      "mean": 137.75
+    },
+    "saveUiMs": {
+      "n": 3,
+      "min": 276,
+      "p50": 336,
+      "p95": 336,
+      "max": 403,
+      "mean": 338.33
+    },
+    "longTasksInInteractionSteps": {
+      "count": 2,
+      "over50": 1,
+      "over100": 0,
+      "maxMs": 80,
+      "sumMs": 130
+    },
+    "longTasksWholeSessionTotal": {
+      "count": 95,
+      "sumMs": 44927
+    },
+    "duringApeNextPaintMaxMs": {
+      "n": 18,
+      "min": 44.2,
+      "p50": 57.3,
+      "p95": 109.1,
+      "max": 109.8,
+      "mean": 71.73
+    }
+  },
+  "ape": {
+    "eventsRaw": [],
+    "computeRuns": [],
+    "computeWallMs": {
+      "n": 0,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "mean": null
+    },
+    "note": "APE OFF : scheduleApeEvaluateAfterSave remplacé par no-op (page.route), aucun calcul"
+  },
+  "consoleMsgs": [
+    "warning: [GroupMarkerNotSet(crbug.com/242999)!:A030BC001C4D0000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader (about:flags#enable-unsafe-swiftshader) flag to opt in to lower ",
+    "error: Access to fetch at 'https://goldpricez.com/api/rates/currency/eur/measure/gram' from origin 'http://127.0.0.1:3014' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested res",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Failed to load resource: the server responded with a status of 403 ()",
+    "warning: [WARN] [orPriceService] [fetchFromGoldAPI] Circuit breaker activé immédiatement (erreur 403). Désactivation pour 24h.",
+    "warning: %c[fetchFromGoldAPI] ⚠️ Circuit breaker activé - GoldAPI désactivé pour 24h (clé API invalide ou expirée) color: #ff9900; font-weight: bold;",
+    "warning: [GroupMarkerNotSet(crbug.com/242999)!:A060BC001C4D0000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader (about:flags#enable-unsafe-swiftshader) flag to opt in to lower ",
+    "warning: [booksDbGateway] ⚠️ Store \"books\" absent, upgrade forcé",
+    "warning: [quietQuestIndexedDB] ⚠️ Stores manquants: quietquest_quests, quietquest_validations, quietquest_user_data, quietquest_daily_performances, quietquest_app_state. Forcer upgrade...",
+    "error: [useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3014/src/utils/apprentissageIndexedDB.js:100:28\n",
+    "error: [useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3014/src/utils/apprentissageIndexedDB.js:100:28\n",
+    "error: [useApprentissageEngine] Erreur migration: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.\n    at http://127.0.0.1:3014/src/utils/apprentissageIndexedDB.js:100:28\n",
+    "error: [quietQuestIndexedDB] Erreur loadQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadQuestsFromIndexedDB (http://127.0.0.1:3014/src/utils/",
+    "error: [quietQuestIndexedDB] Erreur loadUserData: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadUserDataFromIndexedDB (http://127.0.0.1:3014/src/ut",
+    "error: [quietQuestIndexedDB] Erreur loadValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadValidationsFromIndexedDB (http://127.0.0.1:3014/",
+    "error: [quietQuestIndexedDB] Erreur loadDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at loadDailyPerformancesFromIndexedDB (http://127",
+    "error: [quietQuestIndexedDB] Erreur saveQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveQuestsToIndexedDB (http://127.0.0.1:3014/src/utils/qu",
+    "warning: [useQuietQuestEngine] sauvegarde quêtes IndexedDB: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.",
+    "error: [quietQuestIndexedDB] Erreur saveValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveValidationsToIndexedDB (http://127.0.0.1:3014/sr",
+    "warning: [useQuietQuestEngine] sauvegarde validations IndexedDB: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.",
+    "error: [quietQuestIndexedDB] Erreur saveDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.\n    at saveDailyPerformancesToIndexedDB (http://127.0",
+    "warning: [useQuietQuestEngine] sauvegarde dailyPerformances IndexedDB: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "error: Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.%s \n    a",
+    "pageerror: InvalidStateError: Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing."
+  ],
+  "finishedAt": "2026-12-12T03:31:44.437Z"
+}

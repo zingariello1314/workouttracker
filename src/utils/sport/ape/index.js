@@ -132,5 +132,7 @@ export {
 export {
   buildApeProgressionContext,
   enrichProgressionInsightsWithApe,
-  shouldSuppressRepRegression
+  shouldSuppressRepRegression,
+  explainLocalResistanceStep,
+  explainTrendResistanceContext
 } from './apeProgressionContext.js';

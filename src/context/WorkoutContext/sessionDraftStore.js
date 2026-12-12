@@ -7,10 +7,12 @@ import { useSyncExternalStore } from 'react';
 
 let version = 0;
 let xpVersion = 0;
+let statsVersion = 0;
 let commitEpoch = 0;
 let commitDirty = { exercises: false, stretches: false };
 const listeners = new Set();
 const xpListeners = new Set();
+const statsListeners = new Set();
 const commitDirtyListeners = new Set();
 const commitEpochListeners = new Set();
 const exerciseVersions = new Map();
@@ -25,6 +27,11 @@ export function subscribeSessionDraft(onStoreChange) {
 export function subscribeSessionDraftXp(onStoreChange) {
   xpListeners.add(onStoreChange);
   return () => xpListeners.delete(onStoreChange);
+}
+
+export function subscribeSessionStats(onStoreChange) {
+  statsListeners.add(onStoreChange);
+  return () => statsListeners.delete(onStoreChange);
 }
 
 export function subscribeSessionCommitDirty(onStoreChange) {
@@ -57,6 +64,10 @@ export function getSessionDraftVersion() {
 
 export function getSessionDraftXpVersion() {
   return xpVersion;
+}
+
+export function getSessionStatsVersion() {
+  return statsVersion;
 }
 
 export function getSessionCommitDirty() {
@@ -112,6 +123,8 @@ export function bumpSessionDraft(options = {}) {
   try {
     version += 1;
     notify(listeners);
+    statsVersion += 1;
+    notify(statsListeners);
     if (options.urgentXp) {
       xpVersion += 1;
       notify(xpListeners);
@@ -121,8 +134,18 @@ export function bumpSessionDraft(options = {}) {
   }
 }
 
+/** Invalide score / agrégats locaux sans re-render global des listes. */
+export function bumpSessionStats() {
+  statsVersion += 1;
+  notify(statsListeners);
+}
+
 export function useSessionDraftVersion() {
   return useSyncExternalStore(subscribeSessionDraft, getSessionDraftVersion, getSessionDraftVersion);
+}
+
+export function useSessionStatsVersion() {
+  return useSyncExternalStore(subscribeSessionStats, getSessionStatsVersion, getSessionStatsVersion);
 }
 
 export function useExerciseUiVersion(exerciseId) {

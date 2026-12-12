@@ -1,0 +1,884 @@
+{
+  "schema": "momentum.apeCostIsolation.v1",
+  "label": "APE cost isolation (ON vs OFF, même profil synthétique/données/env) — PAS une baseline historique pré-APE",
+  "generatedAt": "2026-12-12T04:40:21.973Z",
+  "runs": [
+    "ape-run-off-1.json",
+    "ape-run-off-2.json",
+    "ape-run-off-3.json",
+    "ape-run-on-1.json",
+    "ape-run-on-2.json",
+    "ape-run-on-3.json"
+  ],
+  "method": {
+    "off": "scheduleApeEvaluateAfterSave remplacé par no-op via page.route (aucune modification des sources)",
+    "on": "module réel, instrumentation compute/publish injectée à la volée via page.route",
+    "env": "Vite dev (non minifié) port 3014, Chromium Playwright headless, profil neuf par run, données seedées identiques",
+    "ordering": "off#1, on#1, on#2, off#2 (ABBA) pour limiter la dérive"
+  },
+  "table": {
+    "check.nextPaint.p50": {
+      "off": [
+        53,
+        46.8,
+        90
+      ],
+      "on": [
+        97.1,
+        56.6,
+        80.1
+      ],
+      "meanOff": 63.27,
+      "meanOn": 77.93,
+      "deltaOnMinusOff": 14.67,
+      "withinRunNoiseHint": 43.2
+    },
+    "check.nextPaint.p95": {
+      "off": [
+        84.7,
+        69.8,
+        278.9
+      ],
+      "on": [
+        110.2,
+        84,
+        89.1
+      ],
+      "meanOff": 144.47,
+      "meanOn": 94.43,
+      "deltaOnMinusOff": -50.03,
+      "withinRunNoiseHint": 209.1
+    },
+    "check.nextPaint.max": {
+      "off": [
+        125.9,
+        75.8,
+        336
+      ],
+      "on": [
+        118.3,
+        103.6,
+        89.7
+      ],
+      "meanOff": 179.23,
+      "meanOn": 103.87,
+      "deltaOnMinusOff": -75.37,
+      "withinRunNoiseHint": 260.2
+    },
+    "autofill.wait.p50": {
+      "off": [
+        57,
+        46,
+        68
+      ],
+      "on": [
+        40,
+        20,
+        7
+      ],
+      "meanOff": 57,
+      "meanOn": 22.33,
+      "deltaOnMinusOff": -34.67,
+      "withinRunNoiseHint": 22
+    },
+    "typing.nextPaint.p50": {
+      "off": [
+        48,
+        40.5,
+        50.1
+      ],
+      "on": [
+        50,
+        57.9,
+        51.6
+      ],
+      "meanOff": 46.2,
+      "meanOn": 53.17,
+      "deltaOnMinusOff": 6.97,
+      "withinRunNoiseHint": 9.6
+    },
+    "typing.nextPaint.p95": {
+      "off": [
+        85.6,
+        71.7,
+        79.2
+      ],
+      "on": [
+        78.7,
+        65.8,
+        73.8
+      ],
+      "meanOff": 78.83,
+      "meanOn": 72.77,
+      "deltaOnMinusOff": -6.07,
+      "withinRunNoiseHint": 13.9
+    },
+    "typing.eventTiming.p50": {
+      "off": [
+        136,
+        104,
+        112
+      ],
+      "on": [
+        128,
+        104,
+        96
+      ],
+      "meanOff": 117.33,
+      "meanOn": 109.33,
+      "deltaOnMinusOff": -8,
+      "withinRunNoiseHint": 32
+    },
+    "typing.eventTiming.p95": {
+      "off": [
+        208,
+        120,
+        144
+      ],
+      "on": [
+        144,
+        176,
+        128
+      ],
+      "meanOff": 157.33,
+      "meanOn": 149.33,
+      "deltaOnMinusOff": -8,
+      "withinRunNoiseHint": 88
+    },
+    "save.ui.p50": {
+      "off": [
+        394,
+        262,
+        467
+      ],
+      "on": [
+        480,
+        632,
+        266
+      ],
+      "meanOff": 374.33,
+      "meanOn": 459.33,
+      "deltaOnMinusOff": 85,
+      "withinRunNoiseHint": 205
+    },
+    "save.ui.max": {
+      "off": [
+        549,
+        391,
+        525
+      ],
+      "on": [
+        526,
+        1121,
+        326
+      ],
+      "meanOff": 488.33,
+      "meanOn": 657.67,
+      "deltaOnMinusOff": 169.33,
+      "withinRunNoiseHint": 158
+    },
+    "longTasks.interactions.count": {
+      "off": [
+        0,
+        8,
+        45
+      ],
+      "on": [
+        12,
+        105,
+        6
+      ],
+      "meanOff": 17.67,
+      "meanOn": 41,
+      "deltaOnMinusOff": 23.33,
+      "withinRunNoiseHint": 45
+    },
+    "longTasks.interactions.over50": {
+      "off": [
+        0,
+        8,
+        44
+      ],
+      "on": [
+        11,
+        103,
+        5
+      ],
+      "meanOff": 17.33,
+      "meanOn": 39.67,
+      "deltaOnMinusOff": 22.33,
+      "withinRunNoiseHint": 44
+    },
+    "longTasks.interactions.over100": {
+      "off": [
+        0,
+        2,
+        28
+      ],
+      "on": [
+        0,
+        61,
+        0
+      ],
+      "meanOff": 10,
+      "meanOn": 20.33,
+      "deltaOnMinusOff": 10.33,
+      "withinRunNoiseHint": 28
+    },
+    "longTasks.interactions.maxMs": {
+      "off": [
+        0,
+        228,
+        449
+      ],
+      "on": [
+        99,
+        647,
+        63
+      ],
+      "meanOff": 225.67,
+      "meanOn": 269.67,
+      "deltaOnMinusOff": 44,
+      "withinRunNoiseHint": 449
+    },
+    "longTasks.interactions.sumMs": {
+      "off": [
+        0,
+        861,
+        8179
+      ],
+      "on": [
+        807,
+        18063,
+        340
+      ],
+      "meanOff": 3013.33,
+      "meanOn": 6403.33,
+      "deltaOnMinusOff": 3390,
+      "withinRunNoiseHint": 8179
+    },
+    "longTasks.wholeSession.sumMs": {
+      "off": [
+        63944,
+        61956,
+        72426
+      ],
+      "on": [
+        64771,
+        107414,
+        57476
+      ],
+      "meanOff": 66108.67,
+      "meanOn": 76553.67,
+      "deltaOnMinusOff": 10445,
+      "withinRunNoiseHint": 10470
+    },
+    "duringApe.nextPaint.p95": {
+      "off": [
+        109,
+        116.5,
+        85.8
+      ],
+      "on": [
+        83.1,
+        308.3,
+        67.9
+      ],
+      "meanOff": 103.77,
+      "meanOn": 153.1,
+      "deltaOnMinusOff": 49.33,
+      "withinRunNoiseHint": 30.7
+    },
+    "duringApe.nextPaint.max": {
+      "off": [
+        109.5,
+        117.1,
+        86.3
+      ],
+      "on": [
+        84.2,
+        311,
+        68.3
+      ],
+      "meanOff": 104.3,
+      "meanOn": 154.5,
+      "deltaOnMinusOff": 50.2,
+      "withinRunNoiseHint": 30.8
+    },
+    "cold.firstMountMs": {
+      "off": [
+        1753,
+        1710,
+        1721
+      ],
+      "on": [
+        1633,
+        2222,
+        1629
+      ],
+      "meanOff": 1728,
+      "meanOn": 1828,
+      "deltaOnMinusOff": 100,
+      "withinRunNoiseHint": 43
+    },
+    "warm.remountMs": {
+      "off": [
+        659,
+        638,
+        627
+      ],
+      "on": [
+        904,
+        911,
+        630
+      ],
+      "meanOff": 641.33,
+      "meanOn": 815,
+      "deltaOnMinusOff": 173.67,
+      "withinRunNoiseHint": 32
+    },
+    "warm.reloadToTodayVisibleMs": {
+      "off": [
+        33213,
+        41235,
+        49587
+      ],
+      "on": [
+        52481,
+        43918,
+        39559
+      ],
+      "meanOff": 41345,
+      "meanOn": 45319.33,
+      "deltaOnMinusOff": 3974.33,
+      "withinRunNoiseHint": 16374
+    },
+    "cdp.TaskDurationS": {
+      "off": [
+        13.39,
+        14.97,
+        26.9
+      ],
+      "on": [
+        19.16,
+        58.38,
+        11.79
+      ],
+      "meanOff": 18.42,
+      "meanOn": 29.77,
+      "deltaOnMinusOff": 11.35,
+      "withinRunNoiseHint": 13.51
+    },
+    "cdp.ScriptDurationS": {
+      "off": [
+        5.09,
+        4.4,
+        10.46
+      ],
+      "on": [
+        7.59,
+        14.39,
+        5.26
+      ],
+      "meanOff": 6.65,
+      "meanOn": 9.08,
+      "deltaOnMinusOff": 2.43,
+      "withinRunNoiseHint": 6.06
+    },
+    "phase.totalMs": {
+      "off": [
+        35844,
+        38179,
+        47183
+      ],
+      "on": [
+        40921,
+        72488,
+        34839
+      ],
+      "meanOff": 40402,
+      "meanOn": 49416,
+      "deltaOnMinusOff": 9014,
+      "withinRunNoiseHint": 11339
+    }
+  },
+  "apeCompute": {
+    "runs": 18,
+    "wallMs": [
+      40.9,
+      45.3,
+      37.2,
+      28.9,
+      27.8,
+      42.8,
+      26.8,
+      40.7,
+      218.4,
+      122.8,
+      25.9,
+      39.9,
+      27.6,
+      16.9,
+      16.5,
+      19.2,
+      18.4,
+      14.3
+    ],
+    "mean": 45.02,
+    "max": 218.4,
+    "publishSync": [
+      0.4,
+      0.2,
+      0.3,
+      0.3,
+      0.4,
+      0.2,
+      0.5,
+      0.3,
+      0.4,
+      0.2,
+      0.2,
+      0.4,
+      0.4,
+      0.2,
+      0.2,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "proposalsPerRun": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "interactionsDuringCompute": [
+    {
+      "file": "ape-run-on-1.json",
+      "saves": [
+        {
+          "name": "save_0",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 84.19999999925494,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 47.69999999925494,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_1",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 48.19999999925494,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 52.19999999925494,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_2",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 79.70000000298023,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 51.5,
+              "apeEventsInWindow": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ape-run-on-2.json",
+      "saves": [
+        {
+          "name": "save_0",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 6,
+              "longTaskMaxMs": 395,
+              "nextPaintMaxMs": 94.20000000298023,
+              "apeEventsInWindow": [
+                "compute_start",
+                "compute_end",
+                "publish_sync"
+              ]
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 2,
+              "longTaskMaxMs": 98,
+              "nextPaintMaxMs": 57.100000001490116,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_1",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 10,
+              "longTaskMaxMs": 448,
+              "nextPaintMaxMs": 82.39999999850988,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 8,
+              "longTaskMaxMs": 568,
+              "nextPaintMaxMs": 69.39999999850988,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_2",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 9,
+              "longTaskMaxMs": 234,
+              "nextPaintMaxMs": 311,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 4,
+              "longTaskMaxMs": 395,
+              "nextPaintMaxMs": 81.60000000149012,
+              "apeEventsInWindow": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ape-run-on-3.json",
+      "saves": [
+        {
+          "name": "save_0",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 1,
+              "longTaskMaxMs": 62,
+              "nextPaintMaxMs": 40.600000001490116,
+              "apeEventsInWindow": [
+                "compute_start",
+                "compute_end",
+                "publish_sync"
+              ]
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 49,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_1",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 68.29999999701977,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 67.5,
+              "apeEventsInWindow": []
+            }
+          ]
+        },
+        {
+          "name": "save_2",
+          "apeEvents": [
+            "scheduled",
+            "compute_start",
+            "compute_end",
+            "publish_sync"
+          ],
+          "duringApe": [
+            {
+              "afterMs": 50,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 39,
+              "apeEventsInWindow": []
+            },
+            {
+              "afterMs": 300,
+              "longTasks": 0,
+              "longTaskMaxMs": 0,
+              "nextPaintMaxMs": 35.19999999552965,
+              "apeEventsInWindow": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flightRecorder": [
+    {
+      "file": "ape-run-off-1.json",
+      "available": true,
+      "interactionCount": 41,
+      "processingMsByKind": {
+        "check": {
+          "n": 11,
+          "p50": 1.4,
+          "max": 7.1
+        },
+        "uncheck": {
+          "n": 10,
+          "p50": 0.7,
+          "max": 8.3
+        },
+        "reps": {
+          "n": 14,
+          "p50": 0.3,
+          "max": 1.2
+        },
+        "save": {
+          "n": 6,
+          "p50": 309.2,
+          "max": 420.6
+        }
+      },
+      "snapshotEvents": 13697,
+      "longTaskEvents": 139,
+      "longTaskOver50": 138,
+      "droppedEvents": 0,
+      "note": "Flight Recorder V2 existant (todayDiag), analysé avant reload"
+    },
+    {
+      "file": "ape-run-off-2.json",
+      "available": true,
+      "interactionCount": 41,
+      "processingMsByKind": {
+        "check": {
+          "n": 11,
+          "p50": 2,
+          "max": 12.2
+        },
+        "uncheck": {
+          "n": 10,
+          "p50": 0.5,
+          "max": 1.2
+        },
+        "reps": {
+          "n": 14,
+          "p50": 0.2,
+          "max": 7.1
+        },
+        "save": {
+          "n": 6,
+          "p50": 268.2,
+          "max": 318
+        }
+      },
+      "snapshotEvents": 8480,
+      "longTaskEvents": 151,
+      "longTaskOver50": 150,
+      "droppedEvents": 0,
+      "note": "Flight Recorder V2 existant (todayDiag), analysé avant reload"
+    },
+    {
+      "file": "ape-run-off-3.json",
+      "available": true,
+      "interactionCount": 0,
+      "processingMsByKind": {},
+      "snapshotEvents": 1279,
+      "longTaskEvents": 182,
+      "longTaskOver50": 180,
+      "droppedEvents": 0,
+      "note": "Flight Recorder V2 existant (todayDiag), analysé avant reload"
+    },
+    {
+      "file": "ape-run-on-1.json",
+      "available": true,
+      "interactionCount": 41,
+      "processingMsByKind": {
+        "check": {
+          "n": 11,
+          "p50": 4.5,
+          "max": 17.1
+        },
+        "uncheck": {
+          "n": 10,
+          "p50": 0.8,
+          "max": 11.6
+        },
+        "reps": {
+          "n": 14,
+          "p50": 0.3,
+          "max": 2.2
+        },
+        "save": {
+          "n": 6,
+          "p50": 395.2,
+          "max": 423.9
+        }
+      },
+      "snapshotEvents": 7934,
+      "longTaskEvents": 149,
+      "longTaskOver50": 147,
+      "droppedEvents": 0,
+      "note": "Flight Recorder V2 existant (todayDiag), analysé avant reload"
+    },
+    {
+      "file": "ape-run-on-2.json",
+      "available": true,
+      "interactionCount": 41,
+      "processingMsByKind": {
+        "check": {
+          "n": 11,
+          "p50": 1.4,
+          "max": 9.5
+        },
+        "uncheck": {
+          "n": 10,
+          "p50": 0.8,
+          "max": 85.5
+        },
+        "reps": {
+          "n": 14,
+          "p50": 0.3,
+          "max": 1
+        },
+        "save": {
+          "n": 6,
+          "p50": 1155.2,
+          "max": 1747.5
+        }
+      },
+      "snapshotEvents": 5902,
+      "longTaskEvents": 331,
+      "longTaskOver50": 324,
+      "droppedEvents": 0,
+      "note": "Flight Recorder V2 existant (todayDiag), analysé avant reload"
+    },
+    {
+      "file": "ape-run-on-3.json",
+      "available": true,
+      "interactionCount": 0,
+      "processingMsByKind": {},
+      "snapshotEvents": 1133,
+      "longTaskEvents": 136,
+      "longTaskOver50": 134,
+      "droppedEvents": 0,
+      "note": "Flight Recorder V2 existant (todayDiag), analysé avant reload"
+    }
+  ],
+  "consoleErrorsSample": [
+    "error: Access to fetch at 'https://goldpricez.com/api/rates/currency/eur/measure/gram' from origin 'http://127.0.0.1:301",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Failed to load resource: the server responded with a status of 403 ()",
+    "error: [quietQuestIndexedDB] Erreur loadQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of ",
+    "error: [quietQuestIndexedDB] Erreur loadUserData: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One o",
+    "error: [quietQuestIndexedDB] Erreur loadValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': On",
+    "error: [quietQuestIndexedDB] Erreur loadDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabas",
+    "error: [quietQuestIndexedDB] Erreur saveQuests: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of ",
+    "error: [quietQuestIndexedDB] Erreur saveValidations: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': On",
+    "error: [quietQuestIndexedDB] Erreur saveDailyPerformances: NotFoundError: Failed to execute 'transaction' on 'IDBDatabas"
+  ]
+}

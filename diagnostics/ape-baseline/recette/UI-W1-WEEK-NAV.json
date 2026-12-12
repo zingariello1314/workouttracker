@@ -1,0 +1,204 @@
+{
+  "profile": "playwright-isolated-ui-w1",
+  "startedAt": "2026-12-12T04:07:28.620Z",
+  "checks": {
+    "initial": {
+      "scrollLeft": 5841,
+      "containerWidth": 597,
+      "offCenterPx": 0,
+      "selectedTitle": "S507–13 déc.",
+      "selectedIsLive": true,
+      "info": "Semaine 50 · en cours7–13 déc.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S49)0 / 7 pesées",
+      "cetteSemaineDisabled": true
+    },
+    "initialLayout": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "chain": [
+        {
+          "cls": "div.wk-pills",
+          "client": 597,
+          "scroll": 7287,
+          "scrollLeft": 5841,
+          "overflowX": "auto",
+          "display": "flex",
+          "minWidth": "0px"
+        },
+        {
+          "cls": "div.wk-strip",
+          "client": 669,
+          "scroll": 669,
+          "scrollLeft": 0,
+          "overflowX": "hidden",
+          "display": "flex",
+          "minWidth": "0px"
+        },
+        {
+          "cls": "div.wk-main",
+          "client": 882,
+          "scroll": 882,
+          "scrollLeft": 0,
+          "overflowX": "visible",
+          "display": "flex",
+          "minWidth": "0px"
+        },
+        {
+          "cls": "section.wk",
+          "client": 914,
+          "scroll": 914,
+          "scrollLeft": 0,
+          "overflowX": "hidden",
+          "display": "grid",
+          "minWidth": "0px"
+        },
+        {
+          "cls": "div.today-b-week.min-w-0",
+          "client": 914,
+          "scroll": 914,
+          "scrollLeft": 0,
+          "overflowX": "hidden",
+          "display": "block",
+          "minWidth": "0px"
+        },
+        {
+          "cls": "div.today-bento",
+          "client": 916,
+          "scroll": 916,
+          "scrollLeft": 0,
+          "overflowX": "visible",
+          "display": "grid",
+          "minWidth": "0px"
+        },
+        {
+          "cls": "div.relative.z-10.max-w-[1240px].mx-auto.px-4.py-6.space-y-6",
+          "client": 948,
+          "scroll": 948,
+          "scrollLeft": 0,
+          "overflowX": "visible",
+          "display": "block",
+          "minWidth": "0px"
+        }
+      ],
+      "dbg": []
+    },
+    "stripSize": 61,
+    "futureLabels": [
+      "S5114–20 déc.",
+      "S5221–27 déc.",
+      "S5328 déc. 2026 – 3 janv. 2027",
+      "S14–10 janv. 2027",
+      "S211–17 janv. 2027",
+      "S318–24 janv. 2027",
+      "S425–31 janv. 2027",
+      "S51–7 févr. 2027"
+    ],
+    "yearLabels": [
+      "2025",
+      "2011",
+      "2026",
+      "2027"
+    ],
+    "afterFutureClick": {
+      "scrollLeft": 5841,
+      "containerWidth": 597,
+      "offCenterPx": 0,
+      "selectedTitle": "S507–13 déc.",
+      "selectedIsLive": true,
+      "info": "Semaine 50 · en cours7–13 déc.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S49)0 / 7 pesées",
+      "cetteSemaineDisabled": true
+    },
+    "prevSteps": [
+      {
+        "scrollLeft": 5710,
+        "containerWidth": 597,
+        "offCenterPx": 0,
+        "selectedTitle": "S4930 nov. – 6 déc.",
+        "selectedIsLive": false,
+        "info": "Semaine 4930 nov. – 6 déc.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S48)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      },
+      {
+        "scrollLeft": 5581,
+        "containerWidth": 597,
+        "offCenterPx": 0,
+        "selectedTitle": "S4823–29 nov.",
+        "selectedIsLive": false,
+        "info": "Semaine 4823–29 nov.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S47)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      },
+      {
+        "scrollLeft": 5466,
+        "containerWidth": 597,
+        "offCenterPx": 0,
+        "selectedTitle": "S4716–22 nov.",
+        "selectedIsLive": false,
+        "info": "Semaine 4716–22 nov.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (-100 pts vs S46)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      },
+      {
+        "scrollLeft": 5356,
+        "containerWidth": 597,
+        "offCenterPx": 0,
+        "selectedTitle": "S469–15 nov.",
+        "selectedIsLive": false,
+        "info": "Semaine 469–15 nov.2 / 6 séances avec au moins un exercice coché · 2 séances complètesCharge moyenne 100% (+0 pts vs S45)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      }
+    ],
+    "hasPrevYearPill": true,
+    "prevYear": {
+      "scrollLeft": 220,
+      "containerWidth": 597,
+      "offCenterPx": 0,
+      "selectedTitle": "S129 déc. 2025 – 4 janv. 2026",
+      "selectedIsLive": false,
+      "info": "Semaine 129 déc. 2025 – 4 janv. 20260 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S52)0 / 7 pesées",
+      "cetteSemaineDisabled": false
+    },
+    "yearTransition": {
+      "crossed": true,
+      "after": {
+        "scrollLeft": 366,
+        "containerWidth": 597,
+        "offCenterPx": 0,
+        "selectedTitle": "S25–11 janv.",
+        "selectedIsLive": false,
+        "info": "Semaine 25–11 janv.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S1)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      }
+    },
+    "backToCurrent": {
+      "scrollLeft": 5841,
+      "containerWidth": 597,
+      "offCenterPx": 0,
+      "selectedTitle": "S507–13 déc.",
+      "selectedIsLive": true,
+      "info": "Semaine 50 · en cours7–13 déc.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S49)0 / 7 pesées",
+      "cetteSemaineDisabled": true
+    },
+    "saveStability": {
+      "beforeSave": {
+        "scrollLeft": 5461,
+        "containerWidth": 597,
+        "offCenterPx": 120,
+        "selectedTitle": "S4823–29 nov.",
+        "selectedIsLive": false,
+        "info": "Semaine 4823–29 nov.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S47)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      },
+      "afterSave": {
+        "scrollLeft": 5461,
+        "containerWidth": 597,
+        "offCenterPx": 120,
+        "selectedTitle": "S4823–29 nov.",
+        "selectedIsLive": false,
+        "info": "Semaine 4823–29 nov.0 / 6 séances avec au moins un exercice coché · 0 séance complèteCharge moyenne 0% (+0 pts vs S47)0 / 7 pesées",
+        "cetteSemaineDisabled": false
+      },
+      "scrollEvents": 0
+    }
+  },
+  "finishedAt": "2026-12-12T04:10:11.642Z"
+}

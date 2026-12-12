@@ -1,11 +1,10 @@
-import React, { useState, useContext, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useContext, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
 import { WorkoutContext } from '../../context/WorkoutContext';
 import { Play, Pause, Plus, Clock, Calendar, Archive, Settings, Edit3, Trash2, Download, Eye } from 'lucide-react';
 import Card, { CardHeader, CardTitle, CardContent } from '../ui/Card';
 import Button from '../ui/Button';
 import { typography } from '../../styles/typography';
 import { workoutProgram } from '../../data/workoutProgram';
-import ProgramDetailView from '../ProgramDetailView';
 import { useTranslation } from '../../utils/translations';
 import { useFormatters } from '../../utils/translations/formatters-hook';
 import { useToast } from '../ui/Toast';
@@ -32,6 +31,9 @@ import { copyEtirementsToProgramSchedule } from '../../utils/stretchUtils';
 import { buildExerciseDaysSet, countProgramUsageDays } from '../../utils/programUsageDays';
 import ProgramCoachEncart from '../../features/profileQuestionnaire/ProgramCoachEncart';
 import ProgramWeekDaySwapPanel from '../../features/profileQuestionnaire/ProgramWeekDaySwapPanel';
+
+/** Détail lourd : lazy pour que la liste Programme (data-program-view) monte sans attendre le chunk. */
+const ProgramDetailView = lazy(() => import('../ProgramDetailView'));
 
 const ProgramTab = () => {
   const {
@@ -442,11 +444,19 @@ const ProgramTab = () => {
             </CardContent>
           </Card>
         ) : selectedProgram ? (
-          <ProgramDetailView 
-            program={selectedProgram}
-            onBack={handleBackToList}
-            onUpdateProgram={handleUpdateProgram}
-          />
+          <Suspense
+            fallback={
+              <Card variant="sport">
+                <CardContent className="py-12 text-center text-teal-200/80">Chargement du programme…</CardContent>
+              </Card>
+            }
+          >
+            <ProgramDetailView
+              program={selectedProgram}
+              onBack={handleBackToList}
+              onUpdateProgram={handleUpdateProgram}
+            />
+          </Suspense>
         ) : (
           <>
             {/* En-tête */}
@@ -713,6 +723,7 @@ const ProgramTab = () => {
 
                         <button
                           type="button"
+                          data-program-view={program.id}
                           onClick={() => handleViewProgram(program)}
                           className="inline-flex items-center gap-2 rounded-lg border border-[#0F4C5C]/60 bg-black px-3 py-2 text-xs font-medium text-teal-100 transition hover:border-[#0F5C45]/60"
                         >

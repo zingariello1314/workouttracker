@@ -1,0 +1,139 @@
+{
+  "schema": "momentum.apeHorizonsRecette.v1",
+  "generatedAt": "2026-12-12T02:31:07.628Z",
+  "knowledgeDate": "2026-12-12",
+  "profile": "synthetic_fixtures_only",
+  "realProfileTouched": false,
+  "horizons": [
+    {
+      "period": "today",
+      "label": "Aujourd’hui",
+      "file": "horizon-today.json",
+      "rich": 8
+    },
+    {
+      "period": "7d",
+      "label": "7j",
+      "file": "horizon-7j.json",
+      "rich": 9
+    },
+    {
+      "period": "30d",
+      "label": "30j",
+      "file": "horizon-30j.json",
+      "rich": 12
+    },
+    {
+      "period": "3m",
+      "label": "3m",
+      "file": "horizon-3m.json",
+      "rich": 12
+    },
+    {
+      "period": "6m",
+      "label": "6m",
+      "file": "horizon-6m.json",
+      "rich": 12
+    },
+    {
+      "period": "1y",
+      "label": "1a",
+      "file": "horizon-1a.json",
+      "rich": 12
+    },
+    {
+      "period": "2y",
+      "label": "2a",
+      "file": "horizon-2a.json",
+      "rich": 12
+    },
+    {
+      "period": "all",
+      "label": "Toujours",
+      "file": "horizon-toujours.json",
+      "rich": 12
+    }
+  ],
+  "nonRegression": {
+    "familiesSeenOverall": [
+      "ape_adoption_after_revision",
+      "ape_effective_revision",
+      "ape_experimentation",
+      "ape_format_emergence",
+      "ape_format_variability",
+      "ape_persistent_below",
+      "ape_planning_quality",
+      "ape_program_practice_mismatch",
+      "ape_program_trajectories",
+      "ape_progression_mechanism",
+      "ape_progression_strategies",
+      "ape_session_content_interaction",
+      "ape_slot_specialization"
+    ],
+    "familiesMissingOverall": [],
+    "familyCount": 13,
+    "notThirteenCardsEveryPeriod": [
+      {
+        "period": "today",
+        "richFamilies": 8,
+        "sparseFamilies": 2
+      },
+      {
+        "period": "7d",
+        "richFamilies": 9,
+        "sparseFamilies": 4
+      },
+      {
+        "period": "30d",
+        "richFamilies": 12,
+        "sparseFamilies": 4
+      },
+      {
+        "period": "3m",
+        "richFamilies": 12,
+        "sparseFamilies": 4
+      },
+      {
+        "period": "6m",
+        "richFamilies": 12,
+        "sparseFamilies": 4
+      },
+      {
+        "period": "1y",
+        "richFamilies": 12,
+        "sparseFamilies": 4
+      },
+      {
+        "period": "2y",
+        "richFamilies": 12,
+        "sparseFamilies": 4
+      },
+      {
+        "period": "all",
+        "richFamilies": 12,
+        "sparseFamilies": 4
+      }
+    ],
+    "boundedLeakFreeEverywhere": true,
+    "rawEngineLeaksFutureSomewhere": [
+      "RICH|today",
+      "RICH|7d",
+      "RICH|30d",
+      "RICH|3m",
+      "RICH|6m",
+      "RICH|1y",
+      "RICH|2y",
+      "RICH|all",
+      "RICH_LEGACY_DUAL_FIELDS|today",
+      "RICH_LEGACY_DUAL_FIELDS|7d",
+      "RICH_LEGACY_DUAL_FIELDS|30d",
+      "RICH_LEGACY_DUAL_FIELDS|3m",
+      "RICH_LEGACY_DUAL_FIELDS|6m",
+      "RICH_LEGACY_DUAL_FIELDS|1y",
+      "RICH_LEGACY_DUAL_FIELDS|2y",
+      "RICH_LEGACY_DUAL_FIELDS|all"
+    ],
+    "independenceAllPeriods": true,
+    "abstentionsPublishedAsCards": 42
+  }
+}

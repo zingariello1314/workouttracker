@@ -55,9 +55,8 @@ export function createWidgetInstance(typeId, overrides = {}) {
   };
 }
 
-/** Bootstrap Atmosphere + placeholders A3 */
+/** Bootstrap Atmosphere + placeholders A3 / A4 unlock */
 export function bootstrapAtmosphereWidgets() {
-  if (REGISTRY.size) return;
   for (const def of Object.values(WIDGET_TYPES)) {
     registerWidgetType({
       ...def,
@@ -65,7 +64,12 @@ export function bootstrapAtmosphereWidgets() {
       dataSources: def.id === 'player' || def.id === 'lyrics' || def.id === 'coverFlow' ? ['gsmtc'] : [],
       authRequirements:
         def.id === 'player' ? ['media.control'] : def.id === 'lyrics' ? ['lyrics.external.optional'] : [],
-      interactions: def.id === 'player' ? ['play', 'pause', 'next', 'previous', 'seek'] : [],
+      interactions:
+        def.id === 'player'
+          ? ['play', 'pause', 'next', 'previous', 'seek']
+          : def.id === 'unlockButton'
+            ? ['unlock', 'keyboard', 'swipe']
+            : [],
       consumeProfile: def.id === 'edge' || def.id === 'background' ? 'medium' : 'light'
     });
   }

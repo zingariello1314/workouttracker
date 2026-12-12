@@ -1,0 +1,61 @@
+{
+  "section": "13.4",
+  "generatedBy": "apeSection134ProgressionContext.test.js",
+  "examples": {
+    "resistance_up_reps_down": {
+      "before": "baisse de reps 20→12 lue comme régression candidate",
+      "after": "supprimée : charge 40→50 kg entre les deux mêmes séances",
+      "engineInsightTypes": [],
+      "step": "local_resistance_up_reps_down"
+    },
+    "true_decline_comparable": {
+      "published": "regression",
+      "explanation": "Baisse du volume et des répétitions par rapport à la séance précédente",
+      "unrelatedEarlierResistanceFact": true,
+      "localStepReason": "no_local_resistance_increase"
+    },
+    "one_off_variation": {
+      "families": [
+        "ape_format_emergence",
+        "ape_format_variability",
+        "ape_progression_strategies",
+        "ape_program_trajectories",
+        "ape_planning_quality"
+      ],
+      "punctualOnly": true,
+      "noTrendConclusion": true
+    },
+    "specialization_between_occurrences": {
+      "occurrence": 91001,
+      "bySlot": [
+        {
+          "slotId": "slot:lundi|main",
+          "fingerprint": "fmt:uniform_reps:5x3",
+          "count": 2,
+          "n": 2
+        },
+        {
+          "slotId": "slot:vendredi|main",
+          "fingerprint": "fmt:uniform_reps:3x12",
+          "count": 2,
+          "n": 2
+        }
+      ],
+      "limitations": [
+        "silent_observation",
+        "practice_diverged"
+      ]
+    },
+    "new_consolidated_format": {
+      "occurrence": 91001,
+      "window": {
+        "start": "2026-10-01",
+        "end": "2026-11-30"
+      },
+      "maturities": [
+        "consolidated"
+      ],
+      "formatAfter": "fmt:uniform_reps:5x5"
+    }
+  }
+}

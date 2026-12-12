@@ -10,13 +10,13 @@
       "keyInspectionsIfFullScanPerDay": 21600,
       "engineMs": {
         "runs": 3,
-        "medianMs": 35.45,
-        "minMs": 33.14,
-        "maxMs": 84.9,
+        "medianMs": 59.48,
+        "minMs": 47.71,
+        "maxMs": 212.61,
         "samplesMs": [
-          33.14,
-          35.45,
-          84.9
+          47.71,
+          59.48,
+          212.61
         ],
         "stoppedEarly": false
       },
@@ -24,50 +24,50 @@
       "engineTotalXp": 9288,
       "bonusMs": {
         "runs": 1,
-        "medianMs": 11.22,
-        "minMs": 11.22,
-        "maxMs": 11.22,
+        "medianMs": 43.97,
+        "minMs": 43.97,
+        "maxMs": 43.97,
         "samplesMs": [
-          11.22
+          43.97
         ],
         "stoppedEarly": false
       },
       "bonusXp": 0,
       "minutesMs": {
         "runs": 1,
-        "medianMs": 0.34,
-        "minMs": 0.34,
-        "maxMs": 0.34,
+        "medianMs": 0.46,
+        "minMs": 0.46,
+        "maxMs": 0.46,
         "samplesMs": [
-          0.34
+          0.46
         ],
         "stoppedEarly": false
       },
       "dedupMs": {
         "runs": 1,
-        "medianMs": 0.37,
-        "minMs": 0.37,
-        "maxMs": 0.37,
+        "medianMs": 0.39,
+        "minMs": 0.39,
+        "maxMs": 0.39,
         "samplesMs": [
-          0.37
+          0.39
         ],
         "stoppedEarly": false
       },
       "dedupGroups": 360,
       "slicedBonusMs": {
         "runs": 1,
-        "medianMs": 15.87,
-        "minMs": 15.87,
-        "maxMs": 15.87,
+        "medianMs": 18.08,
+        "minMs": 18.08,
+        "maxMs": 18.08,
         "samplesMs": [
-          15.87
+          18.08
         ],
         "stoppedEarly": false
       },
       "slicedBonusXp": 0,
       "bonusEqualsSliced": true,
       "engineBonusEqualsOfficial": true,
-      "heapDeltaBytes": 26289000
+      "heapDeltaBytes": 26312784
     },
     "D100": {
       "days": 100,
@@ -76,13 +76,13 @@
       "keyInspectionsIfFullScanPerDay": 240000,
       "engineMs": {
         "runs": 3,
-        "medianMs": 66.75,
-        "minMs": 52.08,
-        "maxMs": 73.58,
+        "medianMs": 124.28,
+        "minMs": 95.08,
+        "maxMs": 151.19,
         "samplesMs": [
-          52.08,
-          66.75,
-          73.58
+          95.08,
+          124.28,
+          151.19
         ],
         "stoppedEarly": false
       },
@@ -90,50 +90,50 @@
       "engineTotalXp": 30960,
       "bonusMs": {
         "runs": 1,
-        "medianMs": 87.52,
-        "minMs": 87.52,
-        "maxMs": 87.52,
+        "medianMs": 169.35,
+        "minMs": 169.35,
+        "maxMs": 169.35,
         "samplesMs": [
-          87.52
+          169.35
         ],
         "stoppedEarly": false
       },
       "bonusXp": 0,
       "minutesMs": {
         "runs": 1,
-        "medianMs": 0.79,
-        "minMs": 0.79,
-        "maxMs": 0.79,
+        "medianMs": 2.7,
+        "minMs": 2.7,
+        "maxMs": 2.7,
         "samplesMs": [
-          0.79
+          2.7
         ],
         "stoppedEarly": false
       },
       "dedupMs": {
         "runs": 1,
-        "medianMs": 1.34,
-        "minMs": 1.34,
-        "maxMs": 1.34,
+        "medianMs": 2.19,
+        "minMs": 2.19,
+        "maxMs": 2.19,
         "samplesMs": [
-          1.34
+          2.19
         ],
         "stoppedEarly": false
       },
       "dedupGroups": 1200,
       "slicedBonusMs": {
         "runs": 1,
-        "medianMs": 14.56,
-        "minMs": 14.56,
-        "maxMs": 14.56,
+        "medianMs": 27.48,
+        "minMs": 27.48,
+        "maxMs": 27.48,
         "samplesMs": [
-          14.56
+          27.48
         ],
         "stoppedEarly": false
       },
       "slicedBonusXp": 0,
       "bonusEqualsSliced": true,
       "engineBonusEqualsOfficial": true,
-      "heapDeltaBytes": 32078136
+      "heapDeltaBytes": 33433840
     },
     "D200": {
       "days": 200,
@@ -142,12 +142,12 @@
       "keyInspectionsIfFullScanPerDay": 960000,
       "engineMs": {
         "runs": 2,
-        "medianMs": 118.53,
-        "minMs": 116.64,
-        "maxMs": 118.53,
+        "medianMs": 230.79,
+        "minMs": 191.45,
+        "maxMs": 230.79,
         "samplesMs": [
-          116.64,
-          118.53
+          191.45,
+          230.79
         ],
         "stoppedEarly": false
       },
@@ -155,50 +155,50 @@
       "engineTotalXp": 61920,
       "bonusMs": {
         "runs": 1,
-        "medianMs": 336.41,
-        "minMs": 336.41,
-        "maxMs": 336.41,
+        "medianMs": 588.84,
+        "minMs": 588.84,
+        "maxMs": 588.84,
         "samplesMs": [
-          336.41
+          588.84
         ],
         "stoppedEarly": false
       },
       "bonusXp": 0,
       "minutesMs": {
         "runs": 1,
-        "medianMs": 0.94,
-        "minMs": 0.94,
-        "maxMs": 0.94,
+        "medianMs": 1.21,
+        "minMs": 1.21,
+        "maxMs": 1.21,
         "samplesMs": [
-          0.94
+          1.21
         ],
         "stoppedEarly": false
       },
       "dedupMs": {
         "runs": 1,
-        "medianMs": 2.29,
-        "minMs": 2.29,
-        "maxMs": 2.29,
+        "medianMs": 6.24,
+        "minMs": 6.24,
+        "maxMs": 6.24,
         "samplesMs": [
-          2.29
+          6.24
         ],
         "stoppedEarly": false
       },
       "dedupGroups": 2400,
       "slicedBonusMs": {
         "runs": 1,
-        "medianMs": 25.12,
-        "minMs": 25.12,
-        "maxMs": 25.12,
+        "medianMs": 55.62,
+        "minMs": 55.62,
+        "maxMs": 55.62,
         "samplesMs": [
-          25.12
+          55.62
         ],
         "stoppedEarly": false
       },
       "slicedBonusXp": 0,
       "bonusEqualsSliced": true,
       "engineBonusEqualsOfficial": true,
-      "heapDeltaBytes": 38086160
+      "heapDeltaBytes": 38708736
     },
     "M": {
       "days": 400,
@@ -207,12 +207,12 @@
       "keyInspectionsIfFullScanPerDay": 3840000,
       "engineMs": {
         "runs": 2,
-        "medianMs": 246.54,
-        "minMs": 204.65,
-        "maxMs": 246.54,
+        "medianMs": 396.33,
+        "minMs": 326.25,
+        "maxMs": 396.33,
         "samplesMs": [
-          204.65,
-          246.54
+          326.25,
+          396.33
         ],
         "stoppedEarly": false
       },
@@ -220,50 +220,50 @@
       "engineTotalXp": 123840,
       "bonusMs": {
         "runs": 1,
-        "medianMs": 1386.68,
-        "minMs": 1386.68,
-        "maxMs": 1386.68,
+        "medianMs": 2304.65,
+        "minMs": 2304.65,
+        "maxMs": 2304.65,
         "samplesMs": [
-          1386.68
+          2304.65
         ],
         "stoppedEarly": false
       },
       "bonusXp": 0,
       "minutesMs": {
         "runs": 1,
-        "medianMs": 2.04,
-        "minMs": 2.04,
-        "maxMs": 2.04,
+        "medianMs": 3.62,
+        "minMs": 3.62,
+        "maxMs": 3.62,
         "samplesMs": [
-          2.04
+          3.62
         ],
         "stoppedEarly": false
       },
       "dedupMs": {
         "runs": 1,
-        "medianMs": 10.17,
-        "minMs": 10.17,
-        "maxMs": 10.17,
+        "medianMs": 13.03,
+        "minMs": 13.03,
+        "maxMs": 13.03,
         "samplesMs": [
-          10.17
+          13.03
         ],
         "stoppedEarly": false
       },
       "dedupGroups": 4800,
       "slicedBonusMs": {
         "runs": 1,
-        "medianMs": 54.24,
-        "minMs": 54.24,
-        "maxMs": 54.24,
+        "medianMs": 93.11,
+        "minMs": 93.11,
+        "maxMs": 93.11,
         "samplesMs": [
-          54.24
+          93.11
         ],
         "stoppedEarly": false
       },
       "slicedBonusXp": 0,
       "bonusEqualsSliced": true,
       "engineBonusEqualsOfficial": true,
-      "heapDeltaBytes": 279192
+      "heapDeltaBytes": 19680
     },
     "D800": {
       "days": 800,
@@ -272,12 +272,12 @@
       "keyInspectionsIfFullScanPerDay": 15360000,
       "engineMs": {
         "runs": 2,
-        "medianMs": 491.15,
-        "minMs": 455.58,
-        "maxMs": 491.15,
+        "medianMs": 886.78,
+        "minMs": 723.95,
+        "maxMs": 886.78,
         "samplesMs": [
-          455.58,
-          491.15
+          723.95,
+          886.78
         ],
         "stoppedEarly": false
       },
@@ -285,50 +285,50 @@
       "engineTotalXp": 247680,
       "bonusMs": {
         "runs": 1,
-        "medianMs": 6677.71,
-        "minMs": 6677.71,
-        "maxMs": 6677.71,
+        "medianMs": 9534.09,
+        "minMs": 9534.09,
+        "maxMs": 9534.09,
         "samplesMs": [
-          6677.71
+          9534.09
         ],
         "stoppedEarly": false
       },
       "bonusXp": 0,
       "minutesMs": {
         "runs": 1,
-        "medianMs": 6.23,
-        "minMs": 6.23,
-        "maxMs": 6.23,
+        "medianMs": 5.03,
+        "minMs": 5.03,
+        "maxMs": 5.03,
         "samplesMs": [
-          6.23
+          5.03
         ],
         "stoppedEarly": false
       },
       "dedupMs": {
         "runs": 1,
-        "medianMs": 11.68,
-        "minMs": 11.68,
-        "maxMs": 11.68,
+        "medianMs": 24.39,
+        "minMs": 24.39,
+        "maxMs": 24.39,
         "samplesMs": [
-          11.68
+          24.39
         ],
         "stoppedEarly": false
       },
       "dedupGroups": 9600,
       "slicedBonusMs": {
         "runs": 1,
-        "medianMs": 104.87,
-        "minMs": 104.87,
-        "maxMs": 104.87,
+        "medianMs": 152.86,
+        "minMs": 152.86,
+        "maxMs": 152.86,
         "samplesMs": [
-          104.87
+          152.86
         ],
         "stoppedEarly": false
       },
       "slicedBonusXp": 0,
       "bonusEqualsSliced": true,
       "engineBonusEqualsOfficial": true,
-      "heapDeltaBytes": -8878408
+      "heapDeltaBytes": -8455528
     },
     "L": {
       "days": 2000,
@@ -337,12 +337,12 @@
       "keyInspectionsIfFullScanPerDay": 96000000,
       "engineMs": {
         "runs": 2,
-        "medianMs": 1220.84,
-        "minMs": 1109.99,
-        "maxMs": 1220.84,
+        "medianMs": 2352.78,
+        "minMs": 1922.55,
+        "maxMs": 2352.78,
         "samplesMs": [
-          1109.99,
-          1220.84
+          1922.55,
+          2352.78
         ],
         "stoppedEarly": false
       },
@@ -350,50 +350,50 @@
       "engineTotalXp": 619200,
       "bonusMs": {
         "runs": 1,
-        "medianMs": 63573.28,
-        "minMs": 63573.28,
-        "maxMs": 63573.28,
+        "medianMs": 125326.23,
+        "minMs": 125326.23,
+        "maxMs": 125326.23,
         "samplesMs": [
-          63573.28
+          125326.23
         ],
         "stoppedEarly": false
       },
       "bonusXp": 0,
       "minutesMs": {
         "runs": 1,
-        "medianMs": 12.82,
-        "minMs": 12.82,
-        "maxMs": 12.82,
+        "medianMs": 18.64,
+        "minMs": 18.64,
+        "maxMs": 18.64,
         "samplesMs": [
-          12.82
+          18.64
         ],
         "stoppedEarly": false
       },
       "dedupMs": {
         "runs": 1,
-        "medianMs": 42.48,
-        "minMs": 42.48,
-        "maxMs": 42.48,
+        "medianMs": 93.15,
+        "minMs": 93.15,
+        "maxMs": 93.15,
         "samplesMs": [
-          42.48
+          93.15
         ],
         "stoppedEarly": false
       },
       "dedupGroups": 24000,
       "slicedBonusMs": {
         "runs": 1,
-        "medianMs": 324.48,
-        "minMs": 324.48,
-        "maxMs": 324.48,
+        "medianMs": 1711.02,
+        "minMs": 1711.02,
+        "maxMs": 1711.02,
         "samplesMs": [
-          324.48
+          1711.02
         ],
         "stoppedEarly": false
       },
       "slicedBonusXp": 0,
       "bonusEqualsSliced": true,
       "engineBonusEqualsOfficial": true,
-      "heapDeltaBytes": 59045016
+      "heapDeltaBytes": 60281656
     }
   },
   "stretchFixture": {

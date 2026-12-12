@@ -160,7 +160,10 @@ function ApeProposalsPanel({ dateStr, compact = false }) {
           slotPatches,
           editedSignature: editorToSignature(draft.editor),
           effectiveFrom: draft.effectiveFrom,
-          persistProgram: async (nextProgram) => updateProgramAsync(nextProgram),
+          persistProgram: async (nextProgram) =>
+            updateProgramAsync(nextProgram, {
+              applicableFrom: draft.effectiveFrom || undefined
+            }),
           persistWorkoutData: persistWorkout,
           readDurableProgram:
             typeof readDurableProgram === 'function'

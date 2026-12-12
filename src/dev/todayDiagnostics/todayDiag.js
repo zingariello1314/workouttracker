@@ -422,7 +422,13 @@ export function resetTodayDiag() {
 
 export function noteTodayDiag(category, name, detail) {
   if (!DEV || !capturing) return;
-  push({ type: 'note', category, name, t: now(), detail: sanitizeDetail(detail) });
+  push({
+    type: 'note',
+    category,
+    name,
+    t: now(),
+    detail: sanitizeDetail(detail, category)
+  });
 }
 
 export function markTodayStall() {
@@ -431,12 +437,42 @@ export function markTodayStall() {
   push({ type: 'marker', name: 'Ralentissement ressenti', t: now(), interactionId: activeInteraction || null });
 }
 
-function sanitizeDetail(detail) {
+function sanitizeDetail(detail, category) {
   if (!detail || typeof detail !== 'object') return null;
   const allowed = {};
-  ['repsKeys', 'checkedKeys', 'exercisesOnScreen', 'campaignId', 'segment', 'bootMs', 'status', 'count'].forEach((key) => {
+  const baseKeys = [
+    'repsKeys',
+    'checkedKeys',
+    'exercisesOnScreen',
+    'campaignId',
+    'segment',
+    'bootMs',
+    'status',
+    'count'
+  ];
+  const integrityKeys = [
+    'phase',
+    'dateStr',
+    'storageKey',
+    'exerciseId',
+    'origin',
+    'repsBefore',
+    'repsAfter',
+    'setsSum',
+    'setCount',
+    'draftRev',
+    'readKey',
+    'primaryKey',
+    'notify',
+    'persistResult'
+  ];
+  const keys = category === 'integrity' ? [...baseKeys, ...integrityKeys] : baseKeys;
+  keys.forEach((key) => {
     if (typeof detail[key] === 'number' || typeof detail[key] === 'string') allowed[key] = detail[key];
   });
+  if (category === 'integrity' && Array.isArray(detail.sampleKeys)) {
+    allowed.sampleKeys = detail.sampleKeys.slice(0, 8).map(String);
+  }
   return Object.keys(allowed).length ? allowed : null;
 }
 

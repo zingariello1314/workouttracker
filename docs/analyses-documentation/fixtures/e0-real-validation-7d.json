@@ -7,7 +7,7 @@
       "score": 60,
       "contentClass": "analytical",
       "title": "Ces 7 jours : le volume repose sur peu de journées",
-      "body": "Du 28 octobre 2026 au 29 octobre 2026 reste sans séance. Sur 7 jours, 4 ont une séance et 3 n'en ont pas. Le creux calendaire est localisé du 28 octobre 2026 au 29 octobre 2026. Les jours sans séance font partie du rythme observé : ce n’est pas un trou à remplir automatiquement par une séance « de rattrapage » hors schéma."
+      "body": "Du 28 octobre 2026 au 29 octobre 2026 reste sans séance. Sur 7 jours, 4 ont une séance enregistrée et 3 n'en ont pas. Le creux calendaire enregistré est localisé du 28 octobre 2026 au 29 octobre 2026."
     },
     {
       "kind": "disc_volume_shape",
@@ -15,7 +15,7 @@
       "score": 74,
       "contentClass": "descriptive",
       "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
-      "body": "4 séances, 1 371 répétitions et 20 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions), soit environ 343 répétitions par séance. Tu es actuellement autour de 4 séances par semaine. Les séances restent longues. Ce qui change, c'est le nombre de journées, pas la durée de chacune. Ces 7 jours portent 32,0 % des 4 282 reps des 30 derniers jours : la semaine ne résume pas le mois."
+      "body": "4 séances, 1 371 répétitions et 20 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions), soit environ 343 répétitions par séance. Tu es actuellement autour de 4 séances par semaine. Les journées actives restent chargées en répétitions (≈343 / journée). Ce qui change, c’est le nombre de journées, pas le volume moyen par journée active — les minutes chronométrées sur les défis ne démontrent pas la durée de chaque séance. Ces 7 jours portent 32,0 % des 4 282 reps des 30 derniers jours : la semaine ne résume pas le mois."
     },
     {
       "kind": "disc_muscle_now",
@@ -23,7 +23,7 @@
       "score": 26,
       "contentClass": "descriptive",
       "title": "Les pectoraux portent 16,7 % du volume de ces 7 jours",
-      "body": "229 reps attribuées à les pectoraux sur 1 371 reps de la fenêtre, contre 103 pour les triceps, 101 pour le dos, 97 pour les biceps, auxquels s'ajoutent 95 reps de gainage/tronc. Ce n'est pas le pic d'un seul exercice : plusieurs mouvements vont dans le même sens, et le tirage pèse environ 7,4 % du volume. Les mouvements de poussée (pectoraux, épaules, triceps) totalisent 423 reps, contre 101 pour le dos : le haut du corps est clairement plus exposé en poussée. À volume de poussée égal, le dos reste nettement derrière dans cette fenêtre (écart ~111 reps) — constat de répartition, pas un quota à rattraper. L’exposition attribuée au haut du corps est clairement orientée poussée : le tirage ne suit pas dans les mêmes proportions sur cette fenêtre. Répartition indicative (parts conventionnelles primary/secondary), pas une mesure anatomique exacte. Composition de ces 7 jours, pas d'une séance isolée."
+      "body": "229 reps attribuées à les pectoraux sur 1 371 reps de la fenêtre, contre 103 pour les triceps, 101 pour le dos, 97 pour les biceps, auxquels s'ajoutent 95 reps de gainage/tronc. Ce n'est pas le pic d'un seul exercice : plusieurs mouvements vont dans le même sens, et le tirage pèse environ 7,4 % du volume. Les mouvements de poussée (pectoraux, épaules, triceps) totalisent 423 reps, contre 101 pour le dos : le haut du corps est clairement plus exposé en poussée. À volume de poussée égal, le dos reste nettement derrière dans cette fenêtre (écart ~111 reps) — constat de répartition, pas un quota à rattraper. L’exposition attribuée au haut du corps est clairement orientée poussée : le tirage ne suit pas dans les mêmes proportions sur cette fenêtre. Répartition indicative (parts musculaires principales et secondaires de la banque d’exercices), pas une mesure anatomique exacte. Composition de ces 7 jours, pas d'une séance isolée."
     },
     {
       "kind": "disc_near_equal_sessions",
@@ -36,10 +36,10 @@
     {
       "kind": "disc_no_running",
       "nature": "now",
-      "score": 26,
+      "score": 20,
       "contentClass": "analytical",
-      "title": "La charge de ces 7 jours provient entièrement des exercices de renforcement",
-      "body": "Aucune course n'a été enregistrée sur ces 7 jours. La charge d'entraînement de ces 7 jours provient donc entièrement des exercices de renforcement."
+      "title": "Aucune course n’est enregistrée ces 7 jours",
+      "body": "Dans les canaux suivis ici, aucune course n'a été enregistrée sur ces 7 jours (0 km). Le volume de répétitions de renforcement documenté de ces 7 jours s’élève à 1 371 — cela décrit le renforcement enregistré, pas une charge d’entraînement totale ni l’exclusion d’activités hors course non mesurées. Inconnu ≠ zéro : l’absence d’enregistrement de course ne démontre pas l’absence de marche, sport libre ou autre modalité hors périmètre."
     },
     {
       "kind": "disc_muscle_reorient",
@@ -63,7 +63,7 @@
       "score": 78,
       "contentClass": "analytical",
       "title": "Concentration relative au-delà du volume général",
-      "body": "Les 36 pompes déclinées ces 7 jours représentent environ 54,5 % de tout ton volume de 30 jours sur ce mouvement (66 reps). Les 60 relevés de genoux à la barre ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Les 40 relevés de genoux aux parallèles ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (80 reps). Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles totalisent 136 répétitions sur 7 jours. Cela représente environ 51,1 % du volume de ces mouvements sur 30 jours (136 / 266 reps de ces mouvements sur 30 jours), alors que 7 jours ne porte que environ 32 % du volume total de 30 jours (1 371 / 4 282 reps totales). Rapport des concentrations ≈1,6× : ces mouvements sont surreprésentés dans 7 jours par rapport au volume général. Ces 7 jours pèse beaucoup plus lourd dans ton historique récent que ses 1 371 reps totales ne le laissent penser."
+      "body": "Les 36 pompes déclinées ces 7 jours représentent environ 54,5 % de tout ton volume de 30 jours sur ce mouvement (66 reps). Les 60 relevés de genoux à la barre ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Les 40 relevés de genoux aux parallèles ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (80 reps). Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles totalisent 136 répétitions sur 7 jours — environ 51,1 % de leur propre volume sur 30 jours (136 / 266 reps de ces mouvements sur 30 jours). Sur le même calendrier, 7 jours ne portent qu’environ 32 % du volume total de 30 jours (1 371 / 4 282 reps totales). Rapport des parts ≈1,6× : ces mouvements sont surreprésentés ici par rapport à leur historique, sans que les deux pourcentages partagent le même dénominateur — pas une preuve que tout le volume de 7 jours soit atypique. Lecture limitée à Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles — pas une généralisation à tout le volume de ces 7 jours."
     },
     {
       "kind": "disc_exercise_base",
@@ -87,7 +87,7 @@
       "score": 56,
       "contentClass": "analytical",
       "title": "Tes mouvements de référence commencent à disposer d’un historique assez fourni",
-      "body": "Pompes déclinées : 36 ces 7 jours sur 66 en 30 jours. Relevés de genoux à la barre : 60 ces 7 jours sur 120 en 30 jours. Relevés de genoux aux parallèles : 40 ces 7 jours sur 80 en 30 jours. Ces volumes permettent de ne plus analyser uniquement ton entraînement comme un ensemble : Momentum peut suivre l'évolution de chaque mouvement, en distinguant ceux qui progressent, ceux qui se maintiennent et ceux dont l'exposition reste insuffisante."
+      "body": "Pompes déclinées : 36 ces 7 jours sur 66 en 30 jours (2 expositions sur 30 jours). Relevés de genoux à la barre : 60 ces 7 jours sur 120 en 30 jours (2 expositions sur 30 jours). Relevés de genoux aux parallèles : 40 ces 7 jours sur 80 en 30 jours (2 expositions sur 30 jours). Ce n’est pas le volume total seul qui compte : le nombre d’expositions et la distinction entre fenêtre courte et historique de 30 jours permettent de suivre chaque mouvement séparément."
     },
     {
       "kind": "disc_freq_continuity",
@@ -119,15 +119,15 @@
       "score": 74,
       "contentClass": "analytical",
       "title": "Pompes déclinées : recul confirmé sur plusieurs séances",
-      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Pompes déclinées passe d’environ 50 à 33,7 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une baisse d’environ 32,7 %. Sur les séances où les séries sont détaillées, le format reste identique (5 × 10) : l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Pour l’instant, c’est un retour ponctuel — trop tôt pour parler de reprise durable. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution."
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Pompes déclinées passe d’environ 50 à 33,7 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une baisse d’environ 32,7 %. Le recul se confirme sur plusieurs séances, pas sur un seul point isolé. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution."
     },
     {
       "kind": "disc_exercise_progress",
       "nature": "journey",
       "score": 63,
       "contentClass": "analytical",
-      "title": "Pompes déclinées : volume par séance en hausse",
-      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Pompes déclinées passe d’environ 32 à 34 répétitions par séance entre les premières et dernières séances de l’arc retenu. Le recul se confirme sur plusieurs séances, pas sur un seul point isolé. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne."
+      "title": "Pompes déclinées : volume par séance stable",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Pompes déclinées passe d’environ 32 à 34 répétitions par séance entre les premières et dernières séances de l’arc retenu. Sur les séances où les séries sont détaillées, le format reste identique (3 × 12) : l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Le volume par séance reste récemment stable. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution."
     },
     {
       "kind": "disc_exercise_progress",
@@ -135,7 +135,7 @@
       "score": 56,
       "contentClass": "analytical",
       "title": "Tractions australiennes — prise large pronation : volume par séance stable",
-      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Tractions australiennes — prise large pronation passe d’environ 45,3 à 48 répétitions par séance entre les premières et dernières séances de l’arc retenu. Le volume par séance reste récemment stable. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution. Sans détail de séries fiable, on lit le volume par séance, pas la structure interne."
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Tractions australiennes — prise large pronation passe d’environ 45,3 à 48 répétitions par séance entre les premières et dernières séances de l’arc retenu. Sur les séances où les séries sont détaillées, le format reste identique (4 × 12) : l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Le volume par séance reste récemment stable. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution."
     },
     {
       "kind": "disc_rest_assoc",
@@ -151,7 +151,7 @@
       "score": 32,
       "contentClass": "descriptive",
       "title": "La part attribuée aux gainage/tronc a augmenté plus vite que le volume global",
-      "body": "Les gainage/tronc représentent actuellement 11,9 % du volume musculaire attribué (indicatif), contre 5,8 % sur les 30 jours précédents. Sa part a donc augmenté de 105,4 % relativement. Le volume brut de ces 7 jours n'est pas comparé à celui des 30 jours : les durées diffèrent. Élévations latérales comptait 60 répétitions sur la période précédente et n'apparaît plus ici. Une partie du changement de part vient de cette disparition, pas seulement d'une baisse générale. Lecture de structure de parts conventionnelles, pas une mesure anatomique exacte."
+      "body": "Les gainage/tronc représentent actuellement 11,9 % du volume musculaire attribué (indicatif), contre 5,8 % sur les 30 jours précédents. Sa part a donc augmenté de 105,4 % relativement. Le volume brut de ces 7 jours n'est pas comparé à celui des 30 jours : les durées diffèrent. Élévations latérales totalisait 60 répétitions sur la période précédente ; aucune répétition de cet exercice n’est enregistrée ici. Une partie du changement de part vient de cette absence d’enregistrement, pas seulement d’une baisse générale — cela ne démontre pas à lui seul un abandon du mouvement. Lecture de structure de parts conventionnelles, pas une mesure anatomique exacte."
     },
     {
       "kind": "disc_ratio_structure",
@@ -167,7 +167,7 @@
       "score": 72,
       "contentClass": "analytical",
       "title": "Relevés de genoux à la barre reviennent après une interruption",
-      "body": "Relevés de genoux à la barre compte 60 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 26,3 % de ton tronc, alors qu'ils étaient encore marginaux ou absents sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée ; répéter ce volume sur les prochaines séances dira s'il structure vraiment la tronc."
+      "body": "Relevés de genoux à la barre compte 60 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 26,3 % de ton tronc, alors qu'ils étaient encore marginaux ou absents sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée : 2 séances sur 30 jours, encore trop peu pour parler d'habitude installée de ton tronc."
     },
     {
       "kind": "disc_structural_memory",
@@ -175,7 +175,7 @@
       "score": 67,
       "contentClass": "analytical",
       "title": "Relevés de genoux aux parallèles reviennent après une interruption",
-      "body": "Relevés de genoux aux parallèles compte 40 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,5 % de ton tronc, alors qu'ils étaient encore marginaux ou absents sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée ; répéter ce volume sur les prochaines séances dira s'il structure vraiment la tronc."
+      "body": "Relevés de genoux aux parallèles compte 40 répétitions dans ces 7 jours. Le contexte des 30 jours place cette part à 17,5 % de ton tronc, alors qu'ils étaient encore marginaux ou absents sur les 30 jours d'avant. La comparaison longue n'est pas l'événement de la semaine. Ce n'est plus une séance isolée : 2 séances sur 30 jours, encore trop peu pour parler d'habitude installée de ton tronc."
     },
     {
       "kind": "disc_stimulus_mix",
@@ -188,10 +188,10 @@
     {
       "kind": "disc_family_fade",
       "nature": "trajectory",
-      "score": 68,
+      "score": 34,
       "contentClass": "analytical",
       "title": "Relevés de genoux aux parallèles s'efface de ton tronc",
-      "body": "Relevés de genoux aux parallèles représentaient 29,4 % de ton tronc sur les 30 jours d'avant (40 reps), contre 8,8 % aujourd'hui (40 reps). Leur disparition explique une part de la baisse d'exposition de cette famille."
+      "body": "Relevés de genoux aux parallèles représentaient 29,4 % de ton tronc sur les 30 jours d'avant (40 reps), contre 8,8 % sur les 30 jours récents (40 reps). Cela concerne la part de ce mouvement dans une répartition musculaire conventionnelle — pas une baisse prouvée de tout le travail des jambes, ni une capacité disparue."
     },
     {
       "kind": "disc_format_consolidation",
@@ -200,6 +200,14 @@
       "contentClass": "analytical",
       "title": "Tractions pronation (ligne vue jusqu’au 30 octobre 2026) : le niveau historique se maintient",
       "body": "Cette trajectoire (stockage distinct) s’appuie notamment sur les séances du 30 octobre 2026. Sur ces 7 jours, Tractions pronation maintient son niveau historique autour de 20 répétitions. Le niveau s'appuie sur 13 séances de l'historique. La fenêtre en contient 1 séance. Une séance de plus ne crée pas un nouveau phénomène."
+    },
+    {
+      "kind": "disc_format_consolidation",
+      "nature": "trajectory",
+      "score": 6,
+      "contentClass": "analytical",
+      "title": "Tractions australiennes — prise pronation : le niveau historique se maintient",
+      "body": "Sur ces 7 jours, Tractions australiennes — prise pronation maintient son niveau historique autour de 48 répétitions. Le niveau s'appuie sur 13 séances de l'historique. La fenêtre en contient 1 séance. Une séance de plus ne crée pas un nouveau phénomène."
     },
     {
       "kind": "disc_format_consolidation",
@@ -279,7 +287,7 @@
       "score": 85,
       "contentClass": "analytical",
       "title": "Une composante de ton entraînement se réinstalle",
-      "body": "Une composante de ton entraînement se réinstalle autour du 30 octobre 2026, après environ 2 semaines d’interruption : Tractions pronation, Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads — la séance n’est pas réduite à un seul groupe. Les interruptions documentées vont de 14 à 28 jours. 9 mouvements retrouvent un volume proche de leur niveau antérieur (Tractions pronation, Tractions australiennes — prise pronation, Dips…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Une seule date de retour est documentée : la confirmation sur les séances suivantes reste à observer."
+      "body": "Une composante de ton entraînement se réinstalle autour du 30 octobre 2026, après environ 2 semaines d’interruption individuelle (médiane) : Tractions pronation, Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Tractions pronation, Tractions australiennes — prise pronation, Dips…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Une seule date de retour est documentée : la confirmation sur les séances suivantes reste à observer."
     },
     {
       "kind": "disc_program_family_volume_decomposition",
@@ -287,7 +295,7 @@
       "score": 50,
       "contentClass": "analytical",
       "title": "La hausse de volume se lit dans la composition des familles de séances",
-      "body": "Le volume classique passe de 914 à 1171 répétitions. Les journées de renforcement classique passent de 3 à 4. Principaux contributeurs : non attribué est plus fréquente (3→4 j, Δ 257 reps ; effet fréquence +305, effet contenu -48). Résidu non attribué (période récente) : 1171 reps (100 % du volume)."
+      "body": "Le volume classique augmente (914 → 1171). Une famille porte surtout la hausse. Les journées de renforcement classique passent de 3 à 4. non attribué est plus fréquent (3→4 j.) et contribue pour 257 répétitions de plus. 1171 répétitions récentes (100 % du volume récent) ne sont rattachées à aucun type de séance reconnu."
     },
     {
       "kind": "disc_ms_return_durable",
@@ -302,16 +310,16 @@
       "nature": "trajectory",
       "score": 82,
       "contentClass": "analytical",
-      "title": "Ces 7 jours sont au-dessus du rythme de renforcement d'avant",
-      "body": "Ces 7 jours sont à environ 343 répétitions par journée de renforcement (4 journées), contre environ 309 pour les 30 jours d'avant (12 journées)."
+      "title": "Ces 7 jours : plus de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "body": "Sur ces 7 jours, chaque journée de renforcement totalise environ 343 répétitions (4 journées), contre environ 309 sur les 30 jours d'avant (12 journées). C’est une comparaison de volume moyen par journée active — pas un total brut de périodes de longueurs différentes, ni une preuve que tu t’entraînes moins souvent."
     },
     {
       "kind": "disc_th_repertoire_journey",
       "nature": "journey",
       "score": 64,
       "contentClass": "analytical",
-      "title": "Élévations latérales a quitté cette fenêtre",
-      "body": "Élévations latérales comptait 60 répétitions sur la période précédente et tombe à zéro ici. Le mouvement disparaît du journal sur cette fenêtre. Sur cette durée, l'absence pèse plus qu'une semaine sautée. S'il ne revient pas sur la fenêtre suivante, c'est un changement de répertoire."
+      "title": "Élévations latérales : aucune répétition enregistrée sur cette fenêtre",
+      "body": "Tu avais enregistré 60 répétitions de Élévations latérales sur la période précédente. Aucune répétition de ce geste (même libellé) n’est enregistrée sur la fenêtre actuelle — cela concerne la pratique documentée du mouvement, pas un emplacement de programme isolé. Il faudra davantage d’observations pour savoir si ce mouvement a réellement quitté ta pratique, ou s’il s’agit seulement d’une période sans enregistrement de ce geste."
     },
     {
       "kind": "disc_th_pushPull_now",
@@ -343,7 +351,7 @@
       "score": 5,
       "contentClass": "methodology_limit",
       "title": "Suivi de plan : preuve historique indisponible",
-      "body": "Aucun jour de cette fenêtre n’a de plan figé (snapshot) : un taux d’adhérence au programme prévu ne peut pas être calculé. 4 jours documentent seulement le réalisé (reconstruction). Les expositions et trajectoires restent lisibles à part."
+      "body": "Aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 4 jours documentent seulement le réalisé. Les expositions et trajectoires restent lisibles à part."
     },
     {
       "kind": "disc_muscle_ledger_limits",
@@ -351,7 +359,7 @@
       "score": 3,
       "contentClass": "methodology_limit",
       "title": "Limites du compte musculaire sur cette fenêtre",
-      "body": "Aucun jour snapshot suffisant (0) : aucune affirmation sur les groupes musculaires « prévus » historiques. 36 % des reps sont multi-principales (exposition possible, volume non isolé par muscle)."
+      "body": "Aucun jour de plan figé suffisant (0) : aucune affirmation sur les groupes musculaires « prévus » historiques. 36 % des reps sont multi-principales (exposition possible, volume non isolé par muscle)."
     },
     {
       "kind": "disc_program_revision_journal_limit",
@@ -359,41 +367,93 @@
       "score": 3,
       "contentClass": "methodology_limit",
       "title": "Historique de révisions de programme indisponible",
-      "body": "Aucun journal P3.4 n’est encore enregistré pour cette copie : les versions applicables aux journées anciennes ne peuvent pas être démontrées. Les snapshots P3.3 déjà prouvés restent la seule preuve de plan figé."
+      "body": "Aucun journal de révisions n’est encore enregistré pour cette copie : les versions applicables aux journées anciennes ne peuvent pas être démontrées. Les plans figés déjà prouvés jour par jour restent la seule preuve de programme prévu."
+    },
+    {
+      "kind": "disc_p7_adaptive_regularity",
+      "nature": "now",
+      "score": 63,
+      "contentClass": "analytical",
+      "title": "Régularité : ton rythme reste dans ta variabilité habituelle",
+      "body": "Tu t’entraînes d’habitude en général entre 2,3 et 5,1 séances par semaine (moyenne ≈3,7). Le rythme récent (≈3,5 séances/semaine) reste dans cette zone variable — rien n’indique ici une rupture de régularité. Absence d’enregistrement ≠ séance manquée sans plan fiable. Fenêtre ouverte : lecture provisoire."
+    },
+    {
+      "kind": "disc_p7_practice_projection",
+      "nature": "trajectory",
+      "score": 63,
+      "contentClass": "analytical",
+      "title": "Scénario : continuité de pratique si le rythme tient",
+      "body": "Si tu maintiens environ 3,7 séances enregistrées par semaine pendant 21 jours, le scénario arithmétique donne ≈11,1 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables. Hypothèses : maintien d’environ 3,7 séances/semaine ; couverture d’enregistrement comparable. Scénario déterministe sous hypothèse de maintien du rythme. Pas de fourchette statistique artificielle."
+    },
+    {
+      "kind": "disc_p7_recovery_context",
+      "nature": "now",
+      "score": 63,
+      "contentClass": "analytical",
+      "title": "Exposition musculaire : rythme en évolution",
+      "body": "La fréquence d’exposition primaire de Pectoraux change entre le début et la fin de la fenêtre d’observation (≈2.1 → ≈3.7 expositions/semaine calendaire). Ce n’est pas une mesure de récupération physiologique. Intervalle calendaire ≠ récupération physiologique. Groupes distincts sur jours consécutifs ≠ même sollicitation."
     }
   ],
   "selected": [
     {
-      "kind": "disc_collective_return",
+      "kind": "disc_composed_parallel_trajectories",
       "nature": "trajectory",
-      "score": 85,
+      "informativeValue": 115,
       "contentClass": "analytical",
-      "title": "Une composante de ton entraînement se réinstalle",
-      "body": "Une composante de ton entraînement se réinstalle autour du 2026-10-30, après environ 2 semaines d’interruption : Tractions pronation, Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads — la séance n’est pas réduite à un seul groupe. Les interruptions documentées vont de 14 à 28 jours. 9 mouvements retrouvent un volume proche de leur niveau antérieur (Tractions pronation, Tractions australiennes — prise pronation, Dips…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Une seule date de retour est documentée : la confirmation sur les séances suivantes reste à observer."
+      "title": "Relevés de genoux à la barre : niveau stable à 60 reps sur les deux créneaux",
+      "body": "Sur 4 séances au total (2+2 sur les créneaux) (2026-10-16 → 2026-10-30), le niveau par séance reste à 60 répétitions. Les historiques restent distincts ; on compare la régularité du geste, sans fusionner les séries ni les totaux de fenêtre. occurrence du vendredi : 60 reps/séance en moyenne sur 2 séances (historique distinct) ; occurrence du lundi : 60 reps/séance en moyenne sur 2 séances (historique distinct). Une paire lundi–vendredi entièrement observée. Le lundi 2026-10-19 n’est pas apparié à un vendredi dans cette fenêtre. Fenêtre d’observation 2026-10-16 → 2026-10-30 : plus large que la période affichée (2026-10-24 → 2026-10-30) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Les deux occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection."
+    },
+    {
+      "kind": "disc_composed_parallel_trajectories",
+      "nature": "now",
+      "informativeValue": 113,
+      "contentClass": "analytical",
+      "title": "Pompes déclinées : 3 occurrences distinctes à comparer (9 et 16 et 6 séances)",
+      "body": "3 occurrences de Pompes déclinées sont regroupées pour comparaison ; chaque historique reste distinct, sans équivalence artificielle entre toutes les paires. occurrence 1 : total de fenêtre 401 répétitions sur 9 séances ; occurrence lundi : total de fenêtre 528 répétitions sur 16 séances ; occurrence 3 : total de fenêtre 280 répétitions sur 6 séances. Avec 3 occurrences, aucune équivalence « toutes paires comparables » n’est affirmée ; seules des sous-comparaisons explicites restent valides. Fenêtre d’observation 2026-07-02 → 2026-10-30 : plus large que la période affichée (2026-10-24 → 2026-10-30) ; les dates antérieures servent de contexte historique, pas de séances de la période courante. Ces 3 occurrences restent des historiques distincts : on compare leur réalisation, sans fusionner leurs trajectoires. Les preuves détaillées (séries, prescriptions, dates) restent dans l’inspection."
     },
     {
       "kind": "disc_composed_relative_concentration",
       "nature": "trajectory",
       "score": 78,
+      "informativeValue": 88,
       "contentClass": "analytical",
       "title": "Concentration relative au-delà du volume général",
-      "body": "Les 36 pompes déclinées ces 7 jours représentent environ 54,5 % de tout ton volume de 30 jours sur ce mouvement (66 reps). Les 60 relevés de genoux à la barre ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Les 40 relevés de genoux aux parallèles ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (80 reps). Pompes déclinées, relevés de genoux à la barre, relevés de genoux aux parallèles totalisent 136 répétitions sur 7 jours. Cela représente environ 51,1 % du volume de ces mouvements sur 30 jours (136 / 266 reps de ces mouvements sur 30 jours), alors que 7 jours ne porte que environ 32 % du volume total de 30 jours (1 371 / 4 282 reps totales). Rapport des concentrations ≈1,6×: ces mouvements sont surreprésentés dans 7 jours par rapport au volume général. Ces 7 jours pèse beaucoup plus lourd dans ton historique récent que ses 1 371 reps totales ne le laissent penser."
+      "body": "Les 36 pompes déclinées ces 7 jours représentent environ 54,5 % de tout ton volume de 30 jours sur ce mouvement (66 reps). Les 60 relevés de genoux à la barre ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (120 reps). Les 40 relevés de genoux aux parallèles ces 7 jours représentent environ 50,0 % de tout ton volume de 30 jours sur ce mouvement (80 reps). Pompes déclinées, relevés de genoux à la barre, relevés de genoux aux parallèles totalisent 136 répétitions sur 7 jours — environ 51,1 % de leur propre volume sur 30 jours (136 / 266 reps de ces mouvements sur 30 jours). Sur le même calendrier, 7 jours ne portent qu’environ 32 % du volume total de 30 jours (1 371 / 4 282 reps totales). Rapport des parts ≈1,6×: ces mouvements sont surreprésentés ici par rapport à leur historique, sans que les deux pourcentages partagent le même dénominateur — pas une preuve que tout le volume de 7 jours soit atypique. Lecture limitée à Pompes déclinées, relevés de genoux à la barre, relevés de genoux aux parallèles — pas une généralisation à tout le volume de ces 7 jours."
+    },
+    {
+      "kind": "disc_collective_return",
+      "nature": "trajectory",
+      "score": 85,
+      "informativeValue": 85,
+      "contentClass": "analytical",
+      "title": "Une composante de ton entraînement se réinstalle",
+      "body": "Une composante de ton entraînement se réinstalle autour du 2026-10-30, après environ 2 semaines d’interruption individuelle (médiane) : Tractions pronation, Tractions australiennes — prise pronation, Dips, Pompes déclinées, Relevés de genoux à la barre, Relevés de genoux aux parallèles. Les groupes musculaires documentés pour ces mouvements : dos, biceps, épaules, gainage, pectoraux, triceps, quads — la séance n’est pas réduite à un seul groupe. Les interruptions individuelles documentées vont de 14 à 28 jours. Ces retours sont concentrés le même jour — l’étalement collectif des reprises est nul, distinct de l’interruption individuelle de chaque mouvement. 9 mouvements retrouvent un volume proche de leur dernière séance avant interruption (Tractions pronation, Tractions australiennes — prise pronation, Dips…). Le phénomène porte sur la réorganisation d’une famille de travail, pas seulement sur la progression indépendante de chaque exercice. Une seule date de retour est documentée : la confirmation sur les séances suivantes reste à observer."
     },
     {
       "kind": "disc_near_equal_sessions",
       "nature": "now",
       "score": 76,
+      "informativeValue": 76,
       "contentClass": "analytical",
       "title": "Des journées à volume proche racontent des séances différentes",
       "body": "Des journées à volume proche (356, 351, 332 répétitions) diffèrent par 2026-10-26: 0 complément; 2026-10-30: 0 complément; 2026-10-24: 100 complément; 2026-10-26: 9 mouvements; 2026-10-30: 9 mouvements; 2026-10-24: 7 mouvements."
+    },
+    {
+      "kind": "disc_exercise_progress",
+      "nature": "journey",
+      "score": 56,
+      "informativeValue": 97,
+      "contentClass": "analytical",
+      "title": "Tractions australiennes — prise large pronation: volume par séance stable",
+      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Tractions australiennes — prise large pronation passe d’environ 45,3 à 48 répétitions par séance entre les premières et dernières séances de l’arc retenu. Sur les séances où les séries sont détaillées, le format reste identique (4 × 12): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Le volume par séance reste récemment stable. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution."
     },
     {
       "kind": "disc_th_rhythm_trajectory",
       "nature": "trajectory",
       "score": 82,
       "contentClass": "analytical",
-      "title": "Ces 7 jours sont au-dessus du rythme de renforcement d'avant",
-      "body": "Ces 7 jours sont à environ 343 répétitions par journée de renforcement (4 journées), contre environ 309 pour les 30 jours d'avant (12 journées)."
+      "title": "Ces 7 jours: plus de répétitions par journée entraînée que sur les 30 jours d'avant",
+      "body": "Sur ces 7 jours, chaque journée de renforcement totalise environ 343 répétitions (4 journées), contre environ 309 sur les 30 jours d'avant (12 journées). C’est une comparaison de volume moyen par journée active — pas un total brut de périodes de longueurs différentes, ni une preuve que tu t’entraînes moins souvent."
     },
     {
       "kind": "disc_volume_shape",
@@ -401,58 +461,44 @@
       "score": 74,
       "contentClass": "descriptive",
       "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude",
-      "body": "4 séances, 1 371 répétitions et 20 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions), soit environ 343 répétitions par séance. Tu es actuellement autour de 4 séances par semaine. Les séances restent longues. Ce qui change, c'est le nombre de journées, pas la durée de chacune. Ces 7 jours portent 32,0 % des 4 282 reps des 30 derniers jours: la semaine ne résume pas le mois."
-    },
-    {
-      "kind": "disc_comparable",
-      "nature": "trajectory",
-      "score": 74,
-      "contentClass": "analytical",
-      "title": "Pompes déclinées: recul confirmé sur plusieurs séances",
-      "body": "Sur 8 séances, le volume moyen de répétitions enregistré pour Pompes déclinées passe d’environ 50 à 33,7 répétitions par séance entre les premières et dernières séances de l’arc retenu, soit une baisse d’environ 32,7 %. Sur les séances où les séries sont détaillées, le format reste identique (5 × 10): l’évolution du volume moyen par séance ne vient donc pas d’un changement de schéma séries × reps sur ces séances documentées. Pour l’instant, c’est un retour ponctuel — trop tôt pour parler de reprise durable. Cette lecture s’appuie aussi sur 7 séances antérieures pour situer l’évolution."
-    },
-    {
-      "kind": "disc_family_fade",
-      "nature": "trajectory",
-      "score": 68,
-      "contentClass": "analytical",
-      "title": "Relevés de genoux aux parallèles s'efface de ton tronc",
-      "body": "Relevés de genoux aux parallèles représentaient 29,4 % de ton tronc sur les 30 jours d'avant (40 reps), contre 8,8 % aujourd'hui (40 reps). Leur disparition explique une part de la baisse d'exposition de cette famille."
+      "body": "4 séances, 1 371 répétitions et 20 min chronométrées sur les défis (durée hors course partielle, distincte du volume global de répétitions), soit environ 343 répétitions par séance. Tu es actuellement autour de 4 séances par semaine. Les journées actives restent chargées en répétitions (≈343 / journée). Ce qui change, c’est le nombre de journées, pas le volume moyen par journée active — les minutes chronométrées sur les défis ne démontrent pas la durée de chaque séance. Ces 7 jours portent 32,0 % des 4 282 reps des 30 derniers jours: la semaine ne résume pas le mois."
     },
     {
       "kind": "disc_calendar_rhythm",
       "nature": "now",
       "score": 60,
+      "informativeValue": 64,
       "contentClass": "analytical",
       "title": "Ces 7 jours: le volume repose sur peu de journées",
-      "body": "Du 28 octobre 2026 au 29 octobre 2026 reste sans séance. Sur 7 jours, 4 ont une séance et 3 n'en ont pas. Le creux calendaire est localisé du 28 octobre 2026 au 29 octobre 2026. Les jours sans séance font partie du rythme observé: ce n’est pas un trou à remplir automatiquement par une séance « de rattrapage » hors schéma."
+      "body": "Du 28 octobre 2026 au 29 octobre 2026 reste sans séance. Sur 7 jours, 4 ont une séance enregistrée et 3 n'en ont pas. Le creux calendaire enregistré est localisé du 28 octobre 2026 au 29 octobre 2026."
     },
     {
-      "kind": "disc_rest_assoc",
-      "nature": "trajectory",
-      "score": 55,
+      "kind": "disc_p7_adaptive_regularity",
+      "nature": "now",
+      "score": 63,
+      "informativeValue": 63,
       "contentClass": "analytical",
-      "title": "Tes données montrent une association entre repos et volume de séance",
-      "body": "Tes séances réalisées après au moins 48 h depuis la précédente produisent en moyenne 10,1 % moins de répétitions que celles enchaînées le lendemain (274 vs 305, 29 et 30 séances). Ce n'est pas une preuve que le repos provoque ce résultat: c'est une association dans ton historique."
+      "title": "Régularité: ton rythme reste dans ta variabilité habituelle",
+      "body": "Tu t’entraînes d’habitude en général entre 2,3 et 5,1 séances par semaine (moyenne ≈3,7). Le rythme récent (≈3,5 séances/semaine) reste dans cette zone variable — rien n’indique ici une rupture de régularité. Absence d’enregistrement ≠ séance manquée sans plan fiable. Fenêtre ouverte: lecture provisoire."
     },
     {
-      "kind": "disc_stimulus_mix",
+      "kind": "disc_p7_practice_projection",
       "nature": "trajectory",
-      "score": 59,
+      "score": 63,
+      "informativeValue": 63,
       "contentClass": "analytical",
-      "title": "La structure du travail de ces 7 jours se lit dans les parts classifiables",
-      "body": "Ces 7 jours répartissent 848 reps identifiées ainsi: 87,3 % de mouvements polyarticulaires contre 12,7 % d'isolation, 100,0 % de travail classé force contre 0,0 % d'endurance musculaire (sur le volume classifiable), la quasi-totalité du volume reste au poids du corps, 16,0 % de tirage/poussée vertical contre 52,4 % d'horizontal. Ces parts décrivent le type de stimulus classifiable, pas une nature inventée pour les défis."
-    },
-    {
-      "kind": "disc_program_family_volume_decomposition",
-      "nature": "trajectory",
-      "score": 50,
-      "contentClass": "analytical",
-      "title": "La hausse de volume se lit dans la composition des familles de séances",
-      "body": "Le volume classique passe de 914 à 1171 répétitions. Les journées de renforcement classique passent de 3 à 4. Principaux contributeurs: non attribué est plus fréquente (3→4 j, Δ 257 reps; effet fréquence +305, effet contenu -48). Résidu non attribué (période récente): 1171 reps (100 % du volume)."
+      "title": "Scénario: continuité de pratique si le rythme tient",
+      "body": "Si tu maintiens environ 3,7 séances enregistrées par semaine pendant 21 jours, le scénario arithmétique donne ≈11,1 journées entraînées — sous l’hypothèse que le rythme et la couverture d’enregistrement restent comparables. Hypothèses: maintien d’environ 3,7 séances/semaine; couverture d’enregistrement comparable. Scénario déterministe sous hypothèse de maintien du rythme. Pas de fourchette statistique artificielle."
     }
   ],
   "dropped": [
+    {
+      "kind": "disc_family_fade",
+      "reason": "score",
+      "informativeValue": 65,
+      "contentClass": "analytical",
+      "title": "Relevés de genoux aux parallèles s'efface de ton tronc"
+    },
     {
       "kind": "disc_rest_assoc",
       "reason": "cap",
@@ -463,14 +509,14 @@
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 43,
+      "informativeValue": 44,
       "contentClass": "analytical",
       "title": "Tractions australiennes — prise large pronation : un niveau plus haut se répète"
     },
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 43,
+      "informativeValue": 44,
       "contentClass": "analytical",
       "title": "Dips : un niveau plus haut se répète"
     },
@@ -484,7 +530,7 @@
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 39,
+      "informativeValue": 40,
       "contentClass": "analytical",
       "title": "Pompes inclinées : un ancien niveau est retrouvé"
     },
@@ -498,7 +544,7 @@
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 34,
+      "informativeValue": 35,
       "contentClass": "analytical",
       "title": "Curl marteau : la charge change à volume tenu"
     },
@@ -510,18 +556,18 @@
       "title": "Ces 7 jours deviennent un nouveau point d'ancrage dans ton historique"
     },
     {
-      "kind": "disc_no_running",
-      "reason": "score",
-      "informativeValue": 26,
-      "contentClass": "analytical",
-      "title": "La charge de ces 7 jours provient entièrement des exercices de renforcement"
-    },
-    {
       "kind": "disc_muscle_share_shift",
       "reason": "cap",
       "informativeValue": 21,
       "contentClass": "descriptive",
       "title": "La part attribuée aux gainage/tronc a augmenté plus vite que le volume global"
+    },
+    {
+      "kind": "disc_no_running",
+      "reason": "score",
+      "informativeValue": 20,
+      "contentClass": "analytical",
+      "title": "Aucune course n’est enregistrée ces 7 jours"
     },
     {
       "kind": "disc_muscle_now",
@@ -538,53 +584,60 @@
       "title": "La poussée domine nettement le tirage de ces 7 jours"
     },
     {
-      "kind": "disc_quarter_profile",
-      "reason": "abstain_low_value",
-      "informativeValue": 6,
-      "contentClass": "analytical",
-      "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux : il devient identifiable par son profil"
-    },
-    {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 6,
+      "informativeValue": 7,
       "contentClass": "analytical",
       "title": "Tractions pronation (ligne vue jusqu’au 30 octobre 2026) : le niveau historique se maintient"
     },
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 6,
+      "informativeValue": 7,
+      "contentClass": "analytical",
+      "title": "Tractions australiennes — prise pronation : le niveau historique se maintient"
+    },
+    {
+      "kind": "disc_format_consolidation",
+      "reason": "cap",
+      "informativeValue": 7,
       "contentClass": "analytical",
       "title": "Relevés de genoux à la barre (ligne vue jusqu’au 30 octobre 2026) : un ancien niveau est retrouvé"
     },
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 6,
+      "informativeValue": 7,
       "contentClass": "analytical",
       "title": "Relevés de genoux aux parallèles : un ancien niveau est retrouvé"
     },
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 6,
+      "informativeValue": 7,
       "contentClass": "analytical",
       "title": "Tractions pronation (ligne vue jusqu’au 26 octobre 2026) : le niveau historique se maintient"
     },
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 6,
+      "informativeValue": 7,
       "contentClass": "analytical",
       "title": "Relevés de genoux à la barre (ligne vue jusqu’au 26 octobre 2026) : un ancien niveau est retrouvé"
     },
     {
       "kind": "disc_format_consolidation",
       "reason": "cap",
-      "informativeValue": 6,
+      "informativeValue": 7,
       "contentClass": "analytical",
       "title": "Pompes déclinées : un niveau plus bas se stabilise"
+    },
+    {
+      "kind": "disc_quarter_profile",
+      "reason": "abstain_low_value",
+      "informativeValue": 6,
+      "contentClass": "analytical",
+      "title": "Ton entraînement actuel n'est pas seulement plus ou moins volumineux : il devient identifiable par son profil"
     },
     {
       "kind": "disc_plan_data_insufficient",
@@ -631,7 +684,7 @@
     {
       "kind": "disc_volume_shape",
       "reason": "editorial_gate",
-      "informativeValue": 49,
+      "informativeValue": 53,
       "contentClass": "descriptive",
       "title": "Le rythme de ces 7 jours reste lisible par rapport à ton habitude"
     },
@@ -661,14 +714,14 @@
       "reason": "insight_validation:internal_chip",
       "informativeValue": 82,
       "contentClass": "analytical",
-      "title": "Ces 7 jours sont au-dessus du rythme de renforcement d'avant"
+      "title": "Ces 7 jours : plus de répétitions par journée entraînée que sur les 30 jours d'avant"
     },
     {
       "kind": "disc_th_repertoire_journey",
       "reason": "insight_validation:internal_chip",
       "informativeValue": 64,
       "contentClass": "analytical",
-      "title": "Élévations latérales a quitté cette fenêtre"
+      "title": "Élévations latérales : aucune répétition enregistrée sur cette fenêtre"
     }
   ],
   "reliabilityNotes": [
@@ -676,8 +729,8 @@
       "kind": "disc_plan_data_insufficient",
       "contentClass": "methodology_limit",
       "title": "Suivi de plan : preuve historique indisponible",
-      "summary": "Aucun jour de cette fenêtre n’a de plan figé (snapshot) : un taux d’adhérence au programme prévu ne peut pas être calculé. 4 jours documentent seulement le réalisé (reconstruction). Les expositions et trajectoires restent lisibles à part.",
-      "evidence": "snapshots=0 · reconstruct=4",
+      "summary": "Aucun jour de cette fenêtre n’a de plan figé : un taux d’adhérence au programme prévu ne peut pas être calculé. 4 jours documentent seulement le réalisé. Les expositions et trajectoires restent lisibles à part.",
+      "evidence": "aucun jour de plan figé · 4 jours de réalisé seul",
       "metrics": {
         "snapshotDayCount": 0,
         "reconstructDayCount": 4,
@@ -689,8 +742,8 @@
       "kind": "disc_muscle_ledger_limits",
       "contentClass": "methodology_limit",
       "title": "Limites du compte musculaire sur cette fenêtre",
-      "summary": "Aucun jour snapshot suffisant (0) : aucune affirmation sur les groupes musculaires « prévus » historiques. 36 % des reps sont multi-principales (exposition possible, volume non isolé par muscle).",
-      "evidence": "snapshots=0 · multiShare=35.9",
+      "summary": "Aucun jour de plan figé suffisant (0) : aucune affirmation sur les groupes musculaires « prévus » historiques. 36 % des reps sont multi-principales (exposition possible, volume non isolé par muscle).",
+      "evidence": "0 jour de plan figé · part multi-principale 36 %",
       "metrics": {
         "snapshotDayCount": 0,
         "reconstructDayCount": null,
@@ -702,7 +755,7 @@
       "kind": "disc_program_revision_journal_limit",
       "contentClass": "methodology_limit",
       "title": "Historique de révisions de programme indisponible",
-      "summary": "Aucun journal P3.4 n’est encore enregistré pour cette copie : les versions applicables aux journées anciennes ne peuvent pas être démontrées. Les snapshots P3.3 déjà prouvés restent la seule preuve de plan figé.",
+      "summary": "Aucun journal de révisions n’est encore enregistré pour cette copie : les versions applicables aux journées anciennes ne peuvent pas être démontrées. Les plans figés déjà prouvés jour par jour restent la seule preuve de programme prévu.",
       "evidence": "journal_absent",
       "metrics": {
         "snapshotDayCount": null,

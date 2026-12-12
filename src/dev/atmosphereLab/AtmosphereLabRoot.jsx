@@ -1,7 +1,28 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AnimatedBackground from '../../components/ui/AnimatedBackground';
+import { AuthProvider, useAuth } from '../../context/AuthContext';
+import { AppLockProvider, useAppLock } from '../../context/AppLockContext';
 import AtmosphereStage from './AtmosphereStage';
 import SceneStudio from './SceneStudio';
+import {
+  loadUnlockAppearance,
+  resolveAtmosphereUnlockMode,
+  saveUnlockAppearance
+} from './unlock/unlockAppearanceStore';
+import {
+  beginCanonicalUnlock,
+  completeCanonicalUnlockWithCode,
+  executeAuthorizedExit
+} from './unlock/unlockCanonicalFlow';
+import UnlockPinPanel from './unlock/UnlockPinPanel';
+import LockForgotRecovery from '../../components/appLock/LockForgotRecovery';
+import { isIsolatedMutationHostEnabled, isolatedMutationAuth } from './sportMutationGateway';
+import {
+  AtmosphereSportHostProvider,
+  readAtmosphereMutationHostMode,
+  useAtmosphereSportHost
+} from './AtmosphereSportHost';
+import { isolatedIdbMutationAuth } from './sportCanonicalMutations';
 import { defaultPalette, extractPaletteFromUrl } from './colorEngine';
 import {
   createPlaybackClock,
@@ -33,7 +54,12 @@ import {
   resolveWallpaperEntry
 } from './wallpaperCatalog';
 import { createAtmosphereSportFixture } from './sportFixtures';
-import { loadAtmosphereSportBundle } from './sportDataGateway';
+import {
+  buildAtmosphereSportDiagnosticExport,
+  loadAtmosphereSportBundle
+} from './sportDataGateway';
+import { buildPreferredAtmosphereLabUrl } from './atmosphereOrigin';
+import { subscribeSportInvalidation } from './sportProgramResolve';
 import MediaConnectionStudio from './MediaConnectionStudio';
 import {
   appFamilyFromSourceId,
@@ -90,11 +116,54 @@ function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
   );
 }
 
-export default function AtmosphereLabRoot() {
+function AtmosphereLabRootInner() {
+  const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
+  const appLock = useAppLock();
   const [pack, setPack] = useState(() => loadScenePack());
   const [dirty, setDirty] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [immersive, setImmersive] = useState(true);
+  const [unlockAppearance, setUnlockAppearance] = useState(() => loadUnlockAppearance());
+  const [emergencyPinOpen, setEmergencyPinOpen] = useState(false);
+  const [lockForgotOpen, setLockForgotOpen] = useState(false);
+  const unlockMode = resolveAtmosphereUnlockMode();
+  const experimentalLock = unlockMode === 'experimental';
+  const sportHost = useAtmosphereSportHost();
+  const mutationHostMode = sportHost?.mode || readAtmosphereMutationHostMode();
+  const isolatedMutations = mutationHostMode !== 'none' || isIsolatedMutationHostEnabled();
+
+  useEffect(() => {
+    const onForgot = () => setLockForgotOpen(true);
+    window.addEventListener('momentum:atmosphere-lock-forgot', onForgot);
+    return () => window.removeEventListener('momentum:atmosphere-lock-forgot', onForgot);
+  }, []);
+
+  const runEmergencyUnlock = useCallback(async () => {
+    const decision = await beginCanonicalUnlock({
+      appLock,
+      isAuthenticated: Boolean(isAuthenticated),
+      mode: unlockMode === 'off' ? 'preview' : unlockMode,
+      previewOnly: unlockMode !== 'experimental',
+      intent: 'emergency',
+      treatAsLockScreen: true
+    });
+    if (decision.action === 'preview-ok') {
+      // Quitter le Lab ≠ contourner App Lock : sortie lab seulement
+      executeAuthorizedExit('navigate-home', { reason: 'lab-exit-not-security-bypass' });
+      return;
+    }
+    if (decision.action === 'require-auth') {
+      window.location.href = '/?returnAtmosphere=1';
+      return;
+    }
+    if (decision.action === 'show-pin') {
+      setEmergencyPinOpen(true);
+      return;
+    }
+    if (decision.action === 'navigate-home') {
+      executeAuthorizedExit('navigate-home', { reason: 'emergency-no-code' });
+    }
+  }, [appLock, isAuthenticated, unlockMode]);
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [bgIndex, setBgIndex] = useState(0);
   const [fading, setFading] = useState(false);
@@ -210,13 +279,84 @@ export default function AtmosphereLabRoot() {
 
   useEffect(() => {
     let cancelled = false;
-    loadAtmosphereSportBundle().then((bundle) => {
-      if (!cancelled) setSportBundle(bundle);
+    let timer = null;
+    let attempt = 0;
+    const identity = {
+      currentUser,
+      isAuthenticated,
+      authLoading
+    };
+    const run = () => {
+      loadAtmosphereSportBundle(undefined, identity).then((bundle) => {
+        if (cancelled) return;
+        setSportBundle(bundle);
+        try {
+          window.__ATM_SPORT_BUNDLE__ = {
+            mode: bundle?.mode,
+            availability: bundle?.availability,
+            scopeKey: bundle?.scopeKey,
+            error: bundle?.error,
+            origin: bundle?.origin,
+            identity: bundle?.identity,
+            coverage: bundle?.coverage || null,
+            programContext: bundle?.programContext || null,
+            sessionName: bundle?.session?.programName || null,
+            sessionSource: bundle?.session?.source || null
+          };
+        } catch {
+          /* ignore */
+        }
+        // Pas de polling permanent : retries courts uniquement pendant authLoading / init
+        if (
+          (bundle?.mode === 'loading' || bundle?.availability === 'loading') &&
+          attempt < 8
+        ) {
+          attempt += 1;
+          timer = window.setTimeout(run, 400 + attempt * 200);
+        }
+      });
+    };
+    run();
+    const onVis = () => {
+      if (document.visibilityState === 'visible') {
+        attempt = 0;
+        run();
+      }
+    };
+    const exportDiag = async () => {
+      const diag = await buildAtmosphereSportDiagnosticExport(identity, 'atmosphere');
+      try {
+        window.__ATM_SPORT_DIAG__ = diag;
+        console.info('[Atmosphere] diagnostic sport', diag);
+      } catch {
+        /* ignore */
+      }
+      return diag;
+    };
+    window.__ATM_EXPORT_SPORT_DIAG__ = exportDiag;
+    const onRetry = () => {
+      attempt = 0;
+      run();
+    };
+    window.addEventListener('atm-sport-retry', onRetry);
+    document.addEventListener('visibilitychange', onVis);
+    const unsubInvalidate = subscribeSportInvalidation(() => {
+      attempt = 0;
+      run();
     });
     return () => {
       cancelled = true;
+      if (timer) window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('atm-sport-retry', onRetry);
+      unsubInvalidate?.();
+      try {
+        delete window.__ATM_EXPORT_SPORT_DIAG__;
+      } catch {
+        /* ignore */
+      }
     };
-  }, []);
+  }, [currentUser, isAuthenticated, authLoading]);
 
   useEffect(() => {
     const onVis = () => setPageVisible(document.visibilityState === 'visible');
@@ -784,18 +924,145 @@ export default function AtmosphereLabRoot() {
         previewPlayback={editMode ? previewPlayback : null}
         sportFixture={sportFixture}
         onSportFixtureChange={setSportFixture}
-        sportBundle={sportBundle}
+        sportBundle={
+          isolatedMutations && sportBundle
+            ? {
+                ...sportBundle,
+                auth: {
+                  ...(mutationHostMode === 'idb-isolated'
+                    ? isolatedIdbMutationAuth()
+                    : isolatedMutationAuth()),
+                  liveGate: sportBundle.auth,
+                  privacyLocked: Boolean(sportHost?.privacyLocked),
+                  allowSensitiveRead: sportHost?.allowSensitiveRead !== false
+                },
+                // UNLOCK-20 : masquer données si App Lock actif
+                ...(sportHost?.privacyLocked
+                  ? { session: null, challenges: null, gtg: null, data: null, privacyRedacted: true }
+                  : {})
+              }
+            : sportHost?.privacyLocked && sportBundle
+              ? {
+                  ...sportBundle,
+                  session: null,
+                  challenges: null,
+                  gtg: null,
+                  data: null,
+                  privacyRedacted: true,
+                  auth: { ...sportBundle.auth, privacyLocked: true, canMutate: false, allowPersist: false }
+                }
+              : sportBundle
+        }
         onOpenMediaConnection={() => setMediaStudioOpen(true)}
+        unlockAppearance={unlockAppearance}
+        appLock={appLock}
+        isAuthenticated={Boolean(isAuthenticated)}
+        onRequireAuth={() => {
+          window.location.href = '/?returnAtmosphere=1';
+        }}
+        unlockPreviewOnly={unlockMode !== 'experimental'}
+      />
+      <UnlockPinPanel
+        open={emergencyPinOpen}
+        mode={appLock?.record?.mode || 'pin4'}
+        presentation={unlockAppearance?.pinPresentation || 'glass'}
+        previewOnly={false}
+        lockoutRemainingMs={appLock?.lockoutRemainingMs || 0}
+        shakeToken={appLock?.shakeToken || 0}
+        onCancel={() => setEmergencyPinOpen(false)}
+        onForgot={() => {
+          setEmergencyPinOpen(false);
+          setLockForgotOpen(true);
+        }}
+        onSubmit={async (code) => {
+          const res = await completeCanonicalUnlockWithCode(appLock, code);
+          if (res?.success) {
+            setEmergencyPinOpen(false);
+            executeAuthorizedExit('navigate-home', { reason: 'emergency-app-lock-code' });
+          }
+          return res;
+        }}
+      />
+      <LockForgotRecovery
+        isOpen={lockForgotOpen}
+        onClose={() => setLockForgotOpen(false)}
+        defaultEmail={currentUser?.email || ''}
+        lockMode={appLock?.record?.mode || 'pin4'}
       />
       {scene?.background?.showVeil !== false ? <div className="atm-veil" /> : null}
 
+      {sportBundle && sportBundle.mode !== 'canonical-readonly' && sportBundle.mode !== 'loading' ? (
+        <div className="atm-sport-context-banner" role="status" data-testid="atm-sport-context-banner">
+          <strong>{sportBundle.userMessage?.title || 'Impossible d’accéder à tes données Sport.'}</strong>
+          <span>{sportBundle.userMessage?.body || ''}</span>
+          <div className="atm-sport-context-actions">
+            {sportBundle.error === 'auth_identity_missing' ||
+            sportBundle.technicalError === 'auth_identity_missing' ? (
+              <button
+                type="button"
+                className="atm-chip"
+                onClick={() => {
+                  window.location.href = `/?returnAtmosphere=1`;
+                }}
+              >
+                Se connecter à Momentum
+              </button>
+            ) : null}
+            {!sportBundle.origin?.matchesPreferred && sportBundle.origin?.isLoopback ? (
+              <button
+                type="button"
+                className="atm-chip"
+                onClick={() => {
+                  const url = sportBundle?.origin?.preferredLabUrl || buildPreferredAtmosphereLabUrl();
+                  if (url) window.location.href = url;
+                }}
+              >
+                Ouvrir sur localhost
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="atm-chip"
+              onClick={() => window.dispatchEvent(new CustomEvent('atm-sport-retry'))}
+            >
+              Réessayer
+            </button>
+            <button
+              type="button"
+              className="atm-chip"
+              onClick={() => window.__ATM_EXPORT_SPORT_DIAG__?.()}
+            >
+              Diagnostic
+            </button>
+            <details className="atm-sport-details">
+              <summary>Détails</summary>
+              <code>
+                {sportBundle.technicalError || sportBundle.error || sportBundle.mode}
+                {sportBundle.origin?.origin ? ` · ${sportBundle.origin.origin}` : ''}
+                {sportBundle.scopeKey ? ` · scope ${sportBundle.scopeKey}` : ''}
+              </code>
+            </details>
+          </div>
+        </div>
+      ) : null}
+
       <header className="atm-chrome" data-testid="atmosphere-chrome">
-        <h1>Atmosphere Lab · A3.2</h1>
+        <h1>Atmosphere Lab · R017</h1>
         <div className="atm-chrome-actions">
           <span className="atm-badge" data-kind={isLive ? 'live' : 'sim'}>
             {isLive ? 'Media Bridge live' : `Bridge · ${mode}`}
           </span>
           <span className="atm-badge">{autoReason !== 'active' ? `Auto · ${autoReason}` : scene?.name}</span>
+          {experimentalLock ? (
+            <span className="atm-badge" data-kind="live">
+              A4 preview
+            </span>
+          ) : null}
+          {isolatedMutations ? (
+            <span className="atm-badge" data-kind="live">
+              Mutations isolées
+            </span>
+          ) : null}
           <button type="button" data-on={controlAllowed ? '1' : '0'} onClick={toggleConsent}>
             Commandes {controlAllowed ? 'ON' : 'OFF'}
           </button>
@@ -832,6 +1099,17 @@ export default function AtmosphereLabRoot() {
             title="Afficher ou masquer la barre d'outils Atmosphere (pas Google Chrome)"
           >
             {immersive ? 'Interface' : 'Immersif'}
+          </button>
+          <button
+            type="button"
+            className="atm-chip"
+            data-testid="atm-unlock-emergency"
+            title="Secours = même parcours canonique (UNLOCK-18) — ne contourne jamais le code"
+            onClick={() => {
+              void runEmergencyUnlock();
+            }}
+          >
+            Déverrouiller (secours)
           </button>
           <button type="button" className="atm-lab-exit" onClick={requestExitLab}>
             Quitter
@@ -918,6 +1196,12 @@ export default function AtmosphereLabRoot() {
             }}
             onDiscardAndClose={discardAndClose}
             onExitLab={requestExitLab}
+            unlockAppearance={unlockAppearance}
+            onUnlockAppearanceChange={(next) => {
+              const saved = saveUnlockAppearance(next);
+              setUnlockAppearance(saved);
+            }}
+            appLock={appLock}
           />
         </>
       ) : null}
@@ -1024,5 +1308,17 @@ export default function AtmosphereLabRoot() {
         }}
       />
     </div>
+  );
+}
+
+export default function AtmosphereLabRoot() {
+  return (
+    <AuthProvider>
+      <AppLockProvider>
+        <AtmosphereSportHostProvider>
+          <AtmosphereLabRootInner />
+        </AtmosphereSportHostProvider>
+      </AppLockProvider>
+    </AuthProvider>
   );
 }

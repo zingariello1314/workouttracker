@@ -1,0 +1,156 @@
+{
+  "revision": "R017",
+  "capturedAt": "2026-12-12T05:34:00.000Z",
+  "commit": null,
+  "methodNote": "Distinguish implemented / unit-tested / Chromium-observed / user-validated. This export marks each.",
+  "verdicts": {
+    "programme_actif": "GO_PARTIAL",
+    "actualisation": "PARTIAL",
+    "reconciliation": "GO_PARTIAL_PROG04",
+    "calendrier": "PARTIAL",
+    "widgets_adaptatifs": "PARTIAL_LAYOUT_MATRIX",
+    "mutations_repositories_reels": "GO_PARTIAL_IDB_ISOLATED",
+    "persistance": "GO_PARTIAL_IDB_ISOLATED",
+    "equivalence_xp": "NO-GO",
+    "securite": "GO_PARTIAL",
+    "performances": "NO-GO",
+    "A3_globale": "NO-GO",
+    "unlock_studio": "GO_EXPERIMENTAL",
+    "securite_deverrouillage": "GO_PARTIAL_UNLOCK18_19",
+    "equivalence_historique": "PARTIAL",
+    "loading_studio": "GO_EXPERIMENTAL",
+    "transitions": "PARTIAL",
+    "preparation_A43": "GO_PREP",
+    "integration_definitive": "NO-GO"
+  },
+  "tests": {
+    "unitTotalThisPass": 34,
+    "files": {
+      "sportCanonicalMutations.test.js": "3/3 LocalWorkoutRepository + fake-indexeddb",
+      "unlockCanonicalFlow.test.js": "5/5",
+      "loadingModels.test.js": "4/4",
+      "atmosphereCalendarLayoutMatrix.test.js": "8/8",
+      "sportProgramResolve.reconcile.test.js": "3/3 PROG-04",
+      "sportMutationGateway.test.js": "5/5 Memory retained",
+      "unlockAppearanceStore.test.js": "pass",
+      "sportProgramResolve.test.js": "pass"
+    },
+    "chromiumObserved": {
+      "loadingStudioTab": true,
+      "loadingModelsL01toL07": true,
+      "unlockEmergencyButtonPresent": true,
+      "sceneStudioChargementTab": true,
+      "verticalMutationSportTodayReload": false,
+      "perf30m": false,
+      "websocketCampaign": false
+    }
+  },
+  "A_mutations": {
+    "memoryHarness": "retained for unit only",
+    "idbHarness": {
+      "module": "src/dev/atmosphereLab/sportCanonicalMutations.js",
+      "repository": "LocalWorkoutRepository",
+      "scopePrefix": "atm-iso-",
+      "defaultScope": "atm-iso-r017",
+      "forbiddenScopes": ["main", "admin", "default"],
+      "ops": ["toggleCheck", "setReps", "setWeight", "addExceptional", "gtgAddPass", "noteSessionXp", "wipeIsolatedScope"],
+      "invalidation": "publishSportInvalidation",
+      "flag": "atmosphereMutateIdb=1",
+      "liveUserCanMutate": false,
+      "personalProfileWrites": false
+    },
+    "host": {
+      "module": "AtmosphereSportHost.jsx",
+      "providers": ["AuthProvider", "AppLockProvider", "AtmosphereSportHostProvider"],
+      "productionLockScreenSwap": false
+    },
+    "verticalChromiumPath": "open — requires isolated Chromium profile + Sport UI compare",
+    "xpEquivalence": "NO-GO — QuietQuest engine not wired to isolated harness"
+  },
+  "B_program_calendar": {
+    "PROG04": {
+      "autofillObsolete": "autofill-recalculated",
+      "autofillSame": "autofill-kept",
+      "manual": "manual-preserved",
+      "realization": "realization-preserved",
+      "historySaved": "history-preserved"
+    },
+    "e2eSportProgramAtmosphere": "open",
+    "calendarGarmin": "wired R016; day-by-day Sport diff still open",
+    "layoutMatrix": {
+      "unitCases": 8,
+      "cellPxRange": [12, 36],
+      "chromiumOverlapMeasure": "prior R016 0 overlaps @ 562x356 retained"
+    }
+  },
+  "C_unlock": {
+    "UNLOCK18": {
+      "fix": "emergency and primary converge on beginCanonicalUnlock",
+      "bypassFixed": true,
+      "unitProof": "unlockCanonicalFlow.test.js emergency+code → show-pin"
+    },
+    "UNLOCK19": {
+      "preview": "atmosphereLockPreview=1 appearance only",
+      "experimental": "atmosphereExperimentalLock=1 real App Lock",
+      "previewDoesNotEnableExperimental": true
+    },
+    "UNLOCK20": {
+      "privacyRedaction": "session/challenges/gtg/data null when appLock.isLocked",
+      "chromiumLockedState": "not re-run this pass on isolated account"
+    },
+    "UNLOCK21": {
+      "handoff": "sessionStorage momentum.atmosphere.unlockHandoff before navigate"
+    },
+    "UNLOCK22": {
+      "recovery": "LockForgotRecovery mounted; Code oublié from PIN panel"
+    },
+    "modesDocumented": ["disabled", "pin4", "pin6", "alphanumeric"]
+  },
+  "D_unlock_studio": {
+    "models": ["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09"],
+    "chromiumCapturesPerModel": "partial — studio verified prior; multi-bg polish open"
+  },
+  "E_loading_studio": {
+    "models": ["L01", "L02", "L03", "L04", "L05", "L06", "L07"],
+    "honestProgress": true,
+    "fakePercent": false,
+    "artificialDelay": false,
+    "chromiumTabObserved": true,
+    "wiredIntoAppBoot": false,
+    "note": "Studio + models delivered; not yet the production boot screen"
+  },
+  "F_perf_security": {
+    "PERF01_30m": "not executed",
+    "websocketCampaign": "open",
+    "residualRisk": "PERF-01 / WS / live mutations / XP equivalence"
+  },
+  "G_registry_new": {
+    "MUT-01": "idb_harness_delivered",
+    "MUT-02": "vertical_chromium_open",
+    "MUT-03": "open",
+    "PROG-04": "reconcile_rules_delivered",
+    "UNLOCK-18": "fixed_unit",
+    "UNLOCK-19": "fixed",
+    "UNLOCK-20": "wired_redaction",
+    "UNLOCK-21": "handoff_sessionStorage",
+    "UNLOCK-22": "LockForgotRecovery_wired",
+    "UNLOCK-23": "partial",
+    "UNLOCK-24": "modes_preserved_untested_full_matrix",
+    "LOAD-04": "L01-L07_delivered",
+    "LOAD-05": "studio_delivered",
+    "LOAD-06": "honest_progress_enforced",
+    "LOAD-07": "measures_open"
+  },
+  "H_user_instructions": {
+    "lab": "http://localhost:3001/?atmosphereLab=1",
+    "previewOnly": "&atmosphereLockPreview=1",
+    "experimentalLock": "&atmosphereExperimentalLock=1",
+    "mutationsMemory": "&atmosphereMutateIsolated=1",
+    "mutationsIdbIsolated": "&atmosphereMutateIdb=1 (scope atm-iso-r017 only)",
+    "unlockStudio": "Scene Studio → Déverrouillage",
+    "loadingStudio": "Scene Studio → Chargement",
+    "emergency": "same canonical path as primary — PIN if configured in experimental",
+    "returnOld": "remove experimental flags / localStorage momentum.atmosphere.experimentalLock",
+    "never": "do not run tests on personal PIN or personal workout scope"
+  }
+}

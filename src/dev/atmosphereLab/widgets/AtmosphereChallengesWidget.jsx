@@ -73,8 +73,9 @@ export default function AtmosphereChallengesWidget({
                 <div className="atm-challenge-meta">
                   <strong>{c.title}</strong>
                   <small>
-                    {c.progress}/{c.target} {c.unit} · {c.type || c.mode}
-                    {c.activityType ? ` · ${c.activityType}` : ''}
+                    {c.progress}/{c.target}
+                    {c.unit ? ` ${c.unit}` : ''}
+                    {c.mode === 'auto' ? ' · automatique' : c.mode === 'manual' ? ' · manuel' : ''}
                   </small>
                   <div className="atm-challenge-bar" aria-hidden>
                     <i style={{ width: `${pct}%` }} />

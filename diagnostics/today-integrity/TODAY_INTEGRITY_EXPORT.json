@@ -1,0 +1,73 @@
+{
+  "schema": "momentum.today-integrity.v2",
+  "generatedAt": "2026-12-12T05:00:00.000Z",
+  "baseRevision": "3ac91a82",
+  "personalDbTouched": false,
+  "closure": "NO-GO absolute withdrawn for isolated persistence; GO conditional pending optional personal verify",
+  "newError": {
+    "message": "SESSION_DRAFT_STILL_DIRTY",
+    "uiToast": "Échec de la sauvegarde / Erreur lors de la sauvegarde des exercices",
+    "type": "Error",
+    "source": "src/context/WorkoutContext/hooks/useWorkoutExercises.js#saveSessionDraft",
+    "trigger": "edit detailed sets then Save",
+    "classification": "regression_aggravated_by_v1_sync_card_bump",
+    "idbOftenAlreadyAcked": true
+  },
+  "rootCauses": [
+    {
+      "id": "post_save_stale_react_view",
+      "status": "confirmed_v1",
+      "fix": "lastConfirmedPersistRef + resolveSessionViewData"
+    },
+    {
+      "id": "silent_set_panel_no_card_bump",
+      "status": "confirmed_v1",
+      "fix": "silent + exerciseId"
+    },
+    {
+      "id": "sync_bump_during_setstate_reentrancy",
+      "status": "confirmed_v2",
+      "summary": "persist() inside setDraftSets updater + sync bumpExerciseUi → races with save stale loop",
+      "fix": "queueMicrotask persist + deferred UI bumps; stale-after-ack non-destructive"
+    },
+    {
+      "id": "bridge_clear_on_reps_only",
+      "status": "confirmed_v2_risk",
+      "summary": "clearing bridge on equal totals alone could drop distinct set structures",
+      "fix": "sessionRealizationFingerprint / shouldClearPersistBridge"
+    }
+  ],
+  "e2e": {
+    "spec": "tests/e2e/today-integrity-save.spec.js",
+    "config": "playwright.today-integrity.config.js",
+    "port": 3028,
+    "result": "PASS",
+    "artifact": "diagnostics/today-integrity/E2E_SETS_ONLY_SAVE.json",
+    "values": {
+      "beforeSave": { "prono": "30/6", "supi": "20/4", "hyper": "48" },
+      "afterSave": { "prono": "30/6", "supi": "20/4", "hyper": "48" },
+      "afterReload": { "prono": "30/6", "supi": "20/4", "hyper": "48" },
+      "afterNav": { "prono": "30", "hyper": "48" }
+    }
+  },
+  "unitTests": { "count": 22, "result": "22/22 passed" },
+  "verdicts": {
+    "sync_ui": "GO",
+    "total_sets_consistency": "GO",
+    "persistence_isolated": "GO",
+    "persist_bridge": "GO",
+    "error_handling": "GO_conditional",
+    "session_load": "GO",
+    "performance": "GO_targeted",
+    "overall_close": "GO_continue_optional_personal_verify"
+  },
+  "filesTouchedV2": [
+    "src/components/tabs/TodayTab/components/ExerciseSetDetailPanel.jsx",
+    "src/context/WorkoutContext/hooks/useWorkoutExercises.js",
+    "src/context/WorkoutContext/hooks/sessionViewResolve.js",
+    "src/components/tabs/TodayTab.jsx",
+    "src/context/WorkoutContext.jsx",
+    "tests/e2e/today-integrity-save.spec.js",
+    "playwright.today-integrity.config.js"
+  ]
+}

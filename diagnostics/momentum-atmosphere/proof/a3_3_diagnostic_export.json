@@ -1,0 +1,103 @@
+{
+  "mission": "A3.3",
+  "revision": "a3.3-local-uncommitted",
+  "generatedAt": "2026-12-12T03:20:00+01:00",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "labUrl": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "browserTab": "054631",
+    "videoEvidence": "Enregistrement de l'écran 2026-12-12 025350.mp4 (~251s)",
+    "gitCommit": null
+  },
+  "browserProofs": {
+    "mediaPlayerNullState": {
+      "id": "MEDIA-07",
+      "before": "Uncaught TypeError Cannot read properties of null (reading 'state') at MediaPlayer.jsx:184",
+      "after": "playerEmpty=0 title=Catamaran / TSAWER without crash; selected=null handled",
+      "status": "closed_browser_verified"
+    },
+    "calendarEmptyGrid": {
+      "id": "CAL-05",
+      "before": "Fixture badge, no cells, opaque empty widget",
+      "after": "31 cells visible min 39×39px; day numbers 1–31; grid data-testid=atm-cal-grid",
+      "status": "closed_browser_verified"
+    },
+    "calendarCanonical": {
+      "id": ["CAL-06", "DATA-01"],
+      "after": "data-source=canonical scope=main; badge CANONIQUE; no silent fixture",
+      "june2026": { "sessions": 22, "intensityCells": 22, "stripesVisible": true },
+      "july2026": { "sessions": 20, "levelsPresent": ["0", "1", "2"] },
+      "december2026ThisProfile": {
+        "sessions": 0,
+        "note": "Cursor Chromium IDB main ends ~June 2026; user personal browser has Oct–Dec — not a fixture fallback"
+      },
+      "status": "mitigated_browser_verified"
+    },
+    "reactKeySpread": {
+      "id": "REACT-01",
+      "fix": "key={layerKey} explicit; key removed from spread common",
+      "status": "fixed_code_awaiting_console_recheck"
+    },
+    "errorBoundary": {
+      "id": "RES-01",
+      "fix": "WidgetErrorBoundary around player/calendar/session/challenges/gtg",
+      "status": "fixed_code"
+    }
+  },
+  "rootCauses": [
+    {
+      "id": "RC-MEDIA-07-NULL-SELECTED",
+      "summary": "selected={mediaState||null} + selected.state without guard in play button render",
+      "fix": "playbackState = selected?.state || 'paused'; null-safe empty/noMeta contract"
+    },
+    {
+      "id": "RC-CAL-05-CSS-COLLAPSE",
+      "summary": "Fixture/sport grids lacked min sizes / columns → 0×0 cells",
+      "fix": "grid-template-columns + min-height 18–140px + always-render sport grid when canonical months exist"
+    },
+    {
+      "id": "RC-CAL-06-LOADSTATE-INIT",
+      "summary": "useState(sportBundle?.mode) left loadState='canonical-readonly' so months never built despite data",
+      "fix": "normalize initial/effect state to 'canonical' when mode+data present; no silent fixture"
+    },
+    {
+      "id": "RC-CAL-07-WRONG-SCALE",
+      "summary": "A3.2 used heatmap 0–4 colors instead of Sport scorebook ramp 1–7",
+      "fix": "atmosphereCalendarCells.js + calendarSportScorebookBackground(u)"
+    }
+  ],
+  "unitTests": {
+    "atmosphereCalendarCells": "5 passed",
+    "sportDataGateway": "5 passed",
+    "wsAuth": "4 passed (prior)"
+  },
+  "anomalyRegister": [
+    { "id": "MEDIA-07", "status": "closed_browser_verified" },
+    { "id": "RES-01", "status": "mitigated" },
+    { "id": "REACT-01", "status": "mitigated" },
+    { "id": "DIAG-01", "status": "open", "note": "contentscript MaxListeners — likely extension; Chromium clean compare pending" },
+    { "id": "CAL-05", "status": "closed_browser_verified" },
+    { "id": "CAL-06", "status": "mitigated_browser_verified" },
+    { "id": "CAL-07", "status": "mitigated", "note": "ramp 1–7 wired; full CalendarHeatmap cell parity (Garmin/justifications) partial" },
+    { "id": "CAL-08", "status": "open_partial" },
+    { "id": "CAL-09", "status": "open_partial", "note": "stripes via CalendarDayDataStripes present on June cells" },
+    { "id": "CAL-10", "status": "open", "note": "full month stats tiles (kg, steps, sleep) not yet" },
+    { "id": "CAL-11", "status": "open_partial", "note": "day click panel minimal" },
+    { "id": "DATA-01", "status": "closed_browser_verified", "note": "no silent fixture in real mode" },
+    { "id": "DATA-02", "status": "mitigated", "note": "retries + visibility reload" },
+    { "id": "SPORT-05", "status": "open", "note": "mutations still gated" },
+    { "id": "UX-12", "status": "open" },
+    { "id": "UX-13", "status": "open" },
+    { "id": "PERF-01", "status": "open", "note": "30min runner not executed" }
+  ],
+  "verdicts": {
+    "resilience": "GO_CONDITIONAL",
+    "calendarGrid": "GO_BROWSER",
+    "calendarFullParity": "NO_GO_PARTIAL",
+    "businessMutations": "NO_GO",
+    "security": "GO_PARTIAL_WS",
+    "performance30m": "NO_GO_NOT_RUN",
+    "a3Closure": "NO_GO",
+    "a4": "FORBIDDEN"
+  }
+}
