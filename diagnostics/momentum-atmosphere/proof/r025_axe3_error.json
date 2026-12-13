@@ -1,0 +1,4 @@
+{
+  "error": "page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.\n    at eval (eval at evaluate (:290:30), <anonymous>:19:46)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+  "at": "2026-12-13T03:38:30.297Z"
+}

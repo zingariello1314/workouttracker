@@ -804,7 +804,7 @@ function useQuietQuestEngineImpl() {
     persistFullSnapshot({ validations: arr });
   }, [persistFullSnapshot]);
 
-  const updateUserXP = (delta) => {
+  const updateUserXP = useCallback((delta) => {
     if (!delta) return;
     setUserData((prev) => {
       let currentXP = (prev.currentXP || 0) + delta;
@@ -828,7 +828,63 @@ function useQuietQuestEngineImpl() {
       }
       return next;
     });
-  };
+  }, []);
+
+  /** Dédup des awards Sport→XP (Lab recipe / Enregistrer) — même courbe que updateUserXP. */
+  const sportXpDedupeRef = useRef(new Set());
+
+  const awardSportSessionXp = useCallback(
+    async ({ dateStr, amount = 10, sourceKey = 'session', origin = 'sport' } = {}) => {
+      if (!amount) {
+        return { ok: true, awarded: false, amount: 0, currentXP: userDataRef.current?.currentXP ?? 0 };
+      }
+      const day = dateStr || getTodayDateStr();
+      const dedupeId = `${userIdRef.current}|${day}|${sourceKey}`;
+      if (sportXpDedupeRef.current.has(dedupeId)) {
+        return {
+          ok: true,
+          awarded: false,
+          deduped: true,
+          amount: 0,
+          currentXP: userDataRef.current?.currentXP ?? 0,
+          engine: 'updateUserXP',
+          origin
+        };
+      }
+      // Attendre la fin du load pour ne pas perdre l’XP au remount Lab→shell.
+      const t0 = Date.now();
+      while (isLoadingRef.current && Date.now() - t0 < 20000) {
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      if (sportXpDedupeRef.current.has(dedupeId)) {
+        return {
+          ok: true,
+          awarded: false,
+          deduped: true,
+          amount: 0,
+          currentXP: userDataRef.current?.currentXP ?? 0,
+          engine: 'updateUserXP',
+          origin
+        };
+      }
+      sportXpDedupeRef.current.add(dedupeId);
+      const xpBefore = userDataRef.current?.currentXP ?? 0;
+      updateUserXP(amount);
+      // Laisser setState + put IDB se matérialiser avant lecture preuve.
+      await new Promise((r) => setTimeout(r, 80));
+      return {
+        ok: true,
+        awarded: true,
+        deferred: false,
+        amount,
+        xpBefore,
+        currentXP: xpBefore + amount,
+        engine: 'updateUserXP',
+        origin
+      };
+    },
+    [updateUserXP]
+  );
 
   // Version memoized de getQuestsForDate avec cache (inclut prayerLocation pour tri des quêtes prière)
   const getQuestsForDateMemoized = useMemo(() => {
@@ -1053,11 +1109,14 @@ function useQuietQuestEngineImpl() {
     setAllQuests,
     userData,
     setUserData,
+    userId,
     validations, // Les validations fonctionnent pour zingariello aussi
     dailyPerformances, // Les performances fonctionnent pour zingariello aussi
     validationsByDate,
     isQuestCompletedOnDate,
     toggleQuestValidation, // La validation fonctionne pour zingariello aussi
+    updateUserXP,
+    awardSportSessionXp,
     deleteQuest,
     recalcDailyPerformanceForDate,
     getQuestsForDate: getQuestsForDateMemoized,
@@ -1071,6 +1130,35 @@ function useQuietQuestEngineImpl() {
 
 export function QuietQuestProvider({ children }) {
   const value = useQuietQuestEngineImpl();
+
+  // Pont diagnostic / Lab : expose le moteur vivant (pas le bridge isolé atm-iso-xp-).
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const api = {
+      updateUserXP: value.updateUserXP,
+      awardSportSessionXp: value.awardSportSessionXp,
+      toggleQuestValidation: value.toggleQuestValidation,
+      userData: value.userData,
+      userId: value.userId,
+      isLoading: value.isLoading,
+      todayDate: value.todayDate
+    };
+    window.__QUIET_QUEST__ = api;
+    window.__QQ_ENGINE__ = api;
+    return () => {
+      if (window.__QUIET_QUEST__ === api) delete window.__QUIET_QUEST__;
+      if (window.__QQ_ENGINE__ === api) delete window.__QQ_ENGINE__;
+    };
+  }, [
+    value.updateUserXP,
+    value.awardSportSessionXp,
+    value.toggleQuestValidation,
+    value.userData,
+    value.userId,
+    value.isLoading,
+    value.todayDate
+  ]);
+
   return createElement(QuietQuestContext.Provider, { value }, children);
 }
 

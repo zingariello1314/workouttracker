@@ -1,0 +1,18 @@
+{
+  "revision": "R023",
+  "writtenAt": "2026-12-12T23:20:00Z",
+  "existingRunners": {
+    "scripts/atmosphere/a1c_perf_lab.mjs": "REST latency only (health/snapshot), no 30-min soak, no frame metrics -> cannot satisfy PERF-01",
+    "scripts/f70l-perf-benchmark.mjs": "unrelated (F70L)"
+  },
+  "newRunner": "scripts/atmosphere/r023_perf01_runner.mjs",
+  "environment": {
+    "build": "vite build --outDir dist-r023 (2m44s, OK)",
+    "server": "vite preview --outDir dist-r023 --host 127.0.0.1 --port 5173 (non-HMR; 5173 is in backend ALLOWED_ORIGINS)",
+    "browser": "Playwright chromium headless 1920x1080",
+    "caveat": "Concurrent vite dev server (:3001) and backend (:8000) from the user session were running and share CPU; headless chromium, not GPU-validated real browser.",
+    "caveat2": "First sample shows hasLab=false and 73 DOM nodes: page at /?atmosphereLab=1 on the prod build likely sits on boot/auth screen (401 console error); this soak therefore measures the app shell, not a proven Atmosphere scene render. A4 boot/unlock not replayed."
+  },
+  "perfOutput": "r023_perf01.json (incremental, status=running until ~30 min after startedAt)",
+  "firstAttemptNote": "First launch (2026-12-12T23:11Z) died after 1 sample (child killed when the tool shell was backgrounded); relaunched detached at 23:15:46Z. Only the relaunch counts."
+}

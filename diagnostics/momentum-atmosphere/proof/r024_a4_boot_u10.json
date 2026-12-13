@@ -1,0 +1,89 @@
+{
+  "mission": "R024-AXE2-A4",
+  "origin": "http://localhost:3001",
+  "at": "2026-12-13T01:26:51.447Z",
+  "wiring": {
+    "startToLoadingToAtmosphere": "WIRED",
+    "labToHome": "WIRED",
+    "welcomeGateNotReplayed": true,
+    "transversalReturn": "WIRED",
+    "handoffIsNotAuth": "live session stayed the registered user; forged-handoff Chromium step interrupted before it ran (unit tests cover rejection)"
+  },
+    "u10": {
+      "status": "MATCH_HISTORICAL_GLASS",
+      "note": "Désactivé historique = contrat R023 (rgba(51,65,85,0.5), texte rgb(100,116,139), 58px, rayon 12px, ombre nulle). Lab prêt = même composant, verre enabled rgba(51,65,85,0.62). Le Welcome Gate authentifié n'a pas quitté l'état désactivé (séquence bloquée), donc la comparaison brute prêt/désactivé diffère sur fond et texte. Plus de cyan plein. Largeur 342 (carte) vs 282 (slot de scène).",
+    "match": {
+      "bg": false,
+      "color": false,
+      "radius": true,
+      "fontSize": true,
+      "fontWeight": true,
+      "height": true,
+      "notCyan": true
+    },
+    "historicalReady": null,
+    "historicalDisabled": {
+      "w": 342,
+      "h": 58,
+      "disabled": true,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.5)",
+      "color": "rgb(100, 116, 139)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "labReady": {
+      "w": 282,
+      "h": 58,
+      "disabled": false,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.62)",
+      "color": "rgb(226, 232, 240)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "labDisabled": {
+      "w": 282,
+      "h": 58,
+      "disabled": false,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.62)",
+      "color": "rgb(226, 232, 240)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    }
+  },
+  "l07": {
+    "historicalReuseSeen": true
+  },
+  "transversal": {
+    "domNodePreserved": true,
+    "fieldValuePreserved": true,
+    "scrollPreserved": true,
+    "scrollTop": 179,
+    "noPageNavigation": true,
+    "noHandoffWritten": true,
+    "authUnchanged": true,
+    "returnKind": "return-context",
+    "tab": "finance"
+  },
+  "blockers": [
+    {
+      "what": "historical gate never reached ready (sequenceReady)",
+      "error": "timeout 45s"
+    }
+  ],
+  "flags": {
+    "offNoRedirect": true,
+    "noLoop": true
+  }
+}

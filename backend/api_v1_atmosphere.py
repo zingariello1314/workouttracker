@@ -121,7 +121,9 @@ async def lab_session_delete(
     await media_bridge.set_control_allowed(False)
     await audio_engine.stop_capture()
     audio_engine.get_audio_state().consent = False
-    return {"ok": True, "invalidated": True}
+    closed_m = await media_bridge.force_close_subscribers("session_ended")
+    closed_a = await audio_engine.force_close_audio_subscribers("session_ended")
+    return {"ok": True, "invalidated": True, "wsSignaled": closed_m + closed_a}
 
 
 @router.get("/lab/session")
@@ -278,8 +280,10 @@ async def kill_switch(
     set_control_flag(False)
     set_audio_flag(False)
     invalidate_lab_session()
+    closed_m = await media_bridge.force_close_subscribers("kill_switch")
+    closed_a = await audio_engine.force_close_audio_subscribers("kill_switch")
     await media_bridge.stop_poller()
-    return {"ok": True, "killed": True}
+    return {"ok": True, "killed": True, "wsSignaled": closed_m + closed_a}
 
 
 # ── Audio ─────────────────────────────────────────────────────────────────
@@ -337,30 +341,60 @@ async def audio_stop(
 # ── WebSockets ────────────────────────────────────────────────────────────
 
 
+def _ws_extract_lab_token(websocket: WebSocket) -> Optional[str]:
+    """Bearer header ou sous-protocole `atm.<token>` — jamais ?token= (§16)."""
+    auth = websocket.headers.get("authorization")
+    if auth and auth.lower().startswith("bearer "):
+        return auth[7:].strip() or None
+    # Navigateur : pas d’Authorization custom → Sec-WebSocket-Protocol
+    for proto in websocket.headers.get("sec-websocket-protocol", "").split(","):
+        p = proto.strip()
+        if p.lower().startswith("atm."):
+            return p[4:].strip() or None
+    # §16 : refuser explicitement le jeton en query string (logs / Referer / historique)
+    if websocket.query_params.get("token"):
+        return None
+    return None
+
+
 @router.websocket("/media/ws")
 @router.websocket("/ws/media")
 async def ws_media(websocket: WebSocket):
     if not _ws_origin_ok(websocket) or not _ws_loopback(websocket):
         await websocket.close(code=1008)
         return
-    # Auth réelle (Bearer header ou ?token=) — Origin/loopback seuls ne suffisent pas (A2C / A2-14)
-    token = websocket.headers.get("authorization")
-    if token and token.lower().startswith("bearer "):
-        token = token[7:].strip()
-    else:
-        token = websocket.query_params.get("token")
+    token = _ws_extract_lab_token(websocket)
     sess = verify_ws_token(token)
     if sess is None:
         await websocket.close(code=1008)
         return
-    await websocket.accept()
+    # Renvoyer le sous-protocole choisi si le client l’a proposé
+    chosen = None
+    for proto in websocket.headers.get("sec-websocket-protocol", "").split(","):
+        p = proto.strip()
+        if p.lower().startswith("atm."):
+            chosen = p
+            break
+    if chosen:
+        await websocket.accept(subprotocol=chosen)
+    else:
+        await websocket.accept()
     q = await media_bridge.subscribe()
     try:
         while True:
+            if get_session() is None:
+                await websocket.close(code=1008)
+                break
             try:
                 snap = await asyncio.wait_for(q.get(), timeout=25.0)
+                if isinstance(snap, dict) and snap.get("type") in {"session_ended", "kill_switch"}:
+                    await websocket.close(code=1008)
+                    break
                 await websocket.send_json(snap)
             except asyncio.TimeoutError:
+                if get_session() is None:
+                    await websocket.close(code=1008)
+                    break
                 await websocket.send_json({"type": "ping"})
             try:
                 raw = await asyncio.wait_for(websocket.receive_text(), timeout=0.01)
@@ -382,16 +416,21 @@ async def ws_audio(websocket: WebSocket):
     if not _ws_origin_ok(websocket) or not _ws_loopback(websocket):
         await websocket.close(code=1008)
         return
-    token = websocket.headers.get("authorization")
-    if token and token.lower().startswith("bearer "):
-        token = token[7:].strip()
-    else:
-        token = websocket.query_params.get("token")
+    token = _ws_extract_lab_token(websocket)
     sess = verify_ws_token(token)
     if sess is None or not sess.audio_allowed:
         await websocket.close(code=1008)
         return
-    await websocket.accept()
+    chosen = None
+    for proto in websocket.headers.get("sec-websocket-protocol", "").split(","):
+        p = proto.strip()
+        if p.lower().startswith("atm."):
+            chosen = p
+            break
+    if chosen:
+        await websocket.accept(subprotocol=chosen)
+    else:
+        await websocket.accept()
     try:
         audio_engine.set_main_loop(asyncio.get_running_loop())
     except Exception:  # noqa: BLE001
@@ -399,10 +438,19 @@ async def ws_audio(websocket: WebSocket):
     q = await audio_engine.subscribe_audio()
     try:
         while True:
+            if get_session() is None:
+                await websocket.close(code=1008)
+                break
             try:
                 feat = await asyncio.wait_for(q.get(), timeout=20.0)
+                if isinstance(feat, dict) and feat.get("type") in {"session_ended", "kill_switch"}:
+                    await websocket.close(code=1008)
+                    break
                 await websocket.send_json({"type": "audio", "payload": feat})
             except asyncio.TimeoutError:
+                if get_session() is None:
+                    await websocket.close(code=1008)
+                    break
                 await websocket.send_json({"type": "ping"})
     except WebSocketDisconnect:
         pass

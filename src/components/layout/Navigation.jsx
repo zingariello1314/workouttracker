@@ -192,6 +192,9 @@ const Navigation = () => {
                 }}
                 role="tab"
                 aria-selected={activeTab === tab.id}
+                aria-pressed={activeTab === tab.id}
+                data-filter-key="sportSubTab"
+                data-filter-value={tab.id}
                 aria-current={activeTab === tab.id ? 'page' : undefined}
                 className={`
                   flex items-center space-x-1 px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium

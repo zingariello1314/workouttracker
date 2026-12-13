@@ -1,0 +1,18 @@
+{
+  "lyrics": "GO",
+  "edge": "GO",
+  "wallpaper": "GO",
+  "cover": "GO",
+  "selects": "GO",
+  "proofs": [
+    "r025_lyrics_color.json",
+    "r025_lyrics_color.png",
+    "r025_edge_lighting.json",
+    "r025_wallpaper.json",
+    "r025_cover_flow.json",
+    "r025_cover_flow.png",
+    "r025_selects_open.json",
+    "r025_selects_open.png"
+  ],
+  "openGaps": []
+}

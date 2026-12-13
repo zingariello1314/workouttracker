@@ -1,0 +1,35 @@
+{
+  "revision": "R025",
+  "mission": "cover-flow-motion",
+  "at": "2026-12-13T03:44:10.315Z",
+  "origin": "http://127.0.0.1:3001",
+  "status": "GO",
+  "depth": {
+    "itemCount": 3,
+    "rotations": [
+      "0.0",
+      "-38.0",
+      "-76.0"
+    ],
+    "has3d": true
+  },
+  "perspective": {
+    "value": "1200",
+    "pass": true
+  },
+  "inertia": {
+    "before": "translate3d(0px, 0px, 40px) rotateY(0deg) scale(1)",
+    "mid": "translate3d(-52.5963px, 2.20247px, 24.6594px) rotateY(20.8194deg) scale(0.879467)",
+    "after": "translate3d(-94.1864px, 3.94405px, 12.529px) rotateY(37.2821deg) scale(0.784156)",
+    "moved": true
+  },
+  "fit": {
+    "cover": true,
+    "contain": {
+      "fit": "contain",
+      "objectFit": "contain"
+    },
+    "pass": true
+  },
+  "present": true
+}

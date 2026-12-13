@@ -1,0 +1,88 @@
+{
+  "mission": "R023-AXE2",
+  "steps": [
+    {
+      "name": "identity",
+      "ok": true,
+      "username": "r023_mxl1f3ye",
+      "t": 1797117601501
+    },
+    {
+      "name": "inject-unlockButton-scene",
+      "injected": true,
+      "t": 1797117601600
+    },
+    {
+      "name": "loading-metrics(Lab LOAD-09)",
+      "metrics": {
+        "firstUseful": 50,
+        "startedAt": 5202.9000000059605,
+        "layers": {
+          "immediate": "ready",
+          "interactive": "pending",
+          "media": "pending",
+          "sport": "pending"
+        },
+        "progress": {
+          "kind": "determined",
+          "ratio": 0.25,
+          "label": "Chargement…",
+          "ready": false,
+          "layers": {
+            "immediate": "ready",
+            "interactive": "pending",
+            "media": "pending",
+            "sport": "pending"
+          }
+        }
+      },
+      "t": 1797117607068
+    },
+    {
+      "name": "lab-u10-button",
+      "visible": true,
+      "model": "U10",
+      "t": 1797117609991
+    },
+    {
+      "name": "historical-welcome-gate",
+      "legacyVisible": true,
+      "url": "http://localhost:3002/",
+      "t": 1797117613885
+    },
+    {
+      "name": "experimental-click",
+      "pinOpen": false,
+      "url": "http://localhost:3002/",
+      "t": 1797117642498
+    },
+    {
+      "name": "after-navigate",
+      "url": "http://localhost:3002/",
+      "welcomeGateReplayed": false,
+      "t": 1797117659681
+    }
+  ],
+  "shots": {
+    "lab_full_preview": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_lab_full_preview.png",
+    "u10_lab_button": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_u10_lab_button.png",
+    "welcome_gate_full": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_welcome_gate_full.png",
+    "u10_historical_button": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_u10_historical_button.png",
+    "experimental_lab": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_experimental_lab.png",
+    "experimental_after_click": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_experimental_after_click.png",
+    "home_after_unlock": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r023_home_after_unlock.png"
+  },
+  "firstBlocker": null,
+  "at": "2026-12-12T23:19:53.464Z",
+  "historicalStyle": {
+    "w": 342,
+    "h": 58,
+    "radius": "12px",
+    "bg": "rgba(51, 65, 85, 0.5)",
+    "color": "rgb(100, 116, 139)",
+    "font": "600 15px / 22.5px -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+    "border": "1px solid rgba(71, 85, 105, 0.4)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "welcomeGateReplayedAfterAtmosphereUnlock": false
+}

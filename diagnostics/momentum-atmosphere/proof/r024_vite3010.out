@@ -1,0 +1,108 @@
+
+  VITE v4.5.14  ready in 599 ms
+
+  ➜  Local:   http://127.0.0.1:3010/
+01:01:41 [vite] hmr update /src/components/appLock/MomentumLegacyUnlockButton.jsx
+01:06:38 [vite] hmr update /src/components/ui/MomentumWelcomeGateSteps.jsx, /src/index.css
+01:06:40 [vite] page reload src/dev/atmosphereLab/loading/LoadingPreview.jsx
+01:06:57 [vite] page reload src/dev/atmosphereLab/unlock/UnlockButton.jsx
+01:07:33 [vite] page reload src/dev/atmosphereLab/loading/LoadingPreview.jsx
+01:07:39 [vite] page reload src/dev/atmosphereLab/unlock/UnlockButton.jsx
+01:08:24 [vite] page reload src/dev/atmosphereLab/unlock/UnlockButton.jsx
+01:10:16 [vite] page reload src/dev/atmosphereLab/boot/atmosphereReturnContext.js
+01:10:20 [vite] page reload src/dev/atmosphereLab/loading/loadingBootHost.test.js
+01:11:06 [vite] page reload src/dev/atmosphereLab/loading/loadingBootHost.test.js
+01:13:25 [vite] page reload src/dev/atmosphereLab/loading/loadingBootHost.test.js
+01:17:55 [vite] hmr update /src/components/appLock/MomentumLegacyUnlockButton.jsx, /src/index.css
+02:07:26 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:08:25 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:09:20 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:13:08 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:13:08 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+02:14:48 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+02:14:52 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx, /src/index.css
+02:14:52 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+02:18:13 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:37:13 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:37:14 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:38:47 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:38:47 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:38:58 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+02:39:06 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+02:39:16 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+02:39:24 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+02:39:51 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+02:40:23 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:40:28 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+02:40:42 [vite] hmr invalidate /src/context/WorkoutContext.jsx Could not Fast Refresh ("WorkoutContext" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+02:40:42 [vite] hmr update /src/App.jsx, /src/index.css, /src/components/github/GitHubOAuthLanding.jsx, /src/components/quests/QuestStretchSyncBridge.jsx, /src/components/AuthPage.jsx, /src/components/layout/Header.jsx, /src/components/spotify/SpotifyOAuthLanding.jsx, /src/components/tabs/ProgramTab.jsx, /src/features/profileQuestionnaire/ProfileQuestionnaireModal.jsx, /src/components/sidebar/SidebarPremium.jsx, /src/components/sidebar/SpotifySidebarCard.jsx, /src/components/tabs/TodayTab/components/SportXPBar.jsx, /src/components/code/CodeXPBar.jsx, /src/components/dashboard/GlobalXPBar.jsx, /src/components/dashboard/DashboardGitHubCodeModule.jsx, /src/context/WorkoutContext.jsx, /src/components/sidebar/GradeArtCardOffer.jsx, /src/components/home/widgets/HomeXpBarWidget.jsx, /src/components/sidebar/ProfileCardSettings.jsx, /src/components/calendar/CalendarXpInsightsPanel.jsx, /src/components/tabs/TodayTab/components/PushupChallengeTodayPanel.jsx, /src/components/tabs/TodayTab/components/GtgTodaySchedulePanel.jsx, /src/components/home/widgets/HomeWeekWidget.jsx, /src/components/home/widgets/HomeMonthWidget.jsx, /src/components/home/widgets/HomeTodayExercisesWidget.jsx, /src/components/dashboard/DashboardQuestsModule.jsx, /src/components/home/widgets/HomeStatsWidget.jsx, /src/components/dashboard/DashboardLearningModule.jsx, /src/components/dashboard/DashboardBooksModule.jsx, /src/components/dashboard/DashboardCombinedActivityCalendar.jsx, /src/components/dashboard/DashboardFinanceModule.jsx, /src/components/dashboard/DashboardMomentumBlock.jsx, /src/components/dashboard/DashboardGarminSportRecapBlock.jsx, /src/components/tabs/TodayTab.jsx, /src/components/sidebar/historical/SidebarSportPlanningModule.jsx, /src/components/garmin/GarminRunningStatsCard.jsx, /src/components/dashboard/RunningTrophiesDashboardCompact.jsx, /src/components/sport/recap/RecapDailyTrendChartsBlock.jsx, /src/components/garmin/GarminWalkingStatsCard.jsx, /src/components/CalendarHeatmap.jsx, /src/components/sport/recap/RecapStrengthStatsCard.jsx, /src/components/sidebar/historical/SidebarSportCalendarModule.jsx, /src/components/sidebar/historical/SidebarBodyRecapModule.jsx, /src/components/dashboard/DashboardSportPeriodInsights.jsx, /src/components/tabs/TodayTab/components/CircuitsTodaySection.jsx, /src/components/modals/JustificationModal.jsx, /src/components/modals/AddExceptionalExerciseModal.jsx, /src/components/tabs/TodayTab/components/DayJustificationButton.jsx, /src/components/tabs/TodayTab/components/ApeProposalsPanel.jsx, /src/components/tabs/TodayTab/components/StretchList.jsx, /src/components/tabs/TodayTab/components/StretchItem.jsx, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/components/sidebar/historical/SidebarDailyQuestsModule.jsx, /src/components/sidebar/historical/SidebarFinanceSnapshotModule.jsx
+02:41:11 [vite] hmr invalidate /src/features/profileQuestionnaire/ProfileQuestionnaireModal.jsx Could not Fast Refresh ("registerProfileQuestionnaireOpenHandler" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+02:41:11 [vite] hmr update /src/App.jsx, /src/index.css
+02:41:24 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:41:54 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:41:56 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+02:42:25 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:42:25 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+02:43:33 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:43:34 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+02:43:37 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+02:43:39 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+02:44:13 [vite] page reload src/services/workout/__tests__/workoutAggregateCloudSync.test.js
+02:44:22 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:44:42 [vite] page reload src/services/workout/__tests__/workoutAggregateCloudSync.test.js
+02:44:47 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:45:17 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:46:03 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:46:40 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:47:15 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:48:33 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+02:48:34 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:49:39 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:51:12 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:52:18 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:53:13 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+02:53:54 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+02:59:03 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+03:00:10 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereBootLoading.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:01:39 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereBootLoading.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:03:17 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereBootLoading.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:03:18 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereBootLoading.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:05:12 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:05:55 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:06:41 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:08:18 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+03:08:28 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:14:05 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+03:14:49 [vite] hmr update /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx, /src/index.css
+03:14:49 [vite] hmr update /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx, /src/index.css
+03:19:12 [vite] hmr update /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx, /src/index.css
+03:19:30 [vite] hmr update /src/App.jsx, /src/index.css
+03:19:31 [vite] hmr update /src/App.jsx, /src/index.css
+03:19:45 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+03:21:40 [vite] hmr update /src/App.jsx, /src/index.css
+03:21:41 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+03:24:02 [vite] hmr update /src/components/layout/Navigation.jsx, /src/index.css
+03:31:18 [vite] page reload src/components/tabs/SettingsTab/settingsGroups.js
+03:31:18 [vite] page reload src/components/tabs/SettingsTab/settingsGroups.js
+03:42:47 [vite] page reload src/components/tabs/SettingsTab/components/AtmosphereExperimentalSettings.jsx
+03:51:05 [vite] page reload src/dev/atmosphereLab/boot/atmosphereBootFlags.test.js
+03:53:49 [vite] page reload src/dev/atmosphereLab/boot/atmosphereBootFlags.test.js
+03:57:06 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+04:04:40 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx, /src/index.css
+04:05:43 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+04:05:43 [vite] hmr update /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx, /src/index.css
+04:06:12 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+04:06:30 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx, /src/index.css
+04:08:30 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+04:08:33 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+04:08:33 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+04:08:37 [vite] hmr update /src/dev/atmosphereLab/SceneStudio.jsx, /src/index.css
+04:12:43 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+04:12:44 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+04:12:47 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+04:14:22 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+04:15:23 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+04:20:35 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+04:21:27 [vite] hmr update /src/context/WorkoutContext.jsx, /src/index.css
+04:25:43 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+04:27:45 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css

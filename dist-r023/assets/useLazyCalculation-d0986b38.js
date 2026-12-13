@@ -1,0 +1,1 @@
+import{r as a}from"./spline-3d2e1144.js";import{dA as l}from"./index-9d3d3c64.js";const c=l.module("useLazyCalculation");function m(e,r=!0,u=null,o=[]){return a.useMemo(()=>{if(!r)return u;try{return e()}catch(t){return c.error("[useLazyCalculation] Erreur calcul:",t),u}},[r,...o])}export{m as u};

@@ -170,16 +170,35 @@ export function createIsolatedIdbSportMutationHarness(opts = {}) {
     },
 
     /**
-     * XP isolé — journal local uniquement.
-     * L’équivalence QuietQuest live nécessite WorkoutProvider + moteur XP (hors écriture profil).
+     * XP — journal local + QuietQuest isolé si quietQuestUserId fourni (MUT-05).
+     * Jamais sur le compte personnel.
      */
-    async noteSessionXp(dateStr, amount = 10) {
+    async noteSessionXp(dateStr, amount = 10, { quietQuestUserId = null } = {}) {
       const gate = assertMutationAllowed(auth);
       if (!gate.ok) return gate;
       if (!xpLog.some((e) => e.dateStr === dateStr && e.kind === 'session')) {
-        xpLog.push({ dateStr, kind: 'session', amount, at: Date.now(), quietQuest: false });
+        xpLog.push({ dateStr, kind: 'session', amount, at: Date.now(), quietQuest: Boolean(quietQuestUserId) });
       }
-      return { ok: true, xpEntries: xpLog.filter((e) => e.dateStr === dateStr) };
+      let qq = null;
+      if (quietQuestUserId) {
+        try {
+          const { awardIsolatedSessionXp } = await import('./quietQuestXpBridge.js');
+          qq = await awardIsolatedSessionXp({
+            userId: quietQuestUserId,
+            dateStr,
+            amount,
+            sourceKey: 'session',
+            origin: 'atmosphere-isolated'
+          });
+        } catch (e) {
+          qq = { ok: false, reason: String(e?.message || e) };
+        }
+      }
+      return {
+        ok: true,
+        xpEntries: xpLog.filter((e) => e.dateStr === dateStr),
+        quietQuest: qq
+      };
     },
 
     async readRaw() {

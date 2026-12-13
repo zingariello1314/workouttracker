@@ -1,0 +1,188 @@
+{
+  "revision": "R020",
+  "capturedAt": "2026-12-12T22:45:00+01:00",
+  "labBadge": "Atmosphere Lab · R020",
+  "commit": null,
+  "methodNote": "Distinguish contract / implemented / wired / unit / Chromium DOM / Chromium vertical path / user-validated. No GO global. A3 remains NO-GO.",
+  "verdicts": {
+    "calendrier": "GO_PARTIAL_INTRINSIC_LAYOUT",
+    "marqueurs": "GO_PARTIAL_DOT_STRIPE",
+    "prescriptions_today": "GO_PARTIAL_UNITS",
+    "widgets_adaptatifs": "PARTIAL",
+    "programme_sans_F5": "OPEN",
+    "mutations_chromium": "NO-GO_ISOLATION_GATE",
+    "persistance": "GO_PARTIAL_IDB_HARNESS_ASSERTIONS",
+    "quietQuest": "PARTIAL_SHARED_MATH_NOT_FULL_ENGINE",
+    "A3_globale": "NO-GO",
+    "unlock_studio": "GO_EXPERIMENTAL",
+    "momentum_legacy_U10": "PARTIAL_UNLOCK31_OPEN",
+    "equivalence_historique": "PARTIAL",
+    "securite": "GO_PARTIAL",
+    "loading_studio": "PARTIAL",
+    "preparation_A43": "GO_PREP",
+    "performances": "NO-GO_PERF01_NOT_RUN",
+    "integration_definitive": "NO-GO",
+    "shell_studio": "GO_PARTIAL_REV01_FIXED",
+    "direction_artistique": "PARTIAL_CONTINUITY"
+  },
+  "calendar": {
+    "hypothesisR020": {
+      "id": "CAL-22",
+      "theory": "cellPx forced to MIN inside fractional tracks smaller than requiredMonthHeight → overlap",
+      "confirmedByDom": true,
+      "fix": "intrinsic month sizes → CSS gridTemplateRows/Columns minmax(required) → scroll only after correct composition"
+    },
+    "chromiumMeasure_3m_twoPlusOne": {
+      "url": "http://127.0.0.1:3001/?atmosphereLab=1&atmosphereCalLayoutDemo=1&_r020=1",
+      "box": { "w": 398.08, "h": 367.84 },
+      "chromeMeasuredPx": 84,
+      "cellPx": 22,
+      "layout": "two-plus-one",
+      "layoutMode": "manual",
+      "manualLayoutHonored": true,
+      "markerMode": "dot-stripe",
+      "contentH": 338,
+      "viewportH": 284,
+      "requiresVerticalScroll": true,
+      "warning": null,
+      "studioHint": "Composition plus haute que le cadre — défilement interne.",
+      "gridTemplateRows": "minmax(176px, auto) minmax(152px, auto)",
+      "gridTemplateColumns": "repeat(2, minmax(166px, 1fr))",
+      "monthRects": [
+        { "name": "octobre", "x": 18, "y": 350, "w": 189, "h": 176, "cells": 31, "markersPresent": 17 },
+        { "name": "novembre", "x": 217, "y": 350, "w": 189, "h": 176, "cells": 30, "markersPresent": 20 },
+        { "name": "décembre", "x": 18, "y": 536, "w": 388, "h": 152, "cells": 31, "markersPresent": 7 }
+      ],
+      "monthOverlapAreas": [],
+      "clip": [
+        { "gridW": 166, "monthW": 189, "clipped": false },
+        { "gridW": 166, "monthW": 189, "clipped": false },
+        { "gridW": 166, "monthW": 388, "clipped": false }
+      ],
+      "afterScrollBottom": {
+        "decemberFullyVisible": true,
+        "allReachableAfterScroll": true,
+        "scrollHeight": 342,
+        "clientHeight": 278
+      },
+      "flags": {
+        "meetsDeclaredCellMinimum": true,
+        "fitsWithoutScroll": false,
+        "hasUnintendedOverlapRisk": false,
+        "contentFullyReachable": true,
+        "readableDeprecatedAlias": true
+      },
+      "proofs": [
+        "diagnostics/momentum-atmosphere/proof/r020_lab_calendar_3m.png",
+        "diagnostics/momentum-atmosphere/proof/r020_lab_calendar_dec_scroll.png"
+      ]
+    },
+    "sportParityColors": {
+      "status": "partial_explained",
+      "samples": [
+        { "kind": "intensity", "level": "2", "note": "scorebook green — workout day" },
+        { "kind": "intensity", "level": "4", "note": "scorebook amber/orange — high volume" },
+        { "kind": "empty", "level": "0", "bg": "oklch blue-dark", "note": "no data — not a false intensity" },
+        { "kind": "data-only", "level": "0", "bg": "oklch cyan", "note": "Garmin/data stripes without workout intensity — expected Sport semantics" }
+      ],
+      "physicalMarkerColor": "#ff5c00",
+      "fullParityMatrix": "open"
+    },
+    "unitTests": {
+      "file": "src/dev/atmosphereLab/atmosphereCalendarLayoutMatrix.test.js",
+      "passed": 14
+    }
+  },
+  "todaySession": {
+    "consultationOnce": true,
+    "sampleLines": [
+      "Développé couché incliné aux haltères · 4 × 12",
+      "Pompes inclinées · 4 × 10",
+      "Wall sit · 4 × 1 min"
+    ],
+    "wallSitFixed": true,
+    "ids": ["SPORT-LAYOUT-04", "SPORT-LAYOUT-05"]
+  },
+  "mutations": {
+    "probeRevision": "chromiumIsolatedMutationProbe.js R020 assertions",
+    "hostActiveOnUrlWithMutateIdb": true,
+    "isolationAssert": {
+      "ok": false,
+      "reason": "product-stores-present",
+      "productStoresPresent": [
+        "QuietQuestDB",
+        "WorkoutTrackerContextDB",
+        "WorkoutTrackerDB"
+      ],
+      "wipeAllowed": false,
+      "note": "Premier point de divergence MUT-08 : le profil Chromium agent est le profil personnel Momentum, pas un contexte éphémère."
+    },
+    "probeRun": {
+      "ok": false,
+      "reason": "product-stores-present",
+      "steps": [{ "name": "isolation", "ok": false }],
+      "note": "Wipe et mutations refusés — correct. Pas de MUT-04 vertical validé."
+    },
+    "authDivergence": {
+      "readPath": "canonical-readonly works (scope main) — Auth session restored via rememberedUser / server tokens",
+      "mutatePathBlockedAt": "isolation gate before wipe (product IDB present)",
+      "not": "vague intermittent auth",
+      "localStorageEvidence": [
+        "momentum:rememberedUserId",
+        "momentum:serverAccessToken",
+        "momentum:serverRefreshToken"
+      ],
+      "requiredNext": "Chromium ephemeral profile without WorkoutTrackerDB/QuietQuestDB product stores, then atm-iso-* harness + real reload + Sport UI compare"
+    },
+    "quietQuest": {
+      "sharedXpMath": true,
+      "fullEngineWired": false,
+      "ids": ["MUT-05", "MUT-07", "MUT-08"]
+    }
+  },
+  "a4": {
+    "U10": "experimental unlock panel exists; UNLOCK-31 historical module side-by-side compare still open",
+    "loadingStudio": "signals host prep open",
+    "REV01": "Lab badge corrected to R020 (was stale R018/R019 label)"
+  },
+  "performance": {
+    "PERF01_30min": "not_executed",
+    "blocker": "No stable non-HMR 30-minute runner execution in this session; prior 8s ~59 FPS sample remains non-proof"
+  },
+  "anomalyRegistry": {
+    "reopenedOrKept": [
+      "CAL-19",
+      "CAL-20",
+      "CAL-21",
+      "CAL-14",
+      "SIZE-17",
+      "SIZE-18",
+      "SPORT-LAYOUT-04",
+      "MUT-04",
+      "MUT-05",
+      "MUT-06",
+      "UNLOCK-30",
+      "UNLOCK-31",
+      "PERF-01"
+    ],
+    "added": [
+      { "id": "CAL-22", "status": "mitigated_intrinsic_tracks", "obs": "hauteurs de pistes incompatibles avec cellPx forcé" },
+      { "id": "CAL-23", "status": "mitigated_dom_zero_overlap", "obs": "recouvrement mois — area=0 mesuré après fix" },
+      { "id": "CAL-24", "status": "fixed_flags_split", "obs": "readable auto-vrai séparé" },
+      { "id": "CAL-25", "status": "mitigated_thin_markers", "obs": "marqueurs jamais none" },
+      { "id": "CAL-26", "status": "fixed_manual_layout", "obs": "préférence manuelle honorée" },
+      { "id": "CAL-27", "status": "mitigated_chrome_dom", "obs": "chromeMeasuredPx=84 observé" },
+      { "id": "SPORT-LAYOUT-05", "status": "mitigated_units", "obs": "Wall sit 4×1 min" },
+      { "id": "MUT-07", "status": "open_assertions_ready", "obs": "assertions métier ; wipe bloqué sans isolation" },
+      { "id": "MUT-08", "status": "open_documented", "obs": "blocage = profil agent = stores produit" },
+      { "id": "REV-01", "status": "fixed", "obs": "badge R020" }
+    ]
+  },
+  "roadmap": {
+    "A0": "closed",
+    "A1": "closed_with_reserves",
+    "A2": "cross_polish",
+    "A3": "NO-GO",
+    "A4": "experimental_only"
+  }
+}

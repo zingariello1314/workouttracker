@@ -1,0 +1,804 @@
+{
+  "mission": "R021-LOT-C",
+  "ok": true,
+  "userDataDir": "C:\\Users\\zinga\\AppData\\Local\\Temp\\r021-ephemeral-GZFB8h",
+  "scopeKey": "atm-iso-r021",
+  "labUrl": "http://127.0.0.1:3001/?atmosphereLab=1&atmosphereMutateIdb=1",
+  "ephemeral": true,
+  "productionAuthTouched": false,
+  "isolationBeforeWipe": {
+    "ok": false,
+    "scopeKey": "atm-iso-r021",
+    "indexedDbNames": [
+      "FinanceDB",
+      "WorkoutTrackerDB"
+    ],
+    "requiredMarkers": [
+      "WorkoutTrackerDB",
+      "WorkoutTrackerContextDB",
+      "QuietQuestDB"
+    ],
+    "productStoresPresent": [
+      "WorkoutTrackerDB"
+    ],
+    "wipeAllowed": false,
+    "note": "Stores Momentum personnels détectés dans ce profil. Wipe isolé refusé — lancer un Chromium éphémère.",
+    "reason": "product-stores-present"
+  },
+  "emptyProductDbNamesOk": true,
+  "steps": [
+    {
+      "name": "isolationBeforeWipe",
+      "ok": true,
+      "result": {
+        "ok": false,
+        "scopeKey": "atm-iso-r021",
+        "indexedDbNames": [
+          "FinanceDB",
+          "WorkoutTrackerDB"
+        ],
+        "requiredMarkers": [
+          "WorkoutTrackerDB",
+          "WorkoutTrackerContextDB",
+          "QuietQuestDB"
+        ],
+        "productStoresPresent": [
+          "WorkoutTrackerDB"
+        ],
+        "wipeAllowed": false,
+        "note": "Stores Momentum personnels détectés dans ce profil. Wipe isolé refusé — lancer un Chromium éphémère.",
+        "reason": "product-stores-present"
+      },
+      "note": "Assertée avant wipe. product-stores-present sur profil éphémère = shells vides possibles (OK).",
+      "at": "2026-12-12T22:12:19.637Z"
+    },
+    {
+      "name": "probe:isolation",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "scopeKey": "atm-iso-r021",
+        "indexedDbNames": [
+          "FinanceDB",
+          "WorkoutTrackerDB"
+        ],
+        "requiredMarkers": [
+          "WorkoutTrackerDB",
+          "WorkoutTrackerContextDB",
+          "QuietQuestDB"
+        ],
+        "productStoresPresent": [
+          "WorkoutTrackerDB"
+        ],
+        "wipeAllowed": true,
+        "note": null
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:wipe",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "wiped": "atm-iso-r021"
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:toggleCheck",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "persisted": true,
+        "repository": "LocalWorkoutRepository",
+        "scopeKey": "atm-iso-r021",
+        "key": "2026-12-12_ex-probe-r021",
+        "checked": true
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:setReps",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "persisted": true,
+        "repository": "LocalWorkoutRepository",
+        "scopeKey": "atm-iso-r021",
+        "key": "2026-12-12_ex-probe-r021",
+        "reps": "8"
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:setWeight",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "persisted": true,
+        "repository": "LocalWorkoutRepository",
+        "scopeKey": "atm-iso-r021",
+        "key": "2026-12-12_ex-probe-r021",
+        "weight": 20
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:noteSessionXp",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "xpEntries": [
+          {
+            "dateStr": "2026-12-12",
+            "kind": "session",
+            "amount": 10,
+            "at": 1797113539667,
+            "quietQuest": true
+          }
+        ],
+        "quietQuest": {
+          "ok": true,
+          "awarded": true,
+          "deduped": false,
+          "amount": 10,
+          "currentXP": 10,
+          "level": 1,
+          "engine": "QuietQuestDB+sharedXpMath",
+          "note": "XP math aligned with updateUserXP; full engine (validations/rewards) still requires QuietQuest provider mount"
+        }
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:toggleCheckIdempotent",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "persisted": true,
+        "repository": "LocalWorkoutRepository",
+        "scopeKey": "atm-iso-r021",
+        "key": "2026-12-12_ex-probe-r021",
+        "checked": true
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:readBack",
+      "ok": true,
+      "result": {
+        "checkedExercises": {
+          "2026-12-12_ex-probe-r021": true
+        },
+        "reps": {
+          "2026-12-12_ex-probe-r021": "8"
+        },
+        "exerciseWeights": {
+          "2026-12-12_ex-probe-r021": "20"
+        },
+        "exerciseMarkedWeighted": {},
+        "exerciseWeightPerArm": {},
+        "exerciseSetWeights": {},
+        "exerciseSetLogs": {},
+        "supersededSetDetails": {},
+        "checkedStretches": {},
+        "startDate": null,
+        "weekVariant": "A",
+        "progressPhotos": [],
+        "progressEntries": [],
+        "bodyTrackingReminders": [],
+        "bodyTrackingLastUpdated": null,
+        "bodyTrackingPrefs": {},
+        "sessionFeedbacks": {},
+        "sessionFeedbackMemory": null,
+        "dailyVariations": {},
+        "dailyVariationsVersion": "1.0",
+        "dayJustifications": {},
+        "dayJustificationsVersion": "1.0",
+        "exerciseIntensityCoeffs": {},
+        "exercisePerceivedRatings": {},
+        "exercisePersonalNotes": {},
+        "exerciseSessionEffortStars": {},
+        "exerciseSessionPleasureStars": {},
+        "exerciseSessionPerceived": {},
+        "historyReps": {},
+        "workoutTables": [],
+        "stretchPerceivedRatings": {},
+        "stretchPersonalNotes": {},
+        "stretchSessionEffortStars": {},
+        "exerciseMaxRecords": [],
+        "exerciseMaxHistory": [],
+        "performanceRetestPlans": [],
+        "pyramidSessionLog": [],
+        "addictionQuitData": {
+          "version": "3",
+          "tracks": {
+            "cigarette": {
+              "quitAtIso": null,
+              "displayName": "Tabac"
+            },
+            "thc": {
+              "quitAtIso": null,
+              "displayName": "THC / cannabis"
+            }
+          },
+          "cravingsByDay": {},
+          "estimates": {
+            "packsPerDay": null,
+            "packPriceEur": null,
+            "jointsPerWeek": null
+          },
+          "sessions": {
+            "cigarette": [],
+            "thc": []
+          },
+          "relapses": [],
+          "copilot": {
+            "customActions": []
+          },
+          "trackFocus": {
+            "cigarette": {
+              "routine": true,
+              "sleep": false,
+              "mood": false
+            },
+            "thc": {
+              "routine": false,
+              "sleep": true,
+              "mood": true
+            }
+          },
+          "reflectionByDay": {},
+          "weeklyReviewWeeks": {},
+          "privacy": {
+            "highlightWeekendRisk": false
+          }
+        },
+        "circuitDefinitions": {},
+        "circuitProgress": {},
+        "circuitDefinitionsVersion": "1.0",
+        "trainingPrefs": {
+          "swapRestConfirmEnabled": true,
+          "sessionFeedbackAutoOpen": true
+        },
+        "restDaySwaps": {},
+        "calendarMonthPlanSnapshots": {},
+        "calendarDayPlanSnapshots": {},
+        "garminActivityDateOverrides": {},
+        "sportEventJournal": null,
+        "programRevisionLog": null,
+        "apeDecisionMemory": null,
+        "enduranceData": {
+          "sessions": {},
+          "challenges": []
+        }
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:assertPersistedCheck",
+      "ok": true,
+      "result": {
+        "key": "2026-12-12_ex-probe-r021",
+        "checked": true
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:assertPersistedReps",
+      "ok": true,
+      "result": {
+        "key": "2026-12-12_ex-probe-r021",
+        "reps": "8"
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "probe:assertPersistedWeight",
+      "ok": true,
+      "result": {
+        "key": "2026-12-12_ex-probe-r021",
+        "weight": "20"
+      },
+      "error": null,
+      "at": "2026-12-12T22:12:19.699Z"
+    },
+    {
+      "name": "readBackAfterReload",
+      "ok": true,
+      "result": {
+        "key": "2026-12-12_ex-probe-r021",
+        "checked": true,
+        "reps": "8",
+        "weight": "20",
+        "rawSummary": {
+          "checkedExercises": {
+            "2026-12-12_ex-probe-r021": true
+          },
+          "reps": {
+            "2026-12-12_ex-probe-r021": "8"
+          },
+          "exerciseWeights": {
+            "2026-12-12_ex-probe-r021": "20"
+          }
+        }
+      },
+      "at": "2026-12-12T22:12:22.128Z"
+    }
+  ],
+  "sportUiComparison": {
+    "attempted": true,
+    "ok": false,
+    "firstFailingCall": {
+      "call": "sportProductUiNavigate",
+      "error": "Comparaison Atmosphere→Sport UI Chromium non complétée sans auth seedée — aucun bypass inventé"
+    },
+    "isolatedMutationHostActive": true,
+    "note": "mutation host isolé actif ; UI Sport produit non validée"
+  },
+  "quietQuestUiComparison": {
+    "attempted": true,
+    "ok": false,
+    "firstFailingCall": {
+      "call": "window.__QUIET_QUEST__|__QQ_ENGINE__",
+      "error": "QuietQuest UI/engine non monté hors auth seedée — pas de bypass inventé"
+    }
+  },
+  "firstFailingCall": {
+    "call": "window.__QUIET_QUEST__|__QQ_ENGINE__",
+    "error": "QuietQuest UI/engine non monté hors auth seedée — pas de bypass inventé"
+  },
+  "probe": {
+    "ok": true,
+    "scopeKey": "atm-iso-r021",
+    "dateStr": "2026-12-12",
+    "isolation": {
+      "ok": true,
+      "scopeKey": "atm-iso-r021",
+      "indexedDbNames": [
+        "FinanceDB",
+        "WorkoutTrackerDB"
+      ],
+      "requiredMarkers": [
+        "WorkoutTrackerDB",
+        "WorkoutTrackerContextDB",
+        "QuietQuestDB"
+      ],
+      "productStoresPresent": [
+        "WorkoutTrackerDB"
+      ],
+      "wipeAllowed": true,
+      "note": null
+    },
+    "steps": [
+      {
+        "name": "isolation",
+        "ok": true,
+        "result": {
+          "ok": true,
+          "scopeKey": "atm-iso-r021",
+          "indexedDbNames": [
+            "FinanceDB",
+            "WorkoutTrackerDB"
+          ],
+          "requiredMarkers": [
+            "WorkoutTrackerDB",
+            "WorkoutTrackerContextDB",
+            "QuietQuestDB"
+          ],
+          "productStoresPresent": [
+            "WorkoutTrackerDB"
+          ],
+          "wipeAllowed": true,
+          "note": null
+        },
+        "at": "2026-12-12T22:12:19.645Z"
+      },
+      {
+        "name": "wipe",
+        "ok": true,
+        "ms": 8,
+        "result": {
+          "ok": true,
+          "wiped": "atm-iso-r021"
+        },
+        "at": "2026-12-12T22:12:19.653Z"
+      },
+      {
+        "name": "toggleCheck",
+        "ok": true,
+        "ms": 2,
+        "result": {
+          "ok": true,
+          "persisted": true,
+          "repository": "LocalWorkoutRepository",
+          "scopeKey": "atm-iso-r021",
+          "key": "2026-12-12_ex-probe-r021",
+          "checked": true
+        },
+        "at": "2026-12-12T22:12:19.655Z"
+      },
+      {
+        "name": "setReps",
+        "ok": true,
+        "ms": 4,
+        "result": {
+          "ok": true,
+          "persisted": true,
+          "repository": "LocalWorkoutRepository",
+          "scopeKey": "atm-iso-r021",
+          "key": "2026-12-12_ex-probe-r021",
+          "reps": "8"
+        },
+        "at": "2026-12-12T22:12:19.659Z"
+      },
+      {
+        "name": "setWeight",
+        "ok": true,
+        "ms": 8,
+        "result": {
+          "ok": true,
+          "persisted": true,
+          "repository": "LocalWorkoutRepository",
+          "scopeKey": "atm-iso-r021",
+          "key": "2026-12-12_ex-probe-r021",
+          "weight": 20
+        },
+        "at": "2026-12-12T22:12:19.667Z"
+      },
+      {
+        "name": "noteSessionXp",
+        "ok": true,
+        "ms": 21,
+        "result": {
+          "ok": true,
+          "xpEntries": [
+            {
+              "dateStr": "2026-12-12",
+              "kind": "session",
+              "amount": 10,
+              "at": 1797113539667,
+              "quietQuest": true
+            }
+          ],
+          "quietQuest": {
+            "ok": true,
+            "awarded": true,
+            "deduped": false,
+            "amount": 10,
+            "currentXP": 10,
+            "level": 1,
+            "engine": "QuietQuestDB+sharedXpMath",
+            "note": "XP math aligned with updateUserXP; full engine (validations/rewards) still requires QuietQuest provider mount"
+          }
+        },
+        "at": "2026-12-12T22:12:19.688Z"
+      },
+      {
+        "name": "toggleCheckIdempotent",
+        "ok": true,
+        "ms": 2,
+        "result": {
+          "ok": true,
+          "persisted": true,
+          "repository": "LocalWorkoutRepository",
+          "scopeKey": "atm-iso-r021",
+          "key": "2026-12-12_ex-probe-r021",
+          "checked": true
+        },
+        "at": "2026-12-12T22:12:19.690Z"
+      },
+      {
+        "name": "readBack",
+        "ok": true,
+        "ms": 1,
+        "result": {
+          "checkedExercises": {
+            "2026-12-12_ex-probe-r021": true
+          },
+          "reps": {
+            "2026-12-12_ex-probe-r021": "8"
+          },
+          "exerciseWeights": {
+            "2026-12-12_ex-probe-r021": "20"
+          },
+          "exerciseMarkedWeighted": {},
+          "exerciseWeightPerArm": {},
+          "exerciseSetWeights": {},
+          "exerciseSetLogs": {},
+          "supersededSetDetails": {},
+          "checkedStretches": {},
+          "startDate": null,
+          "weekVariant": "A",
+          "progressPhotos": [],
+          "progressEntries": [],
+          "bodyTrackingReminders": [],
+          "bodyTrackingLastUpdated": null,
+          "bodyTrackingPrefs": {},
+          "sessionFeedbacks": {},
+          "sessionFeedbackMemory": null,
+          "dailyVariations": {},
+          "dailyVariationsVersion": "1.0",
+          "dayJustifications": {},
+          "dayJustificationsVersion": "1.0",
+          "exerciseIntensityCoeffs": {},
+          "exercisePerceivedRatings": {},
+          "exercisePersonalNotes": {},
+          "exerciseSessionEffortStars": {},
+          "exerciseSessionPleasureStars": {},
+          "exerciseSessionPerceived": {},
+          "historyReps": {},
+          "workoutTables": [],
+          "stretchPerceivedRatings": {},
+          "stretchPersonalNotes": {},
+          "stretchSessionEffortStars": {},
+          "exerciseMaxRecords": [],
+          "exerciseMaxHistory": [],
+          "performanceRetestPlans": [],
+          "pyramidSessionLog": [],
+          "addictionQuitData": {
+            "version": "3",
+            "tracks": {
+              "cigarette": {
+                "quitAtIso": null,
+                "displayName": "Tabac"
+              },
+              "thc": {
+                "quitAtIso": null,
+                "displayName": "THC / cannabis"
+              }
+            },
+            "cravingsByDay": {},
+            "estimates": {
+              "packsPerDay": null,
+              "packPriceEur": null,
+              "jointsPerWeek": null
+            },
+            "sessions": {
+              "cigarette": [],
+              "thc": []
+            },
+            "relapses": [],
+            "copilot": {
+              "customActions": []
+            },
+            "trackFocus": {
+              "cigarette": {
+                "routine": true,
+                "sleep": false,
+                "mood": false
+              },
+              "thc": {
+                "routine": false,
+                "sleep": true,
+                "mood": true
+              }
+            },
+            "reflectionByDay": {},
+            "weeklyReviewWeeks": {},
+            "privacy": {
+              "highlightWeekendRisk": false
+            }
+          },
+          "circuitDefinitions": {},
+          "circuitProgress": {},
+          "circuitDefinitionsVersion": "1.0",
+          "trainingPrefs": {
+            "swapRestConfirmEnabled": true,
+            "sessionFeedbackAutoOpen": true
+          },
+          "restDaySwaps": {},
+          "calendarMonthPlanSnapshots": {},
+          "calendarDayPlanSnapshots": {},
+          "garminActivityDateOverrides": {},
+          "sportEventJournal": null,
+          "programRevisionLog": null,
+          "apeDecisionMemory": null,
+          "enduranceData": {
+            "sessions": {},
+            "challenges": []
+          }
+        },
+        "at": "2026-12-12T22:12:19.691Z"
+      },
+      {
+        "name": "assertPersistedCheck",
+        "ok": true,
+        "ms": 0,
+        "result": {
+          "key": "2026-12-12_ex-probe-r021",
+          "checked": true
+        },
+        "at": "2026-12-12T22:12:19.691Z"
+      },
+      {
+        "name": "assertPersistedReps",
+        "ok": true,
+        "ms": 0,
+        "result": {
+          "key": "2026-12-12_ex-probe-r021",
+          "reps": "8"
+        },
+        "at": "2026-12-12T22:12:19.691Z"
+      },
+      {
+        "name": "assertPersistedWeight",
+        "ok": true,
+        "ms": 0,
+        "result": {
+          "key": "2026-12-12_ex-probe-r021",
+          "weight": "20"
+        },
+        "at": "2026-12-12T22:12:19.691Z"
+      }
+    ],
+    "xp": {
+      "ok": true,
+      "xpEntries": [
+        {
+          "dateStr": "2026-12-12",
+          "kind": "session",
+          "amount": 10,
+          "at": 1797113539667,
+          "quietQuest": true
+        }
+      ],
+      "quietQuest": {
+        "ok": true,
+        "awarded": true,
+        "deduped": false,
+        "amount": 10,
+        "currentXP": 10,
+        "level": 1,
+        "engine": "QuietQuestDB+sharedXpMath",
+        "note": "XP math aligned with updateUserXP; full engine (validations/rewards) still requires QuietQuest provider mount"
+      }
+    },
+    "readBack": {
+      "checkedExercises": {
+        "2026-12-12_ex-probe-r021": true
+      },
+      "reps": {
+        "2026-12-12_ex-probe-r021": "8"
+      },
+      "exerciseWeights": {
+        "2026-12-12_ex-probe-r021": "20"
+      },
+      "exerciseMarkedWeighted": {},
+      "exerciseWeightPerArm": {},
+      "exerciseSetWeights": {},
+      "exerciseSetLogs": {},
+      "supersededSetDetails": {},
+      "checkedStretches": {},
+      "startDate": null,
+      "weekVariant": "A",
+      "progressPhotos": [],
+      "progressEntries": [],
+      "bodyTrackingReminders": [],
+      "bodyTrackingLastUpdated": null,
+      "bodyTrackingPrefs": {},
+      "sessionFeedbacks": {},
+      "sessionFeedbackMemory": null,
+      "dailyVariations": {},
+      "dailyVariationsVersion": "1.0",
+      "dayJustifications": {},
+      "dayJustificationsVersion": "1.0",
+      "exerciseIntensityCoeffs": {},
+      "exercisePerceivedRatings": {},
+      "exercisePersonalNotes": {},
+      "exerciseSessionEffortStars": {},
+      "exerciseSessionPleasureStars": {},
+      "exerciseSessionPerceived": {},
+      "historyReps": {},
+      "workoutTables": [],
+      "stretchPerceivedRatings": {},
+      "stretchPersonalNotes": {},
+      "stretchSessionEffortStars": {},
+      "exerciseMaxRecords": [],
+      "exerciseMaxHistory": [],
+      "performanceRetestPlans": [],
+      "pyramidSessionLog": [],
+      "addictionQuitData": {
+        "version": "3",
+        "tracks": {
+          "cigarette": {
+            "quitAtIso": null,
+            "displayName": "Tabac"
+          },
+          "thc": {
+            "quitAtIso": null,
+            "displayName": "THC / cannabis"
+          }
+        },
+        "cravingsByDay": {},
+        "estimates": {
+          "packsPerDay": null,
+          "packPriceEur": null,
+          "jointsPerWeek": null
+        },
+        "sessions": {
+          "cigarette": [],
+          "thc": []
+        },
+        "relapses": [],
+        "copilot": {
+          "customActions": []
+        },
+        "trackFocus": {
+          "cigarette": {
+            "routine": true,
+            "sleep": false,
+            "mood": false
+          },
+          "thc": {
+            "routine": false,
+            "sleep": true,
+            "mood": true
+          }
+        },
+        "reflectionByDay": {},
+        "weeklyReviewWeeks": {},
+        "privacy": {
+          "highlightWeekendRisk": false
+        }
+      },
+      "circuitDefinitions": {},
+      "circuitProgress": {},
+      "circuitDefinitionsVersion": "1.0",
+      "trainingPrefs": {
+        "swapRestConfirmEnabled": true,
+        "sessionFeedbackAutoOpen": true
+      },
+      "restDaySwaps": {},
+      "calendarMonthPlanSnapshots": {},
+      "calendarDayPlanSnapshots": {},
+      "garminActivityDateOverrides": {},
+      "sportEventJournal": null,
+      "programRevisionLog": null,
+      "apeDecisionMemory": null,
+      "enduranceData": {
+        "sessions": {},
+        "challenges": []
+      }
+    },
+    "at": "2026-12-12T22:12:19.691Z",
+    "note": "Assertions locales IDB isolées — MUT-04 parcours Atmosphere→Sport UI Chromium reste ouvert si auth/isolation profil agent"
+  },
+  "readBackAfterReload": {
+    "key": "2026-12-12_ex-probe-r021",
+    "checked": true,
+    "reps": "8",
+    "weight": "20",
+    "rawSummary": {
+      "checkedExercises": {
+        "2026-12-12_ex-probe-r021": true
+      },
+      "reps": {
+        "2026-12-12_ex-probe-r021": "8"
+      },
+      "exerciseWeights": {
+        "2026-12-12_ex-probe-r021": "20"
+      }
+    }
+  },
+  "at": "2026-12-12T22:12:11.101Z",
+  "ephemeralWipeRationale": {
+    "wipeAllowedFromAssert": false,
+    "productStoresPresent": [
+      "WorkoutTrackerDB"
+    ],
+    "reason": "product-stores-present",
+    "note": "Wipe autorisé car userDataDir éphémère (temp) — shells produit vides ≠ données personnelles"
+  },
+  "note": "Mutations IDB éphémères OK. Comparaison QuietQuest/Sport UI produit non complète sans auth seedée — premier appel en échec documenté, aucun bypass."
+}

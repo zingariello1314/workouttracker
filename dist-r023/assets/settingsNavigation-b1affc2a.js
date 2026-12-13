@@ -1,0 +1,1 @@
+const e="settings-profil-quiz",n="settings.pendingScrollSection";function o(t){try{localStorage.setItem(n,e)}catch{}typeof t=="function"&&t("settings")}function c(){try{const t=localStorage.getItem(n);if(t)return localStorage.removeItem(n),t}catch{}return null}export{c,o};

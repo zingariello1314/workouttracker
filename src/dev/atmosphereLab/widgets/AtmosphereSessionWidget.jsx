@@ -1,8 +1,39 @@
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { resolveAdaptiveLayout } from '../widgetSizing.js';
+import { formatAtmospherePrescriptionLine } from '../formatAtmospherePrescription.js';
+
+function localYmd(d = new Date()) {
+  const x = new Date(d);
+  x.setHours(12, 0, 0, 0);
+  const y = x.getFullYear();
+  const m = String(x.getMonth() + 1).padStart(2, '0');
+  const day = String(x.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function parseYmdLocal(ymd) {
+  const [y, m, d] = String(ymd || '').split('-').map((n) => parseInt(n, 10));
+  if (!y || !m || !d) return null;
+  const dt = new Date(y, m - 1, d, 12, 0, 0, 0);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}
+
+function formatSessionDateLabel(ymd, todayYmd) {
+  if (!ymd) return '—';
+  if (ymd === todayYmd) return "Aujourd'hui";
+  const dt = parseYmdLocal(ymd);
+  if (!dt) return ymd;
+  return dt.toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+}
 
 /**
- * Séance d'aujourd'hui — données canoniques en lecture, brouillon local si mutation autorisée.
- * Pas d'écriture profil tant que auth.allowPersist !== true.
+ * Séance — données canoniques ; date métier via onSessionDateChange (Workout.changeSessionCalendarDate).
+ * Distingue date civile locale et horodatage réel de sauvegarde (savedAt ISO).
  */
 export default function AtmosphereSessionWidget({
   session,
@@ -14,7 +45,10 @@ export default function AtmosphereSessionWidget({
   surface = 'glass',
   detail = 'auto',
   onRequestExceptional,
-  onRetry = null
+  onRetry = null,
+  sessionDate = null,
+  onSessionDateChange = null,
+  isSessionDraftDirty = false
 }) {
   const rootRef = useRef(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -40,10 +74,63 @@ export default function AtmosphereSessionWidget({
 
   const density = useMemo(() => {
     if (detail && detail !== 'auto') return detail;
-    if (box.h < 160 || box.w < 220) return 'compact';
-    if (box.h > 420 && box.w > 280) return 'extended';
-    return 'standard';
+    const adaptive = resolveAdaptiveLayout('sessionToday', 'compact', { w: box.w, h: box.h });
+    return adaptive.density;
   }, [detail, box.h, box.w]);
+
+  const todayYmd = useMemo(() => localYmd(new Date()), []);
+  const activeYmd = sessionDate || session?.date || todayYmd;
+  const isViewingToday = activeYmd === todayYmd;
+  const canNavDate = typeof onSessionDateChange === 'function';
+
+  const confirmLeaveDraft = useCallback(() => {
+    if (!isSessionDraftDirty) return true;
+    return window.confirm(
+      'Des modifications ne sont pas enregistrées. Changer de jour quand même ? (Utilise « Enregistrer » pour garder la séance du jour affiché.)'
+    );
+  }, [isSessionDraftDirty]);
+
+  const shiftDay = useCallback(
+    (delta) => {
+      if (!canNavDate) return;
+      const cur = parseYmdLocal(activeYmd) || new Date();
+      cur.setDate(cur.getDate() + delta);
+      cur.setHours(12, 0, 0, 0);
+      const next = localYmd(cur);
+      if (delta > 0 && next > todayYmd) return;
+      if (next === activeYmd) return;
+      if (!confirmLeaveDraft()) return;
+      onSessionDateChange(next, { reason: delta < 0 ? 'prev' : 'next' });
+    },
+    [activeYmd, canNavDate, confirmLeaveDraft, onSessionDateChange, todayYmd]
+  );
+
+  const goToday = useCallback(() => {
+    if (!canNavDate || isViewingToday) return;
+    if (!confirmLeaveDraft()) return;
+    onSessionDateChange(todayYmd, { reason: 'today' });
+  }, [canNavDate, confirmLeaveDraft, isViewingToday, onSessionDateChange, todayYmd]);
+
+  const goYesterday = useCallback(() => {
+    if (!canNavDate) return;
+    const y = parseYmdLocal(todayYmd) || new Date();
+    y.setDate(y.getDate() - 1);
+    const ymd = localYmd(y);
+    if (ymd === activeYmd) return;
+    if (!confirmLeaveDraft()) return;
+    onSessionDateChange(ymd, { reason: 'yesterday' });
+  }, [activeYmd, canNavDate, confirmLeaveDraft, onSessionDateChange, todayYmd]);
+
+  const pickDate = useCallback(
+    (value) => {
+      if (!canNavDate || !value) return;
+      if (value > todayYmd) return;
+      if (value === activeYmd) return;
+      if (!confirmLeaveDraft()) return;
+      onSessionDateChange(value, { reason: 'picker' });
+    },
+    [activeYmd, canNavDate, confirmLeaveDraft, onSessionDateChange, todayYmd]
+  );
 
   const avail =
     availability ||
@@ -55,6 +142,50 @@ export default function AtmosphereSessionWidget({
     avail !== 'empty_history' &&
     sportBundle?.mode !== 'canonical-readonly';
 
+  const dateNav = canNavDate ? (
+    <div className="atm-session-date-nav" data-testid="atm-session-date-nav" role="group" aria-label="Date de la séance">
+      <button type="button" className="atm-chip" onClick={() => shiftDay(-1)} aria-label="Jour précédent">
+        ‹
+      </button>
+      <div className="atm-session-date-center">
+        <strong data-testid="atm-session-date-label">{formatSessionDateLabel(activeYmd, todayYmd)}</strong>
+        <span className="atm-session-date-ymd">{activeYmd}</span>
+        {!isViewingToday ? (
+          <button type="button" className="atm-session-date-today" onClick={goToday}>
+            Revenir à aujourd&apos;hui
+          </button>
+        ) : null}
+      </div>
+      <button
+        type="button"
+        className="atm-chip"
+        onClick={() => shiftDay(1)}
+        disabled={isViewingToday}
+        aria-label="Jour suivant"
+      >
+        ›
+      </button>
+      <div className="atm-session-date-shortcuts">
+        <button type="button" className="atm-chip" onClick={goYesterday}>
+          Hier
+        </button>
+        <button type="button" className="atm-chip" onClick={goToday} disabled={isViewingToday}>
+          Aujourd&apos;hui
+        </button>
+        <label className="atm-session-date-picker">
+          <span className="sr-only">Choisir une date</span>
+          <input
+            type="date"
+            max={todayYmd}
+            value={activeYmd}
+            onChange={(e) => pickDate(e.target.value)}
+            data-testid="atm-session-date-input"
+          />
+        </label>
+      </div>
+    </div>
+  ) : null;
+
   if (sourceUnavailable) {
     if (emptyPolicy === 'hide') return null;
     const msg = sportBundle?.userMessage;
@@ -65,6 +196,7 @@ export default function AtmosphereSessionWidget({
         data-availability={avail}
         data-testid="atm-session-widget"
       >
+        {dateNav}
         <strong>{msg?.title || 'Impossible d’accéder à tes données Sport.'}</strong>
         <p>{msg?.body || 'La séance du jour ne peut pas être confirmée tant que la source est indisponible.'}</p>
         <button
@@ -83,15 +215,63 @@ export default function AtmosphereSessionWidget({
 
   if (!session) {
     if (emptyPolicy === 'hide') return null;
+    const ctxMissing =
+      !sportBundle?.programContext?.programId &&
+      (sportBundle?.programContext?.source === 'missing' ||
+        sportBundle?.programContext?.source === 'none' ||
+        sportBundle?.mode === 'canonical-readonly');
     return (
       <div
-        className={`atm-sport-widget${emptyPolicy === 'compact' ? ' is-compact' : ''}`}
+        className={`atm-sport-widget atm-session-empty${emptyPolicy === 'compact' ? ' is-compact' : ''}`}
         data-surface={surface}
         data-availability="available"
+        data-empty-reason={ctxMissing ? 'program-context' : 'no-session'}
         data-testid="atm-session-widget"
+        data-session-date={activeYmd}
       >
-        <em>Aucune séance prévue</em>
-        <small>Source Sport disponible — jour sans séance planifiée.</small>
+        {dateNav}
+        <em>{ctxMissing ? 'Programme non résolu' : 'Aucune séance prévue'}</em>
+        <small>
+          {ctxMissing
+            ? 'Contexte programme indisponible (PROG-05) — pas un jour de repos confirmé.'
+            : `Source Sport disponible — ${activeYmd} sans séance planifiée.`}
+        </small>
+        {ctxMissing ? (
+          <button
+            type="button"
+            className="atm-chip"
+            onClick={() => {
+              if (typeof onRetry === 'function') onRetry();
+              else window.dispatchEvent(new CustomEvent('atm-sport-retry'));
+            }}
+          >
+            Réessayer
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+
+  if (session.contextMissing && (!session.exercises || session.exercises.length === 0)) {
+    if (emptyPolicy === 'hide') return null;
+    return (
+      <div
+        className={`atm-sport-widget atm-session-empty is-compact`}
+        data-surface={surface}
+        data-empty-reason="program-context"
+        data-testid="atm-session-widget"
+        data-session-date={activeYmd}
+      >
+        {dateNav}
+        <em>Programme non résolu</em>
+        <small>Divergence possible Sport/Atmosphere — recharger le contexte.</small>
+        <button
+          type="button"
+          className="atm-chip"
+          onClick={() => window.dispatchEvent(new CustomEvent('atm-sport-retry'))}
+        >
+          Réessayer
+        </button>
       </div>
     );
   }
@@ -101,7 +281,6 @@ export default function AtmosphereSessionWidget({
   const source = session.source || 'fixture';
   const exercises = session.exercises || [];
 
-  // SIZE-07 : utiliser la hauteur — ne pas masquer d'exercices s'il reste de la place
   const rowBudget = Math.max(1, Math.floor((Math.max(box.h, 120) - 72) / (density === 'extended' ? 56 : 40)));
   const visible = exercises;
   const scrollHint = exercises.length > rowBudget;
@@ -113,6 +292,7 @@ export default function AtmosphereSessionWidget({
     }
     const next = {
       ...session,
+      date: activeYmd,
       status: 'modified',
       exercises: exercises.map((ex) => (ex.id === id ? { ...ex, ...patch } : ex))
     };
@@ -137,18 +317,32 @@ export default function AtmosphereSessionWidget({
       return;
     }
     if (!allowPersist) {
-      onChange?.({ ...session, status: 'draft', savedAt: null });
-      setNotice('Brouillon local — pas d’écriture sur le profil (porte mutation)');
+      onChange?.({ ...session, date: activeYmd, status: 'draft', savedAt: null });
+      setNotice(`Brouillon local · ${activeYmd} — pas d’écriture sur le profil (porte mutation)`);
       return;
     }
     setSaving(true);
     try {
-      onChange?.({ ...session, status: 'saved', savedAt: new Date().toISOString() });
-      setNotice('Enregistré');
+      // savedAt = horodatage réel ; date = jour métier civil local
+      onChange?.({
+        ...session,
+        date: activeYmd,
+        status: 'saved',
+        savedAt: new Date().toISOString()
+      });
+      setNotice(`Enregistré · séance du ${activeYmd}`);
     } finally {
       setSaving(false);
     }
   };
+
+  const saveLabel = saving
+    ? '…'
+    : allowPersist
+      ? isViewingToday
+        ? "Enregistrer aujourd'hui"
+        : `Enregistrer · ${activeYmd}`
+      : `Brouillon · ${activeYmd}`;
 
   return (
     <div
@@ -158,18 +352,26 @@ export default function AtmosphereSessionWidget({
       data-surface={surface}
       data-source={source}
       data-testid="atm-session-widget"
+      data-session-date={activeYmd}
+      data-session-today={isViewingToday ? '1' : '0'}
     >
+      {dateNav}
       <header className="atm-sport-head">
         <div>
           <strong>{session.programName}</strong>
           <small>
-            {session.date} · {session.progress?.done}/{session.progress?.total}
+            {activeYmd} · {session.progress?.done}/{session.progress?.total}
             {session.restDay ? ' · repos / hors programme' : ''}
           </small>
         </div>
         <span className="atm-sport-badge" data-status={session.status}>
           {source === 'active-program' || source === 'canonical-readonly' ? 'programme' : session.status}
         </span>
+        {!canMutate ? (
+          <span className="atm-session-mode" title="Lecture seule">
+            Consultation
+          </span>
+        ) : null}
       </header>
 
       <ul className="atm-session-list" data-scroll={scrollHint ? '1' : '0'}>
@@ -195,19 +397,14 @@ export default function AtmosphereSessionWidget({
                   {ex.name}
                   {ex.exceptional ? ' · exceptionnel' : ''}
                 </strong>
-                {density !== 'compact' ? (
-                  <small>
-                    {ex.variant}
-                    {ex.autofill ? ' · autofill proposé' : ''}
-                  </small>
-                ) : null}
+                <small className="atm-session-rx">{formatAtmospherePrescriptionLine(ex)}</small>
                 {open && Array.isArray(ex.sets) && ex.sets.length ? (
                   <div className="atm-session-sets">
                     {ex.sets.map((s, i) => (
                       <span key={i} data-done={s.done ? '1' : '0'}>
                         {s.reps}
                         {s.unit || ''}
-                        {s.weight != null ? `×${s.weight}` : ''}
+                        {s.weight != null ? ` × ${s.weight}kg` : ''}
                       </span>
                     ))}
                   </div>
@@ -234,8 +431,9 @@ export default function AtmosphereSessionWidget({
           className="atm-btn atm-btn-primary"
           disabled={!canMutate || saving}
           onClick={save}
+          data-session-date={activeYmd}
         >
-          {saving ? '…' : allowPersist ? 'Enregistrer' : 'Brouillon'}
+          {saveLabel}
         </button>
       </div>
       {notice ? <p className="atm-sport-notice">{notice}</p> : null}

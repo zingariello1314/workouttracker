@@ -1,0 +1,1 @@
+const s="books-open-nav-params";function a(o,n){try{sessionStorage.setItem("nav_params_books",JSON.stringify(n))}catch{}try{window.dispatchEvent(new CustomEvent(s))}catch{}o==null||o("books")}export{s as B,a as o};

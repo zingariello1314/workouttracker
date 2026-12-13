@@ -1,0 +1,89 @@
+{
+  "mission": "R025-TRANSVERSAL",
+  "origin": "http://localhost:3012",
+  "at": "2026-12-13T03:43:00.000Z",
+  "identity": {
+    "ok": true,
+    "via": "register+login",
+    "username": "r025_tx_mxlat6iw",
+    "userId": "9a9128cb-91b2-422d-863e-f846f57c5b80",
+    "createUserUsed": false
+  },
+  "clickTimeoutMs": 60000,
+  "entryZ": {
+    "computed": "9990",
+    "inline": "9990",
+    "pointerEvents": "auto"
+  },
+  "results": {
+    "today": {
+      "tabId": "today",
+      "ok": true,
+      "domNodePreserved": true,
+      "fieldValuePreserved": true,
+      "scrollPreserved": true,
+      "tabUnchanged": true,
+      "noPageNavigation": true,
+      "noHandoffWritten": true,
+      "authUnchanged": true,
+      "before": {
+        "tab": "today",
+        "value": "50",
+        "scrollTop": 280,
+        "filters": { "sportSubTab": "today", "period": "30d", "analyseView": null }
+      },
+      "back": {
+        "sameNode": true,
+        "value": "50",
+        "scrollTop": 280,
+        "winScroll": 280
+      }
+    },
+    "recap": {
+      "tabId": "recap",
+      "ok": true,
+      "domNodePreserved": true,
+      "fieldValuePreserved": true,
+      "scrollPreserved": true,
+      "tabUnchanged": true,
+      "noPageNavigation": true,
+      "noHandoffWritten": true,
+      "authUnchanged": true,
+      "before": {
+        "tab": "recap",
+        "value": "50",
+        "scrollTop": 280,
+        "filters": { "sportSubTab": "overview", "period": "30d", "analyseView": "weekly" }
+      },
+      "back": {
+        "sameNode": true,
+        "value": "50",
+        "scrollTop": 280,
+        "winScroll": 280
+      }
+    },
+    "summary": {
+      "sportOk": true,
+      "analyseOk": true,
+      "clickTimeoutMs": 60000,
+      "entryZRaised": true
+    }
+  },
+  "shots": {
+    "before_today": "diagnostics/momentum-atmosphere/proof/r025_transversal_before_today.png",
+    "open_today": "diagnostics/momentum-atmosphere/proof/r025_transversal_open_today.png",
+    "back_today": "diagnostics/momentum-atmosphere/proof/r025_transversal_back_today.png",
+    "before_recap": "diagnostics/momentum-atmosphere/proof/r025_transversal_before_recap.png",
+    "open_recap": "diagnostics/momentum-atmosphere/proof/r025_transversal_open_recap.png",
+    "back_recap": "diagnostics/momentum-atmosphere/proof/r025_transversal_back_recap.png"
+  },
+  "blockers": [],
+  "firstDivergence": null,
+  "verdict": "PASS",
+  "notes": [
+    "Sport = onglet today ; Analyse = onglet recap.",
+    "Overlay sans remount ; z-index entry 9990 (CSS z-index:45 retiré).",
+    "Clic Playwright timeout 60s ; AtmosphereTransversalEntry monté hors auth/pricing.",
+    "Aucune activation Atmosphere en production ; aucun compte personnel."
+  ]
+}

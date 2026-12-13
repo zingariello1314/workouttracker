@@ -1,0 +1,188 @@
+{
+  "mission": "R025-SETTINGS",
+  "origin": "http://localhost:3012",
+  "at": "2026-12-13T03:52:40.867Z",
+  "checks": [
+    {
+      "id": "identity-register-login",
+      "verdict": "PASS",
+      "observed": {
+        "ok": true,
+        "via": "register+login"
+      }
+    },
+    {
+      "id": "U01-U10",
+      "verdict": "PASS",
+      "observed": {
+        "unlockIds": [
+          "U01",
+          "U02",
+          "U03",
+          "U04",
+          "U05",
+          "U06",
+          "U07",
+          "U08",
+          "U09",
+          "U10"
+        ]
+      }
+    },
+    {
+      "id": "L01-L07",
+      "verdict": "PASS",
+      "observed": {
+        "loadingIds": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07"
+        ]
+      }
+    },
+    {
+      "id": "U10-present",
+      "verdict": "PASS",
+      "observed": {
+        "id": "U10",
+        "label": "Momentum Legacy"
+      }
+    },
+    {
+      "id": "L07-present",
+      "verdict": "PASS",
+      "observed": {
+        "id": "L07",
+        "label": "Legacy"
+      }
+    },
+    {
+      "id": "screen-atmosphere",
+      "verdict": "PASS",
+      "observed": {
+        "screen": "atmosphere"
+      }
+    },
+    {
+      "id": "loading-experimental",
+      "verdict": "PASS",
+      "observed": {
+        "loading": true
+      }
+    },
+    {
+      "id": "unlock-button",
+      "verdict": "PASS",
+      "observed": {
+        "unlockButton": true
+      }
+    },
+    {
+      "id": "pin-panel",
+      "verdict": "PASS",
+      "observed": {
+        "pinPanel": true
+      }
+    },
+    {
+      "id": "quick-access",
+      "verdict": "PASS",
+      "observed": {
+        "quickAccess": true
+      }
+    },
+    {
+      "id": "shortcut",
+      "verdict": "PASS",
+      "observed": {
+        "shortcut": "Alt+Shift+A"
+      }
+    },
+    {
+      "id": "reset-historical",
+      "verdict": "PASS",
+      "observed": {
+        "screen": "historical",
+        "loading": false,
+        "unlockButton": false,
+        "pinPanel": false,
+        "quickAccess": false,
+        "shortcut": ""
+      }
+    },
+    {
+      "id": "settings-panel",
+      "verdict": "PASS",
+      "observed": {
+        "tab": "settings",
+        "panelFound": true,
+        "sectionHTML": "Atmosphere — expérimental\n\nChoix réversibles pour comparer Atmosphere à l’écran historique. Ils ne remplacent pas le Welcome Gate ni le verrouillage de production, et n’accordent aucun accès.\n\nÉcran au démarrage (localhost)\n\nÉcran historique\nAtmosphere expérimental\nChargement Studio : historique\nBouton Déverrouiller : ",
+        "hasHistorical": true,
+        "hasAtmosphere": true,
+        "hasLoading": true,
+        "hasUnlock": true,
+        "hasPin": true,
+        "hasQuick": true,
+        "hasShortcut": true,
+        "hasReset": true,
+        "gateStillVisible": false
+      }
+    },
+    {
+      "id": "settings-component-wired",
+      "verdict": "PASS",
+      "observed": {
+        "componentDefaultExport": true,
+        "sourceMountedInSettingsTab": true
+      }
+    },
+    {
+      "id": "boundaries-distinct",
+      "verdict": "PASS",
+      "observed": {
+        "prefsKey": "momentum.atmosphere.experimentalPrefs.v1",
+        "appLockIsProductionOverlay": true,
+        "welcomeGateSeparate": true,
+        "transversalKey": "momentum.atmosphere.transversal",
+        "note": "Les toggles Settings ne remplacent pas Welcome Gate ni App Lock production ; quickAccess active seulement le bouton transversal."
+      }
+    }
+  ],
+  "models": {
+    "unlockIds": [
+      "U01",
+      "U02",
+      "U03",
+      "U04",
+      "U05",
+      "U06",
+      "U07",
+      "U08",
+      "U09",
+      "U10"
+    ],
+    "loadingIds": [
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "L07"
+    ],
+    "u10": {
+      "id": "U10",
+      "label": "Momentum Legacy"
+    },
+    "l07": {
+      "id": "L07",
+      "label": "Legacy"
+    }
+  },
+  "firstDivergence": null,
+  "verdict": "PASS"
+}

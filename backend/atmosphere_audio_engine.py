@@ -160,6 +160,8 @@ def _capture_loop(prefer_process: bool) -> None:
         _AUDIO.mode = mode
         _AUDIO.scope_note = note
         _AUDIO.error = None
+        _AUDIO.noise_floor = 0.002
+        _AUDIO.env = 0.0
         attack = 0.35
         release = 0.12
         with cspa.capture(target) as stream:
@@ -172,7 +174,7 @@ def _capture_loop(prefer_process: bool) -> None:
                     rms = _rms_f32(raw)
                     # adaptive noise gate — don't amplify silence to max
                     if rms < _AUDIO.noise_floor * 1.5:
-                        _AUDIO.noise_floor = min(_AUDIO.noise_floor * 1.01 + 1e-5, 0.02)
+                        _AUDIO.noise_floor = min(_AUDIO.noise_floor * 1.01 + 1e-5, 0.008)
                         gated = 0.0
                     else:
                         _AUDIO.noise_floor = max(0.001, _AUDIO.noise_floor * 0.995)
@@ -272,3 +274,20 @@ async def subscribe_audio() -> asyncio.Queue:
 
 def unsubscribe_audio(q: asyncio.Queue) -> None:
     _AUDIO.subscribers.discard(q)
+
+
+async def force_close_audio_subscribers(reason: str = "session_ended") -> int:
+    payload = {"type": reason, "ok": False}
+    n = 0
+    for q in list(_AUDIO.subscribers):
+        try:
+            if q.full():
+                try:
+                    q.get_nowait()
+                except asyncio.QueueEmpty:
+                    pass
+            q.put_nowait(payload)
+            n += 1
+        except Exception:  # noqa: BLE001
+            pass
+    return n

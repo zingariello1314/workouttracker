@@ -278,6 +278,21 @@ export function pickNewerWorkoutRawForLoad(localRaw, remoteGet, storageKey) {
   return localRaw;
 }
 
+/**
+ * Snapshot cloud utilisable pour cette hydratation.
+ * Timeout ou charge plus récente : retourne null pour qu’un GET tardif
+ * ne réécrive ni IndexedDB ni l’état mémoire.
+ *
+ * @param {unknown} remote
+ * @param {{ timedOut?: boolean, superseded?: boolean }} [flags]
+ * @returns {object | null}
+ */
+export function selectCloudAggregateForHydration(remote, { timedOut = false, superseded = false } = {}) {
+  if (timedOut || superseded) return null;
+  if (!remote || typeof remote !== 'object') return null;
+  return remote;
+}
+
 /** Assure une ligne compatible `saveRawWorkoutRow` (clé `id`). */
 export function normalizeWorkoutAggregateRawForIdb(raw, storageKey) {
   const sk = String(storageKey || '').trim();

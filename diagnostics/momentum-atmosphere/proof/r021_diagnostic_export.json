@@ -1,0 +1,138 @@
+{
+  "revision": "R021",
+  "capturedAt": "2026-12-12T23:15:00+01:00",
+  "labBadge": "Atmosphere Lab · R021",
+  "commit": null,
+  "methodNote": "contract / implemented / wired / unit / Chromium DOM / Chromium ephemeral path / user-validated. A3 open. No production swap. No commit.",
+  "verdicts": {
+    "studio_wysiwyg": "GO_PARTIAL_FAITHFUL_VIEWPORT",
+    "smart_guides": "GO_PARTIAL_UNIT_AND_WIRED",
+    "calendar_4_6_8": "GO_PARTIAL_ENGINE_AND_UI",
+    "markers_daynum": "GO_PARTIAL_CSS_ZONES",
+    "prog05_today": "OPEN_DOCUMENTED_AUTH_ORIGIN",
+    "mutations_ephemeral": "GO_PARTIAL_IDB_RELOAD",
+    "A3_globale": "NO-GO",
+    "A4_boot_path": "PARTIAL_EXPERIMENTAL",
+    "PERF01": "NO-GO_NOT_RUN",
+    "integration_definitive": "NO-GO"
+  },
+  "studio": {
+    "STUDIO-01": {
+      "faithfulDefault": true,
+      "responsiveOptional": true,
+      "controls": ["Fidèle", "Responsive", "Ajuster", "100%"],
+      "chromium": {
+        "dataStudioPreview": "faithful",
+        "hostPresent": true,
+        "logicalPresent": true,
+        "logicalW": "1406px",
+        "stageScale": 0.684,
+        "proof": "diagnostics/momentum-atmosphere/proof/r021_studio_faithful.png"
+      },
+      "note": "Dimensions logiques capturées à l’ouverture Studio; scale uniforme; ResizeObserver voit la taille logique."
+    },
+    "STUDIO-02": {
+      "logicalVsVisualSeparated": true,
+      "dragUsesBoundingClientRectFractions": true,
+      "inspectorDoesNotChangeLogicalSizeInFaithful": true
+    },
+    "GUIDE-01": {
+      "module": "src/dev/atmosphereLab/smartGuides.js",
+      "snap": ["scene-center", "margins", "edges", "widget centers/edges"],
+      "altDisables": true,
+      "thresholdVisualPx": 7,
+      "unitTests": 4
+    },
+    "GUIDE-02": {
+      "equalSpacingsDetect": true,
+      "autoMoveNeighbors": false
+    },
+    "CAL-28": {
+      "calendarDragHandle": true,
+      "interactiveControlsSkipDrag": true,
+      "monthCountPatchesSceneDraft": true
+    }
+  },
+  "calendar": {
+    "CAL-29": {
+      "allowed": [1, 2, 3, 4, 6, 8],
+      "layouts": ["stack-1", "row", "stack", "two-plus-one", "grid-2", "grid-3", "grid-4"],
+      "unitTestsExtra": "4/6/8 no silent drop",
+      "sceneStudioOptions": true
+    },
+    "CAL-30": {
+      "daynumZone": ".atm-cal-daynum",
+      "markersZone": ".atm-cal-markers max-height 48%",
+      "physicalOrange": "#ff5c00"
+    },
+    "CAL-31": {
+      "consultOverlay": "absolute bottom drawer max 38%/220px"
+    },
+    "preservedR020": ["intrinsic tracks", "overlap=0 approach", "marker never none"]
+  },
+  "prog05": {
+    "id": "PROG-05",
+    "observationVideo": "Atmosphere 0/0 repos vs Sport 9 exercices Cycle 3+1",
+    "videoPath": "C:\\Users\\zinga\\Videos\\Enregistrements d'écran\\Enregistrement de l'écran 2026-12-12 224939.mp4",
+    "firstDivergenceCandidates": [
+      "auth_identity_missing on origin mismatch / session restore",
+      "programContext source missing → buildTodaySessionFromActiveProgram returns empty without admin fallback",
+      "privacyLocked redaction"
+    ],
+    "chromiumAgent": {
+      "on127": "auth_missing / widgets unavailable (not rest)",
+      "onLocalhostEarlier": "canonical Cycle 3+1 0/9 with 9 prescriptions"
+    },
+    "codeChanges": [
+      "restDay only when activeProgram present and empty exercises",
+      "contextMissing flag",
+      "empty UI distinguishes program-context vs true rest",
+      "diagnostic export sessionProgress / sessionContextMissing"
+    ],
+    "equivalenceDemo": "not completed this session when auth_missing on agent tab",
+    "programSansF5": "open"
+  },
+  "mutations": {
+    "MUT-08": "personal wipe still refused — correct",
+    "ephemeralPlaywright": {
+      "spec": "tests/e2e/atmosphere/r021-ephemeral-mutation.spec.js",
+      "proof": "diagnostics/momentum-atmosphere/proof/r021_mutation_ephemeral.json",
+      "ok": true,
+      "persistedAfterReload": { "checked": true, "reps": "8", "weight": "20" },
+      "sportUiComparison": false,
+      "quietQuestUiMounted": false,
+      "firstFailingCall": "window.__QUIET_QUEST__|__QQ_ENGINE__ (no seeded auth — no bypass)"
+    },
+    "verticalPath": "IDB ephemeral GO_PARTIAL; Sport UI + full QQ engine still open"
+  },
+  "a4": {
+    "U10": "UNLOCK-31 still open — side-by-side compare not newly captured",
+    "bootPath": "experimental flags exist; full start→load→Atmosphere→unlock→home not newly executed",
+    "PERF01": "not run (no 30min stable non-HMR)"
+  },
+  "anomalyRegistry": {
+    "keptOpen": [
+      "CAL-14", "CAL-19", "CAL-20", "CAL-21", "SIZE-17", "SIZE-18",
+      "MUT-04", "MUT-05", "MUT-06", "MUT-07", "MUT-08",
+      "UNLOCK-30", "UNLOCK-31", "PERF-01", "SPORT-LAYOUT-04"
+    ],
+    "r020Mitigated": ["CAL-22", "CAL-23", "CAL-24", "CAL-25", "CAL-26", "CAL-27", "SPORT-LAYOUT-05", "REV-01"],
+    "addedR021": [
+      { "id": "STUDIO-01", "status": "mitigated_partial", "obs": "fidélité édition/immersion via viewport logique" },
+      { "id": "STUDIO-02", "status": "mitigated_partial", "obs": "coords logiques + zoom scale" },
+      { "id": "GUIDE-01", "status": "mitigated_partial", "obs": "centres bords alignements magnétisme" },
+      { "id": "GUIDE-02", "status": "mitigated_partial", "obs": "espacements égaux détectés" },
+      { "id": "CAL-28", "status": "mitigated_partial", "obs": "réglages calendrier en édition sans drag" },
+      { "id": "CAL-29", "status": "mitigated_engine_ui", "obs": "périodes 4/6/8" },
+      { "id": "CAL-30", "status": "mitigated_css", "obs": "marqueurs vs chiffres" },
+      { "id": "CAL-31", "status": "mitigated_css", "obs": "consultation tiroir" },
+      { "id": "PROG-05", "status": "open_documented", "obs": "divergence Sport/Atmosphere — auth/context" }
+    ]
+  },
+  "tests": {
+    "unitPassed": ["smartGuides.test.js", "atmosphereCalendarLayoutMatrix.test.js (+CAL-29)", "formatAtmospherePrescription.test.js"],
+    "unitFailed": [],
+    "playwrightEphemeral": "see agent output / proof file",
+    "perf30min": "not_executed"
+  }
+}

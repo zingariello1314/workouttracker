@@ -1,0 +1,92 @@
+{
+  "revision": "R024",
+  "mission": "artistic-edge-ambient-native",
+  "at": "2026-12-13T00:25:16.623Z",
+  "origin": "http://127.0.0.1:3001",
+  "engine": "Edge Lighting",
+  "variant": "ambient",
+  "audio": "native",
+  "status": "GO",
+  "verified": {
+    "code": [
+      {
+        "file": "src/dev/atmosphereLab/sceneSchema.js",
+        "fact": "preset music : item edge props.style = 'ambient'"
+      },
+      {
+        "file": "src/dev/atmosphereLab/EdgeLighting.jsx",
+        "fact": "branche par défaut ambient : drawOrganicRim ; canvas.atm-edge data-audio-source"
+      },
+      {
+        "file": "src/dev/atmosphereLab/AtmosphereStage.jsx",
+        "fact": "EdgeLighting reçoit style, audioLevel, bands, sourceLabel"
+      },
+      {
+        "file": "src/dev/atmosphereLab/AtmosphereLabRoot.jsx",
+        "fact": "connectAudioFeatures alimente audioLevel ; sourceLabel real si consentement et pas simAudio"
+      },
+      {
+        "file": "src/dev/atmosphereLab/mediaBridgeClient.js",
+        "fact": "WS /audio/ws sous-protocole atm.<token> ; payload type audio"
+      },
+      {
+        "file": "backend/atmosphere_audio_engine.py",
+        "fact": "source wasapi_process ou wasapi_loopback, energy + bands"
+      }
+    ],
+    "dom": {
+      "canvas": true,
+      "className": "atm-edge",
+      "dataAudioSource": "real",
+      "scenePreset": "music",
+      "edgeStyle": "ambient",
+      "edgeVisible": true,
+      "simAudio": false,
+      "audioBadge": "Audio wasapi_process"
+    },
+    "chromium": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "canvasCss": {
+        "w": 1440,
+        "h": 900
+      },
+      "meanAlpha": 18.3,
+      "litSamples": 6146,
+      "frameDeltaAlpha": 2.3
+    }
+  },
+  "native": {
+    "before": {
+      "ok": true,
+      "consent": true,
+      "mode": "process",
+      "running": true,
+      "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 32532).",
+      "error": null,
+      "source": "wasapi_process",
+      "energy": 0.4246,
+      "silence": false,
+      "bands0": 1
+    },
+    "during": {
+      "ok": true,
+      "consent": true,
+      "mode": "process",
+      "running": true,
+      "scopeNote": "Capture ciblée processus « Spotify.exe » (pid 32532).",
+      "error": null,
+      "source": "wasapi_process",
+      "energy": 0.3961,
+      "silence": false,
+      "bands0": 1
+    },
+    "resumed": {
+      "restarted": true,
+      "status": 200
+    }
+  },
+  "note": "Ambient dessiné dans le canvas, source DOM real, badge et features WASAPI natifs (pas de simulation)."
+}

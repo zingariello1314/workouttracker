@@ -1,0 +1,1869 @@
+{
+  "mission": "R024-PERF-01",
+  "startedAt": "2026-12-12T23:39:36.488Z",
+  "endedAt": "2026-12-13T00:09:36.773Z",
+  "durationMin": 30,
+  "targetMinutes": 30,
+  "url": "http://127.0.0.1:5173/?atmosphereLab=1",
+  "navOk": true,
+  "navError": null,
+  "likelyHmr": false,
+  "finalPerf": {
+    "totalFrames": 8882,
+    "frameP50": 16.69999999552965,
+    "frameP95": 18.100000001490116,
+    "frameP99": 20.899999998509884,
+    "longTaskCount": 922,
+    "longTaskMax": 519
+  },
+  "samples": [
+    {
+      "at": "2026-12-12T23:39:43.746Z",
+      "elapsedMin": 0,
+      "rest": {
+        "ok": true,
+        "healthMs": 59.22,
+        "snapshotMs": 73.62,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:39:43.643248+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 124,
+        "frameP50": 16.799999997019768,
+        "frameP95": 45.399999998509884,
+        "frameP99": 242.29999999701977,
+        "longTasks": 2,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:40:43.814Z",
+      "elapsedMin": 1.12,
+      "rest": {
+        "ok": true,
+        "healthMs": 10.82,
+        "snapshotMs": 30.66,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:40:43.758510+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 3728,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 18.200000002980232,
+        "longTasks": 2,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:41:43.890Z",
+      "elapsedMin": 2.12,
+      "rest": {
+        "ok": true,
+        "healthMs": 8.14,
+        "snapshotMs": 27.72,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:41:43.850217+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 7331,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18,
+        "frameP99": 18.600000001490116,
+        "longTasks": 2,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:42:43.974Z",
+      "elapsedMin": 3.12,
+      "rest": {
+        "ok": true,
+        "healthMs": 19.03,
+        "snapshotMs": 50.43,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:42:43.906980+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10936,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18.5,
+        "frameP99": 21.100000001490116,
+        "longTasks": 2,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:43:44.023Z",
+      "elapsedMin": 4.12,
+      "rest": {
+        "ok": true,
+        "healthMs": 12.02,
+        "snapshotMs": 17.66,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:43:43.990329+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10538,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 18.700000002980232,
+        "longTasks": 2,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:44:44.944Z",
+      "elapsedMin": 5.13,
+      "rest": {
+        "ok": true,
+        "healthMs": 7.4,
+        "snapshotMs": 24.89,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:44:44.039944+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10140,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18,
+        "frameP99": 20.799999997019768,
+        "longTasks": 2,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:45:45.048Z",
+      "elapsedMin": 6.14,
+      "rest": {
+        "ok": true,
+        "healthMs": 3.97,
+        "snapshotMs": 70.12,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:45:44.967922+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9788,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 20.5,
+        "longTasks": 3,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          },
+          {
+            "duration": 58,
+            "start": 303828
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:46:45.288Z",
+      "elapsedMin": 7.14,
+      "rest": {
+        "ok": true,
+        "healthMs": 32.64,
+        "snapshotMs": 190.38,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:46:45.077176+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9390,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 18.899999998509884,
+        "longTasks": 3,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          },
+          {
+            "duration": 58,
+            "start": 303828
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:47:45.347Z",
+      "elapsedMin": 8.15,
+      "rest": {
+        "ok": true,
+        "healthMs": 4.03,
+        "snapshotMs": 34.57,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:47:45.304516+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 8993,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 18.5,
+        "longTasks": 3,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          },
+          {
+            "duration": 58,
+            "start": 303828
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:48:45.425Z",
+      "elapsedMin": 9.15,
+      "rest": {
+        "ok": true,
+        "healthMs": 5.73,
+        "snapshotMs": 36.38,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:48:45.377539+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 8594,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 18.5,
+        "longTasks": 3,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          },
+          {
+            "duration": 58,
+            "start": 303828
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:49:46.389Z",
+      "elapsedMin": 10.15,
+      "rest": {
+        "ok": true,
+        "healthMs": 5.06,
+        "snapshotMs": 33.89,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:49:45.454917+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 8183,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18.099999994039536,
+        "frameP99": 21.30000000447035,
+        "longTasks": 5,
+        "longTasksRecent": [
+          {
+            "duration": 511,
+            "start": 784
+          },
+          {
+            "duration": 74,
+            "start": 1395
+          },
+          {
+            "duration": 58,
+            "start": 303828
+          },
+          {
+            "duration": 50,
+            "start": 575347
+          },
+          {
+            "duration": 68,
+            "start": 575448
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:50:46.436Z",
+      "elapsedMin": 11.17,
+      "rest": {
+        "ok": true,
+        "healthMs": 14.54,
+        "snapshotMs": 12.36,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:50:46.408942+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11829,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18,
+        "frameP99": 18.100000001490116,
+        "longTasks": 8,
+        "longTasksRecent": [
+          {
+            "duration": 50,
+            "start": 575347
+          },
+          {
+            "duration": 68,
+            "start": 575448
+          },
+          {
+            "duration": 65,
+            "start": 605213
+          },
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:51:46.489Z",
+      "elapsedMin": 12.17,
+      "rest": {
+        "ok": true,
+        "healthMs": 3.96,
+        "snapshotMs": 32.39,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:51:46.452015+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11429,
+        "frameP50": 16.600000001490116,
+        "frameP95": 17.80000000447035,
+        "frameP99": 18.5,
+        "longTasks": 8,
+        "longTasksRecent": [
+          {
+            "duration": 50,
+            "start": 575347
+          },
+          {
+            "duration": 68,
+            "start": 575448
+          },
+          {
+            "duration": 65,
+            "start": 605213
+          },
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:52:46.513Z",
+      "elapsedMin": 13.17,
+      "rest": {
+        "ok": true,
+        "healthMs": 3.61,
+        "snapshotMs": 10.09,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:52:46.498405+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11029,
+        "frameP50": 16.69999999552965,
+        "frameP95": 17.900000005960464,
+        "frameP99": 18.600000001490116,
+        "longTasks": 8,
+        "longTasksRecent": [
+          {
+            "duration": 50,
+            "start": 575347
+          },
+          {
+            "duration": 68,
+            "start": 575448
+          },
+          {
+            "duration": 65,
+            "start": 605213
+          },
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:53:46.561Z",
+      "elapsedMin": 14.17,
+      "rest": {
+        "ok": true,
+        "healthMs": 4.62,
+        "snapshotMs": 25.38,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:53:46.522937+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10631,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18.200000002980232,
+        "frameP99": 20.700000002980232,
+        "longTasks": 8,
+        "longTasksRecent": [
+          {
+            "duration": 50,
+            "start": 575347
+          },
+          {
+            "duration": 68,
+            "start": 575448
+          },
+          {
+            "duration": 65,
+            "start": 605213
+          },
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:54:47.418Z",
+      "elapsedMin": 15.17,
+      "rest": {
+        "ok": true,
+        "healthMs": 4.46,
+        "snapshotMs": 12.94,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:54:46.573926+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10230,
+        "frameP50": 16.700000002980232,
+        "frameP95": 18,
+        "frameP99": 18.5,
+        "longTasks": 8,
+        "longTasksRecent": [
+          {
+            "duration": 50,
+            "start": 575347
+          },
+          {
+            "duration": 68,
+            "start": 575448
+          },
+          {
+            "duration": 65,
+            "start": 605213
+          },
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:55:47.603Z",
+      "elapsedMin": 16.18,
+      "rest": {
+        "ok": true,
+        "healthMs": 12.44,
+        "snapshotMs": 134.35,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:55:47.431496+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9868,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18.400000005960464,
+        "frameP99": 28.69999999552965,
+        "longTasks": 9,
+        "longTasksRecent": [
+          {
+            "duration": 68,
+            "start": 575448
+          },
+          {
+            "duration": 65,
+            "start": 605213
+          },
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          },
+          {
+            "duration": 58,
+            "start": 938742
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:56:47.686Z",
+      "elapsedMin": 17.19,
+      "rest": {
+        "ok": true,
+        "healthMs": 7.43,
+        "snapshotMs": 23.88,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:56:47.649014+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9428,
+        "frameP50": 16.700000002980232,
+        "frameP95": 25.5,
+        "frameP99": 33,
+        "longTasks": 11,
+        "longTasksRecent": [
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          },
+          {
+            "duration": 58,
+            "start": 938742
+          },
+          {
+            "duration": 68,
+            "start": 967960
+          },
+          {
+            "duration": 51,
+            "start": 1016422
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:57:47.759Z",
+      "elapsedMin": 18.19,
+      "rest": {
+        "ok": true,
+        "healthMs": 7.45,
+        "snapshotMs": 27.32,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:57:47.722174+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9029,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18.5,
+        "frameP99": 21.5,
+        "longTasks": 11,
+        "longTasksRecent": [
+          {
+            "duration": 67,
+            "start": 605279
+          },
+          {
+            "duration": 80,
+            "start": 605364
+          },
+          {
+            "duration": 58,
+            "start": 938742
+          },
+          {
+            "duration": 68,
+            "start": 967960
+          },
+          {
+            "duration": 51,
+            "start": 1016422
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:58:47.821Z",
+      "elapsedMin": 19.19,
+      "rest": {
+        "ok": true,
+        "healthMs": 7.93,
+        "snapshotMs": 27.33,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:58:47.781579+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 8597,
+        "frameP50": 16.69999999552965,
+        "frameP95": 17.899999998509884,
+        "frameP99": 18.299999997019768,
+        "longTasks": 14,
+        "longTasksRecent": [
+          {
+            "duration": 68,
+            "start": 967960
+          },
+          {
+            "duration": 51,
+            "start": 1016422
+          },
+          {
+            "duration": 54,
+            "start": 1092497
+          },
+          {
+            "duration": 53,
+            "start": 1097921
+          },
+          {
+            "duration": 63,
+            "start": 1100052
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 124.9,
+          "totalJSHeapMB": 149.7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:59:49.394Z",
+      "elapsedMin": 20.19,
+      "rest": {
+        "ok": true,
+        "healthMs": 230.26,
+        "snapshotMs": 173.15,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-12T23:59:48.011131+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 8167,
+        "frameP50": 16.69999999552965,
+        "frameP95": 20.19999999552965,
+        "frameP99": 33,
+        "longTasks": 19,
+        "longTasksRecent": [
+          {
+            "duration": 58,
+            "start": 1159867
+          },
+          {
+            "duration": 85,
+            "start": 1201466
+          },
+          {
+            "duration": 87,
+            "start": 1201934
+          },
+          {
+            "duration": 50,
+            "start": 1202032
+          },
+          {
+            "duration": 59,
+            "start": 1202620
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:00:49.731Z",
+      "elapsedMin": 21.22,
+      "rest": {
+        "ok": true,
+        "healthMs": 11.3,
+        "snapshotMs": 294.05,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:00:49.403503+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11448,
+        "frameP50": 17.19999999552965,
+        "frameP95": 57.20000000298023,
+        "frameP99": 111.60000000149012,
+        "longTasks": 74,
+        "longTasksRecent": [
+          {
+            "duration": 56,
+            "start": 1266280
+          },
+          {
+            "duration": 60,
+            "start": 1266729
+          },
+          {
+            "duration": 71,
+            "start": 1266838
+          },
+          {
+            "duration": 56,
+            "start": 1268049
+          },
+          {
+            "duration": 89,
+            "start": 1268206
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:01:49.807Z",
+      "elapsedMin": 22.22,
+      "rest": {
+        "ok": true,
+        "healthMs": 7.21,
+        "snapshotMs": 31.32,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:01:49.762746+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10217,
+        "frameP50": 16.700000002980232,
+        "frameP95": 17.80000000447035,
+        "frameP99": 18.5,
+        "longTasks": 195,
+        "longTasksRecent": [
+          {
+            "duration": 52,
+            "start": 1310986
+          },
+          {
+            "duration": 106,
+            "start": 1311410
+          },
+          {
+            "duration": 64,
+            "start": 1313260
+          },
+          {
+            "duration": 74,
+            "start": 1313477
+          },
+          {
+            "duration": 90,
+            "start": 1313848
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:02:50.312Z",
+      "elapsedMin": 23.22,
+      "rest": {
+        "ok": true,
+        "healthMs": 32.42,
+        "snapshotMs": 420.76,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:02:49.857455+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9064,
+        "frameP50": 20.19999999552965,
+        "frameP95": 74,
+        "frameP99": 132.5,
+        "longTasks": 324,
+        "longTasksRecent": [
+          {
+            "duration": 67,
+            "start": 1389474
+          },
+          {
+            "duration": 76,
+            "start": 1389607
+          },
+          {
+            "duration": 69,
+            "start": 1389683
+          },
+          {
+            "duration": 85,
+            "start": 1389753
+          },
+          {
+            "duration": 105,
+            "start": 1389857
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:03:50.751Z",
+      "elapsedMin": 24.23,
+      "rest": {
+        "ok": true,
+        "healthMs": 58.2,
+        "snapshotMs": 353.65,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:03:50.370174+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11243,
+        "frameP50": 18.700000002980232,
+        "frameP95": 80.5,
+        "frameP99": 126.70000000298023,
+        "longTasks": 514,
+        "longTasksRecent": [
+          {
+            "duration": 73,
+            "start": 1449207
+          },
+          {
+            "duration": 68,
+            "start": 1449438
+          },
+          {
+            "duration": 76,
+            "start": 1450018
+          },
+          {
+            "duration": 59,
+            "start": 1450165
+          },
+          {
+            "duration": 59,
+            "start": 1450307
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:04:52.303Z",
+      "elapsedMin": 25.24,
+      "rest": {
+        "ok": true,
+        "healthMs": 8.11,
+        "snapshotMs": 60.7,
+        "selectedTitle": "Que la mif",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:04:51.006021+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 9285,
+        "frameP50": 19.100000001490116,
+        "frameP95": 77.10000000149012,
+        "frameP99": 126,
+        "longTasks": 730,
+        "longTasksRecent": [
+          {
+            "duration": 106,
+            "start": 1508948
+          },
+          {
+            "duration": 75,
+            "start": 1509179
+          },
+          {
+            "duration": 58,
+            "start": 1510041
+          },
+          {
+            "duration": 114,
+            "start": 1510371
+          },
+          {
+            "duration": 81,
+            "start": 1510497
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:05:52.366Z",
+      "elapsedMin": 26.26,
+      "rest": {
+        "ok": true,
+        "healthMs": 6.75,
+        "snapshotMs": 32.57,
+        "selectedTitle": "Tempête",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:05:52.323625+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11439,
+        "frameP50": 18,
+        "frameP95": 95.5,
+        "frameP99": 187.70000000298023,
+        "longTasks": 922,
+        "longTasksRecent": [
+          {
+            "duration": 70,
+            "start": 1570083
+          },
+          {
+            "duration": 57,
+            "start": 1570251
+          },
+          {
+            "duration": 80,
+            "start": 1570415
+          },
+          {
+            "duration": 60,
+            "start": 1570683
+          },
+          {
+            "duration": 66,
+            "start": 1570952
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:06:52.418Z",
+      "elapsedMin": 27.26,
+      "rest": {
+        "ok": true,
+        "healthMs": 3.9,
+        "snapshotMs": 33.27,
+        "selectedTitle": "Tempête",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:06:52.381122+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 11041,
+        "frameP50": 16.69999999552965,
+        "frameP95": 17.5,
+        "frameP99": 21.100000001490116,
+        "longTasks": 922,
+        "longTasksRecent": [
+          {
+            "duration": 70,
+            "start": 1570083
+          },
+          {
+            "duration": 57,
+            "start": 1570251
+          },
+          {
+            "duration": 80,
+            "start": 1570415
+          },
+          {
+            "duration": 60,
+            "start": 1570683
+          },
+          {
+            "duration": 66,
+            "start": 1570952
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:07:52.741Z",
+      "elapsedMin": 28.27,
+      "rest": {
+        "ok": true,
+        "healthMs": 50.04,
+        "snapshotMs": 235.71,
+        "selectedTitle": "Tempête",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:07:52.442897+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10655,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18,
+        "frameP99": 20.399999998509884,
+        "longTasks": 922,
+        "longTasksRecent": [
+          {
+            "duration": 70,
+            "start": 1570083
+          },
+          {
+            "duration": 57,
+            "start": 1570251
+          },
+          {
+            "duration": 80,
+            "start": 1570415
+          },
+          {
+            "duration": 60,
+            "start": 1570683
+          },
+          {
+            "duration": 66,
+            "start": 1570952
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T00:08:52.843Z",
+      "elapsedMin": 29.27,
+      "rest": {
+        "ok": true,
+        "healthMs": 8.2,
+        "snapshotMs": 62.38,
+        "selectedTitle": "Tempête",
+        "controlAllowed": false,
+        "health": {
+          "ok": true,
+          "surface": "atmosphere-lab",
+          "gsmtcAvailable": true,
+          "controlAllowed": false,
+          "audio": {
+            "ok": true,
+            "consent": false,
+            "mode": "off",
+            "running": false,
+            "scopeNote": "",
+            "error": null,
+            "lastFeatures": null,
+            "updatedAt": "2026-12-13T00:08:52.765150+00:00",
+            "package": "capture-system-or-process-audio",
+            "license": "Apache-2.0"
+          },
+          "labSessionActive": false,
+          "mediaSubscribers": 0,
+          "audioSubscribers": 0
+        }
+      },
+      "perf": {
+        "frameCount": 10259,
+        "frameP50": 16.700000002980232,
+        "frameP95": 18.200000002980232,
+        "frameP99": 21.900000005960464,
+        "longTasks": 922,
+        "longTasksRecent": [
+          {
+            "duration": 70,
+            "start": 1570083
+          },
+          {
+            "duration": 57,
+            "start": 1570251
+          },
+          {
+            "duration": 80,
+            "start": 1570415
+          },
+          {
+            "duration": 60,
+            "start": 1570683
+          },
+          {
+            "duration": 66,
+            "start": 1570952
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 117.3,
+          "totalJSHeapMB": 159.3
+        }
+      }
+    }
+  ],
+  "status": "completed",
+  "baselineCompare": "voir a1c_perf.json / R019–R022 si disponibles"
+}

@@ -6,12 +6,23 @@ import {
   SCOREBOOK_RAMP_SWATCHES
 } from '../atmosphereCalendarCells';
 import { buildPreferredAtmosphereLabUrl } from '../atmosphereOrigin';
+import AtmosphereDayConsultPanel from './AtmosphereDayConsultPanel.jsx';
+import {
+  CAL_ALLOWED_MONTH_COUNTS,
+  clampMonthCount,
+  resolveCalendarComposition
+} from '../calendarLayoutEngine.js';
+import {
+  buildLayoutDemoMonths,
+  isCalendarLayoutDemoEnabled
+} from '../calendarLayoutDemo.js';
 
 const WEEK = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
 /**
  * Calendrier Atmosphere — grille Sport scorebook (échelle 1–7).
  * Source = sportBundle parent (identité Auth). Pas de relecture anonyme IDB.
+ * R020 : pistes intrinsèques, marqueurs compacts, chrome mesuré, préférences manuelles.
  */
 export default function AtmosphereCalendarWidget({
   sportBundle = null,
@@ -22,16 +33,24 @@ export default function AtmosphereCalendarWidget({
   surface = 'glass',
   statsMode = 'sessions',
   emptyPolicy = 'keep',
+  headerMode: headerModeProp = 'standard',
   onSelectDay = null,
-  onRetry = null
+  onRetry = null,
+  onMonthCountChange = null,
+  onHeaderModeChange = null
 }) {
   const rootRef = useRef(null);
+  const chromeRef = useRef(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
-  const [monthCount, setMonthCount] = useState(Math.min(3, Math.max(1, Number(monthCountProp) || 1)));
+  const [chromeMeasuredPx, setChromeMeasuredPx] = useState(null);
+  const [monthCount, setMonthCount] = useState(clampMonthCount(monthCountProp));
   const [anchor, setAnchor] = useState(() => new Date());
   const [selected, setSelected] = useState(null);
   const [presentation, setPresentation] = useState(view === 'heatmap' ? 'heatmap' : 'sport');
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [headerMode, setHeaderMode] = useState(headerModeProp);
+  const [layoutMode, setLayoutMode] = useState('auto');
+  const [preferLayout, setPreferLayout] = useState(null);
 
   const isCanonical = sportBundle?.mode === 'canonical-readonly' && Boolean(sportBundle?.data);
   const loadState = !sportBundle
@@ -44,8 +63,18 @@ export default function AtmosphereCalendarWidget({
   const userMessage = sportBundle?.userMessage || null;
 
   useEffect(() => {
-    setMonthCount(Math.min(3, Math.max(1, Number(monthCountProp) || 1)));
+    setMonthCount(clampMonthCount(monthCountProp));
   }, [monthCountProp]);
+
+  const setMonthCountUser = (n) => {
+    const next = clampMonthCount(n);
+    setMonthCount(next);
+    onMonthCountChange?.(next);
+  };
+
+  useEffect(() => {
+    setHeaderMode(headerModeProp);
+  }, [headerModeProp]);
 
   useLayoutEffect(() => {
     const el = rootRef.current;
@@ -61,6 +90,24 @@ export default function AtmosphereCalendarWidget({
     return () => ro.disconnect();
   }, []);
 
+  // CAL-27 — mesurer le chrome réel (hors zone mois) une fois monté
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const chrome = chromeRef.current;
+    if (!root || !chrome) return undefined;
+    const measure = () => {
+      const h = Math.ceil(chrome.getBoundingClientRect().height);
+      if (h > 0) {
+        setChromeMeasuredPx((p) => (p != null && Math.abs(p - h) < 2 ? p : h));
+      }
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(chrome);
+    return () => ro.disconnect();
+  }, [headerMode, statsMode, loadState, isCanonical, selected]);
+
   const reload = useCallback(() => {
     if (typeof onRetry === 'function') {
       onRetry();
@@ -69,8 +116,15 @@ export default function AtmosphereCalendarWidget({
     window.dispatchEvent(new CustomEvent('atm-sport-retry'));
   }, [onRetry]);
 
+  const layoutDemo = demoMode || isCalendarLayoutDemoEnabled();
+
   const months = useMemo(() => {
     if (demoMode && demoMonths) return demoMonths;
+    // R025 : ?atmosphereCalLayoutDemo=1 prime sur le bundle canonique (même vide)
+    // pour valider barres/densité sans dépendre de séances réelles.
+    if (layoutDemo) {
+      return buildLayoutDemoMonths(monthCount, anchor);
+    }
     if (sportBundle?.data && isCanonical) {
       return buildSportCalendarMonths(sportBundle.data, {
         monthCount,
@@ -79,35 +133,67 @@ export default function AtmosphereCalendarWidget({
       });
     }
     return null;
-  }, [sportBundle, isCanonical, monthCount, anchor, demoMode, demoMonths]);
+  }, [sportBundle, isCanonical, monthCount, anchor, demoMode, demoMonths, layoutDemo]);
 
-  const density = box.h < 180 ? 'compact' : box.h > 420 ? 'extended' : 'standard';
-  const layout =
-    monthCount === 1
-      ? 'stack-1'
-      : box.w >= 520 && monthCount <= 3
-        ? 'row'
-        : monthCount === 3 && box.w >= 360
-          ? 'two-plus-one'
-          : 'stack';
+  const weekRowsByMonth = useMemo(() => {
+    if (!months?.length) return [6];
+    return months.map((m) => {
+      const cells = m.cells || [];
+      const rows = Math.ceil(cells.length / 7) || 6;
+      return Math.min(6, Math.max(4, rows));
+    });
+  }, [months]);
+
+  const composition = useMemo(() => {
+    const base = {
+      monthCount,
+      weekRowsByMonth,
+      preferLayout: layoutMode === 'manual' ? preferLayout : null,
+      layoutMode,
+      headerMode,
+      showControls: headerMode !== 'compact',
+      showTotals: statsMode !== 'none' && headerMode !== 'compact',
+      showRamp: headerMode === 'detailed',
+      chromeMeasuredPx
+    };
+    if (!box.w || !box.h) {
+      return resolveCalendarComposition({ ...base, width: 400, height: 360 });
+    }
+    return resolveCalendarComposition({
+      ...base,
+      width: box.w,
+      height: box.h
+    });
+  }, [
+    box.w,
+    box.h,
+    monthCount,
+    weekRowsByMonth,
+    statsMode,
+    headerMode,
+    layoutMode,
+    preferLayout,
+    chromeMeasuredPx
+  ]);
+
+  const density = composition.density;
+  const layout = composition.layout;
+  const cellPx = composition.cellPx;
+  const needsScroll = composition.needsScroll;
+  const markerMode = composition.markerMode;
   const controlsCompact = box.w > 0 && box.w < 340;
+  const immersive = surface === 'immersive' || surface === 'scene';
 
-  /** SIZE-09 : taille de case bornée (ni overflow ni écrasement). */
-  const cellPx = useMemo(() => {
-    if (!box.w || !box.h || !months?.length) return 18;
-    const chrome = density === 'compact' ? 52 : 96;
-    const gap = density === 'compact' ? 1 : 2;
-    const cols =
-      layout === 'row' ? months.length : layout === 'two-plus-one' ? 2 : 1;
-    const rowsLayout =
-      layout === 'row' ? 1 : layout === 'two-plus-one' ? 2 : months.length;
-    const availW = Math.max(80, (box.w - 16) / cols - 8);
-    const availH = Math.max(80, (box.h - chrome) / rowsLayout - 28);
-    const weekRows = 6;
-    const byW = Math.floor((availW - gap * 6) / 7);
-    const byH = Math.floor((availH - gap * (weekRows - 1) - 18) / weekRows);
-    return Math.max(14, Math.min(36, byW, byH));
-  }, [box.w, box.h, months, density, layout]);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.__ATM_CAL_LAYOUT__ = {
+      box,
+      monthCount,
+      chromeMeasuredPx,
+      ...composition,
+      at: Date.now()
+    };
+  }, [box, monthCount, composition, chromeMeasuredPx]);
 
   const shiftMonths = (delta) => {
     setAnchor((a) => new Date(a.getFullYear(), a.getMonth() + delta, 1));
@@ -121,11 +207,98 @@ export default function AtmosphereCalendarWidget({
       ? 'Chargement…'
       : isCanonical
         ? `Canonique · ${sportBundle?.scopeKey || '—'}`
-        : demoMode
-          ? 'Démonstration explicite'
+        : layoutDemo
+          ? 'Démo disposition (non métier)'
           : 'Accès Sport indisponible';
 
-  if (emptyPolicy === 'hide' && !isCanonical && !demoMode && loadState !== 'loading') {
+  const layoutOptions =
+    monthCount === 1
+      ? [{ id: 'stack-1', label: 'Vertical' }]
+      : monthCount === 2
+        ? [
+            { id: 'row', label: 'Horizontal' },
+            { id: 'stack', label: 'Vertical' }
+          ]
+        : monthCount === 3
+          ? [
+              { id: 'row', label: 'Horizontal' },
+              { id: 'two-plus-one', label: '2 + 1' },
+              { id: 'stack', label: 'Vertical' }
+            ]
+          : monthCount === 4
+            ? [
+                { id: 'grid-2', label: 'Grille 2×2' },
+                { id: 'row', label: 'Horizontal' },
+                { id: 'stack', label: 'Vertical' }
+              ]
+            : monthCount === 6
+              ? [
+                  { id: 'grid-3', label: 'Grille 3×2' },
+                  { id: 'grid-2', label: 'Grille 2×3' },
+                  { id: 'stack', label: 'Vertical' }
+                ]
+              : [
+                  { id: 'grid-4', label: 'Grille 4×2' },
+                  { id: 'grid-2', label: 'Grille 2×4' },
+                  { id: 'stack', label: 'Vertical' }
+                ];
+
+  const renderMarkers = (cell) => {
+    const stripes = cell.intensity?.stripes;
+    const hasStripes = Boolean(stripes?.length);
+    const hasActivity =
+      hasStripes ||
+      (cell.intensity?.reps > 0 || cell.intensity?.level > 0);
+
+    // Standard/Détaillé : véritables barres dès que stripes présents (jamais physicalOnly).
+    if (markerMode === 'stripes') {
+      if (hasStripes) {
+        return (
+          <CalendarDayDataStripes
+            stripes={stripes}
+            compact={false}
+            physicalOnly={false}
+          />
+        );
+      }
+      // Pas de disparition silencieuse si activité sans stripes structurés
+      if (hasActivity) {
+        return <i className="atm-cal-activity-mark" aria-hidden data-tone="physical" />;
+      }
+      return null;
+    }
+    if (markerMode === 'dot-stripe') {
+      if (hasStripes) {
+        return (
+          <CalendarDayDataStripes
+            stripes={stripes}
+            compact
+            physicalOnly={false}
+          />
+        );
+      }
+      if (hasActivity) {
+        return <i className="atm-cal-activity-mark" aria-hidden data-tone="physical" />;
+      }
+      return null;
+    }
+    // thin-stripe (Compact) — représentation condensée explicite, jamais « none »
+    if (hasStripes) {
+      return (
+        <CalendarDayDataStripes
+          stripes={stripes}
+          compact
+          physicalOnly={false}
+        />
+      );
+    }
+    if (hasActivity) {
+      return <i className="atm-cal-activity-mark is-thin" aria-hidden data-tone="physical" />;
+    }
+    return null;
+  };
+
+  if (emptyPolicy === 'hide' && !isCanonical && !layoutDemo && loadState !== 'loading') {
     return null;
   }
 
@@ -136,108 +309,192 @@ export default function AtmosphereCalendarWidget({
       data-density={density}
       data-surface={surface}
       data-layout={layout}
+      data-scroll={needsScroll ? '1' : '0'}
+      data-markers={markerMode}
+      data-header={headerMode}
+      data-layout-mode={layoutMode}
       data-source={isCanonical ? 'canonical' : loadState}
       data-empty-policy={emptyPolicy}
-      style={{ '--atm-cal-cell': `${cellPx}px` }}
+      style={{
+        '--atm-cal-cell': `${cellPx}px`,
+        '--atm-cal-daynum': `${Math.max(9, Math.min(13, Math.round(cellPx * 0.42)))}px`,
+        '--atm-cal-gap': density === 'compact' || headerMode === 'compact' ? '1px' : '2px'
+      }}
       data-testid="atm-calendar-widget"
     >
-      <header className="atm-sport-head">
-        <div>
-          <strong>Calendrier Sport</strong>
-          <small>{sourceLabel}</small>
-        </div>
-        <span className="atm-sport-badge" data-status={isCanonical ? 'canonical' : loadState}>
-          {isCanonical ? 'canonique' : loadState === 'loading' ? '…' : 'indisponible'}
-        </span>
-      </header>
+      <div ref={chromeRef} className="atm-cal-chrome">
+        <header className="atm-sport-head">
+          <div>
+            <strong>{headerMode === 'compact' ? 'Calendrier' : 'Calendrier Sport'}</strong>
+            {headerMode !== 'compact' ? <small>{sourceLabel}</small> : null}
+            {headerMode === 'compact' && totalSessions != null ? (
+              <small>{totalSessions} séance{totalSessions > 1 ? 's' : ''}</small>
+            ) : null}
+          </div>
+          {headerMode === 'detailed' || !immersive ? (
+            <span className="atm-sport-badge" data-status={isCanonical ? 'canonical' : loadState}>
+              {isCanonical ? 'canonique' : loadState === 'loading' ? '…' : 'indisponible'}
+            </span>
+          ) : null}
+        </header>
 
-      {isCanonical || demoMode ? (
-        <div className={`atm-sport-controls${controlsCompact ? ' is-compact' : ''}`}>
-          <select
-            className="atm-select"
-            value={monthCount}
-            onChange={(e) => setMonthCount(Number(e.target.value))}
-            aria-label="Nombre de mois civils"
-          >
-            <option value={1}>1 mois</option>
-            <option value={2}>2 mois</option>
-            <option value={3}>3 mois</option>
-          </select>
-          <select
-            className="atm-select"
-            value={presentation}
-            onChange={(e) => setPresentation(e.target.value)}
-            aria-label="Présentation calendrier"
-            title="Présentation"
-          >
-            <option value="sport">Sport</option>
-            <option value="stats">Stats</option>
-          </select>
-          <button type="button" className="atm-chip" onClick={() => shiftMonths(-1)} aria-label="Mois précédent">
-            ←
-          </button>
-          <button type="button" className="atm-chip" onClick={() => setAnchor(new Date())} aria-label="Aujourd'hui">
-            Aujourd&apos;hui
-          </button>
-          <button type="button" className="atm-chip" onClick={() => shiftMonths(1)} aria-label="Mois suivant">
-            →
-          </button>
-        </div>
-      ) : null}
+        {(isCanonical || layoutDemo) && headerMode !== 'compact' ? (
+          <div className={`atm-sport-controls${controlsCompact ? ' is-compact' : ''}`}>
+            <select
+              className="atm-select"
+              value={monthCount}
+              onChange={(e) => setMonthCountUser(Number(e.target.value))}
+              aria-label="Nombre de mois civils"
+            >
+              {CAL_ALLOWED_MONTH_COUNTS.map((n) => (
+                <option key={n} value={n}>
+                  {n} mois
+                </option>
+              ))}
+            </select>
+            <select
+              className="atm-select"
+              value={layoutMode === 'auto' ? 'auto' : preferLayout || layout}
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v === 'auto') {
+                  setLayoutMode('auto');
+                  setPreferLayout(null);
+                } else {
+                  setLayoutMode('manual');
+                  setPreferLayout(v);
+                }
+              }}
+              aria-label="Disposition des mois"
+              title="Disposition"
+            >
+              <option value="auto">Auto</option>
+              {layoutOptions.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <select
+              className="atm-select"
+              value={headerMode}
+              onChange={(e) => {
+                const v = e.target.value;
+                setHeaderMode(v);
+                onHeaderModeChange?.(v);
+              }}
+              aria-label="Densité en-tête"
+              data-testid="atm-cal-header-mode-inline"
+            >
+              <option value="compact">Compact</option>
+              <option value="standard">Standard</option>
+              <option value="detailed">Détaillé</option>
+            </select>
+            <select
+              className="atm-select"
+              value={presentation}
+              onChange={(e) => setPresentation(e.target.value)}
+              aria-label="Présentation calendrier"
+              title="Présentation"
+            >
+              <option value="sport">Sport</option>
+              <option value="stats">Stats</option>
+            </select>
+            <button type="button" className="atm-chip" onClick={() => shiftMonths(-1)} aria-label="Mois précédent">
+              ←
+            </button>
+            <button type="button" className="atm-chip" onClick={() => setAnchor(new Date())} aria-label="Aujourd'hui">
+              Aujourd&apos;hui
+            </button>
+            <button type="button" className="atm-chip" onClick={() => shiftMonths(1)} aria-label="Mois suivant">
+              →
+            </button>
+          </div>
+        ) : null}
 
-      {loadState === 'loading' ? (
-        <p className="atm-sport-notice">Chargement de l&apos;historique Sport…</p>
-      ) : null}
-
-      {!isCanonical && loadState !== 'loading' && !demoMode ? (
-        <div
-          className={`atm-cal-unavailable${emptyPolicy === 'compact' ? ' is-compact' : ''}`}
-          role="status"
-        >
-          <strong>{userMessage?.title || 'Impossible d’accéder à tes données Sport.'}</strong>
-          <p>{userMessage?.body || 'Vérifie la connexion à Momentum sur la même origin.'}</p>
-          <div className="atm-cal-unavailable-actions">
-            <button type="button" className="atm-btn atm-btn-primary" onClick={reload}>
-              Réessayer
+        {(isCanonical || layoutDemo) && headerMode === 'compact' ? (
+          <div className="atm-sport-controls is-compact atm-cal-nav-compact">
+            <button type="button" className="atm-chip" onClick={() => shiftMonths(-1)} aria-label="Mois précédent">
+              ←
+            </button>
+            <button type="button" className="atm-chip" onClick={() => setAnchor(new Date())} aria-label="Aujourd'hui">
+              ·
+            </button>
+            <button type="button" className="atm-chip" onClick={() => shiftMonths(1)} aria-label="Mois suivant">
+              →
             </button>
             <button
               type="button"
               className="atm-chip"
-              onClick={() => {
-                const url = sportBundle?.origin?.preferredLabUrl || buildPreferredAtmosphereLabUrl();
-                if (url) window.location.href = url;
-              }}
+              onClick={() => setHeaderMode('standard')}
+              title="Ouvrir les réglages"
             >
-              Ouvrir sur localhost
-            </button>
-            <button type="button" className="atm-chip" onClick={() => setDetailsOpen((v) => !v)}>
-              {detailsOpen ? 'Masquer détails' : 'Détails'}
+              ⚙
             </button>
           </div>
-          {detailsOpen ? (
-            <code className="atm-cal-tech">
-              {sportBundle?.technicalError || sportBundle?.error || loadState}
-              {sportBundle?.origin?.origin ? ` · ${sportBundle.origin.origin}` : ''}
-              {sportBundle?.scopeKey ? ` · scope ${sportBundle.scopeKey}` : ''}
-              {typeof sportBundle?.keyCount === 'number' ? ` · clés ${sportBundle.keyCount}` : ''}
-            </code>
-          ) : null}
-        </div>
-      ) : null}
+        ) : null}
 
-      {months ? (
-        <>
-          <div className="atm-cal-totals">
-            {statsMode !== 'none' ? (
-              <span>
-                {totalSessions} séance{totalSessions > 1 ? 's' : ''} sur la période
-              </span>
+        {loadState === 'loading' ? (
+          <p className="atm-sport-notice">Chargement de l&apos;historique Sport…</p>
+        ) : null}
+
+        {!isCanonical && loadState !== 'loading' && !layoutDemo ? (
+          <div
+            className={`atm-cal-unavailable${emptyPolicy === 'compact' ? ' is-compact' : ''}`}
+            role="status"
+          >
+            <strong>{userMessage?.title || 'Impossible d’accéder à tes données Sport.'}</strong>
+            <p>{userMessage?.body || 'Vérifie la connexion à Momentum sur la même origin.'}</p>
+            <div className="atm-cal-unavailable-actions">
+              <button type="button" className="atm-btn atm-btn-primary" onClick={reload}>
+                Réessayer
+              </button>
+              <button
+                type="button"
+                className="atm-chip"
+                onClick={() => {
+                  const url = sportBundle?.origin?.preferredLabUrl || buildPreferredAtmosphereLabUrl();
+                  if (url) window.location.href = url;
+                }}
+              >
+                Ouvrir sur localhost
+              </button>
+              <button type="button" className="atm-chip" onClick={() => setDetailsOpen((v) => !v)}>
+                {detailsOpen ? 'Masquer détails' : 'Détails'}
+              </button>
+            </div>
+            {detailsOpen ? (
+              <code className="atm-cal-tech">
+                {sportBundle?.technicalError || sportBundle?.error || loadState}
+                {sportBundle?.origin?.origin ? ` · ${sportBundle.origin.origin}` : ''}
+                {sportBundle?.scopeKey ? ` · scope ${sportBundle.scopeKey}` : ''}
+                {typeof sportBundle?.keyCount === 'number' ? ` · clés ${sportBundle.keyCount}` : ''}
+              </code>
             ) : null}
+          </div>
+        ) : null}
+
+        {/* Hint Scene Studio seulement — pas d’avertissement permanent immersif */}
+        {composition.studioHint && !immersive && headerMode === 'detailed' ? (
+          <p className="atm-cal-layout-hint" role="status" data-studio-hint="1">
+            {composition.studioHint}
+          </p>
+        ) : null}
+
+        {months && statsMode !== 'none' && headerMode !== 'compact' ? (
+          <div className="atm-cal-totals">
+            <span>
+              {totalSessions} séance{totalSessions > 1 ? 's' : ''} sur la période
+            </span>
             {(statsMode === 'sessions-reps' || statsMode === 'all') && totalReps != null ? (
               <span>{totalReps} reps</span>
             ) : null}
           </div>
+        ) : null}
+      </div>
 
+      {months ? (
+        <>
           {presentation === 'stats' ? (
             <div className="atm-cal-stats">
               {months.map((m) => (
@@ -247,12 +504,20 @@ export default function AtmosphereCalendarWidget({
               ))}
             </div>
           ) : (
-            <div className={`atm-cal-months atm-cal-months-${layout}`}>
+            <div
+              className={`atm-cal-months atm-cal-months-${layout}`}
+              style={{
+                gridTemplateRows: composition.gridTemplateRows,
+                gridTemplateColumns: composition.gridTemplateColumns
+              }}
+              data-content-h={composition.contentH}
+              data-viewport-h={composition.viewportH}
+            >
               {months.map((m) => (
-                <div key={`${m.year}-${m.monthIndex}`} className="atm-cal-month">
+                <div key={`${m.year}-${m.monthIndex}`} className="atm-cal-month" data-testid="atm-cal-month">
                   <div className="atm-cal-month-head">
                     <strong>{m.name}</strong>
-                    <span>{m.stats.sessions} séances</span>
+                    {headerMode !== 'compact' ? <span>{m.stats.sessions} séances</span> : null}
                   </div>
                   <div className="atm-cal-weekdays" aria-hidden>
                     {WEEK.map((w, i) => (
@@ -288,13 +553,9 @@ export default function AtmosphereCalendarWidget({
                           >
                             {cell.dayNum}
                           </span>
-                          {cell.intensity?.stripes?.length ? (
-                            <CalendarDayDataStripes
-                              stripes={cell.intensity.stripes}
-                              compact
-                              physicalOnly={false}
-                            />
-                          ) : null}
+                          <span className="atm-cal-markers" aria-hidden>
+                            {renderMarkers(cell)}
+                          </span>
                         </button>
                       );
                     })}
@@ -304,7 +565,7 @@ export default function AtmosphereCalendarWidget({
             </div>
           )}
 
-          {density !== 'compact' ? (
+          {headerMode === 'detailed' && !composition.hideRamp ? (
             <div className="atm-cal-ramp" aria-label="Échelle intensité 1 à 7">
               <span className="atm-cal-ramp-label">Sans données</span>
               <span className="atm-cal-ramp-swatch is-empty" />
@@ -325,31 +586,13 @@ export default function AtmosphereCalendarWidget({
       ) : null}
 
       {selected ? (
-        <div className="atm-cal-day" role="status">
-          <strong>
-            {new Date(`${selected.dateStr}T12:00:00`).toLocaleDateString('fr-FR', {
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long'
-            })}
-          </strong>
-          <span>
-            {selected.kind === 'rest'
-              ? 'Jour de repos'
-              : selected.kind === 'empty'
-                ? 'Sans séance'
-                : selected.kind === 'intensity'
-                  ? `Intensité ${selected.rampLevel ?? '—'}/7`
-                  : selected.kind || 'Jour'}
-            {selected.intensity?.exercises
-              ? ` · ${selected.intensity.exercises} exercice${selected.intensity.exercises > 1 ? 's' : ''}`
-              : ''}
-            {selected.intensity?.reps ? ` · ${selected.intensity.reps} reps` : ''}
-          </span>
-          <button type="button" className="atm-chip" onClick={() => setSelected(null)}>
-            Fermer
-          </button>
-        </div>
+        <AtmosphereDayConsultPanel
+          dateStr={selected.dateStr}
+          cell={selected}
+          sportBundle={sportBundle}
+          surface={surface}
+          onClose={() => setSelected(null)}
+        />
       ) : null}
     </div>
   );

@@ -1,0 +1,63 @@
+{
+  "mission": "R023-AXE1",
+  "ok": true,
+  "verticalComplete": false,
+  "userDataDir": "C:\\Users\\zinga\\AppData\\Local\\Temp\\r023-ephemeral-j6jt6c",
+  "scopeKey": "atm-iso-r023",
+  "productionAuthTouched": false,
+  "personalProfileTouched": false,
+  "testIdentity": {
+    "ok": true,
+    "authMode": "server",
+    "strictServer": true,
+    "serverMode": true,
+    "via": "register+login",
+    "userId": "5a34cb7a4435d42567a56cb669331191",
+    "username": "r023_mxl1et8c_a4i",
+    "productionAuthTouched": false
+  },
+  "bridges": {
+    "auth": true,
+    "recipe": true,
+    "qq": true,
+    "recipePresent": true,
+    "authPresent": true
+  },
+  "mutation": {
+    "ok": true,
+    "key": "2026-12-12_ex-r023-vert",
+    "reps": "10",
+    "weight": "40",
+    "storageKey": "user-5a34cb7a4435d42567a56cb669331191"
+  },
+  "sportUi": {
+    "homeAuth": {
+      "ok": true,
+      "via": "relogin"
+    },
+    "afterReload": {
+      "recipeOk": true,
+      "loading": true,
+      "checked": false,
+      "storageKey": "user-5a34cb7a4435d42567a56cb669331191",
+      "keysSample": []
+    }
+  },
+  "quietQuest": {
+    "moduleLoaded": true,
+    "globalEngine": false,
+    "note": "Provider monté dans App — inspection UI séparée"
+  },
+  "firstFailingCall": {
+    "call": "Sport reload persistence",
+    "error": "coche absente après navigation shell",
+    "afterReload": {
+      "recipeOk": true,
+      "loading": true,
+      "checked": false,
+      "storageKey": "user-5a34cb7a4435d42567a56cb669331191",
+      "keysSample": []
+    }
+  },
+  "at": "2026-12-12T23:19:47.580Z"
+}

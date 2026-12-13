@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   pickNewerWorkoutRawForLoad,
   normalizeWorkoutAggregateRawForIdb,
-  mergeCloudWinningRowOverLocal
+  mergeCloudWinningRowOverLocal,
+  selectCloudAggregateForHydration
 } from '../workoutAggregateCloudSync.js';
 
 describe('workoutAggregateCloudSync', () => {
@@ -122,5 +123,20 @@ describe('workoutAggregateCloudSync', () => {
     expect(out.sessionFeedbacks['2026-11-20'].ressenti).toBe(6);
     expect(out.sessionFeedbacks['2026-11-21'].ressenti).toBe(8);
     expect(out.sessionFeedbacks['2026-11-21'].notePerso).toBe('ici');
+  });
+
+  it('selectCloudAggregateForHydration ignore un GET tardif ou une charge périmée', () => {
+    const remote = { aggregate: { lastSaved: '2026-06-01T00:00:00.000Z', checkedExercises: {} } };
+    expect(selectCloudAggregateForHydration(remote, {})).toBe(remote);
+    expect(selectCloudAggregateForHydration(remote, { timedOut: true })).toBeNull();
+    expect(selectCloudAggregateForHydration(remote, { superseded: true })).toBeNull();
+    expect(selectCloudAggregateForHydration(null, {})).toBeNull();
+    const local = {
+      id: 'user-1',
+      lastSaved: '2026-06-02T00:00:00.000Z',
+      checkedExercises: { '2026-06-02_ex': true }
+    };
+    const discarded = selectCloudAggregateForHydration(remote, { timedOut: true });
+    expect(pickNewerWorkoutRawForLoad(local, discarded, 'user-1')).toBe(local);
   });
 });

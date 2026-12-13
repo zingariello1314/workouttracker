@@ -1,0 +1,186 @@
+{
+  "revision": "R025",
+  "mission": "selects-open-readable",
+  "at": "2026-12-13T03:44:33.055Z",
+  "origin": "http://127.0.0.1:3001",
+  "studios": {
+    "scene": {
+      "tabFound": true,
+      "selects": [
+        {
+          "label": "Music",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 4
+        },
+        {
+          "label": "— aucune —",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 5
+        }
+      ]
+    },
+    "music": {
+      "tabFound": false,
+      "selects": [
+        {
+          "label": "Music",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 4
+        },
+        {
+          "label": "— aucune —",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 5
+        }
+      ]
+    },
+    "lyrics": {
+      "tabFound": true,
+      "selects": []
+    },
+    "wallpaper": {
+      "tabFound": true,
+      "selects": [
+        {
+          "label": "Tous les thèmes",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 18
+        },
+        {
+          "label": "Tous",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 4
+        },
+        {
+          "label": "Toutes",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 3
+        },
+        {
+          "label": "Fixe",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 3
+        },
+        {
+          "label": "Intervalle seul",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 4
+        },
+        {
+          "label": "Conserver",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 5
+        },
+        {
+          "label": "Conserver",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 3
+        }
+      ]
+    },
+    "calendar": {
+      "tabFound": false,
+      "selects": [
+        {
+          "label": "Tous les thèmes",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 18
+        },
+        {
+          "label": "Tous",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 4
+        },
+        {
+          "label": "Toutes",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 3
+        },
+        {
+          "label": "Fixe",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 3
+        },
+        {
+          "label": "Intervalle seul",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 4
+        },
+        {
+          "label": "Conserver",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 5
+        },
+        {
+          "label": "Conserver",
+          "scheme": "dark",
+          "bg": "oklch(0.22 0.02 95)",
+          "color": "oklch(0.92 0.02 95)",
+          "options": 3
+        }
+      ]
+    },
+    "unlock": {
+      "tabFound": true,
+      "leftLab": true,
+      "selects": []
+    },
+    "loading": {
+      "tabFound": true,
+      "selects": []
+    }
+  },
+  "openMenu": {
+    "ok": true,
+    "studioPass": true,
+    "size": 4,
+    "scheme": "dark",
+    "bg": "oklch(0.22 0.02 95)",
+    "color": "oklch(0.92 0.02 95)",
+    "openHeight": 80,
+    "optionCount": 4,
+    "optionLabels": [
+      "Music",
+      "Ambient",
+      "Training",
+      "Analytics"
+    ],
+    "darkOk": true,
+    "readable": true
+  },
+  "status": "GO"
+}

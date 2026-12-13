@@ -170,11 +170,31 @@
   font: inherit;
   font-size: 12px;
   color: var(--atm-text);
-  background: oklch(1 0 0 / 0.06);
+  background: oklch(0.22 0.02 95);
   border: 1px solid oklch(1 0 0 / 0.12);
   border-radius: 999px;
   padding: 6px 12px;
   cursor: pointer;
+  color-scheme: dark;
+}
+
+/* R025 — options lisibles au repos (natif OS : fond sombre + texte clair) */
+.atm-lab select,
+.atm-lab .atm-select,
+.atm-panel select {
+  color-scheme: dark;
+  color: oklch(0.92 0.02 95);
+  background-color: oklch(0.22 0.02 95);
+}
+.atm-lab select option,
+.atm-lab .atm-select option,
+.atm-panel select option {
+  color: oklch(0.92 0.02 95);
+  background-color: oklch(0.2 0.02 95);
+}
+.atm-lab select option:disabled,
+.atm-lab .atm-select option:disabled {
+  color: oklch(0.55 0.02 95);
 }
 
 .atm-chrome button[data-on='1'] {
@@ -431,15 +451,80 @@
 .atm-player[data-layout='vertical'] {
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 10px;
+  /* Pas de spacer artificiel : la pochette absorbe l’espace libre */
 }
 
 .atm-player[data-density='tall'] .atm-player-art,
 .atm-player[data-layout='vertical'] .atm-player-art {
-  width: min(42%, 160px);
+  /* Pochette dominante — ratio image conservé (contain) ; pas d’étirement */
+  position: relative;
+  width: min(100%, 100cqmin);
+  max-width: 100%;
+  flex: 1 1 auto;
+  min-height: 72px;
+  max-height: calc(100% - 148px);
   height: auto;
   aspect-ratio: 1;
   align-self: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: color-mix(in oklab, var(--atm-surface, #1a1a22) 88%, black);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Remplissage ambiant : fond flouté de la pochette + image entière au centre */
+.atm-player[data-layout='vertical'][data-art-fit='ambient'] .atm-player-art::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.1);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+.atm-player[data-layout='vertical'][data-art-fit='ambient'] .atm-player-art {
+  background-size: contain;
+  z-index: 1;
+}
+.atm-player[data-layout='vertical'][data-art-fit='cover'] .atm-player-art {
+  background-size: cover;
+}
+
+.atm-player[data-layout='vertical'] .atm-player-meta {
+  flex: 0 0 auto;
+}
+
+.atm-player[data-layout='vertical'] .atm-player-title {
+  font-size: clamp(14px, 4.2cqw, 22px) !important;
+}
+
+.atm-player[data-layout='vertical'] .atm-player-artist {
+  font-size: clamp(11px, 3.2cqw, 15px) !important;
+}
+
+.atm-player[data-layout='vertical'] .atm-player-btns {
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.atm-player[data-layout='vertical'] .atm-player-btns button {
+  width: clamp(36px, 12cqw, 52px);
+  height: clamp(36px, 12cqw, 52px);
+  font-size: clamp(14px, 4cqw, 20px);
+}
+
+.atm-player[data-layout='vertical'] .atm-player-btns button[data-role='playback'] {
+  width: clamp(44px, 15cqw, 64px);
+  height: clamp(44px, 15cqw, 64px);
 }
 
 .atm-player[data-density='wide'] {
@@ -650,9 +735,14 @@
 .atm-coverflow-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: var(--atm-cover-fit, cover);
   display: block;
   border-radius: 12px;
+  background: oklch(0.14 0.02 260);
+}
+
+.atm-coverflow[data-fit='contain'] .atm-coverflow-reflect {
+  background-size: contain;
 }
 
 .atm-coverflow-reflect {
@@ -667,6 +757,31 @@
   mask-image: linear-gradient(to bottom, oklch(0 0 0 / 0.55), transparent);
   -webkit-mask-image: linear-gradient(to bottom, oklch(0 0 0 / 0.55), transparent);
   pointer-events: none;
+}
+
+.atm-coverflow-meta {
+  margin-top: 6px;
+  max-width: 92%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.atm-coverflow-meta strong,
+.atm-coverflow-meta span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atm-coverflow-meta strong {
+  font-size: 12px;
+  color: var(--atm-text);
+}
+
+.atm-coverflow-meta span {
+  font-size: 10px;
+  color: var(--atm-muted);
 }
 
 .atm-coverflow-hint {
@@ -864,27 +979,46 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* STUDIO-05 : poignées en pixels écran (contre-échelle du viewport fidèle) */
+  --atm-handle-screen: 14px;
+  --atm-handle-hit: 28px;
+  --atm-inv-scale: calc(1 / max(0.001, var(--atm-stage-scale, 1)));
 }
 
 .atm-handle {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: var(--atm-handle-screen);
+  height: var(--atm-handle-screen);
   border-radius: 2px;
   background: oklch(0.92 0.04 85);
   border: 1px solid oklch(0.2 0.02 95);
   pointer-events: auto;
-  z-index: 5;
+  z-index: 40;
+  box-sizing: border-box;
+  /* Taille visuelle constante quel que soit le zoom stage */
+  transform: scale(var(--atm-inv-scale));
+  touch-action: none;
 }
 
-.atm-handle-nw { left: -5px; top: -5px; cursor: nwse-resize; }
-.atm-handle-ne { right: -5px; top: -5px; cursor: nesw-resize; }
-.atm-handle-sw { left: -5px; bottom: -5px; cursor: nesw-resize; }
-.atm-handle-se { right: -5px; bottom: -5px; cursor: nwse-resize; }
-.atm-handle-n { left: 50%; top: -5px; transform: translateX(-50%); cursor: ns-resize; }
-.atm-handle-s { left: 50%; bottom: -5px; transform: translateX(-50%); cursor: ns-resize; }
-.atm-handle-w { left: -5px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
-.atm-handle-e { right: -5px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
+/* Zone de saisie élargie (hit testing) sans grossir le rendu */
+.atm-handle::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--atm-handle-hit);
+  height: var(--atm-handle-hit);
+  transform: translate(-50%, -50%);
+}
+
+.atm-handle-nw { left: 0; top: 0; cursor: nwse-resize; transform: translate(-50%, -50%) scale(var(--atm-inv-scale)); }
+.atm-handle-ne { right: 0; top: 0; cursor: nesw-resize; transform: translate(50%, -50%) scale(var(--atm-inv-scale)); }
+.atm-handle-sw { left: 0; bottom: 0; cursor: nesw-resize; transform: translate(-50%, 50%) scale(var(--atm-inv-scale)); }
+.atm-handle-se { right: 0; bottom: 0; cursor: nwse-resize; transform: translate(50%, 50%) scale(var(--atm-inv-scale)); }
+.atm-handle-n { left: 50%; top: 0; cursor: ns-resize; transform: translate(-50%, -50%) scale(var(--atm-inv-scale)); }
+.atm-handle-s { left: 50%; bottom: 0; cursor: ns-resize; transform: translate(-50%, 50%) scale(var(--atm-inv-scale)); }
+.atm-handle-w { left: 0; top: 50%; cursor: ew-resize; transform: translate(-50%, -50%) scale(var(--atm-inv-scale)); }
+.atm-handle-e { right: 0; top: 50%; cursor: ew-resize; transform: translate(50%, -50%) scale(var(--atm-inv-scale)); }
 
 .atm-layer-size {
   position: absolute;
@@ -1053,6 +1187,76 @@
   opacity: 0.85;
 }
 
+/* CAL-31 — consultation en tiroir bas, sans écraser durablement les semaines */
+.atm-cal-sport {
+  position: relative;
+}
+.atm-day-consult {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  z-index: 18;
+  margin-top: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: oklch(0.16 0.02 250 / 0.94);
+  border: 1px solid oklch(1 0 0 / 0.14);
+  box-shadow: 0 -8px 28px oklch(0 0 0 / 0.35);
+  display: grid;
+  gap: 8px;
+  max-height: min(38%, 220px);
+  overflow: auto;
+  backdrop-filter: blur(10px);
+}
+.atm-cal-sport:has(.atm-day-consult) .atm-cal-months {
+  padding-bottom: 8px;
+}
+.atm-day-consult-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.atm-day-consult-head strong {
+  display: block;
+  text-transform: capitalize;
+}
+.atm-day-consult-head small,
+.atm-day-consult-section h4 {
+  opacity: 0.75;
+  font-weight: 600;
+}
+.atm-day-consult-section {
+  display: grid;
+  gap: 6px;
+}
+.atm-day-consult-section h4 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.atm-day-consult-stats,
+.atm-day-consult-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.atm-day-consult-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid oklch(1 0 0 / 0.06);
+}
+.atm-day-consult[data-kind='gtg'] small {
+  opacity: 0.8;
+}
+
 .atm-session-list,
 .atm-challenge-list,
 .atm-gtg-list {
@@ -1194,8 +1398,20 @@
 }
 
 /* Calendrier Sport */
-.atm-cal-sport {
+.atm-cal-sport.atm-sport-widget {
   --atm-cal-gap: 2px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  align-content: stretch;
+  /* remplace la grille générique du widget pour laisser la zone mois grandir */
+  gap: 6px;
+}
+
+.atm-cal-sport .atm-cal-months {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .atm-cal-sport[data-density='compact'] {
   --atm-cal-gap: 1px;
@@ -1211,11 +1427,14 @@
   display: grid;
   gap: 10px;
   min-height: 0;
-  flex: 1;
-  align-content: stretch;
+  flex: 1 1 auto;
+  align-content: start;
+  justify-items: stretch;
 }
 
+/* Pistes = gridTemplate* inline depuis calendarLayoutEngine (CAL-22) */
 .atm-cal-months-row {
+  /* fallback si style inline absent */
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
@@ -1232,10 +1451,15 @@
   grid-template-columns: 1fr;
 }
 
+.atm-cal-chrome {
+  flex: 0 0 auto;
+}
+
 .atm-cal-month {
   display: grid;
-  gap: 6px;
+  gap: 4px;
   min-height: 0;
+  overflow: visible;
 }
 
 .atm-cal-month-head {
@@ -1275,8 +1499,67 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  height: 100%;
-  overflow: hidden;
+  height: auto;
+  overflow: visible;
+}
+
+/* CAL-19/21 — scroll maîtrisé plutôt que rognage silencieux */
+.atm-cal-sport[data-scroll='1'] .atm-cal-months {
+  overflow: auto;
+  max-height: 100%;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.atm-cal-layout-warn,
+.atm-cal-layout-hint {
+  margin: 0 0 6px;
+  font-size: 10px;
+  opacity: 0.75;
+  color: oklch(0.82 0.08 85);
+}
+
+.atm-cal-sport[data-surface='immersive'] .atm-cal-layout-hint,
+.atm-cal-sport[data-surface='scene'] .atm-cal-layout-hint {
+  display: none;
+}
+
+.atm-cal-intensity-dot,
+.atm-cal-activity-mark {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff5c00;
+  z-index: 3;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.atm-cal-activity-mark.is-thin {
+  width: 100%;
+  left: 1px;
+  right: 1px;
+  height: 2px;
+  border-radius: 1px;
+  bottom: 1px;
+}
+
+.atm-cal-sport[data-markers='thin-stripe'] .calendar-day-stripes,
+.atm-cal-sport[data-markers='thin-stripe'] [class*='absolute'][class*='flex-col'] {
+  /* bandes encore plus basses en compact forcé */
+}
+
+.atm-cal-nav-compact {
+  gap: 4px;
+}
+
+.atm-session-mode {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: auto;
+  align-self: center;
 }
 
 .atm-cal-sport-pad {
@@ -1301,7 +1584,8 @@
   border: 1px solid oklch(1 0 0 / 0.08);
   background: oklch(0.16 0.02 250 / 0.55);
   color: oklch(0.82 0.04 230);
-  contain: layout paint;
+  /* pas de contain:paint — masquait les barres CalendarDayDataStripes (position absolute) */
+  contain: layout;
 }
 .atm-cal-sport-pad {
   width: var(--atm-cal-cell, 100%);
@@ -1324,11 +1608,19 @@
 
 .atm-cal-daynum {
   position: absolute;
-  left: 3px;
-  top: 2px;
+  left: 2px;
+  top: 1px;
   z-index: 4;
-  font-size: clamp(8px, 1.8cqw, 11px);
+  font-size: var(--atm-cal-daynum, 10px);
+  line-height: 1;
   font-weight: 700;
+  pointer-events: none;
+}
+
+.atm-cal-sport[data-markers='none'] .atm-cal-daynum {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .atm-cal-daynum[data-dark='1'] {
@@ -1526,20 +1818,227 @@
 }
 
 .atm-lab[data-edit='1'] .atm-chrome {
+  /* SHELL-01 : une seule ligne, hors zone horloge, sans wrap destructif */
   right: calc(var(--atm-studio-w) + 8px);
   left: 8px;
+  top: 6px;
   width: auto;
   max-width: none;
+  max-height: 44px;
   z-index: 30;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 8px;
+  padding: 6px 10px;
+  scrollbar-width: thin;
 }
 
-.atm-lab[data-edit='1'] .atm-stage-canvas {
+.atm-lab[data-edit='1'] .atm-chrome h1 {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.atm-lab[data-edit='1'] .atm-chrome-actions {
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.atm-lab[data-edit='1'] .atm-chrome-actions .atm-badge {
+  display: none; /* badges secondaires masqués en édition — barre compacte */
+}
+
+/* Responsive (volontaire) : le canvas se rétracte dans l’espace restant */
+.atm-lab[data-edit='1'][data-studio-preview='responsive'] .atm-stage-canvas {
   right: var(--atm-studio-w);
   left: 0;
   bottom: 52px;
-  top: 56px;
+  top: 52px;
   border-radius: 12px;
   outline: 1px solid oklch(1 0 0 / 0.06);
+}
+
+/* Fidèle (défaut) : host centre une scène aux dimensions logiques, scale uniforme */
+.atm-lab[data-edit='1'][data-studio-preview='faithful'] .atm-stage-host {
+  position: absolute;
+  left: 0;
+  right: var(--atm-studio-w);
+  top: 52px;
+  bottom: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.atm-lab[data-edit='1'][data-studio-preview='faithful'] .atm-stage-logical {
+  width: var(--atm-logical-w, 100%);
+  height: var(--atm-logical-h, 100%);
+  transform: scale(var(--atm-stage-scale, 1));
+  transform-origin: center center;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.atm-lab[data-edit='1'][data-studio-preview='faithful'] .atm-stage-canvas {
+  position: absolute;
+  inset: 0;
+  right: 0;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 12px;
+  outline: 1px solid oklch(1 0 0 / 0.06);
+}
+
+.atm-smart-guide {
+  box-shadow: 0 0 0 0.5px oklch(0.95 0.05 200 / 0.5);
+}
+
+.atm-layer-drag-handle {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 20;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: oklch(0.2 0.02 250 / 0.75);
+  color: oklch(0.9 0.02 250);
+  cursor: grab;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.55;
+}
+
+.atm-layer.is-selected .atm-layer-drag-handle,
+.atm-layer:hover .atm-layer-drag-handle {
+  opacity: 1;
+}
+
+.atm-layer-drag-handle:active {
+  cursor: grabbing;
+}
+
+.atm-stage-canvas[data-edit='1'] .atm-layer {
+  cursor: grab;
+  touch-action: none;
+}
+
+.atm-stage-canvas[data-edit='1'] .atm-layer:active {
+  cursor: grabbing;
+}
+
+.atm-inspect-section {
+  margin: 10px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid oklch(1 0 0 / 0.08);
+}
+
+.atm-inspect-section summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.atm-preview-advanced {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.atm-preview-advanced summary {
+  cursor: pointer;
+  font-size: 11px;
+  opacity: 0.75;
+  list-style: none;
+}
+
+.atm-preview-advanced[open] {
+  gap: 6px;
+}
+
+/* CAL-30 — numéro et marqueurs dans des zones distinctes */
+.atm-cal-sport-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.atm-cal-sport-cell .atm-cal-daynum {
+  position: relative;
+  left: auto;
+  top: auto;
+  align-self: flex-start;
+  padding: 1px 2px 0;
+  z-index: 4;
+  max-height: 45%;
+}
+
+.atm-cal-markers {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  max-height: 55%;
+  min-height: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/*
+ * R025 — CalendarDayDataStripes utilise des utilitaires Tailwind (`absolute`, `flex`).
+ * Le Lab n’embarque pas forcément ces classes : forcer le positionnement des barres.
+ */
+.atm-cal-markers > div.pointer-events-none,
+.atm-cal-markers > div[class*='absolute'],
+.atm-cal-sport-cell > div.pointer-events-none.absolute {
+  position: absolute !important;
+  left: 2px !important;
+  right: 2px !important;
+  bottom: 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  z-index: 5 !important;
+  gap: 2px;
+  pointer-events: none;
+}
+.atm-cal-markers > div.pointer-events-none > div,
+.atm-cal-markers > div[class*='absolute'] > div {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 3px;
+  box-sizing: border-box;
+}
+.atm-cal-sport[data-markers='stripes'] .atm-cal-markers > div > div {
+  min-height: 4px;
+  border-radius: 2px;
+}
+
+.atm-cal-markers .atm-cal-activity-mark,
+.atm-cal-markers .atm-cal-intensity-dot {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  align-self: flex-end;
+  margin: 1px;
+}
+
+.atm-cal-sport[data-markers='thin-stripe'] .atm-cal-markers {
+  max-height: 36%;
 }
 
 .atm-lab[data-edit='1'] .atm-fab {
@@ -1822,11 +2321,16 @@
   width: 100%;
   font: inherit;
   font-size: 12px;
-  color: inherit;
-  background: oklch(1 0 0 / 0.05);
+  color: oklch(0.92 0.02 95);
+  background: oklch(0.2 0.02 95);
   border: 1px solid var(--studio-line);
   border-radius: 8px;
   padding: 7px 9px;
+  color-scheme: dark;
+}
+.atm-select option {
+  color: oklch(0.92 0.02 95);
+  background-color: oklch(0.2 0.02 95);
 }
 
 .atm-num {
@@ -2187,6 +2691,56 @@
   place-items: center;
   pointer-events: auto;
   transition: opacity var(--atm-ly-tr, 180ms) ease;
+  color: var(--atm-ly-active, oklch(0.96 0.015 95));
+}
+
+.atm-lyrics-surface {
+  display: none;
+  position: absolute;
+  inset: 6% 4%;
+  border-radius: var(--atm-ly-surface-radius, 18px);
+  background: var(--atm-ly-surface, oklch(0.12 0.02 40));
+  opacity: var(--atm-ly-surface-op, 0.42);
+  filter: blur(0px);
+  backdrop-filter: blur(var(--atm-ly-surface-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--atm-ly-surface-blur, 14px));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.atm-lyrics-root[data-surface='1'] .atm-lyrics-surface {
+  display: block;
+}
+
+.atm-lyrics-primary-actions {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.atm-lyrics-status-line {
+  margin: 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+
+.atm-subhead {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--atm-muted);
+}
+
+.atm-color {
+  width: 100%;
+  height: 32px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid oklch(1 0 0 / 0.12);
+  background: transparent;
+  cursor: pointer;
 }
 
 .atm-lyrics-root[data-align='left'] {
@@ -2203,10 +2757,14 @@
   margin: 0;
   font-size: var(--atm-ly-size, clamp(22px, 3.2vw, 42px));
   font-weight: 600;
-  line-height: 1.25;
+  line-height: var(--atm-ly-lh, 1.25);
+  letter-spacing: var(--atm-ly-ls, normal);
   text-align: inherit;
+  color: var(--atm-ly-active, inherit);
   opacity: var(--atm-ly-active-op, 1);
-  text-shadow: 0 6px 28px oklch(0 0 0 / 0.55);
+  text-shadow:
+    0 6px 28px var(--atm-ly-shadow, oklch(0 0 0 / 0.55)),
+    0 0 16px var(--atm-ly-highlight, transparent);
   max-width: 18em;
   transition: opacity var(--atm-ly-tr, 180ms) ease, filter var(--atm-ly-tr, 180ms) ease,
     transform var(--atm-ly-tr, 180ms) ease;
@@ -2216,6 +2774,7 @@
   margin: 0.35em 0;
   font-size: calc(var(--atm-ly-size, 28px) * 0.55);
   font-weight: 500;
+  color: var(--atm-ly-sec, color-mix(in oklab, var(--atm-ly-active, #fff) 70%, transparent));
   opacity: var(--atm-ly-sec-op, 0.38);
   filter: blur(var(--atm-ly-sec-blur, 0.4px));
   max-width: 22em;
@@ -2231,13 +2790,13 @@
   position: relative;
 }
 
-/* Contraste local — voile / ombre / contour sans assombrir tout le fond */
+/* Contraste local — voile / ombre / contour ; surface = couche séparée */
 .atm-lyrics-root[data-contrast='veil']::before,
 .atm-lyrics-root[data-contrast='adaptive']::before {
   content: '';
   position: absolute;
   inset: 8% 6%;
-  border-radius: 18px;
+  border-radius: var(--atm-ly-surface-radius, 18px);
   background: linear-gradient(
     180deg,
     oklch(0.12 0.02 40 / 0.28),
@@ -2247,20 +2806,27 @@
   z-index: 0;
 }
 
-.atm-lyrics-root[data-contrast='veil'] > *,
-.atm-lyrics-root[data-contrast='adaptive'] > *,
-.atm-lyrics-root[data-contrast='shadow'] > *,
-.atm-lyrics-root[data-contrast='outline'] > * {
+.atm-lyrics-root[data-contrast='veil'] > *:not(.atm-lyrics-surface),
+.atm-lyrics-root[data-contrast='adaptive'] > *:not(.atm-lyrics-surface),
+.atm-lyrics-root[data-contrast='shadow'] > *:not(.atm-lyrics-surface),
+.atm-lyrics-root[data-contrast='outline'] > *:not(.atm-lyrics-surface),
+.atm-lyrics-root[data-contrast='palette'] > *:not(.atm-lyrics-surface),
+.atm-lyrics-root[data-contrast='manual'] > *:not(.atm-lyrics-surface) {
   position: relative;
   z-index: 1;
 }
 
 .atm-lyrics-root[data-contrast='shadow'] .atm-lyrics-active,
-.atm-lyrics-root[data-contrast='adaptive'] .atm-lyrics-active {
+.atm-lyrics-root[data-contrast='adaptive'] .atm-lyrics-active,
+.atm-lyrics-root[data-contrast='palette'] .atm-lyrics-active {
   text-shadow:
     0 2px 4px oklch(0 0 0 / 0.55),
-    0 8px 28px oklch(0 0 0 / 0.65),
-    0 0 2px oklch(0 0 0 / 0.8);
+    0 8px 28px var(--atm-ly-shadow, oklch(0 0 0 / 0.65)),
+    0 0 14px var(--atm-ly-highlight, transparent);
+}
+
+.atm-lyrics-next {
+  color: var(--atm-ly-next, var(--atm-ly-sec));
 }
 
 .atm-lyrics-root[data-contrast='outline'] .atm-lyrics-active {
@@ -2371,7 +2937,7 @@
 .atm-lyrics-karaoke-fill {
   background: linear-gradient(
     90deg,
-    var(--atm-accent) 0%,
+    var(--atm-ly-highlight, var(--atm-accent)) 0%,
     var(--atm-accent) 55%,
     oklch(1 0 0 / 0.35) 55%
   );
@@ -2589,7 +3155,7 @@
   flex: 1 1 96px;
 }
 
-/* ��� Unlock Studio / bouton D�verrouiller (R016) ��� */
+/* ��� Unlock Studio / bouton D�verrouiller (R016) ��� */
 .atm-unlock-btn {
   appearance: none;
   border: var(--u-border, 1px) solid color-mix(in oklab, var(--atm-accent) 55%, transparent);
@@ -2616,6 +3182,31 @@
   background: color-mix(in oklab, var(--atm-accent) 78%, #111);
   color: #0a0a0c;
   border-color: transparent;
+}
+/* U10 — verre ardoise historique, même état que Welcome Gate (pas le cyan plein U03). */
+.atm-unlock-btn[data-model='U10'],
+.atm-lab [data-surface='slate-glass'] {
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  border-radius: 12px !important;
+  border: 1px solid rgba(71, 85, 105, 0.4) !important;
+  background-color: rgba(51, 65, 85, 0.62) !important;
+  background-image: none !important;
+  color: rgb(226, 232, 240) !important;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22.5px;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+}
+.atm-unlock-btn[data-model='U10'][data-ready='0'],
+.atm-lab [data-surface='slate-glass']:disabled,
+.atm-lab [data-surface='slate-glass'][data-state='disabled'] {
+  background-color: rgba(51, 65, 85, 0.5) !important;
+  color: rgb(100, 116, 139) !important;
+  box-shadow: none !important;
 }
 .atm-unlock-btn[data-surface='none'] {
   background: transparent;
@@ -2789,7 +3380,7 @@
   }
 }
 
-/* ��� Loading Studio (R017 / A4.2) ��� */
+/* ��� Loading Studio (R017 / A4.2) ��� */
 .atm-loading-studio {
   display: grid;
   gap: 14px;
@@ -2885,6 +3476,28 @@
 .atm-loading-steps li[data-status='pending'] {
   color: var(--atm-muted);
 }
+/* L07 — carte historique (Welcome Gate), sans pourcentage inventé */
+.atm-loading-legacy-card {
+  width: min(342px, 92vw);
+  padding: 22px 20px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.45);
+}
+.atm-loading-legacy-kicker {
+  margin: 0 0 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgb(100, 116, 139);
+}
+.atm-boot-loading .atm-loading-legacy-card {
+  border-style: solid;
+}
+
 @keyframes atm-load-indeterminate {
   0% { transform: translateX(-60%); }
   100% { transform: translateX(160%); }
@@ -2893,4 +3506,98 @@
   .atm-loading-line span {
     animation: none !important;
   }
+}
+
+/* U10 Momentum Legacy � cadre Scene Studio */
+.atm-unlock-legacy-wrap {
+  width: 100%;
+  min-width: 180px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.atm-unlock-legacy-wrap[data-fidelity='historical'] {
+  /* dimensions intrinsèques du bouton Welcome Gate */
+  max-width: 400px;
+}
+
+/* R024 SESSION-DATE + accès transversal */
+.atm-session-date-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in oklab, var(--atm-accent) 28%, transparent);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--atm-surface) 72%, transparent);
+}
+.atm-session-date-center {
+  flex: 1 1 120px;
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.atm-session-date-center strong {
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.atm-session-date-ymd {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.atm-session-date-today {
+  margin-top: 2px;
+  font-size: 11px;
+  color: color-mix(in oklab, var(--atm-accent) 85%, white);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.atm-session-date-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+}
+.atm-session-date-picker input[type='date'] {
+  max-width: 148px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, var(--atm-accent) 35%, transparent);
+  background: #0b0d12;
+  color: inherit;
+  padding: 4px 6px;
+}
+.atm-session-date-nav .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.atm-transversal-entry {
+  /* z-index / position : inline styles (AtmosphereTransversalEntry) font autorité —
+     ne pas redescendre sous les canvases Sport/Analyse (R025 timeout clic). */
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.atm-transversal-entry:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(30, 41, 59, 0.88);
 }

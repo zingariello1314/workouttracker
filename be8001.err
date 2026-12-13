@@ -1,0 +1,214 @@
+INFO:     Started server process [14264]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50270 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50271 - "WebSocket /api/v1/atmosphere/media/ws?token=invalid-token-value" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50272 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50273 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50274 - "WebSocket /api/v1/atmosphere/media/ws?token=s61Tqo-YJR7hGCoirhVs-0pT4VPVYNA4vohZvzVs7VI" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50275 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50276 - "WebSocket /api/v1/atmosphere/audio/ws?token=invalid-token-value" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50277 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50278 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50279 - "WebSocket /api/v1/atmosphere/audio/ws?token=s61Tqo-YJR7hGCoirhVs-0pT4VPVYNA4vohZvzVs7VI" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50280 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50281 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:50282 - "WebSocket /api/v1/atmosphere/media/ws?token=s61Tqo-YJR7hGCoirhVs-0pT4VPVYNA4vohZvzVs7VI" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50283 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:50284 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50285 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50286 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:50287 - "WebSocket /api/v1/atmosphere/media/ws?token=s61Tqo-YJR7hGCoirhVs-0pT4VPVYNA4vohZvzVs7VI" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:50289 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:64504 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:64505 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:64507 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:64510 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64512 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     connection closed
+INFO:     127.0.0.1:52326 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56974 - "WebSocket /api/v1/atmosphere/media/ws?token=invalid-token-value" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56975 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56976 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56977 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56978 - "WebSocket /api/v1/atmosphere/media/ws?token=3FaoFITQM-_iWQMUd4XIP41wlNJ_1PA7ryN3nKlS0Fk" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56979 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:56980 - "WebSocket /api/v1/atmosphere/audio/ws?token=invalid-token-value" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65408 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65409 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65410 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65411 - "WebSocket /api/v1/atmosphere/audio/ws?token=3FaoFITQM-_iWQMUd4XIP41wlNJ_1PA7ryN3nKlS0Fk" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65412 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65413 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65414 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65415 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:65416 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:65417 - "WebSocket /api/v1/atmosphere/media/ws?token=3FaoFITQM-_iWQMUd4XIP41wlNJ_1PA7ryN3nKlS0Fk" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65419 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:65421 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:65423 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:65426 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:65428 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61232 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61235 - "WebSocket /api/v1/atmosphere/media/ws?token=invalid-token-value" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61236 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61237 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61238 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61239 - "WebSocket /api/v1/atmosphere/media/ws?token=lMrwMWT3KL96HZAfq_v7DtlHqfsDzVBwZL7t4VKO-Ac" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61240 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61241 - "WebSocket /api/v1/atmosphere/audio/ws?token=invalid-token-value" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61242 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61243 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61244 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61245 - "WebSocket /api/v1/atmosphere/audio/ws?token=lMrwMWT3KL96HZAfq_v7DtlHqfsDzVBwZL7t4VKO-Ac" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61246 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61247 - "WebSocket /api/v1/atmosphere/audio/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61248 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61249 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:61250 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:61251 - "WebSocket /api/v1/atmosphere/media/ws?token=lMrwMWT3KL96HZAfq_v7DtlHqfsDzVBwZL7t4VKO-Ac" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61253 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:61255 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed
+INFO:     127.0.0.1:61257 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:61260 - "WebSocket /api/v1/atmosphere/media/ws" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:61264 - "WebSocket /api/v1/atmosphere/media/ws" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     connection closed

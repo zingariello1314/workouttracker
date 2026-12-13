@@ -1,4 +1,5 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { resolveAdaptiveLayout } from '../widgetSizing.js';
 
 export default function AtmosphereGtgWidget({
   gtg,
@@ -21,6 +22,11 @@ export default function AtmosphereGtgWidget({
     return () => ro.disconnect();
   }, []);
 
+  const adaptive = useMemo(
+    () => resolveAdaptiveLayout('gtg', 'extended', { w: box.w, h: box.h }),
+    [box.w, box.h]
+  );
+
   if (!gtg || gtg.source === 'unavailable') {
     return (
       <div className="atm-sport-widget" data-surface={surface}>
@@ -29,7 +35,7 @@ export default function AtmosphereGtgWidget({
     );
   }
 
-  const density = box.h < 120 ? 'compact' : box.h > 260 ? 'extended' : 'standard';
+  const density = adaptive.density;
   const source = gtg.source || 'fixture';
 
   const toggleSlot = (exerciseId) => {
@@ -54,6 +60,7 @@ export default function AtmosphereGtgWidget({
       ref={rootRef}
       className="atm-sport-widget atm-gtg"
       data-density={density}
+      data-layout={adaptive.layout}
       data-surface={surface}
       data-testid="atm-gtg-widget"
     >

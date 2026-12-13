@@ -1,0 +1,21 @@
+{
+  "mission": "R024-VERT-PERSIST",
+  "at": "2026-12-13T01:05:30+01:00",
+  "pass": false,
+  "status": "CODE_FIXED_PROOF_INCOMPLETE",
+  "codeFix": {
+    "file": "src/hooks/useWorkoutData.js",
+    "changes": [
+      "loadData wrapped in try/finally — always setIsDataLoading(false)",
+      "fetchMomentumApiV1WorkoutAggregate raced with 8000ms timeout → null"
+    ],
+    "fakeLoadingFlag": false,
+    "secondPersistence": false
+  },
+  "firstDivergence": {
+    "point": "chromium_runner_aborted_before_identity",
+    "note": "r024_vert_persist_smoke.mjs aborted (~112s) with zero stdout — likely goto/lab hang under load; rejouer hors soak PERF",
+    "r023Was": "isWorkoutDataLoading stuck / checked false after Lab→shell"
+  },
+  "nextAction": "Relancer scripts/atmosphere/r024_vert_persist_smoke.mjs seul quand :3001 stable et PERF terminé"
+}

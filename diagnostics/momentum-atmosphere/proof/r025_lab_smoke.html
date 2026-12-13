@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="shortcut icon" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/logo.png" sizes="16x16" />
+    <!-- ✅ FIX : Éviter erreur 404 favicon.ico en spécifiant explicitement -->
+    <link rel="icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Application de suivi d'entraînement Cycle 3+1 - Street Workout, Boxe, Natation" />
+    <title>Momentum - Suivi d'Entraînement</title>
+    
+    <!-- Google Fonts - Tanker et Rajdhani -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tanker&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Filtre console le plus tôt possible (extensions type MetaMask → contentscript.js) -->
+    <script>
+      (function () {
+        function extNoise(text) {
+          return (
+            text.indexOf('MaxListenersExceededWarning') !== -1 ||
+            text.indexOf('ObjectMultiplex') !== -1 ||
+            text.indexOf('orphaned data for stream') !== -1 ||
+            text.indexOf('malformed chunk without name') !== -1 ||
+            text.indexOf('app-init-liveness') !== -1 ||
+            text.indexOf('background-liveness') !== -1
+          );
+        }
+        function flatten(args) {
+          return Array.from(args)
+            .map(function (a) {
+              if (typeof a === 'string') return a;
+              if (a && typeof a === 'object') {
+                try { return JSON.stringify(a); } catch (e) { return String(a); }
+              }
+              return String(a);
+            })
+            .join(' ');
+        }
+        ['warn', 'error', 'log'].forEach(function (level) {
+          var orig = console[level];
+          if (typeof orig !== 'function') return;
+          console[level] = function () {
+            if (extNoise(flatten(arguments))) return;
+            return orig.apply(console, arguments);
+          };
+        });
+      })();
+    </script>
+
+    <script type="module" src="/src/main.jsx?t=1797133246020"></script>
+  </body>
+</html>

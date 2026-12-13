@@ -1,0 +1,98 @@
+{
+  "revision": "R025",
+  "mission": "lyrics-color-engine",
+  "at": "2026-12-13T03:43:53.866Z",
+  "origin": "http://127.0.0.1:3001",
+  "status": "GO",
+  "styles": [
+    {
+      "model": "monumental",
+      "family": true
+    },
+    {
+      "model": "flow",
+      "family": true
+    },
+    {
+      "model": "cinema",
+      "family": true
+    },
+    {
+      "model": "echo",
+      "family": true
+    },
+    {
+      "model": "karaoke",
+      "family": true
+    },
+    {
+      "model": "spread",
+      "family": true
+    },
+    {
+      "model": "typewriter",
+      "family": true
+    },
+    {
+      "model": "minimal",
+      "family": true
+    }
+  ],
+  "contrast": {
+    "mode": "adaptive",
+    "tokens": {
+      "accent": "oklch(0.556 0.167 342)",
+      "text": "oklch(0.22 0.02 40)",
+      "lyActive": "oklch(0.716 0.150 342)"
+    },
+    "pass": true
+  },
+  "fonts": {
+    "fontFamily": "\"Instrument Sans\", system-ui, sans-serif",
+    "serifApplied": true,
+    "pass": true
+  },
+  "surfaceOff": {
+    "dataSurface": "0",
+    "pass": true
+  },
+  "autoSync": {
+    "stylesCount": 8,
+    "styles": [
+      "monumental",
+      "flow",
+      "cinema",
+      "echo",
+      "karaoke",
+      "spread",
+      "typewriter",
+      "minimal"
+    ],
+    "trackKey": "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify|Athéna|PNL|Que la famille|281067|2e642f7008983d0cedf02a95",
+    "positionMs": "201145",
+    "status": "local",
+    "pass": true
+  },
+  "seek": {
+    "present": true,
+    "enabled": "1",
+    "testid": "atm-player-seek"
+  },
+  "palette": {
+    "mode": "from-image",
+    "source": "cover",
+    "fromCover": true,
+    "tokens": {
+      "accent": "oklch(0.556 0.167 342)",
+      "text": "oklch(0.22 0.02 40)",
+      "lyActive": "oklch(0.716 0.150 342)"
+    },
+    "pass": true
+  },
+  "dom": {
+    "present": true,
+    "model": "monumental",
+    "text": "Ligne cinq finale",
+    "player": true
+  }
+}

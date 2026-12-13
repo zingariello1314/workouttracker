@@ -33,6 +33,7 @@ import {
   loadSportProgramContext
 } from './sportProgramResolve.js';
 import { computeCalendarDayVisualContext } from '../../utils/calendarDayVisualModel.js';
+import { parseSeriesToTypedSets } from './formatAtmospherePrescription.js';
 
 export { CALENDAR_PHYSICAL_ACTIVITY_COLOR, SPORT_AVAILABILITY };
 
@@ -507,27 +508,7 @@ export function sportCellStyle(intensity, isToday = false) {
 }
 
 function parseSeriesToSets(seriesText, repsStored) {
-  const raw = String(seriesText || '').trim();
-  const sets = [];
-  const m = raw.match(/(\d+)\s*[x×]\s*(\d+(?:\s*-\s*\d+)?)/i);
-  if (m) {
-    const n = Math.min(12, parseInt(m[1], 10) || 1);
-    const repsPart = m[2].replace(/\s/g, '');
-    const reps = parseInt(repsPart, 10) || 0;
-    for (let i = 0; i < n; i += 1) {
-      sets.push({ reps, unit: '', weight: null, done: false });
-    }
-  } else if (raw.match(/(\d+)\s*(sec|min)/i)) {
-    const t = raw.match(/(\d+)\s*(sec|min)/i);
-    sets.push({ reps: parseInt(t[1], 10), unit: t[2].toLowerCase(), weight: null, done: false });
-  } else if (Number.isFinite(Number(repsStored)) && Number(repsStored) > 0) {
-    sets.push({ reps: Number(repsStored), unit: '', weight: null, done: false });
-  } else if (raw) {
-    sets.push({ reps: raw, unit: '', weight: null, done: false });
-  } else {
-    sets.push({ reps: '—', unit: '', weight: null, done: false });
-  }
-  return sets;
+  return parseSeriesToTypedSets(seriesText, repsStored);
 }
 
 /**

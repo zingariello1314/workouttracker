@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { resolveAdaptiveLayout } from '../widgetSizing.js';
 
 export default function AtmosphereChallengesWidget({
   challenges = [],
@@ -22,14 +23,20 @@ export default function AtmosphereChallengesWidget({
     return () => ro.disconnect();
   }, []);
 
-  const density = box.h < 120 ? 'compact' : box.h > 280 ? 'extended' : 'standard';
+  const adaptive = useMemo(
+    () => resolveAdaptiveLayout('challenges', 'compact', { w: box.w, h: box.h }),
+    [box.w, box.h]
+  );
+  const density = adaptive.density;
   const list = useMemo(
     () => (challenges || []).filter((c) => showCompleted || c.status !== 'completed'),
     [challenges, showCompleted]
   );
   // Afficher autant que la hauteur le permet — pas de coupe arbitraire à 1
-  const maxRows = Math.max(1, Math.floor((Math.max(box.h, 100) - 48) / 52));
-  const visible = density === 'compact' ? list.slice(0, Math.max(1, maxRows)) : list.slice(0, maxRows);
+  const rowH = density === 'extended' ? 64 : density === 'compact' ? 44 : 52;
+  const maxRows = Math.max(1, Math.floor((Math.max(box.h, 100) - 48) / rowH));
+  const visible = list.slice(0, maxRows);
+  const hiddenCount = Math.max(0, list.length - visible.length);
   const source = challenges?.[0]?.source || (challenges?.length ? 'fixture' : 'empty');
 
   const bump = (id, delta) => {
@@ -53,6 +60,7 @@ export default function AtmosphereChallengesWidget({
       ref={rootRef}
       className="atm-sport-widget atm-challenges"
       data-density={density}
+      data-layout={adaptive.layout}
       data-surface={surface}
       data-testid="atm-challenges-widget"
     >
@@ -60,6 +68,7 @@ export default function AtmosphereChallengesWidget({
         <strong>Défis</strong>
         <span className="atm-sport-badge">
           {source === 'canonical-readonly' ? 'canonique' : 'fixture'}
+          {hiddenCount > 0 ? ` · +${hiddenCount}` : ''}
         </span>
       </header>
       {!list.length ? (

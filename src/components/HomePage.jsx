@@ -5,6 +5,7 @@ import { useAppLock } from '../context/AppLockContext';
 import { useLockWallpaperPlayback } from '../hooks/useLockWallpaperUrls';
 import { useHomeWallpaperPlayback } from '../hooks/useHomeWallpaperPlayback';
 import { useWelcomeGateSignals } from '../hooks/useWelcomeGateSignals';
+import { consumeAtmosphereHandoffOnce } from '../dev/atmosphereLab/unlock/atmosphereHandoffConsumer';
 import { useHomepageImages } from '../hooks/useHomepageImages';
 import {
   getVisibleHomepageImageIndices,
@@ -204,7 +205,9 @@ const HomePage = () => {
   // ✅ Chargement initial : État pour savoir si l'image initiale est chargée
   const [isInitialImageLoaded, setIsInitialImageLoaded] = useState(false);
   const [splineReady, setSplineReady] = useState(false);
-  const [introPlaybackDone, setIntroPlaybackDone] = useState(false);
+  // R023 A4 (expérimental) : après unlock Atmosphere canonique, ne pas rejouer le Welcome Gate.
+  // Handoff = contexte de navigation seulement (jamais une autorisation) ; consommé une fois / chargement.
+  const [introPlaybackDone, setIntroPlaybackDone] = useState(() => consumeAtmosphereHandoffOnce());
   const onUnlockHomeWelcome = useCallback(() => {
     setIntroPlaybackDone(true);
     window.dispatchEvent(new CustomEvent('momentum:home-unlocked'));

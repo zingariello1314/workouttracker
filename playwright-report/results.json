@@ -10,7 +10,9 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {},
+    "metadata": {
+      "actualWorkers": 1
+    },
     "preserveOutput": "always",
     "reporter": [
       [
@@ -39,8 +41,10 @@
       {
         "outputDir": "C:/Users/zinga/Desktop/momentum/test-results",
         "repeatEach": 1,
-        "retries": 2,
-        "metadata": {},
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
         "id": "chromium",
         "name": "chromium",
         "testDir": "C:/Users/zinga/Desktop/momentum/tests/e2e",
@@ -58,17 +62,64 @@
     "workers": 1,
     "webServer": null
   },
-  "suites": [],
-  "errors": [
+  "suites": [
     {
-      "message": "Error: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.",
-      "stack": "Error: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments."
+      "title": "atmosphere\\r022-mutation-vertical.spec.js",
+      "file": "atmosphere/r022-mutation-vertical.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "R022 mutation vertical + test identity",
+          "file": "atmosphere/r022-mutation-vertical.spec.js",
+          "line": 172,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ephemeral wipe gate + seed identity + document Sport/QQ first fail",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:51:58.060Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "053b658e7850cd1ddd26-246316ad218ba60bcd36",
+              "file": "atmosphere/r022-mutation-vertical.spec.js",
+              "line": 173,
+              "column": 3
+            }
+          ]
+        }
+      ]
     }
   ],
+  "errors": [],
   "stats": {
-    "startTime": "2026-11-29T19:38:48.725Z",
-    "duration": 13.100999999999885,
-    "expected": 0,
+    "startTime": "2026-12-12T22:51:54.172Z",
+    "duration": 17707.998,
+    "expected": 1,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

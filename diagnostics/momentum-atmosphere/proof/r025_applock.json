@@ -1,0 +1,156 @@
+{
+  "mission": "R025-APPLOCK",
+  "capturedAt": "2026-12-13T03:40:16.346Z",
+  "origin": "http://127.0.0.1:3001",
+  "profile": "chromium éphémère — identité via __P8_AUTH__.register+login uniquement",
+  "personalAccount": false,
+  "emailRecovery": "OPEN — proxy /api/app-lock → backend :8000 (non exécuté, pas de PASS inventé)",
+  "passed": 11,
+  "failed": 2,
+  "firstDivergence": {
+    "id": "recovery",
+    "observed": {
+      "badPasswordRejected": false,
+      "dialogGone": false,
+      "mode": "pin4",
+      "isLocked": false,
+      "authMode": "server",
+      "emailChannel": "OPEN — proxy /api/app-lock → backend :8000 (non exécuté, pas de PASS inventé)",
+      "note": "resetAppLockWithMainAccountPassword lit passwordSalt/Hash IndexedDB ; upsertServerUserLocally laisse salt/hash vides → NO_ACCOUNT_PASSWORD (≠ Mot de passe incorrect)"
+    },
+    "firstDivergence": "NO_ACCOUNT_PASSWORD — compte server via __P8_AUTH__.register sans passwordSalt/Hash locaux ; canal e-mail OPEN (proxy :8000)"
+  },
+  "cases": [
+    {
+      "id": "identity",
+      "verdict": "PASS",
+      "observed": {
+        "username": "r025_lk_mxlam1by",
+        "error": null,
+        "authMode": "server",
+        "via": "register+login",
+        "createUserUsed": false
+      }
+    },
+    {
+      "id": "no-code",
+      "verdict": "PASS",
+      "observed": {
+        "after": "http://127.0.0.1:3001/",
+        "leftLab": true
+      }
+    },
+    {
+      "id": "pin4",
+      "verdict": "PASS",
+      "observed": {
+        "mode": "pin4",
+        "badError": "Code incorrect",
+        "goodError": "",
+        "typedLen": 4,
+        "unlocked": true,
+        "url": "http://127.0.0.1:3001/"
+      }
+    },
+    {
+      "id": "pin6",
+      "verdict": "PASS",
+      "observed": {
+        "mode": "pin6",
+        "badError": "Code incorrect",
+        "goodError": "",
+        "typedLen": 6,
+        "unlocked": true,
+        "url": "http://127.0.0.1:3001/"
+      }
+    },
+    {
+      "id": "alphanumeric",
+      "verdict": "PASS",
+      "observed": {
+        "mode": "alphanumeric",
+        "badError": "Code incorrect",
+        "goodError": "",
+        "typedLen": 6,
+        "unlocked": true,
+        "url": "http://127.0.0.1:3001/"
+      }
+    },
+    {
+      "id": "error",
+      "verdict": "PASS",
+      "observed": {
+        "errorText": "Code incorrect",
+        "dialog": true,
+        "meta": {
+          "maxLength": 4,
+          "valueLen": 0
+        },
+        "typedLen": 4
+      }
+    },
+    {
+      "id": "lockout",
+      "verdict": "PASS",
+      "observed": {
+        "errorText": "Code incorrect | Réessayez dans 45s",
+        "lockoutRemainingMs": 44569
+      }
+    },
+    {
+      "id": "recovery",
+      "verdict": "FAIL",
+      "observed": {
+        "badPasswordRejected": false,
+        "dialogGone": false,
+        "mode": "pin4",
+        "isLocked": false,
+        "emailChannel": "OPEN — proxy /api/app-lock → backend :8000 (non exécuté, pas de PASS inventé)"
+      },
+      "firstDivergence": "NO_ACCOUNT_PASSWORD — compte server via __P8_AUTH__.register sans passwordSalt/Hash locaux ; canal e-mail OPEN (proxy :8000)"
+    },
+    {
+      "id": "emergency-with-code",
+      "verdict": "PASS",
+      "observed": {
+        "pinVisible": true,
+        "url": "http://127.0.0.1:3001/?atmosphereOrigin=keep&atmosphereLab=1&atmosphereExperimentalLock=1"
+      }
+    },
+    {
+      "id": "emergency-no-code",
+      "verdict": "PASS",
+      "observed": {
+        "url": "http://127.0.0.1:3001/"
+      }
+    },
+    {
+      "id": "privacy",
+      "verdict": "PASS",
+      "observed": {
+        "tokenCleared": true,
+        "epochSet": true,
+        "lockedEvent": true,
+        "isLocked": true,
+        "mode": "pin4"
+      }
+    },
+    {
+      "id": "auto-lock",
+      "verdict": "PASS",
+      "observed": {
+        "isLocked": true,
+        "idleMinutes": 0.05,
+        "note": "idleMinutes 0.05 ≈ 3 s, contrôle périodique, sans pointeur"
+      }
+    },
+    {
+      "id": "return-previous-screen",
+      "verdict": "FAIL",
+      "observed": {
+        "url": "http://127.0.0.1:3001/?atmosphereOrigin=keep&atmosphereTransversal=1"
+      },
+      "firstDivergence": "bouton transversal absent"
+    }
+  ]
+}

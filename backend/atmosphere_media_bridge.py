@@ -440,6 +440,24 @@ def unsubscribe(q: asyncio.Queue) -> None:
     _STATE.subscribers.discard(q)
 
 
+async def force_close_subscribers(reason: str = "session_ended") -> int:
+    """Réveille toutes les files WS avec un signal de fin (révocation / kill-switch)."""
+    payload = {"type": reason, "ok": False}
+    n = 0
+    for q in list(_STATE.subscribers):
+        try:
+            if q.full():
+                try:
+                    q.get_nowait()
+                except asyncio.QueueEmpty:
+                    pass
+            q.put_nowait(payload)
+            n += 1
+        except Exception:  # noqa: BLE001
+            pass
+    return n
+
+
 async def ensure_poller() -> None:
     if _STATE.poll_task and not _STATE.poll_task.done():
         return

@@ -1,12 +1,15 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { resolveUnlockAppearance } from './unlockModels.js';
 import UnlockPinPanel from './UnlockPinPanel.jsx';
+import MomentumLegacyUnlockButton from '../../../components/appLock/MomentumLegacyUnlockButton.jsx';
+import AppLockCodePanel from '../../../components/appLock/AppLockCodePanel.jsx';
 import {
   beginCanonicalUnlock,
   completeCanonicalUnlockWithCode,
   executeAuthorizedExit
 } from './unlockCanonicalFlow.js';
 import { resolveAtmosphereUnlockMode } from './unlockModes.js';
+import { peekAtmosphereReturnContext } from '../boot/atmosphereReturnContext.js';
 
 function Icon({ name }) {
   if (name === 'lock') {
@@ -43,7 +46,8 @@ function Icon({ name }) {
 }
 
 /**
- * Bouton Déverrouiller — converge vers beginCanonicalUnlock (UNLOCK-18).
+ * Bouton Déverrouiller — U01–U10 convergent vers beginCanonicalUnlock.
+ * U10 réutilise MomentumLegacyUnlockButton (Welcome Gate historique).
  */
 export default function UnlockButton({
   appearance: appearanceIn,
@@ -53,7 +57,9 @@ export default function UnlockButton({
   isAuthenticated = true,
   onRequireAuth = null,
   onUnlocked = null,
-  intent = 'unlock'
+  intent = 'unlock',
+  /** R024 : false tant que les signaux critiques de chargement ne sont pas prêts (état slate désactivé historique). */
+  ready = true
 }) {
   const appearance = useMemo(() => resolveUnlockAppearance(appearanceIn || {}), [appearanceIn]);
   const [pinOpen, setPinOpen] = useState(false);
@@ -62,6 +68,8 @@ export default function UnlockButton({
   const swipeRef = useRef({ x: 0, active: false });
   const mode = resolveAtmosphereUnlockMode();
   const effectivePreview = previewOnly || mode === 'preview' || editMode;
+  const isLegacy = appearance.modelId === 'U10';
+  const useLegacyPin = appearance.pinPresentation === 'legacy';
 
   const visibleLabel = useMemo(() => {
     if (appearance.hideVisibleLabel || appearance.labelPreset === 'hidden') return '';
@@ -92,6 +100,7 @@ export default function UnlockButton({
 
   const beginUnlock = useCallback(
     async (fromIntent = intent) => {
+      if (!ready) return;
       if (editMode && !previewOnly && mode !== 'experimental') {
         setState('press');
         window.setTimeout(() => setState('idle'), 180);
@@ -104,6 +113,7 @@ export default function UnlockButton({
         mode: effectivePreview ? 'preview' : mode,
         previewOnly: effectivePreview,
         intent: fromIntent,
+        returnPath: peekAtmosphereReturnContext()?.path || '/',
         treatAsLockScreen: true
       });
 
@@ -139,7 +149,8 @@ export default function UnlockButton({
       previewOnly,
       intent,
       finishAuthorized,
-      onRequireAuth
+      onRequireAuth,
+      ready
     ]
   );
 
@@ -182,83 +193,125 @@ export default function UnlockButton({
   const iconOnly = appearance.iconPosition === 'only' || appearance.circular;
   const showIcon = appearance.icon && appearance.icon !== 'none';
 
+  const triggerProps = {
+    onMouseEnter: () => {
+      setState('hover');
+      if (appearance.visibility === 'hover') setRevealed(true);
+    },
+    onMouseLeave: () => setState('idle'),
+    onFocus: () => {
+      setState('focus');
+      if (appearance.visibility === 'focus') setRevealed(true);
+    },
+    onBlur: () => setState('idle'),
+    onPointerDown: (e) => {
+      setState('press');
+      if (appearance.allowSwipe || appearance.interaction === 'swipe') {
+        swipeRef.current = { x: e.clientX, active: true };
+      }
+    },
+    onPointerUp: (e) => {
+      if (e.target?.closest?.('[data-surface="slate-glass"]')) return;
+      if (swipeRef.current.active) {
+        const dx = e.clientX - swipeRef.current.x;
+        swipeRef.current.active = false;
+        if (dx > 48) {
+          beginUnlock('swipe');
+          return;
+        }
+      }
+      beginUnlock(intent);
+    },
+    onKeyDown: (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        beginUnlock('keyboard');
+      }
+    }
+  };
+
   return (
     <>
-      <button
-        type="button"
-        className="atm-unlock-btn"
-        data-model={appearance.modelId}
-        data-surface={appearance.surface}
-        data-state={state}
-        data-visibility={appearance.visibility}
-        data-revealed={revealed ? '1' : '0'}
-        data-underline={appearance.underline ? '1' : '0'}
-        data-testid="atm-unlock-button"
-        style={style}
-        aria-label={ariaLabel}
-        title={ariaLabel}
-        onMouseEnter={() => {
-          setState('hover');
-          if (appearance.visibility === 'hover') setRevealed(true);
-        }}
-        onMouseLeave={() => setState('idle')}
-        onFocus={() => {
-          setState('focus');
-          if (appearance.visibility === 'focus') setRevealed(true);
-        }}
-        onBlur={() => setState('idle')}
-        onPointerDown={(e) => {
-          setState('press');
-          if (appearance.allowSwipe || appearance.interaction === 'swipe') {
-            swipeRef.current = { x: e.clientX, active: true };
-          }
-        }}
-        onPointerUp={(e) => {
-          if (swipeRef.current.active) {
-            const dx = e.clientX - swipeRef.current.x;
-            swipeRef.current.active = false;
-            if (dx > 48) {
-              beginUnlock('swipe');
-              return;
-            }
-          }
-          beginUnlock(intent);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            beginUnlock('keyboard');
-          }
-        }}
-      >
-        <span className="atm-unlock-btn-inner">
-          {showIcon && (appearance.iconPosition === 'before' || iconOnly) ? (
-            <Icon name={appearance.icon} />
-          ) : null}
-          {!iconOnly && visibleLabel ? <span className="atm-unlock-label">{visibleLabel}</span> : null}
-          {showIcon && appearance.iconPosition === 'after' && !iconOnly ? (
-            <Icon name={appearance.icon} />
-          ) : null}
-        </span>
-      </button>
+      {isLegacy ? (
+        <div
+          className="atm-unlock-legacy-wrap"
+          data-fidelity={appearance.legacyFidelity ? 'historical' : 'adapted'}
+          data-testid="atm-unlock-button"
+          data-model="U10"
+          data-state={state}
+          data-ready={ready ? '1' : '0'}
+          data-revealed={revealed ? '1' : '0'}
+          {...triggerProps}
+        >
+          <MomentumLegacyUnlockButton
+            label={visibleLabel || 'Déverrouiller'}
+            disabled={!ready}
+            onClick={() => beginUnlock(intent)}
+          />
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="atm-unlock-btn"
+          data-model={appearance.modelId}
+          data-surface={appearance.surface}
+          data-state={state}
+          data-ready={ready ? '1' : '0'}
+          disabled={!ready}
+          data-visibility={appearance.visibility}
+          data-revealed={revealed ? '1' : '0'}
+          data-underline={appearance.underline ? '1' : '0'}
+          data-testid="atm-unlock-button"
+          style={style}
+          aria-label={ariaLabel}
+          title={ariaLabel}
+          {...triggerProps}
+        >
+          <span className="atm-unlock-btn-inner">
+            {showIcon && (appearance.iconPosition === 'before' || iconOnly) ? (
+              <Icon name={appearance.icon} />
+            ) : null}
+            {!iconOnly && visibleLabel ? <span className="atm-unlock-label">{visibleLabel}</span> : null}
+            {showIcon && appearance.iconPosition === 'after' && !iconOnly ? (
+              <Icon name={appearance.icon} />
+            ) : null}
+          </span>
+        </button>
+      )}
 
-      <UnlockPinPanel
-        open={pinOpen}
-        mode={effectivePreview ? 'pin4' : appLock?.record?.mode || 'pin4'}
-        presentation={appearance.pinPresentation}
-        previewOnly={effectivePreview}
-        lockoutRemainingMs={appLock?.lockoutRemainingMs || 0}
-        shakeToken={appLock?.shakeToken || 0}
-        onSubmit={onPinSubmit}
-        onCancel={() => setPinOpen(false)}
-        onForgot={
-          effectivePreview
-            ? null
-            : () => {
-                window.dispatchEvent(new CustomEvent('momentum:atmosphere-lock-forgot'));
+      {pinOpen && useLegacyPin ? (
+        <div className="atm-unlock-pin" data-presentation="legacy" role="dialog" aria-modal="true">
+          <AppLockCodePanel
+            embedded
+            previewOnly={effectivePreview}
+            onCancel={() => setPinOpen(false)}
+            onSuccess={(res) => {
+              if (res?.success) {
+                setPinOpen(false);
+                finishAuthorized(effectivePreview ? 'preview-legacy-pin' : 'app-lock-legacy-panel');
               }
-        }
-      />
+            }}
+          />
+        </div>
+      ) : (
+        <UnlockPinPanel
+          open={pinOpen && !useLegacyPin}
+          mode={effectivePreview ? 'pin4' : appLock?.record?.mode || 'pin4'}
+          presentation={appearance.pinPresentation}
+          previewOnly={effectivePreview}
+          lockoutRemainingMs={appLock?.lockoutRemainingMs || 0}
+          shakeToken={appLock?.shakeToken || 0}
+          onSubmit={onPinSubmit}
+          onCancel={() => setPinOpen(false)}
+          onForgot={
+            effectivePreview
+              ? null
+              : () => {
+                  window.dispatchEvent(new CustomEvent('momentum:atmosphere-lock-forgot'));
+                }
+          }
+        />
+      )}
     </>
   );
 }

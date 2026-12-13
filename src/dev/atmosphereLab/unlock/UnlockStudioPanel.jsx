@@ -3,6 +3,7 @@ import {
   UNLOCK_LABEL_PRESETS,
   UNLOCK_MODELS,
   UNLOCK_PIN_PRESENTATIONS,
+  UNLOCK_SCREEN_MODES,
   UNLOCK_TRANSITIONS,
   resolveUnlockAppearance
 } from './unlockModels.js';
@@ -10,6 +11,7 @@ import UnlockButton from './UnlockButton.jsx';
 import {
   exportUnlockAppearanceSafe,
   isExperimentalLockEnabled,
+  resetUnlockAppearance,
   saveUnlockAppearance,
   setExperimentalLockEnabled
 } from './unlockAppearanceStore.js';
@@ -98,6 +100,22 @@ export default function UnlockStudioPanel({
 
       {tab === 'model' ? (
         <div className="atm-unlock-models">
+          <Field label="Paramètre A — Écran">
+            <select
+              value={appearance.screenMode || 'atmosphere'}
+              onChange={(e) => patch({ screenMode: e.target.value })}
+            >
+              {UNLOCK_SCREEN_MODES.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <p className="atm-field-hint">
+            Paramètre B — bouton (ci-dessous). Paramètre C — présentation du code dans Apparence.
+            Indépendants de la sécurité.
+          </p>
           {Object.values(UNLOCK_MODELS).map((m) => (
             <button
               key={m.id}
@@ -112,6 +130,32 @@ export default function UnlockStudioPanel({
               <span>{m.description}</span>
             </button>
           ))}
+          {appearance.modelId === 'U10' ? (
+            <button
+              type="button"
+              className="atm-chip"
+              onClick={() =>
+                patch({
+                  modelId: 'U10',
+                  ...UNLOCK_MODELS.U10.defaults,
+                  legacyFidelity: true,
+                  pinPresentation: 'legacy'
+                })
+              }
+            >
+              Réinitialiser fidélité historique U10
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="atm-chip"
+            onClick={() => {
+              const next = resetUnlockAppearance();
+              onChange?.(next);
+            }}
+          >
+            Réinitialiser l’apparence (pas le code)
+          </button>
         </div>
       ) : null}
 

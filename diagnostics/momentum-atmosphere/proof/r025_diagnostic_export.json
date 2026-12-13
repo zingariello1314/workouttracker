@@ -1,0 +1,57 @@
+{
+  "revision": "R025",
+  "capturedAt": "2026-12-13T03:54:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé en production.",
+  "inherits": ["R023", "R024"],
+  "report": "diagnostics/momentum-atmosphere/R025_VALIDATION_REPORT.md",
+  "verdicts": {
+    "VERT_PERSIST": "GO",
+    "QUIETQUEST_XP": "GO",
+    "SESSION_DATE_SAVE": "GO",
+    "CALENDAR_BARS": "GO_DEMO_DOM",
+    "SELECTS_READABLE": "GO",
+    "VERTICAL_ART_INTEGRITY": "GO_CONTAIN_AMBIENT",
+    "LAB_STAMP": "GO_R025",
+    "TRANSVERSAL": "PASS",
+    "SETTINGS": "PASS",
+    "LYRICS_COLOR": "GO",
+    "EDGE_LIGHTING": "GO",
+    "WALLPAPER": "GO",
+    "COVER_FLOW": "GO",
+    "APPLOCK": "PARTIAL_11_2_SERVER_3001",
+    "APPLOCK_FIRST_DIVERGENCE": "recovery_NO_ACCOUNT_PASSWORD",
+    "APPLOCK_SECOND_FAIL": "return-previous-screen_no_transversal_button",
+    "PERF_PROFILE": "OPEN",
+    "WS": "ACQUIRED_R024_27_0"
+  },
+  "proofIndex": {
+    "vertPersist": "proof/r025_vert_persist.json",
+    "quietQuest": "proof/r025_quietquest.json",
+    "sessionDateSave": "proof/r025_session_date_save.json",
+    "calendar": "proof/r025_calendar_selects_player.json",
+    "transversal": "proof/r025_transversal.json",
+    "settings": "proof/r025_settings.json",
+    "applock": "proof/r025_applock.json",
+    "applockMatrix": "proof/r025_applock_matrix.json",
+    "selects": "proof/r025_selects_open.json",
+    "edge": "proof/r025_edge_lighting.json",
+    "wallpaper": "proof/r025_wallpaper.json",
+    "cover": "proof/r025_cover_flow.json",
+    "lyrics": "proof/r025_lyrics_color.json"
+  },
+  "openRequirements": [
+    "Calendar bars on authenticated Sport data",
+    "Spotify seek caps (data-seek) + Unlock/Loading selects in-lab",
+    "PERF spike profiling + SPEC profiles",
+    "SPA GET / 404 vs index.html 200",
+    "App Lock recovery under server auth (local salt/hash or email channel)",
+    "App Lock return-previous-screen (transversal button missing in harness)"
+  ],
+  "agentFollowUps": {
+    "axe2AppLock": "63128ab1-8426-4d11-ab15-7b5e3649c45c",
+    "applockServer3001": "dd290b28-b13e-4e2d-ba82-b29f34941ee9",
+    "quietQuestXp": "e5c9fd2e-a67a-4c0a-9a07-46ab5df7ba2b",
+    "axe3Artistic": "e6abfc2f-c618-4c00-a15d-ef1581a1c8a4"
+  }
+}

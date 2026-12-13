@@ -1,0 +1,27 @@
+{
+  "mission": "R025-UI-partial",
+  "at": "2026-12-13T02:30:00+01:00",
+  "origin": "http://127.0.0.1:3001/?atmosphereLab=1",
+  "code": {
+    "selects": "color-scheme:dark + option bg/color oklch sombre (atmosphereLab.css)",
+    "calendarStripes": "CSS force position absolute pour CalendarDayDataStripes (Tailwind absent Lab) + physicalOnly=false",
+    "markerMode": "resolveMarkerMode(headerMode) privilégie stripes en Standard/Détaillé",
+    "verticalArt": "background-size:contain + data-art-fit ambient (fond flouté)",
+    "labStamp": "Atmosphere Lab · R025",
+    "transversalZIndex": 2147483000
+  },
+  "browserLab": {
+    "sportMode": "unavailable (aucune session Momentum sur origin)",
+    "calendarBars": "non validables sans données — code CSS appliqué",
+    "headingWas": "R022 → corrigé R025",
+    "playerArtBgSize": "contain",
+    "playerArtFit": "contain (sans pochette) / ambient quand thumbnail"
+  },
+  "firstDivergenceCalendarProof": "sportBundle.mode=unavailable — pas de cellules métier; utiliser localhost + auth ou atmosphereCalLayoutDemo=1",
+  "status": {
+    "selects": "IMPLEMENTED_CODE",
+    "calendarBars": "IMPLEMENTED_CODE_PROOF_PENDING_DATA",
+    "verticalContain": "IMPLEMENTED_CODE_DOM_CONTAIN",
+    "labRevisionStamp": "FIXED"
+  }
+}

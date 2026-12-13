@@ -1,0 +1,1 @@
+const t=r=>!r||!r.exercises?0:r.exercises.reduce((u,e)=>{if((e.exerciseId||e.id||"").toString().includes("endurance_jumprope")||e.activityType==="jumprope")return u;const c=parseInt(e.reps)||0;return u+c},0),n=r=>Array.isArray(r)?r.reduce((u,e)=>u+t(e),0):0;export{t as a,n as c};

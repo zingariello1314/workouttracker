@@ -167,8 +167,10 @@ const WorkoutProvider = ({ children }) => {
   } = useWorkoutData({
     storageKey,
     generateTestData: false,
-    ephemeral: authLoading || !isAuthenticated,
-    deferLoad: authLoading,
+    // VERT-PERSIST : ne pas rester en deferLoad/ephemeral si l’userId est déjà connu
+    // (authLoading coincé laissait isWorkoutDataLoading=true sans jamais loadData).
+    ephemeral: currentUser?.id ? false : authLoading || !isAuthenticated,
+    deferLoad: authLoading && !currentUser?.id,
   });
 
   // État pour l'historique des programmes
@@ -2402,6 +2404,67 @@ const WorkoutProvider = ({ children }) => {
   // Pont de recette P8 (Playwright isolé uniquement) — pas d’architecture parallèle.
   useEffect(() => {
     if (typeof window === 'undefined' || !window.__P8_RECIPE_ENABLE__) return undefined;
+
+    /** QuietQuest canonique : updateUserXP via __QUIET_QUEST__ (pas le bridge atm-iso-xp-). */
+    const awardQuietQuestForNewChecks = async (beforeChecked, afterChecked, origin) => {
+      const newly = Object.keys(afterChecked || {}).filter(
+        (k) => afterChecked[k] === true && !(beforeChecked || {})[k]
+      );
+      if (!newly.length) return null;
+      const t0 = Date.now();
+      while (
+        (!window.__QUIET_QUEST__?.awardSportSessionXp || window.__QUIET_QUEST__?.isLoading) &&
+        Date.now() - t0 < 20000
+      ) {
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      const qq = window.__QUIET_QUEST__;
+      if (!qq?.awardSportSessionXp) {
+        return { ok: false, reason: 'quietquest_engine_missing' };
+      }
+      const byDate = {};
+      for (const key of newly) {
+        const day = key.slice(0, 10);
+        if (!byDate[day]) byDate[day] = [];
+        byDate[day].push(key);
+      }
+      const awards = [];
+      for (const [dateStr, keys] of Object.entries(byDate)) {
+        // eslint-disable-next-line no-await-in-loop -- awards séquentiels pour dédup + persist IDB
+        awards.push(
+          await qq.awardSportSessionXp({
+            dateStr,
+            amount: 10,
+            sourceKey: `check:${keys.sort().join('|')}`,
+            origin
+          })
+        );
+      }
+      return { ok: awards.every((a) => a?.ok), awards, engineGlobal: Boolean(window.__QUIET_QUEST__) };
+    };
+
+    const recipeUpdateData = async (...args) => {
+      const before = { ...(getDataSnapshot()?.checkedExercises || {}) };
+      const result = await updateData(...args);
+      const after = getDataSnapshot()?.checkedExercises || {};
+      const quietQuest = await awardQuietQuestForNewChecks(before, after, 'recipe-updateData');
+      if (quietQuest) {
+        window.__P8_RECIPE_LAST_QQ__ = quietQuest;
+      }
+      return result;
+    };
+
+    const recipeSaveExerciseChanges = async (...args) => {
+      const before = { ...(getDataSnapshot()?.checkedExercises || {}) };
+      const result = await saveExerciseChanges(...args);
+      const after = getDataSnapshot()?.checkedExercises || {};
+      const quietQuest = await awardQuietQuestForNewChecks(before, after, 'recipe-saveExerciseChanges');
+      if (quietQuest) {
+        window.__P8_RECIPE_LAST_QQ__ = quietQuest;
+      }
+      return result;
+    };
+
     window.__P8_RECIPE__ = {
       storageKey,
       isAuthenticated: Boolean(isAuthenticated),
@@ -2411,13 +2474,13 @@ const WorkoutProvider = ({ children }) => {
       getPersistedData: () => data,
       /** Lecture synchrone post-updateData (dataRef). */
       getDataSnapshot,
-      updateData,
+      updateData: recipeUpdateData,
       getCurrentData,
       setSportObjectivePrefs,
       setActiveTab,
       flushPendingSaveNow,
       /** Persist explicite du brouillon séance (équivalent bouton Enregistrer). */
-      saveExerciseChanges,
+      saveExerciseChanges: recipeSaveExerciseChanges,
       /** Brouillon séance + flags dirty — requis pour déclenchement APE naturel post-save. */
       writeExerciseDraftCell,
       updateTempExerciseData,

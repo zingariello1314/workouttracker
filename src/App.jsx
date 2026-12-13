@@ -52,6 +52,9 @@ const AdvancedStats = lazy(() => import('./components/AdvancedStats'));
 const SessionFeedback = lazy(() => import('./components/SessionFeedback'));
 const AnalysisEngineConsole = lazy(() => import('./components/dev/AnalysisEngineConsole'));
 const IntelligenceTab = lazy(() => import('./modules/intelligence/IntelligenceTab'));
+const AtmosphereTransversalEntryLazy = lazy(() =>
+  import('./dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx')
+);
 import SidebarPremium from './components/sidebar/SidebarPremium';
 import { useGarminData } from './hooks/useGarminData';
 import { useAuth } from './context/AuthContext';
@@ -555,7 +558,7 @@ const WorkoutTrackerContent = () => {
         {/* Header et Navigation - Masqués sur home, auth, dashboard et pricing */}
         {activeTab !== 'home' && activeTab !== 'auth' && activeTab !== 'dashboard' && activeTab !== 'pricing' && <Header />}
         {activeTab !== 'home' && activeTab !== 'auth' && activeTab !== 'dashboard' && activeTab !== 'pricing' && <Navigation />}
-        
+
         {/* HomePage avec transition fluide vers Dashboard */}
         {(activeTab === 'home' || activeTab === 'dashboard') && <HomePageScrollTransition />}
 
@@ -707,6 +710,15 @@ const WorkoutTrackerContent = () => {
             />
           </Suspense>
         )}
+
+        {/* R025 — accès transversal (portail body, z sous App Lock). Aucun handoff.
+            Monté aussi sur home : accès rapide SPEC + Sport/Analyse via setActiveTab.
+            Exclu auth/pricing uniquement. */}
+        {activeTab !== 'auth' && activeTab !== 'pricing' ? (
+          <React.Suspense fallback={null}>
+            <AtmosphereTransversalEntryLazy />
+          </React.Suspense>
+        ) : null}
 
         <AppLockGate />
 

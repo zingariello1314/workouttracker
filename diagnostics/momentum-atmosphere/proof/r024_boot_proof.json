@@ -1,0 +1,332 @@
+{
+  "mission": "R024-AXE2",
+  "origin": "http://localhost:3001",
+  "steps": [
+    {
+      "name": "identity",
+      "ok": true,
+      "username": "r024_mxl5zfg3",
+      "via": "register"
+    },
+    {
+      "name": "flag-off",
+      "url": "http://localhost:3001/",
+      "noRedirect": true
+    },
+    {
+      "name": "BLOCKER historical gate never reached ready (sequenceReady)",
+      "error": "timeout 45s"
+    },
+    {
+      "name": "historical",
+      "legacyVisible": true,
+      "legacyReady": false
+    },
+    {
+      "name": "start-redirect",
+      "url": "http://localhost:3001/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+      "redirected": true
+    },
+    {
+      "name": "boot-lab",
+      "readyOk": true,
+      "loadingSeen": true,
+      "disabledSeen": true
+    },
+    {
+      "name": "after-unlock",
+      "url": "http://localhost:3001/",
+      "gateVisible": false,
+      "handoffLeft": null,
+      "bootDone": "1",
+      "auth": {
+        "isAuthenticated": true,
+        "userId": "bc6d4f5fff0396137fba47ce5b9b0246"
+      }
+    },
+    {
+      "name": "transversal-tab",
+      "tab": "home",
+      "entryVisible": true
+    },
+    {
+      "name": "transversal-entry",
+      "entryVisible": true
+    },
+    {
+      "name": "transversal-prepared",
+      "hasField": true,
+      "tag": "INPUT",
+      "value": "50",
+      "scrollTop": 179,
+      "winScroll": 179
+    },
+    {
+      "name": "transversal-open",
+      "appStillMounted": true,
+      "url": "http://localhost:3001/"
+    },
+    {
+      "name": "transversal-back",
+      "before": {
+        "hasField": true,
+        "tag": "INPUT",
+        "value": "50",
+        "scrollTop": 179,
+        "winScroll": 179
+      },
+      "back": {
+        "sameNode": true,
+        "value": "50",
+        "scrollTop": 179,
+        "winScroll": 179,
+        "proof": {
+          "opened": {
+            "path": "/",
+            "search": "",
+            "tab": "finance",
+            "scrollY": 179,
+            "filters": null,
+            "at": 1797125363742
+          },
+          "closed": {
+            "kind": "return-context",
+            "tab": "finance",
+            "scrollY": 179,
+            "at": 1797125387996
+          },
+          "tabUnchanged": true,
+          "scrollRestoredByGuard": false,
+          "filtersMatch": true,
+          "handoffWritten": false
+        },
+        "handoff": null,
+        "auth": {
+          "isAuthenticated": true
+        },
+        "url": "http://localhost:3001/"
+      },
+      "mainFrameNavigationsDuringRoundtrip": 0,
+      "domNodePreserved": true,
+      "fieldValuePreserved": true,
+      "scrollPreserved": true,
+      "noPageNavigation": true,
+      "noHandoffWritten": true,
+      "authUnchanged": true
+    },
+    {
+      "name": "reload-no-loop",
+      "url": "http://localhost:3001/",
+      "noLoop": true
+    }
+  ],
+  "results": {
+    "flagOffNoRedirect": true,
+    "historicalDisabledStyle": {
+      "w": 342,
+      "h": 58,
+      "disabled": true,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.5)",
+      "color": "rgb(100, 116, 139)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "startRedirectedToLab": true,
+    "labDisabledStyle": {
+      "w": 282,
+      "h": 58,
+      "disabled": false,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.62)",
+      "color": "rgb(226, 232, 240)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "timeline": [
+      {
+        "dt": 0,
+        "path": "/?atmosphereBoot=1",
+        "loading": false,
+        "l07": false,
+        "loadingModel": null,
+        "lab": false,
+        "btn": null,
+        "gate": null
+      },
+      {
+        "dt": 5720,
+        "path": "/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+        "loading": false,
+        "l07": false,
+        "loadingModel": null,
+        "lab": false,
+        "btn": null,
+        "gate": null
+      },
+      {
+        "dt": 12492,
+        "path": "/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+        "loading": true,
+        "l07": true,
+        "loadingModel": "L07",
+        "lab": true,
+        "btn": {
+          "ready": "0",
+          "disabled": true
+        },
+        "gate": {
+          "disabled": true
+        }
+      },
+      {
+        "dt": 13484,
+        "path": "/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+        "loading": false,
+        "l07": false,
+        "loadingModel": null,
+        "lab": true,
+        "btn": {
+          "ready": "1",
+          "disabled": false
+        },
+        "gate": {
+          "disabled": false
+        }
+      }
+    ],
+    "loadingStudioSeen": true,
+    "l07HistoricalSeen": true,
+    "unlockDisabledBeforeReady": true,
+    "unlockEnabledAtReady": true,
+    "loadingMetrics": {
+      "firstUseful": 244,
+      "bootCriticalReady": 1005,
+      "shellReady": 1681,
+      "startedAt": 6894.10000000149,
+      "layers": {
+        "immediate": "ready",
+        "interactive": "ready",
+        "media": "ready",
+        "sport": "ready"
+      },
+      "progress": {
+        "kind": "determined",
+        "ratio": 1,
+        "label": "Prêt",
+        "ready": true,
+        "layers": {
+          "immediate": "ready",
+          "interactive": "ready",
+          "media": "ready",
+          "sport": "ready"
+        }
+      },
+      "bootGateReady": true
+    },
+    "labReadyStyle": {
+      "w": 282,
+      "h": 58,
+      "disabled": false,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.62)",
+      "color": "rgb(226, 232, 240)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "u10ComparedState": "disabled",
+    "u10StyleMatch": {
+      "bg": false,
+      "color": false,
+      "radius": true,
+      "fontSize": true,
+      "fontWeight": true,
+      "height": true,
+      "notCyan": true
+    },
+    "afterUnlock": {
+      "url": "http://localhost:3001/",
+      "gateVisible": false,
+      "handoffLeft": null,
+      "bootDone": "1",
+      "auth": {
+        "isAuthenticated": true,
+        "userId": "bc6d4f5fff0396137fba47ce5b9b0246"
+      }
+    },
+    "transversalOverlayUnlockButtonVisible": true,
+    "transversal": {
+      "before": {
+        "hasField": true,
+        "tag": "INPUT",
+        "value": "50",
+        "scrollTop": 179,
+        "winScroll": 179
+      },
+      "back": {
+        "sameNode": true,
+        "value": "50",
+        "scrollTop": 179,
+        "winScroll": 179,
+        "proof": {
+          "opened": {
+            "path": "/",
+            "search": "",
+            "tab": "finance",
+            "scrollY": 179,
+            "filters": null,
+            "at": 1797125363742
+          },
+          "closed": {
+            "kind": "return-context",
+            "tab": "finance",
+            "scrollY": 179,
+            "at": 1797125387996
+          },
+          "tabUnchanged": true,
+          "scrollRestoredByGuard": false,
+          "filtersMatch": true,
+          "handoffWritten": false
+        },
+        "handoff": null,
+        "auth": {
+          "isAuthenticated": true
+        },
+        "url": "http://localhost:3001/"
+      },
+      "mainFrameNavigationsDuringRoundtrip": 0,
+      "domNodePreserved": true,
+      "fieldValuePreserved": true,
+      "scrollPreserved": true,
+      "noPageNavigation": true,
+      "noHandoffWritten": true,
+      "authUnchanged": true
+    },
+    "noLoopAfterReload": true
+  },
+  "shots": {
+    "u10_historical_disabled": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_u10_historical_disabled.png",
+    "boot_atmosphere_ready": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_boot_atmosphere_ready.png",
+    "u10_lab_ready": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_u10_lab_ready.png",
+    "home_after_unlock": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_home_after_unlock.png",
+    "transversal_before_open": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_transversal_before_open.png",
+    "transversal_atmosphere_open": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_transversal_atmosphere_open.png",
+    "transversal_back_on_tab": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_transversal_back_on_tab.png"
+  },
+  "blockers": [
+    {
+      "what": "historical gate never reached ready (sequenceReady)",
+      "error": "timeout 45s"
+    }
+  ],
+  "at": "2026-12-13T01:26:51.447Z"
+}

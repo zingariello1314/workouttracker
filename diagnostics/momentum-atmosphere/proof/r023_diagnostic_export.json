@@ -1,0 +1,126 @@
+{
+  "revision": "R023",
+  "capturedAt": "2026-12-13T00:25:00+01:00",
+  "commit": null,
+  "methodNote": "implemented / Chromium / API / ephemeral Playwright / partial path. No production swap. No personal writes. No commit.",
+  "verdicts": {
+    "A3_auth_register": "GO",
+    "A3_lab_recipe_bridge": "GO",
+    "A3_mutation_in_lab": "GO",
+    "A3_sport_shell_persistence": "NO-GO_LOADING_STUCK",
+    "A3_quietquest_ui": "NO-GO",
+    "A3_globale": "NO-GO",
+    "A4_boot_unlock_home": "PARTIAL_HANDOFF_FIXED_LAB_TO_HOME",
+    "U10_compare": "PARTIAL_VISUAL_MISMATCH",
+    "A4_start_loading_lab_wiring": "NOT_WIRED",
+    "seek_spotify_native": "GO_API",
+    "media_consent_memory": "IMPLEMENTED",
+    "color_engine_lyrics_tokens": "IMPLEMENTED",
+    "lyrics_auto_sync_live": "NOT_PROVED",
+    "PERF01": "RUNNING_PARTIAL_HMR",
+    "WS_negative": "PARTIAL_16PASS_4FAIL_THEN_SECTION16_FIX",
+    "integration_definitive": "NO-GO"
+  },
+  "axe1": {
+    "blockerWas": "AUTH_MODE=server + local createUser → INVALID_CREDENTIALS",
+    "fix": "__P8_AUTH__.register (serverRegister) + login; Lab mounts WorkoutProvider+QuietQuestProvider when ephemeral",
+    "proof": "diagnostics/momentum-atmosphere/proof/r023_vertical_auth.json",
+    "spec": "tests/e2e/atmosphere/r023-vertical-auth-product.spec.js",
+    "testIdentity": {
+      "ok": true,
+      "via": "register+login",
+      "authMode": "server",
+      "productionAuthTouched": false
+    },
+    "bridges": { "recipePresent": true, "authPresent": true },
+    "mutation": { "ok": true, "reps": "10", "weight": "40" },
+    "firstFailingCall": {
+      "call": "Sport reload persistence",
+      "error": "isWorkoutDataLoading stuck / checked false after Lab→shell"
+    }
+  },
+  "axe2": {
+    "proof": "diagnostics/momentum-atmosphere/proof/r023_a4_boot_u10.json",
+    "shots": [
+      "r023_lab_full_preview.png",
+      "r023_u10_lab_button.png",
+      "r023_u10_historical_button.png",
+      "r023_welcome_gate_full.png",
+      "r023_home_after_unlock.png"
+    ],
+    "welcomeGateReplayedAfterAtmosphereUnlock": false,
+    "handoffConsumer": "src/dev/atmosphereLab/unlock/atmosphereHandoffConsumer.js",
+    "homePageConsumesHandoff": true,
+    "u10VisualParity": false,
+    "startLoadingLabWired": false,
+    "productionSwap": false,
+    "agent": "a54d2b4a-fe68-452d-9c7c-e55e3b592bf9"
+  },
+  "axe3": {
+    "seek": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r023_seek_spotify.json",
+      "nativeAccepted": true,
+      "moved": true,
+      "title": "Laisse",
+      "album": "Le monde Chico",
+      "ui": "drag preview + pointerup commit + explicit errors"
+    },
+    "consent": {
+      "module": "src/dev/atmosphereLab/mediaControlPrefs.js",
+      "independentOfScene": true
+    },
+    "colorEngine": {
+      "enrichLyricsTokens": true,
+      "cssVars": ["--atm-lyrics-active", "--atm-lyrics-previous", "--atm-lyrics-next", "--atm-lyrics-highlight", "--atm-lyrics-shadow"],
+      "modes": ["palette", "adaptive", "manual", "bw"],
+      "sportColorsUntouched": true
+    },
+    "lyricsLiveSync": false
+  },
+  "axe4": {
+    "PERF01": {
+      "runner": "scripts/atmosphere/r023_perf01_runner.mjs",
+      "proof": "diagnostics/momentum-atmosphere/proof/r023_perf01.json",
+      "environmentNote": "diagnostics/momentum-atmosphere/proof/r023_perf_environment.json",
+      "statusAtExport": "running_or_partial",
+      "likelyHmr": true,
+      "urlBugFixed": "LAB_URL rename — new URL(URL) collision",
+      "replayIfCodeChanges": true
+    },
+    "websocket": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r023_ws_campaign.json",
+      "passed": 16,
+      "failed": 4,
+      "section16Fix": {
+        "queryTokenRefused": true,
+        "authVia": ["Authorization Bearer", "Sec-WebSocket-Protocol atm.<token>"],
+        "clientUpdated": true,
+        "campaignNeedsReplay": true
+      },
+      "revokeClosesOpenWs": {
+        "implemented": true,
+        "via": ["force_close_subscribers", "force_close_audio_subscribers", "get_session() check in loops"],
+        "campaignNeedsReplay": true
+      },
+      "openIssues": ["log redaction of token= in uvicorn access logs", "PERF soak still on :3001 HMR in active file"],
+      "agent": "a88b47e9-387a-479f-8c07-aacda0762765"
+    }
+  },
+  "anomalyRegistry": {
+    "addedR023": [
+      { "id": "AUTH-VERT-01", "status": "mitigated", "obs": "register serveur" },
+      { "id": "VERT-PERSIST-01", "status": "open", "obs": "mutation Lab absente shell" },
+      { "id": "SEEK-01", "status": "mitigated_api", "obs": "seek Spotify natif" },
+      { "id": "MEDIA-CONSENT-01", "status": "mitigated_code", "obs": "pref commandes hors scène" },
+      { "id": "COLOR-LYRICS-01", "status": "mitigated_code", "obs": "tokens paroles pochette" },
+      { "id": "WS-SEC16-01", "status": "mitigated_code", "obs": "refus token query" }
+    ],
+    "keptOpen": ["PROG-05", "PERF-01", "UNLOCK-31", "MUT-04", "MUT-05", "MUT-06", "MUT-07", "MUT-08"]
+  },
+  "preservedFromR022": [
+    "logical viewport faithful",
+    "smart guides soft snap",
+    "calendar Compact↔Standard inspector",
+    "lyrics CTA + autoSync code"
+  ]
+}

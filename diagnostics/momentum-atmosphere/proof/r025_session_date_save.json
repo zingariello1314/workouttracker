@@ -1,0 +1,15 @@
+{
+  "mission": "R025-SESSION-DATE-SAVE",
+  "at": "2026-12-13T03:30:44.376Z",
+  "origin": "http://localhost:3001",
+  "personalAccountWrites": false,
+  "ok": true,
+  "yesterday": "2026-12-12",
+  "today": "2026-12-13",
+  "key": "2026-12-12_ex-r025-vert",
+  "saved": true,
+  "aggregateKeepsYesterdayCheck": true,
+  "afterMidnight": true,
+  "pass": true,
+  "firstDivergence": null
+}

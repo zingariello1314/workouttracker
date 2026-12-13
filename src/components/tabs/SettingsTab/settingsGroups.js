@@ -24,6 +24,7 @@ export const SETTINGS_GROUPS = [
     accent: '#c4b5fd',
     sectionIds: [
       'settings-apparence',
+      'settings-atmosphere',
       'settings-fonds-ecran',
       'settings-carte',
       'settings-bannieres',

@@ -26,6 +26,7 @@ import { fetchMomentumApiV1WorkoutAggregate } from '../services/sync/fetchMoment
 import {
   isWorkoutAggregateCloudSyncEnabled,
   pickNewerWorkoutRawForLoad,
+  selectCloudAggregateForHydration,
   normalizeWorkoutAggregateRawForIdb,
   flushWorkoutAggregateCloudPushNow,
   scheduleDeferredWorkoutAggregateCloudPush,
@@ -295,6 +296,8 @@ export const useWorkoutData = (options = {}) => {
   const sessionMigrationDoneRef = useRef(new Set());
   /** Repository Phase 1 — seule voie d’accès au store `workouts` (IndexedDB). */
   const workoutRepoRef = useRef(null);
+  /** Incrémenté à chaque loadData : une charge périmée ne libère pas loading et n’écrit pas. */
+  const loadGenerationRef = useRef(0);
 
   const workoutDataFingerprint = (payload) => {
     if (!payload || typeof payload !== 'object') return '0';
@@ -1338,71 +1341,126 @@ export const useWorkoutData = (options = {}) => {
   };
 
   const loadData = async () => {
-    const readSpan = spanTodayDiag('storage', 'Lecture IndexedDB');
-    let savedData = await loadFromDB();
-    readSpan.end();
+    // VERT-PERSIST-01 : libérer isDataLoading seulement pour la charge courante.
+    // Une charge périmée (changement de storageKey) ne doit pas faire croire
+    // que le chargement est fini, ni laisser un GET cloud tardif écraser l’IDB.
+    const generation = ++loadGenerationRef.current;
+    const stillCurrent = () => generation === loadGenerationRef.current;
+    const commitSnapshot = (next, { fingerprint = false } = {}) => {
+      if (!stillCurrent()) return false;
+      dataRef.current = next;
+      setData(next);
+      if (fingerprint) lastMetadataFingerprintRef.current = workoutMetadataFingerprint(next);
+      return true;
+    };
+    try {
+      const readSpan = spanTodayDiag('storage', 'Lecture IndexedDB');
+      let savedData = await loadFromDB();
+      readSpan.end();
+      if (!stillCurrent()) return;
 
-    const enrichSpan = spanTodayDiag('calc', 'Enrichissement des séances');
-    savedData = await enrichWorkoutStateWithSessions(savedData || { ...INITIAL_WORKOUT_DATA });
-    enrichSpan.end();
-    savedData = restoreEnduranceIfWiped(savedData, storageKey);
+      const enrichSpan = spanTodayDiag('calc', 'Enrichissement des séances');
+      savedData = await enrichWorkoutStateWithSessions(savedData || { ...INITIAL_WORKOUT_DATA });
+      enrichSpan.end();
+      if (!stillCurrent()) return;
+      savedData = restoreEnduranceIfWiped(savedData, storageKey);
 
-    if (!ephemeral && !generateTestData && isWorkoutAggregateCloudSyncEnabled()) {
-      const { accessToken } = readServerTokens();
-      if (accessToken) {
-        try {
-          const repo = getWorkoutRepo();
-          let rawLocal = null;
-          if (repo?.loadRawWorkoutRow) {
-            try {
-              rawLocal = await repo.loadRawWorkoutRow(storageKey);
-            } catch (e) {
-              workoutDataLog.debug('loadRawWorkoutRow (sync cloud)', e);
+      if (!ephemeral && !generateTestData && isWorkoutAggregateCloudSyncEnabled()) {
+        const { accessToken } = readServerTokens();
+        if (accessToken && stillCurrent()) {
+          try {
+            const repo = getWorkoutRepo();
+            let rawLocal = null;
+            if (repo?.loadRawWorkoutRow) {
+              try {
+                rawLocal = await repo.loadRawWorkoutRow(storageKey);
+              } catch (e) {
+                workoutDataLog.debug('loadRawWorkoutRow (sync cloud)', e);
+              }
             }
+            if (!stillCurrent()) return;
+            // Le délai gagne : le GET encore en vol est ignoré (pas d’écriture tardive).
+            let cloudTimedOut = false;
+            const remotePromise = fetchMomentumApiV1WorkoutAggregate(accessToken).then((value) => {
+              if (cloudTimedOut || !stillCurrent()) return null;
+              return value;
+            });
+            const raced = await Promise.race([
+              remotePromise,
+              new Promise((resolve) => {
+                window.setTimeout(() => {
+                  cloudTimedOut = true;
+                  resolve(null);
+                }, 8000);
+              })
+            ]);
+            if (!stillCurrent()) return;
+            const remote = selectCloudAggregateForHydration(raced, {
+              timedOut: cloudTimedOut,
+              superseded: !stillCurrent()
+            });
+            const chosenRaw = remote
+              ? pickNewerWorkoutRawForLoad(rawLocal, remote, storageKey)
+              : rawLocal;
+            if (
+              remote &&
+              stillCurrent() &&
+              repo?.saveRawWorkoutRow &&
+              chosenRaw &&
+              chosenRaw !== rawLocal
+            ) {
+              const normalized = normalizeWorkoutAggregateRawForIdb(chosenRaw, storageKey);
+              await repo.saveRawWorkoutRow(storageKey, normalized);
+              if (!stillCurrent()) return;
+              savedData = materializeValidatedFromIdbRow(normalized);
+              savedData = await enrichWorkoutStateWithSessions(savedData);
+              if (!stillCurrent()) return;
+              savedData = restoreEnduranceIfWiped(savedData, storageKey);
+              clearWorkoutAggregateCloudDirty(storageKey);
+            } else if (
+              !cloudTimedOut &&
+              stillCurrent() &&
+              rawLocal &&
+              readWorkoutAggregateCloudDirty()?.storageKey === storageKey
+            ) {
+              const row = normalizeWorkoutAggregateRawForIdb(rawLocal, storageKey);
+              void flushWorkoutAggregateCloudPushNow({ accessToken, storageKey, row });
+            }
+          } catch (e) {
+            workoutDataLog.warn('Fusion snapshot workout cloud ignorée', e);
           }
-          const remote = await fetchMomentumApiV1WorkoutAggregate(accessToken);
-          const chosenRaw = pickNewerWorkoutRawForLoad(rawLocal, remote, storageKey);
-          if (repo?.saveRawWorkoutRow && chosenRaw && chosenRaw !== rawLocal) {
-            const normalized = normalizeWorkoutAggregateRawForIdb(chosenRaw, storageKey);
-            await repo.saveRawWorkoutRow(storageKey, normalized);
-            savedData = materializeValidatedFromIdbRow(normalized);
-            savedData = await enrichWorkoutStateWithSessions(savedData);
-            savedData = restoreEnduranceIfWiped(savedData, storageKey);
-            clearWorkoutAggregateCloudDirty(storageKey);
-          } else if (rawLocal && readWorkoutAggregateCloudDirty()?.storageKey === storageKey) {
-            const row = normalizeWorkoutAggregateRawForIdb(rawLocal, storageKey);
-            void flushWorkoutAggregateCloudPushNow({ accessToken, storageKey, row });
-          }
-        } catch (e) {
-          workoutDataLog.warn('Fusion snapshot workout cloud ignorée', e);
         }
       }
-    }
 
-    if (savedData && hasWorkoutContent(savedData)) {
-      if (needsWorkoutRepIntegration(savedData)) {
-        savedData = applyWorkoutRepIntegrations(savedData, { workoutAggregate: savedData });
-        await saveToDB(savedData);
-      }
-      setData(savedData);
-      lastMetadataFingerprintRef.current = workoutMetadataFingerprint(savedData);
-    } else {
-      // Si aucune donnée n'existe
-      if (generateTestData) {
-        // Mode démo / pré-authentification : charger les données de test
+      if (!stillCurrent()) return;
+
+      if (savedData && hasWorkoutContent(savedData)) {
+        if (needsWorkoutRepIntegration(savedData)) {
+          savedData = applyWorkoutRepIntegrations(savedData, { workoutAggregate: savedData });
+          await saveToDB(savedData);
+          if (!stillCurrent()) return;
+        }
+        commitSnapshot(savedData, { fingerprint: true });
+      } else if (generateTestData) {
         workoutDataLog.debug('🎯 Aucune donnée trouvée, chargement des données de test...');
         const testData = generateTestWorkoutData();
-        setData(testData);
-        // Sauvegarder les données de test
         await saveToDB(testData);
+        if (!stillCurrent()) return;
+        commitSnapshot(testData);
       } else {
         workoutDataLog.debug(`🎯 Aucune donnée IndexedDB pour ${storageKey}, état vide en mémoire`);
-        setData(INITIAL_WORKOUT_DATA);
+        commitSnapshot(INITIAL_WORKOUT_DATA);
+      }
+    } catch (e) {
+      if (!stillCurrent()) return;
+      workoutDataLog.warn('loadData échec — état vide, loading libéré', e);
+      commitSnapshot(INITIAL_WORKOUT_DATA);
+    } finally {
+      if (stillCurrent()) {
+        isInitialLoadRef.current = false;
+        setIsDataLoading(false);
       }
     }
-    // Marquer que le chargement initial est terminé pour ce storageKey
-    isInitialLoadRef.current = false;
-    setIsDataLoading(false);
   };
 
   const updateData = async (newData, options = {}) => {
@@ -1573,6 +1631,7 @@ export const useWorkoutData = (options = {}) => {
     isInitialLoadRef.current = true;
     setIsDataLoading(true);
     // Réinitialiser immédiatement l'état en mémoire pour éviter d'afficher les données de l'utilisateur précédent.
+    dataRef.current = INITIAL_WORKOUT_DATA;
     setData(INITIAL_WORKOUT_DATA);
     loadData();
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Placeholder pochette TRINITY (test)">
+  <rect width="150" height="150" fill="#000"/>
+  <rect x="1" y="1" width="148" height="148" fill="none" stroke="#0f0" stroke-width="1"/>
+  <text x="75" y="78" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="12">PLACEHOLDER</text>
+  <text x="75" y="96" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="10">COVER</text>
+</svg>

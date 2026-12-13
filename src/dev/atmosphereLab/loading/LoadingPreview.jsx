@@ -1,4 +1,6 @@
 import React, { useMemo } from 'react';
+import { HistoricalStepsView } from '../../../components/ui/MomentumWelcomeGateSteps.jsx';
+import { mapLayersToHistoricalSteps } from './loadingBootHost.js';
 import { computeHonestLoadingProgress, resolveLoadingAppearance } from './loadingModels.js';
 
 /**
@@ -11,10 +13,34 @@ export default function LoadingPreview({
     interactive: 'pending',
     media: 'pending',
     sport: 'pending'
-  }
+  },
+  /** R024 : false en boot réel (pas un aperçu). */
+  footnote = true
 }) {
   const appearance = useMemo(() => resolveLoadingAppearance(appearanceIn || {}), [appearanceIn]);
   const progress = useMemo(() => computeHonestLoadingProgress({ layers }), [layers]);
+  const historical = appearance.modelId === 'L07' || appearance.indicator === 'legacy';
+
+  if (historical) {
+    const statuses = mapLayersToHistoricalSteps(layers);
+    const syncMessage = layers.media === 'pending' ? 'Synchronisation des contenus…' : '';
+    return (
+      <div
+        className="atm-loading-legacy"
+        data-model="L07"
+        data-indicator="legacy"
+        data-testid="atm-loading-preview"
+      >
+        <div className="atm-loading-legacy-card">
+          <p className="atm-loading-legacy-kicker">Momentum</p>
+          <HistoricalStepsView statusesById={statuses} syncMessage={syncMessage} />
+        </div>
+        {footnote ? (
+          <small>L07 — étapes historiques pilotées par les signaux réels, sans pourcentage inventé.</small>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -64,7 +90,9 @@ export default function LoadingPreview({
           </ul>
         ) : null}
       </div>
-      <small>Aperçu — progression honnête, aucun délai artificiel, aucun redémarrage.</small>
+      {footnote ? (
+        <small>Aperçu — progression honnête, aucun délai artificiel, aucun redémarrage.</small>
+      ) : null}
     </div>
   );
 }

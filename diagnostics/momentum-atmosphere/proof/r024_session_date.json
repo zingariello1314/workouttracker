@@ -1,0 +1,74 @@
+{
+  "mission": "R024-SESSION-DATE",
+  "at": "2026-12-12T23:59:28.432Z",
+  "steps": [
+    {
+      "name": "nav-visible",
+      "visible": true,
+      "t": 1797119989559
+    },
+    {
+      "name": "date-shift",
+      "pass": true,
+      "before": {
+        "flag": null,
+        "bundle": "2026-12-13",
+        "attr": null,
+        "label": "Aujourd'hui"
+      },
+      "afterHier": {
+        "flag": {
+          "ymd": "2026-12-12",
+          "at": 1797119989757
+        },
+        "bundle": "2026-12-12",
+        "attr": null,
+        "label": "samedi 12 décembre 2026"
+      },
+      "afterToday": {
+        "flag": {
+          "ymd": "2026-12-13",
+          "at": 1797119991549
+        },
+        "bundle": "2026-12-13",
+        "attr": null,
+        "label": "Aujourd'hui"
+      },
+      "hierYmd": "2026-12-12",
+      "todayYmd": "2026-12-13",
+      "beforeYmd": "2026-12-13",
+      "t": 1797119993924
+    }
+  ],
+  "pass": true,
+  "firstBlocker": null,
+  "result": {
+    "before": {
+      "flag": null,
+      "bundle": "2026-12-13",
+      "attr": null,
+      "label": "Aujourd'hui"
+    },
+    "afterHier": {
+      "flag": {
+        "ymd": "2026-12-12",
+        "at": 1797119989757
+      },
+      "bundle": "2026-12-12",
+      "attr": null,
+      "label": "samedi 12 décembre 2026"
+    },
+    "afterToday": {
+      "flag": {
+        "ymd": "2026-12-13",
+        "at": 1797119991549
+      },
+      "bundle": "2026-12-13",
+      "attr": null,
+      "label": "Aujourd'hui"
+    },
+    "hierYmd": "2026-12-12",
+    "todayYmd": "2026-12-13",
+    "beforeYmd": "2026-12-13"
+  }
+}

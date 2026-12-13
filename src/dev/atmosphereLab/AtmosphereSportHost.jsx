@@ -5,6 +5,8 @@
  * dans AtmosphereLabRoot. Les mutations live utilisateur restent gated :
  * canMutate/allowPersist ne passent à true QUE via un harness isolé
  * (Memory ou LocalWorkoutRepository atm-iso-*), jamais via query string seule.
+ * Wipe IDB : requiert `ephemeralProfileVerified` / `__ATM_EPHEMERAL_USER_DATA_DIR__`
+ * (userDataDir Playwright) — `?atmosphereMutateIdb=1` n’autorise jamais le wipe.
  *
  * Remplacement de LockScreen / Welcome Gate : NO-GO jusqu’à décision explicite.
  */

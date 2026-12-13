@@ -1,0 +1,46 @@
+{
+  "revision": "R025",
+  "mission": "wallpaper-engine",
+  "at": "2026-12-13T03:44:08.097Z",
+  "origin": "http://127.0.0.1:3001",
+  "status": "GO",
+  "associations": {
+    "musicPolicy": "cover",
+    "pass": true
+  },
+  "collections": {
+    "wallpaperHeading": false,
+    "rotation": null,
+    "likes": null,
+    "indexed": null
+  },
+  "rotations": {
+    "mode": "rotate",
+    "mediaIds": [
+      "w201",
+      "w264",
+      "welcome-ghibli"
+    ],
+    "rotationSec": 45,
+    "pass": true
+  },
+  "prefs": {
+    "likedIds": [
+      "w201"
+    ],
+    "advancePolicy": "track"
+  },
+  "habitual": {
+    "phase": null,
+    "pausePolicy": "revert",
+    "pass": true
+  },
+  "transitions": {
+    "videoInRotation": true
+  },
+  "userPolicy": {
+    "musicPolicy": "cover",
+    "pausePolicy": "revert",
+    "advancePolicy": "track"
+  }
+}

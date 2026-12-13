@@ -108,15 +108,7 @@ export function executeAuthorizedExit(action, { reason = 'canonical', returnPath
     return returnToMomentumContext({ path: returnPath });
   }
   if (action === 'navigate-home') {
-    // sessionStorage flag — survit au changement de document (UNLOCK-21)
-    try {
-      sessionStorage.setItem(
-        'momentum.atmosphere.unlockHandoff',
-        JSON.stringify({ at: Date.now(), reason, destination: '/' })
-      );
-    } catch {
-      /* ignore */
-    }
+    // Handoff écrit dans navigateToMomentumHome (UNLOCK-21/29) — contexte seul
     return navigateToMomentumHome({ reason });
   }
   return { ok: false, reason: 'no-exit' };

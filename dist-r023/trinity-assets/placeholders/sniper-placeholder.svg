@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Placeholder sniper (test)">
+  <rect width="150" height="150" fill="#000"/>
+  <rect x="1" y="1" width="148" height="148" fill="none" stroke="#0f0" stroke-width="1"/>
+  <text x="75" y="72" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="11">PLACEHOLDER</text>
+  <text x="75" y="90" text-anchor="middle" fill="#0f0" font-family="monospace" font-size="11">SNIPER</text>
+</svg>

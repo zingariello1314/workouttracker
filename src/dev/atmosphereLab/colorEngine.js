@@ -150,7 +150,7 @@ export async function extractPaletteFromUrl(url, { signal, mode = 'adaptive', ma
         }
 
         const surfaceL = Math.max(0.1, Math.min(0.28, domOk.l * 0.38));
-        resolve({
+        const base = {
           dominant: domOk.css,
           secondary: secOk.css,
           accent: accOk.css,
@@ -165,7 +165,8 @@ export async function extractPaletteFromUrl(url, { signal, mode = 'adaptive', ma
             hueSeparation: hueDist(accOk.h, secOk.h)
           },
           mode: 'from-image'
-        });
+        };
+        resolve(enrichLyricsTokens(base, { dominant: domOk, accent: accOk, secondary: secOk }));
       } catch {
         resolve(defaultPalette());
       }
@@ -175,8 +176,28 @@ export async function extractPaletteFromUrl(url, { signal, mode = 'adaptive', ma
   });
 }
 
-export function defaultPalette() {
+/** Tokens paroles distincts (surface / active / prev / next / highlight / shadow) — hors couleurs Sport. */
+export function enrichLyricsTokens(palette, oklchParts = {}) {
+  const acc = oklchParts.accent || { l: 0.78, c: 0.12, h: 85 };
+  const dom = oklchParts.dominant || { l: 0.22, c: 0.04, h: 250 };
+  const sec = oklchParts.secondary || { l: 0.35, c: 0.06, h: 40 };
+  const active = palette.luminous || palette.accent;
+  const previous = `oklch(${Math.max(0.45, Math.min(0.72, acc.l - 0.12)).toFixed(3)} ${(acc.c * 0.45).toFixed(3)} ${acc.h})`;
+  const next = `oklch(${Math.max(0.4, Math.min(0.7, sec.l + 0.08)).toFixed(3)} ${(sec.c * 0.4).toFixed(3)} ${sec.h})`;
+  const highlight = `oklch(${Math.min(0.92, acc.l + 0.08).toFixed(3)} ${(acc.c * 1.05).toFixed(3)} ${acc.h} / 0.35)`;
+  const shadow = `oklch(${Math.max(0.08, dom.l * 0.35).toFixed(3)} ${(dom.c * 0.2).toFixed(3)} ${dom.h} / 0.55)`;
   return {
+    ...palette,
+    lyricsActive: active,
+    lyricsPrevious: previous,
+    lyricsNext: next,
+    lyricsHighlight: highlight,
+    lyricsShadow: shadow
+  };
+}
+
+export function defaultPalette() {
+  return enrichLyricsTokens({
     dominant: 'oklch(0.22 0.04 250)',
     secondary: 'oklch(0.35 0.06 40)',
     accent: 'oklch(0.78 0.12 85)',
@@ -186,7 +207,7 @@ export function defaultPalette() {
     surface: 'oklch(0.18 0.03 280 / 0.5)',
     roles: null,
     mode: 'default'
-  };
+  });
 }
 
 export function lerpPalette(a, b, t) {

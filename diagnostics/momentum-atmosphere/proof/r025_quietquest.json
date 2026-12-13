@@ -1,0 +1,217 @@
+{
+  "mission": "R025-QUIETQUEST-XP",
+  "at": "2026-12-13T03:44:30.183Z",
+  "origin": "http://localhost:3001",
+  "steps": [
+    {
+      "name": "identity",
+      "ok": true,
+      "error": null,
+      "via": "register+login",
+      "userId": "f4cb2f0014305704994b67021df59471",
+      "createUserUsed": false,
+      "t": 1797133489562
+    },
+    {
+      "name": "xp-before",
+      "engineGlobal": true,
+      "fromLive": {
+        "liveXp": 0,
+        "liveLevel": 1,
+        "liveLoading": false,
+        "liveUserId": "f4cb2f0014305704994b67021df59471"
+      },
+      "fromIdb": {
+        "ok": true,
+        "found": false,
+        "level": null,
+        "currentXP": null,
+        "xpForNextLevel": null
+      },
+      "lastRecipeQq": null,
+      "t": 1797133489604
+    },
+    {
+      "name": "lab-mutation",
+      "ok": true,
+      "key": "2026-12-13_ex-r025-qq",
+      "reps": "10",
+      "weight": "40",
+      "storageKey": "user-f4cb2f0014305704994b67021df59471",
+      "loading": false,
+      "quietQuestAward": {
+        "ok": true,
+        "awards": [
+          {
+            "ok": true,
+            "awarded": true,
+            "deferred": false,
+            "amount": 10,
+            "xpBefore": 0,
+            "currentXP": 10,
+            "engine": "updateUserXP",
+            "origin": "recipe-updateData"
+          }
+        ],
+        "engineGlobal": true
+      },
+      "engineGlobal": true,
+      "t": 1797133490216
+    },
+    {
+      "name": "xp-after-lab",
+      "engineGlobal": true,
+      "fromLive": {
+        "liveXp": 10,
+        "liveLevel": 1,
+        "liveLoading": false,
+        "liveUserId": "f4cb2f0014305704994b67021df59471"
+      },
+      "fromIdb": {
+        "ok": true,
+        "found": true,
+        "level": 1,
+        "currentXP": 10,
+        "xpForNextLevel": 2500
+      },
+      "lastRecipeQq": {
+        "ok": true,
+        "awards": [
+          {
+            "ok": true,
+            "awarded": true,
+            "deferred": false,
+            "amount": 10,
+            "xpBefore": 0,
+            "currentXP": 10,
+            "engine": "updateUserXP",
+            "origin": "recipe-updateData"
+          }
+        ],
+        "engineGlobal": true
+      },
+      "t": 1797133490224
+    },
+    {
+      "name": "shell-hydrate",
+      "loading": false,
+      "checked": true,
+      "storageKey": "user-f4cb2f0014305704994b67021df59471",
+      "elapsedMs": 30262,
+      "settled": true,
+      "t": 1797133533252
+    },
+    {
+      "name": "xp-after-shell",
+      "engineGlobal": true,
+      "fromLive": {
+        "liveXp": 10,
+        "liveLevel": 1,
+        "liveLoading": false,
+        "liveUserId": "f4cb2f0014305704994b67021df59471"
+      },
+      "fromIdb": {
+        "ok": true,
+        "found": true,
+        "level": 1,
+        "currentXP": 10,
+        "xpForNextLevel": 2500
+      },
+      "lastRecipeQq": null,
+      "equivalence": {
+        "calendar": {
+          "called": true,
+          "aggregateKeepsCheck": true,
+          "backOnToday": true
+        },
+        "sport": {
+          "aujourdHui": true,
+          "calendrier": true,
+          "quietLabel": false
+        },
+        "checkedAfter": true
+      },
+      "t": 1797133539379
+    }
+  ],
+  "pass": true,
+  "firstDivergence": null,
+  "xpBeforeAfter": {
+    "before": 0,
+    "afterLab": 10,
+    "afterShell": 10,
+    "delta": 10,
+    "award": {
+      "ok": true,
+      "awards": [
+        {
+          "ok": true,
+          "awarded": true,
+          "deferred": false,
+          "amount": 10,
+          "xpBefore": 0,
+          "currentXP": 10,
+          "engine": "updateUserXP",
+          "origin": "recipe-updateData"
+        }
+      ],
+      "engineGlobal": true
+    }
+  },
+  "sportEquivalence": {
+    "sport": {
+      "aujourdHui": true,
+      "calendrier": true,
+      "quietLabel": false
+    },
+    "calendar": {
+      "called": true,
+      "aggregateKeepsCheck": true,
+      "backOnToday": true
+    },
+    "shellChecked": true,
+    "note": "Sport lit checkedExercises (Aujourd’hui/Calendrier) ; QuietQuest reçoit updateUserXP via recipe"
+  },
+  "personalAccountWrites": false,
+  "userDataDir": "C:\\Users\\zinga\\AppData\\Local\\Temp\\r025-qq-d2wQzx",
+  "testIdentity": {
+    "username": "r025qq_mxlav8br_wl0",
+    "via": "register+login",
+    "ok": true,
+    "error": null,
+    "userId": "f4cb2f0014305704994b67021df59471",
+    "createUserUsed": false
+  },
+  "mutation": {
+    "ok": true,
+    "key": "2026-12-13_ex-r025-qq",
+    "reps": "10",
+    "weight": "40",
+    "storageKey": "user-f4cb2f0014305704994b67021df59471",
+    "loading": false,
+    "quietQuestAward": {
+      "ok": true,
+      "awards": [
+        {
+          "ok": true,
+          "awarded": true,
+          "deferred": false,
+          "amount": 10,
+          "xpBefore": 0,
+          "currentXP": 10,
+          "engine": "updateUserXP",
+          "origin": "recipe-updateData"
+        }
+      ],
+      "engineGlobal": true
+    },
+    "engineGlobal": true
+  },
+  "shell": {
+    "loading": false,
+    "checked": true,
+    "storageKey": "user-f4cb2f0014305704994b67021df59471",
+    "elapsedMs": 30262,
+    "settled": true
+  }
+}

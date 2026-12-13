@@ -7,10 +7,12 @@ import {
   resolveActiveLyric
 } from './lyricsEngine';
 import { resolveLyricsFitPolicy } from './textFit';
+import { resolveLyricsAppearance, SAFE_LYRIC_TEXT } from './lyricsStylePrefs';
 
 /**
- * Paroles A2C — sync logique ≠ présentation.
- * Styles : monumental | flow | scroll | cinema | editorial | echo | karaoke | spread | typewriter | minimal | compact
+ * Paroles A2C / R022 LOT B — sync logique ≠ présentation.
+ * Recherche : trackKey + allowExternal + autoSync / searchNonce uniquement
+ * (jamais resize / style / surface).
  */
 export default function LyricsPanel({
   model = 'monumental',
@@ -23,6 +25,8 @@ export default function LyricsPanel({
   album = '',
   durationMs = null,
   allowExternal = false,
+  autoSync = true,
+  searchNonce = 0,
   visible = true,
   localLrcText = '',
   emptyMode = 'hide',
@@ -39,10 +43,20 @@ export default function LyricsPanel({
   manualBrowse = false,
   onDiag = null,
   color = null,
+  colorActive = null,
+  colorSecondary = null,
   preferredCandidateId = null,
   fitMode = 'auto',
   fontFamily = null,
-  contrastMode = 'adaptive' // none | adaptive | veil | shadow | outline | manual
+  fontWeight = null,
+  lineHeight = null,
+  letterSpacing = null,
+  contrastMode = 'adaptive',
+  surfaceOpacity = null,
+  surfaceBlur = null,
+  surfaceColor = null,
+  surfaceRadius = null,
+  palette = null
 }) {
   const rootRef = useRef(null);
   const [boxSize, setBoxSize] = useState({ w: 0, h: 0 });
@@ -63,8 +77,10 @@ export default function LyricsPanel({
   const lastLogicalChangeRef = useRef(0);
   const lastVisualChangeRef = useRef(0);
   const cancelledTransitionsRef = useRef(0);
+  const candidatesRef = useRef([]);
   const trackKey = trackGeneration || buildTrackKey({ title, artist, album, durationMs });
 
+  // Resize → fit only (never search)
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return undefined;
@@ -81,7 +97,61 @@ export default function LyricsPanel({
     return () => ro.disconnect();
   }, []);
 
-  // Local LRC
+  const emptyDoc = useCallback(
+    (source, generation) => ({
+      kind: 'none',
+      lines: [],
+      offsetMs: 0,
+      source,
+      generation,
+      trackKey
+    }),
+    [trackKey]
+  );
+
+  const applyLrclibRow = useCallback(
+    (chosen, g) => {
+      if (!chosen) {
+        setDoc(emptyDoc('lrclib', g));
+        setStatus('empty');
+        return;
+      }
+      if (chosen.syncedLyrics) {
+        setDoc(
+          parseLrcDocument(chosen.syncedLyrics, {
+            source: 'lrclib',
+            generation: g,
+            trackKey
+          })
+        );
+        setStatus('synced');
+      } else if (chosen.plainLyrics) {
+        setDoc(plainLyricsDocument(chosen.plainLyrics, { source: 'lrclib', generation: g, trackKey }));
+        setStatus('plain');
+      } else {
+        setDoc(emptyDoc('lrclib', g));
+        setStatus('empty');
+      }
+    },
+    [emptyDoc, trackKey]
+  );
+
+  // Track change: drop previous lyrics immediately (no stale lines)
+  useEffect(() => {
+    setBrowseIndex(null);
+    setRenderedIndex(-1);
+    cancelledTransitionsRef.current = 0;
+    if (!localLrcText) {
+      genRef.current += 1;
+      setDoc(emptyDoc('none', genRef.current));
+      setCandidates([]);
+      candidatesRef.current = [];
+      setMatchNote('');
+      setStatus(allowExternal ? 'idle' : 'idle');
+    }
+  }, [trackKey]); // eslint-disable-line react-hooks/exhaustive-deps -- intentional: identity only
+
+  // Local LRC (priority over LRCLIB)
   useEffect(() => {
     if (!localLrcText) return;
     genRef.current += 1;
@@ -89,24 +159,35 @@ export default function LyricsPanel({
     setDoc(parseLrcDocument(localLrcText, { source: 'local', generation: g, trackKey }));
     setStatus('local');
     setBrowseIndex(null);
+    setCandidates([]);
+    candidatesRef.current = [];
   }, [localLrcText, trackKey]);
 
-  // External LRCLIB with generation guard + scoring
+  // External LRCLIB — deps = track + consent + auto/manual trigger only
   useEffect(() => {
     if (localLrcText) return undefined;
-    if (!allowExternal || !title || !artist) {
-      if (!localLrcText) {
-        setDoc({ kind: 'none', lines: [], offsetMs: 0, source: 'none', generation: genRef.current, trackKey });
-        setStatus('idle');
-      }
+    if (!allowExternal) {
+      setDoc(emptyDoc('none', genRef.current));
+      setStatus('idle');
       return undefined;
     }
+    const manual = Number(searchNonce) > 0;
+    if (!autoSync && !manual) {
+      setStatus('idle');
+      return undefined;
+    }
+    if (!title || !artist) {
+      setDoc(emptyDoc('none', genRef.current));
+      setStatus('idle');
+      return undefined;
+    }
+
     genRef.current += 1;
     const g = genRef.current;
     let cancelled = false;
     const ctrl = new AbortController();
     setStatus('searching');
-    setDoc({ kind: 'none', lines: [], offsetMs: 0, source: 'none', generation: g, trackKey });
+    setDoc(emptyDoc('none', g));
     const q = new URLSearchParams({ track_name: title, artist_name: artist });
     fetch(`https://lrclib.net/api/search?${q}`, {
       signal: ctrl.signal,
@@ -123,18 +204,18 @@ export default function LyricsPanel({
           album,
           durationMs
         });
-        setCandidates(
-          (ranked || []).slice(0, 8).map((r, i) => ({
-            id: String(r.row?.id ?? r.row?.trackName ?? i),
-            title: r.row?.trackName || r.row?.name || '',
-            artist: r.row?.artistName || '',
-            album: r.row?.albumName || '',
-            duration: r.row?.duration ?? null,
-            score: r.score,
-            synced: Boolean(r.row?.syncedLyrics),
-            row: r.row
-          }))
-        );
+        const mapped = (ranked || []).slice(0, 8).map((r, i) => ({
+          id: String(r.row?.id ?? r.row?.trackName ?? i),
+          title: r.row?.trackName || r.row?.name || '',
+          artist: r.row?.artistName || '',
+          album: r.row?.albumName || '',
+          duration: r.row?.duration ?? null,
+          score: r.score,
+          synced: Boolean(r.row?.syncedLyrics),
+          row: r.row
+        }));
+        setCandidates(mapped);
+        candidatesRef.current = mapped;
         setMatchNote(ranked?.[0] ? `score=${ranked[0].score} ${ranked[0].note}` : reason || '');
         let chosen = pick;
         if (preferredCandidateId && ranked?.length) {
@@ -144,27 +225,11 @@ export default function LyricsPanel({
           if (pref) chosen = pref.row;
         }
         if (!chosen || (rejected && !preferredCandidateId)) {
-          setDoc({ kind: 'none', lines: [], offsetMs: 0, source: 'lrclib', generation: g, trackKey });
+          setDoc(emptyDoc('lrclib', g));
           setStatus(rejected ? 'rejected' : 'empty');
           return;
         }
-        if (chosen.syncedLyrics) {
-          setDoc(
-            parseLrcDocument(chosen.syncedLyrics, {
-              source: 'lrclib',
-              generation: g,
-              trackKey
-            })
-          );
-          setStatus('synced');
-        } else if (chosen.plainLyrics) {
-          setDoc(
-            plainLyricsDocument(chosen.plainLyrics, { source: 'lrclib', generation: g, trackKey })
-          );
-          setStatus('plain');
-        } else {
-          setStatus('empty');
-        }
+        applyLrclibRow(chosen, g);
       })
       .catch(() => {
         if (!cancelled && g === genRef.current) setStatus('error');
@@ -173,7 +238,31 @@ export default function LyricsPanel({
       cancelled = true;
       ctrl.abort();
     };
-  }, [allowExternal, title, artist, album, durationMs, localLrcText, trackKey, preferredCandidateId]);
+    // Intentionally exclude preferredCandidateId, boxSize, style props — see next effect
+  }, [
+    allowExternal,
+    autoSync,
+    searchNonce,
+    title,
+    artist,
+    album,
+    durationMs,
+    localLrcText,
+    trackKey,
+    emptyDoc,
+    applyLrclibRow
+  ]);
+
+  // Preferred candidate: re-pick from cached results (no new network search)
+  useEffect(() => {
+    if (!preferredCandidateId || localLrcText) return;
+    const list = candidatesRef.current;
+    if (!list?.length) return;
+    const hit = list.find((c) => String(c.id) === String(preferredCandidateId));
+    if (!hit?.row) return;
+    genRef.current += 1;
+    applyLrclibRow(hit.row, genRef.current);
+  }, [preferredCandidateId, localLrcText, applyLrclibRow]);
 
   const resolved = useMemo(
     () =>
@@ -204,16 +293,8 @@ export default function LyricsPanel({
     }, delay);
     return () => {
       window.clearTimeout(id);
-      // invalidation on dependency change counts as cancel if superseded
     };
   }, [resolved.index, manualBrowse, browseIndex, renderedIndex, transitionMs, reducedMotion]);
-
-  // Reset on track change
-  useEffect(() => {
-    setBrowseIndex(null);
-    setRenderedIndex(-1);
-    cancelledTransitionsRef.current = 0;
-  }, [trackKey]);
 
   const displayIndex =
     manualBrowse && browseIndex != null
@@ -224,6 +305,32 @@ export default function LyricsPanel({
 
   const activeLine =
     displayIndex >= 0 && doc.lines[displayIndex] ? doc.lines[displayIndex] : resolved.line;
+
+  const appearance = useMemo(
+    () =>
+      resolveLyricsAppearance({
+        contrastMode,
+        color,
+        colorActive,
+        colorSecondary,
+        surfaceColor,
+        surfaceOpacity,
+        surfaceBlur,
+        surfaceRadius,
+        palette
+      }),
+    [
+      contrastMode,
+      color,
+      colorActive,
+      colorSecondary,
+      surfaceColor,
+      surfaceOpacity,
+      surfaceBlur,
+      surfaceRadius,
+      palette
+    ]
+  );
 
   // Diag callback (no full lyric text)
   useEffect(() => {
@@ -245,6 +352,8 @@ export default function LyricsPanel({
       reason: resolved.reason,
       timelineReliable,
       playing,
+      hasMedia: Boolean(title || artist),
+      candidateCount: candidates.length,
       logicalChangeAt: lastLogicalChangeRef.current,
       visualChangeAt: lastVisualChangeRef.current,
       presentDelayMs:
@@ -275,7 +384,9 @@ export default function LyricsPanel({
     displayIndex,
     timelineReliable,
     playing,
-    candidates
+    candidates,
+    title,
+    artist
   ]);
 
   const followLive = useCallback(() => setBrowseIndex(null), []);
@@ -293,7 +404,9 @@ export default function LyricsPanel({
         mode: fitMode,
         fixedPx: fontSizePx || 28,
         minPx: 13,
-        maxPx: fontSizePx || 48
+        maxPx: fontSizePx || 48,
+        fontFamily: fontFamily || undefined,
+        fontWeight: fontWeight || undefined
       }),
     [
       textPreview,
@@ -302,7 +415,9 @@ export default function LyricsPanel({
       resolved.next?.text,
       boxSize,
       fitMode,
-      fontSizePx
+      fontSizePx,
+      fontFamily,
+      fontWeight
     ]
   );
 
@@ -311,15 +426,47 @@ export default function LyricsPanel({
   const hasContent = doc.kind !== 'none' && doc.lines.length > 0;
   if (!hasContent && emptyMode === 'hide' && status !== 'searching') return null;
 
+  const styleVars = {
+    color: appearance.activeColor || undefined,
+    fontFamily: fontFamily || undefined,
+    fontWeight: fontWeight || undefined,
+    ['--atm-ly-active']: appearance.activeColor || SAFE_LYRIC_TEXT,
+    ['--atm-ly-sec']: appearance.secondaryColor || undefined,
+    ['--atm-ly-active-op']: opacityActive,
+    ['--atm-ly-sec-op']: opacitySecondary,
+    ['--atm-ly-sec-blur']: `${blurSecondary}px`,
+    ['--atm-ly-size']: fit.activePx ? `${fit.activePx}px` : fontSizePx ? `${fontSizePx}px` : undefined,
+    ['--atm-ly-tr']: reducedMotion ? '0ms' : `${Math.min(transitionMs, 160)}ms`,
+    ['--atm-ly-lh']: lineHeight != null ? String(lineHeight) : undefined,
+    ['--atm-ly-ls']: letterSpacing != null ? `${letterSpacing}em` : undefined,
+    ['--atm-ly-surface']: appearance.surfaceColor || undefined,
+    ['--atm-ly-surface-op']: appearance.surfaceOpacity,
+    ['--atm-ly-surface-blur']: `${appearance.surfaceBlur}px`,
+    ['--atm-ly-surface-radius']: `${appearance.surfaceRadius}px`,
+    ['--atm-ly-next']: appearance.nextColor || undefined,
+    ['--atm-ly-highlight']: appearance.highlightColor || undefined,
+    ['--atm-ly-shadow']: appearance.shadowColor || undefined
+  };
+  const lyricProbe = {
+    'data-position-ms': positionMs == null ? '' : String(Math.round(positionMs)),
+    'data-line-index': String(displayIndex),
+    'data-track-key': trackKey || '',
+    'data-status': status || '',
+    'data-palette': palette?.sourceKind || palette?.mode || ''
+  };
+
   if (doc.kind === 'plain') {
     return (
       <div
         ref={rootRef}
-        className="atm-lyrics-root"
+        className="atm-lyrics-root" {...lyricProbe}
         data-model={model}
         data-kind="plain"
-        style={{ color: color || undefined }}
+        data-contrast={appearance.cssContrast}
+        data-surface={appearance.surfaceOpacity > 0.01 ? '1' : '0'}
+        style={styleVars}
       >
+        <div className="atm-lyrics-surface" aria-hidden />
         <div className="atm-lyrics-plain" data-align={align}>
           <p className="atm-lyrics-active" style={{ opacity: opacityActive }}>
             {doc.lines[0]?.text}
@@ -333,8 +480,17 @@ export default function LyricsPanel({
   if (!hasContent) {
     if (emptyMode === 'quiet' || status === 'searching') {
       return (
-        <div ref={rootRef} className="atm-lyrics-root" data-model={model} data-kind="empty">
-          <div className="atm-lyrics-quiet">{status === 'searching' ? '…' : ''}</div>
+        <div
+          ref={rootRef}
+          className="atm-lyrics-root" {...lyricProbe}
+          data-model={model}
+          data-kind="empty"
+          data-contrast={appearance.cssContrast}
+          data-surface={appearance.surfaceOpacity > 0.01 ? '1' : '0'}
+          style={styleVars}
+        >
+          <div className="atm-lyrics-surface" aria-hidden />
+          <div className="atm-lyrics-quiet">{status === 'searching' ? 'Recherche…' : ''}</div>
         </div>
       );
     }
@@ -343,7 +499,16 @@ export default function LyricsPanel({
 
   if (!timelineReliable && doc.kind === 'synced') {
     return (
-      <div ref={rootRef} className="atm-lyrics-root" data-model={model} data-kind="unsynced-wait">
+      <div
+        ref={rootRef}
+        className="atm-lyrics-root" {...lyricProbe}
+        data-model={model}
+        data-kind="unsynced-wait"
+        data-contrast={appearance.cssContrast}
+        data-surface={appearance.surfaceOpacity > 0.01 ? '1' : '0'}
+        style={styleVars}
+      >
+        <div className="atm-lyrics-surface" aria-hidden />
         <div className="atm-lyrics-quiet">Timeline indisponible — pas de faux défilement</div>
       </div>
     );
@@ -360,16 +525,6 @@ export default function LyricsPanel({
     }
   }
 
-  const styleVars = {
-    color: color || undefined,
-    fontFamily: fontFamily || undefined,
-    ['--atm-ly-active-op']: opacityActive,
-    ['--atm-ly-sec-op']: opacitySecondary,
-    ['--atm-ly-sec-blur']: `${blurSecondary}px`,
-    ['--atm-ly-size']: fit.activePx ? `${fit.activePx}px` : fontSizePx ? `${fontSizePx}px` : undefined,
-    ['--atm-ly-tr']: reducedMotion ? '0ms' : `${Math.min(transitionMs, 160)}ms`
-  };
-
   const text = textPreview;
   const words = text ? text.split(/\s+/).filter(Boolean) : [];
   const showSec = showPrevNext && fit.showSecondary;
@@ -377,11 +532,12 @@ export default function LyricsPanel({
   return (
     <div
       ref={rootRef}
-      className="atm-lyrics-root"
+      className="atm-lyrics-root" {...lyricProbe}
       data-model={styleModel}
       data-align={align}
       data-fit={fit.warnTight ? 'tight' : 'ok'}
-      data-contrast={contrastMode || 'adaptive'}
+      data-contrast={appearance.cssContrast}
+      data-surface={appearance.surfaceOpacity > 0.01 ? '1' : '0'}
       data-testid="atmosphere-lyrics"
       style={styleVars}
       onWheel={(e) => {
@@ -393,6 +549,8 @@ export default function LyricsPanel({
         });
       }}
     >
+      <div className="atm-lyrics-surface" aria-hidden />
+
       {(styleModel === 'compact' || styleModel === 'minimal') && (
         <div className={`atm-lyrics-${styleModel}`} key={flashGen}>
           <p className="atm-lyrics-active">{text}</p>
@@ -402,19 +560,13 @@ export default function LyricsPanel({
       {styleModel === 'monumental' && (
         <div className="atm-lyrics-monumental" key={flashGen}>
           {showSec && resolved.prev?.text ? (
-            <p
-              className="atm-lyrics-sec atm-lyrics-prev"
-              style={{ fontSize: fit.secondaryPx }}
-            >
+            <p className="atm-lyrics-sec atm-lyrics-prev" style={{ fontSize: fit.secondaryPx }}>
               {resolved.prev.text}
             </p>
           ) : null}
           <p className="atm-lyrics-active">{text}</p>
           {showSec && resolved.next?.text ? (
-            <p
-              className="atm-lyrics-sec atm-lyrics-next"
-              style={{ fontSize: fit.secondaryPx }}
-            >
+            <p className="atm-lyrics-sec atm-lyrics-next" style={{ fontSize: fit.secondaryPx }}>
               {resolved.next.text}
             </p>
           ) : null}

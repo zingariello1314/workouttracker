@@ -1,0 +1,183 @@
+{
+  "revision": "R022",
+  "capturedAt": "2026-12-12T23:55:00+01:00",
+  "labBadge": "Atmosphere Lab · R022",
+  "commit": null,
+  "methodNote": "contract / implemented / unit / Chromium DOM / Chromium ephemeral / full path / user-validated. A3 open. A4 experimental only. No production swap. No commit.",
+  "videoReprise": "C:\\Users\\zinga\\Videos\\Enregistrements d'écran\\Enregistrement de l'écran 2026-12-12 232434.mp4",
+  "verdicts": {
+    "studio_drag_fluidity": "GO_CHROMIUM_THRESHOLD_AND_MOVE",
+    "studio_wysiwyg_auto": "GO_CHROMIUM_GEOM_MATCH_STUDIO_IMMERSIVE_RELOAD",
+    "inspector_contextual": "GO_PARTIAL_AUTO_INSPECT_AND_SECTIONS",
+    "calendar_compact_reversible": "GO_CHROMIUM_COMPACT_STANDARD_DETAILED",
+    "lyrics_one_click_sync": "GO_PARTIAL_CTA_OBSERVED_NO_LIVE_TRACK",
+    "lyrics_auto_on_track_change": "IMPLEMENTED_NOT_CHROMIUM_PROVED",
+    "lyrics_contrast_fonts": "PARTIAL_CODE_FONTS_ADAPTIVE_INCOMPLETE",
+    "mutations_isolation_gate": "GO_EPHEMERAL_NO_QUERYSTRING_WIPE",
+    "mutations_idb_reload": "GO_CHECK_REPS_WEIGHT",
+    "A3_vertical_sport_qq": "NO-GO_INVALID_CREDENTIALS",
+    "prog05": "OPEN",
+    "A4_boot_path": "NOT_EXECUTED_THIS_MISSION",
+    "U10": "OPEN",
+    "PERF01": "NO-GO_NOT_RUN",
+    "websocket_negative": "OPEN",
+    "integration_definitive": "NO-GO"
+  },
+  "lotA": {
+    "STUDIO-03": {
+      "dragActivatePx": true,
+      "rafGeometryFlush": true,
+      "softGuidesThresholdVisualPx": 5,
+      "altDisablesSnap": true,
+      "chromium": {
+        "midUnchangedBelowThreshold": true,
+        "movedAfterThreshold": true,
+        "item": "clock",
+        "before": { "left": "4%", "top": "8%", "width": "34%", "height": "22%" },
+        "after": { "left": "8.9896%", "top": "14.7768%", "width": "34%", "height": "22%" }
+      }
+    },
+    "STUDIO-04": {
+      "faithfulDefault": true,
+      "previewLabel": "Édition fidèle",
+      "dataStudioPreview": "faithful",
+      "stageScale": 0.6842105263157895,
+      "responsiveSecondary": true,
+      "geomStudioVsImmersive": {
+        "sharedExcludingCoverFlow": 7,
+        "allMatch": true,
+        "note": "coverFlow may hide when media history length <= 1 — excluded from equality set"
+      },
+      "geomImmersiveVsReload": {
+        "shared": 7,
+        "allMatch": true
+      },
+      "proofs": [
+        "diagnostics/momentum-atmosphere/proof/r022_studio_edit.png",
+        "diagnostics/momentum-atmosphere/proof/r022_immersive_after_save.png"
+      ]
+    },
+    "INSPECTOR-01": {
+      "openInspectOnSelect": true,
+      "calendarSections": ["Apparence & densité", "Composition", "Contenu & source"],
+      "lyricsPrimaryCta": "Rechercher et synchroniser",
+      "musicConnectionIndependentOfSceneSave": true,
+      "exhaustiveAllModules": false
+    },
+    "UX-REV-01_CAL-32": {
+      "controlTestId": "atm-cal-header-mode",
+      "chromiumCycle": {
+        "controlAlwaysPresentAfterCompact": true,
+        "final": "detailed",
+        "widgetDataHeader": "detailed"
+      },
+      "modes": ["compact", "standard", "detailed"]
+    },
+    "collisions": {
+      "contentInsetUsed": true,
+      "residualMessagesObserved": [
+        "horloge / date",
+        "paroles / Cover Flow",
+        "paroles / calendrier"
+      ]
+    }
+  },
+  "lotB": {
+    "LYRICS-02": {
+      "implemented": true,
+      "ctaTestId": "lyrics-search-sync",
+      "chromiumCtaVisible": true,
+      "liveSyncProved": false
+    },
+    "LYRICS-03": {
+      "implemented": true,
+      "autoSearchOnTrackKey": true,
+      "sources": ["LRCLIB", "local LRC"],
+      "resizeDoesNotRetriggerSearch": true,
+      "chromiumTrackChangeProved": false
+    },
+    "LYRICS-04": {
+      "implementedPartial": true,
+      "appearanceResolver": true,
+      "surfaceOpacityBlur": true,
+      "contrastModes": ["auto", "manual", "palette"],
+      "fontCatalogListed": true,
+      "fontsActuallyLoaded": "incomplete",
+      "backgroundSamplingAdaptive": false,
+      "chromiumMultiBgProof": false
+    }
+  },
+  "lotC": {
+    "proof": "diagnostics/momentum-atmosphere/proof/r022_mutation_vertical.json",
+    "spec": "tests/e2e/atmosphere/r022-mutation-vertical.spec.js",
+    "isolationContradictionAudit": {
+      "r021Bug": "isolation.ok=false puis wipeAllowed=true",
+      "fixed": true,
+      "queryStringAloneNeverAuthorizesWipe": true,
+      "withoutEphemeralFlag": { "ok": false, "wipeAllowed": false },
+      "withEphemeralFlag": { "ok": true, "wipeAllowed": true, "ephemeralProfileVerified": true }
+    },
+    "idbPersistence": {
+      "ok": true,
+      "checked": true,
+      "reps": "8",
+      "weight": "20",
+      "scopeKey": "atm-iso-r022"
+    },
+    "testIdentity": {
+      "ok": false,
+      "firstFailingCall": "window.__P8_AUTH__.login",
+      "error": "INVALID_CREDENTIALS",
+      "detail": "AUTH_MODE=server (strict): local AuthDB user created but product session not established"
+    },
+    "verticalFailureChain": [
+      "window.__P8_AUTH__.login → INVALID_CREDENTIALS",
+      "useQuietQuestEngine / QuietQuest provider not mounted in Lab",
+      "window.__P8_RECIPE__ absent (Sport product surface)"
+    ],
+    "productionAuthTouched": false,
+    "personalProfileTouched": false,
+    "PROG-05": "open",
+    "calendarUnavailableR021": "not reproduced on local immersive R022 — Calendrier Sport canonique visible with Cycle 3+1 programme widget"
+  },
+  "lotD": {
+    "bootPath": "not_executed_this_mission",
+    "U10": "open_no_new_side_by_side",
+    "PERF01": "not_run_no_30min_stable_non_hmr",
+    "websocketNegative": "open"
+  },
+  "anomalyRegistry": {
+    "keptOpen": [
+      "PROG-05",
+      "MUT-04", "MUT-05", "MUT-06", "MUT-07", "MUT-08",
+      "UNLOCK-30", "UNLOCK-31", "PERF-01", "SPORT-LAYOUT-04",
+      "CAL-14", "CAL-19", "CAL-20", "CAL-21", "SIZE-17", "SIZE-18"
+    ],
+    "r021MitigatedPartial": [
+      "STUDIO-01", "STUDIO-02", "GUIDE-01", "GUIDE-02",
+      "CAL-28", "CAL-29", "CAL-30", "CAL-31"
+    ],
+    "addedR022": [
+      { "id": "STUDIO-03", "status": "mitigated_chromium", "obs": "drag laborieux — seuil + rAF + guides doux" },
+      { "id": "STUDIO-04", "status": "mitigated_chromium", "obs": "fidélité automatique défaut + geom match" },
+      { "id": "INSPECTOR-01", "status": "mitigated_partial", "obs": "inspecteur contextuel à la sélection" },
+      { "id": "LYRICS-02", "status": "mitigated_code_cta_observed", "obs": "sync trop complexe — CTA unique" },
+      { "id": "LYRICS-03", "status": "mitigated_code_unproved_live", "obs": "recherche auto sur track change" },
+      { "id": "LYRICS-04", "status": "open_partial", "obs": "contraste polices surfaces incomplets" },
+      { "id": "UX-REV-01", "status": "mitigated_chromium", "obs": "réglages accessibles hors chrome widget" },
+      { "id": "CAL-32", "status": "mitigated_chromium", "obs": "sortie Compact via inspecteur" }
+    ]
+  },
+  "tests": {
+    "unitPassedPrior": ["smartGuides.test.js", "atmosphereCalendarLayoutMatrix.test.js", "formatAtmospherePrescription.test.js"],
+    "playwrightVertical": "r022-mutation-vertical.spec.js → proof r022_mutation_vertical.json ok=true verticalComplete=false",
+    "perf30min": "not_executed",
+    "userValidation": "not_collected"
+  },
+  "preservedFromR021": [
+    "logical viewport + transform scale",
+    "smart guides module",
+    "calendar 4/6/8 month periods",
+    "ephemeral IDB mutate+reload pattern"
+  ]
+}

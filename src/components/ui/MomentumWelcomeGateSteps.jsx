@@ -216,6 +216,21 @@ export function useWelcomeLoadingSequence(stepSignals) {
   return { progress: Math.min(100, Math.round(displayProgress)), stepStatuses, isReady };
 }
 
+/**
+ * L07 — mêmes rangées que le Welcome Gate, statuts fournis (pas de pourcentage ni de minuteur).
+ * @param {{ statusesById?: Record<string, 'pending'|'loading'|'done'>, syncMessage?: string }} props
+ */
+export function HistoricalStepsView({ statusesById = {}, syncMessage = '' }) {
+  return (
+    <div className="space-y-2" data-testid="atm-l07-historical-steps">
+      {LOADING_STEPS.map((step) => (
+        <StepRow key={step.id} step={step} status={statusesById[step.id] || 'pending'} />
+      ))}
+      {syncMessage ? <p className="text-center text-[11px] text-slate-500">{syncMessage}</p> : null}
+    </div>
+  );
+}
+
 export function LoadingStepsPanel({ stepSignals, syncMessage, onReadyChange }) {
   const { progress, stepStatuses, isReady } = useWelcomeLoadingSequence(stepSignals);
 

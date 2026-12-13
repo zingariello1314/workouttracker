@@ -1,0 +1,171 @@
+{
+  "mission": "R024-AXE3-studio",
+  "at": "2026-12-12T23:52:09.049Z",
+  "origin": "http://127.0.0.1:3001",
+  "steps": [
+    {
+      "name": "lab-mounted",
+      "t": 1797119539074
+    },
+    {
+      "name": "prep-player",
+      "ok": true,
+      "id": "player",
+      "type": "player",
+      "t": 1797119539998
+    },
+    {
+      "name": "resize-handles",
+      "pass": true,
+      "handleResults": {
+        "nw": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "n": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "ne": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "e": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "se": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "s": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "sw": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        },
+        "w": {
+          "visible": true,
+          "screenW": 14,
+          "screenH": 14,
+          "hitOk": true,
+          "dragged": true
+        }
+      },
+      "t": 1797119545382
+    },
+    {
+      "name": "vertical-player",
+      "ok": true,
+      "rootH": 633,
+      "rootW": 350,
+      "artH": 459,
+      "artW": 320,
+      "artRatio": 0.725,
+      "hasMeta": true,
+      "hasBtns": true,
+      "unusedLabel": false,
+      "justify": "flex-start",
+      "pass": true,
+      "t": 1797119545686
+    }
+  ],
+  "resize": {
+    "handles": {
+      "nw": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "n": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "ne": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "e": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "se": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "s": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "sw": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      },
+      "w": {
+        "visible": true,
+        "screenW": 14,
+        "screenH": 14,
+        "hitOk": true,
+        "dragged": true
+      }
+    },
+    "pass": true
+  },
+  "verticalPlayer": {
+    "ok": true,
+    "rootH": 633,
+    "rootW": 350,
+    "artH": 459,
+    "artW": 320,
+    "artRatio": 0.725,
+    "hasMeta": true,
+    "hasBtns": true,
+    "unusedLabel": false,
+    "justify": "flex-start",
+    "pass": true
+  },
+  "firstBlocker": null
+}

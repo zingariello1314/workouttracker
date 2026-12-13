@@ -1,0 +1,1 @@
+import{r as e}from"./spline-3d2e1144.js";import{r as t,c as s}from"./IntelligenceTab-f9805eb7.js";import"./useNavigationCache-b8b216bf.js";import"./index-9d3d3c64.js";import"./three-01e9bd06.js";function l(){const r=e.useMemo(()=>t(),[]);return e.useMemo(()=>s({baseUrl:r.baseUrl}),[r.baseUrl]),e.useState(""),e.useState(""),null}export{l as default};

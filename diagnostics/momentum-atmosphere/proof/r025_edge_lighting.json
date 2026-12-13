@@ -1,0 +1,181 @@
+{
+  "revision": "R025",
+  "mission": "edge-lighting-ambient-pulse-liquid",
+  "at": "2026-12-13T03:43:56.694Z",
+  "origin": "http://127.0.0.1:3001",
+  "status": "GO",
+  "styles": {
+    "ambient": {
+      "viaSelect": false,
+      "sample": {
+        "present": true,
+        "style": "ambient",
+        "styleFamily": "ambient",
+        "source": "sim",
+        "level": "0.692",
+        "env": "0.692",
+        "silence": "0",
+        "reactive": "bands",
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "meanAlpha": 21.1,
+        "litSamples": 6191
+      },
+      "familyOk": true,
+      "lit": 6191,
+      "delta": 6.6,
+      "envelope": {
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "silence": "0",
+        "level": "0.692"
+      }
+    },
+    "pulse": {
+      "viaSelect": false,
+      "sample": {
+        "present": true,
+        "style": "pulse",
+        "styleFamily": "pulse",
+        "source": "sim",
+        "level": "0.667",
+        "env": "0.667",
+        "silence": "0",
+        "reactive": "bands",
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "meanAlpha": 22.9,
+        "litSamples": 6960
+      },
+      "familyOk": true,
+      "lit": 6960,
+      "delta": 8.6,
+      "envelope": {
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "silence": "0",
+        "level": "0.667"
+      }
+    },
+    "liquid": {
+      "viaSelect": false,
+      "sample": {
+        "present": true,
+        "style": "liquid",
+        "styleFamily": "liquid",
+        "source": "sim",
+        "level": "0.530",
+        "env": "0.530",
+        "silence": "0",
+        "reactive": "bands",
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "meanAlpha": 12.1,
+        "litSamples": 5472
+      },
+      "familyOk": true,
+      "lit": 5472,
+      "delta": -4.1,
+      "envelope": {
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "silence": "0",
+        "level": "0.530"
+      }
+    },
+    "liquid-wave": {
+      "viaSelect": false,
+      "sample": {
+        "present": true,
+        "style": "liquid-wave",
+        "styleFamily": "liquid",
+        "source": "sim",
+        "level": "0.605",
+        "env": "0.605",
+        "silence": "0",
+        "reactive": "bands",
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "meanAlpha": 15.1,
+        "litSamples": 6491
+      },
+      "familyOk": true,
+      "lit": 6491,
+      "delta": 0.6,
+      "envelope": {
+        "attack": "90",
+        "release": "420",
+        "diffusion": "0.60",
+        "spatial": "0.50",
+        "silence": "0",
+        "level": "0.605"
+      }
+    }
+  },
+  "audio": {
+    "before": {
+      "ok": true,
+      "consent": false,
+      "running": false,
+      "source": "wasapi_process",
+      "energy": 0.0553,
+      "silence": false
+    },
+    "during": {
+      "ok": true,
+      "consent": true,
+      "running": false,
+      "source": "wasapi_process",
+      "energy": 0.0232,
+      "silence": true
+    }
+  },
+  "envelope": {
+    "attack": "90",
+    "release": "420",
+    "diffusion": "0.60",
+    "spatial": "0.50",
+    "silence": "0",
+    "level": "0.692"
+  },
+  "noFakeReactivity": {
+    "idleOrReal": {
+      "present": true,
+      "style": "ambient",
+      "styleFamily": "ambient",
+      "source": "real",
+      "level": "0.519",
+      "env": "0.519",
+      "silence": "0",
+      "reactive": "bands",
+      "attack": "90",
+      "release": "180",
+      "diffusion": "0.60",
+      "spatial": "0.50",
+      "meanAlpha": 12.4,
+      "litSamples": 3921
+    },
+    "simOscillator": {
+      "source": "sim",
+      "levelA": "0.665",
+      "levelB": "0.683",
+      "changed": true,
+      "labeledSim": true
+    },
+    "note": "simAudio = oscillateur étiqueté sim ; idle sans consent → level 0 (pas de 0.15 figé)"
+  }
+}

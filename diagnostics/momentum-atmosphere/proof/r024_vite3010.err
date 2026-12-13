@@ -1,0 +1,773 @@
+Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+[vite:css] Gradient has outdated direction syntax. New syntax is like `closest-side at 0 0` instead of `0 0, closest-side`.
+23 |  @tailwind base;
+24 |  @tailwind components;
+25 |  @tailwind utilities;
+   |   ^
+26 |  
+27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */

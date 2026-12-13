@@ -223,11 +223,10 @@ export function connectAudioFeatures(onFeatures, options = {}) {
       emitStatus('no-token');
       return;
     }
-    const wsUrl =
-      base.replace(/^http/, 'ws') +
-      `/api/v1/atmosphere/audio/ws?token=${encodeURIComponent(_labToken)}`;
+    // §16 : jeton via Sec-WebSocket-Protocol (`atm.<token>`), jamais en query string
+    const wsUrl = base.replace(/^http/, 'ws') + `/api/v1/atmosphere/audio/ws`;
     emitStatus('connecting');
-    ws = new WebSocket(wsUrl);
+    ws = new WebSocket(wsUrl, [`atm.${_labToken}`]);
     ws.onopen = () => emitStatus('live');
     ws.onmessage = (ev) => {
       try {
@@ -335,11 +334,10 @@ export function connectMediaBridge(onSnapshot, options = {}) {
       startPollFallback();
       return;
     }
-    const wsUrl =
-      base.replace(/^http/, 'ws') +
-      `/api/v1/atmosphere/media/ws?token=${encodeURIComponent(_labToken)}`;
+    // §16 : jeton via Sec-WebSocket-Protocol (`atm.<token>`), jamais en query string
+    const wsUrl = base.replace(/^http/, 'ws') + `/api/v1/atmosphere/media/ws`;
     emitStatus('connecting');
-    ws = new WebSocket(wsUrl);
+    ws = new WebSocket(wsUrl, [`atm.${_labToken}`]);
     ws.onopen = () => {
       mode = 'live';
       emitStatus('live');

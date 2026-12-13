@@ -104,6 +104,9 @@ const SportAnalyticsHubTab = ({ legacyEntry = null }) => {
               <button
                 key={p.id}
                 type="button"
+                data-filter-key="analyticsPanel"
+                data-filter-value={p.id}
+                aria-pressed={panel === p.id}
                 onClick={() => setPanel(p.id)}
                 className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                   panel === p.id

@@ -1,0 +1,109 @@
+{
+  "revision": "R019",
+  "capturedAt": "2026-12-12T22:20:00+01:00",
+  "commit": null,
+  "methodNote": "Distinguish contract / implemented / wired / unit / Chromium render / Chromium path / user-validated. No GO global.",
+  "verdicts": {
+    "calendrier": "GO_PARTIAL_LAYOUT_ENGINE",
+    "widgets_adaptatifs": "PARTIAL_RUNTIME_PROGRESS",
+    "programme": "GO_PARTIAL",
+    "actualisation": "PARTIAL",
+    "mutations_chromium": "PARTIAL_PROBE_READY",
+    "persistance": "GO_PARTIAL_IDB_ISOLATED",
+    "quietQuest": "PARTIAL_SHARED_XP_MATH",
+    "A3_globale": "NO-GO",
+    "unlock_studio": "GO_EXPERIMENTAL",
+    "momentum_legacy_U10": "GO_EXPERIMENTAL_REUSE",
+    "equivalence_historique": "PARTIAL",
+    "securite": "GO_PARTIAL",
+    "loading_studio": "GO_EXPERIMENTAL",
+    "chargement_reel": "PARTIAL",
+    "transitions": "PARTIAL",
+    "preparation_A43": "GO_PREP",
+    "performances": "NO-GO_SAMPLE_ONLY",
+    "integration_definitive": "NO-GO",
+    "shell_studio": "GO_PARTIAL_SHELL01"
+  },
+  "calendar": {
+    "beforeR019": {
+      "box": { "w": 424, "h": 390 },
+      "cellVar": "14px",
+      "layout": "two-plus-one",
+      "overflowMonth": "hidden",
+      "croppedWeeks": true,
+      "ids": ["CAL-19", "CAL-20", "CAL-21"]
+    },
+    "afterR019": {
+      "engine": "calendarLayoutEngine.js",
+      "minReadableCell": 22,
+      "measure3m": {
+        "cellVar": "22px",
+        "cells": 92,
+        "months": 3,
+        "scroll": "1",
+        "monthsOverflow": "auto",
+        "warning": "Espace insuffisant — défilement interne (cellules lisibles préservées)."
+      },
+      "measure1m": {
+        "cellVar": "39px",
+        "cells": 31,
+        "layout": "stack-1",
+        "scroll": "0",
+        "markerMode": "stripes"
+      },
+      "neverSilentlyDropMonths": true,
+      "neverUseInvisibleCellsAsSuccess": true
+    },
+    "sportParityColors": "open",
+    "chromiumMatrixFull": "partial_observed_1_and_3_months"
+  },
+  "section20": {
+    "SIZE-17": "progress — contracts + runtime calendar/session/cover/player consent",
+    "SIZE-18": "progress — studio chrome mono-line + stage safe-area",
+    "PLAYER-UX-01": "consent button labeled Cmd / media-consent; distinct from App Lock unlock",
+    "SPORT-LAYOUT-04": "compact prescriptions visible (N × reps · consultation)",
+    "SHELL-01": "edit chrome nowrap + max-height 44px + stage top 52px",
+    "lyricsClockDate": "clock already fillBox; lyrics textFit retained; deeper style matrix still open",
+    "coverFlow": "resize-driven coverPx / sideStep / sideCount"
+  },
+  "mutations": {
+    "MUT-04": "probe module chromiumIsolatedMutationProbe.js; requires ?atmosphereMutateIdb=1; Sport UI equivalence still open",
+    "MUT-05": "quietQuestXpMath shared with updateUserXP; full engine mount still open",
+    "personalWrites": false
+  },
+  "security": {
+    "UNLOCK-29": "retained",
+    "UNLOCK-30": "open",
+    "UNLOCK-31": "open — historical vs U10 pixel comparison not completed this pass",
+    "websocketCampaign": "open"
+  },
+  "perf": {
+    "PERF-01_30m": false,
+    "sample8sLabHmr": {
+      "fps": 59,
+      "frameMs": { "p50": 16.7, "p95": 16.9, "p99": 16.9 },
+      "note": "≠ preuve stabilité prolongée"
+    }
+  },
+  "newIds": {
+    "CAL-19": "cells tiny/disproportionate — addressed by min 22 + scroll",
+    "CAL-20": "grids invisible in Studio — overflow hidden removed; scroll parent",
+    "CAL-21": "weeks cropped — overflow visible + months overflow auto",
+    "SIZE-17": "contracts without full runtime — in progress",
+    "SIZE-18": "edit/immersion geometry — shell fix partial",
+    "PLAYER-UX-01": "ambiguous lock on player — clarified media consent",
+    "SPORT-LAYOUT-04": "missing compact prescriptions — fixed",
+    "SHELL-01": "chrome overlap clock — mitigated in edit",
+    "UNLOCK-31": "historical/U10 visual compare — open"
+  },
+  "proofFiles": [
+    "proof/r019_calendar_3m_after.png",
+    "proof/r018_lab_calendar_session.png",
+    "proof/r018_u10_unlock_studio.png"
+  ],
+  "tests": {
+    "calendarLayoutMatrix": "11/11",
+    "quietQuestXpMath": "3/3",
+    "sampleBatch": "18 passed across calendar+xp+handoff suites earlier"
+  }
+}

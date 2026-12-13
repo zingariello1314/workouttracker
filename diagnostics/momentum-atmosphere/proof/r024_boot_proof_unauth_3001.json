@@ -1,0 +1,223 @@
+{
+  "mission": "R024-AXE2",
+  "origin": "http://127.0.0.1:3001",
+  "steps": [
+    {
+      "name": "identity",
+      "ok": false,
+      "error": "INVALID_CREDENTIALS",
+      "username": "r024_mxl3tjpk"
+    },
+    {
+      "name": "BLOCKER test identity",
+      "error": "INVALID_CREDENTIALS"
+    },
+    {
+      "name": "flag-off",
+      "url": "http://127.0.0.1:3001/",
+      "noRedirect": true
+    },
+    {
+      "name": "historical",
+      "legacyVisible": true,
+      "legacyReady": true
+    },
+    {
+      "name": "start-redirect",
+      "url": "http://localhost:3001/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+      "redirected": true
+    },
+    {
+      "name": "boot-lab",
+      "readyOk": true,
+      "loadingSeen": true,
+      "disabledSeen": true
+    },
+    {
+      "name": "after-unlock",
+      "url": "http://localhost:3001/?returnAtmosphere=1",
+      "gateVisible": true,
+      "handoffLeft": null,
+      "bootDone": null,
+      "auth": {
+        "isAuthenticated": false,
+        "userId": null
+      }
+    },
+    {
+      "name": "BLOCKER transversal phase",
+      "error": "locator.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('nav button').filter({ hasText: 'Finance' }).first()\n"
+    },
+    {
+      "name": "reload-no-loop",
+      "url": "http://localhost:3001/?returnAtmosphere=1",
+      "noLoop": true
+    },
+    {
+      "name": "revert",
+      "flagPurged": true,
+      "noRedirect": true
+    },
+    {
+      "name": "BLOCKER script",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:3001/?atmosphereBoot=0\", waiting until \"domcontentloaded\"\n"
+    }
+  ],
+  "results": {
+    "flagOffNoRedirect": true,
+    "historicalDisabledStyle": {
+      "w": 342,
+      "h": 58,
+      "disabled": true,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.5)",
+      "color": "rgb(100, 116, 139)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "historicalReadyStyle": {
+      "w": 342,
+      "h": 58,
+      "disabled": false,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.62)",
+      "color": "rgb(226, 232, 240)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "startRedirectedToLab": true,
+    "timeline": [
+      {
+        "dt": 0,
+        "path": "/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+        "loading": false,
+        "l07": false,
+        "loadingModel": null,
+        "lab": false,
+        "btn": null,
+        "gate": null
+      },
+      {
+        "dt": 3046,
+        "path": "/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+        "loading": true,
+        "l07": false,
+        "loadingModel": "L01",
+        "lab": true,
+        "btn": {
+          "ready": "0",
+          "disabled": true
+        },
+        "gate": {
+          "disabled": true
+        }
+      },
+      {
+        "dt": 3385,
+        "path": "/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1",
+        "loading": false,
+        "l07": false,
+        "loadingModel": null,
+        "lab": true,
+        "btn": {
+          "ready": "1",
+          "disabled": false
+        },
+        "gate": {
+          "disabled": false
+        }
+      }
+    ],
+    "loadingStudioSeen": true,
+    "l07HistoricalSeen": false,
+    "unlockDisabledBeforeReady": true,
+    "unlockEnabledAtReady": true,
+    "loadingMetrics": {
+      "firstUseful": 100,
+      "bootCriticalReady": 338,
+      "startedAt": 3458.60000000149,
+      "layers": {
+        "immediate": "ready",
+        "interactive": "ready",
+        "media": "ready",
+        "sport": "pending"
+      },
+      "progress": {
+        "kind": "determined",
+        "ratio": 0.75,
+        "label": "Chargement…",
+        "ready": false,
+        "layers": {
+          "immediate": "ready",
+          "interactive": "ready",
+          "media": "ready",
+          "sport": "pending"
+        }
+      },
+      "bootGateReady": true
+    },
+    "labReadyStyle": {
+      "w": 282,
+      "h": 58,
+      "disabled": false,
+      "radius": "12px",
+      "bgImage": "none",
+      "bgColor": "rgba(51, 65, 85, 0.62)",
+      "color": "rgb(226, 232, 240)",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "border": "1px solid rgba(71, 85, 105, 0.4)",
+      "shadow": "none"
+    },
+    "u10StyleMatch": {
+      "bg": true,
+      "color": true,
+      "radius": true,
+      "fontSize": true,
+      "fontWeight": true,
+      "height": true,
+      "notCyan": true
+    },
+    "afterUnlock": {
+      "url": "http://localhost:3001/?returnAtmosphere=1",
+      "gateVisible": true,
+      "handoffLeft": null,
+      "bootDone": null,
+      "auth": {
+        "isAuthenticated": false,
+        "userId": null
+      }
+    },
+    "noLoopAfterReload": true,
+    "flagPurged": true,
+    "revertedNoRedirect": true
+  },
+  "shots": {
+    "u10_historical_disabled": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_u10_historical_disabled.png",
+    "u10_historical_ready": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_u10_historical_ready.png",
+    "boot_atmosphere_ready": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_boot_atmosphere_ready.png",
+    "u10_lab_ready": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_u10_lab_ready.png",
+    "home_after_unlock": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r024_home_after_unlock.png"
+  },
+  "blockers": [
+    {
+      "what": "test identity",
+      "error": "INVALID_CREDENTIALS"
+    },
+    {
+      "what": "transversal phase",
+      "error": "locator.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('nav button').filter({ hasText: 'Finance' }).first()\n"
+    },
+    {
+      "what": "script",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:3001/?atmosphereBoot=0\", waiting until \"domcontentloaded\"\n"
+    }
+  ],
+  "at": "2026-12-13T00:27:01.348Z"
+}

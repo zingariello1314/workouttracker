@@ -2,8 +2,15 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AnimatedBackground from '../../components/ui/AnimatedBackground';
 import { AuthProvider, useAuth } from '../../context/AuthContext';
 import { AppLockProvider, useAppLock } from '../../context/AppLockContext';
+import { WorkoutProvider, useWorkout } from '../../context/WorkoutContext';
+import { QuietQuestProvider } from '../../hooks/useQuietQuestEngine';
+import { getDateStr } from '../../utils/dateUtils';
 import AtmosphereStage from './AtmosphereStage';
 import SceneStudio from './SceneStudio';
+import {
+  loadMediaControlPreference,
+  saveMediaControlPreference
+} from './mediaControlPrefs';
 import {
   loadUnlockAppearance,
   resolveAtmosphereUnlockMode,
@@ -23,6 +30,10 @@ import {
   useAtmosphereSportHost
 } from './AtmosphereSportHost';
 import { isolatedIdbMutationAuth } from './sportCanonicalMutations';
+import {
+  createLoadingMetricsCollector,
+  evaluateLoadingProgressFromLab
+} from './loading/loadingBootHost';
 import { defaultPalette, extractPaletteFromUrl } from './colorEngine';
 import {
   createPlaybackClock,
@@ -62,12 +73,20 @@ import { buildPreferredAtmosphereLabUrl } from './atmosphereOrigin';
 import { subscribeSportInvalidation } from './sportProgramResolve';
 import MediaConnectionStudio from './MediaConnectionStudio';
 import {
+  captureLogicalViewport,
+  fitUniformScale,
+  STUDIO_PREVIEW_FAITHFUL
+} from './stageViewport.js';
+import {
   appFamilyFromSourceId,
   diagnoseMediaLink,
   loadMediaConnectionPrefs,
   MEDIA_POLICIES,
   saveMediaConnectionPrefs
 } from './mediaConnectionPrefs';
+import AtmosphereBootLoading from './boot/AtmosphereBootLoading.jsx';
+import { exitViaOverlay } from './boot/atmosphereOverlayBridge.js';
+import { isBootFlowLabMode, isCriticalBootReady, isExperimentalLoadingEnabled, markBootDone } from './boot/atmosphereBootFlags.js';
 import './widgetRegistry';
 import './atmosphereLab.css';
 import '../../styles/calendar-scorebook.css';
@@ -82,16 +101,22 @@ const FALLBACK_BG = {
 function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
   const cls = `atm-bg${fading ? ' is-fading' : ''}${crossfading ? ' is-crossfading' : ''}`;
   const clickable = Boolean(onBgClick);
+  const probe = {
+    'data-bg-id': bg?.id || '',
+    'data-bg-phase': bg?.phase || 'habitual',
+    'data-bg-authorized': bg?.authorized === false ? '0' : '1',
+    'data-testid': 'atm-wallpaper'
+  };
   if (!bg || bg.type === 'animated' || bg.type === 'generative') {
     return (
-      <div className={cls} onClick={clickable ? onBgClick : undefined} role={clickable ? 'presentation' : undefined}>
+      <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined} role={clickable ? 'presentation' : undefined}>
         <AnimatedBackground />
       </div>
     );
   }
   if (bg.type === 'video') {
     return (
-      <div className={cls} onClick={clickable ? onBgClick : undefined}>
+      <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined}>
         <video src={bg.src} autoPlay muted loop playsInline />
       </div>
     );
@@ -100,6 +125,7 @@ function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
     return (
       <div
         className={`${cls} atm-bg-cover`}
+        {...probe}
         onClick={clickable ? onBgClick : undefined}
         style={{
           backgroundImage: `linear-gradient(145deg, color-mix(in oklab, var(--atm-accent) 40%, transparent), oklch(0.1 0.03 40)), url(${coverUrl || '/wallpaper-bank/thumbs/w264.webp'})`
@@ -110,27 +136,93 @@ function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
   return (
     <div
       className={cls}
+      {...probe}
       onClick={clickable ? onBgClick : undefined}
       style={{ backgroundImage: `url(${bg.src || FALLBACK_BG.src})` }}
     />
   );
 }
 
-function AtmosphereLabRootInner() {
+/**
+ * leaveLab — sortie du Lab. En overlay (R024) : fermeture sans navigation de page, sans handoff.
+ * Hors overlay : navigation historique.
+ */
+function leaveLab(kind, href) {
+  if (exitViaOverlay({ kind })) return;
+  if (kind === 'exit') markBootDone();
+  window.location.href = href;
+}
+
+export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
   const appLock = useAppLock();
+  const { currentDate, changeSessionCalendarDate } = useWorkout();
+  const sessionDateYmd = getDateStr(currentDate || new Date());
   const [pack, setPack] = useState(() => loadScenePack());
   const [dirty, setDirty] = useState(false);
   const [editMode, setEditMode] = useState(false);
+  const [studioPreview, setStudioPreview] = useState('faithful'); // faithful | responsive
+  const [logicalViewport, setLogicalViewport] = useState(null);
+  const [stageScale, setStageScale] = useState(1);
   const [immersive, setImmersive] = useState(true);
   const [unlockAppearance, setUnlockAppearance] = useState(() => loadUnlockAppearance());
   const [emergencyPinOpen, setEmergencyPinOpen] = useState(false);
   const [lockForgotOpen, setLockForgotOpen] = useState(false);
-  const unlockMode = resolveAtmosphereUnlockMode();
+  const bootFlow = !overlay && isBootFlowLabMode();
+  const [bootLayers, setBootLayers] = useState({
+    immediate: 'pending',
+    interactive: 'pending',
+    media: 'pending',
+    sport: 'pending'
+  });
+  const bootCriticalReady = !bootFlow || isCriticalBootReady(bootLayers);
+  // Overlay transversal : retour réel au contexte Momentum (jamais un handoff, jamais d'auth accordée).
+  const unlockMode = overlay ? 'experimental' : resolveAtmosphereUnlockMode();
   const experimentalLock = unlockMode === 'experimental';
   const sportHost = useAtmosphereSportHost();
   const mutationHostMode = sportHost?.mode || readAtmosphereMutationHostMode();
   const isolatedMutations = mutationHostMode !== 'none' || isIsolatedMutationHostEnabled();
+  const loadingMetricsRef = useRef(null);
+  if (!loadingMetricsRef.current) loadingMetricsRef.current = createLoadingMetricsCollector();
+
+  useEffect(() => {
+    loadingMetricsRef.current.mark('firstUseful');
+  }, []);
+
+  // STUDIO-01/02 — échelle uniforme pour aperçu fidèle (dimensions logiques fixes)
+  useEffect(() => {
+    if (!editMode || studioPreview !== 'faithful' || !logicalViewport) {
+      setStageScale(1);
+      return undefined;
+    }
+    const recompute = () => {
+      const studioW = Math.min(420, window.innerWidth * 0.4);
+      const availW = Math.max(120, window.innerWidth - studioW);
+      const availH = Math.max(120, window.innerHeight - 104);
+      setStageScale(fitUniformScale(logicalViewport.w, logicalViewport.h, availW, availH, 12));
+    };
+    recompute();
+    window.addEventListener('resize', recompute);
+    return () => window.removeEventListener('resize', recompute);
+  }, [editMode, studioPreview, logicalViewport]);
+
+  useEffect(() => {
+    // MUT-07 : charger les helpers d’isolation / assertions toujours (lecture seule).
+    // Les wipes / mutations restent refusés hors scope atm-iso-* + isolation OK.
+    if (typeof window === 'undefined') return undefined;
+    let cancelled = false;
+    import('./chromiumIsolatedMutationProbe.js')
+      .then(() => {
+        if (!cancelled) {
+          window.__ATM_MUTATION_PROBE_READY__ = true;
+          window.__ATM_MUTATION_HOST_ACTIVE__ = Boolean(isolatedMutations);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isolatedMutations]);
 
   useEffect(() => {
     const onForgot = () => setLockForgotOpen(true);
@@ -170,6 +262,8 @@ function AtmosphereLabRootInner() {
   const [snapshot, setSnapshot] = useState(null);
   const [bridgeStatus, setBridgeStatus] = useState('connecting');
   const [controlAllowed, setControlAllowedState] = useState(false);
+  const [lastCommandError, setLastCommandError] = useState(null);
+  const mediaPrefRestoredRef = useRef(false);
   const [audioAllowed, setAudioAllowed] = useState(false);
   const [palette, setPalette] = useState(defaultPalette());
   const [audioLevel, setAudioLevel] = useState(0.15);
@@ -207,6 +301,37 @@ function AtmosphereLabRootInner() {
   const scene = getActiveScene(pack);
   const selected = snapshot?.selected || null;
   const mode = snapshot?.mode || bridgeStatus;
+
+  // LOAD-09 — après déclaration bridgeStatus / sportBundle / selected (évite TDZ)
+  useEffect(() => {
+    const evalProgress = evaluateLoadingProgressFromLab({
+      authLoading,
+      isAuthenticated,
+      bridgeStatus,
+      sportMode: sportBundle?.mode,
+      mediaReady: Boolean(selected?.title || selected?.sourceAppId),
+      unlockReady: true,
+      backgroundReady: true,
+      clockReady: true
+    });
+    if (evalProgress.progress.ready) {
+      loadingMetricsRef.current.mark('shellReady');
+    }
+    setBootLayers((prev) =>
+      JSON.stringify(prev) === JSON.stringify(evalProgress.layers) ? prev : evalProgress.layers
+    );
+    if (bootFlow && isCriticalBootReady(evalProgress.layers)) {
+      loadingMetricsRef.current.mark('bootCriticalReady');
+    }
+    if (typeof window !== 'undefined') {
+      window.__ATM_LOADING_METRICS__ = {
+        ...loadingMetricsRef.current.snapshot(),
+        layers: evalProgress.layers,
+        progress: evalProgress.progress,
+        bootGateReady: !bootFlow || isCriticalBootReady(evalProgress.layers)
+      };
+    }
+  }, [authLoading, isAuthenticated, bridgeStatus, sportBundle?.mode, selected?.title, selected?.sourceAppId, bootFlow]);
   const isLive = mode === 'live' || mode === 'live-poll';
   const flags = pack.labFlags || {};
 
@@ -215,6 +340,37 @@ function AtmosphereLabRootInner() {
     setPack(next);
     setDirty(true);
   }, [pack]);
+
+  // Preuve Chromium / lab probes : appliquer un pack sans reload (R025+).
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    window.__ATM_APPLY_PACK__ = (next) => {
+      if (!next || typeof next !== 'object') return false;
+      setPack(next);
+      setDirty(true);
+      try {
+        saveScenePack(next);
+      } catch {
+        /* ignore */
+      }
+      return true;
+    };
+    window.__ATM_SET_COVER_HISTORY__ = (items) => {
+      if (!Array.isArray(items)) return false;
+      setCoverHistory(items.slice(0, 16));
+      return true;
+    };
+    window.__ATM_SET_EDIT_MODE__ = (on) => {
+      setEditMode(Boolean(on));
+      if (on) setImmersive(false);
+      return true;
+    };
+    return () => {
+      delete window.__ATM_APPLY_PACK__;
+      delete window.__ATM_SET_COVER_HISTORY__;
+      delete window.__ATM_SET_EDIT_MODE__;
+    };
+  }, []);
 
   const persist = useCallback(() => {
     const saved = saveScenePack(pack);
@@ -238,7 +394,7 @@ function AtmosphereLabRootInner() {
       setDirtyPrompt('exit');
       return;
     }
-    window.location.href = '/';
+    leaveLab('exit', '/');
   }, [dirty]);
 
   const discardAndClose = useCallback(() => {
@@ -287,7 +443,7 @@ function AtmosphereLabRootInner() {
       authLoading
     };
     const run = () => {
-      loadAtmosphereSportBundle(undefined, identity).then((bundle) => {
+      loadAtmosphereSportBundle(sessionDateYmd, identity).then((bundle) => {
         if (cancelled) return;
         setSportBundle(bundle);
         try {
@@ -301,7 +457,11 @@ function AtmosphereLabRootInner() {
             coverage: bundle?.coverage || null,
             programContext: bundle?.programContext || null,
             sessionName: bundle?.session?.programName || null,
-            sessionSource: bundle?.session?.source || null
+            sessionSource: bundle?.session?.source || null,
+            sessionProgress: bundle?.session?.progress || null,
+            sessionRestDay: bundle?.session?.restDay ?? null,
+            sessionContextMissing: bundle?.session?.contextMissing ?? null,
+            sessionDate: bundle?.session?.date || sessionDateYmd
           };
         } catch {
           /* ignore */
@@ -356,7 +516,21 @@ function AtmosphereLabRootInner() {
         /* ignore */
       }
     };
-  }, [currentUser, isAuthenticated, authLoading]);
+  }, [currentUser, isAuthenticated, authLoading, sessionDateYmd]);
+
+  const handleSessionDateChange = useCallback(
+    (ymd) => {
+      const next = new Date(`${ymd}T12:00:00`);
+      if (Number.isNaN(next.getTime())) return;
+      changeSessionCalendarDate(next);
+      try {
+        window.__ATM_SESSION_DATE__ = { ymd, at: Date.now() };
+      } catch {
+        /* ignore */
+      }
+    },
+    [changeSessionCalendarDate]
+  );
 
   useEffect(() => {
     const onVis = () => setPageVisible(document.visibilityState === 'visible');
@@ -610,12 +784,35 @@ function AtmosphereLabRootInner() {
 
     if (!pageVisible) {
       setAudioStatusLabel('suspendu');
+      setAudioLevel(0);
+      setAudioBands(null);
       void stopNative();
       return undefined;
     }
-    if (!audioAllowed || flags.simAudio) {
-      setAudioStatusLabel(flags.simAudio ? 'simulé' : 'idle');
+    // Pas de fausse réactivité : sans capture, level=0 (sauf simAudio = oscillateur honnête étiqueté sim).
+    if (!audioAllowed && !flags.simAudio) {
+      setAudioStatusLabel('idle');
+      setAudioLevel(0);
+      setAudioBands(null);
       return undefined;
+    }
+    if (flags.simAudio) {
+      setAudioStatusLabel('simulé');
+      let raf = 0;
+      const t0 = performance.now();
+      const tick = (ts) => {
+        const t = (ts - t0) / 1000;
+        const energy = 0.35 + 0.35 * Math.abs(Math.sin(t * 2.2));
+        const bands = Array.from({ length: 8 }, (_, i) => {
+          const base = 0.2 + 0.55 * Math.abs(Math.sin(t * (1.4 + i * 0.35) + i));
+          return Math.min(1, base * (0.7 + 0.3 * energy));
+        });
+        setAudioLevel(energy);
+        setAudioBands(bands);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
     }
 
     // restart capture after visible
@@ -634,7 +831,11 @@ function AtmosphereLabRootInner() {
 
     audioRef.current = connectAudioFeatures(
       (feat) => {
-        setAudioLevel(Math.min(1, Math.max(0, Number(feat.energy) || 0)));
+        const energy = Math.min(1, Math.max(0, Number(feat.energy) || 0));
+        const rms = Math.min(1, Math.max(0, Number(feat.rmsRaw) || 0));
+        // Le gate peut coller energy à 0 alors que le RMS WASAPI bouge encore.
+        const fromRms = Math.min(1, rms / 0.22);
+        setAudioLevel(Math.max(energy, fromRms));
         setAudioBands(Array.isArray(feat.bands) ? feat.bands : null);
         setAudioStatusLabel(feat.source || 'réel');
       },
@@ -653,24 +854,21 @@ function AtmosphereLabRootInner() {
 
   useEffect(() => {
     let cancelled = false;
-    const policy = scene?.background?.musicPolicy || 'keep';
-    const src =
-      policy === 'cover' && selected?.thumbnailDataUrl
-        ? selected.thumbnailDataUrl
-        : bg.type === 'image'
-          ? bg.src
-          : selected?.thumbnailDataUrl || null;
+    const coverSrc = selected?.thumbnailDataUrl || null;
+    const wallSrc = bg.type === 'image' ? bg.src : null;
+    const src = coverSrc || wallSrc;
+    const sourceKind = coverSrc ? 'cover' : wallSrc ? 'wallpaper' : 'none';
     const ac = new AbortController();
     extractPaletteFromUrl(src, { signal: ac.signal, mode: scene?.colors?.mode || 'adaptive' }).then(
       (p) => {
-        if (!cancelled) setPalette(p);
+        if (!cancelled) setPalette({ ...p, sourceKind });
       }
     );
     return () => {
       cancelled = true;
       ac.abort();
     };
-  }, [bg, selected?.thumbnailDataUrl, selected?.thumbnailHash, scene?.background?.musicPolicy, scene?.colors?.mode]);
+  }, [bg, selected?.thumbnailDataUrl, selected?.thumbnailHash, scene?.colors?.mode]);
 
   useEffect(() => {
     document.documentElement.style.setProperty('--atm-accent', palette.accent);
@@ -678,6 +876,26 @@ function AtmosphereLabRootInner() {
     document.documentElement.style.setProperty('--atm-muted', palette.textMuted);
     document.documentElement.style.setProperty('--atm-surface', palette.surface);
     document.documentElement.style.setProperty('--atm-edge', palette.luminous || palette.accent);
+    document.documentElement.style.setProperty(
+      '--atm-lyrics-active',
+      palette.lyricsActive || palette.luminous || palette.accent
+    );
+    document.documentElement.style.setProperty(
+      '--atm-lyrics-previous',
+      palette.lyricsPrevious || palette.textMuted
+    );
+    document.documentElement.style.setProperty(
+      '--atm-lyrics-next',
+      palette.lyricsNext || palette.textMuted
+    );
+    document.documentElement.style.setProperty(
+      '--atm-lyrics-highlight',
+      palette.lyricsHighlight || palette.accent
+    );
+    document.documentElement.style.setProperty(
+      '--atm-lyrics-shadow',
+      palette.lyricsShadow || 'oklch(0.12 0.02 260 / 0.5)'
+    );
   }, [palette]);
 
   useEffect(() => {
@@ -738,17 +956,35 @@ function AtmosphereLabRootInner() {
 
   const effectiveBg = useMemo(() => {
     const policy = scene?.background?.musicPolicy || 'keep';
-    if (policy === 'cover' && selected?.thumbnailDataUrl) {
-      return { id: 'cover', type: 'cover', label: 'Pochette' };
+    const pausePolicy = scene?.background?.pausePolicy || 'keep';
+    const playing = selected?.state === 'playing';
+    const habitual = { ...bg, phase: 'habitual', authorized: true };
+    if (!playing && pausePolicy === 'revert') return habitual;
+    if (policy === 'cover' && selected?.thumbnailDataUrl && (playing || pausePolicy === 'keep')) {
+      return {
+        id: 'cover',
+        type: 'cover',
+        label: 'Pochette',
+        phase: playing ? 'music' : 'keep',
+        authorized: true
+      };
     }
-    if (policy === 'musicDistinct' && selected?.state === 'playing') {
-      return resolveWallpaperEntry('w264', wallCatalog) || FALLBACK_BG;
+    if (policy === 'musicDistinct' && playing) {
+      const distinct = resolveWallpaperEntry('w264', wallCatalog) || FALLBACK_BG;
+      return { ...distinct, phase: 'music', authorized: true };
     }
-    if (policy === 'generative' && selected?.state === 'playing') {
-      return { id: 'generative', type: 'generative', label: 'Génératif' };
+    if (policy === 'generative' && playing) {
+      return { id: 'generative', type: 'generative', label: 'Génératif', phase: 'music', authorized: true };
     }
-    return bg;
-  }, [bg, scene?.background?.musicPolicy, selected?.thumbnailDataUrl, selected?.state, wallCatalog]);
+    return playing ? { ...bg, phase: 'keep', authorized: true } : habitual;
+  }, [
+    bg,
+    scene?.background?.musicPolicy,
+    scene?.background?.pausePolicy,
+    selected?.thumbnailDataUrl,
+    selected?.state,
+    wallCatalog
+  ]);
 
   // Changement de fond à chaque musique (ref dédiée — ne pas confondre avec cover history)
   useEffect(() => {
@@ -774,12 +1010,41 @@ function AtmosphereLabRootInner() {
   ]);
 
   const onCommand = async (command, seekMs = null) => {
-    if (!controlAllowed || !isLive || editMode) return;
+    if (!controlAllowed || !isLive || editMode) {
+      setLastCommandError(
+        !controlAllowed
+          ? 'Commandes non autorisées'
+          : editMode
+            ? 'Indisponible en édition'
+            : 'Bridge hors ligne'
+      );
+      return;
+    }
+    const caps = snapshot?.selected?.controls || {};
+    if (command !== 'seek' && caps[command] === false) {
+      setLastCommandError(`Capacité « ${command} » non exposée par le lecteur`);
+      return;
+    }
+    if (command === 'seek' && caps.seek === false) {
+      setLastCommandError('Seek non exposé par le lecteur');
+      return;
+    }
     try {
       if (command === 'seek' && seekMs != null) {
         clockRef.current.noteSeekIntent?.(seekMs);
       }
       const res = await sendMediaCommand(command, seekMs);
+      if (res?.ok === false) {
+        setLastCommandError(
+          res.error === 'command_not_supported'
+            ? `Refusé : ${command} non supporté`
+            : res.error === 'session_lost'
+              ? 'Session lecteur disparue'
+              : res.error || 'Commande refusée'
+        );
+      } else {
+        setLastCommandError(null);
+      }
       if (res?.snapshot) {
         const sel = res.snapshot.selected;
         if (sel) sel._localReceivedAt = new Date().toISOString();
@@ -793,17 +1058,58 @@ function AtmosphereLabRootInner() {
       }
     } catch (e) {
       console.warn('[atmosphere] command', e);
+      setLastCommandError(String(e?.message || e || 'Échec commande'));
     }
   };
 
+  // Restaurer le choix commandes mémorisé (indépendant de la scène) une fois le bridge prêt.
+  useEffect(() => {
+    if (mediaPrefRestoredRef.current) return undefined;
+    if (!isLive) return undefined;
+    const pref = loadMediaControlPreference();
+    if (!pref.decided) {
+      mediaPrefRestoredRef.current = true;
+      return undefined;
+    }
+    mediaPrefRestoredRef.current = true;
+    let cancelled = false;
+    (async () => {
+      try {
+        if (pref.allowed && !controlAllowed) {
+          const res = await setControlConsent(true);
+          if (!cancelled) setControlAllowedState(Boolean(res.controlAllowed));
+        } else if (!pref.allowed && controlAllowed) {
+          const res = await setControlConsent(false);
+          if (!cancelled) setControlAllowedState(Boolean(res.controlAllowed));
+        }
+      } catch (e) {
+        console.warn('[atmosphere] restore media control pref', e);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isLive, controlAllowed]);
+
   const toggleConsent = async () => {
     const next = !controlAllowed;
-    if (next && !window.confirm('Autoriser les commandes média Windows ?')) return;
+    const pref = loadMediaControlPreference();
+    if (next && !pref.decided) {
+      if (!window.confirm('Autoriser les commandes média Windows ?')) {
+        saveMediaControlPreference({ allowed: false });
+        return;
+      }
+    } else if (next && pref.decided && !pref.allowed) {
+      if (!window.confirm('Réactiver les commandes média ?')) return;
+    }
     try {
       const res = await setControlConsent(next);
       setControlAllowedState(Boolean(res.controlAllowed));
+      saveMediaControlPreference({ allowed: Boolean(res.controlAllowed) });
+      if (!res.controlAllowed) setLastCommandError(null);
     } catch (e) {
       console.warn(e);
+      setLastCommandError('Échec consentement commandes');
     }
   };
 
@@ -877,9 +1183,12 @@ function AtmosphereLabRootInner() {
     <div
       className="atm-lab"
       data-testid="atmosphere-lab-root"
+      data-palette-mode={palette?.mode || 'default'}
+      data-palette-source={palette?.sourceKind || 'default'}
       data-immersive={immersive && !editMode ? '1' : '0'}
       data-panel={editMode ? '1' : '0'}
       data-edit={editMode ? '1' : '0'}
+      data-studio-preview={editMode ? studioPreview : undefined}
     >
       <AtmosphereStage
         scene={scene}
@@ -889,6 +1198,29 @@ function AtmosphereLabRootInner() {
         onSelectItem={setSelectedItemId}
         onMoveItem={patchSelectedGeometry}
         onResizeItem={patchSelectedGeometry}
+        studioPreview={studioPreview}
+        logicalViewport={logicalViewport}
+        stageScale={stageScale}
+        snapEnabled={studioPreview === STUDIO_PREVIEW_FAITHFUL || studioPreview === 'responsive'}
+        onItemPropsChange={(itemId, propsPartial) => {
+          const sc = getActiveScene(pack);
+          if (!sc) return;
+          commitPack({
+            ...pack,
+            scenes: pack.scenes.map((s) =>
+              s.id !== sc.id
+                ? s
+                : {
+                    ...s,
+                    items: s.items.map((it) =>
+                      it.id === itemId
+                        ? { ...it, props: { ...it.props, ...propsPartial } }
+                        : it
+                    )
+                  }
+            )
+          });
+        }}
         backgroundNode={
           <LabBackground
             bg={effectiveBg}
@@ -914,6 +1246,7 @@ function AtmosphereLabRootInner() {
         controlAllowed={controlAllowed}
         onCommand={onCommand}
         onRequestConsent={toggleConsent}
+        lastCommandError={lastCommandError}
         coverHistory={coverHistory}
         audioLevel={audioLevel}
         audioBands={audioBands}
@@ -924,6 +1257,8 @@ function AtmosphereLabRootInner() {
         previewPlayback={editMode ? previewPlayback : null}
         sportFixture={sportFixture}
         onSportFixtureChange={setSportFixture}
+        sessionDateYmd={sessionDateYmd}
+        onSessionDateChange={handleSessionDateChange}
         sportBundle={
           isolatedMutations && sportBundle
             ? {
@@ -958,10 +1293,13 @@ function AtmosphereLabRootInner() {
         appLock={appLock}
         isAuthenticated={Boolean(isAuthenticated)}
         onRequireAuth={() => {
-          window.location.href = '/?returnAtmosphere=1';
+          leaveLab('require-auth', '/?returnAtmosphere=1');
         }}
         unlockPreviewOnly={unlockMode !== 'experimental'}
+        unlockReady={bootCriticalReady}
+        unlockIntent={overlay ? 'return-context' : 'unlock'}
       />
+      {bootFlow && isExperimentalLoadingEnabled() ? <AtmosphereBootLoading layers={bootLayers} /> : null}
       <UnlockPinPanel
         open={emergencyPinOpen}
         mode={appLock?.record?.mode || 'pin4'}
@@ -1002,7 +1340,7 @@ function AtmosphereLabRootInner() {
                 type="button"
                 className="atm-chip"
                 onClick={() => {
-                  window.location.href = `/?returnAtmosphere=1`;
+                  leaveLab('require-auth', `/?returnAtmosphere=1`);
                 }}
               >
                 Se connecter à Momentum
@@ -1047,7 +1385,7 @@ function AtmosphereLabRootInner() {
       ) : null}
 
       <header className="atm-chrome" data-testid="atmosphere-chrome">
-        <h1>Atmosphere Lab · R017</h1>
+        <h1>Atmosphere Lab · R025</h1>
         <div className="atm-chrome-actions">
           <span className="atm-badge" data-kind={isLive ? 'live' : 'sim'}>
             {isLive ? 'Media Bridge live' : `Bridge · ${mode}`}
@@ -1083,6 +1421,9 @@ function AtmosphereLabRootInner() {
             onClick={() => {
               if (editMode) requestCloseStudio();
               else {
+                const logical = captureLogicalViewport(window);
+                setLogicalViewport(logical);
+                setStudioPreview('faithful');
                 setEditMode(true);
                 setImmersive(false);
               }
@@ -1143,7 +1484,14 @@ function AtmosphereLabRootInner() {
         type="button"
         className="atm-fab"
         onClick={() => {
-          setEditMode((v) => !v);
+          setEditMode((v) => {
+            const next = !v;
+            if (next) {
+              setLogicalViewport(captureLogicalViewport(window));
+              setStudioPreview('faithful');
+            }
+            return next;
+          });
           setImmersive(false);
         }}
         title="Scene Studio"
@@ -1154,7 +1502,51 @@ function AtmosphereLabRootInner() {
       {editMode ? (
         <>
           <div className="atm-preview-bar">
-            <span>Aperçu (ne commande pas Spotify)</span>
+            <span title="La composition éditée = la scène enregistrée (STUDIO-04)">
+              Édition fidèle
+            </span>
+            <details className="atm-preview-advanced">
+              <summary>Simulation</summary>
+              <button
+                type="button"
+                data-on={studioPreview === 'faithful' ? '1' : '0'}
+                onClick={() => {
+                  setLogicalViewport(captureLogicalViewport(window));
+                  setStudioPreview('faithful');
+                }}
+              >
+                Fidèle
+              </button>
+              <button
+                type="button"
+                data-on={studioPreview === 'responsive' ? '1' : '0'}
+                onClick={() => setStudioPreview('responsive')}
+                title="Simulation volontaire — pas la composition finale"
+              >
+                Responsive
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!logicalViewport) return;
+                  const studioW = Math.min(420, window.innerWidth * 0.4);
+                  setStageScale(
+                    fitUniformScale(
+                      logicalViewport.w,
+                      logicalViewport.h,
+                      Math.max(120, window.innerWidth - studioW),
+                      Math.max(120, window.innerHeight - 104),
+                      12
+                    )
+                  );
+                }}
+              >
+                Ajuster
+              </button>
+              <button type="button" onClick={() => setStageScale(1)}>
+                100%
+              </button>
+            </details>
             <button type="button" data-on={previewPlayback === 'playing' ? '1' : '0'} onClick={() => setPreviewPlayback('playing')}>
               Play
             </button>
@@ -1225,7 +1617,7 @@ function AtmosphereLabRootInner() {
                 onClick={() => {
                   if (dirtyPrompt === 'exit') {
                     discardAndClose();
-                    window.location.href = '/';
+                    leaveLab('exit', '/');
                   } else {
                     discardAndClose();
                   }
@@ -1240,7 +1632,7 @@ function AtmosphereLabRootInner() {
                   persist();
                   setDirtyPrompt(null);
                   if (dirtyPrompt === 'exit') {
-                    window.location.href = '/';
+                    leaveLab('exit', '/');
                   } else {
                     setEditMode(false);
                     setImmersive(true);
@@ -1312,12 +1704,20 @@ function AtmosphereLabRootInner() {
 }
 
 export default function AtmosphereLabRoot() {
+  // Pont produit P8 uniquement sur profil Chromium éphémère (jamais prod personnelle).
+  if (typeof window !== 'undefined' && window.__ATM_EPHEMERAL_USER_DATA_DIR__) {
+    window.__P8_RECIPE_ENABLE__ = true;
+  }
   return (
     <AuthProvider>
       <AppLockProvider>
-        <AtmosphereSportHostProvider>
-          <AtmosphereLabRootInner />
-        </AtmosphereSportHostProvider>
+        <QuietQuestProvider>
+          <WorkoutProvider>
+            <AtmosphereSportHostProvider>
+              <AtmosphereLabRootInner />
+            </AtmosphereSportHostProvider>
+          </WorkoutProvider>
+        </QuietQuestProvider>
       </AppLockProvider>
     </AuthProvider>
   );

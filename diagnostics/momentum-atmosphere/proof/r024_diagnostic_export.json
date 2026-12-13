@@ -1,0 +1,186 @@
+{
+  "revision": "R024",
+  "capturedAt": "2026-12-13T01:12:00+01:00",
+  "commit": null,
+  "methodNote": "code + Chromium éphémère + API isolée. Aucun commit. Aucune écriture compte personnel. Aucun swap prod.",
+  "verdicts": {
+    "A3_auth_register": "GO_R023",
+    "A3_lab_recipe_bridge": "GO_R023",
+    "A3_mutation_in_lab": "GO_R023",
+    "A3_sport_shell_persistence": "CODE_FIXED_PROOF_INCOMPLETE",
+    "A3_quietquest_ui": "OPEN",
+    "A3_globale": "NO-GO",
+    "SESSION_DATE": "GO_DOM_NAV",
+    "A4_boot_unlock_home": "GO_CHROMIUM_FLAG",
+    "U10_compare": "GO_SLATE_GLASS",
+    "A4_start_loading_lab_wiring": "GO_WIRED_FLAG_OFF_DEFAULT",
+    "A4_transversal": "PARTIAL_ENTRY_CLICK_TIMEOUT",
+    "STUDIO_05_06_resize": "GO_CHROMIUM_8_HANDLES",
+    "vertical_player_layout": "GO_CHROMIUM",
+    "seek_spotify_native": "GO_R023",
+    "media_consent_memory": "IMPLEMENTED_R023",
+    "color_engine_lyrics_tokens": "IMPLEMENTED_R023",
+    "lyrics_auto_sync_live": "NOT_PROVED",
+    "artistic_progress": "GO_EDGE_LIGHTING_AMBIENT_WASAPI",
+    "PERF01": "COMPLETED_STABLE_PREVIEW_5173",
+    "WS_negative": "GO_27_PASS_0_FAIL",
+    "AppLock_matrix": "NO-GO_IDENTITY",
+    "integration_definitive": "NO-GO"
+  },
+  "axe1": {
+    "VERT_PERSIST_01": {
+      "code": {
+        "useWorkoutData_finally": true,
+        "cloudAggregate_raceTimeoutMs": 8000,
+        "fakeLoadingFlag": false,
+        "secondPersistence": false
+      },
+      "hypothesisR023": "isWorkoutDataLoading stuck after Lab→shell",
+      "firstDivergenceCandidate": "loadData hang (enrich/cloud) or deferLoad authLoading — finally+timeout applied",
+      "chromiumProof": "scripts/atmosphere/r024_vert_persist_smoke.mjs — run aborted sans sortie (timeout harness)",
+      "status": "CODE_FIXED_PROOF_INCOMPLETE"
+    },
+    "SESSION_DATE": {
+      "reuses": ["changeSessionCalendarDate", "getDateStr", "loadAtmosphereSportBundle(dateStr)"],
+      "ui": ["prev/next", "Hier", "Aujourd'hui", "date input", "Revenir à aujourd'hui", "Enregistrer labelé"],
+      "civilLocalDate": true,
+      "draftConfirmOnDateChange": true,
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_session_date.json",
+      "shot": "diagnostics/momentum-atmosphere/proof/r024_session_date.png",
+      "result": {
+        "before": "2026-12-13",
+        "afterHier": "2026-12-12",
+        "afterToday": "2026-12-13",
+        "pass": true
+      },
+      "status": "GO_DOM"
+    },
+    "calendar_parity": "OPEN_INHERITED"
+  },
+  "axe2": {
+    "bootFlags": "src/dev/atmosphereLab/boot/atmosphereBootFlags.js",
+    "mainRedirect": "src/main.jsx maybeRedirectStartToAtmosphereBoot (OFF by default)",
+    "loadingStudio": "AtmosphereBootLoading + loadingBootHost signals",
+    "transversalEntry": "AtmosphereTransversalEntry + returnContext sessionStorage",
+    "U10": {
+      "component": "MomentumLegacyUnlockButton",
+      "style": "slate-glass — historique ready rgba(15,23,42,0.7) + border white/15",
+      "proofShots": [
+        "diagnostics/momentum-atmosphere/proof/r024_u10_historical_ready.png",
+        "diagnostics/momentum-atmosphere/proof/r024_u10_lab_ready.png"
+      ]
+    },
+    "bootChromium": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_boot_proof.json",
+      "origin": "http://localhost:3012",
+      "authMode": "local",
+      "status": "GO",
+      "startRedirectedToLab": true,
+      "loadingStudioSeen": true,
+      "unlockDisabledBeforeReady": true,
+      "unlockEnabledAtReady": true,
+      "homeAfterUnlock": true,
+      "noLoopAfterReload": true,
+      "handoffDoesNotGrantAuth": true,
+      "blockers": [],
+      "replayOn3001": {
+        "status": "NO-GO",
+        "identity": "INVALID_CREDENTIALS",
+        "afterUnlock": "gateVisible + not authenticated (?returnAtmosphere=1)",
+        "transversal": "timeout nav Finance"
+      }
+    },
+    "productionSwap": false
+  },
+  "axe3": {
+    "resize": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_studio_resize_vertical.json",
+      "shot": "diagnostics/momentum-atmosphere/proof/r024_resize_handles.png",
+      "handles": 8,
+      "screenConstantPx": 14,
+      "hitAreaPx": 28,
+      "inverseScale": true,
+      "pointerCapture": true,
+      "shiftAspect": true,
+      "pass": true
+    },
+    "verticalPlayer": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_studio_resize_vertical.json",
+      "shot": "diagnostics/momentum-atmosphere/proof/r024_vertical_player.png",
+      "dimsObserved": { "w": 350, "h": 633 },
+      "artRatio": 0.725,
+      "justify": "flex-start",
+      "unusedLabel": false,
+      "pass": true
+    },
+    "seek_consent_color": "preserved_R023",
+    "lyrics_auto": "NOT_PROVED",
+    "artistic": {
+      "status": "GO",
+      "path": "Edge Lighting ambient + audio natif WASAPI",
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_artistic_progress.json",
+      "agent": "0bf592bb-026b-4936-ab5b-3683559a7ba1",
+      "observed": {
+        "scene": "music",
+        "style": "ambient",
+        "audioSource": "real",
+        "badge": "wasapi_process",
+        "simAudio": false,
+        "edgePainted": true
+      }
+    }
+  },
+  "axe4": {
+    "WS": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_ws_campaign.json",
+      "passed": 27,
+      "failed": 0,
+      "info": 1,
+      "target": "isolated backend 127.0.0.1:8001",
+      "status": "GO"
+    },
+    "PERF01": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_perf01.json",
+      "url": "http://127.0.0.1:5173/?atmosphereLab=1",
+      "likelyHmr": false,
+      "status": "completed",
+      "samples": 30,
+      "elapsedLastMin": 29.27,
+      "restFail": 0,
+      "frameP95": { "min": 17.5, "max": 95.5 },
+      "frameP99Max": 242.3,
+      "longTasksLast": 922,
+      "memUniqueMB": [124.9, 117.3],
+      "memNote": "Mémoire a basculé une fois 124.9→117.3 (plus figée R023) ; p95 pics 57–95 ms vers 21–26 min — profiler plutôt que masquer",
+      "caveat": "Mesure coquille Lab :5173 ; scène Atmosphere immersive non prouvée comme seule charge",
+      "agent": "35a7c83f-4482-49b3-95af-b7e8af1be19a"
+    },
+    "AppLock": {
+      "proof": "diagnostics/momentum-atmosphere/proof/r024_applock_matrix.json",
+      "status": "NO-GO",
+      "firstDivergence": "INVALID_CREDENTIALS on test identity (register path not used)"
+    }
+  },
+  "matrixDelta": {
+    "closedOrAdvanced": [
+      "STUDIO-05/06 resize 8 handles",
+      "Adaptive vertical player cover-dominant",
+      "SESSION-DATE nav Hierarchy/Today",
+      "WS campaign 27/0",
+      "U10 slate-glass",
+      "A4 Start→Loading→unlock→home (flag)",
+      "PERF-01 30 samples completed non-HMR",
+      "Edge Lighting ambient + WASAPI native"
+    ],
+    "stillOpen": [
+      "VERT-PERSIST shell hydrate proof",
+      "QuietQuest UI equivalence",
+      "Calendar day-by-day Sport parity",
+      "Lyrics auto-sync live",
+      "Wallpaper Engine / Cover Flow full paths",
+      "PERF p95 spikes + longTasks interpretation",
+      "App Lock full matrix"
+    ]
+  },
+  "graftTokensSavedApprox": 296000
+}

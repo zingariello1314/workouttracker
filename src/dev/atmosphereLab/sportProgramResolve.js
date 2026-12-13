@@ -9,6 +9,7 @@ import {
   mergeSeriesIntoProgramExercises
 } from '../../utils/dailyVariationSeriesOverrides.js';
 import { buildPlannedExerciseListForDateStr } from '../../utils/programCompletionBonus.js';
+import { parseSeriesToTypedSets } from './formatAtmospherePrescription.js';
 
 export {
   ATM_SPORT_CHANNEL,
@@ -55,7 +56,8 @@ export function buildTodaySessionFromActiveProgram(workoutData, dateStr, program
   const activeProgram = programCtx.activeProgram || null;
   const programs = Array.isArray(programCtx.programs) ? programCtx.programs : [];
 
-  // Sans programme actif : liste vide (ne jamais retomber sur workoutProgram / Cycle 3+1).
+  // PROG-05 — sans programme actif : liste vide (ne jamais retomber sur workoutProgram / Cycle 3+1 admin).
+  // Distinguer repos réel vs contexte manquant via source / programSource.
   let planned = activeProgram
     ? buildPlannedExerciseListForDateStr(dateStr, data, {
         programs,
@@ -83,27 +85,8 @@ export function buildTodaySessionFromActiveProgram(workoutData, dateStr, program
   const dv = data.dailyVariations?.[dateStr];
   const exceptional = Array.isArray(dv?.additionalExercises) ? dv.additionalExercises : [];
 
-  const parseSeriesToSets = (seriesText, repsStored) => {
-    const raw = String(seriesText || '').trim();
-    const sets = [];
-    const m = raw.match(/(\d+)\s*[x×]\s*(\d+(?:\s*-\s*\d+)?)/i);
-    if (m) {
-      const n = Math.min(12, parseInt(m[1], 10) || 1);
-      const repsPart = m[2].replace(/\s/g, '');
-      const r = parseInt(repsPart, 10) || 0;
-      for (let i = 0; i < n; i += 1) sets.push({ reps: r, unit: '', weight: null, done: false });
-    } else if (raw.match(/(\d+)\s*(sec|min)/i)) {
-      const t = raw.match(/(\d+)\s*(sec|min)/i);
-      sets.push({ reps: parseInt(t[1], 10), unit: t[2].toLowerCase(), weight: null, done: false });
-    } else if (Number.isFinite(Number(repsStored)) && Number(repsStored) > 0) {
-      sets.push({ reps: Number(repsStored), unit: '', weight: null, done: false });
-    } else if (raw) {
-      sets.push({ reps: raw, unit: '', weight: null, done: false });
-    } else {
-      sets.push({ reps: '—', unit: '', weight: null, done: false });
-    }
-    return sets;
-  };
+  const parseSeriesToSets = (seriesText, repsStored) =>
+    parseSeriesToTypedSets(seriesText, repsStored);
 
   const exercises = planned.map((ex) => {
     const key = `${dateStr}_${ex.id}`;
@@ -165,7 +148,8 @@ export function buildTodaySessionFromActiveProgram(workoutData, dateStr, program
     progress: { done, total: exercises.length },
     exercises,
     source: activeProgram ? 'active-program' : 'no-active-program',
-    restDay: exercises.length === 0,
+    restDay: Boolean(activeProgram) && exercises.length === 0,
+    contextMissing: !activeProgram,
     programSource: programCtx.source || null
   };
 }

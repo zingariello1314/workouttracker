@@ -1,0 +1,72 @@
+{
+  "mission": "R025-cal-select-player",
+  "at": "2026-12-13T03:15:00+01:00",
+  "origin": "http://127.0.0.1:3001/?atmosphereLab=1&atmosphereCalLayoutDemo=1&atmosphereOrigin=keep",
+  "method": "Chromium Lab DOM + CDP (Playwright smoke aborté sur goto hang)",
+  "proofPng": "r025_calendar_bars_standard.png",
+  "selects": {
+    "pass": true,
+    "closed": {
+      "scheme": "dark",
+      "color": "oklch(0.92 0.02 95)",
+      "bg": "oklch(0.22 0.02 95)"
+    },
+    "openExpandedInFlow": {
+      "note": "size=N pour peindre les options dans le document (menu natif OS non capturable)",
+      "scheme": "dark",
+      "color": "oklch(0.92 0.02 95)",
+      "bg": "oklch(0.22 0.02 95)",
+      "options": [
+        { "text": "1 mois", "color": "oklch(0.92 0.02 95)", "bg": "oklch(0.2 0.02 95)" },
+        { "text": "2 mois", "color": "oklch(0.92 0.02 95)", "bg": "oklch(0.2 0.02 95)" }
+      ]
+    },
+    "coverage": "calendrier Lab (4 selects). Studios musique/paroles/fonds/unlock/loading : code CSS transversal atm-select ; preuve ouverte Chromium partielle hors calendrier."
+  },
+  "calendar": {
+    "pass": true,
+    "rootCausesFixed": [
+      "Tailwind absolute absent Lab → CSS force .atm-cal-markers",
+      "demo months stripes:[] → stripes synthétiques",
+      "layoutDemo ignoré si isCanonical → layoutDemo prime sur URL flag",
+      "mode stripes sans stripes structurés → fallback activity-mark (pas de disparition silencieuse)"
+    ],
+    "densities": {
+      "standard": {
+        "markerMode": "stripes",
+        "cellPx": 40,
+        "barVisible": 83,
+        "barNodes": 83
+      },
+      "detailed": {
+        "markerMode": "stripes",
+        "cellPx": 40,
+        "barVisible": 83,
+        "barNodes": 83
+      },
+      "compact": {
+        "markerMode": "thin-stripe",
+        "cellPx": 23,
+        "barVisible": 83,
+        "note": "représentation condensée explicite, barres toujours visibles"
+      }
+    },
+    "months": 2,
+    "layoutMode": "auto",
+    "presentation": "sport",
+    "demoSessionsLabeled": 53,
+    "reversibleHeader": true
+  },
+  "verticalPlayer": {
+    "pass": true,
+    "layout": "vertical",
+    "artFit": "ambient",
+    "bgSize": "contain"
+  },
+  "pass": true,
+  "limitations": [
+    "Preuve barres via démo layout (?atmosphereCalLayoutDemo=1), pas via séances Sport authentifiées",
+    "Menu natif OS non screenshoté ; options peintes via size expand",
+    "Audit exhaustif 1/2/3/4/6/8 mois + heatmap + Studio/immersion tailles multiples : PARTIEL"
+  ]
+}

@@ -1,0 +1,1 @@
+const t={one:"{{count}} day",other:"{{count}} days"},e={one:"{{count}} minute",other:"{{count}} minutes"},n={one:"{{count}} repetition",other:"{{count}} repetitions"},o={days:t,minutes:e,reps:n};export{t as days,o as default,e as minutes,n as reps};

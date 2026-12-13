@@ -1,0 +1,186 @@
+{
+  "mission": "R025-VERT-PERSIST",
+  "at": "2026-12-13T03:28:52.176Z",
+  "origin": "http://localhost:3001",
+  "steps": [
+    {
+      "name": "identity",
+      "ok": true,
+      "error": null,
+      "via": "register+login",
+      "userId": "54a5e25de9ae739aed4bd10b3291ef37",
+      "createUserUsed": false,
+      "t": 1797132564862
+    },
+    {
+      "name": "lab-mutation",
+      "ok": true,
+      "key": "2026-12-13_ex-r025-vert",
+      "reps": "10",
+      "weight": "40",
+      "storageKey": "user-54a5e25de9ae739aed4bd10b3291ef37",
+      "loading": false,
+      "t": 1797132565781
+    },
+    {
+      "name": "shell-hydrate",
+      "loading": false,
+      "storageKey": "user-54a5e25de9ae739aed4bd10b3291ef37",
+      "checked": true,
+      "reps": "10",
+      "weight": "40",
+      "keysSample": [
+        "2026-12-13_ex-r025-vert"
+      ],
+      "authLoading": false,
+      "authOk": true,
+      "elapsedMs": 41765,
+      "sawLoadingFalseWithoutCheck": false,
+      "settled": true,
+      "t": 1797132623859
+    },
+    {
+      "name": "late-read",
+      "loading": false,
+      "checked": true,
+      "reps": "10",
+      "t": 1797132626950
+    },
+    {
+      "name": "equivalence",
+      "calendar": {
+        "called": true,
+        "aggregateKeepsCheck": true,
+        "backOnToday": true
+      },
+      "sport": {
+        "aujourdHui": true,
+        "calendrier": true,
+        "quietLabel": false
+      },
+      "quietQuest": {
+        "ok": true,
+        "engineGlobal": false,
+        "userId": "54a5e25de9ae739aed4bd10b3291ef37",
+        "found": true,
+        "level": 1,
+        "currentXP": 0,
+        "xpForNextLevel": 2500
+      },
+      "t": 1797132633782
+    },
+    {
+      "name": "session-date-save",
+      "ok": true,
+      "yesterday": "2026-12-12",
+      "today": "2026-12-13",
+      "key": "2026-12-12_ex-r025-vert",
+      "saved": true,
+      "aggregateKeepsYesterdayCheck": true,
+      "afterMidnight": true,
+      "t": 1797132644372
+    }
+  ],
+  "pass": true,
+  "quietQuest": "DIVERGENCE",
+  "sessionDateSave": {
+    "ok": true,
+    "yesterday": "2026-12-12",
+    "today": "2026-12-13",
+    "key": "2026-12-12_ex-r025-vert",
+    "saved": true,
+    "aggregateKeepsYesterdayCheck": true,
+    "afterMidnight": true
+  },
+  "firstDivergence": {
+    "point": "quietquest_xp_not_canonical_on_check",
+    "note": "La coche est dans l’agrégat workout (Sport / calendrier lisent checkedExercises). updateUserXP n’est pas appelé par cette mutation : QuietQuest reste au XP initial, et __QUIET_QUEST__ n’est pas exposé. Le pont isolé n’accepte que les userId atm-iso-xp-, pas le compte register serveur.",
+    "quietQuest": {
+      "ok": true,
+      "engineGlobal": false,
+      "userId": "54a5e25de9ae739aed4bd10b3291ef37",
+      "found": true,
+      "level": 1,
+      "currentXP": 0,
+      "xpForNextLevel": 2500
+    },
+    "sport": {
+      "aujourdHui": true,
+      "calendrier": true,
+      "quietLabel": false
+    },
+    "calendar": {
+      "called": true,
+      "aggregateKeepsCheck": true,
+      "backOnToday": true
+    }
+  },
+  "personalAccountWrites": false,
+  "userDataDir": "C:\\Users\\zinga\\AppData\\Local\\Temp\\r025-persist-fBpXrr",
+  "testIdentity": {
+    "username": "r025_mxlab4k3_d6a",
+    "via": "register+login",
+    "ok": true,
+    "error": null,
+    "userId": "54a5e25de9ae739aed4bd10b3291ef37",
+    "createUserUsed": false
+  },
+  "mutation": {
+    "ok": true,
+    "key": "2026-12-13_ex-r025-vert",
+    "reps": "10",
+    "weight": "40",
+    "storageKey": "user-54a5e25de9ae739aed4bd10b3291ef37",
+    "loading": false
+  },
+  "shell": {
+    "loading": false,
+    "storageKey": "user-54a5e25de9ae739aed4bd10b3291ef37",
+    "checked": true,
+    "reps": "10",
+    "weight": "40",
+    "keysSample": [
+      "2026-12-13_ex-r025-vert"
+    ],
+    "authLoading": false,
+    "authOk": true,
+    "elapsedMs": 41765,
+    "sawLoadingFalseWithoutCheck": false,
+    "settled": true
+  },
+  "lateRead": {
+    "loading": false,
+    "checked": true,
+    "reps": "10"
+  },
+  "equivalence": {
+    "calendar": {
+      "called": true,
+      "aggregateKeepsCheck": true,
+      "backOnToday": true
+    },
+    "sport": {
+      "aujourdHui": true,
+      "calendrier": true,
+      "quietLabel": false
+    },
+    "quietQuest": {
+      "ok": true,
+      "engineGlobal": false,
+      "userId": "54a5e25de9ae739aed4bd10b3291ef37",
+      "found": true,
+      "level": 1,
+      "currentXP": 0,
+      "xpForNextLevel": 2500
+    },
+    "checkedAfter": true
+  },
+  "persistVerdict": "GO",
+  "loadGuards": {
+    "staleGenerationDoesNotClearLoading": true,
+    "timedOutCloudDiscarded": true,
+    "sawLoadingFalseWithoutCheck": false,
+    "lateReadStillChecked": true
+  },
+  "r024AbortCause": "Aucun log avant chromium.launch / page.goto(domcontentloaded, 120s). Deux blocages : (1) DOMContentLoaded attend les CSS fonts.googleapis.com ; (2) main.jsx redirectAtmosphereLabOriginIfNeeded remplace 127.0.0.1 par localhost et détruit le contexte. Kill vers 112 s avant step() : stdout vide. R025 logue à la ligne 1, navigue en commit, origine localhost + waitForSelector Lab + atmosphereOrigin=keep."
+}

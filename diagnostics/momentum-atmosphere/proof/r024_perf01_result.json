@@ -1,0 +1,47 @@
+{
+  "mission": "R024-PERF-01",
+  "status": "completed",
+  "capturedAt": "2026-12-13T01:09:00.000Z",
+  "fullCapture": "diagnostics/momentum-atmosphere/proof/r024_perf01.json",
+  "targetMinutes": 30,
+  "durationMin": 30,
+  "startedAt": "2026-12-12T23:39:36.488Z",
+  "endedAt": "2026-12-13T00:09:36.773Z",
+  "url": "http://127.0.0.1:5173/?atmosphereLab=1",
+  "build": "vite preview dist-r023 (non-HMR)",
+  "likelyHmr": false,
+  "api": "http://127.0.0.1:8001",
+  "navOk": true,
+  "restSamplesOk": "tous les échantillons rest.ok (aucun échec)",
+  "finalPerf": {
+    "totalFrames": 8882,
+    "frameP50ms": 16.7,
+    "frameP95ms": 18.1,
+    "frameP99ms": 20.9,
+    "longTaskCount": 922,
+    "longTaskMaxMs": 519
+  },
+  "lastSample": {
+    "elapsedMin": 29.27,
+    "healthMs": 8.2,
+    "snapshotMs": 62.38,
+    "usedJSHeapMB": 117.3,
+    "frameP50ms": 16.7,
+    "selectedTitle": "Tempête"
+  },
+  "note": "Soak déjà lancé sur la preview :5173, laissé jusqu'au bout. Pas de second soak. Le pic long-task 519 ms est au démarrage ; p95 image reste ~18 ms.",
+  "r023Recovery": {
+    "file": "diagnostics/momentum-atmosphere/proof/r023_perf01.json",
+    "statusInFile": "running",
+    "process": "absent — export figé",
+    "url": "http://127.0.0.1:3001/?atmosphereLab=1",
+    "hmr": true,
+    "startedAt": "2026-12-12T23:15:46.476Z",
+    "lastUpdatedAt": "2026-12-12T23:29:58.554Z",
+    "lastElapsedMin": 14.2,
+    "targetMinutes": 30,
+    "firstDivergence": "échantillon 0 : REST « URL is not a constructor » (harnais R023), puis tout le fichier. Le runner R024 pointe l'API isolée :8001 et n'a plus cette erreur.",
+    "framesStillRecorded": true,
+    "completed": false
+  }
+}

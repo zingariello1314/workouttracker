@@ -1,0 +1,13 @@
+{
+  "boot": {
+    "atmosphereLab": true,
+    "anatomy": false,
+    "href": "http://localhost:3012/?atmosphereLab=1",
+    "hasRoot": true,
+    "at": 1797133309766,
+    "phase": "lab-mounted"
+  },
+  "lab": true,
+  "rootLen": 5014,
+  "readyState": "complete"
+}

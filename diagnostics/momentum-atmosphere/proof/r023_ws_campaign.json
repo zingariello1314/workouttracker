@@ -1,0 +1,148 @@
+{
+  "revision": "R023",
+  "capturedAt": "2026-12-12T23:14:14.978267+00:00",
+  "target": "isolated backend 127.0.0.1:8001 (lab session only, no personal account)",
+  "passed": 16,
+  "failed": 4,
+  "results": [
+    {
+      "case": "/media/ws no token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws invalid token (query)",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws invalid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws forbidden origin + valid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws forbidden origin + valid query token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws no token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws invalid token (query)",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws invalid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws forbidden origin + valid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws forbidden origin + valid query token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws valid token but no audio consent",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:12 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws valid bearer (control positive)",
+      "expected": "accepted",
+      "observed": "accepted",
+      "detail": "accepted",
+      "verdict": "PASS"
+    },
+    {
+      "case": "§16 /media/ws valid token in QUERY STRING must be refused",
+      "expected": "refused",
+      "observed": "accepted",
+      "detail": "accepted",
+      "verdict": "FAIL",
+      "finding": "token accepté en query string -> fuite potentielle logs/historique/Referer (§16)"
+    },
+    {
+      "case": "revoke: new WS with revoked token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:13 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS",
+      "deleteStatus": 200
+    },
+    {
+      "case": "revoke: already-open WS closed after DELETE session",
+      "expected": "closed",
+      "observed": "still_open_after_revoke",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "kill-switch: new WS with killed token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sat, 12 Dec 2026 23:14:13 GMT', 'content-length': '0', 'content-type': 't",
+      "verdict": "PASS",
+      "killStatus": 200
+    },
+    {
+      "case": "kill-switch: already-open WS closed",
+      "expected": "closed",
+      "observed": "still_open_after_kill",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "kill-switch without token while session exists",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "http 401",
+      "verdict": "PASS"
+    },
+    {
+      "case": "expired token (unit, verify_ws_token)",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "True",
+      "verdict": "PASS"
+    },
+    {
+      "case": "§16 server logs contain token / 'token=' query",
+      "observed": true,
+      "verdict": "FAIL"
+    }
+  ]
+}

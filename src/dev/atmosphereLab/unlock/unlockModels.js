@@ -12,10 +12,27 @@ export const UNLOCK_MODEL_IDS = [
   'U06',
   'U07',
   'U08',
-  'U09'
+  'U09',
+  'U10'
 ];
 
-/** @typedef {'U01'|'U02'|'U03'|'U04'|'U05'|'U06'|'U07'|'U08'|'U09'} UnlockModelId */
+/** @typedef {'U01'|'U02'|'U03'|'U04'|'U05'|'U06'|'U07'|'U08'|'U09'|'U10'} UnlockModelId */
+
+/** Paramètre A — écran (UNLOCK-28) */
+export const UNLOCK_SCREEN_MODES = [
+  { id: 'atmosphere', label: 'Atmosphere' },
+  { id: 'historical', label: 'Écran historique Momentum' }
+];
+
+/** Paramètre C — présentation du code */
+export const UNLOCK_PIN_PRESENTATIONS = [
+  { id: 'legacy', label: 'Interface historique Momentum' },
+  { id: 'minimal', label: 'PIN minimal' },
+  { id: 'glass', label: 'Panneau Glass' },
+  { id: 'keypad', label: 'Clavier numérique' },
+  { id: 'centered', label: 'Centrée' },
+  { id: 'fullscreen', label: 'Plein écran' }
+];
 
 /**
  * @type {Record<UnlockModelId, {
@@ -218,6 +235,29 @@ export const UNLOCK_MODELS = {
       hoverScale: 1.03,
       baseModel: 'U02'
     }
+  },
+  U10: {
+    id: 'U10',
+    label: 'Momentum Legacy',
+    description: 'Véritable bouton Welcome Gate Momentum — pas une imitation.',
+    defaults: {
+      surface: 'legacy',
+      radius: 12,
+      paddingX: 20,
+      paddingY: 14,
+      borderWidth: 0,
+      opacity: 1,
+      blur: 0,
+      glow: 0,
+      icon: 'lock',
+      iconPosition: 'before',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
+      hoverScale: 1,
+      legacyFidelity: true,
+      pinPresentation: 'legacy'
+    }
   }
 };
 
@@ -240,19 +280,18 @@ export const UNLOCK_TRANSITIONS = [
   { id: 'T06', label: 'Instantané' }
 ];
 
-export const UNLOCK_PIN_PRESENTATIONS = [
-  { id: 'minimal', label: 'PIN minimal' },
-  { id: 'glass', label: 'Panneau Glass' },
-  { id: 'keypad', label: 'Clavier numérique' },
-  { id: 'centered', label: 'Centrée' },
-  { id: 'fullscreen', label: 'Plein écran' }
-];
-
 export function resolveUnlockAppearance(partial = {}) {
   const modelId = UNLOCK_MODELS[partial.modelId] ? partial.modelId : 'U02';
   const base = UNLOCK_MODELS[modelId].defaults;
+  const pinPresentation =
+    partial.pinPresentation ||
+    base.pinPresentation ||
+    (modelId === 'U10' ? 'legacy' : 'glass');
+  const screenMode =
+    partial.screenMode === 'historical' ? 'historical' : 'atmosphere';
   return {
     modelId,
+    screenMode,
     labelPreset: partial.labelPreset || 'unlock',
     customLabel: partial.customLabel || '',
     hideVisibleLabel: Boolean(partial.hideVisibleLabel),
@@ -268,10 +307,13 @@ export function resolveUnlockAppearance(partial = {}) {
     animationMs: Number(partial.animationMs) || 280,
     transition: partial.transition || 'T01',
     transitionMs: Number(partial.transitionMs) || 420,
-    pinPresentation: partial.pinPresentation || 'glass',
+    pinPresentation,
     positionLocked: Boolean(partial.positionLocked),
+    legacyFidelity: partial.legacyFidelity !== false && modelId === 'U10',
     ...base,
     ...partial,
-    modelId
+    modelId,
+    screenMode,
+    pinPresentation
   };
 }

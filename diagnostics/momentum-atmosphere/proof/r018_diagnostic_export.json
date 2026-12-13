@@ -1,0 +1,158 @@
+{
+  "revision": "R018",
+  "capturedAt": "2026-12-12T21:00:00+01:00",
+  "commit": null,
+  "methodNote": "Distinguish implemented / unit-tested / Chromium-observed / user-validated. No GO global.",
+  "verdicts": {
+    "programme": "GO_PARTIAL",
+    "actualisation": "PARTIAL",
+    "calendrier": "PARTIAL",
+    "widgets": "PARTIAL_CONTRACTS_PLUS_WIRING",
+    "mutations_chromium": "NO-GO",
+    "persistance": "GO_PARTIAL_IDB_ISOLATED_NOT_CHROMIUM_PROFILE",
+    "quietQuest": "PARTIAL_ISOLATED_BRIDGE",
+    "A3_globale": "NO-GO",
+    "unlock_studio": "GO_EXPERIMENTAL",
+    "momentum_legacy_U10": "GO_EXPERIMENTAL_REUSE",
+    "equivalence_historique": "PARTIAL",
+    "securite": "GO_PARTIAL",
+    "loading_studio": "GO_EXPERIMENTAL",
+    "chargement_reel": "PARTIAL_SIGNALS",
+    "transitions": "PARTIAL",
+    "preparation_A43": "GO_PREP",
+    "performances": "NO-GO",
+    "integration_definitive": "NO-GO"
+  },
+  "tests": {
+    "unitThisPassSample": {
+      "passed": 21,
+      "suites": [
+        "widgetSizing.variants.test.js",
+        "unlockHandoff.test.js",
+        "unlockCanonicalFlow.test.js",
+        "sportCanonicalMutations.test.js",
+        "loading/*"
+      ]
+    },
+    "chromiumObserved": {
+      "labMountAfterTdzFix": true,
+      "calendarCanonical3months": true,
+      "sessionTodayDraft": true,
+      "unlockStudioU01toU10": true,
+      "u10SelectedPreview": true,
+      "u10PreviewBoxPx": { "w": 381, "h": 56 },
+      "loadingMetricsWindow": true,
+      "verticalMutationSportReload": false,
+      "pinMatrixFull": false,
+      "perf30m": false,
+      "websocketCampaign": false,
+      "quietQuestLiveEquivalence": false
+    }
+  },
+  "A_momentum_legacy": {
+    "UNLOCK-25": "implemented",
+    "UNLOCK-26": "implemented_extract_shared",
+    "UNLOCK-27": "implemented_AppLockCodePanel",
+    "UNLOCK-28": "implemented_screen_button_pin_independent",
+    "components": {
+      "button": "src/components/appLock/MomentumLegacyUnlockButton.jsx",
+      "codePanel": "src/components/appLock/AppLockCodePanel.jsx",
+      "wiredBy": "src/dev/atmosphereLab/unlock/UnlockButton.jsx",
+      "studio": "src/dev/atmosphereLab/unlock/UnlockStudioPanel.jsx",
+      "historicalConsumers": ["LockScreen.jsx", "MomentumBrandedLoading.jsx"]
+    },
+    "params": {
+      "A_screen": ["atmosphere", "historical"],
+      "B_button": ["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10"],
+      "C_pin": ["legacy", "minimal", "glass", "keypad", "centered", "fullscreen"]
+    },
+    "security": {
+      "beginCanonicalUnlock": true,
+      "destination": "home",
+      "doesNotBypassAppLock": true,
+      "previewVsExperimental": true
+    },
+    "visualComparison": {
+      "originalInHistoricalScreen": "not_captured_this_pass",
+      "u10InAtmospherePreview": "proof/r018_u10_unlock_studio.png"
+    }
+  },
+  "B_mutations": {
+    "MUT-04": "open — LocalWorkoutRepository+fake-idb ≠ Chromium isolated profile proof",
+    "MUT-05": "partial — quietQuestXpBridge writes QuietQuestDB for atm-iso-xp-* only",
+    "MUT-06": "partial — scope prefix gates; annex stores audit incomplete in Chromium profile",
+    "liveUserCanMutate": false,
+    "allowPersistPersonal": false,
+    "canonicalOpsModule": "sportCanonicalMutations.js",
+    "xpEngine": {
+      "isolatedBridge": "quietQuestXpBridge.js",
+      "liveUseQuietQuestEngine": "not_mounted_in_lab_path",
+      "secondRegister": false
+    }
+  },
+  "C_program_calendar_widgets": {
+    "PROG04": "retained unit",
+    "e2eSportProgramAtmosphereNoF5": "open",
+    "calendarParityDayByDay": "open",
+    "dayConsultPanel": "AtmosphereDayConsultPanel.jsx implemented",
+    "widgetComplement20": {
+      "VARIANT_SIZING": true,
+      "resolveAdaptiveLayoutWired": ["sessionToday", "challenges", "gtg", "player", "unlockButton:U10"],
+      "fullChromiumLayoutMatrix": "open",
+      "inspectorsAllVariants": "partial"
+    }
+  },
+  "D_security": {
+    "UNLOCK-29": "handoff navigation-only; isAuthorization false; consume expires 15s",
+    "UNLOCK-30": "open — full PIN matrix Chromium not executed",
+    "handoffKey": "momentum.atmosphere.unlockHandoff",
+    "privacyWhenLocked": "AtmosphereSportHost allowSensitiveRead gated",
+    "websocketCampaign": "open"
+  },
+  "E_loading": {
+    "L01_L07": "retained",
+    "LOAD-08": "partial — L07 option exists; historical component reuse path prepared",
+    "LOAD-09": "partial — evaluateLoadingProgressFromLab + __ATM_LOADING_METRICS__",
+    "labBlankRootBug": {
+      "id": "LOAD-TDZ-01",
+      "cause": "useEffect deps referenced bridgeStatus/sportBundle/selected before declaration",
+      "fix": "moved effect after declarations in AtmosphereLabRoot.jsx",
+      "status": "fixed_observed_chromium"
+    },
+    "metricsSample": {
+      "firstUsefulMs": 50,
+      "shellReadyMs": 792,
+      "layers": { "immediate": "ready", "interactive": "ready", "media": "ready", "sport": "ready" }
+    }
+  },
+  "F_perf": {
+    "PERF-01": "NO-GO — 30min runner not executed this pass"
+  },
+  "newIds": {
+    "UNLOCK-25": "P1 U10 Momentum Legacy",
+    "UNLOCK-26": "P1 exact historical module reuse",
+    "UNLOCK-27": "P1 historical code UI selectable",
+    "UNLOCK-28": "P1 independent screen/button/panel",
+    "UNLOCK-29": "P0 handoff not authorization",
+    "UNLOCK-30": "P0 historical Chromium tests complete",
+    "MUT-04": "P0 Chromium real persistence",
+    "MUT-05": "P0 QuietQuest real engine",
+    "MUT-06": "P0 full annex store isolation",
+    "LOAD-08": "P1 Legacy loading reused",
+    "LOAD-09": "P1 experimental loading real signals"
+  },
+  "proofFiles": [
+    "proof/r018_u10_unlock_studio.png",
+    "proof/r018_lab_calendar_session.png"
+  ],
+  "userInstructions": {
+    "preview": "http://localhost:3001/?atmosphereLab=1&atmosphereLockPreview=1",
+    "experimentalLock": "http://localhost:3001/?atmosphereLab=1&atmosphereExperimentalLock=1",
+    "isolatedMutateIdb": "http://localhost:3001/?atmosphereLab=1&atmosphereMutateIdb=1",
+    "notes": [
+      "Aperçu ne déverrouille jamais et n'écrit pas le profil personnel.",
+      "Mutations live canMutate restent false sans autorisation utilisateur.",
+      "Ne pas demander ni saisir le code personnel pour les preuves."
+    ]
+  }
+}

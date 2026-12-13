@@ -1,0 +1,621 @@
+{
+  "mission": "R023-PERF-01",
+  "startedAt": "2026-12-12T23:15:46.476Z",
+  "updatedAt": "2026-12-12T23:29:58.554Z",
+  "targetMinutes": 30,
+  "url": "http://127.0.0.1:3001/?atmosphereLab=1",
+  "navOk": true,
+  "navError": null,
+  "hmR": true,
+  "note": "URL :3001 — probablement HMR; rejouer sur preview :4173 pour preuve stable",
+  "samples": [
+    {
+      "at": "2026-12-12T23:15:54.377Z",
+      "elapsedMin": 0,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 200,
+        "frameP50": 16.799999997019768,
+        "frameP95": 49.80000000447035,
+        "frameP99": 138,
+        "longTasks": 3,
+        "longTasksRecent": [
+          {
+            "duration": 474,
+            "start": 2488
+          },
+          {
+            "duration": 66,
+            "start": 3698
+          },
+          {
+            "duration": 65,
+            "start": 3775
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:16:54.501Z",
+      "elapsedMin": 1.13,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 3613,
+        "frameP50": 16.700000002980232,
+        "frameP95": 61.80000000447035,
+        "frameP99": 254.30000000447035,
+        "longTasks": 25,
+        "longTasksRecent": [
+          {
+            "duration": 53,
+            "start": 64083
+          },
+          {
+            "duration": 53,
+            "start": 64142
+          },
+          {
+            "duration": 58,
+            "start": 64279
+          },
+          {
+            "duration": 58,
+            "start": 64459
+          },
+          {
+            "duration": 56,
+            "start": 64774
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:17:54.885Z",
+      "elapsedMin": 2.14,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 6788,
+        "frameP50": 16.799999997019768,
+        "frameP95": 31.099999994039536,
+        "frameP99": 101.5,
+        "longTasks": 85,
+        "longTasksRecent": [
+          {
+            "duration": 92,
+            "start": 124384
+          },
+          {
+            "duration": 144,
+            "start": 124917
+          },
+          {
+            "duration": 57,
+            "start": 125070
+          },
+          {
+            "duration": 80,
+            "start": 125175
+          },
+          {
+            "duration": 99,
+            "start": 125262
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:18:56.428Z",
+      "elapsedMin": 3.17,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 10093,
+        "frameP50": 16.700000002980232,
+        "frameP95": 18.100000001490116,
+        "frameP99": 21.700000002980232,
+        "longTasks": 141,
+        "longTasksRecent": [
+          {
+            "duration": 58,
+            "start": 138376
+          },
+          {
+            "duration": 66,
+            "start": 138527
+          },
+          {
+            "duration": 121,
+            "start": 138822
+          },
+          {
+            "duration": 65,
+            "start": 139031
+          },
+          {
+            "duration": 61,
+            "start": 151612
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:19:56.496Z",
+      "elapsedMin": 4.17,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 9676,
+        "frameP50": 16.700000002980232,
+        "frameP95": 24.5,
+        "frameP99": 37.80000000447035,
+        "longTasks": 141,
+        "longTasksRecent": [
+          {
+            "duration": 58,
+            "start": 138376
+          },
+          {
+            "duration": 66,
+            "start": 138527
+          },
+          {
+            "duration": 121,
+            "start": 138822
+          },
+          {
+            "duration": 65,
+            "start": 139031
+          },
+          {
+            "duration": 61,
+            "start": 151612
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:20:57.430Z",
+      "elapsedMin": 5.17,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 8175,
+        "frameP50": 16.799999997019768,
+        "frameP95": 68.09999999403954,
+        "frameP99": 120.90000000596046,
+        "longTasks": 277,
+        "longTasksRecent": [
+          {
+            "duration": 79,
+            "start": 306010
+          },
+          {
+            "duration": 53,
+            "start": 306227
+          },
+          {
+            "duration": 92,
+            "start": 306327
+          },
+          {
+            "duration": 61,
+            "start": 306514
+          },
+          {
+            "duration": 57,
+            "start": 306636
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:21:57.457Z",
+      "elapsedMin": 6.18,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 11602,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18,
+        "frameP99": 18.399999998509884,
+        "longTasks": 308,
+        "longTasksRecent": [
+          {
+            "duration": 91,
+            "start": 316010
+          },
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:22:57.472Z",
+      "elapsedMin": 7.18,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 11195,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18.100000001490116,
+        "frameP99": 18.599999994039536,
+        "longTasks": 308,
+        "longTasksRecent": [
+          {
+            "duration": 91,
+            "start": 316010
+          },
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:23:57.501Z",
+      "elapsedMin": 8.18,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 10796,
+        "frameP50": 16.600000001490116,
+        "frameP95": 17.600000001490116,
+        "frameP99": 19.900000005960464,
+        "longTasks": 308,
+        "longTasksRecent": [
+          {
+            "duration": 91,
+            "start": 316010
+          },
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:24:57.517Z",
+      "elapsedMin": 9.18,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 10389,
+        "frameP50": 16.600000001490116,
+        "frameP95": 17.799999997019768,
+        "frameP99": 18.200000002980232,
+        "longTasks": 309,
+        "longTasksRecent": [
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          },
+          {
+            "duration": 70,
+            "start": 495683
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:25:58.379Z",
+      "elapsedMin": 10.18,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 9990,
+        "frameP50": 16.600000001490116,
+        "frameP95": 17.700000002980232,
+        "frameP99": 18.69999999552965,
+        "longTasks": 309,
+        "longTasksRecent": [
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          },
+          {
+            "duration": 70,
+            "start": 495683
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:26:58.391Z",
+      "elapsedMin": 11.2,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 9639,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18.100000001490116,
+        "frameP99": 18.899999998509884,
+        "longTasks": 309,
+        "longTasksRecent": [
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          },
+          {
+            "duration": 70,
+            "start": 495683
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:27:58.403Z",
+      "elapsedMin": 12.2,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 9237,
+        "frameP50": 16.600000001490116,
+        "frameP95": 17.799999997019768,
+        "frameP99": 18.30000000447035,
+        "longTasks": 309,
+        "longTasksRecent": [
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          },
+          {
+            "duration": 70,
+            "start": 495683
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:28:58.492Z",
+      "elapsedMin": 13.2,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 8840,
+        "frameP50": 16.600000001490116,
+        "frameP95": 18.100000001490116,
+        "frameP99": 21.600000001490116,
+        "longTasks": 309,
+        "longTasksRecent": [
+          {
+            "duration": 55,
+            "start": 316456
+          },
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          },
+          {
+            "duration": 70,
+            "start": 495683
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T23:29:58.554Z",
+      "elapsedMin": 14.2,
+      "rest": {
+        "ok": false,
+        "error": "URL is not a constructor"
+      },
+      "perf": {
+        "frameCount": 8428,
+        "frameP50": 16.69999999552965,
+        "frameP95": 18.399999998509884,
+        "frameP99": 20.099999994039536,
+        "longTasks": 310,
+        "longTasksRecent": [
+          {
+            "duration": 110,
+            "start": 316545
+          },
+          {
+            "duration": 109,
+            "start": 316677
+          },
+          {
+            "duration": 54,
+            "start": 349247
+          },
+          {
+            "duration": 70,
+            "start": 495683
+          },
+          {
+            "duration": 51,
+            "start": 800013
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 202.2,
+          "totalJSHeapMB": 227.9
+        }
+      }
+    }
+  ],
+  "status": "running"
+}

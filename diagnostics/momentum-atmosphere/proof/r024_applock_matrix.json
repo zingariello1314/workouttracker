@@ -1,0 +1,150 @@
+{
+  "mission": "R024-APPLOCK",
+  "capturedAt": "2026-12-13T02:34:54.389Z",
+  "origin": "http://127.0.0.1:3010",
+  "profile": "chromium ephemeral temp — identité de test créée dans ce profil uniquement",
+  "personalAccount": false,
+  "emailRecovery": "non exécuté (proxy /api/app-lock → backend personnel :8000)",
+  "passed": 13,
+  "failed": 0,
+  "firstDivergence": null,
+  "cases": [
+    {
+      "id": "identity",
+      "verdict": "PASS",
+      "observed": {
+        "username": "r024_mxl88o67",
+        "error": null,
+        "authMode": "local"
+      }
+    },
+    {
+      "id": "no-code",
+      "verdict": "PASS",
+      "observed": {
+        "before": true,
+        "after": "http://127.0.0.1:3010/",
+        "leftLab": true
+      }
+    },
+    {
+      "id": "pin4",
+      "verdict": "PASS",
+      "observed": {
+        "mode": "pin4",
+        "badError": "Code incorrect",
+        "unlocked": true,
+        "url": "http://127.0.0.1:3010/"
+      }
+    },
+    {
+      "id": "pin6",
+      "verdict": "PASS",
+      "observed": {
+        "mode": "pin6",
+        "badError": "Code incorrect",
+        "unlocked": true,
+        "url": "http://127.0.0.1:3010/"
+      }
+    },
+    {
+      "id": "alphanumeric",
+      "verdict": "PASS",
+      "observed": {
+        "mode": "alphanumeric",
+        "badError": "Code incorrect",
+        "unlocked": true,
+        "url": "http://127.0.0.1:3010/"
+      }
+    },
+    {
+      "id": "error",
+      "verdict": "PASS",
+      "observed": {
+        "errorText": "Code incorrect",
+        "dialog": true
+      }
+    },
+    {
+      "id": "lockout",
+      "verdict": "PASS",
+      "observed": {
+        "errorText": "Code incorrect | Réessayez dans 45s",
+        "lockoutRemainingMs": 44529
+      }
+    },
+    {
+      "id": "recovery",
+      "verdict": "PASS",
+      "observed": {
+        "badPasswordRejected": true,
+        "dialogGone": true,
+        "mode": "pin4",
+        "isLocked": false,
+        "emailChannel": "non exécuté — /api/app-lock proxy vers le backend :8000"
+      }
+    },
+    {
+      "id": "emergency-with-code",
+      "verdict": "PASS",
+      "observed": {
+        "pinVisible": true,
+        "url": "http://127.0.0.1:3010/?atmosphereOrigin=keep&atmosphereLab=1&atmosphereExperimentalLock=1"
+      }
+    },
+    {
+      "id": "emergency-no-code",
+      "verdict": "PASS",
+      "observed": {
+        "url": "http://127.0.0.1:3010/"
+      }
+    },
+    {
+      "id": "privacy",
+      "verdict": "PASS",
+      "observed": {
+        "tokenCleared": true,
+        "epochSet": true,
+        "lockedEvent": true,
+        "isLocked": true,
+        "mode": "pin4"
+      }
+    },
+    {
+      "id": "expiry",
+      "verdict": "PASS",
+      "observed": {
+        "isLocked": true,
+        "idleMinutes": 0.05,
+        "note": "idleMinutes 0.05 ≈ 3 s, contrôle toutes les 4 s, sans pointeur"
+      }
+    },
+    {
+      "id": "return-previous-screen",
+      "verdict": "PASS",
+      "observed": {
+        "url": "http://127.0.0.1:3010/?atmosphereOrigin=keep&atmosphereTransversal=1",
+        "applied": {
+          "tab": "today",
+          "scrollY": 320,
+          "filters": {
+            "sportSubTab": "today"
+          },
+          "scrollers": [
+            {
+              "key": "document",
+              "top": 320
+            },
+            {
+              "key": "main",
+              "top": 0
+            }
+          ],
+          "path": "/",
+          "at": 1797129286571
+        },
+        "scrollY": 320
+      }
+    }
+  ]
+}

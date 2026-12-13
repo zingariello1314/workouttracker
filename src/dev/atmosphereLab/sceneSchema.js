@@ -58,7 +58,7 @@ export const WIDGET_TYPES = {
     label: 'Edge Lighting',
     capabilities: ['fx', 'audio-reactive'],
     defaultSize: { w: 1, h: 1 },
-    variants: ['ambient', 'liquid', 'pulse', 'aurora', 'spectrum', 'minimal']
+    variants: ['ambient', 'liquid', 'liquid-wave', 'pulse', 'aurora', 'spectrum', 'minimal']
   },
   background: {
     id: 'background',
@@ -105,7 +105,7 @@ export const WIDGET_TYPES = {
     label: 'Déverrouiller',
     capabilities: ['shell', 'unlock-appearance'],
     defaultSize: { w: 0.22, h: 0.08 },
-    variants: ['U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'U07', 'U08', 'U09'],
+    variants: ['U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'U07', 'U08', 'U09', 'U10'],
     demoOnly: false
   }
 };
@@ -715,14 +715,36 @@ export function describeCollision([idA, idB, typeA, typeB]) {
   };
 }
 
-/** Bounding boxes 0..1 for collision hints (axis-aligned). */
-export function itemBounds(item) {
-  const w = item.w;
-  const h = item.h;
+/**
+ * Bounding boxes 0..1 pour collisions.
+ * R022 : inset « contenu » pour cadres translucides trop grands (lyrics / coverFlow / player)
+ * afin d’éviter les fausses collisions cadre vs contenu réellement occupé.
+ */
+export function itemBounds(item, { useContentInset = true } = {}) {
+  let w = item.w;
+  let h = item.h;
   const ax = item.anchor?.x === 'left' ? 0 : item.anchor?.x === 'right' ? 1 : 0.5;
   const ay = item.anchor?.y === 'top' ? 0 : item.anchor?.y === 'bottom' ? 1 : 0.5;
-  const left = item.x - w * ax;
-  const top = item.y - h * ay;
+  let left = item.x - w * ax;
+  let top = item.y - h * ay;
+  if (useContentInset) {
+    const inset =
+      typeof item.props?.contentInset === 'number'
+        ? item.props.contentInset
+        : item.type === 'lyrics'
+          ? 0.08
+          : item.type === 'coverFlow'
+            ? 0.06
+            : item.type === 'player'
+              ? 0.04
+              : 0;
+    if (inset > 0) {
+      left += w * inset;
+      top += h * inset;
+      w *= 1 - inset * 2;
+      h *= 1 - inset * 2;
+    }
+  }
   return { left, top, right: left + w, bottom: top + h, id: item.id, type: item.type };
 }
 

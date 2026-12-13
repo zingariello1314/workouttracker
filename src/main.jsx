@@ -23,6 +23,55 @@ function shouldMountAtmosphereLab() {
   return h === 'localhost' || h === '127.0.0.1'
 }
 
+/**
+ * R024 AXE 2 — boot expérimental réversible :
+ * Start → Lab (Loading Studio + signaux réels) → unlock → Accueil.
+ * Ne contourne jamais PIN / auth. OFF par défaut (flag query/localStorage).
+ */
+function maybeRedirectStartToAtmosphereBoot() {
+  if (typeof window === 'undefined') return false
+  try {
+    // Import dynamique évité au boot froid : logique alignée sur atmosphereBootFlags.js
+    const q = new URLSearchParams(window.location.search)
+    const h = window.location.hostname
+    const isDevHost = import.meta.env.DEV || h === 'localhost' || h === '127.0.0.1'
+    if (!isDevHost) return false
+
+    if (q.get('atmosphereBoot') === '1') {
+      try { window.localStorage.setItem('momentum.atmosphere.bootFlow', '1') } catch { /* ignore */ }
+    } else if (q.get('atmosphereBoot') === '0') {
+      try {
+        window.localStorage.removeItem('momentum.atmosphere.bootFlow')
+        window.sessionStorage.removeItem('momentum.atmosphere.bootDone')
+      } catch { /* ignore */ }
+    }
+    if (q.get('atmosphereTransversal') === '1') {
+      try { window.localStorage.setItem('momentum.atmosphere.transversal', '1') } catch { /* ignore */ }
+    } else if (q.get('atmosphereTransversal') === '0') {
+      try { window.localStorage.removeItem('momentum.atmosphere.transversal') } catch { /* ignore */ }
+    }
+
+    const bootOn =
+      q.get('atmosphereBoot') === '1' ||
+      (q.get('atmosphereBoot') !== '0' && window.localStorage.getItem('momentum.atmosphere.bootFlow') === '1')
+    if (!bootOn) return false
+    if (q.get('atmosphereLab') === '1') return false
+    if (q.get('anatomyPreviewCapture') === '1') return false
+    if (q.has('code') || q.has('state') || q.has('error') || q.has('returnAtmosphere')) return false
+    if (window.location.pathname !== '/') return false
+    try {
+      if (window.sessionStorage.getItem('momentum.atmosphere.bootDone') === '1') return false
+      if (window.sessionStorage.getItem('momentum.atmosphere.unlockHandoff')) return false
+    } catch { /* ignore */ }
+
+    const next = `${window.location.origin}/?atmosphereLab=1&atmosphereBoot=1&atmosphereExperimentalLock=1`
+    window.location.replace(next)
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** DATA-03/04 : IndexedDB isolé — aligner le Lab sur l’origin habituelle (localhost). */
 function redirectAtmosphereLabOriginIfNeeded() {
   if (typeof window === 'undefined') return false
@@ -262,11 +311,40 @@ if (typeof window !== 'undefined') {
 
 const rootEl = document.getElementById('root')
 
-if (shouldMountAtmosphereLab()) {
+if (typeof window !== 'undefined') {
+  window.__MOMENTUM_BOOT__ = {
+    atmosphereLab: shouldMountAtmosphereLab(),
+    anatomy: shouldMountAnatomyPreviewCapture(),
+    href: window.location.href,
+    hasRoot: Boolean(rootEl),
+    at: Date.now()
+  }
+}
+
+if (maybeRedirectStartToAtmosphereBoot()) {
+  window.__MOMENTUM_BOOT__.phase = 'redirect-boot-lab'
+} else if (shouldMountAtmosphereLab()) {
   if (!redirectAtmosphereLabOriginIfNeeded()) {
-    import('./dev/atmosphereLab/AtmosphereLabRoot.jsx').then(({ default: AtmosphereLabRoot }) => {
-      ReactDOM.createRoot(rootEl).render(<AtmosphereLabRoot />)
-    })
+    window.__MOMENTUM_BOOT__.phase = 'importing-lab'
+    import('./dev/atmosphereLab/AtmosphereLabRoot.jsx')
+      .then(({ default: AtmosphereLabRoot }) => {
+        window.__MOMENTUM_BOOT__.phase = 'rendering-lab'
+        ReactDOM.createRoot(rootEl).render(<AtmosphereLabRoot />)
+        window.__MOMENTUM_BOOT__.phase = 'lab-mounted'
+      })
+      .catch((err) => {
+        window.__MOMENTUM_BOOT__.phase = 'lab-failed'
+        window.__MOMENTUM_BOOT__.error = String(err && (err.stack || err.message || err))
+        console.error('[AtmosphereLab] mount failed', err)
+        if (rootEl) {
+          rootEl.innerHTML =
+            '<div style="padding:24px;font:14px/1.4 system-ui;color:#f8fafc;background:#0f172a;min-height:100vh">' +
+            '<h1 style="margin:0 0 8px">Atmosphere Lab — échec de chargement</h1>' +
+            '<pre style="white-space:pre-wrap;color:#fda4af">' +
+            String(err && (err.stack || err.message || err)) +
+            '</pre></div>'
+        }
+      })
   }
 } else if (shouldMountAnatomyPreviewCapture()) {
   import('./dev/AnatomyPreviewCaptureRoot.jsx').then(({ default: AnatomyPreviewCaptureRoot }) => {

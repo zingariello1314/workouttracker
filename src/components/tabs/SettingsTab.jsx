@@ -44,6 +44,7 @@ import AppBackgroundSettings from './SettingsTab/components/AppBackgroundSetting
 import XpAppearanceSettings from './SettingsTab/components/XpAppearanceSettings';
 import HomeAppearanceSettings from './SettingsTab/components/HomeAppearanceSettings';
 import CalendarMonthTilesSettings from './SettingsTab/components/CalendarMonthTilesSettings';
+import AtmosphereExperimentalSettings from './SettingsTab/components/AtmosphereExperimentalSettings';
 import PrayerLocationSettings from './SettingsTab/components/PrayerLocationSettings';
 import InfoCards from './SettingsTab/components/InfoCards';
 import DataCleanupSection from './SettingsTab/components/DataCleanupSection';
@@ -81,6 +82,7 @@ const SETTINGS_SECTIONS = [
   { id: 'settings-garmin', label: 'Garmin', searchText: 'garmin montre sync synchronisation backfill source comptes multi montres deviceid paramètres' },
   { id: 'settings-verrou', label: 'Verrouillage', searchText: 'verrouillage cadenas code pin mot de passe inactivité sécurité confidentialité session' },
   { id: 'settings-apparence', label: 'Apparence', searchText: 'apparence fond application ambiance visuel arrière-plan animé statique momentum shader thème calendrier mois tuiles blocs course pas reps kcal ordre glisser barre xp sport couleur accent nutrition onglets infos détail hud page accueil widgets navigation robot preset personnalisation' },
+  { id: 'settings-atmosphere', label: 'Atmosphere expérimental', searchText: 'atmosphere expérimental écran historique chargement déverrouiller bouton pin panneau accès rapide raccourci transversal overlay lab' },
   { id: 'settings-fonds-ecran', label: 'Fonds d\'écran', searchText: 'fond écran accueil verrouillage arrière-plan wallpaper lock home rotation images bannière' },
   { id: 'settings-carte', label: 'Carte profil', searchText: 'carte profil image handle username bannière sidebar logo' },
   { id: 'settings-bannieres', label: 'Bannières', searchText: 'bannières bannière import export rotation' },
@@ -654,6 +656,12 @@ const SettingsTab = () => {
           <XpAppearanceSettings />
           <HomeAppearanceSettings />
           <CalendarMonthTilesSettings />
+        </div>
+        )}
+
+        {isSectionVisible('settings-atmosphere') && (
+        <div id="settings-atmosphere" className="scroll-mt-4">
+          <AtmosphereExperimentalSettings />
         </div>
         )}
 

@@ -1,0 +1,1 @@
+import{r as a}from"./spline-3d2e1144.js";import{mY as o,mZ as t}from"./index-9d3d3c64.js";var p=["axis"],l=a.forwardRef((r,e)=>a.createElement(o,{chartName:"ComposedChart",defaultTooltipEventType:"axis",validateTooltipEventTypes:p,tooltipPayloadSearcher:t,categoricalChartProps:r,ref:e}));export{l as C};
