@@ -32,6 +32,11 @@ export function estimateCalendarChromePx({
   return h;
 }
 
+/** Pied de mois — récap Sport replié (CAL-34). */
+export function monthSportStatsFootPx(showMonthStats) {
+  return showMonthStats ? 28 : 0;
+}
+
 export function monthHeaderChromePx(density, headerMode = 'standard') {
   if (headerMode === 'compact' || density === 'compact') return 22; // titre seul, weekdays plus petits
   return 34; // titre + weekdays
@@ -42,13 +47,15 @@ export function requiredMonthSize({
   weekRows = 6,
   density = 'standard',
   headerMode = 'standard',
-  gap = null
+  gap = null,
+  showMonthStats = false
 } = {}) {
   const g = gap != null ? gap : density === 'compact' || headerMode === 'compact' ? 1 : 2;
   const mChrome = monthHeaderChromePx(density, headerMode);
+  const mFoot = monthSportStatsFootPx(showMonthStats);
   const width = 7 * cellPx + 6 * g;
-  const height = mChrome + weekRows * cellPx + (weekRows - 1) * g;
-  return { width, height, gap: g, monthHeaderChrome: mChrome };
+  const height = mChrome + weekRows * cellPx + (weekRows - 1) * g + mFoot;
+  return { width, height, gap: g, monthHeaderChrome: mChrome, monthFoot: mFoot };
 }
 
 /** Périodes supportées (CAL-29) — 1..8 mois civils. */
@@ -101,9 +108,9 @@ function candidateLayoutIds(monthCount) {
 /**
  * Cellule candidate qui tient dans un slot SANS forcer le minimum.
  */
-function rawCellForSlot({ slotW, slotH, density, headerMode, weekRows }) {
+function rawCellForSlot({ slotW, slotH, density, headerMode, weekRows, showMonthStats = false }) {
   const g = density === 'compact' || headerMode === 'compact' ? 1 : 2;
-  const mChrome = monthHeaderChromePx(density, headerMode);
+  const mChrome = monthHeaderChromePx(density, headerMode) + monthSportStatsFootPx(showMonthStats);
   const byW = Math.floor((Math.max(0, slotW) - g * 6) / 7);
   const byH = Math.floor((Math.max(0, slotH - mChrome) - g * (weekRows - 1)) / weekRows);
   return { byW, byH, raw: Math.min(byW, byH), gap: g };
@@ -119,14 +126,15 @@ export function compositionIntrinsicSize({
   weekRowsByMonth,
   density,
   headerMode,
-  gapMonths = 10
+  gapMonths = 10,
+  showMonthStats = false
 }) {
   const weeks = Array.isArray(weekRowsByMonth)
     ? weekRowsByMonth.map((n) => Math.min(6, Math.max(4, Number(n) || 6)))
     : Array.from({ length: monthCount }, () => 6);
 
   const sizes = weeks.map((wr) =>
-    requiredMonthSize({ cellPx, weekRows: wr, density, headerMode })
+    requiredMonthSize({ cellPx, weekRows: wr, density, headerMode, showMonthStats })
   );
   const { cols, rows } = layoutGeometry(layoutId, monthCount);
   const gap = sizes[0]?.gap ?? 2;
@@ -211,17 +219,24 @@ function scoreCandidate(c) {
 }
 
 /**
- * Densité d’en-tête → richesse des marqueurs d’activité.
- * Compact peut condenser ; Standard/Détaillé doivent montrer les barres dès que possible.
+ * Richesse des marqueurs (CAL-33) — indépendante de la densité d’en-tête.
+ * markersMode: compact | standard | detailed
+ * Retour rendu: thin-stripe | dot-stripe | stripes (+ physicalOnly côté widget)
  */
-export function resolveMarkerMode(cellPx, headerMode = 'standard') {
+export function resolveMarkerMode(cellPx, markersMode = 'standard') {
   const px = Number(cellPx) || 0;
-  if (headerMode === 'compact' || px < 20) return 'thin-stripe';
-  if (headerMode === 'detailed') return px < 22 ? 'dot-stripe' : 'stripes';
-  // standard
+  const mode = markersMode === 'compact' || markersMode === 'detailed' ? markersMode : 'standard';
+  if (mode === 'compact' || px < 20) return 'thin-stripe';
+  if (mode === 'detailed') return px < 22 ? 'dot-stripe' : 'stripes';
+  // standard — véritables barres dès que la case le permet
   if (px < 22) return 'thin-stripe';
   if (px < 26) return 'dot-stripe';
   return 'stripes';
+}
+
+/** Standard = activités physiques (+GTG) ; Détaillé = catégories Sport complètes (sommeil, étirements…). */
+export function resolveMarkerPhysicalOnly(markersMode = 'standard') {
+  return markersMode !== 'detailed';
 }
 
 /**
@@ -235,13 +250,17 @@ export function resolveCalendarComposition({
   preferLayout = null,
   layoutMode = 'auto', // 'auto' | 'manual'
   densityHint = null,
-  headerMode = 'standard', // compact | standard | detailed
+  headerMode = 'standard', // compact | standard | detailed — densité chrome
+  markersMode = 'standard', // compact | standard | detailed — richesse marqueurs (CAL-33)
   showControls = true,
   showTotals = true,
   showRamp = true,
+  showMonthStats = false, // CAL-34 — opt-in (widget : statsMode !== 'none')
   chromeMeasuredPx = null
 } = {}) {
   const mc = clampMonthCount(monthCount);
+  const markers =
+    markersMode === 'compact' || markersMode === 'detailed' ? markersMode : 'standard';
   const density =
     densityHint ||
     (headerMode === 'compact' || height < 200
@@ -282,7 +301,8 @@ export function resolveCalendarComposition({
       slotH: slotHApprox,
       density,
       headerMode,
-      weekRows: maxWeeks
+      weekRows: maxWeeks,
+      showMonthStats
     });
 
     let cellPx;
@@ -305,7 +325,8 @@ export function resolveCalendarComposition({
       weekRowsByMonth: weeks,
       density,
       headerMode,
-      gapMonths
+      gapMonths,
+      showMonthStats
     });
 
     const requiresVerticalScroll = intrinsic.contentH > viewportH + 1;
@@ -341,12 +362,13 @@ export function resolveCalendarComposition({
   // CAL-26 : mode manuel — conserver la disposition choisie
   if (layoutMode === 'manual' && preferLayout && candidateIds.includes(preferLayout)) {
     const chosen = buildOne(preferLayout);
-    const markerMode = resolveMarkerMode(chosen.cellPx, headerMode);
+    const markerMode = resolveMarkerMode(chosen.cellPx, markers);
     return finalize(chosen, {
       mc,
       density,
       chromePx,
       headerMode,
+      markersMode: markers,
       layoutMode,
       preferLayout,
       scored,
@@ -358,15 +380,15 @@ export function resolveCalendarComposition({
   scored.sort((a, b) => b.score - a.score);
   const best = scored[0] || buildOne(mc === 1 ? 'stack-1' : 'stack');
 
-  // Marqueurs : jamais « none » pour l'activité (CAL-25)
-  // Standard/Détaillé : privilégier les véritables barres dès que la cellule le permet.
-  const markerMode = resolveMarkerMode(best.cellPx, headerMode);
+  // Marqueurs : jamais « none » pour l'activité (CAL-25) — pilotés par markersMode (CAL-33)
+  const markerMode = resolveMarkerMode(best.cellPx, markers);
 
   return finalize(best, {
     mc,
     density,
     chromePx,
     headerMode,
+    markersMode: markers,
     layoutMode,
     preferLayout,
     scored,
@@ -403,6 +425,8 @@ function finalize(best, ctx) {
       : null,
     hideRamp: ctx.headerMode !== 'detailed',
     hideControls: ctx.headerMode === 'compact' || ctx.density === 'compact',
+    markersMode: ctx.markersMode || 'standard',
+    markerPhysicalOnly: resolveMarkerPhysicalOnly(ctx.markersMode || 'standard'),
     markerMode: ctx.markerMode,
     gridTemplateRows: best.gridTemplateRows,
     gridTemplateColumns: best.gridTemplateColumns,

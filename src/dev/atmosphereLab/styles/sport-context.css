@@ -1,0 +1,80 @@
+/* styles/sport-context.css — L3080–3156 monolithe historique
+ * Sport context banner + compact empty states
+ */
+/* DATA-03/04 + EMPTY-01 — contexte métier / états compact */
+.atm-sport-context-banner {
+  position: absolute;
+  top: 52px;
+  left: 12px;
+  right: 12px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: oklch(0.22 0.04 40 / 0.88);
+  border: 1px solid oklch(0.7 0.12 50 / 0.45);
+  color: oklch(0.96 0.02 90);
+  font-size: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.atm-sport-context-banner strong {
+  font-size: 13px;
+}
+
+.atm-sport-context-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.atm-sport-details summary {
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.atm-sport-details code,
+.atm-cal-tech {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  opacity: 0.8;
+  word-break: break-all;
+}
+
+.atm-cal-unavailable.is-compact,
+.atm-session-unavailable.is-compact,
+.atm-sport-widget.is-compact {
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+}
+
+.atm-cal-unavailable.is-compact p,
+.atm-session-unavailable.is-compact p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.atm-cal-unavailable-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.atm-sport-controls.is-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atm-sport-controls.is-compact .atm-select {
+  min-width: 0;
+  flex: 1 1 96px;
+}

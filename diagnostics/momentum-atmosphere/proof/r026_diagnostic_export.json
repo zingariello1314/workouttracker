@@ -1,0 +1,44 @@
+{
+  "round": "R026",
+  "updatedAt": "2026-12-13T06:55:00+01:00",
+  "commits": false,
+  "prodAtmosphere": false,
+  "mod01": {
+    "verdict": "GO",
+    "cssCascadeSelectors": { "bak": 494, "mod": 494, "mismatch": 0 },
+    "lines": {
+      "atmosphereLab.css": { "before": 3603, "after": 25, "modules": 21 },
+      "AtmosphereLabRoot.jsx": { "before": 1672, "after": 1316 },
+      "SceneStudio.jsx": { "before": 1221, "after": 444 },
+      "AtmosphereStage.jsx": { "before": 793, "after": 541 },
+      "LyricsPanel.jsx": { "before": 669, "after": 581 },
+      "sportDataGateway.js": { "before": 735, "after": 343 }
+    }
+  },
+  "axe1_calendar": {
+    "verdict": "CODE_GO",
+    "chromiumParityPending": true,
+    "cal33_markersMode": true,
+    "cal34_monthSportStats": true,
+    "cal35_dayConsultRemoved": true
+  },
+  "axe2_applock": {
+    "verdict": "CODE_GO_PENDING_MATRIX",
+    "noAccountPasswordServerReauth": true,
+    "transversalMountFix": true
+  },
+  "axe3_audio": {
+    "verdict": "CODE_GO",
+    "hookExtracted": true,
+    "idleLevelZero": true,
+    "edgeDefaultsIdle": true,
+    "chromiumRealCapturePending": true
+  },
+  "axe4": {
+    "verdict": "PARTIAL",
+    "unitTestsPass": true,
+    "wsLogScrubAtmosphere": "clean",
+    "spaRootFallbackPlugin": true,
+    "spaRootNeedsViteRestart": true
+  }
+}

@@ -180,7 +180,9 @@ const LockForgotRecovery = ({ isOpen, onClose, defaultEmail, lockMode }) => {
         if (out.error === 'BAD_MAIN_PASSWORD') {
           setErr('Mot de passe du compte incorrect.');
         } else if (out.error === 'NO_ACCOUNT_PASSWORD') {
-          setErr('Ce compte n’a pas de mot de passe enregistré. Utilisez l’onglet e-mail ou créez un mot de passe dans Paramètres.');
+          setErr(
+            'Impossible de vérifier le mot de passe du compte (mode local sans hash). Utilisez l’onglet e-mail, ou reconnectez-vous si l’auth serveur est active.'
+          );
         } else {
           setErr(out.error || 'Échec de la réinitialisation.');
         }

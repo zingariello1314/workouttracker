@@ -1,0 +1,397 @@
+/* styles/studio-controls.css — L2078–2471 monolithe historique
+ * Studio shell, tabs, fields, layers list, lib tiles
+ */
+.atm-lyrics-root[data-fit='tight'] .atm-lyrics-active {
+  /* Phrase active prioritaire — pas de coupe ellipsis silencieuse */
+  overflow: visible;
+}
+
+.atm-studio {
+  --studio-bg: oklch(0.16 0.01 95 / 0.96);
+  --studio-line: oklch(1 0 0 / 0.08);
+  --studio-accent: oklch(0.82 0.06 85);
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--atm-studio-w, min(420px, 40vw));
+  z-index: 18;
+  overflow: hidden;
+  padding: 0;
+  background: var(--studio-bg);
+  border-left: 1px solid var(--studio-line);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  color: oklch(0.92 0.01 95);
+}
+
+.atm-studio-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 14px 20px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.atm-studio-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 10px;
+  background: var(--studio-bg);
+  border-bottom: 1px solid var(--studio-line);
+  flex-shrink: 0;
+}
+
+.atm-studio-foot {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--studio-line);
+  background: oklch(0.14 0.01 95 / 0.98);
+}
+
+.atm-studio-foot .atm-btn-primary {
+  background: color-mix(in oklab, var(--studio-accent) 28%, transparent);
+  border-color: color-mix(in oklab, var(--studio-accent) 55%, transparent);
+}
+
+.atm-dirty-dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: oklch(0 0 0 / 0.55);
+  padding: 24px;
+}
+
+.atm-dirty-dialog-card {
+  width: min(360px, 92vw);
+  padding: 18px;
+  border-radius: 14px;
+  background: oklch(0.18 0.015 95);
+  border: 1px solid oklch(1 0 0 / 0.12);
+  display: grid;
+  gap: 12px;
+  color: oklch(0.94 0.01 95);
+}
+
+.atm-dirty-dialog-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: oklch(0.78 0.02 95);
+}
+
+.atm-dirty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.atm-studio-title {
+  display: grid;
+  gap: 6px;
+}
+
+.atm-studio h2,
+.atm-studio h3,
+.atm-studio h4 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: oklch(0.7 0.02 95);
+  font-weight: 600;
+}
+
+.atm-scene-name {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+}
+
+.atm-scene-name:focus {
+  outline: none;
+  border-bottom-color: var(--studio-accent);
+}
+
+.atm-studio-toolbar,
+.atm-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atm-studio-tabs {
+  flex-shrink: 0;
+  padding: 0 14px 8px;
+  border-bottom: 1px solid var(--studio-line);
+}
+
+.atm-studio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.atm-tab,
+.atm-btn,
+.atm-chip,
+.atm-lib-tile,
+.atm-style-tile,
+.atm-scene-card,
+.atm-cand,
+.atm-layer-select,
+.atm-icon-btn {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--studio-line);
+  background: oklch(1 0 0 / 0.04);
+  border-radius: 8px;
+}
+
+.atm-tab {
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.atm-tab[data-on='1'],
+.atm-chip[data-on='1'],
+.atm-style-tile[data-on='1'],
+.atm-scene-card[data-on='1'],
+.atm-cand[data-on='1'],
+.atm-layer-row[data-on='1'],
+.atm-wall-thumb[data-on='1'] {
+  border-color: color-mix(in oklab, var(--studio-accent) 55%, transparent);
+  background: color-mix(in oklab, var(--studio-accent) 16%, transparent);
+}
+
+.atm-btn {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.atm-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.atm-btn-primary {
+  background: color-mix(in oklab, var(--studio-accent) 22%, transparent);
+}
+
+.atm-chip {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.atm-chip-danger {
+  border-color: oklch(0.55 0.12 25 / 0.5);
+  color: oklch(0.78 0.1 25);
+}
+
+.atm-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  font-size: 12px;
+}
+
+.atm-studio-section {
+  display: grid;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--studio-line);
+}
+
+.atm-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.atm-field-label {
+  color: oklch(0.72 0.02 95);
+  font-size: 11px;
+}
+
+.atm-field-hint,
+.atm-muted,
+.atm-unit {
+  font-size: 11px;
+  color: oklch(0.62 0.02 95);
+}
+
+.atm-select,
+.atm-num,
+.atm-file {
+  width: 100%;
+  font: inherit;
+  font-size: 12px;
+  color: oklch(0.92 0.02 95);
+  background: oklch(0.2 0.02 95);
+  border: 1px solid var(--studio-line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  color-scheme: dark;
+}
+.atm-select option {
+  color: oklch(0.92 0.02 95);
+  background-color: oklch(0.2 0.02 95);
+}
+
+.atm-num {
+  width: 72px;
+}
+
+.atm-range {
+  width: 100%;
+  accent-color: var(--studio-accent);
+  height: 4px;
+}
+
+.atm-slider-row {
+  display: grid;
+  gap: 4px;
+}
+
+.atm-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.atm-slider-val {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.atm-scene-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.atm-scene-card {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 8px;
+}
+
+.atm-scene-card-preview {
+  height: 48px;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, oklch(0.35 0.04 250), oklch(0.22 0.03 40)),
+    oklch(0.2 0.02 95);
+}
+
+.atm-scene-card-preview[data-preset='music'] {
+  background: linear-gradient(145deg, oklch(0.3 0.08 40), oklch(0.18 0.04 280));
+}
+
+.atm-scene-card-preview[data-preset='lyrics-focus'] {
+  background: linear-gradient(160deg, oklch(0.28 0.06 85), oklch(0.16 0.02 95));
+}
+
+.atm-scene-card strong {
+  font-size: 12px;
+}
+
+.atm-scene-card small,
+.atm-lib-tile small {
+  opacity: 0.65;
+  font-size: 10px;
+}
+
+.atm-lib-grid,
+.atm-style-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.atm-lib-tile,
+.atm-style-tile {
+  padding: 10px 8px;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+}
+
+.atm-style-sample {
+  display: block;
+  font-size: 13px;
+  line-height: 1.25;
+  opacity: 0.92;
+  min-height: 2.4em;
+}
+
+.atm-lib-tile[data-demo='1'] {
+  opacity: 0.55;
+}
+
+.atm-layer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.atm-layer-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 2px;
+}
+
+.atm-layer-select {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  width: 100%;
+}
+
+.atm-layer-name {
+  font-size: 12px;
+}
+
+.atm-layer-meta {
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+.atm-layer-actions {
+  display: flex;
+  gap: 2px;
+}

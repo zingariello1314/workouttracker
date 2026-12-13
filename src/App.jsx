@@ -711,10 +711,11 @@ const WorkoutTrackerContent = () => {
           </Suspense>
         )}
 
-        {/* R025 — accès transversal (portail body, z sous App Lock). Aucun handoff.
-            Monté aussi sur home : accès rapide SPEC + Sport/Analyse via setActiveTab.
-            Exclu auth/pricing uniquement. */}
-        {activeTab !== 'auth' && activeTab !== 'pricing' ? (
+        {/* R025/R026 — accès transversal (portail body, z sous App Lock). Aucun handoff.
+            Monté dès que l’UI principale est accessible (y compris home / today).
+            Exclu pricing ; auth exclu seulement si non authentifié (évite faux négatif
+            return-previous-screen quand l’onglet bascule encore). */}
+        {activeTab !== 'pricing' && !(activeTab === 'auth' && !isAuthenticated) ? (
           <React.Suspense fallback={null}>
             <AtmosphereTransversalEntryLazy />
           </React.Suspense>

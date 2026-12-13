@@ -1,0 +1,341 @@
+/* styles/sport-widgets.css — L1061–1398 monolithe historique
+ * Sport widgets, session, challenges, GTG, day consult
+ */
+.atm-sport-widget {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  color: var(--atm-text);
+  font-size: 12px;
+}
+
+.atm-sport-widget[data-surface='glass'] {
+  background: oklch(0.16 0.02 95 / 0.55);
+  border: 1px solid oklch(1 0 0 / 0.1);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+}
+
+.atm-sport-widget[data-surface='none'] {
+  background: transparent;
+  border: 0;
+}
+
+.atm-sport-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.atm-sport-head strong {
+  font-size: 13px;
+}
+
+.atm-sport-head small {
+  display: block;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.atm-sport-badge {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  border: 1px solid oklch(1 0 0 / 0.14);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+
+.atm-sport-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.atm-sport-controls .atm-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.atm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(14px, 1fr));
+  gap: 3px;
+  width: 100%;
+  min-height: 120px;
+}
+
+.atm-cal-cell {
+  border: 0;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  min-width: 14px;
+  min-height: 14px;
+  aspect-ratio: 1;
+  background: color-mix(in oklab, var(--atm-accent) 70%, oklch(0.35 0.04 140));
+}
+
+.atm-cal-cell[data-status='rest'] {
+  background: oklch(0.45 0.02 250 / 0.45);
+}
+
+.atm-cal-cell[data-status='none'] {
+  background: oklch(1 0 0 / 0.12);
+}
+
+.atm-cal-cell[data-status='partial'] {
+  background: color-mix(in oklab, var(--atm-accent) 40%, oklch(0.55 0.1 70));
+}
+
+.atm-cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.atm-cal-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--atm-accent) 35%, transparent);
+}
+
+.atm-cal-legend i:nth-child(3) {
+  background: color-mix(in oklab, var(--atm-accent) 55%, transparent);
+}
+.atm-cal-legend i:nth-child(4) {
+  background: color-mix(in oklab, var(--atm-accent) 75%, transparent);
+}
+.atm-cal-legend i:nth-child(5) {
+  background: var(--atm-accent);
+}
+
+.atm-cal-stats,
+.atm-cal-day {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* CAL-31 — consultation en tiroir bas, sans écraser durablement les semaines */
+.atm-cal-sport {
+  position: relative;
+}
+.atm-day-consult {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  z-index: 18;
+  margin-top: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: oklch(0.16 0.02 250 / 0.94);
+  border: 1px solid oklch(1 0 0 / 0.14);
+  box-shadow: 0 -8px 28px oklch(0 0 0 / 0.35);
+  display: grid;
+  gap: 8px;
+  max-height: min(38%, 220px);
+  overflow: auto;
+  backdrop-filter: blur(10px);
+}
+.atm-cal-sport:has(.atm-day-consult) .atm-cal-months {
+  padding-bottom: 8px;
+}
+.atm-day-consult-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.atm-day-consult-head strong {
+  display: block;
+  text-transform: capitalize;
+}
+.atm-day-consult-head small,
+.atm-day-consult-section h4 {
+  opacity: 0.75;
+  font-weight: 600;
+}
+.atm-day-consult-section {
+  display: grid;
+  gap: 6px;
+}
+.atm-day-consult-section h4 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.atm-day-consult-stats,
+.atm-day-consult-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.atm-day-consult-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid oklch(1 0 0 / 0.06);
+}
+.atm-day-consult[data-kind='gtg'] small {
+  opacity: 0.8;
+}
+
+.atm-session-list,
+.atm-challenge-list,
+.atm-gtg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.atm-session-row,
+.atm-challenge-row,
+.atm-gtg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: oklch(0 0 0 / 0.18);
+}
+
+.atm-session-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid oklch(1 0 0 / 0.18);
+  background: oklch(1 0 0 / 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+
+.atm-session-row[data-checked='1'] .atm-session-check {
+  background: color-mix(in oklab, var(--atm-accent) 35%, transparent);
+}
+
+.atm-session-meta,
+.atm-challenge-meta,
+.atm-gtg-meta {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.atm-session-meta-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.atm-gtg-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atm-session-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.atm-challenge-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 0.12);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.atm-challenge-bar i {
+  display: block;
+  height: 100%;
+  background: var(--atm-accent);
+}
+
+.atm-sport-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.atm-sport-notice {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.atm-session {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.atm-session-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  max-height: none;
+}
+
+.atm-session[data-density='extended'] .atm-session-list,
+.atm-session[data-density='standard'] .atm-session-list {
+  flex: 1;
+}
+
+.atm-session .atm-sport-actions {
+  position: sticky;
+  bottom: 0;
+  flex: 0 0 auto;
+  padding-top: 6px;
+  background: inherit;
+  z-index: 1;
+}
+
+.atm-session-list[data-scroll='1'] {
+  mask-image: linear-gradient(to bottom, #000 85%, transparent);
+}
+
+.atm-session[data-density='compact'] .atm-session-list {
+  gap: 2px;
+  justify-content: flex-start;
+}
+.atm-session[data-density='compact'] .atm-session-row {
+  min-height: 28px;
+  padding: 2px 0;
+}
+.atm-session[data-density='standard'] .atm-session-list {
+  gap: 4px;
+  justify-content: flex-start;
+}
+.atm-session[data-density='standard'] .atm-session-row {
+  min-height: 34px;
+}

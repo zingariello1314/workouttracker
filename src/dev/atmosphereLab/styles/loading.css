@@ -1,0 +1,130 @@
+/* styles/loading.css — L3383–3509 monolithe historique
+ * Loading Studio + boot indeterminate
+ */
+/* ��� Loading Studio (R017 / A4.2) ��� */
+.atm-loading-studio {
+  display: grid;
+  gap: 14px;
+  padding: 8px 4px 24px;
+}
+.atm-loading-studio header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-loading-preview {
+  display: grid;
+  gap: 8px;
+}
+.atm-loading-preview-stage {
+  position: relative;
+  min-height: 160px;
+  border-radius: 16px;
+  border: 1px dashed oklch(1 0 0 / 0.14);
+  background:
+    radial-gradient(ellipse at 40% 30%, color-mix(in oklab, var(--atm-accent) 18%, transparent), transparent 60%),
+    oklch(0.12 0.02 280 / 0.7);
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 20px;
+}
+.atm-loading-brand {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+.atm-loading-clock {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+.atm-loading-date {
+  font-size: 13px;
+  color: var(--atm-muted);
+}
+.atm-loading-line {
+  width: min(220px, 70%);
+  height: 2px;
+  border-radius: 99px;
+  background: oklch(1 0 0 / 0.12);
+  overflow: hidden;
+  margin: 8px auto 0;
+}
+.atm-loading-line span {
+  display: block;
+  height: 100%;
+  background: var(--atm-accent);
+}
+.atm-loading-glow {
+  position: absolute;
+  inset: 20% 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--atm-accent) 40%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.atm-loading-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, oklch(0.08 0.02 280 / 0.55));
+  pointer-events: none;
+}
+.atm-loading-label {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.atm-loading-label.is-subtle {
+  opacity: 0.7;
+  font-size: 12px;
+}
+.atm-loading-steps {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  font-size: 10px;
+  opacity: 0.75;
+}
+.atm-loading-steps li[data-status='ready'] {
+  color: oklch(0.78 0.12 145);
+}
+.atm-loading-steps li[data-status='pending'] {
+  color: var(--atm-muted);
+}
+/* L07 — carte historique (Welcome Gate), sans pourcentage inventé */
+.atm-loading-legacy-card {
+  width: min(342px, 92vw);
+  padding: 22px 20px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.45);
+}
+.atm-loading-legacy-kicker {
+  margin: 0 0 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgb(100, 116, 139);
+}
+.atm-boot-loading .atm-loading-legacy-card {
+  border-style: solid;
+}
+
+@keyframes atm-load-indeterminate {
+  0% { transform: translateX(-60%); }
+  100% { transform: translateX(160%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atm-loading-line span {
+    animation: none !important;
+  }
+}

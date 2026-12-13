@@ -1,0 +1,66 @@
+/**
+ * Fond de scène Lab (image / vidéo / cover / animé).
+ * Extrait de AtmosphereLabRoot.jsx (R026 MOD-01) — rendu pur.
+ */
+
+import React from 'react';
+import AnimatedBackground from '../../../components/ui/AnimatedBackground';
+
+const FALLBACK_BG = {
+  id: 'w201',
+  label: 'Alchimie nocturne',
+  type: 'image',
+  src: '/wallpaper-bank/full/w201.png'
+};
+
+export { FALLBACK_BG };
+
+export default function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
+  const cls = `atm-bg${fading ? ' is-fading' : ''}${crossfading ? ' is-crossfading' : ''}`;
+  const clickable = Boolean(onBgClick);
+  const probe = {
+    'data-bg-id': bg?.id || '',
+    'data-bg-phase': bg?.phase || 'habitual',
+    'data-bg-authorized': bg?.authorized === false ? '0' : '1',
+    'data-testid': 'atm-wallpaper'
+  };
+  if (!bg || bg.type === 'animated' || bg.type === 'generative') {
+    return (
+      <div
+        className={cls}
+        {...probe}
+        onClick={clickable ? onBgClick : undefined}
+        role={clickable ? 'presentation' : undefined}
+      >
+        <AnimatedBackground />
+      </div>
+    );
+  }
+  if (bg.type === 'video') {
+    return (
+      <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined}>
+        <video src={bg.src} autoPlay muted loop playsInline />
+      </div>
+    );
+  }
+  if (bg.type === 'cover') {
+    return (
+      <div
+        className={`${cls} atm-bg-cover`}
+        {...probe}
+        onClick={clickable ? onBgClick : undefined}
+        style={{
+          backgroundImage: `linear-gradient(145deg, color-mix(in oklab, var(--atm-accent) 40%, transparent), oklch(0.1 0.03 40)), url(${coverUrl || '/wallpaper-bank/thumbs/w264.webp'})`
+        }}
+      />
+    );
+  }
+  return (
+    <div
+      className={cls}
+      {...probe}
+      onClick={clickable ? onBgClick : undefined}
+      style={{ backgroundImage: `url(${bg.src || FALLBACK_BG.src})` }}
+    />
+  );
+}

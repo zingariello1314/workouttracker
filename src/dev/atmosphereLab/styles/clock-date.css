@@ -1,0 +1,200 @@
+/* styles/clock-date.css — L225–421 monolithe historique
+ * Stage-main, clock models, date face
+ */
+.atm-stage-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+}
+
+.atm-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  text-align: center;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--atm-text);
+  text-shadow: 0 10px 48px oklch(0 0 0 / 0.5);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  transform: scaleX(var(--atm-clock-sx, 1)) scaleY(var(--atm-clock-sy, 1));
+  transform-origin: center center;
+}
+
+.atm-layer-fill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.atm-layer-fill > .atm-clock,
+.atm-layer-fill > .atm-date {
+  flex: 1 1 auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.atm-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--atm-text);
+  text-shadow: 0 4px 24px oklch(0 0 0 / 0.45);
+  overflow: hidden;
+}
+
+.atm-date[data-align='left'] {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.atm-date[data-align='right'] {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.atm-date[data-format='vertical'] {
+  white-space: pre-line;
+  letter-spacing: 0.14em;
+}
+
+.atm-clock .tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  display: inline-block;
+  min-width: 1.15em;
+  text-align: center;
+}
+
+.atm-clock-time {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.04em;
+}
+
+.atm-clock-colon {
+  display: inline-block;
+  width: 0.28em;
+  text-align: center;
+  opacity: 0.85;
+  transform: translateY(-0.02em);
+}
+
+.atm-clock[data-model='monumental'],
+.atm-clock[data-model='condensed'] {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.atm-clock[data-model='minimal'],
+.atm-clock[data-model='apple'] {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.atm-clock[data-model='editorial'] {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+.atm-clock[data-model='vertical'] {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  transform-origin: center center;
+}
+
+.atm-clock[data-model='vertical'] .atm-clock-stack {
+  max-height: 100%;
+  justify-content: center;
+}
+
+.atm-clock-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.02em;
+  line-height: 0.88;
+  max-width: 100%;
+}
+
+.atm-clock-stack .atm-clock-hh,
+.atm-clock-stack .atm-clock-mm {
+  display: block;
+  min-width: 1.35em;
+}
+
+.atm-clock-stack .atm-clock-sep {
+  font-size: 0.22em;
+  opacity: 0.45;
+  margin: 0.08em 0 0.12em;
+  letter-spacing: 0;
+}
+
+.atm-clock-date-stack {
+  writing-mode: horizontal-tb;
+  margin-top: 0.55em;
+  max-width: 11em;
+  font-size: clamp(11px, 0.14em, 15px) !important;
+  line-height: 1.35;
+  letter-spacing: 0.1em !important;
+}
+
+.atm-clock[data-model='vertical-rotated'] {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: scaleX(var(--atm-clock-sx, 1)) scaleY(var(--atm-clock-sy, 1));
+  letter-spacing: 0.1em;
+}
+
+.atm-clock[data-model='momentum'] {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  background: linear-gradient(180deg, var(--atm-text), var(--atm-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.atm-clock-date {
+  margin-top: 0.22em;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: clamp(14px, 1.55vw, 18px);
+  font-weight: 560;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--atm-muted);
+  text-shadow: 0 2px 12px oklch(0 0 0 / 0.65);
+}
+
+.atm-clock-ampm {
+  font-size: 0.2em;
+  margin-left: 0.2em;
+  letter-spacing: 0.1em;
+  align-self: flex-end;
+  margin-bottom: 0.2em;
+}

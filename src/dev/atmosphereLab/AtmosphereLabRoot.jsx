@@ -1,16 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import AnimatedBackground from '../../components/ui/AnimatedBackground';
 import { AuthProvider, useAuth } from '../../context/AuthContext';
+import LabBackground, { FALLBACK_BG } from './scene/LabBackground';
 import { AppLockProvider, useAppLock } from '../../context/AppLockContext';
 import { WorkoutProvider, useWorkout } from '../../context/WorkoutContext';
 import { QuietQuestProvider } from '../../hooks/useQuietQuestEngine';
 import { getDateStr } from '../../utils/dateUtils';
 import AtmosphereStage from './AtmosphereStage';
 import SceneStudio from './SceneStudio';
-import {
-  loadMediaControlPreference,
-  saveMediaControlPreference
-} from './mediaControlPrefs';
 import {
   loadUnlockAppearance,
   resolveAtmosphereUnlockMode,
@@ -35,24 +31,10 @@ import {
   evaluateLoadingProgressFromLab
 } from './loading/loadingBootHost';
 import { defaultPalette, extractPaletteFromUrl } from './colorEngine';
-import {
-  createPlaybackClock,
-  startClockTicker,
-  trackGeneration,
-  PLAYBACK_CLOCK_REVISION
-} from './playbackClock';
-import {
-  connectAudioFeatures,
-  connectMediaBridge,
-  sendMediaCommand,
-  setAudioConsent,
-  setControlConsent,
-  preferSession,
-  refreshMediaSnapshot,
-  getAtmosphereApiBase,
-  ensureLabSession,
-  getLabToken
-} from './mediaBridgeClient';
+import { trackGeneration, PLAYBACK_CLOCK_REVISION } from './playbackClock';
+import { preferSession, refreshMediaSnapshot } from './mediaBridgeClient';
+import { useAtmosphereAudioCapture } from './media/useAtmosphereAudioCapture';
+import { useAtmosphereMediaBridge } from './media/useAtmosphereMediaBridge';
 import {
   createUndoStack,
   getActiveScene,
@@ -77,71 +59,13 @@ import {
   fitUniformScale,
   STUDIO_PREVIEW_FAITHFUL
 } from './stageViewport.js';
-import {
-  appFamilyFromSourceId,
-  diagnoseMediaLink,
-  loadMediaConnectionPrefs,
-  MEDIA_POLICIES,
-  saveMediaConnectionPrefs
-} from './mediaConnectionPrefs';
+import { MEDIA_POLICIES, saveMediaConnectionPrefs } from './mediaConnectionPrefs';
 import AtmosphereBootLoading from './boot/AtmosphereBootLoading.jsx';
 import { exitViaOverlay } from './boot/atmosphereOverlayBridge.js';
 import { isBootFlowLabMode, isCriticalBootReady, isExperimentalLoadingEnabled, markBootDone } from './boot/atmosphereBootFlags.js';
 import './widgetRegistry';
 import './atmosphereLab.css';
 import '../../styles/calendar-scorebook.css';
-
-const FALLBACK_BG = {
-  id: 'w201',
-  label: 'Alchimie nocturne',
-  type: 'image',
-  src: '/wallpaper-bank/full/w201.png'
-};
-
-function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
-  const cls = `atm-bg${fading ? ' is-fading' : ''}${crossfading ? ' is-crossfading' : ''}`;
-  const clickable = Boolean(onBgClick);
-  const probe = {
-    'data-bg-id': bg?.id || '',
-    'data-bg-phase': bg?.phase || 'habitual',
-    'data-bg-authorized': bg?.authorized === false ? '0' : '1',
-    'data-testid': 'atm-wallpaper'
-  };
-  if (!bg || bg.type === 'animated' || bg.type === 'generative') {
-    return (
-      <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined} role={clickable ? 'presentation' : undefined}>
-        <AnimatedBackground />
-      </div>
-    );
-  }
-  if (bg.type === 'video') {
-    return (
-      <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined}>
-        <video src={bg.src} autoPlay muted loop playsInline />
-      </div>
-    );
-  }
-  if (bg.type === 'cover') {
-    return (
-      <div
-        className={`${cls} atm-bg-cover`}
-        {...probe}
-        onClick={clickable ? onBgClick : undefined}
-        style={{
-          backgroundImage: `linear-gradient(145deg, color-mix(in oklab, var(--atm-accent) 40%, transparent), oklch(0.1 0.03 40)), url(${coverUrl || '/wallpaper-bank/thumbs/w264.webp'})`
-        }}
-      />
-    );
-  }
-  return (
-    <div
-      className={cls}
-      {...probe}
-      onClick={clickable ? onBgClick : undefined}
-      style={{ backgroundImage: `url(${bg.src || FALLBACK_BG.src})` }}
-    />
-  );
-}
 
 /**
  * leaveLab — sortie du Lab. En overlay (R024) : fermeture sans navigation de page, sans handoff.
@@ -259,19 +183,8 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [bgIndex, setBgIndex] = useState(0);
   const [fading, setFading] = useState(false);
-  const [snapshot, setSnapshot] = useState(null);
-  const [bridgeStatus, setBridgeStatus] = useState('connecting');
-  const [controlAllowed, setControlAllowedState] = useState(false);
-  const [lastCommandError, setLastCommandError] = useState(null);
-  const mediaPrefRestoredRef = useRef(false);
-  const [audioAllowed, setAudioAllowed] = useState(false);
   const [palette, setPalette] = useState(defaultPalette());
-  const [audioLevel, setAudioLevel] = useState(0.15);
-  const [audioBands, setAudioBands] = useState(null);
-  const [audioStatusLabel, setAudioStatusLabel] = useState('idle');
-  const [coverHistory, setCoverHistory] = useState([]);
   const [fps, setFps] = useState('—');
-  const [clockSnap, setClockSnap] = useState(null);
   const [lyricsDiag, setLyricsDiag] = useState(null);
   const [previewPlayback, setPreviewPlayback] = useState(null);
   const [pageVisible, setPageVisible] = useState(
@@ -284,23 +197,51 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const [baselinePack, setBaselinePack] = useState(() => loadScenePack());
   const [sportFixture, setSportFixture] = useState(() => createAtmosphereSportFixture());
   const [sportBundle, setSportBundle] = useState(null);
-  const [mediaPrefs, setMediaPrefs] = useState(() => loadMediaConnectionPrefs());
-  const [mediaStudioOpen, setMediaStudioOpen] = useState(false);
-  const mediaHealRef = useRef(false);
 
-  const bridgeRef = useRef(null);
-  const audioRef = useRef(null);
-  const clockRef = useRef(createPlaybackClock());
   const undoRef = useRef(createUndoStack());
-  const trackKeyRef = useRef('');
   const wallTrackKeyRef = useRef('');
   const habitualIdsRef = useRef(null);
   const stageRef = useRef(null);
-  const audioConsentRef = useRef(false);
 
   const scene = getActiveScene(pack);
-  const selected = snapshot?.selected || null;
-  const mode = snapshot?.mode || bridgeStatus;
+  const labFlags = pack.labFlags || {};
+
+  const {
+    audioAllowed,
+    audioLevel,
+    audioBands,
+    audioStatusLabel,
+    toggleAudioConsent
+  } = useAtmosphereAudioCapture({
+    pageVisible,
+    simAudio: Boolean(labFlags.simAudio)
+  });
+
+  const {
+    snapshot,
+    setSnapshot,
+    bridgeStatus,
+    controlAllowed,
+    lastCommandError,
+    coverHistory,
+    setCoverHistory,
+    clockSnap,
+    clockRef,
+    mediaPrefs,
+    setMediaPrefs,
+    mediaStudioOpen,
+    setMediaStudioOpen,
+    selected,
+    mode,
+    isLive,
+    onCommand,
+    toggleConsent
+  } = useAtmosphereMediaBridge({
+    forceMock: Boolean(labFlags.forceMock),
+    pageVisible,
+    editMode,
+    audioAllowed
+  });
 
   // LOAD-09 — après déclaration bridgeStatus / sportBundle / selected (évite TDZ)
   useEffect(() => {
@@ -332,8 +273,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       };
     }
   }, [authLoading, isAuthenticated, bridgeStatus, sportBundle?.mode, selected?.title, selected?.sourceAppId, bootFlow]);
-  const isLive = mode === 'live' || mode === 'live-poll';
-  const flags = pack.labFlags || {};
+  const flags = labFlags;
 
   const commitPack = useCallback((next, { recordUndo = true } = {}) => {
     if (recordUndo) undoRef.current.push(pack);
@@ -621,231 +561,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     return () => window.removeEventListener('keydown', onKey);
   }, [editMode, selectedItemId, pack, commitPack, persist, dirtyPrompt, requestCloseStudio]);
 
-  // Media bridge — indépendant de saveScenePack / dirty
-  useEffect(() => {
-    bridgeRef.current?.close?.();
-    bridgeRef.current = connectMediaBridge(
-      (snap) => {
-        const sel = snap.selected;
-        const receivedMono = performance.now();
-        if (sel) sel._localReceivedAt = new Date().toISOString();
-        setSnapshot(snap);
-        setControlAllowedState(Boolean(snap.controlAllowed));
-        clockRef.current.ingest(sel, {
-          receivedMono,
-          wallReceivedAt: sel?._localReceivedAt,
-          measuredAt: sel?.timelineLastUpdated
-        });
-        if (sel?.thumbnailDataUrl) {
-          const key = `${sel.sourceAppId}|${sel.title}|${sel.artist}|${sel.thumbnailHash || ''}`;
-          if (key !== trackKeyRef.current) {
-            trackKeyRef.current = key;
-            setCoverHistory((prev) =>
-              [
-                {
-                  url: sel.thumbnailDataUrl,
-                  hash: sel.thumbnailHash,
-                  title: sel.title,
-                  artist: sel.artist
-                },
-                ...prev.filter((x) => x.hash !== sel.thumbnailHash)
-              ].slice(0, 16)
-            );
-          }
-        }
-      },
-      { forceMock: flags.forceMock, fallbackMock: false, onStatus: setBridgeStatus }
-    );
-    return () => bridgeRef.current?.close?.();
-  }, [flags.forceMock]);
+  /* media bridge + clock → useAtmosphereMediaBridge */
 
-  // Appliquer la préférence de famille d'app au démarrage (sans toucher à la scène)
-  useEffect(() => {
-    const prefs = mediaPrefs;
-    if (!prefs.integrationEnabled || prefs.policy === MEDIA_POLICIES.DISABLED) return undefined;
-    let cancelled = false;
-    (async () => {
-      try {
-        if (prefs.policy === MEDIA_POLICIES.MANUAL && prefs.preferredSourceAppId) {
-          const r = await preferSession(prefs.preferredSourceAppId, {
-            preferredAppHint: prefs.preferredAppHint
-          });
-          if (!cancelled && r?.snapshot) setSnapshot({ ...r.snapshot, mode: 'live' });
-        } else if (prefs.policy === MEDIA_POLICIES.PREFERRED_APP && prefs.preferredAppHint) {
-          const r = await preferSession(null, { preferredAppHint: prefs.preferredAppHint });
-          if (!cancelled && r?.snapshot) setSnapshot({ ...r.snapshot, mode: 'live' });
-        }
-      } catch {
-        /* bridge may still be starting */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- une fois au mount + changement de politique explicite
-  }, [mediaPrefs.policy, mediaPrefs.preferredAppHint, mediaPrefs.preferredSourceAppId]);
-
-  // Auto-réparation : source vide alors qu'une autre session a des métadonnées
-  useEffect(() => {
-    if (mediaHealRef.current) return;
-    if (!snapshot?.sessions?.length) return;
-    const prefs = mediaPrefs;
-    if (prefs.policy === MEDIA_POLICIES.MANUAL || prefs.policy === MEDIA_POLICIES.DISABLED) return;
-    const diag = diagnoseMediaLink({
-      snapshot,
-      bridgeStatus,
-      prefs,
-      controlAllowed,
-      audioAllowed
-    });
-    if (diag.code !== 'wrong_or_empty_source') return;
-    const hint = prefs.preferredAppHint || 'spotify';
-    const match =
-      snapshot.sessions.find(
-        (s) =>
-          appFamilyFromSourceId(s.sourceAppId) === hint && (s.title || s.artist)
-      ) ||
-      snapshot.sessions.find((s) => s.title || s.artist);
-    if (!match) return;
-    mediaHealRef.current = true;
-    preferSession(match.sourceAppId, { preferredAppHint: hint })
-      .then((r) => {
-        if (r?.snapshot) setSnapshot({ ...r.snapshot, mode: 'live' });
-        saveMediaConnectionPrefs({
-          preferredSourceAppId: match.sourceAppId,
-          preferredAppHint: hint
-        });
-      })
-      .catch(() => {
-        mediaHealRef.current = false;
-      });
-  }, [snapshot, bridgeStatus, mediaPrefs, controlAllowed, audioAllowed]);
-
-  // Shared playback clock ticker → one React state for player+lyrics
-  useEffect(() => {
-    return startClockTicker(
-      clockRef.current,
-      (snap) => setClockSnap(snap),
-      { visible: pageVisible }
-    );
-  }, [pageVisible]);
-
-  // Diagnostic runtime (jamais dans la composition immersive) — export unique
-  useEffect(() => {
-    const api = {
-      revision: PLAYBACK_CLOCK_REVISION,
-      instanceId: clockRef.current.instanceId,
-      getTrace: () => clockRef.current.getTrace?.() || [],
-      exportSummary: () => clockRef.current.exportTraceSummary?.() || null,
-      getState: () => clockRef.current.getState?.() || null,
-      downloadTrace() {
-        const payload = {
-          revision: PLAYBACK_CLOCK_REVISION,
-          instanceId: clockRef.current.instanceId,
-          summary: clockRef.current.exportTraceSummary?.(),
-          trace: clockRef.current.getTrace?.() || [],
-          exportedAt: new Date().toISOString()
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `atmosphere-clock-trace-${Date.now()}.json`;
-        a.click();
-        return payload;
-      }
-    };
-    window.__ATM_CLOCK__ = api;
-    return () => {
-      if (window.__ATM_CLOCK__ === api) delete window.__ATM_CLOCK__;
-    };
-  }, []);
-
-  // Audio: stop native on hide; restart on show if consent
-  useEffect(() => {
-    audioConsentRef.current = audioAllowed;
-  }, [audioAllowed]);
-
-  useEffect(() => {
-    audioRef.current?.close?.();
-    audioRef.current = null;
-    const stopNative = async () => {
-      try {
-        await ensureLabSession();
-        const token = getLabToken();
-        if (!token) return;
-        await fetch(`${getAtmosphereApiBase()}/api/v1/atmosphere/audio/stop`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${token}` }
-        });
-      } catch {
-        /* ignore */
-      }
-    };
-
-    if (!pageVisible) {
-      setAudioStatusLabel('suspendu');
-      setAudioLevel(0);
-      setAudioBands(null);
-      void stopNative();
-      return undefined;
-    }
-    // Pas de fausse réactivité : sans capture, level=0 (sauf simAudio = oscillateur honnête étiqueté sim).
-    if (!audioAllowed && !flags.simAudio) {
-      setAudioStatusLabel('idle');
-      setAudioLevel(0);
-      setAudioBands(null);
-      return undefined;
-    }
-    if (flags.simAudio) {
-      setAudioStatusLabel('simulé');
-      let raf = 0;
-      const t0 = performance.now();
-      const tick = (ts) => {
-        const t = (ts - t0) / 1000;
-        const energy = 0.35 + 0.35 * Math.abs(Math.sin(t * 2.2));
-        const bands = Array.from({ length: 8 }, (_, i) => {
-          const base = 0.2 + 0.55 * Math.abs(Math.sin(t * (1.4 + i * 0.35) + i));
-          return Math.min(1, base * (0.7 + 0.3 * energy));
-        });
-        setAudioLevel(energy);
-        setAudioBands(bands);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      return () => cancelAnimationFrame(raf);
-    }
-
-    // restart capture after visible
-    (async () => {
-      try {
-        await ensureLabSession();
-        const token = getLabToken();
-        await fetch(`${getAtmosphereApiBase()}/api/v1/atmosphere/audio/start?preferProcess=true`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${token}` }
-        });
-      } catch {
-        /* consent route may already start */
-      }
-    })();
-
-    audioRef.current = connectAudioFeatures(
-      (feat) => {
-        const energy = Math.min(1, Math.max(0, Number(feat.energy) || 0));
-        const rms = Math.min(1, Math.max(0, Number(feat.rmsRaw) || 0));
-        // Le gate peut coller energy à 0 alors que le RMS WASAPI bouge encore.
-        const fromRms = Math.min(1, rms / 0.22);
-        setAudioLevel(Math.max(energy, fromRms));
-        setAudioBands(Array.isArray(feat.bands) ? feat.bands : null);
-        setAudioStatusLabel(feat.source || 'réel');
-      },
-      { onStatus: setAudioStatusLabel }
-    );
-    return () => {
-      audioRef.current?.close?.();
-      void stopNative();
-    };
-  }, [audioAllowed, flags.simAudio, pageVisible]);
+  /* audio capture → useAtmosphereAudioCapture */
 
   // Palette / wallpaper catalog
   const mediaIds = scene?.background?.mediaIds || ['w201'];
@@ -1009,133 +727,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     advanceWallpaper
   ]);
 
-  const onCommand = async (command, seekMs = null) => {
-    if (!controlAllowed || !isLive || editMode) {
-      setLastCommandError(
-        !controlAllowed
-          ? 'Commandes non autorisées'
-          : editMode
-            ? 'Indisponible en édition'
-            : 'Bridge hors ligne'
-      );
-      return;
-    }
-    const caps = snapshot?.selected?.controls || {};
-    if (command !== 'seek' && caps[command] === false) {
-      setLastCommandError(`Capacité « ${command} » non exposée par le lecteur`);
-      return;
-    }
-    if (command === 'seek' && caps.seek === false) {
-      setLastCommandError('Seek non exposé par le lecteur');
-      return;
-    }
-    try {
-      if (command === 'seek' && seekMs != null) {
-        clockRef.current.noteSeekIntent?.(seekMs);
-      }
-      const res = await sendMediaCommand(command, seekMs);
-      if (res?.ok === false) {
-        setLastCommandError(
-          res.error === 'command_not_supported'
-            ? `Refusé : ${command} non supporté`
-            : res.error === 'session_lost'
-              ? 'Session lecteur disparue'
-              : res.error || 'Commande refusée'
-        );
-      } else {
-        setLastCommandError(null);
-      }
-      if (res?.snapshot) {
-        const sel = res.snapshot.selected;
-        if (sel) sel._localReceivedAt = new Date().toISOString();
-        setSnapshot({ ...res.snapshot, mode: 'live' });
-        clockRef.current.ingest(sel, {
-          receivedMono: performance.now(),
-          wallReceivedAt: sel?._localReceivedAt,
-          measuredAt: sel?.timelineLastUpdated,
-          seekIntent: command === 'seek'
-        });
-      }
-    } catch (e) {
-      console.warn('[atmosphere] command', e);
-      setLastCommandError(String(e?.message || e || 'Échec commande'));
-    }
-  };
-
-  // Restaurer le choix commandes mémorisé (indépendant de la scène) une fois le bridge prêt.
-  useEffect(() => {
-    if (mediaPrefRestoredRef.current) return undefined;
-    if (!isLive) return undefined;
-    const pref = loadMediaControlPreference();
-    if (!pref.decided) {
-      mediaPrefRestoredRef.current = true;
-      return undefined;
-    }
-    mediaPrefRestoredRef.current = true;
-    let cancelled = false;
-    (async () => {
-      try {
-        if (pref.allowed && !controlAllowed) {
-          const res = await setControlConsent(true);
-          if (!cancelled) setControlAllowedState(Boolean(res.controlAllowed));
-        } else if (!pref.allowed && controlAllowed) {
-          const res = await setControlConsent(false);
-          if (!cancelled) setControlAllowedState(Boolean(res.controlAllowed));
-        }
-      } catch (e) {
-        console.warn('[atmosphere] restore media control pref', e);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [isLive, controlAllowed]);
-
-  const toggleConsent = async () => {
-    const next = !controlAllowed;
-    const pref = loadMediaControlPreference();
-    if (next && !pref.decided) {
-      if (!window.confirm('Autoriser les commandes média Windows ?')) {
-        saveMediaControlPreference({ allowed: false });
-        return;
-      }
-    } else if (next && pref.decided && !pref.allowed) {
-      if (!window.confirm('Réactiver les commandes média ?')) return;
-    }
-    try {
-      const res = await setControlConsent(next);
-      setControlAllowedState(Boolean(res.controlAllowed));
-      saveMediaControlPreference({ allowed: Boolean(res.controlAllowed) });
-      if (!res.controlAllowed) setLastCommandError(null);
-    } catch (e) {
-      console.warn(e);
-      setLastCommandError('Échec consentement commandes');
-    }
-  };
-
-  const toggleAudioConsent = async () => {
-    const next = !audioAllowed;
-    if (
-      next &&
-      !window.confirm(
-        'Autoriser la capture audio processus/sortie ? Pas de micro, pas de PCM disque. Révoquable.'
-      )
-    ) {
-      return;
-    }
-    try {
-      const res = await setAudioConsent(next);
-      setAudioAllowed(Boolean(res.audioCaptureAllowed ?? next));
-      if (!next) {
-        setAudioBands(null);
-        setAudioStatusLabel('révoqué');
-      }
-    } catch (e) {
-      console.warn(e);
-      setAudioAllowed(false);
-    }
-  };
-
+  /* onCommand / consents → media+audio hooks */
   const timeline = clockSnap || { positionMs: null, durationMs: null, reliable: false };
   const gen = trackGeneration(selected);
 

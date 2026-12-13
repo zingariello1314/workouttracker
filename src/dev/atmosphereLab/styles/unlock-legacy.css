@@ -1,0 +1,16 @@
+/* styles/unlock-legacy.css — L3511–3523 monolithe historique
+ * U10 legacy frame (after loading — cascade)
+ */
+/* U10 Momentum Legacy � cadre Scene Studio */
+.atm-unlock-legacy-wrap {
+  width: 100%;
+  min-width: 180px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.atm-unlock-legacy-wrap[data-fidelity='historical'] {
+  /* dimensions intrinsèques du bouton Welcome Gate */
+  max-width: 400px;
+}

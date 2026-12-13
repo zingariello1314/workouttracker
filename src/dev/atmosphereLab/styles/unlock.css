@@ -1,0 +1,227 @@
+/* styles/unlock.css — L3158–3381 monolithe historique
+ * Unlock button, PIN, Unlock Studio
+ */
+/* ��� Unlock Studio / bouton D�verrouiller (R016) ��� */
+.atm-unlock-btn {
+  appearance: none;
+  border: var(--u-border, 1px) solid color-mix(in oklab, var(--atm-accent) 55%, transparent);
+  border-radius: var(--u-radius, 999px);
+  padding: var(--u-pad-y, 12px) var(--u-pad-x, 24px);
+  opacity: var(--u-opacity, 0.9);
+  font-size: var(--u-fs, 15px);
+  font-weight: var(--u-fw, 560);
+  letter-spacing: var(--u-ls, 0.03em);
+  color: var(--atm-text);
+  cursor: pointer;
+  background: transparent;
+  backdrop-filter: blur(var(--u-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--u-blur, 0px));
+  box-shadow: 0 0 calc(28px * var(--u-glow, 0)) color-mix(in oklab, var(--atm-accent) 50%, transparent);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+  min-width: 44px;
+  min-height: 44px;
+}
+.atm-unlock-btn[data-surface='glass'] {
+  background: color-mix(in oklab, var(--atm-surface) 80%, transparent);
+}
+.atm-unlock-btn[data-surface='solid'] {
+  background: color-mix(in oklab, var(--atm-accent) 78%, #111);
+  color: #0a0a0c;
+  border-color: transparent;
+}
+/* U10 — verre ardoise historique, même état que Welcome Gate (pas le cyan plein U03). */
+.atm-unlock-btn[data-model='U10'],
+.atm-lab [data-surface='slate-glass'] {
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  border-radius: 12px !important;
+  border: 1px solid rgba(71, 85, 105, 0.4) !important;
+  background-color: rgba(51, 65, 85, 0.62) !important;
+  background-image: none !important;
+  color: rgb(226, 232, 240) !important;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22.5px;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+}
+.atm-unlock-btn[data-model='U10'][data-ready='0'],
+.atm-lab [data-surface='slate-glass']:disabled,
+.atm-lab [data-surface='slate-glass'][data-state='disabled'] {
+  background-color: rgba(51, 65, 85, 0.5) !important;
+  color: rgb(100, 116, 139) !important;
+  box-shadow: none !important;
+}
+.atm-unlock-btn[data-surface='none'] {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.atm-unlock-btn[data-underline='1'] .atm-unlock-label {
+  border-bottom: 1px solid color-mix(in oklab, currentColor 55%, transparent);
+  padding-bottom: 2px;
+}
+.atm-unlock-btn:hover,
+.atm-unlock-btn[data-state='hover'],
+.atm-unlock-btn[data-state='focus'] {
+  transform: scale(var(--u-scale, 1.03));
+}
+.atm-unlock-btn[data-state='success'] {
+  border-color: oklch(0.78 0.14 145);
+}
+.atm-unlock-btn[data-state='error'] {
+  border-color: oklch(0.65 0.18 25);
+}
+.atm-unlock-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.atm-unlock-btn[data-visibility='hover'][data-revealed='0'],
+.atm-unlock-btn[data-visibility='focus'][data-revealed='0'] {
+  opacity: 0.18;
+}
+
+.atm-unlock-pin {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: oklch(0.08 0.02 280 / 0.45);
+  backdrop-filter: blur(8px);
+}
+.atm-unlock-pin[data-presentation='minimal'] {
+  background: oklch(0.08 0.02 280 / 0.22);
+}
+.atm-unlock-pin-card {
+  width: min(360px, 92vw);
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--atm-surface) 92%, transparent);
+  border: 1px solid oklch(1 0 0 / 0.12);
+  display: grid;
+  gap: 12px;
+}
+.atm-unlock-pin-card header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-unlock-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+.atm-unlock-pin-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.14);
+  background: oklch(0.12 0.02 280 / 0.65);
+  color: var(--atm-text);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.atm-unlock-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.atm-unlock-key {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.1);
+  background: oklch(0.18 0.02 280 / 0.5);
+  color: var(--atm-text);
+  cursor: pointer;
+}
+.atm-unlock-pin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.atm-unlock-error {
+  margin: 0;
+  color: oklch(0.78 0.14 25);
+  font-size: 13px;
+}
+
+.atm-unlock-studio {
+  display: grid;
+  gap: 14px;
+  padding: 8px 4px 24px;
+}
+.atm-unlock-studio-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.atm-unlock-studio-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-unlock-preview-stage {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 110px;
+  border-radius: 16px;
+  border: 1px dashed oklch(1 0 0 / 0.14);
+  background:
+    radial-gradient(ellipse at 30% 20%, color-mix(in oklab, var(--atm-accent) 22%, transparent), transparent 55%),
+    oklch(0.14 0.03 280 / 0.55);
+}
+.atm-unlock-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.atm-unlock-models {
+  display: grid;
+  gap: 8px;
+}
+.atm-unlock-model-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.1);
+  background: oklch(0.16 0.02 280 / 0.45);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+.atm-unlock-model-card[data-on='1'] {
+  border-color: color-mix(in oklab, var(--atm-accent) 70%, transparent);
+  background: color-mix(in oklab, var(--atm-accent) 12%, transparent);
+}
+.atm-unlock-model-card span {
+  font-size: 12px;
+  color: var(--atm-muted);
+}
+.atm-pre {
+  max-height: 180px;
+  overflow: auto;
+  font-size: 11px;
+  padding: 8px;
+  border-radius: 8px;
+  background: oklch(0.1 0.02 280 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atm-unlock-btn {
+    transition: none;
+  }
+  .atm-unlock-btn:hover,
+  .atm-unlock-btn[data-state='hover'] {
+    transform: none;
+  }
+}

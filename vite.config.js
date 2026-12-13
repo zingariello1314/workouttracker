@@ -16,6 +16,34 @@ function resolveBuildId() {
 
 const BUILD_ID = resolveBuildId()
 
+/**
+ * R026 — fallback SPA : certaines configs (preview / reverse-proxy) renvoient 404 sur GET /
+ * alors que /index.html répond 200. Réécrit les navigations HTML vers index.html.
+ */
+function spaIndexFallbackPlugin() {
+  const rewrite = (req) => {
+    const raw = req.url || ''
+    const pathOnly = raw.split('?')[0] || '/'
+    if (pathOnly !== '/' && pathOnly !== '') return
+    const accept = String(req.headers?.accept || '')
+    if (accept && !accept.includes('text/html') && !accept.includes('*/*')) return
+    const qs = raw.includes('?') ? raw.slice(raw.indexOf('?')) : ''
+    req.url = `/index.html${qs}`
+  }
+  const mount = (server) => {
+    // Early dans la chaîne : avant les 404 du middleware static
+    server.middlewares.use((req, _res, next) => {
+      rewrite(req)
+      next()
+    })
+  }
+  return {
+    name: 'spa-index-fallback',
+    configureServer: mount,
+    configurePreviewServer: mount
+  }
+}
+
 function bankMediaPlugin() {
   const root = path.resolve(__dirname, 'dossiergifs')
   const mount = (server) => {
@@ -62,7 +90,8 @@ function bankMediaPlugin() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), bankMediaPlugin()],
+  plugins: [react(), spaIndexFallbackPlugin(), bankMediaPlugin()],
+  appType: 'spa',
   define: {
     'import.meta.env.VITE_BUILD_ID': JSON.stringify(BUILD_ID)
   },

@@ -6,7 +6,7 @@ import {
   SCOREBOOK_RAMP_SWATCHES
 } from '../atmosphereCalendarCells';
 import { buildPreferredAtmosphereLabUrl } from '../atmosphereOrigin';
-import AtmosphereDayConsultPanel from './AtmosphereDayConsultPanel.jsx';
+import AtmosphereMonthSportStats from './AtmosphereMonthSportStats.jsx';
 import {
   CAL_ALLOWED_MONTH_COUNTS,
   clampMonthCount,
@@ -34,10 +34,13 @@ export default function AtmosphereCalendarWidget({
   statsMode = 'sessions',
   emptyPolicy = 'keep',
   headerMode: headerModeProp = 'standard',
+  /** Richesse marqueurs — indépendant de headerMode (CAL-33). */
+  markersMode: markersModeProp = 'standard',
   onSelectDay = null,
   onRetry = null,
   onMonthCountChange = null,
-  onHeaderModeChange = null
+  onHeaderModeChange = null,
+  onMarkersModeChange = null
 }) {
   const rootRef = useRef(null);
   const chromeRef = useRef(null);
@@ -45,10 +48,10 @@ export default function AtmosphereCalendarWidget({
   const [chromeMeasuredPx, setChromeMeasuredPx] = useState(null);
   const [monthCount, setMonthCount] = useState(clampMonthCount(monthCountProp));
   const [anchor, setAnchor] = useState(() => new Date());
-  const [selected, setSelected] = useState(null);
   const [presentation, setPresentation] = useState(view === 'heatmap' ? 'heatmap' : 'sport');
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [headerMode, setHeaderMode] = useState(headerModeProp);
+  const [markersMode, setMarkersMode] = useState(markersModeProp);
   const [layoutMode, setLayoutMode] = useState('auto');
   const [preferLayout, setPreferLayout] = useState(null);
 
@@ -75,6 +78,10 @@ export default function AtmosphereCalendarWidget({
   useEffect(() => {
     setHeaderMode(headerModeProp);
   }, [headerModeProp]);
+
+  useEffect(() => {
+    setMarkersMode(markersModeProp);
+  }, [markersModeProp]);
 
   useLayoutEffect(() => {
     const el = rootRef.current;
@@ -106,7 +113,7 @@ export default function AtmosphereCalendarWidget({
     const ro = new ResizeObserver(measure);
     ro.observe(chrome);
     return () => ro.disconnect();
-  }, [headerMode, statsMode, loadState, isCanonical, selected]);
+  }, [headerMode, statsMode, loadState, isCanonical, markersMode]);
 
   const reload = useCallback(() => {
     if (typeof onRetry === 'function') {
@@ -151,9 +158,11 @@ export default function AtmosphereCalendarWidget({
       preferLayout: layoutMode === 'manual' ? preferLayout : null,
       layoutMode,
       headerMode,
+      markersMode,
       showControls: headerMode !== 'compact',
       showTotals: statsMode !== 'none' && headerMode !== 'compact',
       showRamp: headerMode === 'detailed',
+      showMonthStats: statsMode !== 'none',
       chromeMeasuredPx
     };
     if (!box.w || !box.h) {
@@ -171,6 +180,7 @@ export default function AtmosphereCalendarWidget({
     weekRowsByMonth,
     statsMode,
     headerMode,
+    markersMode,
     layoutMode,
     preferLayout,
     chromeMeasuredPx
@@ -181,6 +191,7 @@ export default function AtmosphereCalendarWidget({
   const cellPx = composition.cellPx;
   const needsScroll = composition.needsScroll;
   const markerMode = composition.markerMode;
+  const markerPhysicalOnly = composition.markerPhysicalOnly !== false;
   const controlsCompact = box.w > 0 && box.w < 340;
   const immersive = surface === 'immersive' || surface === 'scene';
 
@@ -247,21 +258,16 @@ export default function AtmosphereCalendarWidget({
     const stripes = cell.intensity?.stripes;
     const hasStripes = Boolean(stripes?.length);
     const hasActivity =
-      hasStripes ||
-      (cell.intensity?.reps > 0 || cell.intensity?.level > 0);
+      hasStripes || cell.intensity?.reps > 0 || cell.intensity?.level > 0;
+    // Standard : activités physiques (+GTG). Détaillé : catégories Sport complètes.
+    const physicalOnly = markerPhysicalOnly;
 
-    // Standard/Détaillé : véritables barres dès que stripes présents (jamais physicalOnly).
     if (markerMode === 'stripes') {
       if (hasStripes) {
         return (
-          <CalendarDayDataStripes
-            stripes={stripes}
-            compact={false}
-            physicalOnly={false}
-          />
+          <CalendarDayDataStripes stripes={stripes} compact={false} physicalOnly={physicalOnly} />
         );
       }
-      // Pas de disparition silencieuse si activité sans stripes structurés
       if (hasActivity) {
         return <i className="atm-cal-activity-mark" aria-hidden data-tone="physical" />;
       }
@@ -269,28 +275,16 @@ export default function AtmosphereCalendarWidget({
     }
     if (markerMode === 'dot-stripe') {
       if (hasStripes) {
-        return (
-          <CalendarDayDataStripes
-            stripes={stripes}
-            compact
-            physicalOnly={false}
-          />
-        );
+        return <CalendarDayDataStripes stripes={stripes} compact physicalOnly={physicalOnly} />;
       }
       if (hasActivity) {
         return <i className="atm-cal-activity-mark" aria-hidden data-tone="physical" />;
       }
       return null;
     }
-    // thin-stripe (Compact) — représentation condensée explicite, jamais « none »
+    // thin-stripe (Compact) — côte à côte condensé, jamais « none »
     if (hasStripes) {
-      return (
-        <CalendarDayDataStripes
-          stripes={stripes}
-          compact
-          physicalOnly={false}
-        />
-      );
+      return <CalendarDayDataStripes stripes={stripes} compact physicalOnly={physicalOnly} />;
     }
     if (hasActivity) {
       return <i className="atm-cal-activity-mark is-thin" aria-hidden data-tone="physical" />;
@@ -311,6 +305,7 @@ export default function AtmosphereCalendarWidget({
       data-layout={layout}
       data-scroll={needsScroll ? '1' : '0'}
       data-markers={markerMode}
+      data-markers-mode={markersMode}
       data-header={headerMode}
       data-layout-mode={layoutMode}
       data-source={isCanonical ? 'canonical' : loadState}
@@ -386,9 +381,24 @@ export default function AtmosphereCalendarWidget({
               aria-label="Densité en-tête"
               data-testid="atm-cal-header-mode-inline"
             >
-              <option value="compact">Compact</option>
-              <option value="standard">Standard</option>
-              <option value="detailed">Détaillé</option>
+              <option value="compact">En-tête compact</option>
+              <option value="standard">En-tête standard</option>
+              <option value="detailed">En-tête détaillé</option>
+            </select>
+            <select
+              className="atm-select"
+              value={markersMode}
+              onChange={(e) => {
+                const v = e.target.value;
+                setMarkersMode(v);
+                onMarkersModeChange?.(v);
+              }}
+              aria-label="Richesse des marqueurs"
+              data-testid="atm-cal-markers-mode"
+            >
+              <option value="compact">Marqueurs compact</option>
+              <option value="standard">Marqueurs standard</option>
+              <option value="detailed">Marqueurs détaillé</option>
             </select>
             <select
               className="atm-select"
@@ -533,19 +543,18 @@ export default function AtmosphereCalendarWidget({
                         isToday: cell.isToday,
                         isFuture: cell.isFuture
                       });
+                      // CAL-35 — surface synthétique : pas de tiroir / consultation jour
                       return (
-                        <button
+                        <div
                           key={cell.key}
-                          type="button"
                           className={resolved.className}
                           data-level={resolved.rampLevel}
                           data-kind={resolved.kind}
                           style={resolved.style}
                           title={`${cell.dateStr} · niv.${resolved.rampLevel || 0} · ${cell.intensity?.reps || 0} reps`}
-                          onClick={() => {
-                            setSelected({ ...cell, rampLevel: resolved.rampLevel, kind: resolved.kind });
-                            onSelectDay?.(cell);
-                          }}
+                          role="img"
+                          aria-label={`${cell.dateStr}`}
+                          onClick={() => onSelectDay?.(cell)}
                         >
                           <span
                             className="atm-cal-daynum"
@@ -556,10 +565,18 @@ export default function AtmosphereCalendarWidget({
                           <span className="atm-cal-markers" aria-hidden>
                             {renderMarkers(cell)}
                           </span>
-                        </button>
+                        </div>
                       );
                     })}
                   </div>
+                  {statsMode !== 'none' ? (
+                    <AtmosphereMonthSportStats
+                      month={m}
+                      workoutData={isCanonical ? sportBundle?.data : null}
+                      garminData={isCanonical ? sportBundle?.garminData : null}
+                      sessionsFallback={m.stats?.sessions}
+                    />
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -585,15 +602,6 @@ export default function AtmosphereCalendarWidget({
         </>
       ) : null}
 
-      {selected ? (
-        <AtmosphereDayConsultPanel
-          dateStr={selected.dateStr}
-          cell={selected}
-          sportBundle={sportBundle}
-          surface={surface}
-          onClose={() => setSelected(null)}
-        />
-      ) : null}
     </div>
   );
 }

@@ -397,10 +397,28 @@ export const AppLockProvider = ({ children }) => {
       if (!pwd) return { success: false, error: 'EMPTY_PASSWORD' };
 
       const user = await getUserById(userId);
-      if (!user?.passwordSalt || !user?.passwordHash) {
-        return { success: false, error: 'NO_ACCOUNT_PASSWORD' };
+      let mainOk = false;
+      if (user?.passwordSalt && user?.passwordHash) {
+        // Compte local / hybride avec hash IndexedDB
+        mainOk = await verifyPassword(pwd, user.passwordSalt, user.passwordHash);
+      } else {
+        // Auth serveur : pas de salt/hash locaux (upsertServerUserLocally) —
+        // réauthentification légitime via POST /auth/login (aucun secret dupliqué en IDB).
+        try {
+          const { isServerAuthMode, serverLogin } = await import('../utils/serverAuthApi.js');
+          if (!isServerAuthMode()) {
+            return { success: false, error: 'NO_ACCOUNT_PASSWORD' };
+          }
+          const username = (user?.username || currentUser?.username || '').trim();
+          if (!username) {
+            return { success: false, error: 'NO_ACCOUNT_PASSWORD' };
+          }
+          await serverLogin({ username, password: pwd });
+          mainOk = true;
+        } catch {
+          return { success: false, error: 'BAD_MAIN_PASSWORD' };
+        }
       }
-      const mainOk = await verifyPassword(pwd, user.passwordSalt, user.passwordHash);
       if (!mainOk) {
         return { success: false, error: 'BAD_MAIN_PASSWORD' };
       }
@@ -414,7 +432,7 @@ export const AppLockProvider = ({ children }) => {
       bumpActivity();
       return { success: true };
     },
-    [userId, setNewCode, persist, bumpActivity],
+    [userId, currentUser?.username, setNewCode, persist, bumpActivity],
   );
 
   // Inactivité

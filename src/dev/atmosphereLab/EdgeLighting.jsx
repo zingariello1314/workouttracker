@@ -12,11 +12,11 @@ export default function EdgeLighting({
   speed = 1,
   width = 48,
   color = 'oklch(0.75 0.14 85)',
-  audioLevel = 0.2,
+  audioLevel = 0,
   bands = null,
   visible = true,
   reducedMotion = false,
-  sourceLabel = 'sim',
+  sourceLabel = 'idle',
   /** Attaque enveloppe (ms) — montée vers le niveau audio réel */
   attackMs = 90,
   /** Relâche enveloppe (ms) — descente quand le niveau baisse / silence */

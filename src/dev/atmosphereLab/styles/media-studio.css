@@ -1,0 +1,122 @@
+/* styles/media-studio.css — L1695–1813 monolithe historique
+ * Media Connection Studio + player/clock empty patches
+ */
+/* Media Connection Studio */
+.atm-media-studio {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  background: oklch(0 0 0 / 0.58);
+  padding: 20px;
+}
+
+.atm-media-studio-card {
+  width: min(480px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: oklch(0.16 0.015 95);
+  border: 1px solid oklch(1 0 0 / 0.12);
+  color: oklch(0.94 0.01 95);
+}
+
+.atm-media-studio-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.atm-media-studio-head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.atm-media-diag {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid oklch(1 0 0 / 0.12);
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.atm-media-diag[data-severity='ok'] {
+  background: oklch(0.35 0.08 145 / 0.25);
+}
+.atm-media-diag[data-severity='warn'] {
+  background: oklch(0.4 0.1 70 / 0.28);
+}
+.atm-media-diag[data-severity='error'] {
+  background: oklch(0.35 0.12 25 / 0.3);
+}
+.atm-media-diag[data-severity='info'] {
+  background: oklch(0.3 0.05 250 / 0.25);
+}
+
+.atm-media-section {
+  display: grid;
+  gap: 8px;
+}
+
+.atm-media-section h3 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.atm-media-session-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.atm-media-session {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid oklch(1 0 0 / 0.12);
+  background: oklch(1 0 0 / 0.04);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.atm-media-session[data-on='1'] {
+  border-color: color-mix(in oklab, var(--atm-accent) 55%, transparent);
+  background: color-mix(in oklab, var(--atm-accent) 14%, transparent);
+}
+
+.atm-media-session small {
+  opacity: 0.7;
+  font-size: 11px;
+}
+
+.atm-media-advanced {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.atm-player[data-empty='1'] {
+  opacity: 0.92;
+}
+
+.atm-player[data-empty='1'] .atm-player-art {
+  background: oklch(0.25 0.03 280 / 0.55);
+}
+
+.atm-clock[data-clip-warn='1'] {
+  outline: 1px dashed oklch(0.75 0.14 70 / 0.55);
+}

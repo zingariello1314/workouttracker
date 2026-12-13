@@ -83,7 +83,15 @@ export default function AtmosphereTransversalEntry() {
 
   const refreshEnabled = useCallback(() => {
     syncFlagsFromQuery();
-    setEnabled(isTransversalEnabled(window, Boolean(import.meta.env.DEV)));
+    const next = isTransversalEnabled(window, Boolean(import.meta.env.DEV));
+    setEnabled(next);
+    try {
+      if (next) document.body.dataset.atmTransversal = '1';
+      else delete document.body.dataset.atmTransversal;
+    } catch {
+      /* ignore */
+    }
+    return next;
   }, []);
 
   useEffect(() => {
@@ -99,9 +107,16 @@ export default function AtmosphereTransversalEntry() {
     const onFlags = () => refreshEnabled();
     window.addEventListener('momentum:atmosphere-flags', onFlags);
     window.addEventListener('storage', onFlags);
+    window.addEventListener('popstate', onFlags);
+    // Sonde Chromium / scripts preuve
+    window.__ATM_TRANSVERSAL_REFRESH__ = refreshEnabled;
     return () => {
       window.removeEventListener('momentum:atmosphere-flags', onFlags);
       window.removeEventListener('storage', onFlags);
+      window.removeEventListener('popstate', onFlags);
+      if (window.__ATM_TRANSVERSAL_REFRESH__ === refreshEnabled) {
+        delete window.__ATM_TRANSVERSAL_REFRESH__;
+      }
     };
   }, [refreshEnabled]);
 

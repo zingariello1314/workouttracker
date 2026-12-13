@@ -1,0 +1,65 @@
+/* styles/lyrics-base.css — L878–939 monolithe historique
+ * Lyrics wrap + audio diag bars
+ */
+.atm-lyrics-wrap {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  max-width: min(640px, 88vw);
+}
+
+.atm-lyrics {
+  text-align: center;
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-shadow: 0 4px 24px oklch(0 0 0 / 0.55);
+}
+
+.atm-lyrics[data-style='quiet'] {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.atm-lyrics-file {
+  font-size: 11px;
+  color: var(--atm-muted);
+  opacity: 0.7;
+}
+
+.atm-lyrics-file input {
+  display: block;
+  margin-top: 4px;
+  max-width: 220px;
+}
+
+.atm-audio-diag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 7;
+  min-width: 180px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: oklch(0.12 0.02 280 / 0.82);
+  border: 1px solid oklch(1 0 0 / 0.1);
+  font-size: 11px;
+  color: var(--atm-muted);
+  backdrop-filter: blur(10px);
+}
+
+.atm-audio-diag-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 36px;
+  margin: 8px 0 4px;
+}
+
+.atm-audio-diag-bars i {
+  flex: 1;
+  min-height: 2px;
+  background: var(--atm-accent);
+  border-radius: 2px 2px 0 0;
+  font-style: normal;
+}

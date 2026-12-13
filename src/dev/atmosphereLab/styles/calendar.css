@@ -1,0 +1,310 @@
+/* styles/calendar.css — L1400–1693 monolithe historique
+ * Calendrier Sport layout / cells / ramp
+ */
+/* Calendrier Sport */
+.atm-cal-sport.atm-sport-widget {
+  --atm-cal-gap: 2px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  align-content: stretch;
+  /* remplace la grille générique du widget pour laisser la zone mois grandir */
+  gap: 6px;
+}
+
+.atm-cal-sport .atm-cal-months {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.atm-cal-sport[data-density='compact'] {
+  --atm-cal-gap: 1px;
+}
+.atm-cal-sport[data-density='compact'] .atm-sport-controls {
+  display: none;
+}
+.atm-cal-sport[data-density='compact'] .atm-cal-ramp {
+  display: none;
+}
+
+.atm-cal-months {
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-content: start;
+  justify-items: stretch;
+}
+
+/* Pistes = gridTemplate* inline depuis calendarLayoutEngine (CAL-22) */
+.atm-cal-months-row {
+  /* fallback si style inline absent */
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.atm-cal-months-two-plus-one {
+  grid-template-columns: 1fr 1fr;
+}
+
+.atm-cal-months-two-plus-one .atm-cal-month:last-child {
+  grid-column: 1 / -1;
+}
+
+.atm-cal-months-stack,
+.atm-cal-months-stack-1 {
+  grid-template-columns: 1fr;
+}
+
+.atm-cal-chrome {
+  flex: 0 0 auto;
+}
+
+.atm-cal-month {
+  display: grid;
+  gap: 4px;
+  min-height: 0;
+  overflow: visible;
+}
+
+.atm-cal-month-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.atm-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, var(--atm-cal-cell, 1fr));
+  gap: var(--atm-cal-gap);
+  font-size: 9px;
+  opacity: 0.65;
+  text-align: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.atm-cal-sport-grid {
+  display: grid;
+  grid-template-columns: repeat(7, var(--atm-cal-cell, minmax(0, 1fr)));
+  grid-auto-rows: var(--atm-cal-cell, minmax(12px, 1fr));
+  gap: var(--atm-cal-gap);
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  align-content: start;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.atm-cal-month {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+
+/* CAL-19/21 — scroll maîtrisé plutôt que rognage silencieux */
+.atm-cal-sport[data-scroll='1'] .atm-cal-months {
+  overflow: auto;
+  max-height: 100%;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.atm-cal-layout-warn,
+.atm-cal-layout-hint {
+  margin: 0 0 6px;
+  font-size: 10px;
+  opacity: 0.75;
+  color: oklch(0.82 0.08 85);
+}
+
+.atm-cal-sport[data-surface='immersive'] .atm-cal-layout-hint,
+.atm-cal-sport[data-surface='scene'] .atm-cal-layout-hint {
+  display: none;
+}
+
+.atm-cal-intensity-dot,
+.atm-cal-activity-mark {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff5c00;
+  z-index: 3;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.atm-cal-activity-mark.is-thin {
+  width: 100%;
+  left: 1px;
+  right: 1px;
+  height: 2px;
+  border-radius: 1px;
+  bottom: 1px;
+}
+
+.atm-cal-sport[data-markers='thin-stripe'] .calendar-day-stripes,
+.atm-cal-sport[data-markers='thin-stripe'] [class*='absolute'][class*='flex-col'] {
+  /* bandes encore plus basses en compact forcé */
+}
+
+.atm-cal-nav-compact {
+  gap: 4px;
+}
+
+.atm-session-mode {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: auto;
+  align-self: center;
+}
+
+.atm-cal-sport-pad {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: unset;
+}
+
+.atm-cal-sport-cell {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--atm-cal-cell, 100%);
+  height: var(--atm-cal-cell, 100%);
+  min-width: 0;
+  min-height: 0;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid oklch(1 0 0 / 0.08);
+  background: oklch(0.16 0.02 250 / 0.55);
+  color: oklch(0.82 0.04 230);
+  /* pas de contain:paint — masquait les barres CalendarDayDataStripes (position absolute) */
+  contain: layout;
+}
+.atm-cal-sport-pad {
+  width: var(--atm-cal-cell, 100%);
+  height: var(--atm-cal-cell, 100%);
+}
+
+.atm-cal-sport-cell.is-empty {
+  background: oklch(0.14 0.015 250 / 0.7);
+  border-color: oklch(0.55 0.08 250 / 0.45);
+}
+
+.atm-cal-sport-cell.is-rest {
+  background: oklch(0.22 0.04 230 / 0.55);
+  border-color: oklch(0.65 0.1 230 / 0.5);
+}
+
+.atm-cal-sport-cell.is-data-only {
+  border-color: transparent;
+}
+
+.atm-cal-daynum {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  z-index: 4;
+  font-size: var(--atm-cal-daynum, 10px);
+  line-height: 1;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.atm-cal-sport[data-markers='none'] .atm-cal-daynum {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.atm-cal-daynum[data-dark='1'] {
+  color: #000;
+}
+
+.atm-cal-ramp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 9px;
+  opacity: 0.85;
+}
+
+.atm-cal-ramp-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 8px;
+  font-weight: 700;
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+
+.atm-cal-ramp-swatch.is-empty {
+  background: oklch(0.14 0.015 250 / 0.7);
+}
+
+.atm-cal-ramp-swatch.is-rest {
+  background: oklch(0.22 0.04 230 / 0.55);
+}
+
+.atm-cal-unavailable {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: oklch(0.2 0.04 30 / 0.35);
+  border: 1px solid oklch(0.7 0.12 50 / 0.35);
+  font-size: 12px;
+}
+
+.atm-widget-error {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: oklch(0.22 0.06 25 / 0.55);
+  border: 1px solid oklch(0.65 0.14 35 / 0.45);
+  font-size: 12px;
+  height: 100%;
+  align-content: center;
+}
+
+.atm-cal-daynum {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: inherit;
+}
+
+/* CAL-34 — récap Sport replié sous chaque mois */
+.atm-cal-month-sport-stats {
+  margin-top: 4px;
+  padding: 2px 4px 0;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--atm-muted, oklch(0.78 0.04 95));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 22px;
+}
+
+.atm-cal-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  opacity: 0.85;
+}
