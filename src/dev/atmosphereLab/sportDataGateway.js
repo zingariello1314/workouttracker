@@ -8,13 +8,6 @@
 import { createWorkoutRepository } from '../../services/workout/createWorkoutRepository.js';
 import { withEphemeralWorkoutDb, WORKOUT_STORE_NAME } from '../../services/workout/workoutDbGateway.js';
 import { CALENDAR_PHYSICAL_ACTIVITY_COLOR } from '../../utils/calendarPhysicalActivityStripes.js';
-import { buildPlannedExerciseListForDateStr } from '../../utils/programCompletionBonus.js';
-import {
-  normalizeGtgData,
-  buildGtgDayPlan,
-  getGtgExerciseLabel
-} from '../../services/endurance/gtgService.js';
-import { computeGtgQuotaCompletion } from '../../utils/calendarGtgCompletion.js';
 import {
   describeAtmosphereOrigin,
   buildPreferredAtmosphereLabUrl,
@@ -30,8 +23,12 @@ import {
   buildTodaySessionFromActiveProgram,
   loadSportProgramContext
 } from './sportProgramResolve.js';
-import { parseSeriesToTypedSets } from './formatAtmospherePrescription.js';
 import { ymd } from './sport/sportCalendarBuild.js';
+import {
+  buildCanonicalTodaySession,
+  buildCanonicalChallenges,
+  buildCanonicalGtg
+} from './sport/sportCanonicalViews.js';
 
 export { CALENDAR_PHYSICAL_ACTIVITY_COLOR, SPORT_AVAILABILITY };
 export {
@@ -40,6 +37,11 @@ export {
   buildSportCalendarMonths,
   sportCellStyle
 } from './sport/sportCalendarBuild.js';
+export {
+  buildCanonicalTodaySession,
+  buildCanonicalChallenges,
+  buildCanonicalGtg
+};
 
 async function listWorkoutScopeKeys() {
   try {
@@ -270,12 +272,6 @@ export async function buildAtmosphereSportDiagnosticExport(identity = {}, surfac
   };
 }
 
-export {
-  buildCanonicalTodaySession,
-  buildCanonicalChallenges,
-  buildCanonicalGtg
-} from './sport/sportCanonicalViews.js';
-
 /**
  * Bundle sport Atmosphere : canonique si IDB + identité dispo.
  * Indisponibilité ≠ absence de séance (DATA-06).
@@ -303,7 +299,11 @@ export async function loadAtmosphereSportBundle(dateStr = ymd(new Date()), ident
     };
   }
   const programContext = await loadSportProgramContext(loaded.scopeKey);
-  const session = buildTodaySessionFromActiveProgram(loaded.data, dateStr, programContext);
+  const session = buildTodaySessionFromActiveProgram(loaded.data, dateStr, {
+    ...programContext,
+    isGymMode: programContext.isGymMode,
+    weekVariant: programContext.weekVariant
+  });
 
   let garminData = null;
   let garminStatus = 'absent';

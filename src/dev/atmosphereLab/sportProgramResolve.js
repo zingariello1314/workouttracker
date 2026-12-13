@@ -8,7 +8,7 @@ import {
   getExerciseSeriesOverrides,
   mergeSeriesIntoProgramExercises
 } from '../../utils/dailyVariationSeriesOverrides.js';
-import { buildPlannedExerciseListForDateStr } from '../../utils/programCompletionBonus.js';
+import { getLivePlannedExercisesForCalendarDate } from '../../utils/calendarProgramExercises.js';
 import { parseSeriesToTypedSets } from './formatAtmospherePrescription.js';
 
 export {
@@ -16,6 +16,48 @@ export {
   publishSportInvalidation,
   subscribeSportInvalidation
 } from '../../services/sport/sportInvalidationBus.js';
+
+const DAY_NAMES = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+
+function dayNameFromYmd(dateStr) {
+  const d = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return DAY_NAMES[d.getDay()];
+}
+
+function countScheduleExercises(program) {
+  const schedule = program?.schedule;
+  if (!schedule || typeof schedule !== 'object') return 0;
+  let n = 0;
+  for (const day of Object.values(schedule)) {
+    const ex = day?.exercises || day?.exercices;
+    if (Array.isArray(ex)) n += ex.length;
+    const a = day?.salleVariants?.semaineA?.exercises || day?.salleVariants?.semaineA?.exercices;
+    const b = day?.salleVariants?.semaineB?.exercises || day?.salleVariants?.semaineB?.exercices;
+    if (Array.isArray(a)) n += a.length;
+    if (Array.isArray(b)) n += b.length;
+  }
+  return n;
+}
+
+/**
+ * Préfère la copie programmes[] si plus complète que activeProgram (stub / schedule tronqué).
+ */
+export function hydrateActiveProgramFromList(activeProgram, programs = []) {
+  if (!activeProgram || typeof activeProgram !== 'object') {
+    if (!Array.isArray(programs) || !programs.length) return null;
+    return (
+      programs.find((p) => p?.status === 'active' || p?.active || p?.isActive) || programs[0] || null
+    );
+  }
+  if (!Array.isArray(programs) || !programs.length) return activeProgram;
+  const fromList = programs.find((p) => String(p?.id) === String(activeProgram.id));
+  if (!fromList) return activeProgram;
+  const activeCount = countScheduleExercises(activeProgram);
+  const listCount = countScheduleExercises(fromList);
+  if (listCount > activeCount || !activeProgram.schedule) return fromList;
+  return activeProgram;
+}
 
 /**
  * Charge programmes + actif pour un scope Auth.
@@ -37,6 +79,7 @@ export async function loadSportProgramContext(scopeKey) {
     activeProgram =
       programs.find((p) => p?.status === 'active' || p?.active || p?.isActive) || null;
   }
+  activeProgram = hydrateActiveProgramFromList(activeProgram, programs);
   return {
     programs,
     activeProgram,
@@ -48,25 +91,36 @@ export async function loadSportProgramContext(scopeKey) {
 }
 
 /**
- * Séance du jour alignée Sport → Aujourd'hui.
+ * Séance du jour alignée Sport → Aujourd'hui (programme live, pas snapshot calendrier).
  * Ne passe PAS getTodayWorkout (qui renvoie le Cycle 3+1 admin intégré).
  */
 export function buildTodaySessionFromActiveProgram(workoutData, dateStr, programCtx = {}) {
   const data = workoutData || {};
-  const activeProgram = programCtx.activeProgram || null;
   const programs = Array.isArray(programCtx.programs) ? programCtx.programs : [];
+  const activeProgram = hydrateActiveProgramFromList(programCtx.activeProgram || null, programs);
+  const isGymMode = Boolean(programCtx.isGymMode);
+  const weekVariant = programCtx.weekVariant || 'A';
+  const dayName = dayNameFromYmd(dateStr);
+  const date = dayName ? new Date(`${dateStr}T12:00:00`) : null;
 
-  // PROG-05 — sans programme actif : liste vide (ne jamais retomber sur workoutProgram / Cycle 3+1 admin).
-  // Distinguer repos réel vs contexte manquant via source / programSource.
-  let planned = activeProgram
-    ? buildPlannedExerciseListForDateStr(dateStr, data, {
-        programs,
-        activeProgram,
-        alignWithCalendar: true,
-        getExerciseNameById: (id) => data.exerciseDisplayNames?.[String(id)] || null
-        // volontairement sans getTodayWorkout → évite Cycle 3+1 admin
-      })
-    : [];
+  // Live only — un snapshot repos figé (exercises:[]) ne doit pas vider la séance Lab
+  // alors qu’Aujourd’hui lit encore le schedule du programme actif.
+  let planned =
+    activeProgram && dayName && date
+      ? getLivePlannedExercisesForCalendarDate({
+          date,
+          dayName,
+          dateStr,
+          getTodayWorkout: null,
+          activeProgram,
+          isGymMode,
+          weekVariant
+        }).map((ex) => ({
+          ...ex,
+          programName: ex.programName || activeProgram.name || 'Programme actif',
+          programId: ex.programId || activeProgram.id || 'active'
+        }))
+      : [];
 
   const overrides = getExerciseSeriesOverrides(data.dailyVariations, dateStr);
   planned = mergeSeriesIntoProgramExercises(planned, overrides);
@@ -134,7 +188,10 @@ export function buildTodaySessionFromActiveProgram(workoutData, dateStr, program
   });
 
   const done = exercises.filter((e) => e.checked).length;
+  const daySchedule = dayName ? activeProgram?.schedule?.[dayName] : null;
   const programName =
+    planned[0]?.sessionName ||
+    daySchedule?.name ||
     activeProgram?.name ||
     planned[0]?.programName ||
     (exercises.length ? 'Séance du jour' : 'Repos / hors programme');
@@ -157,9 +214,7 @@ export function buildTodaySessionFromActiveProgram(workoutData, dateStr, program
 /**
  * PROG-03 — réconciliation prescriptions / brouillon / réalisation.
  * Une MAJ programme actualise les prescriptions sans écraser saisie manuelle
- * ni réalisation historique (status saved / done avec savedAt).
- *
- * Distingue : prescription (programme) · autofill · brouillon local · réalisation.
+ * ni réalisation déjà cochée / sauvegardée.
  */
 export function reconcileSessionPrescriptions(prevSession, nextPrescription) {
   if (!nextPrescription) return prevSession || null;
@@ -241,7 +296,7 @@ export function reconcileSessionPrescriptions(prevSession, nextPrescription) {
   });
 
   // Exercices exceptionnels locaux non présents dans la prescription
-  const nextIds = new Set(merged.map((e) => String(e.id)));
+  const nextIds = new Set(merged.map((ex) => String(ex.id)));
   (prevSession.exercises || []).forEach((ex) => {
     if (ex.exceptional && !nextIds.has(String(ex.id))) {
       merged.push({ ...ex, reconcile: 'exceptional-kept' });
@@ -264,4 +319,3 @@ export function reconcileSessionPrescriptions(prevSession, nextPrescription) {
     reconcile: 'merged'
   };
 }
-

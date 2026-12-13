@@ -159,34 +159,57 @@ export function buildDefaultWorkoutVariants(dayName) {
 }
 
 /**
- * Liste live depuis getTodayWorkout / programme actif (sans historique).
+ * Liste live depuis getTodayWorkout / programme actif (sans historique / snapshot).
+ * Aligné Aujourd’hui : maison par défaut, salle A/B si isGymMode.
  */
 export function getLivePlannedExercisesForCalendarDate({
   date,
   dayName,
   dateStr,
   getTodayWorkout,
-  activeProgram
+  activeProgram,
+  isGymMode = false,
+  weekVariant = 'A'
 }) {
-  const workoutRaw = typeof getTodayWorkout === 'function' ? getTodayWorkout(date, false) : null;
+  const workoutRaw =
+    typeof getTodayWorkout === 'function' ? getTodayWorkout(date, Boolean(isGymMode)) : null;
   if (workoutRaw) {
     const list = workoutRaw.exercices || workoutRaw.exercises || [];
-    return list.map((ex) => ({
-      ...ex,
-      originalId: ex.originalId ?? ex.id,
-      programName: activeProgram?.name || 'Programme actif',
-      programId: activeProgram?.id || 'active'
-    }));
+    // Ne pas court-circuiter le programme actif avec un stub vide (ex. non-admin sans schedule).
+    if (list.length > 0 || !activeProgram?.schedule?.[dayName]) {
+      return list.map((ex) => ({
+        ...ex,
+        originalId: ex.originalId ?? ex.id,
+        programName: workoutRaw.name || activeProgram?.name || 'Programme actif',
+        programId: activeProgram?.id || 'active',
+        sessionName: workoutRaw.name || null
+      }));
+    }
   }
 
   if (activeProgram?.schedule?.[dayName]) {
-    return mapProgramExercisesToDisplay(
-      rawExercisesForVariant(activeProgram.schedule[dayName], 'maison'),
-      dateStr
-    ).map((ex) => ({
+    const daySchedule = activeProgram.schedule[dayName];
+    let variantId = 'maison';
+    if (isGymMode) {
+      variantId =
+        weekVariant === 'B' || weekVariant === 'semaineB' ? 'salle_semaineB' : 'salle_semaineA';
+    }
+    let raw = rawExercisesForVariant(daySchedule, variantId);
+    if (!raw.length && variantId !== 'maison') {
+      raw = rawExercisesForVariant(daySchedule, 'maison');
+      variantId = 'maison';
+    }
+    const sessionName =
+      variantId === 'salle_semaineA'
+        ? daySchedule.salleVariants?.semaineA?.name
+        : variantId === 'salle_semaineB'
+          ? daySchedule.salleVariants?.semaineB?.name
+          : daySchedule.name;
+    return mapProgramExercisesToDisplay(raw, dateStr).map((ex) => ({
       ...ex,
       programName: activeProgram.name || 'Programme actif',
-      programId: activeProgram.id
+      programId: activeProgram.id,
+      sessionName: sessionName || activeProgram.name || null
     }));
   }
 

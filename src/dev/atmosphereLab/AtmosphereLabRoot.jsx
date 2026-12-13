@@ -52,7 +52,10 @@ import {
   loadAtmosphereSportBundle
 } from './sportDataGateway';
 import { buildPreferredAtmosphereLabUrl } from './atmosphereOrigin';
-import { subscribeSportInvalidation } from './sportProgramResolve';
+import {
+  buildTodaySessionFromActiveProgram,
+  subscribeSportInvalidation
+} from './sportProgramResolve';
 import MediaConnectionStudio from './MediaConnectionStudio';
 import {
   captureLogicalViewport,
@@ -80,7 +83,14 @@ function leaveLab(kind, href) {
 export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
   const appLock = useAppLock();
-  const { currentDate, changeSessionCalendarDate } = useWorkout();
+  const {
+    currentDate,
+    changeSessionCalendarDate,
+    activeProgram: liveActiveProgram,
+    programs: livePrograms,
+    isGymMode: liveIsGymMode,
+    weekVariant: liveWeekVariant
+  } = useWorkout();
   const sessionDateYmd = getDateStr(currentDate || new Date());
   const [pack, setPack] = useState(() => loadScenePack());
   const [dirty, setDirty] = useState(false);
@@ -385,30 +395,62 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     const run = () => {
       loadAtmosphereSportBundle(sessionDateYmd, identity).then((bundle) => {
         if (cancelled) return;
-        setSportBundle(bundle);
+        let next = bundle;
+        // Parité Aujourd’hui : préférer le programme live React (même source que TodayTab)
+        // plutôt qu’un activeProgram IDB éventuellement tronqué / snapshot repos.
+        if (
+          next?.mode === 'canonical-readonly' &&
+          next?.data &&
+          liveActiveProgram &&
+          typeof liveActiveProgram === 'object'
+        ) {
+          const liveCtx = {
+            activeProgram: liveActiveProgram,
+            programs: Array.isArray(livePrograms) ? livePrograms : [],
+            isGymMode: Boolean(liveIsGymMode),
+            weekVariant: liveWeekVariant || 'A',
+            source: 'WorkoutContext-live'
+          };
+          const session = buildTodaySessionFromActiveProgram(next.data, sessionDateYmd, liveCtx);
+          next = {
+            ...next,
+            session,
+            programContext: {
+              ...(next.programContext || {}),
+              source: liveCtx.source,
+              programId: liveActiveProgram.id || null,
+              programName: liveActiveProgram.name || null,
+              programCount: liveCtx.programs.length,
+              weekVariant: liveCtx.weekVariant,
+              isGymMode: liveCtx.isGymMode
+            }
+          };
+        }
+        setSportBundle(next);
         try {
           window.__ATM_SPORT_BUNDLE__ = {
-            mode: bundle?.mode,
-            availability: bundle?.availability,
-            scopeKey: bundle?.scopeKey,
-            error: bundle?.error,
-            origin: bundle?.origin,
-            identity: bundle?.identity,
-            coverage: bundle?.coverage || null,
-            programContext: bundle?.programContext || null,
-            sessionName: bundle?.session?.programName || null,
-            sessionSource: bundle?.session?.source || null,
-            sessionProgress: bundle?.session?.progress || null,
-            sessionRestDay: bundle?.session?.restDay ?? null,
-            sessionContextMissing: bundle?.session?.contextMissing ?? null,
-            sessionDate: bundle?.session?.date || sessionDateYmd
+            mode: next?.mode,
+            availability: next?.availability,
+            scopeKey: next?.scopeKey,
+            error: next?.error,
+            origin: next?.origin,
+            identity: next?.identity,
+            coverage: next?.coverage || null,
+            programContext: next?.programContext || null,
+            sessionName: next?.session?.programName || null,
+            sessionSource: next?.session?.source || null,
+            sessionProgress: next?.session?.progress || null,
+            sessionRestDay: next?.session?.restDay ?? null,
+            sessionContextMissing: next?.session?.contextMissing ?? null,
+            sessionDate: next?.session?.date || sessionDateYmd,
+            sessionExerciseCount: next?.session?.exercises?.length ?? null
           };
         } catch {
           /* ignore */
         }
         // Pas de polling permanent : retries courts uniquement pendant authLoading / init
         if (
-          (bundle?.mode === 'loading' || bundle?.availability === 'loading') &&
+          (next?.mode === 'loading' || next?.availability === 'loading') &&
           attempt < 8
         ) {
           attempt += 1;
@@ -456,7 +498,16 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         /* ignore */
       }
     };
-  }, [currentUser, isAuthenticated, authLoading, sessionDateYmd]);
+  }, [
+    currentUser,
+    isAuthenticated,
+    authLoading,
+    sessionDateYmd,
+    liveActiveProgram,
+    livePrograms,
+    liveIsGymMode,
+    liveWeekVariant
+  ]);
 
   const handleSessionDateChange = useCallback(
     (ymd) => {
