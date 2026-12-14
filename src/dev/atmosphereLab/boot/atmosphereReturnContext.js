@@ -127,11 +127,15 @@ export function applyAtmosphereReturnContext(
   if (ctx.tab && typeof setActiveTab === 'function') setActiveTab(ctx.tab);
   const restoreScroll = () => {
     try {
+      const y = Number.isFinite(ctx.scrollY) ? ctx.scrollY : null;
       if (Array.isArray(ctx.scrollers)) {
         for (const s of ctx.scrollers) {
           if (!s || !Number.isFinite(s.top)) continue;
-          if (s.key === 'document' && win.document?.scrollingElement) {
-            win.document.scrollingElement.scrollTop = s.top;
+          if (s.key === 'document') {
+            const se = win.document?.scrollingElement;
+            if (se) se.scrollTop = s.top;
+            if (win.document?.documentElement) win.document.documentElement.scrollTop = s.top;
+            if (win.document?.body) win.document.body.scrollTop = s.top;
           }
           if (s.key === 'main') {
             const main = win.document?.querySelector?.('main');
@@ -139,14 +143,54 @@ export function applyAtmosphereReturnContext(
           }
         }
       }
-      if (Number.isFinite(ctx.scrollY)) win.scrollTo?.(0, ctx.scrollY);
+      if (y != null) {
+        win.scrollTo?.(0, y);
+        if (win.document?.scrollingElement) win.document.scrollingElement.scrollTop = y;
+      }
+    } catch {
+      /* ignore */
+    }
+  };
+  const measureFinal = () => {
+    try {
+      const finalY = win.scrollY || win.document?.scrollingElement?.scrollTop || 0;
+      const requested = Number.isFinite(ctx.scrollY) ? ctx.scrollY : null;
+      win.__ATM_RETURN_SCROLL_MEASURE__ = {
+        requested,
+        finalY,
+        delta: requested == null ? null : Math.abs(finalY - requested),
+        at: Date.now()
+      };
+      if (win.__ATM_RETURN_CONTEXT_APPLIED__) {
+        win.__ATM_RETURN_CONTEXT_APPLIED__.finalScrollY = finalY;
+        win.__ATM_RETURN_CONTEXT_APPLIED__.scrollDelta =
+          requested == null ? null : Math.abs(finalY - requested);
+      }
     } catch {
       /* ignore */
     }
   };
   if (Number.isFinite(ctx.scrollY) || (Array.isArray(ctx.scrollers) && ctx.scrollers.length)) {
-    if (typeof win.requestAnimationFrame === 'function') win.requestAnimationFrame(restoreScroll);
-    else restoreScroll();
+    restoreScroll();
+    if (typeof win.requestAnimationFrame === 'function') {
+      win.requestAnimationFrame(() => {
+        restoreScroll();
+        win.requestAnimationFrame(() => {
+          restoreScroll();
+          // Après stabilisation layout (chrome transversal / reflow).
+          if (typeof win.setTimeout === 'function') {
+            win.setTimeout(() => {
+              restoreScroll();
+              measureFinal();
+            }, 120);
+          } else {
+            measureFinal();
+          }
+        });
+      });
+    } else {
+      measureFinal();
+    }
   }
   if (ctx.filters && typeof ctx.filters === 'object') {
     try {

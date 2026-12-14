@@ -1,0 +1,110 @@
+{
+  "revision": "IAE-01",
+  "capturedAt": "2026-12-13T23:36:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere / Welcome / App Lock non activés. Métier Sport/Cal/Défis/GTG/QQ/Intelligence non modifié. Preuve Lab :3001 + vitest edgeAudioMod.",
+  "inherits": ["R023", "R024", "R025", "R026", "R027", "R028", "R029", "R030", "R031", "R032"],
+  "report": "diagnostics/momentum-atmosphere/IAE01_VALIDATION_REPORT.md",
+  "matrix": "diagnostics/momentum-atmosphere/IAE_REQUIREMENTS_MATRIX.md",
+  "codeMap": "src/dev/atmosphereLab/ATMOSPHERE_CODE_MAP.md",
+  "artisticProof": "diagnostics/momentum-atmosphere/proof/iae01_artistic_proof.json",
+  "verdicts": {
+    "IAE_EDGE_WEBGL2": "GO",
+    "IAE_EDGE_FALLBACK_CANVAS2D": "GO",
+    "IAE_EDGE_FAMILIES_CORE": "GO_AURORA_LIQUID_AMBIENT",
+    "IAE_EDGE_FAMILIES_PREMIUM": "PARTIAL",
+    "IAE_AUDIO_MULTIBAND": "GO_UNIT_WIRING",
+    "IAE_AUDIO_WASAPI_LIVE": "PARTIAL_SIM_IN_PROOF",
+    "IAE_STUDIO_DESELECT": "GO_EMPTY_AND_ESC",
+    "IAE_DATE_TYPO_INDEP": "GO",
+    "IAE_MATERIALS_PLAYER": "GO_LIQUID_GLASS_CRYSTAL",
+    "IAE_PLAYER_ALL_FAMILIES": "PARTIAL",
+    "IAE_SCENE_MIGRATE_V4": "GO",
+    "IAE_PERF_PROFILES": "GO_WITH_STUDIO_FPS_WATCH",
+    "IAE_PREVIEWS_MINI": "OPEN",
+    "IAE_VIDEO_SEQUENCES": "OPEN",
+    "PRIV_NO_PERSONAL_WRITE": "GO",
+    "NO_ACTIVATION": "GO",
+    "R032_OPEN_GATES_PRESERVED": "GO"
+  },
+  "probes": {
+    "edgeBackend": "webgl2",
+    "edgeFamiliesObserved": [
+      "ambient-cinematic",
+      "aurora-volumetric",
+      "liquid-energy",
+      "travelling-pulse",
+      "nebula",
+      "electric-filaments"
+    ],
+    "dateTypo": "manual",
+    "dateFontPxAfter": "28px",
+    "dateGeomUnchanged": true,
+    "playerLayout": "liquid-glass",
+    "playerMaterial": "crystal-glass",
+    "deselectEmpty": true,
+    "deselectEsc": true
+  },
+  "shots": [
+    "iae01_edge_ambient.png",
+    "iae01_edge_aurora.png",
+    "iae01_edge_liquid.png",
+    "iae01_edge_pulse.png",
+    "iae01_edge_nebula.png",
+    "iae01_edge_filaments.png",
+    "iae01_date_manual.png",
+    "iae01_studio_selected.png",
+    "iae01_studio_deselected.png"
+  ],
+  "licenses": [
+    {
+      "ref": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+      "license": "MIT",
+      "usedAs": "technique inspiration (advection/dissipation) — not vendored"
+    },
+    {
+      "ref": "https://github.com/stegu/psrdnoise",
+      "license": "MIT",
+      "usedAs": "FBM / procedural noise inspiration — not vendored"
+    },
+    {
+      "ref": "three.js unreal bloom example",
+      "license": "MIT",
+      "usedAs": "layered bloom / tonemap inspiration — not vendored"
+    },
+    {
+      "ref": "PixiJS filters / Butterchurn / Meyda",
+      "license": "MIT",
+      "usedAs": "reference only — not installed"
+    }
+  ],
+  "rootCauses": [
+    {
+      "id": "EDGE-WEBGL-STRICT-MODE",
+      "observation": "Lab crash setTransform null ; backend restait canvas2d",
+      "demonstratedCause": "getContext('webgl2') puis échec → canvas verrouillé ; destroy() loseContext cassait remount React Strict Mode",
+      "fix": "releaseGl seulement sur échec init ; pas de loseContext au cleanup ; clone canvas si 2d impossible",
+      "validation": "backend=webgl2 + lab root stable"
+    },
+    {
+      "id": "STUDIO-EMPTY-DESELECT",
+      "observation": "Clic vide ne désélectionnait pas",
+      "demonstratedCause": "wallpaper .atm-bg hors conditions passthrough ; Edge pointer-events auto",
+      "fix": "pointer-events none Edge + handler fond/bg + non-widget",
+      "validation": "iae01_artistic_proof deselectEmpty"
+    },
+    {
+      "id": "DATE-TYPO-GEOMETRY",
+      "observation": "Réduire date = redimensionner module = coupe Dimanche",
+      "demonstratedCause": "taille liée au fit box uniquement",
+      "fix": "typographyMode manual + fontPx + wrapMode",
+      "validation": "geomUnchanged true fontPx 28px"
+    }
+  ],
+  "r032OpenPreserved": [
+    "PERF_SOAK_IMMERSIVE",
+    "ART_SPOTIFY_SEEK_LIVE",
+    "METIER_QQ_LIVE",
+    "A4_ACTIVATION_HOLD"
+  ]
+}

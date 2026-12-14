@@ -115,7 +115,11 @@ export function clearTextFitCache() {
 }
 
 /**
- * Politique de priorité : phrase active d'abord, secondaires ensuite.
+ * Échelle typographique stable (LYR-TYPO-01/02).
+ * - Taille de référence = widget + prefs (pas « remplir » selon la longueur de phrase).
+ * - Phrases courtes : ne pas agrandir artificiellement.
+ * - Phrases longues : wrap + réduction exceptionnelle bornée (~15 %).
+ * - Hiérarchie active / secondaire stable.
  */
 export function resolveLyricsFitPolicy({
   activeText,
@@ -134,25 +138,45 @@ export function resolveLyricsFitPolicy({
       activePx: fixedPx,
       showSecondary: secondaryTexts.length > 0,
       secondaryPx: Math.max(12, Math.round(fixedPx * 0.55)),
-      warnTight: false
+      warnTight: false,
+      basePx: fixedPx,
+      shrinkRatio: 1
     };
   }
-  const maxUse = mode === 'max' ? maxPx : mode === 'flow' ? Math.min(maxPx, 36) : maxPx;
-  const fit = fitTextToBox(activeText || ' ', {
+  const hasSec = secondaryTexts.length > 0;
+  const cap = mode === 'max' ? maxPx : mode === 'flow' ? Math.min(maxPx, 36) : maxPx;
+  const fromBox = Math.round(
+    Math.min(
+      Math.max(minPx, boxH * (hasSec ? 0.2 : 0.28)),
+      Math.max(minPx, boxW * 0.045),
+      cap
+    )
+  );
+  const basePx = Math.max(minPx, Math.min(cap, Number.isFinite(fixedPx) && fixedPx > 0 ? fixedPx : fromBox));
+  const shrinkFloor = Math.max(minPx, Math.round(basePx * 0.85));
+
+  // maxPx = basePx → jamais d’agrandissement au-delà de la référence widget
+  const fit = fitTextToBox(activeText || 'M', {
     maxW: boxW,
-    maxH: boxH * (secondaryTexts.length ? 0.7 : 0.95),
-    minPx,
-    maxPx: maxUse,
+    maxH: boxH * (hasSec ? 0.55 : 0.78),
+    minPx: shrinkFloor,
+    maxPx: basePx,
     fontFamily,
     fontWeight
   });
-  let showSecondary = secondaryTexts.length > 0 && fit.fits && fit.fontPx >= minPx + 2;
+
+  const activePx = fit.fontPx;
+  const shrinkRatio = basePx > 0 ? activePx / basePx : 1;
+  let showSecondary = hasSec && fit.fits && activePx >= shrinkFloor;
   if (!fit.fits) showSecondary = false;
+
   return {
-    activePx: fit.fontPx,
+    activePx,
     showSecondary,
-    secondaryPx: Math.max(11, Math.round(fit.fontPx * 0.52)),
-    warnTight: !fit.fits,
+    secondaryPx: Math.max(11, Math.round(basePx * 0.55)),
+    warnTight: !fit.fits || shrinkRatio < 0.9,
+    basePx,
+    shrinkRatio,
     fit
   };
 }

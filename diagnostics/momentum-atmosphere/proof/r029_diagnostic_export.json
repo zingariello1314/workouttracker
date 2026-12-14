@@ -1,0 +1,47 @@
+{
+  "revision": "R029",
+  "capturedAt": "2026-12-13T21:20:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé en production. MOD-01 conservée.",
+  "inherits": ["R023", "R024", "R025", "R026", "R027", "R028"],
+  "report": "diagnostics/momentum-atmosphere/R029_VALIDATION_REPORT.md",
+  "verdicts": {
+    "MOD01_BUILD": "INHERIT_GO_R027",
+    "UNIT_ATMOSPHERE": "INHERIT_GO_55",
+    "SPA_FALLBACK": "INHERIT_GO_R027",
+    "APPLOCK_MATRIX": "INHERIT_GO_13_0",
+    "WS_CAMPAIGN": "INHERIT_GO_27_0",
+    "UVICORN_QUERY_REDACT": "INHERIT_GO_LIVE",
+    "AUDIO_HIT_01": "GO_REPLAY_BANNER_FIX",
+    "AUDIO_REAL_01_CAPTURE": "GO_WASAPI_LOOPBACK",
+    "AUDIO_REAL_02_REACTIVITY": "GO_SAMPLES",
+    "AUDIO_SPOTIFY_PROCESS": "OPEN_NO_SPOTIFY_APP",
+    "CAL_FAMILIES": "GO_STRIPES_SPORT_COLORS",
+    "CAL_REST_KIND": "OPEN_EMPTY_NOT_REST",
+    "CAL_MONTH_STATS": "GO_VALUES",
+    "METIER_WIDGET_SAVE": "GO_ISOLATED_IDB",
+    "METIER_GTG_CLICK": "OPEN_DENSITY",
+    "METIER_CHALLENGE_MANUAL": "PARTIAL",
+    "APPLOCK_SERVERLOGIN_IDENTITY": "GO",
+    "APPLOCK_EMAIL": "OPEN",
+    "SCROLL_320_388": "EXPLAINED_FIXED_RAF",
+    "PERF_SOAK_30": "OPEN",
+    "ARTISTIC_EXHAUSTIVE": "INHERIT_R025_NOT_REPLAYED"
+  },
+  "proofIndex": {
+    "calendar": "proof/r029_calendar_parity.json",
+    "metier": "proof/r029_metier_widget.json",
+    "a4": "proof/r029_a4_session.json",
+    "audioNative": "proof/r029_audio_native.json",
+    "audioApi": "proof/a1c_audio_smoke.json",
+    "cspa": "proof/cspa_probe_a1c.json"
+  },
+  "openRequirements": [
+    "Spotify process capture (app not enumerated)",
+    "Soak 30 min non-HMR immersive",
+    "App Lock email isolated mailer",
+    "GTG widget click at compact density",
+    "Rest cell kind vs Sport (justification repos → data-kind empty)",
+    "Lyrics/seek/Cover Flow exhaustive user paths"
+  ]
+}

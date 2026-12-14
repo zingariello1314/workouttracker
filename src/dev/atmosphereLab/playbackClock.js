@@ -13,7 +13,7 @@
  *   vs dernière native (pas vs estimate), OU session/track change.
  */
 
-export const PLAYBACK_CLOCK_REVISION = 'a2c-runtime-clock-v2';
+export const PLAYBACK_CLOCK_REVISION = 'a2c-runtime-clock-v3';
 
 /** @typedef {'none'|'anchor'|'seek_fwd'|'seek_back'|'seek_intent'|'track_change'|'session_change'|'pause'|'resume'|'stale'|'hold'|'catch_up'|'dup'} ClockEvent */
 
@@ -59,10 +59,15 @@ export function createPlaybackClock({ maxTrace = 240 } = {}) {
    * (vidéo Fournaise/DEADLINE). Ne jamais utiliser |estimate−native| pour un seek arrière.
    */
   const NATIVE_BACK_JUMP_MS = 8000;
+  /** Redémarrage même morceau : native ≈ 0 alors que prevNative était nettement plus loin. */
+  const RESTART_NEAR_ZERO_MS = 2000;
+  const RESTART_MIN_PREV_MS = 4000;
+  const RESTART_MIN_DROP_MS = 2500;
   const CATCH_UP_MS = 150;
   const CATCH_UP_BLEND = 0.28;
   const CATCH_UP_MAX_STEP_MS = 900; // avoid 4–5 s visual jumps
   const DUP_EPS_MS = 40;
+  const MAX_AGE_CORRECT_MS = 4000;
 
   const trace = [];
 
@@ -117,10 +122,21 @@ export function createPlaybackClock({ maxTrace = 240 } = {}) {
   }
 
   /**
+   * Projette la position native au moment de réception si timelineLastUpdated est connu.
+   * Évite un décalage systématique (âge snapshot) sans double extrapolation ultérieure.
+   */
+  function ageCorrectedNative(nativePos, playing, rate) {
+    const age = state.snapshotAgeMs;
+    if (age == null || !Number.isFinite(age) || age <= 0 || !playing) return nativePos;
+    const use = Math.min(MAX_AGE_CORRECT_MS, age);
+    return clampPos(nativePos + use * rate);
+  }
+
+  /**
    * Annonce un seek initié par Momentum (corrélation avec le prochain ingest).
    */
-  function noteSeekIntent(targetMs, { ttlMs = 2500 } = {}) {
-    const mono = performance.now();
+  function noteSeekIntent(targetMs, { ttlMs = 2500, nowMono = performance.now() } = {}) {
+    const mono = nowMono;
     state.pendingSeekIntent = {
       targetMs: Number(targetMs),
       mono,
@@ -236,7 +252,7 @@ export function createPlaybackClock({ maxTrace = 240 } = {}) {
       state.playing = playing;
       state.reliable = true;
       const ev = sessionChanged ? 'session_change' : 'track_change';
-      setAnchor(nativePos, nowMono, ev, ev);
+      setAnchor(ageCorrectedNative(nativePos, playing, rate), nowMono, ev, ev);
       state.lastHardResyncAt = nowMono;
       state.lastNativePos = nativePos;
       state.pendingSeekIntent = null;
@@ -250,7 +266,7 @@ export function createPlaybackClock({ maxTrace = 240 } = {}) {
     if (!state.reliable || state.anchorPos == null || state.anchorMono == null) {
       state.playing = playing;
       state.reliable = true;
-      setAnchor(nativePos, nowMono, 'anchor', 'first_anchor');
+      setAnchor(ageCorrectedNative(nativePos, playing, rate), nowMono, 'anchor', 'first_anchor');
       state.lastNativePos = nativePos;
       const out = estimate(nowMono);
       record('anchor', 'first_anchor', out.positionMs);
@@ -260,7 +276,7 @@ export function createPlaybackClock({ maxTrace = 240 } = {}) {
     if (!state.playing && playing) {
       state.playing = true;
       state.reliable = true;
-      setAnchor(nativePos, nowMono, 'resume', 'resume_native');
+      setAnchor(ageCorrectedNative(nativePos, playing, rate), nowMono, 'resume', 'resume_native');
       state.lastNativePos = nativePos;
       const out = estimate(nowMono);
       record('resume', 'resume_native', out.positionMs);
@@ -312,10 +328,20 @@ export function createPlaybackClock({ maxTrace = 240 } = {}) {
       return out;
     }
 
+    // Redémarrage même piste (souvent < 8 s de chute mais native ≈ 0).
+    const nearZeroRestart =
+      prevNative != null &&
+      nativePos <= RESTART_NEAR_ZERO_MS &&
+      prevNative >= RESTART_MIN_PREV_MS &&
+      prevNative - nativePos >= RESTART_MIN_DROP_MS;
+
     // Seek arrière : saut natif large UNIQUEMENT (pas le retard estimate−native).
     // Les lags 2–5 s (Fournaise/DEADLINE) baissent aussi prevNative→native : exclus ici.
-    if (nativeBackJump) {
-      setAnchor(nativePos, nowMono, 'seek_back', `native_backward_jump_${Math.round(prevNative - nativePos)}ms`);
+    if (nativeBackJump || nearZeroRestart) {
+      const reason = nearZeroRestart && !nativeBackJump
+        ? `same_track_restart_${Math.round(prevNative)}→${Math.round(nativePos)}`
+        : `native_backward_jump_${Math.round(prevNative - nativePos)}ms`;
+      setAnchor(ageCorrectedNative(nativePos, playing, rate), nowMono, 'seek_back', reason);
       state.lastHardResyncAt = nowMono;
       state.lastNativePos = nativePos;
       const out = estimate(nowMono);

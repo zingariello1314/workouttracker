@@ -1,0 +1,103 @@
+{
+  "round": "R032",
+  "origin": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8000",
+  "pageOrigin": "http://127.0.0.1:4173",
+  "videoBoot": {
+    "present": true,
+    "src": "http://127.0.0.1:4173/welcome-videos/ghibli%20style.mp4",
+    "paused": true,
+    "ended": false,
+    "readyState": 0,
+    "currentTime": 0,
+    "playErr": "The element has no supported sources."
+  },
+  "consentApi": {
+    "ok": false,
+    "status": 429
+  },
+  "samples": [
+    {
+      "sourceLabel": "real-process",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1464,
+      "edgeLevel": "0.275",
+      "wallpaperId": "welcome-ghibli",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": false
+    },
+    {
+      "sourceLabel": "real-process",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1416,
+      "edgeLevel": "0.239",
+      "wallpaperId": "welcome-ghibli",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": false
+    },
+    {
+      "sourceLabel": "real-process",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1417,
+      "edgeLevel": "0.250",
+      "wallpaperId": "welcome-ghibli",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": false
+    },
+    {
+      "sourceLabel": "real-process",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1803,
+      "edgeLevel": "0.253",
+      "wallpaperId": "welcome-ghibli",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": false
+    },
+    {
+      "sourceLabel": "real-process",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1312,
+      "edgeLevel": "0.229",
+      "wallpaperId": "welcome-ghibli",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": false
+    },
+    {
+      "sourceLabel": "real-process",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1515,
+      "edgeLevel": "0.255",
+      "wallpaperId": "welcome-ghibli",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": false
+    }
+  ],
+  "gates": {
+    "sessionOk": false,
+    "originOk": true,
+    "loopbackFresh": true,
+    "signalFresh": true,
+    "edgePresent": true,
+    "edgeReactive": true,
+    "lyricsOk": true,
+    "wallpaperOk": true,
+    "videoPlaying": false,
+    "widgetsOk": true,
+    "immersiveCore": false
+  },
+  "diagnosis": "Consent failed: 429",
+  "ok": false,
+  "soakAllowed": false
+}

@@ -1,0 +1,98 @@
+{
+  "round": "R030",
+  "origin": "http://127.0.0.1:3001/index.html?atmosphereLab=1&atmosphereMutateIdb=1&atmosphereOrigin=keep",
+  "personalAccount": false,
+  "userDataDir": "C:\\Users\\zinga\\AppData\\Local\\Temp\\r030-metier-h1kRpy",
+  "seeded": {
+    "ok": true,
+    "scope": "atm-iso-r017",
+    "harnessReady": true
+  },
+  "gtg": {
+    "visible": 1,
+    "density": "compact",
+    "clicked": true,
+    "probe": {
+      "widget": true,
+      "pass": false,
+      "anyPass": [
+        "atm-gtg-pass-pushups"
+      ],
+      "bundleGtg": null,
+      "density": "compact"
+    }
+  },
+  "challenges": {
+    "before": [
+      {
+        "id": "man-1",
+        "progress": 1,
+        "mode": "manual"
+      },
+      {
+        "id": "auto-1",
+        "progress": 2,
+        "mode": "auto"
+      }
+    ],
+    "after": [
+      {
+        "id": "man-1",
+        "name": "Défi manuel",
+        "type": "custom",
+        "mode": "manual",
+        "targetValue": 8,
+        "progress": 3,
+        "status": "active"
+      },
+      {
+        "id": "auto-1",
+        "name": "Défi auto",
+        "type": "periode",
+        "mode": "auto",
+        "targetValue": 10,
+        "progress": 2,
+        "status": "active"
+      }
+    ],
+    "refuseAuto": {
+      "ok": false,
+      "code": "challenge_auto_readonly",
+      "reason": "défi auto-1 n’est pas manuel (type=periode mode=auto)"
+    },
+    "challengeOk": true
+  },
+  "clicked": {
+    "check": true,
+    "save": true,
+    "exceptional": true,
+    "gtg": true,
+    "challenge": true
+  },
+  "after": {
+    "notice": "Enregistré · séance du 2026-12-13",
+    "checkedUi": "true",
+    "rawChecked": {
+      "2026-12-13_101": true
+    },
+    "rawGtgDays": {
+      "2026-12-13": {
+        "exercises": {
+          "pushups": {
+            "slots": {
+              "p1": {
+                "done": true,
+                "reps": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "xpFirst": 1,
+    "xpSecond": 1
+  },
+  "persistedCheck": true,
+  "xpDedup": true,
+  "ok": true
+}

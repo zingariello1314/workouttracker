@@ -31,6 +31,9 @@ import {
   evaluateLoadingProgressFromLab
 } from './loading/loadingBootHost';
 import { defaultPalette, extractPaletteFromUrl } from './colorEngine';
+import { resolveColorRoles } from './color/colorRoles';
+import { estimateLocalBg } from './color/localContrast';
+import { notePaletteMotion, notePlaybackMotion, noteReducedMotion } from './motion/atmosphereMotion';
 import { trackGeneration, PLAYBACK_CLOCK_REVISION } from './playbackClock';
 import { preferSession, refreshMediaSnapshot } from './mediaBridgeClient';
 import { useAtmosphereAudioCapture } from './media/useAtmosphereAudioCapture';
@@ -221,6 +224,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     audioLevel,
     audioBands,
     audioStatusLabel,
+    nativeMeta,
     toggleAudioConsent
   } = useAtmosphereAudioCapture({
     pageVisible,
@@ -252,6 +256,42 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     editMode,
     audioAllowed
   });
+
+  useEffect(() => {
+    try {
+      window.__ATM_AUDIO_NATIVE__ = {
+        allowed: audioAllowed,
+        sim: Boolean(labFlags.simAudio),
+        status: audioStatusLabel,
+        level: audioLevel,
+        native: nativeMeta || null,
+        sourceLabel: labFlags.simAudio
+          ? 'sim'
+          : nativeMeta?.fresh
+            ? String(nativeMeta.source || '').includes('process')
+              ? 'real-process'
+              : String(nativeMeta.source || '').includes('loopback')
+                ? 'real-loopback'
+                : 'real'
+            : audioAllowed
+              ? 'waiting'
+              : 'idle',
+        captureKind: labFlags.simAudio
+          ? 'simulation'
+          : !audioAllowed
+            ? 'off'
+            : !nativeMeta?.fresh
+              ? nativeMeta?.silence
+                ? 'silence'
+                : 'waiting'
+              : String(nativeMeta.source || '').includes('process')
+                ? 'app-process'
+                : 'output-loopback'
+      };
+    } catch {
+      /* ignore */
+    }
+  }, [audioAllowed, audioLevel, audioStatusLabel, labFlags.simAudio, nativeMeta]);
 
   // LOAD-09 — après déclaration bridgeStatus / sportBundle / selected (évite TDZ)
   useEffect(() => {
@@ -285,11 +325,26 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   }, [authLoading, isAuthenticated, bridgeStatus, sportBundle?.mode, selected?.title, selected?.sourceAppId, bootFlow]);
   const flags = labFlags;
 
-  const commitPack = useCallback((next, { recordUndo = true } = {}) => {
-    if (recordUndo) undoRef.current.push(pack);
+  const commitPack = useCallback((next, { recordUndo = true, coalesceKey = null } = {}) => {
+    if (recordUndo) undoRef.current.push(pack, { coalesceKey });
     setPack(next);
     setDirty(true);
   }, [pack]);
+
+  const changeSceneCoalesced = useCallback(
+    (nextScene, coalesceKey = null) => {
+      commitPack(
+        {
+          ...pack,
+          scenes: pack.scenes.map((s) =>
+            s.id === nextScene.id ? { ...nextScene, _userEdited: true } : s
+          )
+        },
+        { coalesceKey }
+      );
+    },
+    [commitPack, pack]
+  );
 
   // Preuve Chromium / lab probes : appliquer un pack sans reload (R025+).
   useEffect(() => {
@@ -389,8 +444,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     let attempt = 0;
     const identity = {
       currentUser,
-      isAuthenticated,
-      authLoading
+      isAuthenticated: mutationHostMode === 'idb-isolated' ? true : isAuthenticated,
+      authLoading: mutationHostMode === 'idb-isolated' ? false : authLoading,
+      forceScopeKey: mutationHostMode === 'idb-isolated' ? isolatedIdbMutationAuth().scopeKey : null
     };
     const run = () => {
       loadAtmosphereSportBundle(sessionDateYmd, identity).then((bundle) => {
@@ -398,7 +454,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         let next = bundle;
         // Parité Aujourd’hui : préférer le programme live React (même source que TodayTab)
         // plutôt qu’un activeProgram IDB éventuellement tronqué / snapshot repos.
+        // Jamais sur host IDB isolé (atm-iso-*) — ne pas mélanger le programme du compte courant.
         if (
+          mutationHostMode !== 'idb-isolated' &&
           next?.mode === 'canonical-readonly' &&
           next?.data &&
           liveActiveProgram &&
@@ -506,8 +564,74 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     liveActiveProgram,
     livePrograms,
     liveIsGymMode,
-    liveWeekVariant
+    liveWeekVariant,
+    mutationHostMode
   ]);
+
+  const persistIsolatedWidgetChange = useCallback(
+    (next) => {
+      setSportFixture(next);
+      const harness = sportHost?.harness;
+      if (!isolatedMutations || !harness) return;
+      const ymd = next?.session?.date || sessionDateYmd;
+      const sess = next?.session;
+      if (sess && (sess.status === 'saved' || sess.status === 'modified')) {
+        void (async () => {
+          for (const ex of sess.exercises || []) {
+            if (ex.checked && typeof harness.toggleCheck === 'function') {
+              await harness.toggleCheck(ymd, ex.id, true);
+            }
+            const reps = Array.isArray(ex.sets)
+              ? ex.sets.reduce((acc, s) => acc + (Number(s.reps) || 0), 0)
+              : 0;
+            if (reps && typeof harness.setReps === 'function') {
+              await harness.setReps(ymd, ex.id, reps);
+            }
+            const weight = Array.isArray(ex.sets) ? ex.sets.find((s) => s.weight != null)?.weight : null;
+            if (weight != null && typeof harness.setWeight === 'function') {
+              await harness.setWeight(ymd, ex.id, weight);
+            }
+          }
+          if (sess.status === 'saved' && typeof harness.noteSessionXp === 'function') {
+            await harness.noteSessionXp(ymd, 10, { quietQuestUserId: null });
+          }
+        })();
+      }
+      // Défis : écriture ABSOLUE du progress UI (pas delta). Cause R030 +2 =
+      // optimiste UI (+1) puis bumpChallenge(delta) qui ré-additionnait sur IDB.
+      if (Array.isArray(next?.challenges) && typeof harness.setChallengeProgress === 'function') {
+        for (const c of next.challenges) {
+          if (c.mode !== 'manual') continue;
+          void harness.setChallengeProgress(c.id, Number(c.progress) || 0);
+        }
+      }
+      if (next?.gtg && typeof harness.gtgAddPass === 'function') {
+        const prevEx = sportFixture?.gtg?.exercises || sportBundle?.gtg?.exercises || [];
+        for (const ex of next.gtg.exercises || []) {
+          const before = prevEx.find((x) => String(x.id) === String(ex.id));
+          if ((ex.doneSlots || 0) > (before?.doneSlots || 0)) {
+            void harness.gtgAddPass(ymd, ex.id, 1);
+          }
+        }
+      }
+    },
+    [isolatedMutations, sportHost, sessionDateYmd, sportFixture, sportBundle]
+  );
+
+  const handleRequestExceptional = useCallback(() => {
+    const harness = sportHost?.harness;
+    const ymd = sessionDateYmd;
+    const row = {
+      id: `ex-x-${Date.now()}`,
+      name: 'Exceptionnel',
+      type: 'reps',
+      series: 1,
+      repsPerSeries: [8]
+    };
+    if (isolatedMutations && harness?.addExceptional) {
+      void harness.addExceptional(ymd, row);
+    }
+  }, [isolatedMutations, sportHost, sessionDateYmd]);
 
   const handleSessionDateChange = useCallback(
     (ymd) => {
@@ -640,32 +764,57 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   }, [bg, selected?.thumbnailDataUrl, selected?.thumbnailHash, scene?.colors?.mode]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--atm-accent', palette.accent);
-    document.documentElement.style.setProperty('--atm-text', palette.text);
-    document.documentElement.style.setProperty('--atm-muted', palette.textMuted);
-    document.documentElement.style.setProperty('--atm-surface', palette.surface);
-    document.documentElement.style.setProperty('--atm-edge', palette.luminous || palette.accent);
+    const harmony = scene?.colors?.harmony || 'natural';
+    const bgKind = scene?.background?.kind || scene?.background?.type || null;
+    const localBg = estimateLocalBg({
+      widgetId: 'scene-root',
+      sceneBgKind:
+        bgKind === 'video' || bgKind === 'clip'
+          ? 'video'
+          : palette?.bgLuminance != null
+            ? null
+            : bgKind === 'color' && palette?.dominantIsLight
+              ? 'light'
+              : 'dark',
+      sceneBgLuminance: palette?.bgLuminance ?? null,
+      edgeIntensity: scene?.items?.find((i) => i.type === 'edge')?.props?.intensity ?? 0
+    });
+    const roles = resolveColorRoles(palette, {
+      harmony,
+      localBg: localBg === 'unknown' ? null : localBg
+    });
+    document.documentElement.style.setProperty('--atm-accent', roles.accent);
+    document.documentElement.style.setProperty('--atm-text', roles.text);
+    document.documentElement.style.setProperty('--atm-muted', roles.textMuted);
+    document.documentElement.style.setProperty('--atm-surface', roles.surface);
+    document.documentElement.style.setProperty('--atm-edge', roles.halo);
+    document.documentElement.style.setProperty('--atm-role-core', roles.core);
+    document.documentElement.style.setProperty('--atm-role-halo', roles.halo);
+    document.documentElement.style.setProperty('--atm-role-reflect', roles.reflect);
+    document.documentElement.style.setProperty('--atm-role-shadow', roles.shadow);
     document.documentElement.style.setProperty(
       '--atm-lyrics-active',
-      palette.lyricsActive || palette.luminous || palette.accent
+      palette.lyricsActive || roles.lyricsActive
     );
     document.documentElement.style.setProperty(
       '--atm-lyrics-previous',
-      palette.lyricsPrevious || palette.textMuted
+      palette.lyricsPrevious || roles.lyricsSecondary
     );
     document.documentElement.style.setProperty(
       '--atm-lyrics-next',
-      palette.lyricsNext || palette.textMuted
+      palette.lyricsNext || roles.lyricsSecondary
     );
     document.documentElement.style.setProperty(
       '--atm-lyrics-highlight',
-      palette.lyricsHighlight || palette.accent
+      palette.lyricsHighlight || roles.accent
     );
     document.documentElement.style.setProperty(
       '--atm-lyrics-shadow',
-      palette.lyricsShadow || 'oklch(0.12 0.02 260 / 0.5)'
+      palette.lyricsShadow || roles.shadow
     );
-  }, [palette]);
+    document.documentElement.style.setProperty('--atm-lyrics-secondary', roles.lyricsSecondary);
+    notePaletteMotion(`${roles.accent}|${roles.surface}|${harmony}`);
+  }, [palette, scene?.colors?.harmony]);
 
   useEffect(() => {
     if (!pageVisible) return undefined;
@@ -706,6 +855,22 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     }, sec * 1000);
     return () => window.clearInterval(id);
   }, [scene?.background?.rotationSec, scene?.background?.mode, mediaIds.length]);
+
+  // Motion Engine — playback / track / reduced (pas de 2e horloge)
+  useEffect(() => {
+    const playing = selected?.state === 'playing';
+    const paused = selected?.state === 'paused';
+    notePlaybackMotion({
+      playback: playing ? 'playing' : paused ? 'paused' : 'idle',
+      trackKey: selected
+        ? `${selected.title || ''}|${selected.artist || ''}|${selected.thumbnailHash || ''}`
+        : null
+    });
+  }, [selected?.state, selected?.title, selected?.artist, selected?.thumbnailHash]);
+
+  useEffect(() => {
+    noteReducedMotion(Boolean(scene?.motion?.reduced));
+  }, [scene?.motion?.reduced]);
 
   // Auto scene rules
   useEffect(() => {
@@ -873,6 +1038,8 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
               (scene?.background?.pausePolicy === 'dim' && selected?.state === 'paused')
             }
             crossfading={crossfading}
+            motionProfile={scene?.motion?.profile || 'balanced'}
+            pageVisible={pageVisible}
             onBgClick={
               !editMode &&
               (scene?.background?.advancePolicy === 'click' ||
@@ -893,13 +1060,26 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         coverHistory={coverHistory}
         audioLevel={audioLevel}
         audioBands={audioBands}
-        audioSourceLabel={flags.simAudio ? 'sim' : audioAllowed ? 'real' : 'idle'}
+        audioSourceLabel={
+          flags.simAudio
+            ? 'sim'
+            : nativeMeta?.fresh
+              ? String(nativeMeta.source || '').includes('process')
+                ? 'real-process'
+                : String(nativeMeta.source || '').includes('loopback')
+                  ? 'real-loopback'
+                  : 'real'
+              : audioAllowed
+                ? 'waiting'
+                : 'idle'
+        }
         pageVisible={pageVisible}
         palette={palette}
         lyricsDiagSink={setLyricsDiag}
         previewPlayback={editMode ? previewPlayback : null}
         sportFixture={sportFixture}
-        onSportFixtureChange={setSportFixture}
+        onSportFixtureChange={persistIsolatedWidgetChange}
+        onRequestExceptional={handleRequestExceptional}
         sessionDateYmd={sessionDateYmd}
         onSessionDateChange={handleSessionDateChange}
         sportBundle={
@@ -1028,7 +1208,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       ) : null}
 
       <header className="atm-chrome" data-testid="atmosphere-chrome">
-        <h1>Atmosphere Lab · R025</h1>
+        <h1>Atmosphere Lab · IAE-FINAL</h1>
         <div className="atm-chrome-actions">
           <span className="atm-badge" data-kind={isLive ? 'live' : 'sim'}>
             {isLive ? 'Media Bridge live' : `Bridge · ${mode}`}
@@ -1047,7 +1227,12 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
           <button type="button" data-on={controlAllowed ? '1' : '0'} onClick={toggleConsent}>
             Commandes {controlAllowed ? 'ON' : 'OFF'}
           </button>
-          <button type="button" data-on={audioAllowed ? '1' : '0'} onClick={toggleAudioConsent}>
+          <button
+            type="button"
+            data-testid="atm-audio-toggle"
+            data-on={audioAllowed ? '1' : '0'}
+            onClick={toggleAudioConsent}
+          >
             Audio {audioAllowed ? 'ON' : 'OFF'}
           </button>
           <button
@@ -1104,7 +1289,11 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       {!immersive || editMode ? (
         <div className="atm-footer-meta">
           <span className="atm-badge">{fps} fps</span>
-          <span className="atm-badge" data-kind={audioAllowed && !flags.simAudio ? 'live' : 'sim'}>
+          <span
+            className="atm-badge"
+            data-kind={nativeMeta?.fresh ? 'live' : audioAllowed ? 'waiting' : 'sim'}
+            data-audio-native={nativeMeta?.fresh ? '1' : '0'}
+          >
             Audio {audioStatusLabel}
           </span>
           <span className="atm-badge" title={timeline.instanceId || ''}>
@@ -1206,7 +1395,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
             selectedItemId={selectedItemId}
             onSelectItem={setSelectedItemId}
             onChangePack={(p) => commitPack(p)}
-            onChangeScene={changeScene}
+            onChangeScene={(s) =>
+              changeSceneCoalesced(s, selectedItemId ? `inspect:${selectedItemId}` : 'scene')
+            }
             onUndo={() => {
               setPack((p) => undoRef.current.undo(p));
               setDirty(true);

@@ -1,0 +1,28 @@
+{
+  "round": "R027",
+  "origin": "http://127.0.0.1:3001",
+  "canonical": false,
+  "notes": "structure UI seulement — bundle non canonique (auth / IDB)",
+  "observations": [
+    {
+      "mode": "compact",
+      "present": false
+    },
+    {
+      "mode": "standard",
+      "present": false
+    },
+    {
+      "mode": "detailed",
+      "present": false
+    }
+  ],
+  "headerIndependence": null,
+  "shots": {
+    "compact": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r027_cal_markers_compact.png",
+    "standard": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r027_cal_markers_standard.png",
+    "detailed": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r027_cal_markers_detailed.png"
+  },
+  "cal35_noDayConsult": true,
+  "ok": false
+}

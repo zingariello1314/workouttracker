@@ -1,0 +1,51 @@
+{
+  "round": "R030",
+  "origin": "http://127.0.0.1:3001",
+  "api": "http://127.0.0.1:8010",
+  "mailbox": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r030_mailbox",
+  "email": {
+    "transport": "mailbox",
+    "requestOk": true,
+    "mailboxWritten": true,
+    "codeFound": true,
+    "leakInHttp": false,
+    "badCodeRejected": true,
+    "goodCode": true,
+    "singleUse": true,
+    "expiresIn": 900,
+    "ok": true
+  },
+  "scroll": {
+    "requested": 320,
+    "finalY": 320,
+    "measure": {
+      "requested": 320,
+      "finalY": 320,
+      "delta": 0,
+      "at": 1797194447748
+    },
+    "applied": {
+      "tab": "sport",
+      "scrollY": 320,
+      "filters": {
+        "demoFilter": "A"
+      },
+      "scrollers": [
+        {
+          "key": "document",
+          "top": 320
+        }
+      ],
+      "path": "/index.html",
+      "at": 1797194447500,
+      "finalScrollY": 320,
+      "scrollDelta": 0
+    },
+    "filtersRestored": true,
+    "draftKept": true,
+    "delta": 0,
+    "ok": true
+  },
+  "bootRecipe": "boot → Loading → Atmosphere → déverrouillage → accueil (procédure non exécutée — activation non autorisée)",
+  "ok": true
+}

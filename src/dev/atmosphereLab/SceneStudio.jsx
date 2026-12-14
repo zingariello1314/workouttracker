@@ -4,6 +4,7 @@ import {
   createDefaultScene,
   defaultItem,
   describeCollision,
+  collisionPairKey,
   detectCollisions,
   exportSceneSafe
 } from './sceneSchema';
@@ -16,6 +17,10 @@ import { Field } from './studio/StudioFormControls';
 import ItemGeometryInspector from './studio/inspectors/ItemGeometryInspector';
 import { DomainTypeInspector } from './studio/inspectors/DomainInspectors';
 import LyricsInspector from './studio/inspectors/LyricsInspector';
+import {
+  duplicateCompositionIntoPack,
+  listImmersiveCompositions
+} from './scene/immersiveCompositions';
 
 const PRESETS = [
   'ambient',
@@ -59,7 +64,23 @@ export default function SceneStudio({
   const [loadingAppearance, setLoadingAppearance] = useState(() => loadLoadingAppearance());
   const item = scene?.items?.find((i) => i.id === selectedItemId) || null;
   const types = useMemo(() => listWidgetTypes({ includeDemo: true }), []);
-  const collisions = useMemo(() => detectCollisions(scene?.items || []), [scene?.items]);
+  const ignoredCollisionPairs = useMemo(
+    () => new Set(scene?.ignoredCollisionPairs || []),
+    [scene?.ignoredCollisionPairs]
+  );
+  const collisions = useMemo(
+    () => detectCollisions(scene?.items || [], { ignoredPairs: ignoredCollisionPairs }),
+    [scene?.items, ignoredCollisionPairs]
+  );
+
+  const ignoreCollisionPair = (idA, idB) => {
+    const key = collisionPairKey(idA, idB);
+    if (ignoredCollisionPairs.has(key)) return;
+    onChangeScene({
+      ...scene,
+      ignoredCollisionPairs: [...(scene.ignoredCollisionPairs || []), key]
+    });
+  };
 
   const patchItem = (partial) => {
     if (!item) return;
@@ -157,17 +178,28 @@ export default function SceneStudio({
           {collisions.slice(0, 3).map((hit) => {
             const d = describeCollision(hit);
             return (
-              <button
-                key={d.ids.join('-')}
-                type="button"
-                className="atm-collision-item"
-                onClick={() => onSelectItem(d.ids[0])}
-              >
-                {d.message}
-              </button>
+              <div key={d.ids.join('-')} className="atm-collision-row">
+                <button
+                  type="button"
+                  className="atm-collision-item"
+                  onClick={() => onSelectItem(d.ids[0])}
+                >
+                  {d.message}
+                </button>
+                <button
+                  type="button"
+                  className="atm-chip"
+                  title="Ignorer ce chevauchement volontaire"
+                  onClick={() => ignoreCollisionPair(d.ids[0], d.ids[1])}
+                >
+                  Ignorer
+                </button>
+              </div>
             );
           })}
-          <span className="atm-field-hint">Volontaire ? Ignorez ou verrouillez les calques.</span>
+          <span className="atm-field-hint">
+            Intersection des boîtes. Un ignore n’affecte que cette paire.
+          </span>
         </div>
       ) : null}
 
@@ -205,6 +237,23 @@ export default function SceneStudio({
                 }}
               >
                 + {p}
+              </button>
+            ))}
+          </div>
+          <h3>Compositions immersives</h3>
+          <p className="atm-field-hint">
+            Modèles duplicables — n’écrasent jamais vos scènes personnelles ni vos fonds.
+          </p>
+          <div className="atm-style-catalog" data-catalog="compositions">
+            {listImmersiveCompositions().map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className="atm-style-tile"
+                onClick={() => onChangePack(duplicateCompositionIntoPack(pack, c.id))}
+              >
+                <strong>{c.label}</strong>
+                <small>{c.blurb}</small>
               </button>
             ))}
           </div>

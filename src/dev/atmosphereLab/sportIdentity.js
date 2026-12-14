@@ -32,7 +32,14 @@ export function fingerprintIdentity(id) {
  * Même règle que WorkoutContext.storageKey (admin → main, sinon user-{id}).
  * @returns {string|null} null si aucune identité autorisée
  */
-export function resolveWorkoutScopeKey({ currentUser = null, isAuthenticated = false } = {}) {
+export function resolveWorkoutScopeKey({
+  currentUser = null,
+  isAuthenticated = false,
+  forceScopeKey = null
+} = {}) {
+  if (forceScopeKey && String(forceScopeKey).startsWith('atm-iso-')) {
+    return String(forceScopeKey);
+  }
   if (!isAuthenticated || !currentUser) return null;
   if (isAdminUser(currentUser)) return 'main';
   if (currentUser.id) return `user-${currentUser.id}`;

@@ -17,11 +17,16 @@ export default function LyricsStyleBody({
   idx,
   opacitySecondary,
   blurSecondary,
+  prevOpacity = null,
+  nextOpacity = null,
+  secondaryScale = 0.82,
   reducedMotion,
   setBrowseIndex,
   browseIndex,
   followLive
 }) {
+  const prevOp = prevOpacity != null ? prevOpacity : opacitySecondary;
+  const nextOp = nextOpacity != null ? nextOpacity : opacitySecondary;
   return (
     <>
       {(styleModel === 'compact' || styleModel === 'minimal') && (
@@ -33,13 +38,27 @@ export default function LyricsStyleBody({
       {styleModel === 'monumental' && (
         <div className="atm-lyrics-monumental" key={flashGen}>
           {showSec && resolved.prev?.text ? (
-            <p className="atm-lyrics-sec atm-lyrics-prev" style={{ fontSize: fit.secondaryPx }}>
+            <p
+              className="atm-lyrics-sec atm-lyrics-prev"
+              style={{
+                fontSize: fit.secondaryPx * secondaryScale,
+                opacity: prevOp,
+                color: 'var(--atm-lyrics-secondary)'
+              }}
+            >
               {resolved.prev.text}
             </p>
           ) : null}
           <p className="atm-lyrics-active">{text}</p>
           {showSec && resolved.next?.text ? (
-            <p className="atm-lyrics-sec atm-lyrics-next" style={{ fontSize: fit.secondaryPx }}>
+            <p
+              className="atm-lyrics-sec atm-lyrics-next"
+              style={{
+                fontSize: fit.secondaryPx * secondaryScale,
+                opacity: nextOp,
+                color: 'var(--atm-lyrics-secondary)'
+              }}
+            >
               {resolved.next.text}
             </p>
           ) : null}
@@ -122,6 +141,62 @@ export default function LyricsStyleBody({
             {text}
             {!reducedMotion ? <span className="atm-lyrics-caret" aria-hidden /> : null}
           </p>
+        </div>
+      )}
+
+      {styleModel === 'editorial-serif' && (
+        <div className="atm-lyrics-editorial-serif" key={flashGen}>
+          {showSec && resolved.prev?.text ? (
+            <p className="atm-lyrics-sec atm-lyrics-prev" style={{ fontSize: fit.secondaryPx }}>
+              {resolved.prev.text}
+            </p>
+          ) : null}
+          <p className="atm-lyrics-active atm-lyrics-editorial-lead">{text}</p>
+          {showSec && resolved.next?.text ? (
+            <p className="atm-lyrics-sec atm-lyrics-next" style={{ fontSize: fit.secondaryPx }}>
+              {resolved.next.text}
+            </p>
+          ) : null}
+        </div>
+      )}
+
+      {styleModel === 'fisheye' && (
+        <div className="atm-lyrics-fisheye" key={flashGen}>
+          <p className="atm-lyrics-active">{text}</p>
+        </div>
+      )}
+
+      {styleModel === 'neon' && (
+        <div className="atm-lyrics-neon" key={flashGen}>
+          <p className="atm-lyrics-active" data-neon="1">
+            {text}
+          </p>
+        </div>
+      )}
+
+      {styleModel === 'chromatic' && (
+        <div className="atm-lyrics-chromatic" key={flashGen}>
+          <p className="atm-lyrics-active" data-chromatic="1" data-text={text}>
+            {text}
+          </p>
+        </div>
+      )}
+
+      {styleModel === 'floating-words' && (
+        <div className="atm-lyrics-floating-words" key={flashGen}>
+          {words.map((w, i) => (
+            <span
+              key={`${flashGen}-fw-${i}-${w}`}
+              className="atm-lyrics-float-word"
+              style={{
+                animationDelay: reducedMotion ? '0ms' : `${Math.min(i * 55, 360)}ms`,
+                ['--fw-x']: `${((i * 17) % 24) - 12}px`,
+                ['--fw-y']: `${((i * 11) % 18) - 8}px`
+              }}
+            >
+              {w}
+            </span>
+          ))}
         </div>
       )}
 

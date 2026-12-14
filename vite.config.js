@@ -22,8 +22,12 @@ const BUILD_ID = resolveBuildId()
  */
 function spaIndexFallbackPlugin() {
   const rewrite = (req) => {
+    const method = String(req.method || 'GET').toUpperCase()
+    if (method !== 'GET' && method !== 'HEAD') return
     const raw = req.url || ''
     const pathOnly = raw.split('?')[0] || '/'
+    // Uniquement la navigation racine HTML — jamais /api, fichiers, assets
+    if (pathOnly.startsWith('/api') || pathOnly.startsWith('/bank-media')) return
     if (pathOnly !== '/' && pathOnly !== '') return
     const accept = String(req.headers?.accept || '')
     if (accept && !accept.includes('text/html') && !accept.includes('*/*')) return

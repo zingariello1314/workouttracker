@@ -1,0 +1,80 @@
+{
+  "mission": "R033-PERF-PREFLIGHT",
+  "origin": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8000",
+  "epicBytes": 21388192,
+  "epicIsLfsPointer": false,
+  "startedAt": "2026-12-14T00:53:35.233Z",
+  "ok": true,
+  "checks": [
+    {
+      "id": "epic_media_real",
+      "ok": true,
+      "epicBytes": 21388192
+    },
+    {
+      "id": "lab_open",
+      "ok": true
+    },
+    {
+      "id": "video_decoded_playing",
+      "ok": true,
+      "video": {
+        "present": true,
+        "src": "http://127.0.0.1:4173/welcome-videos/epic.mp4",
+        "readyState": 4,
+        "paused": false,
+        "ended": false,
+        "videoWidth": 1280,
+        "videoHeight": 720,
+        "currentTime": 2.759333,
+        "networkState": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "edge_present",
+      "ok": true,
+      "present": true,
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom",
+      "family": "aurora-volumetric",
+      "level": "0.000"
+    },
+    {
+      "id": "edge_pipeline_identified",
+      "ok": true,
+      "present": true,
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom",
+      "family": "aurora-volumetric",
+      "level": "0.000"
+    },
+    {
+      "id": "lyrics_present",
+      "ok": true
+    },
+    {
+      "id": "widgets_sport_or_player",
+      "ok": true,
+      "calendar": true,
+      "session": true,
+      "player": true
+    },
+    {
+      "id": "audio_consent_api",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "audio_features_exposed",
+      "ok": true,
+      "level": "0.000",
+      "silence": "1",
+      "reactive": "energy",
+      "source": "idle"
+    }
+  ],
+  "soakReady": true,
+  "endedAt": "2026-12-14T00:53:43.496Z"
+}

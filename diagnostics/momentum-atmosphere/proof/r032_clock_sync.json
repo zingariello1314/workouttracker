@@ -1,0 +1,44 @@
+{
+  "round": "R032",
+  "ticket": "CLOCK-SYNC-01/02",
+  "revision": "a2c-runtime-clock-v3",
+  "observationUser": "Vidéo 52.9s pendant mods R031 : décalages ~2s puis restart non suivi ; user dit timer OK maintenant",
+  "hypothesisVsDemonstrated": "robustesse v3 + restart near-zero + ageCorrect ; pas de rewrite moteur",
+  "cases": [
+    {
+      "name": "hold_lag_3s",
+      "ok": true,
+      "event": "hold",
+      "pos": 190000
+    },
+    {
+      "name": "same_track_restart",
+      "ok": true,
+      "event": "seek_back",
+      "reason": "same_track_restart_6000→150",
+      "pos": 150
+    },
+    {
+      "name": "fournaise_no_sawtooth",
+      "ok": true,
+      "unjustifiedBacksteps": 0
+    },
+    {
+      "name": "seek_intent_back",
+      "ok": true,
+      "event": "seek_intent",
+      "pos": 5100
+    },
+    {
+      "name": "track_change",
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "sharedClockContract": {
+    "singleClock": true,
+    "lyricsMustNotOwnCounter": true,
+    "mediaPlayerUsesTimelineProp": true,
+    "noDoubleExtrapolateWhenClockProvided": true
+  }
+}

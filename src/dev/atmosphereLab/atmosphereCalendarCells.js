@@ -53,14 +53,26 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
     };
   }
 
+  // Repos justifié (Sport) prioritaire sur quiet-Garmin / empty — pas d’invention de catégorie.
+  if (intensity?.justification?.reason === 'repos' || intensity?.status === 'rest') {
+    return {
+      kind: 'rest',
+      className: 'atm-cal-sport-cell is-rest',
+      style: { boxShadow: todayRing },
+      rampLevel: 0,
+      darkNumber: false
+    };
+  }
+
   const hasQuietGarmin =
     (intensity?.activeKcal || 0) >= 22 ||
     (intensity?.steps ?? 0) >= 380 ||
     (intensity?.intensityMinutesTotal ?? 0) >= 1 ||
-    (intensity?.trainingLoad ?? 0) >= 1.2 ||
+    (intensity?.trainingLoad || 0) >= 1.2 ||
     (typeof intensity?.visualContext?.composite01 === 'number' &&
       intensity.visualContext.composite01 >= 0.004);
 
+  // Absence de données structurées + signal Garmin faible ≠ repos (sémantique Sport).
   const isDataOnly =
     level === 0 &&
     !intensity?.justification &&
@@ -79,16 +91,6 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
       },
       rampLevel: 0,
       darkNumber: true
-    };
-  }
-
-  if (intensity?.justification?.reason === 'repos' || intensity?.status === 'rest') {
-    return {
-      kind: 'rest',
-      className: 'atm-cal-sport-cell is-rest',
-      style: { boxShadow: todayRing },
-      rampLevel: 0,
-      darkNumber: false
     };
   }
 

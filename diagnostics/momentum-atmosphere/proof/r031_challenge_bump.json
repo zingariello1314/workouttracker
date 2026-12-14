@@ -1,0 +1,71 @@
+{
+  "round": "R031",
+  "origin": "http://127.0.0.1:3001/index.html?atmosphereLab=1&atmosphereMutateIdb=1&atmosphereOrigin=keep",
+  "before": [
+    {
+      "id": "man-1",
+      "progress": 5,
+      "mode": "manual"
+    },
+    {
+      "id": "auto-1",
+      "progress": 2,
+      "mode": "auto"
+    }
+  ],
+  "afterOne": [
+    {
+      "id": "man-1",
+      "progress": 6,
+      "mode": "manual"
+    },
+    {
+      "id": "auto-1",
+      "progress": 2,
+      "mode": "auto"
+    }
+  ],
+  "afterRapid": [
+    {
+      "id": "man-1",
+      "progress": 9,
+      "mode": "manual"
+    },
+    {
+      "id": "auto-1",
+      "progress": 2,
+      "mode": "auto"
+    }
+  ],
+  "afterMinus": [
+    {
+      "id": "man-1",
+      "progress": 8,
+      "mode": "manual"
+    },
+    {
+      "id": "auto-1",
+      "progress": 2,
+      "mode": "auto"
+    }
+  ],
+  "harnessAbs": {
+    "noop": true,
+    "refuseAuto": {
+      "ok": false,
+      "code": "challenge_auto_readonly",
+      "reason": "défi auto-1 n’est pas manuel (type=periode mode=auto)"
+    },
+    "man": 7,
+    "auto": 2
+  },
+  "checks": {
+    "exactPlusOne": true,
+    "autoUntouched": true,
+    "rapidExact": true,
+    "minusExact": true,
+    "absOk": true
+  },
+  "rootCause": "R030: UI optimiste +1 puis bumpChallenge(delta) ré-additionnait sur IDB (baseline fixture stale → delta 2). R031: setChallengeProgress absolu idempotent.",
+  "ok": true
+}

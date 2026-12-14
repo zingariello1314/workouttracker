@@ -198,3 +198,57 @@
   align-self: flex-end;
   margin-bottom: 0.2em;
 }
+/* IAE-02 clock compositions */
+.atm-clock[data-model='editorial-serif'] .atm-clock-time,
+.atm-clock[data-model='editorial'] .atm-clock-time {
+  font-family: Newsreader, Instrument Serif, serif; letter-spacing: -0.04em; font-weight: 500;
+}
+.atm-clock[data-model='swiss'],
+.atm-clock[data-model='swiss-editorial'] {
+  font-family: Inter Tight, Helvetica Neue, sans-serif; letter-spacing: -0.06em; font-weight: 600;
+}
+.atm-clock[data-model='outline'] .atm-clock-time {
+  -webkit-text-stroke: 1.5px currentColor; color: transparent; text-shadow: none;
+  paint-order: stroke fill;
+}
+.atm-clock[data-model='ultra-condensed'] {
+  font-family: Barlow Condensed, Oswald, sans-serif; letter-spacing: -0.01em;
+  --atm-clock-sx: 0.62; font-weight: 600;
+}
+.atm-clock[data-model='glass'] {
+  text-shadow: 0 1px 0 oklch(1 0 0 / 0.35), 0 12px 40px oklch(0 0 0 / 0.35);
+  filter: drop-shadow(0 0 18px oklch(1 0 0 / 0.12));
+}
+.atm-clock[data-model='monochrome'] { filter: grayscale(1); letter-spacing: 0.02em; font-weight: 500; }
+.atm-clock[data-model='minimal'] { letter-spacing: 0.08em; font-weight: 400; opacity: 0.92; font-size: 0.85em; }
+.atm-clock[data-model='vertical-architectural'] .atm-clock-stack {
+  gap: 0.08em; letter-spacing: 0.12em; font-family: Inter Tight, sans-serif;
+}
+
+.atm-clock-analog { transform: none; }
+.atm-analog-face {
+  width: min(92%, 100%); aspect-ratio: 1; border-radius: 50%; position: relative;
+  border: 2px solid oklch(1 0 0 / 0.28); background: oklch(0.18 0.02 260 / 0.35);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08), 0 16px 40px oklch(0 0 0 / 0.35);
+}
+.atm-analog-hand {
+  position: absolute; left: 50%; bottom: 50%; width: 2px; transform-origin: 50% 100%;
+  background: currentColor; border-radius: 2px; font-style: normal;
+}
+.atm-analog-hour { height: 28%; width: 3px; opacity: 0.95; }
+.atm-analog-min { height: 38%; opacity: 0.85; }
+.atm-analog-sec { height: 42%; width: 1px; background: oklch(0.7 0.16 40); }
+.atm-analog-hub {
+  position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 50%; background: currentColor;
+}
+
+.atm-clock-flip { transform: none; }
+.atm-flip-row { display: flex; align-items: center; gap: 0.12em; }
+.atm-flip-card {
+  display: inline-grid; place-items: center; min-width: 1.35em; padding: 0.18em 0.2em;
+  border-radius: 10px; background: linear-gradient(180deg, oklch(0.32 0.02 260), oklch(0.16 0.02 260));
+  border: 1px solid oklch(1 0 0 / 0.14); box-shadow: inset 0 -1px 0 oklch(0 0 0 / 0.35);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.atm-flip-colon { opacity: 0.55; padding: 0 0.04em; }

@@ -1,0 +1,97 @@
+{
+  "revision": "R032",
+  "capturedAt": "2026-12-13T23:05:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé. Pas de GO intermédiaire. Soak 30 min immersif non lancé (videoPlaying=false — stubs welcome-videos ~132 B).",
+  "inherits": ["R023", "R024", "R025", "R026", "R027", "R028", "R029", "R030", "R031"],
+  "report": "diagnostics/momentum-atmosphere/R032_VALIDATION_REPORT.md",
+  "matrix": "diagnostics/momentum-atmosphere/R032_REQUIREMENTS_MATRIX.md",
+  "codeMap": "src/dev/atmosphereLab/ATMOSPHERE_CODE_MAP.md",
+  "verdicts": {
+    "CLOCK_SYNC_01_02": "GO_DETERMINISTIC_V3",
+    "LYR_TIMING_01": "GO_IRREGULAR_FIXTURE",
+    "LYR_OFFSET_01": "GO_LAYERS_DOCUMENTED_STORE",
+    "LYR_TYPO_01_02": "GO_STABLE_BASE_8_STYLES",
+    "MEDIA_SESSION_01": "GO_LABFETCH_401_RETRY",
+    "MEDIA_LIFECYCLE_01": "GO_EXTENSION_ORIGIN",
+    "A4_BOOT_FULL": "GO_EXPERIMENTAL_HOLD",
+    "A4_ACTIVATION": "HOLD",
+    "METIER_QQ_ISOLATED": "GO_ATM_ISO_XP_BRIDGE",
+    "METIER_QQ_LIVE": "PARTIAL",
+    "METIER_PROG_CONTEXTDB": "GO_ISOLATED",
+    "PERF_PREFLIGHT_IMMERSIVE": "PARTIAL_NO_VIDEO_BYTES",
+    "PERF_SOAK_IMMERSIVE": "NOT_STARTED",
+    "PERF_SOAK_R030_PRESERVED": "INHERIT_GO_AUDIO_IDLE",
+    "ART_SPOTIFY_SEEK_LIVE": "PARTIAL",
+    "PRIV_NO_PERSONAL_WRITE": "GO"
+  },
+  "rootCauses": [
+    {
+      "id": "CLOCK-SYNC",
+      "observationUser": "Vidéo 52.9s pendant mods R031 : décalage ~2s puis restart non suivi ; user dit timer OK ensuite",
+      "hypothesis": "Protection lag asymétrique + redémarrage <8s non classé ; mono synthétique vs performance.now pour seek intent",
+      "demonstratedCause": "NATIVE_BACK_JUMP 8s ratait restart 6s→0 ; noteSeekIntent TTL sur mauvaise échelle mono en tests",
+      "fix": "playbackClock v3 : near-zero restart + ageCorrectNative + noteSeekIntent(nowMono)",
+      "validation": "proof/r032_clock_sync.json + 25 unit tests"
+    },
+    {
+      "id": "LYR-TYPO",
+      "observationUser": "Phrases courtes très grandes / longues petites ; oscillation",
+      "demonstratedCause": "resolveLyricsFitPolicy maximisait font-size sur la phrase active seule",
+      "fix": "basePx widget/prefs ; maxPx=base ; shrink ≤15%",
+      "validation": "proof/r032_lyr_typo.json + captures r032_typo_*.png"
+    },
+    {
+      "id": "MEDIA-SESSION-401",
+      "observationUser": "audio/control consent 401",
+      "demonstratedCause": "Token lab périmé / backend restart sans retry",
+      "fix": "labFetch + renewLabSession single-flight + 1 retry",
+      "validation": "proof/r032_media_401.json"
+    },
+    {
+      "id": "MEDIA-LIFECYCLE",
+      "observationUser": "MaxListenersExceeded / ObjectMultiplex / contentscript.js",
+      "demonstratedCause": "Non reproduit Chromium Playwright sans extensions",
+      "fix": "Aucune hausse setMaxListeners ; documenté extension navigateur",
+      "validation": "proof/r032_media_lifecycle.json"
+    },
+    {
+      "id": "PERF-VIDEO",
+      "observationUser": "Besoin fond vidéo en lecture pour soak",
+      "demonstratedCause": "welcome-videos/*.mp4 sont des stubs ~132 octets (pas de bitstream)",
+      "fix": "Non contourné — soak bloqué honnêtement",
+      "validation": "proof/r032_perf_preflight.json videoBoot.playErr"
+    }
+  ],
+  "preflight": {
+    "file": "proof/r032_perf_preflight.json",
+    "soakAllowed": false,
+    "highlights": {
+      "realProcessCapture": true,
+      "edgeReactive": true,
+      "lyricsOk": true,
+      "widgetsOk": true,
+      "videoPlaying": false,
+      "build": "vite dist non-HMR :4173 AtmosphereLabRoot-ee7ac7b6"
+    }
+  },
+  "proofIndex": {
+    "clockSync": "proof/r032_clock_sync.json",
+    "lyrTypo": "proof/r032_lyr_typo.json",
+    "lyrTypoShots": "proof/r032_typo_*.png",
+    "media401": "proof/r032_media_401.json",
+    "mediaLifecycle": "proof/r032_media_lifecycle.json",
+    "a4Boot": "proof/r032_a4_boot_full.json",
+    "metier": "proof/r032_metier_qq_prog.json",
+    "perfPreflight": "proof/r032_perf_preflight.json",
+    "priorR031": "proof/r031_diagnostic_export.json"
+  },
+  "deliveryGateRemaining": [
+    "Fichiers vidéo welcome réels (pas stubs LFS) pour videoPlaying=true",
+    "Soak 30 min immersif sous gates continus (runner R030)",
+    "Seek Spotify UI live GSMTC (preuve dédiée)",
+    "QuietQuest équivalence live hors bridge isolé",
+    "HOLD activation Welcome/App Lock — autorisation explicite",
+    "Auto profile sous charge pendant soak immersif"
+  ]
+}

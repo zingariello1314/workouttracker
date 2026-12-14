@@ -1,0 +1,57 @@
+{
+  "round": "R028",
+  "origin": "http://127.0.0.1:3001",
+  "hit": {
+    "ok": true,
+    "force": false,
+    "probe": {
+      "tag": "BUTTON",
+      "testid": "atm-audio-toggle",
+      "className": "",
+      "pe": "auto"
+    }
+  },
+  "after": {
+    "native": {
+      "allowed": true,
+      "sim": false,
+      "status": "live",
+      "level": 0,
+      "native": {
+        "fresh": false,
+        "source": null,
+        "ts": 0,
+        "energy": 0,
+        "rmsRaw": 0,
+        "silence": true
+      },
+      "sourceLabel": "waiting"
+    },
+    "edge": "waiting",
+    "edgeLevel": "0.000",
+    "edgeSilence": "1"
+  },
+  "api": {
+    "ok": true,
+    "consent": true,
+    "mode": "loopback",
+    "running": true,
+    "scopeNote": "Fallback loopback global : tout son de la sortie système peut être analysé (notifications, vidéos, etc.). Aucun PCM n'est enregistré.",
+    "error": null,
+    "lastFeatures": null,
+    "updatedAt": "2026-12-13T19:46:05.915694+00:00",
+    "package": "capture-system-or-process-audio",
+    "license": "Apache-2.0",
+    "seq": 0,
+    "frames": 0,
+    "stalled": true,
+    "threadAlive": true,
+    "lastBlockAgeMs": null,
+    "featureAgeMs": null,
+    "targetName": "loopback-default",
+    "targetPid": null,
+    "signal": "stalled",
+    "mainLoop": true
+  },
+  "nativeGo": false
+}

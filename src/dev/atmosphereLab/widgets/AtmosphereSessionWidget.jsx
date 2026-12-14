@@ -382,6 +382,7 @@ export default function AtmosphereSessionWidget({
               <button
                 type="button"
                 className="atm-session-check"
+                data-testid={`atm-session-check-${ex.id}`}
                 disabled={!canMutate}
                 aria-pressed={ex.checked}
                 onClick={() => patchExercise(ex.id, { checked: !ex.checked })}
@@ -431,6 +432,7 @@ export default function AtmosphereSessionWidget({
           className="atm-btn atm-btn-primary"
           disabled={!canMutate || saving}
           onClick={save}
+          data-testid="atm-session-save"
           data-session-date={activeYmd}
         >
           {saveLabel}

@@ -1,0 +1,148 @@
+/* Material Engine IAE-01 */
+.atm-material {
+  --atm-mat-surface: oklch(0.92 0.02 95 / 0.42);
+  --atm-mat-blur: 28px;
+  --atm-mat-border: oklch(1 0 0 / 0.22);
+  --atm-mat-shadow: 0 10px 32px oklch(0.15 0.03 260 / 0.4);
+  --atm-mat-highlight: oklch(1 0 0 / 0.2);
+  position: relative;
+  background: var(--atm-mat-surface);
+  border: 1px solid var(--atm-mat-border);
+  box-shadow: var(--atm-mat-shadow);
+  backdrop-filter: blur(var(--atm-mat-blur)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--atm-mat-blur)) saturate(1.15);
+  overflow: hidden;
+}
+
+.atm-material::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--atm-mat-highlight) 0%,
+    transparent 42%,
+    transparent 100%
+  );
+  opacity: calc(1 - var(--atm-mat-rough, 0.5));
+}
+
+.atm-material[data-material='crystal-glass'] {
+  --atm-mat-surface: oklch(0.97 0.015 95 / 0.18);
+  --atm-mat-blur: 14px;
+  --atm-mat-border: oklch(1 0 0 / 0.42);
+  --atm-mat-highlight: oklch(1 0 0 / 0.45);
+  --atm-mat-shadow: 0 8px 28px oklch(0.2 0.04 260 / 0.28), inset 0 1px 0 oklch(1 0 0 / 0.35);
+  border-radius: 22px;
+}
+.atm-material[data-material='frosted-glass'] {
+  --atm-mat-surface: oklch(0.9 0.02 95 / 0.38);
+  --atm-mat-blur: 32px;
+  --atm-mat-border: oklch(1 0 0 / 0.18);
+}
+.atm-material[data-material='smoked-glass'] {
+  --atm-mat-surface: oklch(0.22 0.025 260 / 0.58);
+  --atm-mat-blur: 24px;
+  --atm-mat-border: oklch(1 0 0 / 0.1);
+  --atm-mat-highlight: oklch(1 0 0 / 0.08);
+}
+.atm-material[data-material='brushed-metal'] {
+  --atm-mat-surface: oklch(0.42 0.015 260 / 0.95);
+  --atm-mat-blur: 0px;
+  background:
+    repeating-linear-gradient(
+      95deg,
+      transparent 0 1px,
+      oklch(1 0 0 / 0.04) 1px 2px
+    ),
+    linear-gradient(145deg, oklch(0.58 0.02 260), oklch(0.32 0.02 260));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.atm-material[data-material='obsidian'] {
+  --atm-mat-surface: oklch(0.12 0.02 260 / 0.94);
+  --atm-mat-blur: 0px;
+  --atm-mat-border: oklch(1 0 0 / 0.08);
+  --atm-mat-highlight: oklch(1 0 0 / 0.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.atm-material[data-material='matte'] {
+  --atm-mat-surface: oklch(0.24 0.015 95 / 0.92);
+  --atm-mat-blur: 0px;
+  --atm-mat-highlight: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 6px 20px oklch(0 0 0 / 0.25);
+}
+.atm-material[data-material='transparent'] {
+  background: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.atm-material[data-material='transparent']::before {
+  display: none;
+}
+.atm-material[data-material='pearl'] {
+  --atm-mat-surface: oklch(0.94 0.035 85 / 0.72);
+  --atm-mat-blur: 12px;
+  background-image:
+    radial-gradient(ellipse at 28% 18%, oklch(1 0.04 95 / 0.55), transparent 50%),
+    linear-gradient(160deg, oklch(0.92 0.05 40 / 0.25), transparent 60%);
+}
+
+/* Player layout identities */
+.atm-player[data-layout='liquid-glass'] {
+  border-radius: 22px;
+}
+.atm-player[data-layout='editorial'] {
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.atm-player[data-layout='showcase'] .atm-player-art {
+  flex: 1.4;
+}
+.atm-player[data-layout='vinyl'] .atm-player-art {
+  border-radius: 50%;
+  animation: atm-vinyl-spin 8s linear infinite;
+  animation-play-state: paused;
+}
+.atm-player[data-layout='vinyl'][data-state='playing'] .atm-player-art {
+  animation-play-state: running;
+}
+.atm-player[data-layout='hifi'] {
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.atm-player[data-layout='vertical'] {
+  flex-direction: column;
+}
+.atm-player[data-layout='minimal'] {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+@keyframes atm-vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.atm-inspect-section {
+  margin: 10px 0;
+  border-top: 1px solid oklch(1 0 0 / 0.08);
+  padding-top: 8px;
+}
+.atm-inspect-section > summary {
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--atm-muted, oklch(0.75 0.02 95));
+  margin-bottom: 8px;
+}

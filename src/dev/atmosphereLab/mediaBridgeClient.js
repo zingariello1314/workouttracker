@@ -10,6 +10,8 @@ const DEFAULT_BASE = 'http://127.0.0.1:8000';
 let _labToken = null;
 /** @type {number|null} */
 let _labExpiresAt = null;
+/** @type {Promise|null} single-flight renouvellement après 401 / expiry */
+let _labRenewFlight = null;
 
 export function getAtmosphereApiBase() {
   const fromEnv = String(import.meta.env.VITE_MOMENTUM_API_V1_BASE || '').trim();
@@ -29,10 +31,7 @@ function authHeaders(extra = {}) {
   return h;
 }
 
-export async function ensureLabSession(base = getAtmosphereApiBase()) {
-  if (_labToken && _labExpiresAt && Date.now() < _labExpiresAt - 60_000) {
-    return { ok: true, token: _labToken, cached: true };
-  }
+async function requestLabSession(base) {
   const res = await fetch(`${base}/api/v1/atmosphere/lab/session`, {
     method: 'POST',
     credentials: 'omit',
@@ -45,9 +44,54 @@ export async function ensureLabSession(base = getAtmosphereApiBase()) {
   return data;
 }
 
+export async function ensureLabSession(base = getAtmosphereApiBase()) {
+  if (_labToken && _labExpiresAt && Date.now() < _labExpiresAt - 60_000) {
+    return { ok: true, token: _labToken, cached: true };
+  }
+  if (_labRenewFlight) return _labRenewFlight;
+  _labRenewFlight = requestLabSession(base).finally(() => {
+    _labRenewFlight = null;
+  });
+  return _labRenewFlight;
+}
+
 export function clearLabSession() {
   _labToken = null;
   _labExpiresAt = null;
+}
+
+/**
+ * Renouvellement forcé single-flight (backend restart / token révoqué).
+ * N’applique aucun consentement — l’appelant ré-envoie sa préférence explicite.
+ */
+export async function renewLabSession(base = getAtmosphereApiBase()) {
+  clearLabSession();
+  if (_labRenewFlight) return _labRenewFlight;
+  _labRenewFlight = requestLabSession(base).finally(() => {
+    _labRenewFlight = null;
+  });
+  return _labRenewFlight;
+}
+
+/**
+ * Fetch authentifié lab : 1 retry après 401 via renew single-flight.
+ */
+export async function labFetch(path, { base = getAtmosphereApiBase(), method = 'GET', body, headers } = {}) {
+  await ensureLabSession(base);
+  const url = path.startsWith('http') ? path : `${base}${path}`;
+  const doFetch = () =>
+    fetch(url, {
+      method,
+      credentials: 'omit',
+      headers: authHeaders({ Accept: 'application/json', ...(headers || {}) }),
+      body: body != null ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined
+    });
+  let res = await doFetch();
+  if (res.status === 401) {
+    await renewLabSession(base);
+    res = await doFetch();
+  }
+  return res;
 }
 
 export function createEmptySnapshot(reason = 'unavailable') {
@@ -121,24 +165,22 @@ export async function fetchMediaSnapshot(base = getAtmosphereApiBase()) {
 }
 
 export async function setControlConsent(allowed, base = getAtmosphereApiBase()) {
-  await ensureLabSession(base);
-  const res = await fetch(`${base}/api/v1/atmosphere/media/control-consent`, {
+  const res = await labFetch('/api/v1/atmosphere/media/control-consent', {
+    base,
     method: 'POST',
-    credentials: 'omit',
-    headers: authHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ allowed: Boolean(allowed) })
+    headers: { 'Content-Type': 'application/json' },
+    body: { allowed: Boolean(allowed) }
   });
   if (!res.ok) throw new Error(`consent ${res.status}`);
   return res.json();
 }
 
 export async function setAudioConsent(allowed, base = getAtmosphereApiBase()) {
-  await ensureLabSession(base);
-  const res = await fetch(`${base}/api/v1/atmosphere/consent/audio`, {
+  const res = await labFetch('/api/v1/atmosphere/consent/audio', {
+    base,
     method: 'POST',
-    credentials: 'omit',
-    headers: authHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ allowed: Boolean(allowed) })
+    headers: { 'Content-Type': 'application/json' },
+    body: { allowed: Boolean(allowed) }
   });
   if (!res.ok) throw new Error(`audio consent ${res.status}`);
   return res.json();
@@ -154,15 +196,14 @@ export async function preferSession(
   sourceAppId,
   { preferredAppHint = null, base = getAtmosphereApiBase() } = {}
 ) {
-  await ensureLabSession(base);
-  const res = await fetch(`${base}/api/v1/atmosphere/media/prefer-session`, {
+  const res = await labFetch('/api/v1/atmosphere/media/prefer-session', {
+    base,
     method: 'POST',
-    credentials: 'omit',
-    headers: authHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({
+    headers: { 'Content-Type': 'application/json' },
+    body: {
       sourceAppId: sourceAppId || null,
       preferredAppHint: preferredAppHint || null
-    })
+    }
   });
   if (!res.ok) throw new Error(`prefer ${res.status}`);
   return res.json();
@@ -174,12 +215,11 @@ export async function refreshMediaSnapshot(base = getAtmosphereApiBase()) {
 }
 
 export async function sendMediaCommand(command, seekMs = null, base = getAtmosphereApiBase()) {
-  await ensureLabSession(base);
-  const res = await fetch(`${base}/api/v1/atmosphere/media/command`, {
+  const res = await labFetch('/api/v1/atmosphere/media/command', {
+    base,
     method: 'POST',
-    credentials: 'omit',
-    headers: authHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ command, seekMs })
+    headers: { 'Content-Type': 'application/json' },
+    body: { command, seekMs }
   });
   if (!res.ok) throw new Error(`command ${res.status}`);
   return res.json();
@@ -197,8 +237,24 @@ export async function killAtmosphereBridge(base = getAtmosphereApiBase()) {
   return res.ok ? res.json() : { ok: true, killed: true, note: 'session already gone' };
 }
 
+export async function fetchAudioFeaturesOnce(base = getAtmosphereApiBase()) {
+  await ensureLabSession(base);
+  const res = await fetch(`${base}/api/v1/atmosphere/audio/features`, {
+    credentials: 'omit',
+    headers: authHeaders({ Accept: 'application/json' })
+  });
+  if (!res.ok) throw new Error(`features ${res.status}`);
+  return res.json();
+}
+
+function isNativeAudioPayload(feat) {
+  const src = String(feat?.source || '');
+  return src.startsWith('wasapi') || src.includes('process') || src.includes('loopback');
+}
+
 /**
  * Connecte le flux de caractéristiques audio (nécessite consentement + token).
+ * WS prioritaire ; poll HTTP si le socket n’émet pas (capture déjà en last_features).
  * @param {(feat: object) => void} onFeatures
  * @param {{ onStatus?: (s: string) => void }} options
  */
@@ -207,9 +263,18 @@ export function connectAudioFeatures(onFeatures, options = {}) {
   let closed = false;
   let ws = null;
   let reconnectTimer = null;
+  let pollTimer = null;
+  let wsLive = false;
+  let lastWsFeatAt = 0;
 
   const emitStatus = (s) => {
     if (typeof options.onStatus === 'function') options.onStatus(s);
+  };
+
+  const ingest = (feat) => {
+    if (!feat || typeof feat !== 'object') return;
+    if (feat.type === 'ping' || feat.type === 'session_ended' || feat.type === 'kill_switch') return;
+    onFeatures(feat);
   };
 
   const connect = async () => {
@@ -227,18 +292,24 @@ export function connectAudioFeatures(onFeatures, options = {}) {
     const wsUrl = base.replace(/^http/, 'ws') + `/api/v1/atmosphere/audio/ws`;
     emitStatus('connecting');
     ws = new WebSocket(wsUrl, [`atm.${_labToken}`]);
-    ws.onopen = () => emitStatus('live');
+    ws.onopen = () => {
+      wsLive = true;
+      emitStatus('live');
+    };
     ws.onmessage = (ev) => {
       try {
         const msg = JSON.parse(ev.data);
-        if (msg.type === 'audio' && msg.payload) onFeatures(msg.payload);
-        else if (msg.energy != null) onFeatures(msg);
+        if (msg.type === 'ping') return;
+        lastWsFeatAt = Date.now();
+        if (msg.type === 'audio' && msg.payload) ingest(msg.payload);
+        else if (msg.energy != null || msg.source) ingest(msg);
       } catch {
         /* ignore */
       }
     };
     ws.onerror = () => emitStatus('ws-error');
     ws.onclose = () => {
+      wsLive = false;
       if (closed) return;
       emitStatus('reconnecting');
       reconnectTimer = window.setTimeout(() => {
@@ -247,12 +318,28 @@ export function connectAudioFeatures(onFeatures, options = {}) {
     };
   };
 
+  pollTimer = window.setInterval(async () => {
+    if (closed) return;
+    const wsFresh = wsLive && Date.now() - lastWsFeatAt < 1500;
+    if (wsFresh) return;
+    try {
+      const feat = await fetchAudioFeaturesOnce(base);
+      if (isNativeAudioPayload(feat) || Number(feat?.energy) > 0 || Number(feat?.rmsRaw) > 0) {
+        ingest(feat);
+        if (!wsLive) emitStatus('http-poll');
+      }
+    } catch {
+      /* session / consent */
+    }
+  }, 220);
+
   connect();
 
   return {
     close() {
       closed = true;
       if (reconnectTimer) window.clearTimeout(reconnectTimer);
+      if (pollTimer) window.clearInterval(pollTimer);
       if (ws) {
         try {
           ws.close();

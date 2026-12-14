@@ -15,6 +15,23 @@
 
 .atm-layer {
   pointer-events: auto;
+  /* Évite la sélection de texte accidentelle pendant drag/resize (champs input exclus) */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.atm-layer input,
+.atm-layer textarea,
+.atm-layer [contenteditable='true'] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* AUDIO-HIT-01 / IAE-01 — décoratifs plein écran : jamais bloquer clic vide / chrome */
+.atm-stage-canvas .atm-layer-edge,
+.atm-stage-canvas .atm-layer-background,
+.atm-stage-canvas [data-hit='passthrough'] {
+  pointer-events: none !important;
 }
 
 .atm-stage-canvas[data-edit='1'] .atm-layer.is-selected {

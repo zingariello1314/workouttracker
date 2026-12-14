@@ -1,0 +1,106 @@
+{
+  "round": "R029",
+  "origin": "http://127.0.0.1:3001/index.html?atmosphereLab=1&atmosphereMutateIdb=1&atmosphereOrigin=keep",
+  "personalAccount": false,
+  "userDataDir": "C:\\Users\\zinga\\AppData\\Local\\Temp\\r029-metier-oikkiH",
+  "seeded": {
+    "ok": true,
+    "scope": "atm-iso-r017",
+    "today": "2026-12-13",
+    "harnessReady": true
+  },
+  "before": {
+    "mutate": {
+      "mode": "canonical-readonly",
+      "availability": "available",
+      "scopeKey": "atm-iso-r017",
+      "error": null,
+      "origin": {
+        "origin": "http://127.0.0.1:3001",
+        "hostname": "127.0.0.1",
+        "port": "3001",
+        "href": "http://127.0.0.1:3001/index.html?atmosphereLab=1&atmosphereMutateIdb=1&atmosphereOrigin=keep",
+        "isLoopback": true,
+        "preferredHost": "localhost",
+        "matchesPreferred": false,
+        "siblingOrigin": "http://localhost:3001",
+        "preferredLabUrl": "http://localhost:3001/index.html?atmosphereLab=1&atmosphereMutateIdb=1",
+        "selectionStrategy": "auth-identity-scope"
+      },
+      "identity": {
+        "isAuthenticated": true,
+        "isAdmin": false,
+        "identityFingerprint": null,
+        "scopeKey": "atm-iso-r017",
+        "role": null
+      },
+      "coverage": {
+        "checkedTrue": 0,
+        "dayCount": 0,
+        "firstDay": null,
+        "lastDay": null
+      },
+      "programContext": {
+        "source": "WorkoutTrackerContextDB",
+        "programId": "r029-iso-prog",
+        "programName": "Programme isolé widget",
+        "lastSaved": "2026-12-13T20:17:36.233Z",
+        "programCount": 1
+      },
+      "sessionName": "Push",
+      "sessionSource": "active-program",
+      "sessionProgress": {
+        "done": 0,
+        "total": 1
+      },
+      "sessionRestDay": false,
+      "sessionContextMissing": false,
+      "sessionDate": "2026-12-13",
+      "sessionExerciseCount": 1
+    },
+    "session": "2026-12-13",
+    "consult": null
+  },
+  "clicked": {
+    "check": true,
+    "save": true,
+    "exceptional": true,
+    "gtg": false,
+    "challenge": true
+  },
+  "after": {
+    "notice": "Enregistré · séance du 2026-12-13",
+    "sessionStatus": "canonical",
+    "checkedUi": "true",
+    "rawChecked": {
+      "2026-12-13_101": true
+    },
+    "rawGtgDays": {},
+    "rawChallenges": [
+      {
+        "id": "man-1",
+        "name": "Défi manuel",
+        "type": "custom",
+        "mode": "manual",
+        "targetValue": 8,
+        "progress": 1,
+        "status": "active"
+      },
+      {
+        "id": "auto-1",
+        "name": "Défi auto",
+        "type": "periode",
+        "targetValue": 10,
+        "progress": 4,
+        "status": "active",
+        "mode": "manual"
+      }
+    ],
+    "xpFirst": 1,
+    "xpSecond": 1,
+    "consult": null
+  },
+  "persistedCheck": true,
+  "xpDedup": true,
+  "ok": true
+}

@@ -3,7 +3,7 @@
  * Aucun secret / consentement / donnée sportive.
  */
 
-export const SCENE_SCHEMA_VERSION = 3;
+export const SCENE_SCHEMA_VERSION = 6;
 
 export const WIDGET_TYPES = {
   clock: {
@@ -11,7 +11,24 @@ export const WIDGET_TYPES = {
     label: 'Horloge',
     capabilities: ['visual', 'time'],
     defaultSize: { w: 0.36, h: 0.28 },
-    variants: ['monumental', 'apple', 'editorial', 'vertical', 'vertical-rotated', 'momentum']
+    variants: [
+      'monumental',
+      'apple',
+      'editorial',
+      'editorial-serif',
+      'swiss-editorial',
+      'vertical',
+      'vertical-architectural',
+      'vertical-rotated',
+      'analog-precision',
+      'flip',
+      'outline',
+      'ultra-condensed',
+      'minimal',
+      'glass',
+      'monochrome',
+      'momentum'
+    ]
   },
   date: {
     id: 'date',
@@ -25,7 +42,18 @@ export const WIDGET_TYPES = {
     label: 'Lecteur',
     capabilities: ['media', 'controls'],
     defaultSize: { w: 0.42, h: 0.14 },
-    variants: ['floating', 'cover', 'minimal', 'compact', 'vertical']
+    variants: [
+      'floating',
+      'cover',
+      'minimal',
+      'compact',
+      'vertical',
+      'liquid-glass',
+      'editorial',
+      'showcase',
+      'vinyl',
+      'hifi'
+    ]
   },
   lyrics: {
     id: 'lyrics',
@@ -38,12 +66,17 @@ export const WIDGET_TYPES = {
       'scroll',
       'cinema',
       'editorial',
+      'editorial-serif',
       'echo',
       'karaoke',
       'spread',
       'typewriter',
       'minimal',
-      'compact'
+      'compact',
+      'fisheye',
+      'neon',
+      'chromatic',
+      'floating-words'
     ]
   },
   coverFlow: {
@@ -51,14 +84,28 @@ export const WIDGET_TYPES = {
     label: 'Cover Flow',
     capabilities: ['media', 'visual'],
     defaultSize: { w: 0.28, h: 0.22 },
-    variants: ['solo', 'history', 'flow']
+    variants: ['solo', 'history', 'flow', 'gallery', 'stack', 'floating', 'editorial']
   },
   edge: {
     id: 'edge',
     label: 'Edge Lighting',
     capabilities: ['fx', 'audio-reactive'],
     defaultSize: { w: 1, h: 1 },
-    variants: ['ambient', 'liquid', 'liquid-wave', 'pulse', 'aurora', 'spectrum', 'minimal']
+    variants: [
+      'ambient',
+      'ambient-cinematic',
+      'liquid',
+      'liquid-wave',
+      'pulse',
+      'aurora',
+      'aurora-volumetric',
+      'nebula',
+      'ember',
+      'filaments',
+      'prismatic',
+      'spectrum',
+      'minimal'
+    ]
   },
   background: {
     id: 'background',
@@ -605,6 +652,140 @@ export function migratePrefsToScenes(raw) {
  * Migration A3 idempotente : extrait la date embarquée de l'horloge
  * vers un widget `date` indépendant, sans doublon.
  */
+/**
+ * IAE-03 — defaults non destructifs (zones, harmony, lyrics secondary).
+ */
+export function migrateIae03Defaults(scene) {
+  if (!scene || !Array.isArray(scene.items)) return scene;
+  if (scene._iae03Migrated) return scene;
+  const items = scene.items.map((it) => {
+    if (!it || typeof it !== 'object') return it;
+    const props = { ...(it.props || {}) };
+    if (it.type === 'edge' && props.zoneMask == null) props.zoneMask = 'full';
+    if (it.type === 'lyrics') {
+      if (props.opacitySecondary == null) props.opacitySecondary = 0.48;
+      if (props.colorSecondary == null) props.colorSecondary = null;
+    }
+    if (it.type === 'date' && props.wrapMode === 'nowrap') props.wrapMode = 'single';
+    return { ...it, props };
+  });
+  const colors = { ...(scene.colors || {}) };
+  if (colors.harmony == null) colors.harmony = 'natural';
+  return { ...scene, items, colors, _iae03Migrated: true, schemaVersion: SCENE_SCHEMA_VERSION };
+}
+
+function sanitizeFiniteProp(props, key, fallback, { min = -Infinity, max = Infinity } = {}) {
+  const v = props[key];
+  if (v == null) return;
+  const n = typeof v === 'number' ? v : Number(v);
+  if (!Number.isFinite(n)) {
+    if (fallback !== undefined) props[key] = fallback;
+    else delete props[key];
+    return;
+  }
+  props[key] = Math.min(max, Math.max(min, n));
+}
+
+/**
+ * IAE-FINAL — defaults non destructifs + purge NaN sur props numériques connues.
+ * Idempotent ; ne réinitialise pas une scène entière.
+ */
+export function migrateIaeFinalDefaults(scene) {
+  if (!scene || !Array.isArray(scene.items)) return scene;
+  if (scene._iaeFinalMigrated) return scene;
+  const items = scene.items.map((it) => {
+    if (!it || typeof it !== 'object') return it;
+    const props = { ...(it.props || {}) };
+    if (it.type === 'edge') {
+      if (props.geometryMode == null) props.geometryMode = 'scene-perimeter';
+      if (props.layerPlacement == null) props.layerPlacement = 'behind';
+      sanitizeFiniteProp(props, 'intensity', 0.62, { min: 0, max: 1 });
+      sanitizeFiniteProp(props, 'depth', 0.55, { min: 0, max: 1 });
+      sanitizeFiniteProp(props, 'width', 48, { min: 4, max: 200 });
+      sanitizeFiniteProp(props, 'diffusion', 0.55, { min: 0, max: 1 });
+      sanitizeFiniteProp(props, 'musicalSensitivity', 0.75, { min: 0, max: 1 });
+      sanitizeFiniteProp(props, 'speed', 1, { min: 0.05, max: 4 });
+      sanitizeFiniteProp(props, 'spatial', 0.45, { min: 0, max: 1 });
+    }
+    if (it.type === 'lyrics') {
+      sanitizeFiniteProp(props, 'opacitySecondary', 0.55, { min: 0, max: 1 });
+      sanitizeFiniteProp(props, 'opacityActive', 1, { min: 0, max: 1 });
+      sanitizeFiniteProp(props, 'fontSize', undefined, { min: 8, max: 120 });
+      if (props.opacitySecondary == null) props.opacitySecondary = 0.55;
+      if (props.secondaryScale == null) props.secondaryScale = 0.82;
+      if (props.prevOpacity == null) props.prevOpacity = props.opacitySecondary;
+      if (props.nextOpacity == null) props.nextOpacity = Math.min(0.7, (props.opacitySecondary || 0.55) + 0.08);
+    }
+    if (it.type === 'player') {
+      if (props.artFitMode == null) props.artFitMode = 'auto';
+    }
+    sanitizeFiniteProp(it, 'x', 0.1, { min: -1, max: 2 });
+    sanitizeFiniteProp(it, 'y', 0.1, { min: -1, max: 2 });
+    sanitizeFiniteProp(it, 'w', 0.2, { min: 0.02, max: 2 });
+    sanitizeFiniteProp(it, 'h', 0.2, { min: 0.02, max: 2 });
+    sanitizeFiniteProp(it, 'zIndex', 10, { min: 0, max: 9999 });
+    return { ...it, props };
+  });
+  return { ...scene, items, _iaeFinalMigrated: true, schemaVersion: SCENE_SCHEMA_VERSION };
+}
+
+/**
+ * IAE-02 — defaults non destructifs (cover modes, clock models, materials).
+ * Idempotent ; ne fusionne / ne déduplique pas les calques.
+ */
+export function migrateIae02Defaults(scene) {
+  if (!scene || !Array.isArray(scene.items)) return scene;
+  if (scene._iae02Migrated) return scene;
+  const items = scene.items.map((it) => {
+    if (!it || typeof it !== 'object') return it;
+    const props = { ...(it.props || {}) };
+    if (it.type === 'coverFlow' && props.mode == null) props.mode = 'flow';
+    if (it.type === 'player' && props.material == null) {
+      const map = {
+        vinyl: 'obsidian',
+        hifi: 'brushed-metal',
+        editorial: 'matte',
+        showcase: 'obsidian',
+        'liquid-glass': 'crystal-glass',
+        floating: 'frosted-glass',
+        vertical: 'smoked-glass',
+        minimal: 'transparent'
+      };
+      props.material = map[props.layout] || 'frosted-glass';
+    }
+    if (it.type === 'edge' && props.zoneMask == null) props.zoneMask = 'full';
+    return { ...it, props };
+  });
+  return { ...scene, items, _iae02Migrated: true, schemaVersion: SCENE_SCHEMA_VERSION };
+}
+
+/**
+ * IAE-01 — defaults non destructifs pour nouvelles props (edge/date/player).
+ * Idempotent ; ne touche pas aux valeurs déjà définies ; ne fusionne pas les calques.
+ */
+export function migrateIae01Defaults(scene) {
+  if (!scene || !Array.isArray(scene.items)) return scene;
+  if (scene._iae01Migrated) return scene;
+  const items = scene.items.map((it) => {
+    if (!it || typeof it !== 'object') return it;
+    const props = { ...(it.props || {}) };
+    if (it.type === 'edge') {
+      if (props.depth == null) props.depth = 0.55;
+      if (props.musicalSensitivity == null) props.musicalSensitivity = 0.75;
+      if (props.width == null) props.width = 48;
+    }
+    if (it.type === 'date') {
+      if (props.typographyMode == null) props.typographyMode = 'auto';
+      if (props.wrapMode == null) props.wrapMode = 'nowrap';
+    }
+    if (it.type === 'player') {
+      if (props.layout == null) props.layout = 'floating';
+    }
+    return { ...it, props };
+  });
+  return { ...scene, items, _iae01Migrated: true, schemaVersion: SCENE_SCHEMA_VERSION };
+}
+
 export function migrateClockDateSplit(scene) {
   if (!scene || !Array.isArray(scene.items)) return scene;
   if (scene._a3DateSplit) return scene;
@@ -748,15 +929,24 @@ export function itemBounds(item, { useContentInset = true } = {}) {
   return { left, top, right: left + w, bottom: top + h, id: item.id, type: item.type };
 }
 
-export function detectCollisions(items, { ignoreTypes = ['background', 'edge'] } = {}) {
+export function collisionPairKey(idA, idB) {
+  return [idA, idB].sort().join('::');
+}
+
+export function detectCollisions(
+  items,
+  { ignoreTypes = ['background', 'edge'], ignoredPairs = null } = {}
+) {
+  const ignored = ignoredPairs instanceof Set ? ignoredPairs : new Set(ignoredPairs || []);
   const boxes = items
-    .filter((i) => i.visible !== false && !ignoreTypes.includes(i.type))
+    .filter((i) => i.visible !== false && !ignoreTypes.includes(i.type) && !i.ignoreCollisions)
     .map(itemBounds);
   const hits = [];
   for (let i = 0; i < boxes.length; i += 1) {
     for (let j = i + 1; j < boxes.length; j += 1) {
       const a = boxes[i];
       const b = boxes[j];
+      if (ignored.has(collisionPairKey(a.id, b.id))) continue;
       const overlap =
         a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
       if (overlap) hits.push([a.id, b.id, a.type, b.type]);

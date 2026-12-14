@@ -1,0 +1,67 @@
+{
+  "mission": "R033",
+  "exportedAt": "2026-12-14T01:00:00.000Z",
+  "activation": "HOLD",
+  "commits": "none",
+  "personalMutations": false,
+  "build": {
+    "origin": "http://127.0.0.1:4173",
+    "likelyHmr": false,
+    "viteBuild": "ok"
+  },
+  "lfsVideos": {
+    "wasPointer": true,
+    "resolvedBy": "git lfs checkout -- public/welcome-videos/",
+    "epicBytes": 21388192,
+    "note": "Playwright Chromium bundled lacks H264; channel=chrome required for decode"
+  },
+  "proofs": {
+    "edgeVerify": {
+      "file": "r033_edge_verify.json",
+      "ok": true,
+      "passed": 16,
+      "failed": 0,
+      "highlights": [
+        "intensity_zero_center_neutral",
+        "ambient_center_not_opaque",
+        "liquid_bounded_75s",
+        "geometry_local_frame_applied",
+        "placement_behind",
+        "profiles economy/balanced/quality"
+      ]
+    },
+    "perfPreflight": {
+      "file": "r033_perf_preflight.json",
+      "ok": true,
+      "soakReady": true,
+      "videoPlaying": true,
+      "edgePipeline": "fbo-bloom",
+      "audio": "idle_authorized_no_energy",
+      "dependencyForFullSoak": "Spotify playing + WASAPI loopback energy > 0"
+    },
+    "soakShort": {
+      "file": "r033_soak_short.json",
+      "minutes": 3,
+      "status": "completed",
+      "audio": "idle",
+      "note": "Instrumentation only; 30min full soak deferred until audio energy present"
+    },
+    "unitTests": {
+      "r033.migration.player": 54,
+      "playbackClock": "pass",
+      "quietQuestXpMath": "pass",
+      "edgeAudioMod": "pass"
+    }
+  },
+  "clockHold": {
+    "verdict": "legitimate_protection",
+    "detail": "Native behind estimate during continuous play → HOLD (no snap-back). Visible HOLD in IAE-FINAL video is expected under GSMTC lag 2–5s, not a stuck clock."
+  },
+  "openDependencies": [
+    "DEP_SPOTIFY_PLAYING_FOR_AUDIO_ENERGY",
+    "DEP_SEEK_LIVE_UI_TO_GSMTC",
+    "DEP_QQ_LIVE_AUTHENTICATED_ISO",
+    "DEP_SOAK_30_WITH_AUDIO_ENERGY",
+    "A4_ACTIVATION_HOLD"
+  ]
+}

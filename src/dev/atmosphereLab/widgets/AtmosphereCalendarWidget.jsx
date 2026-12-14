@@ -554,7 +554,6 @@ export default function AtmosphereCalendarWidget({
                           title={`${cell.dateStr} · niv.${resolved.rampLevel || 0} · ${cell.intensity?.reps || 0} reps`}
                           role="img"
                           aria-label={`${cell.dateStr}`}
-                          onClick={() => onSelectDay?.(cell)}
                         >
                           <span
                             className="atm-cal-daynum"

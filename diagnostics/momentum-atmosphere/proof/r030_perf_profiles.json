@@ -1,0 +1,51 @@
+{
+  "round": "R030",
+  "origin": "http://127.0.0.1:3001",
+  "results": [
+    {
+      "profile": "economy",
+      "edgePresent": true,
+      "dpr": 1,
+      "motionProfile": "economy",
+      "motionRequested": "economy",
+      "fpsHint": "44",
+      "wallpaperProfile": "economy",
+      "canvasPixels": 921600
+    },
+    {
+      "profile": "balanced",
+      "edgePresent": true,
+      "dpr": 1.5,
+      "motionProfile": "balanced",
+      "motionRequested": "balanced",
+      "fpsHint": "60",
+      "wallpaperProfile": "balanced",
+      "canvasPixels": 2073600
+    },
+    {
+      "profile": "quality",
+      "edgePresent": true,
+      "dpr": 2,
+      "motionProfile": "quality",
+      "motionRequested": "quality",
+      "fpsHint": "58",
+      "wallpaperProfile": "quality",
+      "canvasPixels": 3686400
+    },
+    {
+      "profile": "auto",
+      "edgePresent": true,
+      "dpr": 2,
+      "motionProfile": "quality",
+      "motionRequested": "auto",
+      "fpsHint": "57",
+      "wallpaperProfile": "auto",
+      "canvasPixels": 3686400
+    }
+  ],
+  "costsDiffer": true,
+  "wired": true,
+  "autoAdapts": true,
+  "note": "Économie baisse DPR/skip-frame ; Qualité monte DPR ; Auto adapte via fpsHint",
+  "ok": true
+}

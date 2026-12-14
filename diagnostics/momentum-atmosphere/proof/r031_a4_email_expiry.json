@@ -1,0 +1,51 @@
+{
+  "round": "R031",
+  "api": "http://127.0.0.1:8010",
+  "mailbox": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r031_mailbox",
+  "request": {
+    "status": 200,
+    "transport": "mailbox",
+    "expiresIn": 900
+  },
+  "codeFound": true,
+  "leakInHttp": false,
+  "wrongAttempts": [
+    400,
+    400,
+    400
+  ],
+  "unknownExpired": {
+    "status": 400,
+    "detail": "Code expire ou inconnu. Demandez un nouveau code."
+  },
+  "goodVerify": {
+    "status": 200,
+    "hasToken": true
+  },
+  "reuseCode": {
+    "status": 400
+  },
+  "consumeToken": {
+    "first": 200,
+    "second": 400,
+    "secondBody": {
+      "detail": "Jeton invalide ou expire."
+    }
+  },
+  "attemptLimit": {
+    "wrongs": [
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400
+    ],
+    "afterLockStatus": 400,
+    "afterLockDetail": "Code expire ou inconnu. Demandez un nouveau code."
+  },
+  "ok": true
+}

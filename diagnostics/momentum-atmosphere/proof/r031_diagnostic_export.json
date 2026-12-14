@@ -1,0 +1,87 @@
+{
+  "revision": "R031",
+  "capturedAt": "2026-12-13T22:40:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé en production. Pas de GO intermédiaire. Soak 30 min immersif non lancé (préflight soakAllowed=false).",
+  "inherits": ["R023", "R024", "R025", "R026", "R027", "R028", "R029", "R030"],
+  "report": "diagnostics/momentum-atmosphere/R031_VALIDATION_REPORT.md",
+  "matrix": "diagnostics/momentum-atmosphere/R031_REQUIREMENTS_MATRIX.md",
+  "codeMap": "src/dev/atmosphereLab/ATMOSPHERE_CODE_MAP.md",
+  "verdicts": {
+    "METIER_CHALLENGE_EXACT_PM1": "GO_ABSOLUTE_SET",
+    "METIER_RESERVES_SERIES_WEIGHTS_EXC": "GO_ISOLATED_HARNESS",
+    "CAL_SLEEP_GARMIN": "GO_SPORT_MODEL_STRIPE",
+    "A4_EMAIL_EXPIRY_TOKEN_ATTEMPTS": "GO_MAILBOX_8010",
+    "A4_BOOT_EXPERIMENTAL_UL": "GO_EXPERIMENTAL_HOLD_ACTIVATION",
+    "A4_ACTIVATION_PROD": "HOLD",
+    "AUD_SPOTIFY_PROCESS": "GO_ENUM_WHEN_APP_RUNNING",
+    "AUD_4173_CONSENT_ORIGIN": "GO_ALLOWED_ORIGINS_FIXED",
+    "ART_COVERFLOW_NONEMPTY": "GO_SEEDED_HISTORY",
+    "ART_LYRICS_TRACK_CHANGE": "GO_LRC_RELOAD_RESEED",
+    "ART_SPOTIFY_SEEK_LIVE_UI": "PARTIAL_BRIDGE_NO_LIVE_PROOF",
+    "PERF_PREFLIGHT_IMMERSIVE": "NO_GO_SILENCE_NO_EDGE",
+    "PERF_SOAK_30_IMMERSIVE": "NOT_STARTED_PREFLIGHT_BLOCK",
+    "PERF_SOAK_30_R030_PRESERVED": "INHERIT_GO_AUDIO_IDLE",
+    "MOD01_BUILD": "INHERIT_GO_R027",
+    "UNIT_ATMOSPHERE": "INHERIT_GO_55",
+    "SPA_FALLBACK": "INHERIT_GO_R027",
+    "APPLOCK_MATRIX": "INHERIT_GO_13_0",
+    "WS_CAMPAIGN": "INHERIT_GO_27_0",
+    "PRIV_NO_PERSONAL_WRITE": "GO_EPHEMERAL"
+  },
+  "rootCausesClosed": [
+    {
+      "id": "challenge_double_bump",
+      "cause": "UI optimiste +1 puis bumpChallenge(delta) ré-additionnait sur baseline fixture stale → +2",
+      "fix": "setChallengeProgress absolu idempotent ; persistIsolated + widget utilisent l’absolu"
+    },
+    {
+      "id": "preview_4173_consent_403",
+      "cause": "ALLOWED_ORIGINS manquait http://127.0.0.1:4173 et localhost:4173",
+      "fix": "api_v1_atmosphere.py + api_v1_assistant_host.py — allowlist étendue, protections d’origine non assouplies"
+    },
+    {
+      "id": "spotify_csp_absent_r030",
+      "cause": "Spotify.exe absent du process list pendant R030",
+      "fix": "R031: enum wasapi_process pid quand Spotify lancé (silence si pas de lecture)"
+    }
+  ],
+  "preflight": {
+    "file": "proof/r031_perf_preflight.json",
+    "soakAllowed": false,
+    "gates": {
+      "sessionOk": true,
+      "originOk": true,
+      "loopbackFresh": true,
+      "signalFresh": true,
+      "edgePresent": true,
+      "edgeReactive": false,
+      "lyricsOk": false,
+      "wallpaperOk": true,
+      "videoPlaying": false,
+      "widgetsOk": true,
+      "immersiveCore": false
+    },
+    "diagnosis": "Capture vivante (wasapi_process Spotify) mais signal=silence → Edge non réactif ; paroles/vidéo non actives simultanément"
+  },
+  "proofIndex": {
+    "challenge": "proof/r031_challenge_bump.json",
+    "metierReserves": "proof/r031_metier_reserves.json",
+    "calendarSleep": "proof/r031_calendar_sleep.json",
+    "a4Email": "proof/r031_a4_email_expiry.json",
+    "a4Boot": "proof/r031_a4_boot_experimental.json",
+    "coverflowLyrics": "proof/r031_coverflow_lyrics.json",
+    "spotifyEnum": "proof/r031_spotify_enum.json",
+    "perfPreflight": "proof/r031_perf_preflight.json",
+    "priorR030": "proof/r030_diagnostic_export.json",
+    "priorR030Soak": "proof/r030_perf_soak.json"
+  },
+  "deliveryGateRemaining": [
+    "Lecture Spotify réelle (énergie > 0) pour Edge réactif + sourceLabel non-idle",
+    "Préflight immersif simultané : loopback autorisé + Edge réactif + paroles + fond vidéo en lecture + widgets Sport + build non-HMR",
+    "Soak 30 min sous ces conditions (runner R030) avec contrôle continu des gates",
+    "Seek Spotify depuis UI réelle contre session GSMTC live (preuve dédiée)",
+    "Autorisation explicite utilisateur pour activation définitive Welcome/App Lock (HOLD)",
+    "Éléments artistiques historiques encore PARTIAL : Motion Engine immersif, associations wallpaper↔piste, Auto profile sous charge immersive"
+  ]
+}

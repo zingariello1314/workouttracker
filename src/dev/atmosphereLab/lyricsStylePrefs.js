@@ -59,6 +59,41 @@ export const LYRIC_STYLE_META = [
     blurb: 'Discret près du lecteur',
     font: 'DM Sans, Instrument Sans, sans-serif',
     sample: 'une ligne claire'
+  },
+  {
+    id: 'editorial-serif',
+    label: 'Editorial Serif',
+    blurb: 'Composition magazine, ancrage stable',
+    font: 'Newsreader, Instrument Serif, serif',
+    sample: 'Les mots posés comme un titre'
+  },
+  {
+    id: 'fisheye',
+    label: 'Fisheye',
+    blurb: 'Courbure optique contrôlée',
+    font: 'Space Grotesk, sans-serif',
+    sample: 'Perspective douce'
+  },
+  {
+    id: 'neon',
+    label: 'Neon',
+    blurb: 'Lueur concentrée, contraste local',
+    font: 'Archivo Black, sans-serif',
+    sample: 'NÉON'
+  },
+  {
+    id: 'chromatic',
+    label: 'Chromatic',
+    blurb: 'Décalage chromatique subtil',
+    font: 'Inter Tight, sans-serif',
+    sample: 'Spectre'
+  },
+  {
+    id: 'floating-words',
+    label: 'Floating Words',
+    blurb: 'Mots flottants (timings ligne uniquement)',
+    font: 'Manrope, sans-serif',
+    sample: 'mots en apesanteur'
   }
 ];
 
@@ -100,7 +135,7 @@ export function getStylePrefs(props, model) {
     fontWeight: cur.fontWeight ?? 600,
     fitMode: cur.fitMode || 'auto',
     opacityActive: cur.opacityActive ?? 1,
-    opacitySecondary: cur.opacitySecondary ?? 0.38,
+    opacitySecondary: cur.opacitySecondary ?? 0.55,
     blurSecondary: cur.blurSecondary ?? 0.4,
     align: cur.align || 'center',
     lineCount: cur.lineCount,

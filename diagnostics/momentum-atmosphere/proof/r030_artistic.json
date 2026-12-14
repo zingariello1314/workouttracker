@@ -1,0 +1,110 @@
+{
+  "round": "R030",
+  "origin": "http://127.0.0.1:3001",
+  "lyrics": {
+    "results": [
+      {
+        "model": "monumental",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 10
+      },
+      {
+        "model": "flow",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 11
+      },
+      {
+        "model": "cinema",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 10
+      },
+      {
+        "model": "echo",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 9
+      },
+      {
+        "model": "karaoke",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 10
+      },
+      {
+        "model": "spread",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 10
+      },
+      {
+        "model": "typewriter",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 10
+      },
+      {
+        "model": "minimal",
+        "modelAttr": null,
+        "hasText": true,
+        "fontsLoaded": 10
+      }
+    ],
+    "ok": true
+  },
+  "edge": {
+    "results": [
+      {
+        "requested": "ambient",
+        "present": true,
+        "style": "ambient",
+        "family": "ambient",
+        "level": "0.664"
+      },
+      {
+        "requested": "pulse",
+        "present": true,
+        "style": "pulse",
+        "family": "pulse",
+        "level": "0.650"
+      },
+      {
+        "requested": "liquid",
+        "present": true,
+        "style": "liquid",
+        "family": "liquid",
+        "level": "0.673"
+      },
+      {
+        "requested": "liquid-wave",
+        "present": true,
+        "style": "liquid-wave",
+        "family": "liquid",
+        "level": "0.678"
+      }
+    ],
+    "families": [
+      "ambient",
+      "pulse",
+      "liquid"
+    ],
+    "ok": true
+  },
+  "wallpaper": {
+    "id1": "w201",
+    "id2": "w210",
+    "rotated": true
+  },
+  "coverFlow": {
+    "present": true,
+    "imgCount": 0,
+    "provenance": []
+  },
+  "menus": {
+    "studioLabel": "Scene Studio",
+    "studioOpen": true
+  },
+  "ok": true
+}

@@ -3,6 +3,10 @@ import {
   createDefaultScene,
   exportSceneSafe,
   migrateClockDateSplit,
+  migrateIae01Defaults,
+  migrateIae02Defaults,
+  migrateIae03Defaults,
+  migrateIaeFinalDefaults,
   migratePrefsToScenes,
   repairCollidingMusicLayout,
   validateScenePack
@@ -14,7 +18,11 @@ const LEGACY_V1 = 'momentum.atmosphere.lab.prefs.v1';
 
 function normalizePack(pack) {
   const scenes = (pack.scenes || []).map((s) =>
-    migrateClockDateSplit(repairCollidingMusicLayout(s))
+    migrateIaeFinalDefaults(
+      migrateIae03Defaults(
+        migrateIae02Defaults(migrateIae01Defaults(migrateClockDateSplit(repairCollidingMusicLayout(s))))
+      )
+    )
   );
   return { ...pack, schemaVersion: SCENE_SCHEMA_VERSION, scenes };
 }
@@ -149,24 +157,46 @@ export function resolveAutoScene(pack, { playing, manualLock }) {
   return { sceneId: pack.activeSceneId, reason: 'active' };
 }
 
-/** Undo stack helper */
-export function createUndoStack(limit = 40) {
+/**
+ * Undo stack helper.
+ * coalesceKey : remplace la dernière entrée si même clé dans coalesceMs
+ * (sliders artistiques — une transaction par geste, pas par pixel).
+ */
+export function createUndoStack(limit = 40, { coalesceMs = 450 } = {}) {
   const past = [];
   const future = [];
+  let lastKey = null;
+  let lastAt = 0;
   return {
-    push(pack) {
+    push(pack, { coalesceKey = null } = {}) {
+      const now = Date.now();
+      if (
+        coalesceKey &&
+        coalesceKey === lastKey &&
+        now - lastAt <= coalesceMs &&
+        past.length > 0
+      ) {
+        // Conserve le snapshot d’avant le geste (ne pas empiler chaque tick).
+        lastAt = now;
+        future.length = 0;
+        return;
+      }
       past.push(JSON.stringify(pack));
       if (past.length > limit) past.shift();
       future.length = 0;
+      lastKey = coalesceKey;
+      lastAt = now;
     },
     undo(current) {
       if (!past.length) return current;
       future.push(JSON.stringify(current));
+      lastKey = null;
       return JSON.parse(past.pop());
     },
     redo(current) {
       if (!future.length) return current;
       past.push(JSON.stringify(current));
+      lastKey = null;
       return JSON.parse(future.pop());
     },
     canUndo: () => past.length > 0,

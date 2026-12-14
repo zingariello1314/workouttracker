@@ -1,0 +1,46 @@
+{
+  "round": "R027",
+  "origin": "http://127.0.0.1:3001",
+  "clicked": true,
+  "before": {
+    "allowed": false,
+    "sim": false,
+    "status": "idle",
+    "level": 0,
+    "native": {
+      "fresh": false,
+      "source": null,
+      "ts": 0,
+      "energy": 0,
+      "rmsRaw": 0,
+      "silence": true
+    },
+    "sourceLabel": "idle"
+  },
+  "after": {
+    "native": {
+      "allowed": true,
+      "sim": false,
+      "status": "wasapi_process",
+      "level": 0.006681818181818182,
+      "native": {
+        "fresh": false,
+        "source": "wasapi_process",
+        "ts": 1797139894.4926934,
+        "energy": 0,
+        "rmsRaw": 0.00147,
+        "silence": true
+      },
+      "sourceLabel": "waiting"
+    },
+    "edge": "waiting",
+    "edgeLevel": true
+  },
+  "realMeansNative": null,
+  "ok": true,
+  "nativeGo": false,
+  "notes": [
+    "sourceLabel=real uniquement si features WASAPI fraîches",
+    "simAudio interdit pour GO natif"
+  ]
+}

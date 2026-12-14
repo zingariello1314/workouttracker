@@ -1,0 +1,23 @@
+{
+  "round": "R031",
+  "origin": "http://127.0.0.1:3001",
+  "proof": {
+    "sleepDay": "2026-12-11",
+    "stripeKinds": [
+      "sleep",
+      "steps"
+    ],
+    "sleepStripe": {
+      "kind": "sleep",
+      "color": "#a855f7",
+      "key": "sleep"
+    },
+    "cellStripeKinds": [
+      "sleep",
+      "steps"
+    ],
+    "sportModelHasSleep": true
+  },
+  "note": "Sommeil existe dans Sport (buildCalendarDayGarminStripes) — couleur #a855f7 ; seed Garmin → kind sleep",
+  "ok": true
+}

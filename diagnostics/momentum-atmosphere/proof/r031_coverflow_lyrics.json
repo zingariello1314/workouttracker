@@ -1,0 +1,21 @@
+{
+  "round": "R031",
+  "origin": "http://127.0.0.1:3001",
+  "coverSeeded": true,
+  "coverFlow": {
+    "present": true,
+    "imgCount": 3,
+    "provenance": [
+      "/wallpaper-bank/thumbs/w264.webp",
+      "/wallpaper-bank/thumbs/w264.webp",
+      "/wallpaper-bank/thumbs/w264.webp"
+    ],
+    "historyClass": "non_empty_ok"
+  },
+  "lyrics": {
+    "before": "22\n:\n32\nDIMANCHE 13 DÉCEMBRE\nAlpha\nA\nHISTORIQUE · 3 · ← →\n\nTrack Alpha line one\n\nTrack Alpha line two\n\nL'Œil de la Jocon",
+    "after": "22\n:\n32\nDIMANCHE 13 DÉCEMBRE\nL'Œil de la Joconde\nJosman\nHISTORIQUE · 4 · ← →\n\nTrack Beta completely different\n\nTrack Bet",
+    "trackChanged": true
+  },
+  "ok": true
+}

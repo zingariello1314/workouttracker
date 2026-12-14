@@ -1,0 +1,139 @@
+{
+  "round": "R029",
+  "origin": "http://127.0.0.1:3001",
+  "hit": {
+    "ok": true,
+    "force": false,
+    "probe": {
+      "tag": "BUTTON",
+      "testid": "atm-audio-toggle",
+      "pe": "auto"
+    }
+  },
+  "samples": [
+    {
+      "t": 1797193111304,
+      "sourceLabel": "real",
+      "fresh": true,
+      "ts": 1797193111.2965763,
+      "seq": 86,
+      "energy": 0.2492,
+      "rms": 0.02169,
+      "edge": "real",
+      "edgeLevel": "0.343",
+      "edgeLit": 995
+    },
+    {
+      "t": 1797193112208,
+      "sourceLabel": "real",
+      "fresh": true,
+      "ts": 1797193112.205984,
+      "seq": 177,
+      "energy": 0.1957,
+      "rms": 0.07948,
+      "edge": "real",
+      "edgeLevel": "0.337",
+      "edgeLit": 1143
+    },
+    {
+      "t": 1797193113119,
+      "sourceLabel": "real",
+      "fresh": true,
+      "ts": 1797193113.1159031,
+      "seq": 268,
+      "energy": 0.1076,
+      "rms": 0.02458,
+      "edge": "real",
+      "edgeLevel": "0.246",
+      "edgeLit": 803
+    },
+    {
+      "t": 1797193114027,
+      "sourceLabel": "real",
+      "fresh": true,
+      "ts": 1797193114.0255158,
+      "seq": 359,
+      "energy": 0.1644,
+      "rms": 0.04846,
+      "edge": "real",
+      "edgeLevel": "0.345",
+      "edgeLit": 1457
+    },
+    {
+      "t": 1797193114938,
+      "sourceLabel": "real",
+      "fresh": true,
+      "ts": 1797193114.9359727,
+      "seq": 450,
+      "energy": 0.0889,
+      "rms": 0.0281,
+      "edge": "real",
+      "edgeLevel": "0.235",
+      "edgeLit": 833
+    },
+    {
+      "t": 1797193115840,
+      "sourceLabel": "real",
+      "fresh": true,
+      "ts": 1797193115.8361301,
+      "seq": 540,
+      "energy": 0.1569,
+      "rms": 0.04623,
+      "edge": "real",
+      "edgeLevel": "0.245",
+      "edgeLit": 918
+    }
+  ],
+  "api": {
+    "ok": true,
+    "consent": true,
+    "mode": "loopback",
+    "running": true,
+    "scopeNote": "Fallback loopback global : tout son de la sortie système peut être analysé (notifications, vidéos, etc.). Aucun PCM n'est enregistré.",
+    "error": null,
+    "lastFeatures": {
+      "source": "wasapi_loopback",
+      "bands": [
+        1,
+        0.2814,
+        0.1893,
+        0.0316,
+        0.1834,
+        0.1213,
+        0.0876,
+        0.0493
+      ],
+      "energy": 0.1569,
+      "rmsRaw": 0.04623,
+      "transient": 0,
+      "silence": false,
+      "ts": 1797193115.8361301,
+      "seq": 540,
+      "rate": 44100,
+      "channels": 2
+    },
+    "updatedAt": "2026-12-13T20:18:35.844316+00:00",
+    "package": "capture-system-or-process-audio",
+    "license": "Apache-2.0",
+    "seq": 540,
+    "frames": 540,
+    "stalled": false,
+    "threadAlive": true,
+    "lastBlockAgeMs": 8,
+    "featureAgeMs": 8,
+    "targetName": "loopback-default",
+    "targetPid": null,
+    "signal": "active",
+    "mainLoop": true
+  },
+  "afterOff": {
+    "sourceLabel": "idle",
+    "allowed": false
+  },
+  "seqProgress": true,
+  "tsProgress": true,
+  "energyVaries": true,
+  "nativeGo": true,
+  "ok": true,
+  "failReasons": []
+}

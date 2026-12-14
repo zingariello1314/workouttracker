@@ -1,0 +1,90 @@
+{
+  "round": "R032",
+  "ticket": "LYR-TYPO-01/02",
+  "ok": true,
+  "styles": [
+    {
+      "model": "monumental",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "flow",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "cinema",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "echo",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "karaoke",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "spread",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "typewriter",
+      "present": true,
+      "fontSize": "28px"
+    },
+    {
+      "model": "minimal",
+      "present": true,
+      "fontSize": "28px"
+    }
+  ],
+  "shots": {
+    "monumental": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_monumental.png",
+    "flow": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_flow.png",
+    "cinema": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_cinema.png",
+    "echo": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_echo.png",
+    "karaoke": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_karaoke.png",
+    "spread": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_spread.png",
+    "typewriter": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_typewriter.png",
+    "minimal": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r032_typo_minimal.png"
+  },
+  "measure": {
+    "short": {
+      "activePx": 28,
+      "showSecondary": true,
+      "secondaryPx": 15,
+      "warnTight": false,
+      "basePx": 28,
+      "shrinkRatio": 1,
+      "fit": {
+        "fontPx": 28,
+        "lines": 1,
+        "fits": true,
+        "truncatedSecondary": false
+      }
+    },
+    "long": {
+      "activePx": 25,
+      "showSecondary": true,
+      "secondaryPx": 15,
+      "warnTight": true,
+      "basePx": 28,
+      "shrinkRatio": 0.8928571428571429,
+      "fit": {
+        "fontPx": 25,
+        "lines": 2,
+        "fits": true,
+        "truncatedSecondary": false
+      }
+    },
+    "stableBase": true,
+    "shortNotInflated": true,
+    "longBounded": true
+  }
+}

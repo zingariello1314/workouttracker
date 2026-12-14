@@ -17,7 +17,8 @@
 
 .atm-lab[data-immersive='1'] .atm-chrome {
   opacity: 0;
-  pointer-events: none;
+  /* AUDIO-HIT-01 — rester cliquable même estompé, sinon le canvas Edge reçoit le clic */
+  pointer-events: auto;
   transform: translateY(-8px);
 }
 

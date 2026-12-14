@@ -1,0 +1,43 @@
+{
+  "round": "R032",
+  "personalAccount": false,
+  "ok": true,
+  "proof": {
+    "scope": "atm-iso-r017",
+    "qq": {
+      "ok": true,
+      "entries": 1,
+      "quietQuest": {
+        "ok": true,
+        "awarded": true,
+        "deduped": false,
+        "amount": 12,
+        "currentXP": 12,
+        "level": 1,
+        "engine": "QuietQuestDB+sharedXpMath",
+        "note": "XP math aligned with updateUserXP; full engine (validations/rewards) still requires QuietQuest provider mount"
+      },
+      "isolatedUser": "atm-iso-xp-r032",
+      "liveAccountUsed": false
+    },
+    "program": {
+      "activeId": "r032-ctx-prog",
+      "name": "Programme R032 Context",
+      "sessionExercises": 0,
+      "afterUpdateId": "r032-ctx-prog",
+      "afterUpdateExercises": 2
+    },
+    "isolation": {
+      "scopePrefixOk": true,
+      "annexStoresNotPersonal": true
+    }
+  },
+  "checks": {
+    "qqIsolated": true,
+    "qqBridge": true,
+    "programContext": true,
+    "programUpdated": true,
+    "isolation": true
+  },
+  "qqLiveEquivalence": "PARTIAL — bridge isolé démontré ; équivalence compte live hors périmètre mutation"
+}

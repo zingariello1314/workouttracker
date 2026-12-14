@@ -1,0 +1,92 @@
+{
+  "round": "IAE-01",
+  "origin": "http://127.0.0.1:3001",
+  "ok": true,
+  "shots": {
+    "ambient": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_edge_ambient.png",
+    "aurora": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_edge_aurora.png",
+    "liquid": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_edge_liquid.png",
+    "pulse": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_edge_pulse.png",
+    "nebula": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_edge_nebula.png",
+    "filaments": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_edge_filaments.png",
+    "dateManual": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_date_manual.png",
+    "studioSelected": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_studio_selected.png",
+    "studioDeselected": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\iae01_studio_deselected.png"
+  },
+  "selectClock": {
+    "selected": false,
+    "type": null,
+    "clicked": true,
+    "retry": true
+  },
+  "deselectEmptyClick": {
+    "selected": false,
+    "count": 0,
+    "hit": {
+      "cls": "atm-sport-widget atm-cal atm-cal-sport",
+      "testid": "atm-calendar-widget"
+    }
+  },
+  "deselectEsc": {
+    "selected": false
+  },
+  "probes": {
+    "edgeBackend": "webgl2",
+    "edgeFamily": "aurora-volumetric",
+    "edgeStyle": "aurora",
+    "dateTypo": "manual",
+    "dateFontPx": "18px",
+    "dateFontFamily": "Fraunces, serif",
+    "playerLayout": "liquid-glass",
+    "playerMaterial": "crystal-glass"
+  },
+  "edge_ambient": {
+    "backend": "webgl2",
+    "family": "ambient-cinematic"
+  },
+  "edge_aurora": {
+    "backend": "webgl2",
+    "family": "aurora-volumetric"
+  },
+  "edge_liquid": {
+    "backend": "webgl2",
+    "family": "liquid-energy"
+  },
+  "edge_pulse": {
+    "backend": "webgl2",
+    "family": "travelling-pulse"
+  },
+  "edge_nebula": {
+    "backend": "webgl2",
+    "family": "nebula"
+  },
+  "edge_filaments": {
+    "backend": "webgl2",
+    "family": "electric-filaments"
+  },
+  "dateGeom": {
+    "geomUnchanged": true,
+    "fontPx": "28px",
+    "typo": "manual",
+    "w": 0.25200000000000006,
+    "h": 0.06,
+    "before": {
+      "w": 0.25200000000000006,
+      "h": 0.06
+    }
+  },
+  "deselectEmptyClick2": {
+    "selected": false
+  },
+  "checks": {
+    "deselectEmpty": true,
+    "deselectEsc": true,
+    "edgeWebglOrCanvas": true,
+    "edgeWebgl2": true,
+    "edgeAuroraFamily": true,
+    "dateManual": true,
+    "dateGeomStable": true,
+    "playerMaterial": true,
+    "shots": true
+  }
+}

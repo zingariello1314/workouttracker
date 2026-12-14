@@ -11,21 +11,29 @@ const FORMATS = {
 };
 
 /**
- * Date indépendante de l'horloge — même source temporelle locale.
+ * Date — typographie indépendante de la géométrie (IAE-01).
+ * typographyMode: auto (fit box) | manual (fontPx fixe, géométrie libre).
  */
 export default function DateFace({
   format = 'long',
   fontPx = null,
+  fontFamily = null,
+  fontWeight = null,
+  letterSpacing = null,
+  lineHeight = null,
+  typographyMode = 'auto',
   opacity = 1,
   color = null,
   align = 'center',
   uppercase = true,
   fillBox = true,
+  wrapMode = 'nowrap',
   customPattern = null
 }) {
   const rootRef = useRef(null);
   const [now, setNow] = useState(() => new Date());
   const [autoPx, setAutoPx] = useState(18);
+  const manual = typographyMode === 'manual' || fontPx != null;
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 30_000);
@@ -33,7 +41,7 @@ export default function DateFace({
   }, []);
 
   useLayoutEffect(() => {
-    if (!fillBox || fontPx != null) return undefined;
+    if (manual || !fillBox) return undefined;
     const el = rootRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver((entries) => {
@@ -44,7 +52,7 @@ export default function DateFace({
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [fillBox, fontPx]);
+  }, [fillBox, manual]);
 
   let label;
   if (customPattern) {
@@ -65,7 +73,16 @@ export default function DateFace({
   }
   if (uppercase && format !== 'numeric') label = label.toUpperCase();
 
-  const size = fontPx != null ? fontPx : autoPx;
+  const size = manual && fontPx != null ? fontPx : autoPx;
+  // Trois comportements : single | wrap | fixed (taille fixe + retour naturel)
+  const mode =
+    wrapMode === 'single' || wrapMode === 'nowrap'
+      ? 'single'
+      : wrapMode === 'fixed'
+        ? 'fixed'
+        : 'wrap';
+  const whiteSpace =
+    format === 'vertical' || mode === 'wrap' || mode === 'fixed' ? 'pre-line' : 'nowrap';
 
   return (
     <div
@@ -73,12 +90,22 @@ export default function DateFace({
       className="atm-date"
       data-format={format}
       data-align={align}
+      data-typo={manual ? 'manual' : 'auto'}
+      data-wrap={mode}
+      data-testid="atm-date-face"
       style={{
         fontSize: size,
+        fontFamily: fontFamily || undefined,
+        fontWeight: fontWeight || undefined,
+        letterSpacing: letterSpacing != null ? `${letterSpacing}em` : undefined,
+        lineHeight: lineHeight != null ? String(lineHeight) : mode === 'single' ? '1.1' : '1.25',
         opacity,
         color: color || undefined,
         textAlign: align,
-        whiteSpace: format === 'vertical' ? 'pre-line' : 'nowrap'
+        whiteSpace,
+        overflowWrap: mode === 'single' ? 'normal' : 'break-word',
+        wordBreak: mode === 'single' ? 'keep-all' : 'normal',
+        hyphens: mode === 'single' ? 'none' : 'auto'
       }}
       aria-label={label.replace(/\n/g, ' ')}
     >
@@ -93,6 +120,14 @@ export const DATE_FORMAT_OPTIONS = [
   { id: 'numeric', label: '12/12/2026' },
   { id: 'weekday', label: 'Samedi' },
   { id: 'day', label: '12' },
-  { id: 'editorial', label: 'Éditoriale' },
-  { id: 'vertical', label: 'Verticale' }
+  { id: 'editorial', label: 'Éditoriale (jour + année)' },
+  { id: 'vertical', label: 'Verticale (jour / date / mois)' }
+];
+
+export const DATE_FONT_OPTIONS = [
+  { id: 'Instrument Sans, sans-serif', label: 'Instrument Sans' },
+  { id: 'Fraunces, serif', label: 'Fraunces' },
+  { id: 'IBM Plex Sans, sans-serif', label: 'IBM Plex Sans' },
+  { id: 'Space Grotesk, sans-serif', label: 'Space Grotesk' },
+  { id: 'Georgia, serif', label: 'Georgia' }
 ];

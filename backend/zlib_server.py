@@ -8,6 +8,7 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 import os
 import warnings
 import re
@@ -46,6 +47,37 @@ def _load_env():
 _load_env()
 
 app = FastAPI(title="BookFinder API", version="1.0.0")
+
+
+class _UvicornAccessQueryRedact(logging.Filter):
+    """§16 / R027 — ne jamais journaliser token/password/code dans les query strings (y compris 4xx)."""
+
+    _SENSITIVE = re.compile(
+        r"(?i)((?:token|password|passwd|secret|authorization|access_token|refresh_token|code|pin)=)([^&\s\"]+)"
+    )
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            if isinstance(record.args, dict):
+                rl = record.args.get("request_line")
+                if isinstance(rl, str) and "?" in rl:
+                    rec = dict(record.args)
+                    rec["request_line"] = self._SENSITIVE.sub(r"\1[redacted]", rl)
+                    record.args = rec
+            elif isinstance(record.args, tuple):
+                record.args = tuple(
+                    self._SENSITIVE.sub(r"\1[redacted]", a) if isinstance(a, str) else a
+                    for a in record.args
+                )
+            if isinstance(record.msg, str):
+                record.msg = self._SENSITIVE.sub(r"\1[redacted]", record.msg)
+        except Exception:
+            return True
+        return True
+
+
+logging.getLogger("uvicorn.access").addFilter(_UvicornAccessQueryRedact())
+logging.getLogger("uvicorn.error").addFilter(_UvicornAccessQueryRedact())
 
 app.add_middleware(
     CORSMiddleware,
@@ -227,6 +259,7 @@ async def download(book_id: str):
 # ---------------------------------------------------------------------------
 # Verrouillage app Momentum : code par e-mail + jeton de reinitialisation
 # Configurez RESEND_API_KEY (+ APP_LOCK_EMAIL_FROM) ou SMTP_* dans .env
+# Mode test isolé : APP_LOCK_MAILBOX_DIR=<dir> écrit un .eml local (pas de fuite API)
 # Mode dev : APP_LOCK_DEV_MAIL=1 affiche le code dans la console du serveur
 # ---------------------------------------------------------------------------
 
@@ -655,6 +688,36 @@ async def _app_lock_send_email(to_addr: str, subject: str, text: str) -> tuple[b
     resend_key = (os.getenv("RESEND_API_KEY") or "").strip()
     from_addr = (os.getenv("APP_LOCK_EMAIL_FROM") or "Momentum <onboarding@resend.dev>").strip()
 
+    # Transport de test isolé : boîte locale (aucun SMTP / aucune fuite du code dans la réponse HTTP).
+    mailbox_dir = (os.getenv("APP_LOCK_MAILBOX_DIR") or "").strip()
+    if mailbox_dir:
+        try:
+            root = Path(mailbox_dir)
+            root.mkdir(parents=True, exist_ok=True)
+            safe = re.sub(r"[^a-zA-Z0-9_.@+-]+", "_", to_addr)[:120]
+            stamp = int(time.time() * 1000)
+            path = root / f"{stamp}_{safe}.eml"
+            path.write_text(
+                f"To: {to_addr}\nSubject: {subject}\nDate: {time.strftime('%a, %d %b %Y %H:%M:%S +0000', time.gmtime())}\n\n{text}\n",
+                encoding="utf-8",
+            )
+            # Index lisible par les scripts de preuve (dernier message seulement).
+            (root / "latest.json").write_text(
+                json.dumps(
+                    {
+                        "to": to_addr,
+                        "subject": subject,
+                        "path": str(path),
+                        "at": stamp,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            return True, "mailbox"
+        except Exception as e:
+            return False, f"mailbox write failed: {e}"
+
     if resend_key:
         import aiohttp
 
@@ -752,7 +815,10 @@ async def app_lock_request_code(payload: dict = Body(...)):
         raise HTTPException(status_code=503, detail=info)
 
     out: dict = {"ok": True, "expiresIn": 900}
-    if info == "dev_console":
+    if info == "mailbox":
+        out["transport"] = "mailbox"
+        out["message"] = "Code déposé dans la boîte de test isolée (fichier local)."
+    elif info == "dev_console":
         out["devMode"] = True
         out["message"] = "Mode developpement : le code est affiche dans le terminal du backend (uvicorn)."
     return out

@@ -101,6 +101,10 @@ export default function LyricsInspector({
             />
           </Field>
 
+          <p className="atm-field-hint" data-testid="lyrics-offset-sign">
+            Offset manuel : négatif = paroles plus tôt ; positif = plus tard. Distinct du clock, du
+            offset fichier LRC et du délai d’animation. Mémorisé par morceau si une piste est active.
+          </p>
           <div className="atm-chip-row">
             {OFFSET_CHIPS.map((ms) => (
               <button
@@ -115,11 +119,11 @@ export default function LyricsInspector({
               </button>
             ))}
             <button type="button" className="atm-chip" onClick={() => patchProps({ userOffsetMs: 0 })}>
-              Reset
+              Reset scène
             </button>
           </div>
           <SliderRow
-            label="Offset (négatif = plus tôt)"
+            label="Offset scène (négatif = plus tôt)"
             value={item.props?.userOffsetMs || 0}
             min={-2000}
             max={2000}
@@ -128,6 +132,38 @@ export default function LyricsInspector({
             onChange={(v) => patchProps({ userOffsetMs: v })}
             onReset={() => patchProps({ userOffsetMs: 0 })}
           />
+          <div className="atm-chip-row">
+            <button
+              type="button"
+              className="atm-chip"
+              data-testid="lyrics-offset-remember-track"
+              onClick={() => {
+                const key = lyricsDiag?.trackKey;
+                if (!key) return;
+                import('../../lyricsOffsetStore.js').then((m) => {
+                  m.saveTrackLyricsOffsetMs(key, item.props?.userOffsetMs || 0, {
+                    title: lyricsDiag?.candidates?.[0]?.title,
+                    artist: lyricsDiag?.candidates?.[0]?.artist,
+                    lyricsSource: lyricsDiag?.source
+                  });
+                });
+              }}
+            >
+              Mémoriser pour ce morceau
+            </button>
+            <button
+              type="button"
+              className="atm-chip"
+              data-testid="lyrics-offset-clear-track"
+              onClick={() => {
+                const key = lyricsDiag?.trackKey;
+                if (!key) return;
+                import('../../lyricsOffsetStore.js').then((m) => m.clearTrackLyricsOffsetMs(key));
+              }}
+            >
+              Oublier offset piste
+            </button>
+          </div>
 
           {lyricsDiag?.candidates?.length ? (
             <div className="atm-cand-list">
@@ -248,12 +284,12 @@ export default function LyricsInspector({
           />
           <SliderRow
             label="Opacité secondaires"
-            value={Math.round((item.props?.opacitySecondary ?? 0.38) * 100)}
+            value={Math.round((item.props?.opacitySecondary ?? 0.55) * 100)}
             min={0}
             max={100}
             unit="%"
             onChange={(v) => patchProps({ opacitySecondary: v / 100 })}
-            onReset={() => patchProps({ opacitySecondary: 0.38 })}
+            onReset={() => patchProps({ opacitySecondary: 0.55 })}
           />
           <SliderRow
             label="Flou secondaires"
@@ -264,6 +300,30 @@ export default function LyricsInspector({
             unit="px"
             onChange={(v) => patchProps({ blurSecondary: v })}
             onReset={() => patchProps({ blurSecondary: 0.4 })}
+          />
+          <SliderRow
+            label="Taille relatives (sec.)"
+            value={Math.round((item.props?.secondaryScale ?? 0.82) * 100)}
+            min={50}
+            max={100}
+            unit="%"
+            onChange={(v) => patchProps({ secondaryScale: v / 100 })}
+          />
+          <SliderRow
+            label="Opacité précédentes"
+            value={Math.round((item.props?.prevOpacity ?? item.props?.opacitySecondary ?? 0.55) * 100)}
+            min={0}
+            max={100}
+            unit="%"
+            onChange={(v) => patchProps({ prevOpacity: v / 100 })}
+          />
+          <SliderRow
+            label="Opacité suivantes"
+            value={Math.round((item.props?.nextOpacity ?? item.props?.opacitySecondary ?? 0.55) * 100)}
+            min={0}
+            max={100}
+            unit="%"
+            onChange={(v) => patchProps({ nextOpacity: v / 100 })}
           />
 
           <h4 className="atm-subhead">Surface (indépendante du texte)</h4>

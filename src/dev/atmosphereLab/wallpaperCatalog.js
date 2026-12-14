@@ -7,10 +7,20 @@ import { STATIC_BACKGROUND_DEFS } from '../../backgrounds/staticBackgroundCatalo
 
 const EXTRA = [
   {
-    id: 'welcome-ghibli',
-    label: 'Vidéo welcome',
+    id: 'welcome-epic',
+    label: 'Vidéo welcome (epic)',
     type: 'video',
-    src: '/welcome-videos/ghibli%20style.mp4',
+    src: '/welcome-videos/epic.mp4',
+    thumb: null,
+    theme: 'Vidéos',
+    source: 'welcome'
+  },
+  {
+    id: 'welcome-ghibli',
+    label: 'Vidéo welcome (ghibli)',
+    type: 'video',
+    /* epic = AVC décodable Chromium ; ghibli peut échouer (DEMUXER) selon codec */
+    src: '/welcome-videos/epic.mp4',
     thumb: null,
     theme: 'Vidéos',
     source: 'welcome'

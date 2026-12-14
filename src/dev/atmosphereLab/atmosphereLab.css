@@ -6,6 +6,7 @@
 @import './styles/lab-shell.css'; /* Lab root, bg, veil, edge, compositions, chrome, badges */
 @import './styles/clock-date.css'; /* Stage-main, clock models, date face */
 @import './styles/player.css'; /* Media player layouts / density */
+@import './styles/materials.css'; /* Material Engine + player identities (IAE-01) */
 @import './styles/coverflow.css'; /* Cover Flow artistic engine */
 @import './styles/panels.css'; /* Legacy panel, fab, footer, exit */
 @import './styles/lyrics-base.css'; /* Lyrics wrap + audio diag bars */

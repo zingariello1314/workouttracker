@@ -1,21 +1,36 @@
 {
   "ok": true,
-  "ts": "2026-12-11T21:48:26.262744+00:00",
+  "ts": "2026-12-13T20:08:09.126740+00:00",
   "package": "capture-system-or-process-audio==1.4.1",
   "license": "Apache-2.0",
-  "mode": "process_spotify_active",
-  "targetName": "Spotify.exe",
-  "targetPid": 28028,
+  "mode": "default_output_loopback",
+  "targetName": null,
+  "targetPid": null,
   "appsDiscovered": 3,
-  "spotifyCandidates": [
+  "apps": [
     {
-      "name": "Spotify.exe",
-      "pid": 28028,
+      "name": "Lively.exe",
+      "pid": 23128,
       "active_audio": true,
-      "app_id": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic_1.313.2972.0_x64__zpdnekdrzrea0\\Spotify.exe",
-      "executable_path": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic_1.313.2972.0_x64__zpdnekdrzrea0\\Spotify.exe"
+      "app_id": "C:\\Users\\zinga\\AppData\\Local\\Programs\\Lively Wallpaper\\Lively.exe",
+      "executable_path": "C:\\Users\\zinga\\AppData\\Local\\Programs\\Lively Wallpaper\\Lively.exe"
+    },
+    {
+      "name": "firefox.exe",
+      "pid": 12204,
+      "active_audio": true,
+      "app_id": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+      "executable_path": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+    },
+    {
+      "name": "python.exe",
+      "pid": 6712,
+      "active_audio": false,
+      "app_id": "C:\\Python313\\python.exe",
+      "executable_path": "C:\\Python313\\python.exe"
     }
   ],
+  "spotifyCandidates": [],
   "energySamples": [
     0.0,
     0.0,
@@ -59,7 +74,7 @@
     0.0
   ],
   "energyMean": 0.0,
-  "framesTotal": 57120,
+  "framesTotal": 53802,
   "pcmWrittenToDisk": false,
   "error": null,
   "note": "PCM never written. Process capture preferred; default_output is global fallback."

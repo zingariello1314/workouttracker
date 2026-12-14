@@ -1,0 +1,53 @@
+{
+  "round": "R032",
+  "activation": "HOLD",
+  "steps": [
+    {
+      "name": "lab_mount",
+      "ok": true
+    },
+    {
+      "name": "loading_signals",
+      "root": true,
+      "loadingPresent": false,
+      "layers": null,
+      "immersive": "1"
+    },
+    {
+      "name": "seed_U10_L07_historical",
+      "ok": true
+    },
+    {
+      "name": "unlock_studio",
+      "studio": true,
+      "u10": true,
+      "historical": true
+    },
+    {
+      "name": "loading_studio",
+      "present": true,
+      "l07": true
+    },
+    {
+      "name": "a11y_focus",
+      "focusable": true,
+      "tag": "BUTTON"
+    },
+    {
+      "name": "home",
+      "stage": true,
+      "reversible": true,
+      "productionActivation": false
+    }
+  ],
+  "ok": true,
+  "checks": {
+    "lab": true,
+    "unlockStudio": true,
+    "u10": true,
+    "historical": true,
+    "loadingL07": true,
+    "focus": true,
+    "hold": true
+  }
+}

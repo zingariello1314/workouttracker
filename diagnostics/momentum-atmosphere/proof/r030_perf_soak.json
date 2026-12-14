@@ -1,0 +1,177 @@
+{
+  "mission": "R030-PERF-SOAK",
+  "startedAt": "2026-12-14T00:54:02.552Z",
+  "updatedAt": "2026-12-14T00:57:02.688Z",
+  "targetMinutes": 3,
+  "url": "http://127.0.0.1:4173/index.html?atmosphereLab=1",
+  "likelyHmr": false,
+  "status": "completed",
+  "endedAt": "2026-12-14T00:57:02.688Z",
+  "durationMin": 3,
+  "samples": [
+    {
+      "at": "2026-12-14T00:54:09.148Z",
+      "elapsedMin": 0,
+      "perf": {
+        "frameP50": 184.80000001192093,
+        "frameP95": 390.7000000178814,
+        "frameP99": 433.10000002384186,
+        "longTasks": 18,
+        "longTasksRecent": [
+          {
+            "duration": 173,
+            "start": 3597
+          },
+          {
+            "duration": 173,
+            "start": 3792
+          },
+          {
+            "duration": 186,
+            "start": 3973
+          },
+          {
+            "duration": 200,
+            "start": 4161
+          },
+          {
+            "duration": 205,
+            "start": 4362
+          },
+          {
+            "duration": 198,
+            "start": 4570
+          },
+          {
+            "duration": 190,
+            "start": 4769
+          },
+          {
+            "duration": 179,
+            "start": 4964
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 168.8,
+          "totalJSHeapMB": 202.2
+        },
+        "audio": "idle",
+        "edgeProfile": "balanced"
+      }
+    },
+    {
+      "at": "2026-12-14T00:55:09.318Z",
+      "elapsedMin": 1.11,
+      "perf": {
+        "frameP50": 167.60000002384186,
+        "frameP95": 177.69999998807907,
+        "frameP99": 187.80000001192093,
+        "longTasks": 377,
+        "longTasksRecent": [
+          {
+            "duration": 147,
+            "start": 64055
+          },
+          {
+            "duration": 165,
+            "start": 64203
+          },
+          {
+            "duration": 167,
+            "start": 64369
+          },
+          {
+            "duration": 133,
+            "start": 64537
+          },
+          {
+            "duration": 165,
+            "start": 64672
+          },
+          {
+            "duration": 165,
+            "start": 64838
+          },
+          {
+            "duration": 166,
+            "start": 65006
+          },
+          {
+            "duration": 165,
+            "start": 65173
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 168.8,
+          "totalJSHeapMB": 202.2
+        },
+        "audio": "idle",
+        "edgeProfile": "balanced"
+      }
+    },
+    {
+      "at": "2026-12-14T00:56:09.400Z",
+      "elapsedMin": 2.11,
+      "perf": {
+        "frameP50": 167.59999999403954,
+        "frameP95": 178,
+        "frameP99": 187.69999998807907,
+        "longTasks": 740,
+        "longTasksRecent": [
+          {
+            "duration": 166,
+            "start": 124120
+          },
+          {
+            "duration": 167,
+            "start": 124287
+          },
+          {
+            "duration": 168,
+            "start": 124454
+          },
+          {
+            "duration": 167,
+            "start": 124623
+          },
+          {
+            "duration": 167,
+            "start": 124791
+          },
+          {
+            "duration": 162,
+            "start": 124962
+          },
+          {
+            "duration": 166,
+            "start": 125124
+          },
+          {
+            "duration": 164,
+            "start": 125291
+          }
+        ],
+        "mem": {
+          "usedJSHeapMB": 168.8,
+          "totalJSHeapMB": 202.2
+        },
+        "audio": "idle",
+        "edgeProfile": "balanced"
+      }
+    }
+  ],
+  "sampleDir": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r030_soak_samples",
+  "pass": true,
+  "navOk": true,
+  "navError": null,
+  "windows": [
+    {
+      "fromMin": 0,
+      "toMin": 2.11,
+      "longTasksEnd": 740,
+      "longTasksDelta": 722,
+      "heapEnd": 168.8
+    }
+  ],
+  "reason": null
+}

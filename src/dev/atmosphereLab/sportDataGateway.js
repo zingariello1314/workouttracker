@@ -24,6 +24,7 @@ import {
   loadSportProgramContext
 } from './sportProgramResolve.js';
 import { ymd } from './sport/sportCalendarBuild.js';
+import { publishSportInvalidation } from '../../services/sport/sportInvalidationBus.js';
 import {
   buildCanonicalTodaySession,
   buildCanonicalChallenges,
@@ -310,11 +311,19 @@ export async function loadAtmosphereSportBundle(dateStr = ymd(new Date()), ident
   try {
     const { peekGarminAllDataCache, loadAllData } = await import('../../hooks/garminDataLoad.js');
     garminData = peekGarminAllDataCache();
-    if (!garminData) {
-      garminData = await loadAllData(true);
+    if (garminData) {
+      const n = garminData?.dailyMetrics ? Object.keys(garminData.dailyMetrics).length : 0;
+      garminStatus = n > 0 ? 'ready' : 'empty';
+    } else {
+      garminStatus = 'loading';
+      // Une seule invalidation si le cache se remplit réellement — pas de boucle à vide.
+      void loadAllData(true)
+        .then((loadedGarmin) => {
+          const n = loadedGarmin?.dailyMetrics ? Object.keys(loadedGarmin.dailyMetrics).length : 0;
+          if (n > 0) publishSportInvalidation({ reason: 'garmin-cache-ready' });
+        })
+        .catch(() => {});
     }
-    const n = garminData?.dailyMetrics ? Object.keys(garminData.dailyMetrics).length : 0;
-    garminStatus = n > 0 ? 'ready' : 'empty';
   } catch {
     garminStatus = 'error';
     garminData = null;

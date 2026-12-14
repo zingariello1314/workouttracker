@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-13T21:07:21.551Z",
+  "elapsedMin": 21.11,
+  "perf": {
+    "frameP50": 16.700000002980232,
+    "frameP95": 17.700000002980232,
+    "frameP99": 18.100000008940697,
+    "longTasks": 1,
+    "longTasksRecent": [
+      {
+        "duration": 342,
+        "start": 916
+      }
+    ],
+    "mem": {
+      "usedJSHeapMB": 98.2,
+      "totalJSHeapMB": 98.2
+    },
+    "audio": "idle",
+    "edgeProfile": "balanced"
+  }
+}

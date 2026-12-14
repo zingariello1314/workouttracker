@@ -1,9 +1,13 @@
 import React, { useEffect, useRef } from 'react';
+import { createEdgeAudioMod } from './edge/edgeAudioMod';
+import { applyEdgeAudioProfile } from './edge/edgeStyleAudio';
+import { createEdgeWebglRenderer } from './edge/edgeWebglRenderer';
+import { edgeStyleMeta, resolveEdgeStyleKey } from './edge/edgeStyles';
+import { getAtmosphereMotion, motionPresence, notePlaybackMotion } from './motion/atmosphereMotion';
 
 /**
- * Edge Lighting — matière lumineuse organique (canvas 2D).
- * Familles SPEC : Ambient / Pulse / Liquid-Wave (+ extensions aurora, spectrum, minimal).
- * Audio via ref level 0..1 + bands — enveloppe attack/release, silence gate, pas de fausse réactivité.
+ * Edge Lighting IAE-01 — WebGL2 SDF/FBM (prioritaire) + fallback Canvas 2D.
+ * Audio : enveloppes multi-bandes natives uniquement (pas de simulation décorative).
  */
 export default function EdgeLighting({
   enabled,
@@ -16,17 +20,19 @@ export default function EdgeLighting({
   bands = null,
   visible = true,
   reducedMotion = false,
+  motionProfile = 'balanced',
   sourceLabel = 'idle',
-  /** Attaque enveloppe (ms) — montée vers le niveau audio réel */
   attackMs = 90,
-  /** Relâche enveloppe (ms) — descente quand le niveau baisse / silence */
   releaseMs = 420,
-  /** Diffusion spatiale du halo (0..1) */
   diffusion = 0.55,
-  /** Décalage spatial des blobs (0..1) */
   spatial = 0.45,
-  /** Seuil sous lequel on considère silence (0..1) */
-  silenceThreshold = 0.045
+  silenceThreshold = 0.045,
+  depth = 0.55,
+  musicalSensitivity = 0.75,
+  preferWebgl = true,
+  zoneMask = 'full',
+  zoneWeights = null,
+  geometryMode = 'scene-perimeter'
 }) {
   const ref = useRef(null);
   const levelRef = useRef(audioLevel);
@@ -34,53 +40,108 @@ export default function EdgeLighting({
   levelRef.current = audioLevel;
   bandsRef.current = bands;
 
-  // Normaliser liquid-wave → branche Liquid/Wave
-  const styleKey =
-    style === 'liquid-wave' || style === 'liquidWave' || style === 'wave' ? 'liquid' : style;
+  const styleKey = resolveEdgeStyleKey(style);
+  const meta = edgeStyleMeta(style);
 
   useEffect(() => {
     if (!enabled || !visible) return undefined;
     const canvas = ref.current;
     if (!canvas) return undefined;
-    const ctx = canvas.getContext('2d');
+
+    const audioMod = createEdgeAudioMod({ attackMs, releaseMs, silenceThreshold });
     let raf = 0;
     let t0 = performance.now();
-    let env = 0;
     let lastTs = performance.now();
+    let skipTick = 0;
+    let profile =
+      reducedMotion
+        ? 'economy'
+        : motionProfile === 'quality' || motionProfile === 'economy'
+          ? motionProfile
+          : 'balanced';
+    let fpsEma = 60;
+    let fpsSamples = 0;
+
+    const webglStyles = new Set([
+      'ambient',
+      'pulse',
+      'liquid',
+      'aurora',
+      'nebula',
+      'ember',
+      'filaments',
+      'prismatic'
+    ]);
+    const wantWebgl = preferWebgl && meta.renderer === 'webgl' && webglStyles.has(styleKey);
+    let liveCanvas = canvas;
+    let glRenderer = wantWebgl ? createEdgeWebglRenderer(liveCanvas) : null;
+    let useGl = Boolean(glRenderer?.ok);
+    let ctx = null;
+    if (!useGl) {
+      glRenderer = null;
+      // Si un WebGL partiel a verrouillé le canvas, le remplacer pour récupérer le 2D.
+      ctx = liveCanvas.getContext('2d');
+      if (!ctx) {
+        const next = liveCanvas.cloneNode(false);
+        liveCanvas.replaceWith(next);
+        ref.current = next;
+        liveCanvas = next;
+        ctx = liveCanvas.getContext('2d');
+      }
+    }
+    if (!useGl && !ctx) return undefined;
+
+    liveCanvas.dataset.backend = useGl ? 'webgl2' : 'canvas2d';
+    liveCanvas.dataset.family = meta.family || styleKey;
+
+    const measureCssSize = () => {
+      const parent = liveCanvas.parentElement;
+      if (geometryMode === 'local-frame' && parent) {
+        const r = parent.getBoundingClientRect();
+        return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+      }
+      return { w: window.innerWidth, h: window.innerHeight };
+    };
 
     const resize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      canvas.style.width = '100%';
-      canvas.style.height = '100%';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dprCap = profile === 'economy' ? 1 : profile === 'quality' ? 2 : 1.5;
+      const dpr = Math.min(dprCap, window.devicePixelRatio || 1);
+      const { w: cssW, h: cssH } = measureCssSize();
+      if (useGl) {
+        glRenderer.resize(cssW, cssH, dpr);
+      } else if (ctx) {
+        liveCanvas.width = Math.floor(cssW * dpr);
+        liveCanvas.height = Math.floor(cssH * dpr);
+        liveCanvas.style.width = '100%';
+        liveCanvas.style.height = '100%';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     };
     resize();
     window.addEventListener('resize', resize);
+    glRenderer?.resetLiquid?.();
 
     const mix = (a) => `color-mix(in oklab, ${color} ${Math.round(a)}%, transparent)`;
 
     const drawOrganicRim = (w, h, t, beat, alpha, edge, bass, treble, spatialAmt) => {
-      const segs = 48;
+      const segs = 64;
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (let side = 0; side < 4; side += 1) {
         for (let i = 0; i < segs; i += 1) {
           const u = i / segs;
           const wobble =
-            Math.sin(t * 1.3 + u * 12 + side) * 0.35 +
-            Math.sin(t * 0.7 + u * 5 + side * 2) * 0.25;
+            Math.sin(t * 1.3 + u * 12 + side) * 0.35 + Math.sin(t * 0.7 + u * 5 + side * 2) * 0.25;
           const localW =
             edge *
             (0.55 + 0.45 * beat) *
             (0.7 + 0.45 * wobble + bass * 0.35 * Math.sin(u * Math.PI) + treble * 0.2);
-          let x = 0;
-          let y = 0;
           let gx0 = 0;
           let gy0 = 0;
           let gx1 = 0;
           let gy1 = 0;
+          let x = 0;
+          let y = 0;
           if (side === 0) {
             x = u * w;
             y = 0;
@@ -124,120 +185,147 @@ export default function EdgeLighting({
           }
         }
       }
-      // Blobs de circulation spatiale
-      const blobN = 3 + Math.round(spatialAmt * 3);
-      for (let i = 0; i < blobN; i += 1) {
-        const ang = t * 0.4 + i * ((Math.PI * 2) / blobN);
-        const cx = w * (0.5 + 0.42 * Math.cos(ang + spatialAmt));
-        const cy = h * (0.5 + 0.38 * Math.sin(ang * 1.1));
-        const r = edge * (1.8 + bass * 1.4 + spatialAmt);
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0, mix(18 * intensity * beat));
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    };
-
-    /** Liquid/Wave — déformations + vagues de circulation distinctes du rim ambient */
-    const drawLiquidWave = (w, h, t, beat, alpha, edge, bass, treble, spatialAmt, diffAmt) => {
-      drawOrganicRim(w, h, t, beat, alpha * 0.85, edge, bass, treble, spatialAmt);
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      const waves = 5 + Math.round(diffAmt * 3);
-      for (let i = 0; i < waves; i += 1) {
-        const phase = t * (0.55 + i * 0.08) + i * 1.7;
-        const yBase = ((Math.sin(phase) * 0.5 + 0.5) * h * 0.55 + i * (h / waves)) % h;
-        const amp = edge * (2.2 + diffAmt * 3) * (0.5 + 0.5 * beat);
-        const g = ctx.createRadialGradient(
-          w * (0.12 + (i % 3) * 0.28 + spatialAmt * 0.1),
-          yBase,
-          0,
-          w * (0.12 + (i % 3) * 0.28),
-          yBase,
-          amp
-        );
-        g.addColorStop(0, mix(16 * intensity * beat * (0.7 + treble * 0.3)));
-        g.addColorStop(0.55, mix(8 * intensity * beat));
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, yBase - amp, w, amp * 2);
-      }
       ctx.restore();
     };
 
     const draw = (ts) => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const frameDt = Math.max(0.001, (ts - lastTs) / 1000);
+      const instFps = 1 / frameDt;
+      fpsEma = fpsEma * 0.9 + instFps * 0.1;
+      fpsSamples += 1;
+      if (motionProfile === 'auto' && !reducedMotion && fpsSamples % 45 === 0) {
+        const next = fpsEma < 40 ? 'economy' : fpsEma >= 55 ? 'quality' : 'balanced';
+        if (next !== profile) {
+          profile = next;
+          resize();
+        }
+      }
+      if (profile === 'economy') {
+        skipTick += 1;
+        if (skipTick % 2 === 0) {
+          raf = requestAnimationFrame(draw);
+          return;
+        }
+      }
+
+      const { w, h } = measureCssSize();
       const motion = reducedMotion ? 0.12 : 1;
       const t = (ts - t0) * 0.001 * speed * motion;
-      const dt = Math.max(0.001, (ts - lastTs) / 1000);
+      const dt = frameDt;
       lastTs = ts;
 
-      const raw = Math.min(1, Math.max(0, levelRef.current));
-      const b = bandsRef.current;
-      const hasBands = Array.isArray(b) && b.length > 0;
-      // Pas de fausse réactivité : sans signal audio réel, enveloppe → 0 (pas de simulation décorative)
-      const target = raw;
-      const atk = Math.max(0.02, Number(attackMs) || 90) / 1000;
-      const rel = Math.max(0.05, Number(releaseMs) || 420) / 1000;
-      const tau = target > env ? atk : rel;
-      const k = 1 - Math.exp(-dt / tau);
-      env += (target - env) * k;
+      const intensitySafe = Number.isFinite(Number(intensity)) ? Math.min(1, Math.max(0, Number(intensity))) : 0;
+      if (intensitySafe <= 0.001) {
+        if (useGl) {
+          glRenderer.render({ intensity: 0, styleKey, color, dpr: 1, pipeline: 'analytic' });
+        } else if (ctx) {
+          ctx.clearRect(0, 0, w, h);
+        }
+        raf = requestAnimationFrame(draw);
+        return;
+      }
 
-      const silent = env < silenceThreshold && raw < silenceThreshold;
-      const level = silent ? 0 : env;
+      const sens = Math.min(1, Math.max(0, Number(musicalSensitivity) || 0.75));
+      const raw = Math.min(1, Math.max(0, levelRef.current)) * sens;
+      const baseMod = audioMod.step({
+        energy: raw,
+        bands: bandsRef.current,
+        dt,
+        attackMs,
+        releaseMs,
+        silenceThreshold
+      });
+      const mod = applyEdgeAudioProfile(styleKey, baseMod);
+      notePlaybackMotion({
+        playback: mod.silent ? 'idle' : sourceLabel === 'idle' ? 'idle' : 'playing',
+        silent: mod.silent
+      });
 
-      const bass = hasBands ? Math.min(1, (b[0] + b[1]) / 2) * (level > 0 ? 1 : 0) : level;
-      const treble = hasBands
-        ? Math.min(1, (b[b.length - 1] + b[b.length - 2]) / 2) * (level > 0 ? 1 : 0)
-        : level * 0.6;
-      const beat = silent ? 0 : 0.18 + 0.82 * level;
+      liveCanvas.dataset.motionProfile = profile;
+      liveCanvas.dataset.fpsHint = String(Math.round(fpsEma));
+      liveCanvas.dataset.level = mod.energy.toFixed(3);
+      liveCanvas.dataset.env = mod.energy.toFixed(3);
+      liveCanvas.dataset.silence = mod.silent ? '1' : '0';
+      liveCanvas.dataset.reactive = mod.reactive;
+      liveCanvas.dataset.styleKey = styleKey;
+      liveCanvas.dataset.family = meta.family || styleKey;
+      liveCanvas.dataset.backend = useGl ? 'webgl2' : 'canvas2d';
 
-      const diffAmt = Math.min(1, Math.max(0, Number(diffusion) || 0.55));
-      const spatialAmt = Math.min(1, Math.max(0, Number(spatial) || 0.45));
+      if (useGl) {
+        const dprCap = profile === 'economy' ? 1 : profile === 'quality' ? 2 : 1.5;
+        const dpr = Math.min(dprCap, window.devicePixelRatio || 1);
+        const presence = motionPresence(getAtmosphereMotion());
+        glRenderer.render({
+          time: t,
+          /* Intensité = émission ; ne gonfle pas la géométrie */
+          intensity: intensitySafe * (0.42 + 0.58 * mod.body),
+          width,
+          depth,
+          diffusion,
+          speed: speed * motion * (0.55 + 0.45 * presence),
+          styleKey,
+          body: mod.body,
+          punch: mod.punch,
+          bass: mod.bass,
+          mid: mod.mid,
+          treble: mod.treble,
+          silent: mod.silent && styleKey !== 'minimal',
+          color,
+          dpr,
+          dt: frameDt,
+          profile,
+          pipeline: profile === 'economy' ? 'analytic' : 'premium',
+          zoneMask,
+          zoneWeights: zoneWeights || [1, 1, 1, 1],
+          presence
+        });
+        raf = requestAnimationFrame(draw);
+        return;
+      }
 
-      canvas.dataset.level = level.toFixed(3);
-      canvas.dataset.env = env.toFixed(3);
-      canvas.dataset.silence = silent ? '1' : '0';
-      canvas.dataset.reactive = hasBands ? 'bands' : 'energy';
-      canvas.dataset.attack = String(Math.round(attackMs));
-      canvas.dataset.release = String(Math.round(releaseMs));
-      canvas.dataset.diffusion = diffAmt.toFixed(2);
-      canvas.dataset.spatial = spatialAmt.toFixed(2);
-      canvas.dataset.styleKey = styleKey;
-
+      if (!ctx) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
+      const beat = mod.silent ? 0 : 0.18 + 0.82 * mod.energy;
+      const bass = mod.bass;
+      const treble = mod.treble;
+      const spatialAmt = Math.min(1, Math.max(0, Number(spatial) || 0.45));
+      const diffAmt = Math.min(1, Math.max(0, Number(diffusion) || 0.55));
 
-      if (silent && styleKey !== 'minimal') {
-        // Silence : pas de faux rim — éventuellement un résidu minimal pendant la relâche
-        if (env > 0.01) {
-          const edge = Math.max(6, width * 0.35 * env);
-          const alpha = intensity * env * 0.25;
-          drawOrganicRim(w, h, t, env, alpha, edge, 0, 0, spatialAmt * 0.3);
+      if (mod.silent && styleKey !== 'minimal') {
+        if (mod.energy > 0.01) {
+          drawOrganicRim(
+            w,
+            h,
+            t,
+            mod.energy,
+            intensitySafe * mod.energy * 0.25,
+            Math.max(6, width * 0.35 * mod.energy),
+            0,
+            0,
+            spatialAmt * 0.3
+          );
         }
         raf = requestAnimationFrame(draw);
         return;
       }
 
       const edge = Math.max(10, width * (0.55 + 0.45 * beat) * (0.7 + diffAmt * 0.55));
-      const alpha = intensity * (0.35 + 0.65 * beat);
+      const alpha = intensitySafe * (0.35 + 0.65 * beat);
 
       if (styleKey === 'minimal') {
         ctx.strokeStyle = mix(Math.round(alpha * 28));
         ctx.lineWidth = 1.25;
         ctx.strokeRect(10, 10, w - 20, h - 20);
-      } else if (styleKey === 'pulse') {
-        // Pulse : attaque visuelle plus sèche (rim amplifié par beat)
-        drawOrganicRim(w, h, t * 1.4, beat, alpha, edge * (1.05 + beat * 0.25), bass, treble, spatialAmt);
       } else if (styleKey === 'spectrum') {
         const n = 40;
+        const b = bandsRef.current;
+        const hasBands = Array.isArray(b) && b.length > 0;
         for (let i = 0; i < n; i += 1) {
           const x = (i / n) * w;
-          const bandV = hasBands ? b[i % b.length] : Math.abs(Math.sin(t * 2 + i * 0.4)) * level;
+          const bandV = hasBands ? b[i % b.length] : Math.abs(Math.sin(t * 2 + i * 0.4)) * mod.energy;
           const hh = edge * (0.3 + 0.9 * bandV * beat);
           const g = ctx.createLinearGradient(0, 0, 0, hh);
           g.addColorStop(0, mix(alpha * 65));
@@ -246,29 +334,19 @@ export default function EdgeLighting({
           ctx.fillRect(x, 0, w / n + 1, hh);
           ctx.fillRect(x, h - hh, w / n + 1, hh);
         }
-      } else if (styleKey === 'aurora') {
-        drawOrganicRim(w, h, t, beat, alpha * 0.85, edge, bass, treble, spatialAmt);
-        for (let i = 0; i < 4; i += 1) {
-          const y = ((Math.sin(t * 0.35 + i) * 0.5 + 0.5) * h * 0.4 + i * 50) % h;
-          const g = ctx.createRadialGradient(w * 0.15 + i * 90, y, 0, w * 0.15 + i * 90, y, edge * 5);
-          g.addColorStop(0, mix(14 * intensity * beat));
-          g.addColorStop(1, 'transparent');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-        }
-      } else if (styleKey === 'liquid') {
-        drawLiquidWave(w, h, t, beat, alpha, edge, bass, treble, spatialAmt, diffAmt);
       } else {
-        // ambient — matière organique diffuse
-        drawOrganicRim(w, h, t, beat, alpha, edge * (0.9 + diffAmt * 0.35), bass, treble, spatialAmt);
+        drawOrganicRim(w, h, t, beat, alpha, edge, bass, treble, spatialAmt);
       }
 
       raf = requestAnimationFrame(draw);
     };
+
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      glRenderer?.destroy?.();
+      audioMod.reset();
     };
   }, [
     enabled,
@@ -279,11 +357,20 @@ export default function EdgeLighting({
     color,
     visible,
     reducedMotion,
+    motionProfile,
     attackMs,
     releaseMs,
     diffusion,
     spatial,
-    silenceThreshold
+    silenceThreshold,
+    depth,
+    musicalSensitivity,
+    preferWebgl,
+    meta.family,
+    meta.renderer,
+    zoneMask,
+    zoneWeights,
+    geometryMode
   ]);
 
   if (!enabled) return null;
@@ -293,7 +380,10 @@ export default function EdgeLighting({
       className="atm-edge"
       data-audio-source={sourceLabel}
       data-style={style}
-      data-style-family={styleKey}
+      data-style-family={meta.family || styleKey}
+      data-zone={zoneMask || 'full'}
+      data-geometry={geometryMode || 'scene-perimeter'}
+      data-testid="atm-edge-canvas"
       aria-hidden
     />
   );

@@ -8,6 +8,7 @@ import {
 } from './lyricsEngine';
 import { resolveLyricsFitPolicy } from './textFit';
 import { resolveLyricsAppearance, SAFE_LYRIC_TEXT } from './lyricsStylePrefs';
+import { resolveUserLyricsOffsetMs } from './lyricsOffsetStore';
 import LyricsStyleBody from './lyrics/LyricsStyleBody';
 
 /**
@@ -36,7 +37,10 @@ export default function LyricsPanel({
   lineCount = 5,
   align = 'center',
   opacityActive = 1,
-  opacitySecondary = 0.38,
+  opacitySecondary = 0.55,
+  prevOpacity = null,
+  nextOpacity = null,
+  secondaryScale = 0.82,
   blurSecondary = 0.4,
   fontSizePx = null,
   transitionMs = 120,
@@ -265,13 +269,23 @@ export default function LyricsPanel({
     applyLrclibRow(hit.row, genRef.current);
   }, [preferredCandidateId, localLrcText, applyLrclibRow]);
 
+  // Offset utilisateur : piste mémorisée > global > prop scène (jamais + fileOffset ici)
+  const effectiveUserOffsetMs = useMemo(
+    () =>
+      resolveUserLyricsOffsetMs({
+        trackKey,
+        sceneOffsetMs: userOffsetMs
+      }),
+    [trackKey, userOffsetMs]
+  );
+
   const resolved = useMemo(
     () =>
       resolveActiveLyric(doc, positionMs, {
-        userOffsetMs,
+        userOffsetMs: effectiveUserOffsetMs,
         timelineReliable
       }),
-    [doc, positionMs, userOffsetMs, timelineReliable]
+    [doc, positionMs, effectiveUserOffsetMs, timelineReliable]
   );
 
   // Publish visual index — interruptible, no queue of missed lines
@@ -345,7 +359,8 @@ export default function LyricsPanel({
       generation: doc.generation,
       lineCount: doc.lines.length,
       fileOffsetMs: doc.offsetMs,
-      userOffsetMs,
+      userOffsetMs: effectiveUserOffsetMs,
+      sceneOffsetMs: userOffsetMs,
       positionMs,
       effectivePos: resolved.effectivePos,
       expectedIndex: resolved.index,
@@ -379,6 +394,7 @@ export default function LyricsPanel({
     status,
     matchNote,
     doc,
+    effectiveUserOffsetMs,
     userOffsetMs,
     positionMs,
     resolved,
@@ -431,6 +447,7 @@ export default function LyricsPanel({
     color: appearance.activeColor || undefined,
     fontFamily: fontFamily || undefined,
     fontWeight: fontWeight || undefined,
+    ['--atm-ly-font']: fontFamily || undefined,
     ['--atm-ly-active']: appearance.activeColor || SAFE_LYRIC_TEXT,
     ['--atm-ly-sec']: appearance.secondaryColor || undefined,
     ['--atm-ly-active-op']: opacityActive,
@@ -563,6 +580,9 @@ export default function LyricsPanel({
         windowLines={windowLines}
         idx={idx}
         opacitySecondary={opacitySecondary}
+        prevOpacity={prevOpacity}
+        nextOpacity={nextOpacity}
+        secondaryScale={secondaryScale}
         blurSecondary={blurSecondary}
         reducedMotion={reducedMotion}
         setBrowseIndex={setBrowseIndex}

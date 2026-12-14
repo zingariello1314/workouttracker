@@ -159,14 +159,89 @@ export function createIsolatedIdbSportMutationHarness(opts = {}) {
       const data = await load();
       const enduranceData = {
         ...(data.enduranceData || {}),
-        sessions: { ...(data.enduranceData?.sessions || {}) }
+        sessions: { ...(data.enduranceData?.sessions || {}) },
+        gtg: {
+          ...(data.enduranceData?.gtg || {}),
+          days: { ...(data.enduranceData?.gtg?.days || {}) }
+        }
       };
       const gtgKey = `${dateStr}_gtg`;
       const prev = enduranceData.sessions[gtgKey] || { passes: [] };
       const passes = [...(prev.passes || []), { exerciseId, reps, at: new Date().toISOString() }];
       enduranceData.sessions[gtgKey] = { ...prev, passes };
+      const day = {
+        ...(enduranceData.gtg.days[dateStr] || {}),
+        exercises: { ...(enduranceData.gtg.days[dateStr]?.exercises || {}) }
+      };
+      const exRow = {
+        ...(day.exercises[exerciseId] || {}),
+        slots: { ...(day.exercises[exerciseId]?.slots || {}) }
+      };
+      exRow.slots[`p${passes.length}`] = { done: true, reps: Number(reps) || 1 };
+      day.exercises[exerciseId] = exRow;
+      enduranceData.gtg.days[dateStr] = day;
       const res = await persist({ ...data, enduranceData }, ['gtg']);
       return { ...res, passes: passes.length };
+    },
+
+    async bumpChallenge(challengeId, delta = 1) {
+      const gate = assertMutationAllowed(auth);
+      if (!gate.ok) return gate;
+      const data = await load();
+      const list = [...(data.enduranceData?.challenges || [])];
+      const targetRow = list.find((c) => String(c.id) === String(challengeId));
+      if (!targetRow) {
+        return { ok: false, code: 'challenge_missing', reason: String(challengeId) };
+      }
+      // Règle Sport : seul mode === 'manual' accepte +1/−1. Les défis auto (periode/recurrent/…)
+      // restent recalculés par le moteur — jamais mutés depuis le widget.
+      if (targetRow.mode !== 'manual') {
+        return {
+          ok: false,
+          code: 'challenge_auto_readonly',
+          reason: `défi ${challengeId} n’est pas manuel (type=${targetRow.type || '?'} mode=${targetRow.mode || 'auto'})`
+        };
+      }
+      const target = Number(targetRow.targetValue || targetRow.target || targetRow.quota || 1);
+      const progress = Math.max(0, Math.min(target, (Number(targetRow.progress) || 0) + delta));
+      return this.setChallengeProgress(challengeId, progress);
+    },
+
+    /**
+     * Écriture absolue du progress (idempotente). Évite le double +1 UI optimiste + delta IDB.
+     */
+    async setChallengeProgress(challengeId, progress) {
+      const gate = assertMutationAllowed(auth);
+      if (!gate.ok) return gate;
+      const data = await load();
+      const list = [...(data.enduranceData?.challenges || [])];
+      const targetRow = list.find((c) => String(c.id) === String(challengeId));
+      if (!targetRow) {
+        return { ok: false, code: 'challenge_missing', reason: String(challengeId) };
+      }
+      if (targetRow.mode !== 'manual') {
+        return {
+          ok: false,
+          code: 'challenge_auto_readonly',
+          reason: `défi ${challengeId} n’est pas manuel (type=${targetRow.type || '?'} mode=${targetRow.mode || 'auto'})`
+        };
+      }
+      const target = Number(targetRow.targetValue || targetRow.target || targetRow.quota || 1);
+      const nextProg = Math.max(0, Math.min(target, Number(progress) || 0));
+      if (Number(targetRow.progress) === nextProg) {
+        return { ok: true, noop: true, progress: nextProg, scopeKey };
+      }
+      const next = list.map((c) => {
+        if (String(c.id) !== String(challengeId)) return c;
+        return {
+          ...c,
+          mode: 'manual',
+          progress: nextProg,
+          status: nextProg >= target ? 'completed' : 'active'
+        };
+      });
+      const enduranceData = { ...(data.enduranceData || {}), challenges: next };
+      return persist({ ...data, enduranceData }, ['challenges']);
     },
 
     /**

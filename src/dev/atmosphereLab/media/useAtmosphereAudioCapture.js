@@ -14,12 +14,42 @@ import {
 /**
  * @param {{ pageVisible: boolean, simAudio?: boolean }} opts
  */
+function applyNativeFeatures(feat, setters) {
+  const energy = Math.min(1, Math.max(0, Number(feat.energy) || 0));
+  const rms = Math.min(1, Math.max(0, Number(feat.rmsRaw) || 0));
+  const fromRms = Math.min(1, rms / 0.22);
+  const src = String(feat.source || '');
+  const native = src.startsWith('wasapi') || src.includes('process') || src.includes('loopback');
+  const ts = Number(feat.ts) || Date.now() / 1000;
+  const age = Date.now() / 1000 - ts;
+  setters.setAudioLevel(Math.max(energy, fromRms));
+  setters.setAudioBands(Array.isArray(feat.bands) ? feat.bands : null);
+  setters.setAudioStatusLabel(feat.source || 'réel');
+  setters.setNativeMeta({
+    fresh: native && age < 4,
+    source: src || null,
+    ts,
+    seq: Number(feat.seq) || 0,
+    energy,
+    rmsRaw: rms,
+    silence: Boolean(feat.silence)
+  });
+}
+
 export function useAtmosphereAudioCapture({ pageVisible, simAudio = false } = {}) {
   const [audioAllowed, setAudioAllowed] = useState(false);
   // Idle = 0 (pas de fausse réactivité Edge) — AUDIO-REAL-01
   const [audioLevel, setAudioLevel] = useState(0);
   const [audioBands, setAudioBands] = useState(null);
   const [audioStatusLabel, setAudioStatusLabel] = useState('idle');
+  const [nativeMeta, setNativeMeta] = useState({
+    fresh: false,
+    source: null,
+    ts: 0,
+    energy: 0,
+    rmsRaw: 0,
+    silence: true
+  });
   const audioRef = useRef(null);
   const audioConsentRef = useRef(false);
 
@@ -48,6 +78,7 @@ export function useAtmosphereAudioCapture({ pageVisible, simAudio = false } = {}
       setAudioStatusLabel('suspendu');
       setAudioLevel(0);
       setAudioBands(null);
+      setNativeMeta({ fresh: false, source: null, ts: 0, energy: 0, rmsRaw: 0, silence: true });
       void stopNative();
       return undefined;
     }
@@ -56,6 +87,7 @@ export function useAtmosphereAudioCapture({ pageVisible, simAudio = false } = {}
       setAudioStatusLabel('idle');
       setAudioLevel(0);
       setAudioBands(null);
+      setNativeMeta({ fresh: false, source: null, ts: 0, energy: 0, rmsRaw: 0, silence: true });
       return undefined;
     }
     if (simAudio) {
@@ -93,13 +125,12 @@ export function useAtmosphereAudioCapture({ pageVisible, simAudio = false } = {}
 
     audioRef.current = connectAudioFeatures(
       (feat) => {
-        const energy = Math.min(1, Math.max(0, Number(feat.energy) || 0));
-        const rms = Math.min(1, Math.max(0, Number(feat.rmsRaw) || 0));
-        // Le gate peut coller energy à 0 alors que le RMS WASAPI bouge encore.
-        const fromRms = Math.min(1, rms / 0.22);
-        setAudioLevel(Math.max(energy, fromRms));
-        setAudioBands(Array.isArray(feat.bands) ? feat.bands : null);
-        setAudioStatusLabel(feat.source || 'réel');
+        applyNativeFeatures(feat, {
+          setAudioLevel,
+          setAudioBands,
+          setAudioStatusLabel,
+          setNativeMeta
+        });
       },
       { onStatus: setAudioStatusLabel }
     );
@@ -125,6 +156,7 @@ export function useAtmosphereAudioCapture({ pageVisible, simAudio = false } = {}
       if (!next) {
         setAudioBands(null);
         setAudioStatusLabel('révoqué');
+        setNativeMeta({ fresh: false, source: null, ts: 0, energy: 0, rmsRaw: 0, silence: true });
       }
     } catch (e) {
       console.warn(e);
@@ -138,6 +170,7 @@ export function useAtmosphereAudioCapture({ pageVisible, simAudio = false } = {}
     audioBands,
     audioStatusLabel,
     audioConsentRef,
+    nativeMeta,
     toggleAudioConsent
   };
 }

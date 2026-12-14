@@ -1,0 +1,176 @@
+{
+  "round": "R029",
+  "origin": "http://127.0.0.1:3001",
+  "ident": {
+    "ok": true,
+    "username": "r029_cal_mxmabuav",
+    "email": "r029_cal_mxmabuav@r029.local",
+    "userId": "dcb6bb2af4796c2b8310f78ee37b67f6"
+  },
+  "seed": {
+    "ok": true,
+    "scope": "user-dcb6bb2af4796c2b8310f78ee37b67f6",
+    "workoutDay": "2026-12-12",
+    "restDay": "2026-12-11",
+    "stretchDay": "2026-12-10",
+    "runDay": "2026-12-09",
+    "gtgDay": "2026-12-08",
+    "mixDay": "2026-12-07"
+  },
+  "expected": {
+    "byDay": {
+      "workoutDay": {
+        "date": "2026-12-12",
+        "kinds": [
+          "workout"
+        ],
+        "colors": [
+          "#ff5c00"
+        ]
+      },
+      "restDay": {
+        "date": "2026-12-11",
+        "kinds": [],
+        "colors": []
+      },
+      "stretchDay": {
+        "date": "2026-12-10",
+        "kinds": [
+          "stretch"
+        ],
+        "colors": [
+          "#ec4899"
+        ]
+      },
+      "runDay": {
+        "date": "2026-12-09",
+        "kinds": [
+          "momentumRun"
+        ],
+        "colors": [
+          "#ff5c00"
+        ]
+      },
+      "gtgDay": {
+        "date": "2026-12-08",
+        "kinds": [
+          "gtg"
+        ],
+        "colors": [
+          "#16a34a"
+        ]
+      },
+      "mixDay": {
+        "date": "2026-12-07",
+        "kinds": [
+          "workout",
+          "stretch"
+        ],
+        "colors": [
+          "#ff5c00",
+          "#ec4899"
+        ]
+      }
+    },
+    "garminStatus": {
+      "checkedTrue": 2,
+      "dayCount": 2,
+      "firstDay": "2026-12-07",
+      "lastDay": "2026-12-12"
+    }
+  },
+  "observations": [
+    {
+      "mode": "compact",
+      "present": true,
+      "markersMode": "compact",
+      "markers": "thin-stripe",
+      "header": "standard",
+      "source": "canonical",
+      "kinds": [
+        "empty",
+        "intensity",
+        "future"
+      ],
+      "stripeColors": [
+        "rgb(255, 92, 0)",
+        "rgb(22, 163, 74)"
+      ],
+      "stripeCount": 4,
+      "statsText": "2 séances · 3 j. entraî. · 64 reps",
+      "dayConsult": false,
+      "daynums": 31,
+      "overlapPairs": 0
+    },
+    {
+      "mode": "standard",
+      "present": true,
+      "markersMode": "standard",
+      "markers": "stripes",
+      "header": "standard",
+      "source": "canonical",
+      "kinds": [
+        "empty",
+        "intensity",
+        "future"
+      ],
+      "stripeColors": [
+        "rgb(255, 92, 0)",
+        "rgb(22, 163, 74)"
+      ],
+      "stripeCount": 4,
+      "statsText": "2 séances · 3 j. entraî. · 64 reps",
+      "dayConsult": false,
+      "daynums": 31,
+      "overlapPairs": 0
+    },
+    {
+      "mode": "detailed",
+      "present": true,
+      "markersMode": "detailed",
+      "markers": "stripes",
+      "header": "standard",
+      "source": "canonical",
+      "kinds": [
+        "empty",
+        "intensity",
+        "future"
+      ],
+      "stripeColors": [
+        "rgb(255, 92, 0)",
+        "rgb(236, 72, 153)",
+        "rgb(22, 163, 74)"
+      ],
+      "stripeCount": 6,
+      "statsText": "2 séances · 3 j. entraî. · 64 reps",
+      "dayConsult": false,
+      "daynums": 31,
+      "overlapPairs": 0
+    }
+  ],
+  "checks": {
+    "hasRest": false,
+    "hasWorkoutStripe": true,
+    "hasStretch": true,
+    "hasGtg": true,
+    "hasRun": true,
+    "statsOk": true,
+    "expectedKinds": [
+      "workout",
+      "stretch",
+      "momentumRun",
+      "gtg"
+    ],
+    "kindsAll": [
+      "empty",
+      "intensity",
+      "future"
+    ],
+    "stripeAll": [
+      "rgb(255, 92, 0)",
+      "rgb(22, 163, 74)",
+      "rgb(236, 72, 153)"
+    ]
+  },
+  "ok": false
+}

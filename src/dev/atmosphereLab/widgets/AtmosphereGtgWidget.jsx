@@ -43,13 +43,16 @@ export default function AtmosphereGtgWidget({
     onChange?.({
       ...gtg,
       exercises: gtg.exercises.map((ex) => {
-        if (ex.id !== exerciseId) return ex;
-        const doneSlots = Math.min(ex.plannedSlots, (ex.doneSlots || 0) + 1);
-        const ratio = doneSlots / Math.max(1, ex.plannedSlots);
+        if (String(ex.id) !== String(exerciseId)) return ex;
+        // Passages ad hoc autorisés même sans créneau planifié (parité Sport).
+        const cap = Math.max(1, Number(ex.plannedSlots) || 0);
+        const doneSlots = Math.min(cap, (Number(ex.doneSlots) || 0) + 1);
+        const plannedReps = Math.max(1, Number(ex.plannedReps) || 1);
+        const ratio = doneSlots / cap;
         return {
           ...ex,
           doneSlots,
-          doneReps: Math.round(ex.plannedReps * ratio)
+          doneReps: Math.max(1, Math.round(plannedReps * ratio))
         };
       })
     });
@@ -90,21 +93,22 @@ export default function AtmosphereGtgWidget({
                 <small>Prochaine plage · {ex.nextWindow}</small>
               ) : null}
             </div>
-            {density !== 'compact' ? (
-              <button
-                type="button"
-                className="atm-chip"
-                disabled={!auth?.canMutate}
-                onClick={() => toggleSlot(ex.id)}
-                title={
-                  auth?.canMutate
-                    ? 'Ajouter un passage (brouillon)'
-                    : 'Lecture seule — porte mutation'
-                }
-              >
-                + Passage
-              </button>
-            ) : null}
+            <button
+              type="button"
+              className="atm-chip"
+              data-testid={`atm-gtg-pass-${ex.id}`}
+              data-density={density}
+              disabled={!auth?.canMutate}
+              onClick={() => toggleSlot(ex.id)}
+              title={
+                auth?.canMutate
+                  ? 'Ajouter un passage (brouillon)'
+                  : 'Lecture seule — porte mutation'
+              }
+              aria-label="Ajouter un passage GTG"
+            >
+              {density === 'compact' ? '+' : '+ Passage'}
+            </button>
           </li>
         ))}
       </ul>

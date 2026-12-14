@@ -6,13 +6,15 @@ function pad2(n) {
 }
 
 /**
- * Horloge isolée — tick 1 Hz local.
- * La date n'est plus embarquée (widget `date` séparé).
- * fillBox: typo dérivée des dimensions réelles du calque (pas un scale CSS universel).
+ * Horloge IAE-02 — compositions graphiques distinctes (pas seulement des polices).
+ * Module Date reste séparé.
  */
 export default function ClockFace({
   model = 'monumental',
   fontPx = null,
+  fontFamily = null,
+  fontWeight = null,
+  letterSpacing = null,
   scaleX = null,
   scaleY = null,
   showDate = false,
@@ -21,12 +23,13 @@ export default function ClockFace({
   opacity = 1,
   color = null,
   fillBox = true,
-  sizingMode = 'auto', // auto | free | preserve | manual
+  sizingMode = 'auto',
   dateLabel = null
 }) {
   const rootRef = useRef(null);
   const [now, setNow] = useState(() => new Date());
   const [boxTypo, setBoxTypo] = useState({ fontPx: 96, scaleX: 0.78, scaleY: 1.2 });
+  const [flipKey, setFlipKey] = useState('');
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 1000);
@@ -65,14 +68,18 @@ export default function ClockFace({
   const hh = pad2(h);
   const mm = pad2(now.getMinutes());
   const ss = pad2(now.getSeconds());
+  const minuteKey = `${hh}:${mm}`;
 
-  const isVertical = model === 'vertical';
+  useEffect(() => {
+    setFlipKey(minuteKey);
+  }, [minuteKey]);
+
+  const isVertical = model === 'vertical' || model === 'vertical-architectural';
   const isRotated = model === 'vertical-rotated';
   const useManual = sizingMode === 'manual' || !fillBox;
   let resolvedFont = useManual && fontPx != null ? fontPx : boxTypo.fontPx;
   let resolvedSx = scaleX != null ? scaleX : useManual ? 0.78 : boxTypo.scaleX;
   let resolvedSy = scaleY != null ? scaleY : useManual ? 1.2 : boxTypo.scaleY;
-  // Mode manuel : si la boîte est trop petite, adapter (pas de rognage silencieux SIZE-06)
   let clipWarn = false;
   if (useManual && fillBox && boxTypo.fontPx > 0 && fontPx != null) {
     const maxFit = boxTypo.fontPx;
@@ -84,23 +91,103 @@ export default function ClockFace({
     }
   }
 
+  const styleVars = {
+    fontSize: resolvedFont,
+    fontFamily: fontFamily || undefined,
+    fontWeight: fontWeight || undefined,
+    letterSpacing: letterSpacing != null ? `${letterSpacing}em` : undefined,
+    ['--atm-clock-sx']: resolvedSx,
+    ['--atm-clock-sy']: resolvedSy,
+    opacity,
+    color: color || undefined
+  };
+
+  // Analog Precision
+  if (model === 'analog' || model === 'analog-precision') {
+    const secAngle = (now.getSeconds() / 60) * 360;
+    const minAngle = ((now.getMinutes() + now.getSeconds() / 60) / 60) * 360;
+    const hourAngle = (((h % 12) + now.getMinutes() / 60) / 12) * 360;
+    return (
+      <div
+        ref={rootRef}
+        className="atm-clock atm-clock-analog"
+        data-model="analog-precision"
+        data-testid="atm-clock-face"
+        style={styleVars}
+      >
+        <div className="atm-analog-face" aria-label={`${hh}:${mm}`}>
+          <span className="atm-analog-tick" aria-hidden />
+          <i className="atm-analog-hand atm-analog-hour" style={{ transform: `rotate(${hourAngle}deg)` }} />
+          <i className="atm-analog-hand atm-analog-min" style={{ transform: `rotate(${minAngle}deg)` }} />
+          {showSeconds ? (
+            <i className="atm-analog-hand atm-analog-sec" style={{ transform: `rotate(${secAngle}deg)` }} />
+          ) : null}
+          <span className="atm-analog-hub" aria-hidden />
+        </div>
+      </div>
+    );
+  }
+
+  // Flip Clock
+  if (model === 'flip' || model === 'flip-clock') {
+    return (
+      <div
+        ref={rootRef}
+        className="atm-clock atm-clock-flip"
+        data-model="flip"
+        data-testid="atm-clock-face"
+        style={styleVars}
+      >
+        <div className="atm-flip-row" aria-label={`${hh}:${mm}`} key={flipKey}>
+          <span className="atm-flip-card">{hh}</span>
+          <span className="atm-flip-colon" aria-hidden>
+            :
+          </span>
+          <span className="atm-flip-card">{mm}</span>
+          {showSeconds ? (
+            <>
+              <span className="atm-flip-colon" aria-hidden>
+                :
+              </span>
+              <span className="atm-flip-card atm-flip-ss">{ss}</span>
+            </>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  const digitalModels = new Set([
+    'monumental',
+    'apple',
+    'editorial',
+    'editorial-serif',
+    'swiss',
+    'swiss-editorial',
+    'outline',
+    'ultra-condensed',
+    'minimal',
+    'glass',
+    'monochrome',
+    'momentum',
+    'vertical',
+    'vertical-architectural',
+    'vertical-rotated'
+  ]);
+  const resolvedModel = digitalModels.has(model) ? model : 'monumental';
+
   return (
     <div
       ref={rootRef}
       className="atm-clock"
-      data-model={isRotated ? 'vertical-rotated' : model}
+      data-model={isRotated ? 'vertical-rotated' : resolvedModel}
       data-hour12={hour12 ? '1' : '0'}
       data-fill={fillBox ? '1' : '0'}
       data-sizing={sizingMode}
       data-clip-warn={clipWarn ? '1' : '0'}
+      data-testid="atm-clock-face"
       title={clipWarn ? 'Taille manuelle réduite pour tenir dans la boîte' : undefined}
-      style={{
-        fontSize: resolvedFont,
-        ['--atm-clock-sx']: resolvedSx,
-        ['--atm-clock-sy']: resolvedSy,
-        opacity,
-        color: color || undefined
-      }}
+      style={styleVars}
     >
       {isVertical ? (
         <div className="atm-clock-stack" aria-label={`${hh} ${mm}`}>

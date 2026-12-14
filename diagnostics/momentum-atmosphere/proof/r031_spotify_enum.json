@@ -1,0 +1,13 @@
+{
+  "round": "R031",
+  "api": "http://127.0.0.1:8000",
+  "origin": "http://127.0.0.1:4173",
+  "spotifyHit": true,
+  "target": "Spotify.exe",
+  "source": "wasapi_process",
+  "pid": 40472,
+  "signal": "silence",
+  "mode": "process",
+  "diagnosis": "Spotify.exe énuméré et capturable (process) — R030 OPEN résolu quand app lancée",
+  "ok": true
+}

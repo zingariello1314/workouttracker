@@ -1,0 +1,59 @@
+{
+  "round": "R031",
+  "origin": "http://127.0.0.1:3001/index.html?atmosphereLab=1&atmosphereMutateIdb=1&atmosphereOrigin=keep",
+  "personalAccount": false,
+  "ok": true,
+  "proof": {
+    "scopeKey": "atm-iso-r017",
+    "day": "2026-12-10",
+    "autofill": {
+      "ok": true,
+      "persisted": true,
+      "repsAfterCheck": "3×12",
+      "expectedPrescription": "3×12"
+    },
+    "seriesReps": {
+      "ok": true,
+      "value": "4×10",
+      "expected": "4×10"
+    },
+    "charges": {
+      "ok": true,
+      "value": "42.5",
+      "expected": "42.5"
+    },
+    "exceptional": {
+      "ok": true,
+      "count": 2,
+      "ids": [
+        "exc-r031",
+        "dur-r031"
+      ],
+      "persisted": true
+    },
+    "duration": {
+      "ok": true,
+      "duration": 60
+    },
+    "retroactive": {
+      "date": "2026-12-10",
+      "isPast": true
+    },
+    "xpDedup": {
+      "first": 1,
+      "second": 1,
+      "ok": true
+    },
+    "harnessSameAsGateway": true
+  },
+  "checks": {
+    "autofill": true,
+    "seriesReps": true,
+    "charges": true,
+    "exceptionalPersisted": true,
+    "durationPersisted": true,
+    "retroactive": true,
+    "xpDedup": true,
+    "isolatedScope": true
+  }
+}

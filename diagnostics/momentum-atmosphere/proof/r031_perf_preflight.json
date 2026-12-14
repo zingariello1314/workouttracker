@@ -1,0 +1,98 @@
+{
+  "round": "R031",
+  "origin": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8000",
+  "pageOrigin": "http://127.0.0.1:4173",
+  "consentApi": {
+    "ok": true,
+    "status": 200,
+    "source": "wasapi_process",
+    "target": "Spotify.exe",
+    "signal": "active",
+    "running": true
+  },
+  "samples": [
+    {
+      "sourceLabel": "idle",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.0746,
+      "edgeLevel": "0.000",
+      "wallpaperId": "w201",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": null
+    },
+    {
+      "sourceLabel": "idle",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.0813,
+      "edgeLevel": "0.000",
+      "wallpaperId": "w201",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": null
+    },
+    {
+      "sourceLabel": "idle",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.2378,
+      "edgeLevel": "0.000",
+      "wallpaperId": "w201",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": null
+    },
+    {
+      "sourceLabel": "idle",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1248,
+      "edgeLevel": "0.000",
+      "wallpaperId": "w201",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": null
+    },
+    {
+      "sourceLabel": "idle",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1756,
+      "edgeLevel": "0.000",
+      "wallpaperId": "w201",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": null
+    },
+    {
+      "sourceLabel": "idle",
+      "apiSource": "wasapi_process",
+      "apiRunning": true,
+      "apiEnergy": 0.1665,
+      "edgeLevel": "0.000",
+      "wallpaperId": "w201",
+      "calendar": true,
+      "session": true,
+      "videoPlaying": null
+    }
+  ],
+  "gates": {
+    "sessionOk": true,
+    "originOk": true,
+    "loopbackFresh": true,
+    "signalFresh": true,
+    "edgePresent": true,
+    "edgeReactive": true,
+    "lyricsOk": false,
+    "wallpaperOk": true,
+    "videoPlaying": false,
+    "widgetsOk": true,
+    "immersiveCore": false
+  },
+  "diagnosis": null,
+  "ok": false,
+  "soakAllowed": false
+}

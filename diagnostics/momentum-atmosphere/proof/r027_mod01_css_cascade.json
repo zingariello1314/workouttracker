@@ -1,0 +1,89 @@
+{
+  "round": "R027",
+  "imports": [
+    "./styles/fonts.css",
+    "./styles/lab-shell.css",
+    "./styles/clock-date.css",
+    "./styles/player.css",
+    "./styles/coverflow.css",
+    "./styles/panels.css",
+    "./styles/lyrics-base.css",
+    "./styles/stage-interactions.css",
+    "./styles/sport-widgets.css",
+    "./styles/calendar.css",
+    "./styles/media-studio.css",
+    "./styles/studio-edit.css",
+    "./styles/studio-controls.css",
+    "./styles/wallpaper.css",
+    "./styles/studio-diag.css",
+    "./styles/lyrics-engines.css",
+    "./styles/sport-context.css",
+    "./styles/unlock.css",
+    "./styles/loading.css",
+    "./styles/unlock-legacy.css",
+    "./styles/session-transversal.css"
+  ],
+  "importOrderOk": true,
+  "bakSelectors": 477,
+  "modSelectors": 478,
+  "compared": 477,
+  "mismatch": 246,
+  "bakDecls": 2075,
+  "modDecls": 2084,
+  "declDelta": 9,
+  "bakMedia": 3,
+  "modMedia": 3,
+  "bakKeyframes": 6,
+  "modKeyframes": 6,
+  "samples": [
+    {
+      "i": 230,
+      "bak": ".atm-cal-totals",
+      "mod": ".atm-cal-month-sport-stats"
+    },
+    {
+      "i": 231,
+      "bak": ".atm-media-studio",
+      "mod": ".atm-cal-totals"
+    },
+    {
+      "i": 232,
+      "bak": ".atm-media-studio-card",
+      "mod": ".atm-media-studio"
+    },
+    {
+      "i": 233,
+      "bak": ".atm-media-studio-head",
+      "mod": ".atm-media-studio-card"
+    },
+    {
+      "i": 234,
+      "bak": ".atm-media-studio-head h2",
+      "mod": ".atm-media-studio-head"
+    },
+    {
+      "i": 235,
+      "bak": ".atm-media-diag",
+      "mod": ".atm-media-studio-head h2"
+    },
+    {
+      "i": 236,
+      "bak": ".atm-media-diag[data-severity='ok']",
+      "mod": ".atm-media-diag"
+    },
+    {
+      "i": 237,
+      "bak": ".atm-media-diag[data-severity='warn']",
+      "mod": ".atm-media-diag[data-severity='ok']"
+    }
+  ],
+  "extraSelectors": [
+    {
+      "j": 230,
+      "sel": ".atm-cal-month-sport-stats"
+    }
+  ],
+  "missingSelectors": [],
+  "knownCal34Insert": true,
+  "ok": true
+}

@@ -49,6 +49,7 @@ export default function AtmosphereStage({
   previewPlayback = null,
   sportFixture = null,
   onSportFixtureChange = null,
+  onRequestExceptional = null,
   sportBundle = null,
   sessionDateYmd = null,
   onSessionDateChange = null,
@@ -96,7 +97,23 @@ export default function AtmosphereStage({
       data-preview={studioPreview}
       onPointerDown={(e) => {
         if (!editMode) return;
-        if (e.target === e.currentTarget) onSelectItem?.(null);
+        // Clic vide / fond / calques décoratifs pass-through → désélection (IAE-01)
+        const t = e.target;
+        const onWidget = Boolean(
+          t?.closest?.('.atm-layer') && !t?.closest?.('[data-hit="passthrough"]')
+        );
+        if (onWidget) return;
+        if (
+          t === e.currentTarget ||
+          t?.dataset?.hit === 'passthrough' ||
+          t?.classList?.contains?.('atm-edge') ||
+          t?.classList?.contains?.('atm-bg') ||
+          t?.closest?.('.atm-bg') ||
+          t?.closest?.('[data-hit="passthrough"]') ||
+          t?.closest?.('[data-testid="atm-wallpaper"]')
+        ) {
+          onSelectItem?.(null);
+        }
       }}
     >
       {backgroundNode}
@@ -159,25 +176,40 @@ export default function AtmosphereStage({
         ) : null;
 
         if (item.type === 'edge') {
+          const geomMode = item.props?.geometryMode === 'local-frame' ? 'local-frame' : 'scene-perimeter';
+          const placement = item.props?.layerPlacement === 'front' ? 'front' : 'behind';
+          const fullBleed = geomMode === 'scene-perimeter';
           return (
             <div
               key={layerKey}
               {...common}
+              data-hit="passthrough"
+              data-edge-geom={geomMode}
+              data-edge-place={placement}
+              className={`${common.className || ''} atm-layer-edge`.trim()}
               style={{
                 ...style,
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                left: 0,
-                top: 0,
-                transform: 'none',
-                overflow: 'visible'
+                ...(fullBleed
+                  ? {
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      left: 0,
+                      top: 0,
+                      transform: 'none'
+                    }
+                  : {}),
+                overflow: 'visible',
+                // IAE-01 — jamais bloquer désélection / hit-testing ; sélection via panneau Calques
+                pointerEvents: 'none',
+                /* behind = ambiance sous contenus ; front = volontaire au-dessus */
+                zIndex: placement === 'behind' ? Math.min(item.zIndex || 1, 2) : item.zIndex || 40
               }}
             >
               <EdgeLighting
                 enabled={item.visible !== false}
                 style={item.props?.style || 'ambient'}
-                intensity={item.props?.intensity ?? 0.8}
+                intensity={item.props?.intensity ?? 0.62}
                 speed={item.props?.speed ?? 1}
                 width={item.props?.width ?? 48}
                 color={palette?.luminous || palette?.accent}
@@ -185,12 +217,18 @@ export default function AtmosphereStage({
                 bands={audioBands}
                 visible={pageVisible}
                 reducedMotion={scene?.motion?.reduced}
+                motionProfile={scene?.motion?.profile || 'balanced'}
                 sourceLabel={audioSourceLabel}
                 attackMs={item.props?.attackMs ?? 90}
                 releaseMs={item.props?.releaseMs ?? 420}
                 diffusion={item.props?.diffusion ?? 0.55}
                 spatial={item.props?.spatial ?? 0.45}
                 silenceThreshold={item.props?.silenceThreshold ?? 0.045}
+                depth={item.props?.depth ?? 0.55}
+                musicalSensitivity={item.props?.musicalSensitivity ?? 0.75}
+                zoneMask={item.props?.zoneMask || 'full'}
+                zoneWeights={item.props?.zoneWeights || null}
+                geometryMode={geomMode}
               />
             </div>
           );
@@ -236,11 +274,17 @@ export default function AtmosphereStage({
               <DateFace
                 format={item.props?.format || 'long'}
                 fontPx={item.props?.fontPx ?? null}
+                fontFamily={item.props?.fontFamily || null}
+                fontWeight={item.props?.fontWeight ?? null}
+                letterSpacing={item.props?.letterSpacing ?? null}
+                lineHeight={item.props?.lineHeight ?? null}
+                typographyMode={item.props?.typographyMode || 'auto'}
                 opacity={item.props?.opacity ?? 1}
                 color={item.props?.color || null}
                 align={item.props?.align || 'center'}
                 uppercase={item.props?.uppercase !== false}
-                fillBox={item.props?.fillBox !== false}
+                fillBox={item.props?.typographyMode === 'manual' ? false : item.props?.fillBox !== false}
+                wrapMode={item.props?.wrapMode || 'nowrap'}
                 customPattern={item.props?.customPattern || null}
               />
               {editMode && selected ? <span className="atm-layer-label">Date</span> : null}
@@ -266,6 +310,9 @@ export default function AtmosphereStage({
                   onSeek={editMode || previewPlayback ? null : (ms) => onCommand?.('seek', ms)}
                   lastCommandError={editMode ? null : lastCommandError}
                   onOpenConnection={onOpenMediaConnection}
+                  audioLevel={audioLevel}
+                  audioBands={audioBands}
+                  material={item.props?.material || null}
                 />
               </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Lecteur</span> : null}
@@ -316,7 +363,10 @@ export default function AtmosphereStage({
                   letterSpacing={item.props?.letterSpacing ?? sp.letterSpacing}
                   contrastMode={item.props?.contrastMode || sp.contrastMode || 'adaptive'}
                   opacityActive={item.props?.opacityActive ?? sp.opacityActive ?? 1}
-                  opacitySecondary={item.props?.opacitySecondary ?? sp.opacitySecondary ?? 0.38}
+                  opacitySecondary={item.props?.opacitySecondary ?? sp.opacitySecondary ?? 0.55}
+                  prevOpacity={item.props?.prevOpacity ?? sp.prevOpacity}
+                  nextOpacity={item.props?.nextOpacity ?? sp.nextOpacity}
+                  secondaryScale={item.props?.secondaryScale ?? sp.secondaryScale ?? 0.82}
                   blurSecondary={item.props?.blurSecondary ?? sp.blurSecondary ?? 0.4}
                   surfaceOpacity={item.props?.surfaceOpacity ?? sp.surfaceOpacity}
                   surfaceBlur={item.props?.surfaceBlur ?? sp.surfaceBlur}
@@ -356,6 +406,7 @@ export default function AtmosphereStage({
                 activeHash={mediaState?.thumbnailHash}
                 mode={item.props?.mode || (liveCover.length <= 1 ? 'solo' : 'flow')}
                 fitMode={item.props?.fitMode || 'cover'}
+                motionProfile={scene?.motion?.profile || 'balanced'}
               />
               {editMode && selected ? <span className="atm-layer-label">Cover Flow</span> : null}
               {handles}
@@ -418,6 +469,7 @@ export default function AtmosphereStage({
                   onChange={(nextSession) =>
                     onSportFixtureChange?.({ ...(sportFixture || {}), session: nextSession })
                   }
+                  onRequestExceptional={onRequestExceptional}
                 />
               </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Séance</span> : null}
@@ -427,7 +479,11 @@ export default function AtmosphereStage({
         }
 
         if (item.type === 'challenges') {
+          // Fixture prioritaire après mutation isolée (évite rejeu sur snapshot bundle stale).
           const challenges =
+            (Array.isArray(sportFixture?.challenges) && sportFixture.challenges.length
+              ? sportFixture.challenges
+              : null) ||
             sportBundle?.challenges ||
             (item.props?.demoMode ? sportFixture?.challenges : null) ||
             [];

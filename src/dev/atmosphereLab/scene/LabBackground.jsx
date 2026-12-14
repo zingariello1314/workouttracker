@@ -15,13 +15,22 @@ const FALLBACK_BG = {
 
 export { FALLBACK_BG };
 
-export default function LabBackground({ bg, coverUrl, fading, crossfading, onBgClick }) {
+export default function LabBackground({
+  bg,
+  coverUrl,
+  fading,
+  crossfading,
+  onBgClick,
+  motionProfile = 'balanced',
+  pageVisible = true
+}) {
   const cls = `atm-bg${fading ? ' is-fading' : ''}${crossfading ? ' is-crossfading' : ''}`;
   const clickable = Boolean(onBgClick);
   const probe = {
     'data-bg-id': bg?.id || '',
     'data-bg-phase': bg?.phase || 'habitual',
     'data-bg-authorized': bg?.authorized === false ? '0' : '1',
+    'data-motion-profile': motionProfile || 'balanced',
     'data-testid': 'atm-wallpaper'
   };
   if (!bg || bg.type === 'animated' || bg.type === 'generative') {
@@ -32,14 +41,33 @@ export default function LabBackground({ bg, coverUrl, fading, crossfading, onBgC
         onClick={clickable ? onBgClick : undefined}
         role={clickable ? 'presentation' : undefined}
       >
-        <AnimatedBackground />
+        {motionProfile === 'economy' ? (
+          <div className="atm-bg-economy-fallback" aria-hidden="true" />
+        ) : (
+          <AnimatedBackground />
+        )}
       </div>
     );
   }
   if (bg.type === 'video') {
     return (
       <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined}>
-        <video src={bg.src} autoPlay muted loop playsInline />
+        <video
+          src={bg.src}
+          autoPlay={pageVisible && motionProfile !== 'economy'}
+          muted
+          loop
+          playsInline
+          data-video-profile={motionProfile}
+          ref={(el) => {
+            if (!el) return;
+            if (!pageVisible || motionProfile === 'economy') {
+              el.pause();
+            } else if (el.paused) {
+              el.play().catch(() => {});
+            }
+          }}
+        />
       </div>
     );
   }

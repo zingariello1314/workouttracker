@@ -1,0 +1,70 @@
+{
+  "revision": "R028",
+  "source": "proof/r024_perf01.json",
+  "url": "http://127.0.0.1:5173/?atmosphereLab=1",
+  "likelyHmr": false,
+  "attribution": {
+    "p95_95_5ms": "R024 soak stable non-HMR http://127.0.0.1:5173 \u2014 PAS R023 HMR",
+    "longTasks922": "cumul tardif minutes 20\u201326, pas uniquement boot (boot longTaskMax 519)"
+  },
+  "boot": {
+    "elapsedMin": 0.0,
+    "frameP95": 45.399999998509884,
+    "frameP99": 242.29999999701977,
+    "longTasks": 2,
+    "memMB": 124.9
+  },
+  "peakP95Sample": {
+    "elapsedMin": 26.26,
+    "frameP95": 95.5,
+    "frameP99": 187.70000000298023,
+    "longTasks": 922,
+    "memMB": 117.3
+  },
+  "windowsApprox": {
+    "20": {
+      "elapsedMin": 20.19,
+      "frameP95": 20.19999999552965,
+      "frameP99": 33,
+      "longTasks": 19,
+      "memMB": 117.3
+    },
+    "21": {
+      "elapsedMin": 21.22,
+      "frameP95": 57.20000000298023,
+      "frameP99": 111.60000000149012,
+      "longTasks": 74,
+      "memMB": 117.3
+    },
+    "23": {
+      "elapsedMin": 23.22,
+      "frameP95": 74,
+      "frameP99": 132.5,
+      "longTasks": 324,
+      "memMB": 117.3
+    },
+    "25": {
+      "elapsedMin": 25.24,
+      "frameP95": 77.10000000149012,
+      "frameP99": 126,
+      "longTasks": 730,
+      "memMB": 117.3
+    },
+    "26": {
+      "elapsedMin": 26.26,
+      "frameP95": 95.5,
+      "frameP99": 187.70000000298023,
+      "longTasks": 922,
+      "memMB": 117.3
+    }
+  },
+  "final": {
+    "totalFrames": 8882,
+    "frameP50": 16.69999999552965,
+    "frameP95": 18.100000001490116,
+    "frameP99": 20.899999998509884,
+    "longTaskCount": 922,
+    "longTaskMax": 519
+  },
+  "note": "Soak R028 native 30 min non ex\u00e9cut\u00e9 dans cette passe si quota \u2014 fen\u00eatre ci-dessus est la correction d'interpr\u00e9tation."
+}

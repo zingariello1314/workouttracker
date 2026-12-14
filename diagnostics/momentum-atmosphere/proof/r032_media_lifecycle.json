@@ -1,0 +1,14 @@
+{
+  "round": "R032",
+  "ticket": "MEDIA-LIFECYCLE-01",
+  "ok": true,
+  "diagnosis": "Aucun MaxListeners/ObjectMultiplex/contentscript en Chromium Playwright sans extensions — origine probable : extension navigateur utilisateur (contentscript.js)",
+  "consoleHits": [],
+  "probe": {
+    "hasContentScriptHint": false,
+    "scriptSample": [],
+    "wsLike": true
+  },
+  "chromiumWithoutExtensions": true,
+  "setMaxListenersNotRaised": true
+}

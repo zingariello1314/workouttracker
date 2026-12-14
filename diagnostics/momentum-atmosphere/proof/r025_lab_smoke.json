@@ -4,10 +4,10 @@
     "anatomy": false,
     "href": "http://localhost:3012/?atmosphereLab=1",
     "hasRoot": true,
-    "at": 1797133309766,
+    "at": 1797193016437,
     "phase": "lab-mounted"
   },
   "lab": true,
-  "rootLen": 5014,
+  "rootLen": 5090,
   "readyState": "complete"
 }

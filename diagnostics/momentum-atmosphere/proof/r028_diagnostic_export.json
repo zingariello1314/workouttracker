@@ -1,0 +1,59 @@
+{
+  "revision": "R028",
+  "capturedAt": "2026-12-13T20:55:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé en production. Pas de nouvelle refonte MOD-01.",
+  "inherits": ["R023", "R024", "R025", "R026", "R027"],
+  "report": "diagnostics/momentum-atmosphere/R028_VALIDATION_REPORT.md",
+  "backend": {
+    "port": 8000,
+    "pid": 6712,
+    "note": "Redémarrage ciblé :8000 uniquement. :8001 et Vite :3001 préservés."
+  },
+  "verdicts": {
+    "MOD01_BUILD": "INHERIT_GO_R027",
+    "UNIT_ATMOSPHERE": "INHERIT_GO_55",
+    "SPA_FALLBACK": "INHERIT_GO_R027",
+    "AUDIO_HIT_01": "GO",
+    "AUDIO_REAL_01_CAPTURE": "NO_GO_NO_FRAMES",
+    "AUDIO_REAL_02_REACTIVITY": "NO_GO_DEPENDS_CAPTURE",
+    "CAL_33_MARKERS": "GO_CHROMIUM_AUTH",
+    "CAL_34_MONTH_STATS": "GO_CHROMIUM_AUTH",
+    "CAL_35_NO_DAY_DRAWER": "GO_CHROMIUM_AUTH",
+    "CAL_MONTH_COUNTS": "GO_1_2_3_4_6_8",
+    "APPLOCK_MATRIX": "GO_13_0",
+    "APPLOCK_SERVERLOGIN_REAUTH": "GO",
+    "APPLOCK_RETURN_PREVIOUS": "GO",
+    "APPLOCK_EMAIL_CHANNEL": "OPEN_ISOLATED_NOT_SENT",
+    "UVICORN_QUERY_REDACT": "GO_LIVE",
+    "WS_CAMPAIGN": "GO_27_0",
+    "PERF_02_ATTRIBUTION": "CORRECTED",
+    "PERF_NATIVE_SOAK": "OPEN",
+    "VERT_PERSIST": "INHERIT_GO",
+    "QUIETQUEST_XP": "INHERIT_GO",
+    "SESSION_DATE_SAVE": "INHERIT_GO"
+  },
+  "proofIndex": {
+    "calendar": "proof/r028_calendar_auth.json",
+    "calendarShots": ["proof/r028_cal_compact.png", "proof/r028_cal_standard.png", "proof/r028_cal_detailed.png"],
+    "audioNative": "proof/r028_audio_native.json",
+    "audioApi": "proof/a1c_audio_smoke.json",
+    "cspa": "proof/cspa_probe_a1c.json",
+    "applock": "proof/r028_applock_matrix.json",
+    "ws": "proof/r028_ws_campaign.json",
+    "accessLog": "proof/r028_access_log_redact.json",
+    "perf02": "proof/r028_perf02.json"
+  },
+  "firstAudioDivergence": {
+    "step": "WASAPI buffers",
+    "observed": "consent ON, threadAlive, signal=stalled, seq=0, frames=0, lastBlockAgeMs=null. CSPA 1.4.1: 0 energy samples. Apps: Lively (active_audio, exclu), python uvicorn, firefox. Aucun Spotify."
+  },
+  "userActionRequired": "Lancer une source musicale réelle (Spotify) en lecture, simAudio=false, puis rejouer a1c_audio_capture_smoke.py et r028_audio_native.mjs.",
+  "openRequirements": [
+    "AUDIO-REAL native frames with real music (Spotify not running this session)",
+    "Soak PERF 30 min non-HMR immersive native audio+lyrics+video",
+    "App Lock email recovery channel on isolated mail infra",
+    "Métier widget save/series/exceptional/Défis/GTG/XP not re-run (inherit R025)",
+    "Detailed calendar family markers vs Sport (kinds observed: empty/intensity/future)"
+  ]
+}

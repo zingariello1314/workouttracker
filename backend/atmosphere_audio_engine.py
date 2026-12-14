@@ -77,6 +77,12 @@ class AudioEngineState:
     error: Optional[str] = None
     env: float = 0.0
     noise_floor: float = 0.002
+    seq: int = 0
+    frames: int = 0
+    stalled: bool = False
+    last_block_at: float = 0.0
+    target_name: str = ""
+    target_pid: Optional[int] = None
 
 
 _AUDIO = AudioEngineState()
@@ -93,6 +99,25 @@ def set_main_loop(loop: asyncio.AbstractEventLoop) -> None:
 
 
 def audio_status() -> dict[str, Any]:
+    last = _AUDIO.last_features
+    ts = float(last.get("ts") or 0) if last else 0.0
+    age_ms = int(max(0, (time.time() - ts) * 1000)) if ts else None
+    thread_alive = bool(_AUDIO.thread and _AUDIO.thread.is_alive())
+    if _AUDIO.running and _AUDIO.last_block_at:
+        _AUDIO.stalled = (time.time() - _AUDIO.last_block_at) > 2.5
+    signal = "off"
+    if _AUDIO.error:
+        signal = "error"
+    elif not _AUDIO.running:
+        signal = "stopped"
+    elif _AUDIO.stalled:
+        signal = "stalled"
+    elif last and last.get("silence"):
+        signal = "silence"
+    elif last and (float(last.get("energy") or 0) > 0.02 or float(last.get("rmsRaw") or 0) > 0.004):
+        signal = "active"
+    elif last:
+        signal = "frames"
     return {
         "ok": True,
         "consent": _AUDIO.consent,
@@ -104,6 +129,16 @@ def audio_status() -> dict[str, Any]:
         "updatedAt": _utc_now(),
         "package": "capture-system-or-process-audio",
         "license": "Apache-2.0",
+        "seq": _AUDIO.seq,
+        "frames": _AUDIO.frames,
+        "stalled": _AUDIO.stalled,
+        "threadAlive": thread_alive,
+        "lastBlockAgeMs": int(max(0, (time.time() - _AUDIO.last_block_at) * 1000)) if _AUDIO.last_block_at else None,
+        "featureAgeMs": age_ms,
+        "targetName": _AUDIO.target_name or None,
+        "targetPid": _AUDIO.target_pid,
+        "signal": signal,
+        "mainLoop": _MAIN_LOOP is not None,
     }
 
 
@@ -128,19 +163,31 @@ def _pick_target(prefer_process: bool):
             score = 0
             if "spotify" in name:
                 score += 50
-            if "music" in name:
+            if "music" in name or "itunes" in name or "foobar" in name or "vlc" in name:
                 score += 20
             if t.active_audio:
                 score += 30
             if "lively" in name:
                 score -= 40  # wallpaper engine noise
-            if score > 0:
+            # Ne pas capter un processus quelconque (Firefox, etc.) : nom musical requis.
+            if score >= 50:
                 ranked.append((score, t))
         ranked.sort(key=lambda x: x[0], reverse=True)
         if ranked:
             t = ranked[0][1]
+            _AUDIO.target_name = str(t.name or "")
+            _AUDIO.target_pid = int(t.pid) if getattr(t, "pid", None) is not None else None
+            logger.info(
+                "audio target process name=%s pid=%s score=%s",
+                t.name,
+                getattr(t, "pid", None),
+                ranked[0][0],
+            )
             return t, "process", f"Capture ciblée processus « {t.name} » (pid {t.pid})."
-    return cspa.default_output(), "loopback", (
+    out = cspa.default_output()
+    _AUDIO.target_name = "loopback-default"
+    _AUDIO.target_pid = None
+    return out, "loopback", (
         "Fallback loopback global : tout son de la sortie système peut être analysé "
         "(notifications, vidéos, etc.). Aucun PCM n'est enregistré."
     )
@@ -166,9 +213,17 @@ def _capture_loop(prefer_process: bool) -> None:
         release = 0.12
         with cspa.capture(target) as stream:
             _AUDIO.running = True
+            logger.info(
+                "audio capture opened mode=%s target=%s pid=%s",
+                mode,
+                _AUDIO.target_name,
+                _AUDIO.target_pid,
+            )
             for outcome in stream:
                 if _AUDIO.stop_event.is_set() or not _AUDIO.consent:
                     break
+                if not getattr(outcome, "blocks", None):
+                    continue
                 for block in outcome.blocks:
                     raw = block.to_bytes()
                     rms = _rms_f32(raw)
@@ -188,6 +243,10 @@ def _capture_loop(prefer_process: bool) -> None:
                     if _AUDIO.last_features:
                         prev = float(_AUDIO.last_features.get("energy") or 0)
                         transient = max(0.0, min(1.0, (_AUDIO.env - prev) * 2.2))
+                    _AUDIO.seq += 1
+                    _AUDIO.frames += 1
+                    _AUDIO.last_block_at = time.time()
+                    _AUDIO.stalled = False
                     features = {
                         "source": "wasapi_process" if mode == "process" else "wasapi_loopback",
                         "bands": [round(b, 4) for b in bands],
@@ -195,7 +254,8 @@ def _capture_loop(prefer_process: bool) -> None:
                         "rmsRaw": round(rms, 5),
                         "transient": round(transient, 4),
                         "silence": bool(gated <= 0.02),
-                        "ts": time.time(),
+                        "ts": _AUDIO.last_block_at,
+                        "seq": _AUDIO.seq,
                         "rate": int(block.rate),
                         "channels": int(block.channels),
                     }
@@ -240,14 +300,40 @@ def _broadcast_threadsafe(features: dict[str, Any]) -> None:
 async def start_capture(prefer_process: bool = True) -> dict[str, Any]:
     if not _AUDIO.consent:
         return {"ok": False, "error": "consent_required"}
+    try:
+        set_main_loop(asyncio.get_running_loop())
+    except RuntimeError:
+        pass
     if _AUDIO.running and _AUDIO.thread and _AUDIO.thread.is_alive():
-        return {"ok": True, **audio_status()}
+        age = time.time() - (_AUDIO.last_block_at or 0)
+        if age < 2.5 and _AUDIO.last_block_at:
+            return {"ok": True, **audio_status()}
+        logger.warning("audio capture stalled (age=%.1fs) — restarting thread", age)
+        await stop_capture()
     await stop_capture()
+    _AUDIO.last_features = None
+    _AUDIO.error = None
+    _AUDIO.seq = 0
+    _AUDIO.frames = 0
+    _AUDIO.stalled = False
+    _AUDIO.last_block_at = 0.0
     _AUDIO.stop_event = threading.Event()
     _AUDIO.thread = threading.Thread(
         target=_capture_loop, args=(prefer_process,), name="atm-audio", daemon=True
     )
     _AUDIO.thread.start()
+
+    def _watchdog():
+        while not _AUDIO.stop_event.wait(0.5):
+            if not _AUDIO.running:
+                continue
+            if _AUDIO.last_block_at:
+                _AUDIO.stalled = (time.time() - _AUDIO.last_block_at) > 2.5
+            elif time.time() - getattr(_AUDIO, "_started_at", time.time()) > 2.5:
+                _AUDIO.stalled = True
+
+    _AUDIO._started_at = time.time()
+    threading.Thread(target=_watchdog, name="atm-audio-wd", daemon=True).start()
     await asyncio.sleep(0.35)
     return {"ok": True, **audio_status()}
 

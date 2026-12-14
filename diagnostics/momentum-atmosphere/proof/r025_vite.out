@@ -115281,3 +115281,273 @@ Port 3001 is in use, trying another one...
 
   ➜  Local:   http://localhost:3002/
   ➜  Network: http://10.188.97.202:3002/
+20:13:52 [vite] vite.config.js changed, restarting server...
+20:13:54 [vite] server restarted.
+
+  ➜  Local:   http://localhost:3001/
+  ➜  Network: http://10.188.97.202:3001/
+20:30:55 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+20:30:56 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+20:30:57 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+20:31:09 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+20:31:55 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+20:32:21 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+20:32:38 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+20:32:51 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+20:34:36 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+20:35:00 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+20:43:37 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+20:43:39 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+20:43:59 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+21:04:40 [vite] page reload src/dev/atmosphereLab/sportCanonicalMutations.js
+21:04:41 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+21:04:43 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+21:04:44 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereSessionWidget.jsx, /src/index.css
+21:05:12 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+21:05:16 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:05:24 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+21:05:28 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:05:45 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:05:45 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereSessionWidget.jsx, /src/index.css
+21:05:46 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereChallengesWidget.jsx, /src/index.css
+21:05:46 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereGtgWidget.jsx, /src/index.css
+21:07:51 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+21:07:52 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:08:23 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:16:40 [vite] page reload src/dev/atmosphereLab/sportCanonicalMutations.js
+21:18:09 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+21:25:11 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereGtgWidget.jsx, /src/index.css
+21:25:12 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereChallengesWidget.jsx, /src/index.css
+21:25:15 [vite] page reload src/dev/atmosphereLab/sportCanonicalMutations.js
+21:25:16 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:25:28 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:25:40 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:26:59 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/widgets/AtmosphereCalendarWidget.jsx
+21:27:53 [vite] page reload src/dev/atmosphereLab/sportCanonicalMutations.js
+21:28:47 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+21:28:49 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+21:28:53 [vite] hmr update /src/dev/atmosphereLab/scene/LabBackground.jsx, /src/index.css
+21:28:54 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/unlock/UnlockButton.jsx, /src/dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx
+21:28:59 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+21:29:03 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+21:29:37 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+21:29:38 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:38:52 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:38:53 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereChallengesWidget.jsx, /src/index.css
+21:39:19 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+21:43:27 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereGtgWidget.jsx, /src/index.css
+22:24:11 [vite] page reload src/dev/atmosphereLab/sportCanonicalMutations.js
+22:24:23 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+22:24:27 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+22:24:35 [vite] hmr update /src/dev/atmosphereLab/widgets/AtmosphereChallengesWidget.jsx, /src/index.css
+22:49:35 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:49:47 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:49:59 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:50:12 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:50:24 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:50:44 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/LyricsPanel.jsx
+22:50:46 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+22:50:46 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+22:50:52 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:51:04 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:51:16 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:51:33 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:51:50 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:52:07 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:52:09 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+22:52:10 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+22:52:10 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+22:52:13 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/index.css
+22:52:21 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+22:52:22 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+22:52:22 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+22:52:33 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+22:52:34 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+22:52:34 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+22:52:52 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+22:52:53 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+22:52:53 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+22:52:56 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/index.css
+22:52:58 [vite] page reload src/dev/atmosphereLab/playbackClock.test.js
+22:55:39 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx
+22:55:41 [vite] page reload src/dev/atmosphereLab/playbackClock.test.js
+22:55:43 [vite] page reload src/dev/atmosphereLab/lyricsTiming.irregular.test.js
+23:01:51 [vite] page reload dist/index.html
+23:21:37 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:21:53 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:21:59 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:22:05 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:22:18 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:22:40 [vite] hmr update /src/dev/atmosphereLab/DateFace.jsx, /src/index.css
+23:22:41 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:22:41 [vite] hmr invalidate /src/dev/atmosphereLab/DateFace.jsx Could not Fast Refresh (new export)
+23:22:41 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx
+23:22:53 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:23:05 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:24:15 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:24:16 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+23:24:17 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+23:24:17 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:24:31 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:24:31 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:24:33 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+23:25:14 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:25:18 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:25:26 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:26:02 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:26:17 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+23:26:48 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:30:23 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:30:30 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:30:57 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:31:09 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:31:33 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:32:59 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:34:36 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:45:14 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:45:51 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:46:06 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:46:20 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:46:22 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:46:58 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+23:47:44 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:47:54 [vite] hmr update /src/dev/atmosphereLab/ClockFace.jsx, /src/index.css
+23:48:09 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+23:48:26 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/dev/atmosphereLab/LyricsPanel.jsx
+23:48:28 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+23:48:28 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:48:30 [vite] hmr update /src/dev/atmosphereLab/lyrics/LyricsStyleBody.jsx, /src/index.css
+23:48:51 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:48:51 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:48:51 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:48:51 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:49:25 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:49:38 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:49:56 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:49:58 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+23:50:03 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:50:15 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:50:26 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:50:42 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+23:50:43 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:50:43 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+23:50:44 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+23:50:44 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:50:55 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+23:51:09 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+23:51:10 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+23:51:10 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+23:51:12 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+23:51:16 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+23:51:29 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+23:51:29 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:51:41 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+23:52:17 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+23:52:30 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+00:13:40 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:13:52 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:14:04 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:14:16 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:14:42 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:15:26 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:15:32 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+00:15:38 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:15:50 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:16:02 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:16:14 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+00:16:29 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+00:16:41 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+00:16:53 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+00:17:05 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+00:17:17 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+00:17:37 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+00:18:09 [vite] hmr update /src/dev/atmosphereLab/DateFace.jsx, /src/index.css
+00:18:10 [vite] hmr invalidate /src/dev/atmosphereLab/DateFace.jsx Could not Fast Refresh ("DATE_FONT_OPTIONS" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+00:18:10 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx
+00:18:15 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+00:18:19 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+00:18:42 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:18:58 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:18:58 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+00:19:10 [vite] hmr update /src/dev/atmosphereLab/CoverFlow.jsx, /src/index.css
+00:19:26 [vite] hmr update /src/dev/atmosphereLab/SceneStudio.jsx, /src/index.css
+00:19:45 [vite] hmr update /src/dev/atmosphereLab/SceneStudio.jsx, /src/index.css
+00:19:45 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:19:58 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:20:14 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:20:26 [vite] hmr update /src/dev/atmosphereLab/studio/StyleCatalog.jsx, /src/index.css
+00:20:28 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:20:44 [vite] hmr update /src/dev/atmosphereLab/studio/StyleCatalog.jsx, /src/index.css
+00:20:45 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+00:20:45 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+00:20:49 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+00:20:50 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+00:20:50 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+00:20:59 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+00:21:15 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/SceneStudio.jsx
+00:21:17 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/EdgeLighting.jsx, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/MediaPlayer.jsx, /src/dev/atmosphereLab/CoverFlow.jsx
+00:21:27 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/SceneStudio.jsx
+00:21:44 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+00:22:01 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+00:22:18 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/SceneStudio.jsx
+01:03:04 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:03:17 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/EdgeLighting.jsx
+01:03:35 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/EdgeLighting.jsx
+01:03:53 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:03:59 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:04:12 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:04:36 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css, /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/dev/atmosphereLab/studio/StyleCatalog.jsx
+01:04:37 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:04:50 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:05:02 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:05:14 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:05:27 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:05:40 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:05:45 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+01:05:51 [vite] hmr update /src/dev/atmosphereLab/studio/StudioFormControls.jsx, /src/index.css
+01:05:51 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+01:05:53 [vite] hmr invalidate /src/dev/atmosphereLab/studio/StudioFormControls.jsx Could not Fast Refresh ("fmtMs" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+01:05:53 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/studio/inspectors/ItemGeometryInspector.jsx, /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx
+01:06:08 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+01:06:14 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+01:06:20 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+01:06:23 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+01:06:26 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+01:07:12 [vite] hmr update /src/dev/atmosphereLab/studio/StyleCatalog.jsx, /src/index.css
+01:07:27 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+01:07:51 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+01:08:31 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/SceneStudio.jsx, /src/dev/atmosphereLab/AtmosphereStage.jsx
+01:08:32 [vite] hmr update /src/dev/atmosphereLab/SceneStudio.jsx, /src/index.css
+01:08:58 [vite] hmr update /src/dev/atmosphereLab/SceneStudio.jsx, /src/index.css
+01:09:05 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+01:09:06 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/dev/atmosphereLab/LyricsPanel.jsx, /src/dev/atmosphereLab/studio/StyleCatalog.jsx
+01:09:07 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+01:09:07 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+01:09:11 [vite] hmr update /src/dev/atmosphereLab/SceneStudio.jsx, /src/index.css
+01:09:40 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+01:09:40 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/index.css
+01:09:42 [vite] hmr update /src/dev/atmosphereLab/atmosphereLab.css
+01:09:44 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/DomainInspectors.jsx, /src/index.css
+01:09:53 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/index.css
+01:10:14 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/LyricsInspector.jsx, /src/index.css
+01:10:15 [vite] hmr update /src/dev/atmosphereLab/lyrics/LyricsStyleBody.jsx, /src/index.css
+01:10:28 [vite] hmr update /src/dev/atmosphereLab/lyrics/LyricsStyleBody.jsx, /src/index.css
+01:10:43 [vite] hmr update /src/dev/atmosphereLab/AtmosphereStage.jsx, /src/index.css
+01:10:47 [vite] hmr update /src/dev/atmosphereLab/studio/inspectors/ItemGeometryInspector.jsx, /src/index.css
+01:11:02 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+01:11:03 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+01:11:03 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+01:11:15 [vite] hmr update /src/dev/atmosphereLab/LyricsPanel.jsx, /src/index.css
+01:11:16 [vite] hmr invalidate /src/dev/atmosphereLab/LyricsPanel.jsx Could not Fast Refresh ("parseLrc" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+01:11:16 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereStage.jsx
+01:11:40 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+01:11:52 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+01:17:03 [vite] page reload dist/index.html
+01:38:47 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+01:39:00 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+01:39:12 [vite] hmr update /src/dev/atmosphereLab/MediaPlayer.jsx, /src/index.css
+01:41:15 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx
+01:43:01 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+01:43:21 [vite] hmr update /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/index.css
+01:48:00 [vite] hmr update /src/dev/atmosphereLab/EdgeLighting.jsx, /src/index.css
+01:48:55 [vite] hmr update /src/index.css, /src/dev/atmosphereLab/AtmosphereLabRoot.jsx, /src/dev/atmosphereLab/WallpaperStudioPanel.jsx

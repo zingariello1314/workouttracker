@@ -41,18 +41,20 @@ export default function AtmosphereChallengesWidget({
 
   const bump = (id, delta) => {
     if (!auth?.canMutate) return;
-    onChange?.(
-      challenges.map((c) => {
-        if (c.id !== id) return c;
-        if (c.mode !== 'manual') return c;
-        const progress = Math.max(0, Math.min(c.target, (c.progress || 0) + delta));
-        return {
-          ...c,
-          progress,
-          status: progress >= c.target ? 'completed' : 'active'
-        };
-      })
-    );
+    // Une seule source de vérité pour l’incrément : progress absolu dérivé du snapshot affiché.
+    // La persistance isolée écrit ce progress (setChallengeProgress), sans rejouer un delta IDB.
+    const nextList = challenges.map((c) => {
+      if (String(c.id) !== String(id)) return c;
+      if (c.mode !== 'manual') return c;
+      const target = Number(c.target || c.targetValue || c.quota || 1);
+      const progress = Math.max(0, Math.min(target, (Number(c.progress) || 0) + delta));
+      return {
+        ...c,
+        progress,
+        status: progress >= target ? 'completed' : 'active'
+      };
+    });
+    onChange?.(nextList);
   };
 
   return (
@@ -90,17 +92,17 @@ export default function AtmosphereChallengesWidget({
                     <i style={{ width: `${pct}%` }} />
                   </div>
                 </div>
-                {c.mode === 'manual' && density !== 'compact' && auth?.canMutate ? (
-                  <div className="atm-chip-row">
-                    <button type="button" className="atm-chip" onClick={() => bump(c.id, 1)}>
+                {c.mode === 'manual' && auth?.canMutate ? (
+                  <div className="atm-chip-row" data-density={density}>
+                    <button type="button" className="atm-chip" data-testid={`atm-challenge-plus-${c.id}`} onClick={() => bump(c.id, 1)}>
                       +1
                     </button>
-                    <button type="button" className="atm-chip" onClick={() => bump(c.id, -1)}>
+                    <button type="button" className="atm-chip" data-testid={`atm-challenge-minus-${c.id}`} onClick={() => bump(c.id, -1)}>
                       −1
                     </button>
                   </div>
                 ) : c.mode === 'auto' ? (
-                  <span className="atm-sport-badge" title="Validation automatique">
+                  <span className="atm-sport-badge" title="Validation automatique — pas de mutation manuelle">
                     auto
                   </span>
                 ) : null}

@@ -1,0 +1,74 @@
+{
+  "round": "R031",
+  "origin": "http://127.0.0.1:3001",
+  "activation": "HOLD",
+  "personalAccount": false,
+  "steps": [
+    {
+      "name": "lab_mount",
+      "ok": true
+    },
+    {
+      "name": "seed_identity",
+      "ok": true,
+      "username": "r031_mxmd61ee"
+    },
+    {
+      "name": "open_studio",
+      "clicked": "Scene Studio"
+    },
+    {
+      "name": "variants_U_L",
+      "unlockStudio": true,
+      "loadingStudio": false,
+      "uIdsSample": [
+        "U01 · Minimal OutlineContour fin, surface transparente, texte discret.",
+        "U02 · Glass PillPilule translucide avec flou configurable.",
+        "U03 · Solid EditorialSurface pleine, typographie affirmée.",
+        "U04 · Circular LockBouton circulaire avec cadenas.",
+        "U05 · Typography OnlyTexte éditorial sans conteneur visible.",
+        "U06 · Immersive ChevronChevron d’accès, interaction clic ou glissement.",
+        "U07 · Compact IconIcône seule, faible encombrement.",
+        "U08 · Ambient GlowLumière subtile, accent adaptable.",
+        "U09 · CustomPartir d’un modèle et affiner les propriétés.",
+        "U10 · Momentum LegacyVéritable bouton Welcome Gate Momentum — pas une imitation."
+      ],
+      "u10Selected": true,
+      "l03Selected": true,
+      "historicalScreenOption": true
+    },
+    {
+      "name": "keyboard_focus",
+      "tag": "BUTTON",
+      "testid": null,
+      "inStudio": true,
+      "focusable": true,
+      "via": "studio"
+    },
+    {
+      "name": "unlock_experimental",
+      "via": "dom",
+      "unlockButtonPresent": true,
+      "productionSwap": false,
+      "experimentalOnly": true
+    },
+    {
+      "name": "home_atmosphere",
+      "stagePresent": true,
+      "reversible": true,
+      "historicalScreenPreserved": true,
+      "definitiveActivation": false
+    }
+  ],
+  "ok": true,
+  "checks": {
+    "labMount": true,
+    "seedOk": true,
+    "variantsPresent": true,
+    "loadingVariant": true,
+    "focusMoved": true,
+    "experimentalOnly": true,
+    "activationHold": true,
+    "homePresent": true
+  }
+}

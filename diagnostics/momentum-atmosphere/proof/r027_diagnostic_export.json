@@ -1,0 +1,50 @@
+{
+  "revision": "R027",
+  "capturedAt": "2026-12-13T20:25:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé en production. Pas de nouvelle refonte MOD-01.",
+  "inherits": ["R023", "R024", "R025", "R026"],
+  "report": "diagnostics/momentum-atmosphere/R027_VALIDATION_REPORT.md",
+  "verdicts": {
+    "MOD01_BUILD": "GO",
+    "MOD01_CSS_ORDER": "GO",
+    "MOD01_CSS_CAL34_INSERT": "GO",
+    "LAB_SMOKE": "GO",
+    "SPA_FALLBACK": "GO",
+    "UNIT_ATMOSPHERE": "GO_55",
+    "CAL_33_34_35_CODE": "GO",
+    "CAL_CHROMIUM_AUTH": "OPEN",
+    "PROGRAM_LIVE_SESSION": "FIXED_R026_FOLLOWUP",
+    "APPLOCK_SERVER_REAUTH_CODE": "GO",
+    "APPLOCK_MATRIX": "OPEN_INHERIT_R025_PARTIAL",
+    "AUDIO_REAL_LABEL": "GO_WAITING_UNTIL_FRESH",
+    "AUDIO_NATIVE_FRESH": "NO_GO_STALE_TS",
+    "UVICORN_QUERY_REDACT": "CODE_GO_NEEDS_UVICORN_RESTART",
+    "PERF_CAUSES": "IDENTIFIED",
+    "PERF_NATIVE_SOAK": "OPEN",
+    "VERT_PERSIST": "INHERIT_GO",
+    "QUIETQUEST_XP": "INHERIT_GO",
+    "SESSION_DATE_SAVE": "INHERIT_GO",
+    "WS": "ACQUIRED_R024_27_0"
+  },
+  "proofIndex": { 
+    "css": "proof/r027_mod01_css_cascade.json",
+    "labSmoke": "proof/r027_lab_smoke.json",
+    "spa": "proof/r027_spa_fallback.json",
+    "calendar": "proof/r027_calendar_markers.json",
+    "audioNative": "proof/r027_audio_native.json",
+    "audioApi": "proof/a1c_audio_smoke.json",
+    "accessLog": "proof/r027_access_log_redact.json"
+  },
+  "openRequirements": [
+    "Restart uvicorn then prove WASAPI ts/energy refresh with Spotify playing",
+    "Calendar markers/stats on authenticated Sport data (not headless anonymous)",
+    "App Lock server matrix register+login isolated",
+    "PERF soak with native audio + lyrics + video",
+    "Spotify seek + lyrics auto on real track change (inherit R025, not re-run)"
+  ],
+  "firstAudioDivergence": {
+    "step": "features freshness",
+    "observed": "consent ON, source=wasapi_process, ts frozen 1797139894, energy=0, sourceLabel=waiting not real"
+  }
+}

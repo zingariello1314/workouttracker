@@ -1,0 +1,208 @@
+{
+  "revision": "R028",
+  "capturedAt": "2026-12-13T19:47:44.207980+00:00",
+  "target": "isolated backend 127.0.0.1:8000 (lab session only, no personal account)",
+  "results": [
+    {
+      "case": "/media/ws no token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws invalid token (query)",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws invalid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws forbidden origin + valid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws forbidden origin + valid atm. subprotocol",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws forbidden origin + valid query token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws no token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws invalid token (query)",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws invalid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws forbidden origin + valid bearer",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws forbidden origin + valid atm. subprotocol",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws forbidden origin + valid query token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws valid bearer but no audio consent",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/audio/ws valid atm. but no audio consent",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws invalid atm. subprotocol",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws valid bearer (positive)",
+      "expected": "accepted",
+      "observed": "accepted",
+      "detail": "accepted",
+      "verdict": "PASS"
+    },
+    {
+      "case": "/media/ws valid atm.<token> subprotocol (positive)",
+      "expected": "accepted",
+      "observed": "accepted",
+      "detail": "accepted",
+      "verdict": "PASS",
+      "subprotocolNegotiated": true
+    },
+    {
+      "case": "§16 /media/ws valid token in QUERY STRING only must be refused",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "revoke (atm.): open WS force-closed after DELETE session",
+      "expected": "closed",
+      "observed": "closed: WebSocketConnectionClosedException after 2 drained msgs",
+      "deleteStatus": 200,
+      "verdict": "PASS"
+    },
+    {
+      "case": "revoke (atm.): reconnect with revoked token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "revoke (bearer): open WS force-closed after DELETE session",
+      "expected": "closed",
+      "observed": "closed: WebSocketConnectionClosedException after 2 drained msgs",
+      "deleteStatus": 200,
+      "verdict": "PASS"
+    },
+    {
+      "case": "kill-switch (atm.): open WS force-closed",
+      "expected": "closed",
+      "observed": "closed: WebSocketConnectionClosedException after 2 drained msgs",
+      "killStatus": 200,
+      "verdict": "PASS"
+    },
+    {
+      "case": "kill-switch: reconnect with killed token",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Sun, 13 Dec 2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "kill-switch without token while session exists",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "http 401",
+      "verdict": "PASS"
+    },
+    {
+      "case": "expired token (unit, verify_ws_token)",
+      "expected": "refused",
+      "observed": "refused",
+      "detail": "True",
+      "verdict": "PASS"
+    },
+    {
+      "case": "§16 logs: tokens used ONLY via Bearer/atm. never appear in server logs",
+      "observed": "none",
+      "checkedTokens": 4,
+      "verdict": "PASS"
+    },
+    {
+      "case": "INFO: uvicorn access log echoes client-forced ?token= URLs (refused 403; test-induced; compliant clients never send it)",
+      "observed": "5 log lines contain 'token=' (values not recorded here)",
+      "verdict": "INFO"
+    },
+    {
+      "case": "no token in exported proof JSON",
+      "observed": "none",
+      "verdict": "PASS"
+    }
+  ],
+  "passed": 27,
+  "failed": 0,
+  "info": 1,
+  "revisionChecks": {
+    "sourceRefusesQueryToken": true,
+    "sourceForceCloseOnDelete": true,
+    "sourceForceCloseOnKill": true,
+    "sourceSubprotocolAtm": true
+  }
+}

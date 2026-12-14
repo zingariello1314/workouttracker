@@ -91,6 +91,7 @@ def main():
         "targetName": getattr(target, "name", None),
         "targetPid": getattr(target, "pid", None),
         "appsDiscovered": len(apps),
+        "apps": apps[:24],
         "spotifyCandidates": [a for a in apps if "spotify" in (a["name"] or "").lower()],
         "energySamples": energies[:40],
         "energyMean": round(sum(energies) / len(energies), 5) if energies else None,

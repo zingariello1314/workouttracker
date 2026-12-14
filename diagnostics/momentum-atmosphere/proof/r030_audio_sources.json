@@ -1,0 +1,79 @@
+{
+  "round": "R030",
+  "origin": "http://127.0.0.1:3001",
+  "modes": {
+    "loopback": true,
+    "process": false,
+    "simulation": true,
+    "off": true
+  },
+  "samples": [
+    {
+      "t": 1797194249798,
+      "sourceLabel": "real-loopback",
+      "captureKind": "output-loopback",
+      "fresh": true,
+      "source": "wasapi_loopback",
+      "seq": 85,
+      "energy": 0.149,
+      "edge": "real-loopback"
+    },
+    {
+      "t": 1797194250708,
+      "sourceLabel": "real-loopback",
+      "captureKind": "output-loopback",
+      "fresh": true,
+      "source": "wasapi_loopback",
+      "seq": 175,
+      "energy": 0.0712,
+      "edge": "real-loopback"
+    },
+    {
+      "t": 1797194251614,
+      "sourceLabel": "real-loopback",
+      "captureKind": "output-loopback",
+      "fresh": true,
+      "source": "wasapi_loopback",
+      "seq": 266,
+      "energy": 0.1518,
+      "edge": "real-loopback"
+    },
+    {
+      "t": 1797194252523,
+      "sourceLabel": "real-loopback",
+      "captureKind": "output-loopback",
+      "fresh": true,
+      "source": "wasapi_loopback",
+      "seq": 357,
+      "energy": 0.1332,
+      "edge": "real-loopback"
+    },
+    {
+      "t": 1797194253426,
+      "sourceLabel": "real-loopback",
+      "captureKind": "output-loopback",
+      "fresh": true,
+      "source": "wasapi_loopback",
+      "seq": 447,
+      "energy": 0.1254,
+      "edge": "real-loopback"
+    }
+  ],
+  "afterOff": {
+    "sourceLabel": "idle",
+    "captureKind": "off",
+    "allowed": false
+  },
+  "processes": {
+    "status": 404,
+    "body": {
+      "detail": "Not Found"
+    }
+  },
+  "spotify": {
+    "enumerated": false,
+    "diagnosis": "Absent CSPA — app non lancée / processus enfant / session Windows / limitation CSPA (pas d’élargissement auto)"
+  },
+  "listedCount": null,
+  "ok": true
+}

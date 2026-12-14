@@ -121,8 +121,10 @@
 .atm-player[data-layout='cover'] {
   flex-direction: column;
   align-items: stretch;
-  min-width: min(300px, 88vw);
-  max-width: min(340px, 92vw);
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  height: 100%;
   padding: 0;
   overflow: hidden;
   gap: 0;
@@ -268,4 +270,148 @@
 .atm-player-btns button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+/* IAE-02 — constructions lecteurs distinctes */
+.atm-player-vinyl { gap: 18px; align-items: center; }
+.atm-vinyl-platter { position: relative; width: min(42%, 160px); aspect-ratio: 1; flex-shrink: 0; }
+.atm-vinyl-disc {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, oklch(0.25 0.02 260) 0 18%, oklch(0.12 0.02 260) 19% 100%),
+    var(--atm-player-art, none) center/cover;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12), 0 12px 36px oklch(0 0 0 / 0.45);
+  position: relative; overflow: hidden;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.atm-vinyl-platter[data-spin='1'] .atm-vinyl-disc { animation: atm-vinyl-spin 3.6s linear infinite; }
+.atm-vinyl-platter[data-spin='0'] .atm-vinyl-disc { animation: none; transform: rotate(0deg); transition-duration: 1.8s; }
+@keyframes atm-vinyl-spin { to { transform: rotate(360deg); } }
+.atm-vinyl-grooves {
+  position: absolute; inset: 8%; border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 3px, oklch(1 0 0 / 0.04) 3px 4px);
+  pointer-events: none;
+}
+.atm-vinyl-label {
+  position: absolute; inset: 32%; border-radius: 50%;
+  background: center/cover oklch(0.35 0.05 40);
+  box-shadow: inset 0 0 0 2px oklch(1 0 0 / 0.2);
+}
+.atm-vinyl-arm {
+  position: absolute; right: -6%; top: 8%; width: 42%; height: 8%;
+  background: linear-gradient(90deg, oklch(0.7 0.02 95), oklch(0.45 0.02 260));
+  border-radius: 99px; transform-origin: 90% 50%;
+  transform: rotate(-28deg); transition: transform 0.55s ease;
+  box-shadow: 0 4px 12px oklch(0 0 0 / 0.35);
+}
+.atm-vinyl-arm[data-down='1'] { transform: rotate(8deg); }
+
+.atm-player-hifi { flex-direction: column; align-items: stretch; gap: 10px; }
+.atm-hifi-face { display: flex; gap: 12px; align-items: center; min-height: 0; }
+.atm-hifi-vu {
+  display: flex; gap: 4px; align-items: flex-end; height: 48px; width: 28px; flex-shrink: 0;
+  padding: 3px; border-radius: 6px; background: oklch(0.15 0.02 260 / 0.8);
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+.atm-hifi-vu i {
+  flex: 1; min-height: 4px; border-radius: 2px; font-style: normal;
+  background: linear-gradient(180deg, oklch(0.75 0.18 145), oklch(0.7 0.16 85), oklch(0.55 0.2 40));
+  transition: height 80ms linear;
+}
+
+.atm-player-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, var(--atm-art-weight, 0.42)fr) minmax(0, var(--atm-meta-weight, 0.48)fr);
+  gap: 16px;
+  align-items: stretch;
+  min-height: 0;
+}
+.atm-player-editorial[data-aspect='vertical'],
+.atm-player-editorial[data-aspect='square'],
+.atm-player-editorial[data-grid='stack'] {
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1.2fr) auto;
+}
+.atm-editorial-art {
+  width: 100%;
+  height: auto;
+  min-height: clamp(96px, 38%, 220px);
+  max-height: 100%;
+  border-radius: 8px;
+  aspect-ratio: 1;
+  justify-self: stretch;
+  align-self: stretch;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex: none;
+}
+.atm-player-editorial[data-art-fit='cover'] .atm-editorial-art {
+  background-size: cover;
+}
+.atm-editorial-copy { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+.atm-editorial-kicker {
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--atm-muted);
+}
+.atm-player-editorial .atm-player-title {
+  font-family: Newsreader, Instrument Serif, serif; font-size: clamp(18px, 4cqi, 32px);
+  white-space: normal; line-height: 1.15; letter-spacing: -0.02em;
+}
+.atm-player-btn-label { margin-left: 6px; font-size: 11px; }
+
+.atm-player-showcase { padding: 0; overflow: hidden; }
+.atm-showcase-art {
+  position: relative; width: 100%; height: 100%; min-height: 140px; border-radius: inherit;
+  aspect-ratio: auto; background-size: cover; background-position: center;
+}
+.atm-showcase-overlay {
+  position: absolute; inset: auto 0 0 0; padding: 16px 14px 12px;
+  background: linear-gradient(180deg, transparent, oklch(0.12 0.02 260 / 0.88));
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.atm-player-capsule { transition: padding 220ms ease, gap 220ms ease; }
+.atm-player-capsule[data-expanded='0'] .atm-player-progress { display: none; }
+.atm-player-liquid {
+  border-radius: 24px;
+  box-shadow: 0 18px 50px oklch(0.15 0.04 260 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.35);
+}
+.atm-player-liquid .atm-player-art {
+  box-shadow: 0 8px 24px oklch(0 0 0 / 0.35), inset 0 0 0 1px oklch(1 0 0 / 0.2);
+}
+/* IAE-03 player adaptive composition */
+.atm-player[data-aspect='vertical'],
+.atm-player[data-grid='stack'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.atm-player[data-grid='split'] {
+  display: grid;
+  grid-template-columns: minmax(0, var(--atm-art-weight, 0.42)fr) minmax(0, var(--atm-meta-weight, 0.48)fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.atm-player[data-grid='overlay'] { padding: 0; }
+.atm-player[data-aspect='compact'] .atm-player-title { font-size: 12px; }
+.atm-player[data-aspect='xl'] .atm-player-title { font-size: 18px; }
+.atm-player[data-grid='stack'] .atm-player-art {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1;
+  flex: var(--atm-art-weight, 0.5) 1 auto;
+}
+.atm-player[data-grid='row'] .atm-player-art {
+  width: clamp(64px, calc(var(--atm-art-weight, 0.36) * 100%), 160px);
+  flex: 0 0 auto;
+}
+.atm-player-vinyl[data-aspect='vertical'] .atm-vinyl-platter {
+  width: min(72%, 200px);
+  margin: 0 auto;
+}
+.atm-player[data-motion] .atm-vinyl-disc {
+  animation-play-state: running;
+}
+.atm-player[data-state='paused'] .atm-vinyl-disc,
+.atm-player[data-motion='0.12'] .atm-vinyl-disc,
+.atm-player[data-motion='0.18'] .atm-vinyl-disc,
+.atm-player[data-motion='0.28'] .atm-vinyl-disc {
+  animation-play-state: paused;
 }

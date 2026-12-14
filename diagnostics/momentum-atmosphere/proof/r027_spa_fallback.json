@@ -1,0 +1,52 @@
+{
+  "round": "R027",
+  "origin": "http://127.0.0.1:3001",
+  "ok": true,
+  "rows": [
+    {
+      "path": "/",
+      "method": "GET",
+      "accept": "text/html",
+      "status": 200,
+      "contentType": "text/html",
+      "html": true,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head>\n    <script type=\"module\">import { inj"
+    },
+    {
+      "path": "/?atmosphereLab=1",
+      "method": "GET",
+      "accept": "text/html",
+      "status": 200,
+      "contentType": "text/html",
+      "html": true,
+      "snippet": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head>\n    <script type=\"module\">import { inj"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "accept": "application/json",
+      "status": 404,
+      "contentType": "",
+      "html": false,
+      "snippet": ""
+    },
+    {
+      "path": "/this-file-does-not-exist-r027.js",
+      "method": "GET",
+      "accept": "*/*",
+      "status": 404,
+      "contentType": "",
+      "html": false,
+      "snippet": ""
+    },
+    {
+      "path": "/api/v1/health",
+      "method": "GET",
+      "accept": "application/json",
+      "status": 404,
+      "contentType": "",
+      "html": false,
+      "snippet": ""
+    }
+  ]
+}

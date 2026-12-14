@@ -109,7 +109,7 @@ describe('PlaybackClock A2C-runtime', () => {
     const clock = createPlaybackClock();
     const t0 = 7000;
     clock.ingest(sel({ positionMs: 20000 }), { receivedMono: t0 });
-    clock.noteSeekIntent(80000);
+    clock.noteSeekIntent(80000, { nowMono: t0 + 100 });
     const snap = clock.ingest(sel({ positionMs: 80100 }), { receivedMono: t0 + 200 });
     expect(snap.lastEvent).toBe('seek_intent');
     expect(Math.abs(snap.positionMs - 80100)).toBeLessThan(5);
@@ -176,5 +176,37 @@ describe('PlaybackClock A2C-runtime', () => {
     clock.ingest(sel({ positionMs: 1000, title: 'A' }), { receivedMono: 1 });
     const snap = clock.ingest(sel({ positionMs: 0, title: 'B' }), { receivedMono: 50 });
     expect(snap.lastEvent).toBe('track_change');
+  });
+
+  it('CLOCK-SYNC same-track restart near zero recalibrates (<8s drop)', () => {
+    const clock = createPlaybackClock();
+    const t0 = 12000;
+    clock.ingest(sel({ positionMs: 6000, title: 'Loeil' }), { receivedMono: t0 });
+    clock.estimate(t0 + 400);
+    // Spotify revient à 0:00 — chute 6s < NATIVE_BACK_JUMP 8s, mais restart détecté
+    const snap = clock.ingest(sel({ positionMs: 200, title: 'Loeil' }), { receivedMono: t0 + 500 });
+    expect(snap.lastEvent).toBe('seek_back');
+    expect(snap.lastReason).toMatch(/same_track_restart/);
+    expect(snap.positionMs).toBeLessThan(500);
+  });
+
+  it('CLOCK-SYNC 3s native drop still HOLD (not restart)', () => {
+    const clock = createPlaybackClock();
+    const t0 = 13000;
+    clock.ingest(sel({ positionMs: 90000 }), { receivedMono: t0 });
+    const snap = clock.ingest(sel({ positionMs: 87000 }), { receivedMono: t0 + 400 });
+    expect(snap.lastEvent).toBe('hold');
+  });
+
+  it('CLOCK-SYNC measureAge projects anchor without later double count', () => {
+    const clock = createPlaybackClock();
+    const t0 = 14000;
+    const measuredAt = new Date(Date.now() - 1500).toISOString();
+    const snap = clock.ingest(sel({ positionMs: 10000, timelineLastUpdated: measuredAt }), {
+      receivedMono: t0,
+      measuredAt
+    });
+    expect(snap.positionMs).toBeGreaterThanOrEqual(11400);
+    expect(snap.positionMs).toBeLessThanOrEqual(11600);
   });
 });

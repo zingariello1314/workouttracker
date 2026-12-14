@@ -395,3 +395,51 @@
   display: flex;
   gap: 2px;
 }
+/* IAE-02 Style catalogs */
+.atm-style-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.atm-style-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.1);
+  background: oklch(1 0 0 / 0.04);
+  color: inherit;
+  cursor: pointer;
+  min-height: 64px;
+}
+.atm-style-tile[data-on='1'] {
+  border-color: color-mix(in oklab, var(--atm-accent, oklch(0.75 0.14 85)) 70%, white);
+  background: color-mix(in oklab, var(--atm-accent, oklch(0.75 0.14 85)) 18%, transparent);
+}
+.atm-style-tile strong { font-size: 12px; }
+.atm-style-tile small { font-size: 10px; opacity: 0.65; line-height: 1.3; }
+.atm-style-swatch {
+  width: 100%;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, oklch(0.75 0.14 85), transparent);
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+.atm-style-swatch[data-edge='aurora-volumetric'] {
+  background: linear-gradient(90deg, #7af, #c8f, #7fd, transparent);
+}
+.atm-style-swatch[data-edge='liquid-energy'] {
+  background: radial-gradient(circle at 30% 50%, #8cf, transparent 55%), linear-gradient(90deg, #46a, transparent);
+}
+.atm-style-swatch[data-edge='electric-filaments'] {
+  background: repeating-linear-gradient(90deg, #fe8 0 2px, transparent 2px 8px);
+}
+.atm-style-swatch[data-material] {
+  background: var(--atm-mat-surface, oklch(0.9 0.02 95 / 0.4));
+}
+.atm-mini-svg { width: 100%; height: 36px; display: block; border-radius: 6px; background: oklch(0.2 0.02 260 / 0.35); }
+.atm-lyrics-sec { color: var(--atm-lyrics-secondary, var(--atm-muted)); opacity: 1; }

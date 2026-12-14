@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-14T00:54:09.148Z",
+  "elapsedMin": 0,
+  "perf": {
+    "frameP50": 184.80000001192093,
+    "frameP95": 390.7000000178814,
+    "frameP99": 433.10000002384186,
+    "longTasks": 18,
+    "longTasksRecent": [
+      {
+        "duration": 173,
+        "start": 3597
+      },
+      {
+        "duration": 173,
+        "start": 3792
+      },
+      {
+        "duration": 186,
+        "start": 3973
+      },
+      {
+        "duration": 200,
+        "start": 4161
+      },
+      {
+        "duration": 205,
+        "start": 4362
+      },
+      {
+        "duration": 198,
+        "start": 4570
+      },
+      {
+        "duration": 190,
+        "start": 4769
+      },
+      {
+        "duration": 179,
+        "start": 4964
+      }
+    ],
+    "mem": {
+      "usedJSHeapMB": 168.8,
+      "totalJSHeapMB": 202.2
+    },
+    "audio": "idle",
+    "edgeProfile": "balanced"
+  }
+}

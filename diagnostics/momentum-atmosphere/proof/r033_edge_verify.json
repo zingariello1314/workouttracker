@@ -1,0 +1,218 @@
+{
+  "mission": "R033-EDGE-VERIFY",
+  "origin": "http://127.0.0.1:4173",
+  "startedAt": "2026-12-14T00:51:14.304Z",
+  "ok": true,
+  "checks": [
+    {
+      "id": "lab_open",
+      "ok": true
+    },
+    {
+      "id": "intensity_zero_center_neutral",
+      "ok": true,
+      "center": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "backend": "webgl2",
+      "pipeline": "clear"
+    },
+    {
+      "id": "edge_disabled_no_canvas",
+      "ok": true
+    },
+    {
+      "id": "ambient_center_not_opaque",
+      "ok": true,
+      "center": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom"
+    },
+    {
+      "id": "ambient_pipeline_identified",
+      "ok": true,
+      "pipeline": "fbo-bloom",
+      "backend": "webgl2"
+    },
+    {
+      "id": "ambient_edge_emission_present",
+      "ok": true,
+      "midEdge": [
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0
+        }
+      ],
+      "deepEdge": [
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 35
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 36
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 33
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 35
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 11
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 12
+        }
+      ]
+    },
+    {
+      "id": "profile_economy_center_neutral",
+      "ok": true,
+      "center": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "backend": "webgl2",
+      "pipeline": "analytic"
+    },
+    {
+      "id": "profile_economy_backend",
+      "ok": true,
+      "backend": "webgl2",
+      "pipeline": "analytic"
+    },
+    {
+      "id": "profile_balanced_center_neutral",
+      "ok": true,
+      "center": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom"
+    },
+    {
+      "id": "profile_balanced_backend",
+      "ok": true,
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom"
+    },
+    {
+      "id": "profile_quality_center_neutral",
+      "ok": true,
+      "center": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom"
+    },
+    {
+      "id": "profile_quality_backend",
+      "ok": true,
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom"
+    },
+    {
+      "id": "geometry_local_frame_applied",
+      "ok": true,
+      "geom": {
+        "layerGeom": "local-frame",
+        "canvasGeom": "local-frame",
+        "layerW": 973,
+        "layerH": 504,
+        "winW": 1280,
+        "winH": 720
+      }
+    },
+    {
+      "id": "placement_behind",
+      "ok": true,
+      "place": {
+        "place": "behind",
+        "z": "1"
+      }
+    },
+    {
+      "id": "liquid_bounded_75s",
+      "ok": true,
+      "liquidFill": 0,
+      "samples": 15,
+      "last": {
+        "t": 70687,
+        "centerA": 0,
+        "centerL": 0,
+        "pipeline": "fbo-liquid"
+      },
+      "first": {
+        "t": 43,
+        "centerA": 0,
+        "centerL": 0,
+        "pipeline": "fbo-liquid"
+      }
+    },
+    {
+      "id": "no_historical_runtime_errors",
+      "ok": true,
+      "critical": [],
+      "errorCount": 28
+    }
+  ],
+  "endedAt": "2026-12-14T00:52:49.104Z",
+  "summary": {
+    "passed": 16,
+    "failed": 0,
+    "total": 16
+  }
+}

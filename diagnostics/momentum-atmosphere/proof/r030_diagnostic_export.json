@@ -1,0 +1,64 @@
+{
+  "revision": "R030",
+  "capturedAt": "2026-12-13T22:17:00+01:00",
+  "commit": null,
+  "methodNote": "Aucun commit. Pas d’écriture compte personnel. Atmosphere non activé en production. MOD-01 conservée. Soak non-HMR :4173 détaché.",
+  "inherits": ["R023", "R024", "R025", "R026", "R027", "R028", "R029"],
+  "report": "diagnostics/momentum-atmosphere/R030_VALIDATION_REPORT.md",
+  "matrix": "diagnostics/momentum-atmosphere/R030_REQUIREMENTS_MATRIX.md",
+  "verdicts": {
+    "MOD01_BUILD": "INHERIT_GO_R027",
+    "UNIT_ATMOSPHERE": "INHERIT_GO_55",
+    "SPA_FALLBACK": "INHERIT_GO_R027",
+    "APPLOCK_MATRIX": "INHERIT_GO_13_0",
+    "WS_CAMPAIGN": "INHERIT_GO_27_0",
+    "UVICORN_QUERY_REDACT": "INHERIT_GO_LIVE",
+    "AUDIO_HIT_01": "INHERIT_GO",
+    "AUDIO_REAL_01_CAPTURE": "GO_WASAPI_LOOPBACK_LABELED",
+    "AUDIO_SOURCE_KINDS": "GO_LOOPBACK_OFF_SIM",
+    "AUDIO_SPOTIFY_PROCESS": "OPEN_NO_SPOTIFY_ENUM",
+    "CAL_FAMILIES": "GO_STRIPES_SPORT_COLORS",
+    "CAL_REST_KIND": "GO_REST_VS_EMPTY",
+    "CAL_MONTH_STATS": "GO_VALUES",
+    "METIER_WIDGET_SAVE": "GO_ISOLATED_IDB",
+    "METIER_GTG_COMPACT": "GO_CLICK_PERSIST",
+    "METIER_CHALLENGE_MANUAL": "GO_AUTO_UNCHANGED",
+    "APPLOCK_EMAIL_MAILBOX": "GO_ISOLATED_TRANSPORT",
+    "SCROLL_MEASURED_FINAL": "GO_320_320",
+    "PERF_PROFILES_COSTS": "GO_DPR_ECONOMY_QUALITY",
+    "PERF_SOAK_30": "GO_COMPLETED_30M_NON_HMR_AUDIO_IDLE",
+    "ARTISTIC_LYRICS_EDGE_WP": "GO_R030_ARTISTIC",
+    "ARTISTIC_COVERFLOW_SPOTIFY": "PARTIAL_OPEN"
+  },
+  "soakSummary": {
+    "status": "completed",
+    "pass": true,
+    "durationMin": 30,
+    "samples": 30,
+    "longTasksDelta": 0,
+    "heapMB": 98.2,
+    "audio": "idle",
+    "lateWindowSpike20_26": false
+  },
+  "proofIndex": {
+    "calendar": "proof/r030_calendar_parity.json",
+    "metier": "proof/r030_metier_widget.json",
+    "a4": "proof/r030_a4_email_scroll.json",
+    "audioSources": "proof/r030_audio_sources.json",
+    "artistic": "proof/r030_artistic.json",
+    "perfProfiles": "proof/r030_perf_profiles.json",
+    "perfSoak": "proof/r030_perf_soak.json",
+    "soakSamples": "proof/r030_soak_samples/",
+    "prior": {
+      "r029": "proof/r029_diagnostic_export.json",
+      "r028": "proof/r028_diagnostic_export.json"
+    }
+  },
+  "openRequirements": [
+    "Activation définitive Welcome/App Lock (HOLD)",
+    "Spotify process enum + seek GSMTC",
+    "Soak 30 min avec loopback/paroles/vidéo réellement actifs",
+    "Cover Flow pochettes non vides / menus Unlock-Loading natifs",
+    "Bump défi exactement ±1 (anti double-apply)"
+  ]
+}

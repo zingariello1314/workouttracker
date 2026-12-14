@@ -165,7 +165,7 @@
   gap: 0.55em;
   justify-items: center;
   text-align: center;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-family: var(--atm-ly-font, 'Instrument Sans', system-ui, sans-serif);
   width: 100%;
 }
 
@@ -183,7 +183,7 @@
   align-items: center;
   gap: 0.55em;
   text-align: center;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-family: var(--atm-ly-font, 'Instrument Sans', system-ui, sans-serif);
   min-height: 8em;
   justify-content: center;
   width: 100%;
@@ -203,7 +203,7 @@
   gap: 0.7em;
   padding-left: 4%;
   border-left: 1px solid color-mix(in oklab, var(--atm-accent) 35%, transparent);
-  font-family: 'Bodoni Moda', Georgia, serif;
+  font-family: var(--atm-ly-font, 'Bodoni Moda', Georgia, serif);
   width: min(100%, 22em);
 }
 
@@ -220,7 +220,7 @@
   place-items: center;
   width: 100%;
   text-align: center;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-family: var(--atm-ly-font, 'Instrument Sans', system-ui, sans-serif);
 }
 
 .atm-lyrics-echo-ghost {
@@ -289,7 +289,7 @@
   align-content: center;
   width: 100%;
   height: 100%;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-family: var(--atm-ly-font, 'Instrument Sans', system-ui, sans-serif);
   font-weight: 650;
 }
 
@@ -313,7 +313,7 @@
 .atm-lyrics-typewriter {
   width: 100%;
   text-align: left;
-  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-family: var(--atm-ly-font, ui-monospace, 'Cascadia Code', monospace);
 }
 
 .atm-lyrics-typewriter .atm-lyrics-active {
@@ -359,7 +359,7 @@
 .atm-lyrics-compact .atm-lyrics-active {
   font-size: clamp(13px, 1.4vw, 17px);
   font-weight: 500;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-family: var(--atm-ly-font, 'Instrument Sans', system-ui, sans-serif);
   opacity: 0.9;
   max-width: 100%;
   text-align: center;
@@ -392,4 +392,43 @@
 .atm-lyrics-follow {
   margin-top: 10px;
   font-size: 11px !important;
+}
+/* IAE-02 lyrics styles */
+.atm-lyrics-editorial-serif { text-align: left; max-width: 28ch; }
+.atm-lyrics-editorial-lead {
+  font-family: var(--atm-ly-font, Newsreader, serif); font-size: 1.05em; line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.atm-lyrics-fisheye .atm-lyrics-active {
+  transform: perspective(420px) rotateX(8deg) scale(1.04);
+  transform-origin: 50% 60%;
+}
+.atm-lyrics-neon .atm-lyrics-active[data-neon='1'] {
+  text-shadow: 0 0 8px color-mix(in oklab, var(--atm-ly-active, white) 70%, transparent),
+    0 0 24px color-mix(in oklab, var(--atm-accent, oklch(0.75 0.14 85)) 55%, transparent);
+  letter-spacing: 0.04em;
+}
+.atm-lyrics-chromatic .atm-lyrics-active[data-chromatic='1'] {
+  position: relative; isolation: isolate;
+}
+.atm-lyrics-chromatic .atm-lyrics-active[data-chromatic='1']::before,
+.atm-lyrics-chromatic .atm-lyrics-active[data-chromatic='1']::after {
+  content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+}
+.atm-lyrics-chromatic .atm-lyrics-active[data-chromatic='1']::before { color: #f66; transform: translate(-1.5px, 0); mix-blend-mode: screen; }
+.atm-lyrics-chromatic .atm-lyrics-active[data-chromatic='1']::after { color: #6af; transform: translate(1.5px, 0); mix-blend-mode: screen; }
+.atm-lyrics-floating-words {
+  display: flex; flex-wrap: wrap; gap: 0.35em 0.55em; justify-content: center; align-items: center;
+  max-width: 34ch;
+}
+.atm-lyrics-float-word {
+  display: inline-block; animation: atm-fw-in 480ms ease both;
+  transform: translate(var(--fw-x, 0), var(--fw-y, 0));
+}
+@keyframes atm-fw-in {
+  from { opacity: 0; transform: translate(var(--fw-x, 0), calc(var(--fw-y, 0) + 12px)) scale(0.96); }
+  to { opacity: 1; transform: translate(var(--fw-x, 0), var(--fw-y, 0)) scale(1); }
+}
+.atm-lyrics-sec, .atm-lyrics-prev, .atm-lyrics-next {
+  color: var(--atm-lyrics-secondary, var(--atm-muted, oklch(0.85 0.02 95 / 0.72)));
 }

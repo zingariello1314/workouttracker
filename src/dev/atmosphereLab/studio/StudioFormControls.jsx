@@ -15,7 +15,24 @@ export function Field({ label, children, hint }) {
   );
 }
 
-export function SliderRow({ label, value, min, max, step = 1, onChange, unit = '', onReset }) {
+function finiteOr(fallback, n) {
+  const v = typeof n === 'number' ? n : Number(n);
+  return Number.isFinite(v) ? v : fallback;
+}
+
+/**
+ * Slider + champ numérique. Ne propage jamais NaN ; champ vide temporaire → pas de commit.
+ */
+export function SliderRow({ label, value, min, max, step = 1, onChange, unit = '', onReset, hint }) {
+  const lo = finiteOr(0, min);
+  const hi = finiteOr(100, max);
+  const safe = Math.min(hi, Math.max(lo, finiteOr(lo, value)));
+  const commit = (raw) => {
+    if (raw === '' || raw == null) return;
+    const n = typeof raw === 'number' ? raw : Number(raw);
+    if (!Number.isFinite(n)) return;
+    onChange?.(Math.min(hi, Math.max(lo, n)));
+  };
   return (
     <div className="atm-slider-row">
       <div className="atm-slider-head">
@@ -24,11 +41,11 @@ export function SliderRow({ label, value, min, max, step = 1, onChange, unit = '
           <input
             type="number"
             className="atm-num"
-            value={value}
-            min={min}
-            max={max}
+            value={safe}
+            min={lo}
+            max={hi}
             step={step}
-            onChange={(e) => onChange(Number(e.target.value))}
+            onChange={(e) => commit(e.target.value)}
           />
           <span className="atm-unit">{unit}</span>
           {onReset ? (
@@ -41,12 +58,13 @@ export function SliderRow({ label, value, min, max, step = 1, onChange, unit = '
       <input
         type="range"
         className="atm-range"
-        min={min}
-        max={max}
+        min={lo}
+        max={hi}
         step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        value={safe}
+        onChange={(e) => commit(e.target.value)}
       />
+      {hint ? <span className="atm-field-hint">{hint}</span> : null}
     </div>
   );
 }

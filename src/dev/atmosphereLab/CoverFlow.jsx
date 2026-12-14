@@ -1,12 +1,20 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motionPresence, subscribeAtmosphereMotion } from './motion/atmosphereMotion';
 
 const FALLBACK_COVER = '/wallpaper-bank/thumbs/w264.webp';
 
 /**
- * Cover Flow — historique local de pochettes observées (pas la file Spotify).
- * R019 : taille centrale / latéraux proportionnels au cadre (pas une file Spotify).
+ * Cover Flow IAE-02 — galerie immersive (historique local, pas file Spotify).
+ * Modes : flow | gallery | stack | floating | editorial | solo | history
  */
-export default function CoverFlow({ items = [], activeHash = null, onSelect, mode = 'flow', fitMode = 'cover' }) {
+export default function CoverFlow({
+  items = [],
+  activeHash = null,
+  onSelect,
+  mode = 'flow',
+  fitMode = 'cover',
+  motionProfile = 'balanced'
+}) {
   const fit = fitMode === 'contain' ? 'contain' : 'cover';
   const rootRef = useRef(null);
   const [index, setIndex] = useState(0);
@@ -15,6 +23,19 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
   const [broken, setBroken] = useState(() => new Set());
   const n = Array.isArray(items) ? items.length : 0;
   const targetRef = useRef(0);
+  const velocityRef = useRef(0);
+  const [presence, setPresence] = useState(1);
+  useEffect(() => subscribeAtmosphereMotion((s) => setPresence(motionPresence(s))), []);
+  const lerp =
+    motionProfile === 'economy' ? 0.32 : motionProfile === 'quality' ? 0.12 : 0.16;
+  const idleStop = motionProfile !== 'quality' || presence < 0.35;
+  const presentation = ['gallery', 'stack', 'floating', 'editorial'].includes(mode)
+    ? mode
+    : mode === 'history'
+      ? 'flow'
+      : mode === 'solo'
+        ? 'solo'
+        : 'flow';
 
   useLayoutEffect(() => {
     const el = rootRef.current;
@@ -49,18 +70,32 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
   useEffect(() => {
     if (n === 0) return undefined;
     let raf = 0;
+    let running = true;
     const tick = () => {
+      if (!running) return;
       const t = targetRef.current;
       setDisplay((d) => {
-        const delta = t - d;
-        if (Math.abs(delta) < 0.002) return t;
-        return d + delta * 0.18;
+        let next = d + (t - d) * lerp;
+        // Inertie légère
+        velocityRef.current = (next - d) * 0.85;
+        next += velocityRef.current * 0.15;
+        if (Math.abs(t - next) < 0.002) {
+          if (idleStop) {
+            running = false;
+            return t;
+          }
+          return t;
+        }
+        return next;
       });
-      raf = requestAnimationFrame(tick);
+      if (running) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [n]);
+    return () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+  }, [n, lerp, idleStop, index]);
 
   const move = useCallback(
     (delta) => {
@@ -68,13 +103,13 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
       setIndex((i) => {
         const next = i + delta;
         targetRef.current = next;
+        velocityRef.current = delta * 0.35;
         return next;
       });
     },
     [n]
   );
 
-  // Sync index when active track changes
   useEffect(() => {
     if (!activeHash || n === 0) return;
     const found = items.findIndex((x) => x.hash === activeHash);
@@ -102,13 +137,41 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
 
   const coverPx = Math.max(
     72,
-    Math.min(220, Math.floor(Math.min(box.w * 0.42, box.h * 0.78)))
+    Math.min(presentation === 'editorial' ? 280 : 220, Math.floor(Math.min(box.w * 0.42, box.h * 0.78)))
   );
-  const sideStep = Math.max(56, Math.floor(coverPx * 0.72));
-  const sideCount = box.w < 220 ? 1 : box.w < 360 ? 2 : 3;
+  const sideStep =
+    presentation === 'gallery'
+      ? Math.max(coverPx * 1.05, Math.floor(box.w / Math.min(n, 5)))
+      : Math.max(56, Math.floor(coverPx * (presentation === 'floating' ? 0.55 : 0.72)));
+  const sideCount =
+    presentation === 'stack' ? 2 : box.w < 220 ? 1 : box.w < 360 ? 2 : presentation === 'gallery' ? 4 : 3;
 
-  if (mode === 'solo' || (n === 1 && mode !== 'flow' && mode !== 'history')) {
-    const only = items[Math.max(0, Math.min(n - 1, index))] || items[0];
+  const safeIndex = ((index % n) + n) % n;
+  const center = display;
+  const active = items[safeIndex] || items[0];
+
+  const navProps = {
+    tabIndex: 0,
+    role: 'listbox',
+    'aria-label': 'Historique local de pochettes',
+    onKeyDown: (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        move(-1);
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        move(1);
+      }
+    },
+    onWheel: (e) => {
+      if (Math.abs(e.deltaY) < 8 && Math.abs(e.deltaX) < 8) return;
+      e.preventDefault();
+      move(e.deltaY > 0 || e.deltaX > 0 ? 1 : -1);
+    }
+  };
+
+  if (presentation === 'solo' || (n === 1 && presentation !== 'flow' && presentation !== 'gallery')) {
     return (
       <div
         ref={rootRef}
@@ -116,74 +179,74 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
         data-count={String(n)}
         data-mode="solo"
         data-fit={fit}
-        data-perspective="1200"
         style={{ '--atm-cover-size': `${coverPx}px`, '--atm-cover-fit': fit }}
-        aria-label="Pochette"
       >
         <div
           className="atm-coverflow-item is-solo"
           data-active="1"
-          data-fallback={isFallback(only, 0) ? '1' : '0'}
-          style={{ width: coverPx, height: coverPx, transform: 'rotateY(-18deg)' }}
+          style={{ width: coverPx, height: coverPx, transform: 'rotateY(-14deg)' }}
         >
-          <img
-            src={srcOf(only, 0)}
-            alt=""
-            draggable={false}
-            data-fallback={isFallback(only, 0) ? '1' : '0'}
-            onError={() => markBroken(only, 0)}
-          />
+          <img src={srcOf(active, 0)} alt="" draggable={false} onError={() => markBroken(active, 0)} />
+          <span className="atm-coverflow-reflect" aria-hidden style={{ backgroundImage: `url(${srcOf(active, 0)})` }} />
         </div>
         <div className="atm-coverflow-meta" data-testid="coverflow-meta">
-          <strong>{only.title || 'Sans titre'}</strong>
-          {only.artist ? <span>{only.artist}</span> : null}
+          <strong>{active.title || 'Sans titre'}</strong>
+          {active.artist ? <span>{active.artist}</span> : null}
         </div>
       </div>
     );
   }
 
-  const safeIndex = ((index % n) + n) % n;
-  const center = display;
-
   return (
     <div
       ref={rootRef}
       className="atm-coverflow"
-      data-count={String(Math.min(n, 9))}
+      data-count={String(Math.min(n, 12))}
       data-side={String(sideCount)}
-      data-perspective="1200"
+      data-perspective={presentation === 'floating' ? '1600' : '1200'}
       data-fit={fit}
-      data-mode={mode === 'history' ? 'history' : 'flow'}
+      data-mode={presentation}
       style={{ '--atm-cover-size': `${coverPx}px`, '--atm-cover-fit': fit }}
-      tabIndex={0}
-      role="listbox"
-      aria-label="Historique local de pochettes"
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          move(-1);
-        }
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          move(1);
-        }
-      }}
-      onWheel={(e) => {
-        if (Math.abs(e.deltaY) < 8 && Math.abs(e.deltaX) < 8) return;
-        e.preventDefault();
-        move(e.deltaY > 0 || e.deltaX > 0 ? 1 : -1);
-      }}
+      {...navProps}
     >
-      <div className="atm-coverflow-stage">
+      <div className={`atm-coverflow-stage atm-coverflow-stage-${presentation}`}>
         {items.map((item, i) => {
           const offset = i - center;
           const abs = Math.abs(offset);
-          if (abs > sideCount + 0.6) return null;
-          const z = 40 - abs * 28;
-          const scale = Math.max(0.42, 1 - abs * 0.22);
-          const rot = n === 1 ? -18 : offset * -38;
-          const x = offset * sideStep;
-          const y = abs * Math.max(4, coverPx * 0.03);
+          if (presentation !== 'gallery' && abs > sideCount + 0.6) return null;
+          if (presentation === 'gallery' && abs > sideCount + 0.2) return null;
+
+          let transform;
+          let opacity = Math.max(0.22, 1 - abs * 0.28);
+          let zIndex = Math.round(100 - abs * 10);
+
+          if (presentation === 'stack') {
+            const stackY = abs * 10;
+            const stackScale = Math.max(0.82, 1 - abs * 0.06);
+            transform = `translate3d(${offset * 8}px, ${stackY}px, ${-abs * 20}px) rotateZ(${offset * 3}deg) scale(${stackScale})`;
+            opacity = Math.max(0.35, 1 - abs * 0.2);
+          } else if (presentation === 'floating') {
+            const y = Math.sin(offset * 0.9) * 18 + abs * 6;
+            const rot = offset * -28;
+            const scale = Math.max(0.48, 1 - abs * 0.18);
+            transform = `translate3d(${offset * sideStep}px, ${y}px, ${40 - abs * 30}px) rotateY(${rot}deg) scale(${scale})`;
+          } else if (presentation === 'editorial') {
+            const x = offset * (coverPx * 0.92);
+            transform = `translate3d(${x}px, 0, 0) scale(${abs < 0.5 ? 1 : 0.88})`;
+            opacity = abs < 0.5 ? 1 : 0.45;
+            zIndex = abs < 0.5 ? 120 : 40;
+          } else if (presentation === 'gallery') {
+            transform = `translate3d(${offset * sideStep}px, 0, 0) scale(${abs < 0.4 ? 1 : 0.92})`;
+            opacity = abs < 0.4 ? 1 : 0.55;
+          } else {
+            const z = 40 - abs * 28;
+            const scale = Math.max(0.42, 1 - abs * 0.22);
+            const rot = n === 1 ? -18 : offset * -38;
+            const x = offset * sideStep;
+            const y = abs * Math.max(4, coverPx * 0.03);
+            transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rot}deg) scale(${scale})`;
+          }
+
           return (
             <button
               key={item.hash || item.url || i}
@@ -191,15 +254,14 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
               className="atm-coverflow-item"
               data-active={item.hash && item.hash === activeHash ? '1' : '0'}
               data-fallback={isFallback(item, i) ? '1' : '0'}
-              data-rot={rot.toFixed(1)}
               role="option"
               aria-selected={i === safeIndex}
               style={{
                 width: coverPx,
                 height: coverPx,
-                transform: `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rot}deg) scale(${scale})`,
-                zIndex: Math.round(100 - abs * 10),
-                opacity: Math.max(0.25, 1 - abs * 0.28)
+                transform,
+                zIndex,
+                opacity
               }}
               onClick={() => {
                 setIndex(i);
@@ -215,17 +277,22 @@ export default function CoverFlow({ items = [], activeHash = null, onSelect, mod
                 data-fallback={isFallback(item, i) ? '1' : '0'}
                 onError={() => markBroken(item, i)}
               />
-              <span className="atm-coverflow-reflect" aria-hidden style={{ backgroundImage: `url(${srcOf(item, i)})` }} />
+              <span
+                className="atm-coverflow-reflect"
+                aria-hidden
+                style={{ backgroundImage: `url(${srcOf(item, i)})` }}
+              />
             </button>
           );
         })}
       </div>
       <div className="atm-coverflow-meta" data-testid="coverflow-meta">
-        <strong>{(items[safeIndex] || items[0])?.title || 'Sans titre'}</strong>
-        {(items[safeIndex] || items[0])?.artist ? <span>{(items[safeIndex] || items[0]).artist}</span> : null}
+        <strong>{active?.title || 'Sans titre'}</strong>
+        {active?.artist ? <span>{active.artist}</span> : null}
+        <small className="atm-coverflow-provenance">Historique local · pas une file Spotify</small>
       </div>
       <div className="atm-coverflow-hint" aria-hidden={n < 2}>
-        {n > 1 ? `Historique · ${n} · ← →` : null}
+        {n > 1 ? `${presentation} · ${n} · ← →` : null}
       </div>
     </div>
   );

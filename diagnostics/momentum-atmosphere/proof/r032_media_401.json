@@ -1,0 +1,24 @@
+{
+  "round": "R032",
+  "ticket": "MEDIA-SESSION-01",
+  "api": "http://127.0.0.1:8000",
+  "origin": "http://127.0.0.1:3001",
+  "ok": true,
+  "health": {
+    "status": 200
+  },
+  "proof": {
+    "tok1Present": true,
+    "audioAllowed": true,
+    "controlAllowed": true,
+    "offAllowed": true,
+    "parallelMs": 391,
+    "flights": [
+      "ctrl_ok",
+      "audio_ok"
+    ],
+    "singleFlightRenew": true,
+    "tokenAfter": true
+  },
+  "note": "401 path: labFetch clear+renew+retry once ; OFF via setAudioConsent(false) ; pas de réactivation silencieuse dans ce script"
+}

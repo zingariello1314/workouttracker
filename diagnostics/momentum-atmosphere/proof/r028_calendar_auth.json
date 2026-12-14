@@ -1,0 +1,143 @@
+{
+  "round": "R028",
+  "origin": "http://127.0.0.1:3001",
+  "ident": {
+    "ok": true,
+    "username": "r028_cal_mxm97dp9",
+    "email": "r028_cal_mxm97dp9@r028.local",
+    "login": {
+      "success": true,
+      "user": {
+        "id": "23d269d5d7e4a8fd722071780d3ddb0c",
+        "username": "r028_cal_mxm97dp9",
+        "email": "r028_cal_mxm97dp9@r028.local",
+        "emailVerified": true,
+        "firstName": "",
+        "lastName": "",
+        "role": "user",
+        "serverManaged": true,
+        "createdAt": "2026-12-13T19:45:44.452Z",
+        "updatedAt": "2026-12-13T19:45:44.800Z",
+        "passwordSalt": "",
+        "passwordHash": "",
+        "avatarId": null
+      }
+    },
+    "reg": {
+      "success": true,
+      "user": {
+        "id": "23d269d5d7e4a8fd722071780d3ddb0c",
+        "username": "r028_cal_mxm97dp9",
+        "email": "r028_cal_mxm97dp9@r028.local",
+        "emailVerified": true,
+        "firstName": "",
+        "lastName": "",
+        "role": "user",
+        "serverManaged": true,
+        "createdAt": "2026-12-13T19:45:44.452Z",
+        "updatedAt": "2026-12-13T19:45:44.629Z",
+        "passwordSalt": "",
+        "passwordHash": "",
+        "avatarId": null
+      }
+    }
+  },
+  "seed": {
+    "ok": true,
+    "scope": "user-23d269d5d7e4a8fd722071780d3ddb0c"
+  },
+  "sceneSwitch": {
+    "ok": true,
+    "id": "scene-training-mxm97cwc",
+    "name": "Training"
+  },
+  "monthObs": [
+    {
+      "requested": 1,
+      "rendered": 1
+    },
+    {
+      "requested": 2,
+      "rendered": 2
+    },
+    {
+      "requested": 3,
+      "rendered": 3
+    },
+    {
+      "requested": 4,
+      "rendered": 4
+    },
+    {
+      "requested": 6,
+      "rendered": 6
+    },
+    {
+      "requested": 8,
+      "rendered": 8
+    }
+  ],
+  "observations": [
+    {
+      "mode": "compact",
+      "present": true,
+      "markers": "thin-stripe",
+      "markersMode": "compact",
+      "header": "standard",
+      "source": "canonical",
+      "months": 1,
+      "cells": 31,
+      "daynums": 31,
+      "kinds": [
+        "empty",
+        "intensity",
+        "future"
+      ],
+      "monthStats": 1,
+      "dayConsult": false,
+      "sportMode": "canonical-readonly",
+      "sessionName": "Triceps- Épaules"
+    },
+    {
+      "mode": "standard",
+      "present": true,
+      "markers": "stripes",
+      "markersMode": "standard",
+      "header": "standard",
+      "source": "canonical",
+      "months": 1,
+      "cells": 31,
+      "daynums": 31,
+      "kinds": [
+        "empty",
+        "intensity",
+        "future"
+      ],
+      "monthStats": 1,
+      "dayConsult": false,
+      "sportMode": "canonical-readonly",
+      "sessionName": "Triceps- Épaules"
+    },
+    {
+      "mode": "detailed",
+      "present": true,
+      "markers": "stripes",
+      "markersMode": "detailed",
+      "header": "standard",
+      "source": "canonical",
+      "months": 1,
+      "cells": 31,
+      "daynums": 31,
+      "kinds": [
+        "empty",
+        "intensity",
+        "future"
+      ],
+      "monthStats": 1,
+      "dayConsult": false,
+      "sportMode": "canonical-readonly",
+      "sessionName": "Triceps- Épaules"
+    }
+  ],
+  "ok": true
+}
