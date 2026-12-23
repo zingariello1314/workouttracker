@@ -1,0 +1,128 @@
+{
+  "mission": "R034-NATIVE-MUSIC",
+  "startedAt": "2026-12-23T21:34:53.109Z",
+  "personalAccountMutation": false,
+  "checks": [
+    {
+      "id": "atmosphere_health",
+      "ok": true,
+      "surface": "atmosphere-lab",
+      "gsmtcAvailable": true,
+      "controlAllowed": false,
+      "audio": {
+        "ok": true,
+        "consent": false,
+        "mode": "off",
+        "running": false,
+        "scopeNote": "Fallback loopback global : tout son de la sortie système peut être analysé (notifications, vidéos, etc.). Aucun PCM n'est enregistré.",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_loopback",
+          "bands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "energy": 0,
+          "rmsRaw": 0,
+          "transient": 0,
+          "silence": true,
+          "ts": 1798060639.7312205,
+          "seq": 45308,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-23T21:34:53.142055+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0",
+        "seq": 45308,
+        "frames": 45308,
+        "stalled": false,
+        "threadAlive": false,
+        "lastBlockAgeMs": 1053410,
+        "featureAgeMs": 1053410,
+        "targetName": "loopback-default",
+        "targetPid": null,
+        "signal": "stopped",
+        "mainLoop": true
+      },
+      "labSessionActive": true,
+      "mediaSubscribers": 1,
+      "audioSubscribers": 0
+    },
+    {
+      "id": "gsmtc_snapshot",
+      "ok": true,
+      "state": "paused",
+      "title": "Ça t'oublie quand tu cannes",
+      "positionMs": 87609,
+      "controlAllowed": false
+    },
+    {
+      "id": "lab_session",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "wasapi_status_observed",
+      "ok": true,
+      "mode": "loopback",
+      "running": true,
+      "signal": "silence",
+      "energy": 0,
+      "source": "wasapi_loopback"
+    },
+    {
+      "id": "wasapi_energy_when_playing",
+      "ok": false,
+      "playing": false,
+      "energy": 0,
+      "note": "Spotify non en lecture — WASAPI énergie non exigée comme PASS immersif"
+    },
+    {
+      "id": "mediaplayer_lyrics_mounted",
+      "ok": true,
+      "player": true,
+      "lyrics": true,
+      "lyricsText": "R034 ligne locale\n\nPosition pause observée",
+      "playerText": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+    },
+    {
+      "id": "seek_ui_native_position",
+      "ok": false,
+      "attempted": false,
+      "playing": false
+    },
+    {
+      "id": "lrclib_lookup_real_track",
+      "ok": true,
+      "title": "Ça t'oublie quand tu cannes",
+      "artist": "Jul",
+      "lrclib": {
+        "status": 200,
+        "ok": true
+      },
+      "lyricsDom": true
+    },
+    {
+      "id": "coverflow_present",
+      "ok": true,
+      "present": true,
+      "text": "Ça t'oublie quand tu cannes\nJul\nHistorique local · pas une file Spotify",
+      "note": "historique musical ≠ file Spotify — observation DOM"
+    }
+  ],
+  "spotifyPlaying": false,
+  "seekDom": {
+    "seekPossible": false,
+    "seekEnabled": null
+  },
+  "ok": true,
+  "nativeComplete": false,
+  "endedAt": "2026-12-23T21:35:01.411Z"
+}

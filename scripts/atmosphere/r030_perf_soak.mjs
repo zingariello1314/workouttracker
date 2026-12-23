@@ -86,7 +86,11 @@ process.on('uncaughtException', (e) => {
 writeStatus({ status: 'running', samples: [], pass: false });
 
 try {
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({
+    channel: process.env.R034_BROWSER_CHANNEL || process.env.R033_BROWSER_CHANNEL || 'chrome',
+    headless: true,
+    args: ['--autoplay-policy=no-user-gesture-required', '--disable-dev-shm-usage']
+  });
   const page = await browser.newPage();
   await page.addInitScript(() => {
     window.__R030_PERF__ = { longTasks: [], frames: [] };

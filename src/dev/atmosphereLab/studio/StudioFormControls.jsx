@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { useUndoGesture } from './undoGestureContext';
 
 export function Field({ label, children, hint }) {
   return (
@@ -24,6 +25,7 @@ function finiteOr(fallback, n) {
  * Slider + champ numérique. Ne propage jamais NaN ; champ vide temporaire → pas de commit.
  */
 export function SliderRow({ label, value, min, max, step = 1, onChange, unit = '', onReset, hint }) {
+  const gesture = useUndoGesture();
   const lo = finiteOr(0, min);
   const hi = finiteOr(100, max);
   const safe = Math.min(hi, Math.max(lo, finiteOr(lo, value)));
@@ -62,6 +64,9 @@ export function SliderRow({ label, value, min, max, step = 1, onChange, unit = '
         max={hi}
         step={step}
         value={safe}
+        onPointerDown={() => gesture.begin()}
+        onPointerUp={() => gesture.end()}
+        onPointerCancel={() => gesture.end()}
         onChange={(e) => commit(e.target.value)}
       />
       {hint ? <span className="atm-field-hint">{hint}</span> : null}

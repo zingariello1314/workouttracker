@@ -65,7 +65,9 @@ export default function AtmosphereStage({
   logicalViewport = null,
   stageScale = 1,
   snapEnabled = true,
-  onItemPropsChange = null
+  onItemPropsChange = null,
+  onGestureStart = null,
+  onGestureEnd = null
 }) {
   const { guides, beginPointerMove, beginResize } = useStagePointerGeometry({
     editMode,
@@ -74,7 +76,9 @@ export default function AtmosphereStage({
     snapEnabled,
     onSelectItem,
     onMoveItem,
-    onResizeItem
+    onResizeItem,
+    onGestureStart,
+    onGestureEnd
   });
   const items = [...(scene?.items || [])].sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0));
   const mediaState = previewPlayback
@@ -203,7 +207,10 @@ export default function AtmosphereStage({
                 // IAE-01 — jamais bloquer désélection / hit-testing ; sélection via panneau Calques
                 pointerEvents: 'none',
                 /* behind = ambiance sous contenus ; front = volontaire au-dessus */
-                zIndex: placement === 'behind' ? Math.min(item.zIndex || 1, 2) : item.zIndex || 40
+                zIndex:
+                  placement === 'behind'
+                    ? Math.min(item.zIndex || 1, 2)
+                    : Math.max(Number(item.zIndex) || 0, 40)
               }}
             >
               <EdgeLighting
@@ -357,7 +364,7 @@ export default function AtmosphereStage({
                   preferredCandidateId={item.props?.preferredCandidateId}
                   fitMode={item.props?.fitMode || sp.fitMode || 'auto'}
                   fontSizePx={item.props?.fontSizePx ?? sp.fontSizePx}
-                  fontFamily={item.props?.fontFamily || sp.fontFamily}
+                  fontFamily={sp.fontFamily || item.props?.fontFamily || null}
                   fontWeight={item.props?.fontWeight ?? sp.fontWeight}
                   lineHeight={item.props?.lineHeight ?? sp.lineHeight}
                   letterSpacing={item.props?.letterSpacing ?? sp.letterSpacing}

@@ -7,6 +7,7 @@ import { QuietQuestProvider } from '../../hooks/useQuietQuestEngine';
 import { getDateStr } from '../../utils/dateUtils';
 import AtmosphereStage from './AtmosphereStage';
 import SceneStudio from './SceneStudio';
+import { UndoGestureContext } from './studio/undoGestureContext';
 import {
   loadUnlockAppearance,
   resolveAtmosphereUnlockMode,
@@ -92,7 +93,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     activeProgram: liveActiveProgram,
     programs: livePrograms,
     isGymMode: liveIsGymMode,
-    weekVariant: liveWeekVariant
+    weekVariant: liveWeekVariant,
+    updateData: updateWorkoutData,
+    getDataSnapshot
   } = useWorkout();
   const sessionDateYmd = getDateStr(currentDate || new Date());
   const [pack, setPack] = useState(() => loadScenePack());
@@ -119,6 +122,11 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const sportHost = useAtmosphereSportHost();
   const mutationHostMode = sportHost?.mode || readAtmosphereMutationHostMode();
   const isolatedMutations = mutationHostMode !== 'none' || isIsolatedMutationHostEnabled();
+  const canonicalMutate =
+    typeof window !== 'undefined' &&
+    Boolean(window.__ATM_EPHEMERAL_USER_DATA_DIR__) &&
+    Boolean(isAuthenticated) &&
+    new URLSearchParams(window.location.search).get('atmosphereCanonicalMutate') === '1';
   const loadingMetricsRef = useRef(null);
   if (!loadingMetricsRef.current) loadingMetricsRef.current = createLoadingMetricsCollector();
 
@@ -212,11 +220,17 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const [sportBundle, setSportBundle] = useState(null);
 
   const undoRef = useRef(createUndoStack());
+  const packRef = useRef(null);
   const wallTrackKeyRef = useRef('');
   const habitualIdsRef = useRef(null);
   const stageRef = useRef(null);
 
+  packRef.current = pack;
   const scene = getActiveScene(pack);
+  const undoGesture = {
+    begin: () => undoRef.current.beginGesture(packRef.current),
+    end: () => undoRef.current.endGesture()
+  };
   const labFlags = pack.labFlags || {};
 
   const {
@@ -331,6 +345,30 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     setDirty(true);
   }, [pack]);
 
+  const inspectCoalesceKey = useCallback(
+    (nextScene) => {
+      if (!selectedItemId) return 'scene';
+      const prevScene = pack.scenes.find((s) => s.id === pack.activeSceneId) || pack.scenes[0];
+      const prevItem = prevScene?.items?.find((i) => i.id === selectedItemId);
+      const nextItem = nextScene?.items?.find((i) => i.id === selectedItemId);
+      const keys = new Set([
+        ...Object.keys(prevItem?.props || {}),
+        ...Object.keys(nextItem?.props || {})
+      ]);
+      const changed = [];
+      for (const k of keys) {
+        if (JSON.stringify(prevItem?.props?.[k]) !== JSON.stringify(nextItem?.props?.[k])) changed.push(k);
+      }
+      if (prevItem && nextItem) {
+        for (const g of ['x', 'y', 'w', 'h', 'zIndex']) {
+          if (prevItem[g] !== nextItem[g]) changed.push(g);
+        }
+      }
+      return `inspect:${selectedItemId}:${changed.sort().join(',') || 'touch'}`;
+    },
+    [pack, selectedItemId]
+  );
+
   const changeSceneCoalesced = useCallback(
     (nextScene, coalesceKey = null) => {
       commitPack(
@@ -340,10 +378,10 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
             s.id === nextScene.id ? { ...nextScene, _userEdited: true } : s
           )
         },
-        { coalesceKey }
+        { coalesceKey: coalesceKey || inspectCoalesceKey(nextScene) }
       );
     },
-    [commitPack, pack]
+    [commitPack, pack, inspectCoalesceKey]
   );
 
   // Preuve Chromium / lab probes : appliquer un pack sans reload (R025+).
@@ -572,6 +610,35 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     (next) => {
       setSportFixture(next);
       const harness = sportHost?.harness;
+      if (canonicalMutate && typeof updateWorkoutData === 'function') {
+        const ymdCanon = next?.session?.date || sessionDateYmd;
+        const sessCanon = next?.session;
+        if (sessCanon && (sessCanon.status === 'saved' || sessCanon.status === 'modified')) {
+          void (async () => {
+            const snap = (typeof getDataSnapshot === 'function' ? getDataSnapshot() : null) || {};
+            const checked = { ...(snap.checkedExercises || {}) };
+            const reps = { ...(snap.reps || {}) };
+            for (const ex of sessCanon.exercises || []) {
+              const key = `${ymdCanon}_${ex.id}`;
+              if (ex.checked) checked[key] = true;
+              const totalReps = Array.isArray(ex.sets)
+                ? ex.sets.reduce((acc, s) => acc + (Number(s.reps) || 0), 0)
+                : 0;
+              if (totalReps) reps[key] = String(totalReps);
+            }
+            await updateWorkoutData({ ...snap, checkedExercises: checked, reps });
+            if (sessCanon.status === 'saved' && window.__QUIET_QUEST__?.awardSportSessionXp) {
+              await window.__QUIET_QUEST__.awardSportSessionXp({
+                dateStr: ymdCanon,
+                amount: 10,
+                sourceKey: 'session',
+                origin: 'atmosphere-canonical'
+              });
+            }
+          })();
+        }
+        return;
+      }
       if (!isolatedMutations || !harness) return;
       const ymd = next?.session?.date || sessionDateYmd;
       const sess = next?.session;
@@ -615,7 +682,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         }
       }
     },
-    [isolatedMutations, sportHost, sessionDateYmd, sportFixture, sportBundle]
+    [isolatedMutations, canonicalMutate, sportHost, sessionDateYmd, sportFixture, sportBundle, updateWorkoutData, getDataSnapshot]
   );
 
   const handleRequestExceptional = useCallback(() => {
@@ -956,33 +1023,22 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     });
   };
 
-  const geomUndoRef = useRef(false);
   const patchSelectedGeometry = useCallback(
     (itemId, partial) => {
       const sc = getActiveScene(pack);
-      const recordUndo = !geomUndoRef.current;
-      geomUndoRef.current = true;
-      // coalesce continuous drag/resize into one undo step
-      window.clearTimeout(geomUndoRef._t);
-      geomUndoRef._t = window.setTimeout(() => {
-        geomUndoRef.current = false;
-      }, 400);
-      commitPack(
-        {
-          ...pack,
-          scenes: pack.scenes.map((s) =>
-            s.id !== sc.id
-              ? s
-              : {
-                  ...s,
-                  items: s.items.map((it) =>
-                    it.id === itemId && !it.locked ? { ...it, ...partial } : it
-                  )
-                }
-          )
-        },
-        { recordUndo }
-      );
+      commitPack({
+        ...pack,
+        scenes: pack.scenes.map((s) =>
+          s.id !== sc.id
+            ? s
+            : {
+                ...s,
+                items: s.items.map((it) =>
+                  it.id === itemId && !it.locked ? { ...it, ...partial } : it
+                )
+              }
+        )
+      });
     },
     [commitPack, pack]
   );
@@ -1006,6 +1062,8 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         onSelectItem={setSelectedItemId}
         onMoveItem={patchSelectedGeometry}
         onResizeItem={patchSelectedGeometry}
+        onGestureStart={undoGesture.begin}
+        onGestureEnd={undoGesture.end}
         studioPreview={studioPreview}
         logicalViewport={logicalViewport}
         stageScale={stageScale}
@@ -1109,7 +1167,17 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
                   privacyRedacted: true,
                   auth: { ...sportBundle.auth, privacyLocked: true, canMutate: false, allowPersist: false }
                 }
-              : sportBundle
+              : canonicalMutate && sportBundle
+                ? {
+                    ...sportBundle,
+                    auth: {
+                      ...(sportBundle.auth || {}),
+                      canMutate: true,
+                      allowPersist: true,
+                      reason: 'canonical-ephemeral-isolated-account'
+                    }
+                  }
+                : sportBundle
         }
         onOpenMediaConnection={() => setMediaStudioOpen(true)}
         unlockAppearance={unlockAppearance}
@@ -1389,15 +1457,14 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
               Live
             </button>
           </div>
+          <UndoGestureContext.Provider value={undoGesture}>
           <SceneStudio
             pack={pack}
             scene={scene}
             selectedItemId={selectedItemId}
             onSelectItem={setSelectedItemId}
             onChangePack={(p) => commitPack(p)}
-            onChangeScene={(s) =>
-              changeSceneCoalesced(s, selectedItemId ? `inspect:${selectedItemId}` : 'scene')
-            }
+            onChangeScene={(s) => changeSceneCoalesced(s)}
             onUndo={() => {
               setPack((p) => undoRef.current.undo(p));
               setDirty(true);
@@ -1429,6 +1496,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
             }}
             appLock={appLock}
           />
+          </UndoGestureContext.Provider>
         </>
       ) : null}
 

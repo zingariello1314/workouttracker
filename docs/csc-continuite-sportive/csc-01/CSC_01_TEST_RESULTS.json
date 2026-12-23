@@ -1,0 +1,283 @@
+{
+  "capturedAt": "2026-12-23T21:14:54.944Z",
+  "gitHead": "796b55957289fe24da65132c52d36231582e5f39",
+  "summary": {
+    "planned": 44,
+    "executed": 39,
+    "passed": 39,
+    "failed": 0,
+    "blocked": 3,
+    "notExecuted": 2
+  },
+  "tests": [
+    {
+      "id": "CJ-01",
+      "title": "CSC-0.1 cleanJustifications CJ-01 justification actuelle valide conservée",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-02",
+      "title": "CSC-0.1 cleanJustifications CJ-02 justification ancienne valide conservée",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-03",
+      "title": "CSC-0.1 cleanJustifications CJ-03 sans createdAt retirée",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-04",
+      "title": "CSC-0.1 cleanJustifications CJ-04 createdAt invalide retirée",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-05",
+      "title": "CSC-0.1 cleanJustifications CJ-05 motif legacy sick retiré",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-06",
+      "title": "CSC-0.1 cleanJustifications CJ-06 motif inconnu retiré",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-07",
+      "title": "CSC-0.1 cleanJustifications CJ-07 note conservée",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-08",
+      "title": "CSC-0.1 cleanJustifications CJ-08 champs supplémentaires conservés si valide",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-09",
+      "title": "CSC-0.1 cleanJustifications CJ-09 mélange valide + sans createdAt",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-10",
+      "title": "CSC-0.1 cleanJustifications CJ-10 justification + jour entraîné non strippée par clean",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-11/12",
+      "title": "CSC-0.1 cleanJustifications CJ-11/12 date future invalide et retirée",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-13",
+      "title": "CSC-0.1 cleanJustifications CJ-13 sans createdAt: brut conservé, mémoire filtrée, save durable vide la date",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CJ-14",
+      "title": "CSC-0.1 cleanJustifications CJ-14 stripJustificationsSupersededByActivity retire si activité",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "SV-01",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent SV-01 champ absent -> {}",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "SV-02",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent SV-02 champ vide objet reste vide",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "SV-03",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent SV-03 champ peuplé conservé",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "SV-04",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent SV-04 null traité comme absent",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "HW-01",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent HW-01 justifications seules ne comptent pas comme contenu",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "HW-02",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent HW-02 séance + justifications comptent",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "HW-03",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent HW-03 swaps seuls ne comptent pas",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "HW-04",
+      "title": "CSC-0.1 saveToDB / hasWorkoutContent HW-04 snapshots seuls ne comptent pas",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "SW-01",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak SW-01 swap supprime repos du jour",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "SW-02",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak SW-02 swap conserve maladie",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CA-01",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak CA-01 empreinte Recap inchangée après justification seule",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "CA-02",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak CA-02 empreinte analytics change après justification",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "RS-01",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak RS-01 repos planifié non justifié ne préserve pas le streak",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "RS-02",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak RS-02 justification repos préserve le streak",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "RS-03",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak RS-03 maladie ne préserve pas le streak",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "RR-01",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak RR-01 swap change le repos effectif",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "P7-01",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak P7-01 maladie calendrier sans séance ni feedback n alimente pas justification P7",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "P7-02",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak P7-02 feedback notes malade sans justification calendrier",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "P35-01",
+      "title": "CSC-0.1 swaps / rest / cache / P7 / P35 / streak P35-01 P35 n utilise pas dayJustifications.maladie",
+      "status": "passed",
+      "evidence": "unit-isolated-fixture"
+    },
+    {
+      "id": "IDB-01",
+      "title": "raw IDB isolated preserves invalid justifications across reload without React",
+      "status": "passed",
+      "evidence": "isolated-browser-idb"
+    },
+    {
+      "id": "DUMP-01",
+      "title": "readonly dump Chrome Default copy localhost:3001",
+      "status": "passed",
+      "evidence": "readonly-real-copy"
+    },
+    {
+      "id": "DUMP-02",
+      "title": "readonly dump remaining origins",
+      "status": "passed",
+      "evidence": "readonly-real-copy"
+    },
+    {
+      "id": "SCAN-01",
+      "title": "binary scan copied storage",
+      "status": "passed",
+      "evidence": "readonly-real-copy"
+    },
+    {
+      "id": "DRY-01",
+      "title": "recovery dry-run isolated fixture",
+      "status": "passed",
+      "evidence": "isolated-fixture"
+    },
+    {
+      "id": "HER-01",
+      "title": "heritage after counts unchanged",
+      "status": "passed",
+      "evidence": "readonly-real-copy"
+    },
+    {
+      "id": "UI-01",
+      "title": "isolated browser homepage load",
+      "status": "passed",
+      "evidence": "isolated-browser"
+    },
+    {
+      "id": "UI-02",
+      "title": "isolated browser justification DOM flow",
+      "status": "blocked",
+      "evidence": "isolated-browser",
+      "reason": "app lock visible; workout stores absent after Sport click; no real PIN used"
+    },
+    {
+      "id": "UI-03",
+      "title": "browser cache Recap after justification-only change",
+      "status": "blocked",
+      "evidence": "isolated-browser",
+      "reason": "same as UI-02"
+    },
+    {
+      "id": "UI-04",
+      "title": "swap UI scenarios",
+      "status": "not_executed",
+      "evidence": "none",
+      "reason": "blocked by UI-02; function-level SW-01/SW-02 executed"
+    },
+    {
+      "id": "PERF-01",
+      "title": "calendar/justification/recap timings",
+      "status": "blocked",
+      "evidence": "isolated-browser",
+      "reason": "homepage load measured only"
+    },
+    {
+      "id": "HIST-01",
+      "title": "P3.4 thursday-to-sunday revision isolated app scenario",
+      "status": "not_executed",
+      "evidence": "static+real-copy",
+      "reason": "real copy has 0 programRevisionLog and 17 day snapshots; isolated app scenario blocked"
+    }
+  ]
+}

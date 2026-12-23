@@ -4773,3 +4773,51 @@ Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
    |   ^
 26 |  
 27 |  /* Variables CSS pour thème dynamique (valeurs par défaut) */
+00:09:39 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+00:09:39 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+00:09:40 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+00:09:40 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+00:09:42 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+00:09:42 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+02:47:04 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+02:47:04 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+02:47:05 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+02:47:05 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+02:47:07 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+02:47:07 [vite] http proxy error at /api/garmin/status:
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)

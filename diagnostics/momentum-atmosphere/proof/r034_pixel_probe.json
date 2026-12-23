@@ -1,0 +1,380 @@
+{
+  "probe": {
+    "backend": "webgl2",
+    "pipeline": "fbo-bloom",
+    "silence": "1",
+    "level": "0.000",
+    "w": 1280,
+    "h": 720,
+    "attrs": {
+      "alpha": true,
+      "antialias": false,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": true,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "rgbPositive": 0,
+    "alphaPositive": 2,
+    "blackWithAlpha": 2,
+    "samples": [
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 0,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 0,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 0
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 0
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 159,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 159,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 89
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 89
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 319,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 319,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 179
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 179
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 479,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 479,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 269
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 269
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 639,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 639,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 359
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 359
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 799,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 799,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 449
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 449
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 959,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 959,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 539
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 539
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1119,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1119,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 629
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 629
+      },
+      {
+        "zone": "top",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1279,
+        "y": 8
+      },
+      {
+        "zone": "bot",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1279,
+        "y": 711
+      },
+      {
+        "zone": "left",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 8,
+        "y": 719
+      },
+      {
+        "zone": "right",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 1271,
+        "y": 719
+      },
+      {
+        "zone": "center",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0,
+        "x": 640,
+        "y": 360
+      },
+      {
+        "zone": "near-top-24",
+        "r": 1,
+        "g": 0,
+        "b": 0,
+        "a": 40,
+        "x": 640,
+        "y": 24
+      },
+      {
+        "zone": "near-top-48",
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 23,
+        "x": 640,
+        "y": 48
+      }
+    ]
+  },
+  "shotPath": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_pixel_probe_canvas.png",
+  "fullPath": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_pixel_probe_full.png"
+}

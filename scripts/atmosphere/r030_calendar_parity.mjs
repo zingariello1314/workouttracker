@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROOF = join(__dirname, '../../diagnostics/momentum-atmosphere/proof');
-const ORIGIN = process.env.R030_ORIGIN || 'http://127.0.0.1:3001';
+const ORIGIN = process.env.R030_ORIGIN || process.env.R034_HMR_ORIGIN || 'http://127.0.0.1:3001';
 mkdirSync(PROOF, { recursive: true });
 const PASSWORD = 'R030Cal!99';
 
@@ -20,7 +20,7 @@ function ymd(d) {
 }
 
 const today = ymd(new Date());
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await context.addInitScript(() => {
   window.__P8_RECIPE_ENABLE__ = true;

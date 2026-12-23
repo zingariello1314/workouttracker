@@ -1,0 +1,68 @@
+{
+  "mission": "R034-SECURITY-REPLAY",
+  "checks": [
+    {
+      "id": "origin_forbidden",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "id": "lab_session_browser_origin",
+      "ok": true,
+      "sessionOk": true,
+      "audioOn": true,
+      "ctrlOn": true,
+      "audioOff": true,
+      "captureStopped": true,
+      "staleStatus": 401,
+      "renewTokens": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "consent_audio_and_control_independent",
+      "ok": true,
+      "sessionOk": true,
+      "audioOn": true,
+      "ctrlOn": true,
+      "audioOff": true,
+      "captureStopped": true,
+      "staleStatus": 401,
+      "renewTokens": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "off_revocation_stops_capture",
+      "ok": true,
+      "sessionOk": true,
+      "audioOn": true,
+      "ctrlOn": true,
+      "audioOff": true,
+      "captureStopped": true,
+      "staleStatus": 401,
+      "renewTokens": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "stale_token_rejected",
+      "ok": true,
+      "sessionOk": true,
+      "audioOn": true,
+      "ctrlOn": true,
+      "audioOff": true,
+      "captureStopped": true,
+      "staleStatus": 401,
+      "renewTokens": [
+        true,
+        true
+      ]
+    }
+  ],
+  "ok": true,
+  "personalAccount": false
+}

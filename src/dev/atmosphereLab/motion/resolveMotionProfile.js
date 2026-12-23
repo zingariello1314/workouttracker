@@ -11,15 +11,36 @@ export const MOTION_PROFILES = Object.freeze(['economy', 'balanced', 'quality', 
  * @returns {'economy'|'balanced'|'quality'}
  */
 export function resolveEffectiveMotionProfile(raw, opts = {}) {
-  if (opts.reducedMotion) return 'economy';
+  // reducedMotion est un mode d’accessibilité distinct du profil Économie.
   const p = String(raw || 'balanced').toLowerCase();
   if (p === 'economy' || p === 'quality' || p === 'balanced') return p;
   if (p === 'auto') {
-    const fps = Number(opts.fpsHint);
-    if (Number.isFinite(fps) && fps > 0 && fps < 40) return 'economy';
-    if (Number.isFinite(fps) && fps >= 55) return 'quality';
-    return 'balanced';
+    return nextAutoMotionProfile(opts.currentProfile || 'balanced', opts.fpsHint);
   }
+  return 'balanced';
+}
+
+/**
+ * Auto sous charge : descente rapide, remontée plus exigeante (hystérésis).
+ * Évite le yo-yo qualité autour des seuils 40/55 fps.
+ */
+export function nextAutoMotionProfile(current, fpsHint) {
+  const cur =
+    current === 'economy' || current === 'quality' || current === 'balanced' ? current : 'balanced';
+  const fps = Number(fpsHint);
+  if (!Number.isFinite(fps) || fps <= 0) return cur;
+  if (cur === 'quality') {
+    if (fps < 32) return 'economy';
+    if (fps < 42) return 'balanced';
+    return 'quality';
+  }
+  if (cur === 'economy') {
+    if (fps >= 58) return 'quality';
+    if (fps >= 50) return 'balanced';
+    return 'economy';
+  }
+  if (fps < 36) return 'economy';
+  if (fps >= 58) return 'quality';
   return 'balanced';
 }
 

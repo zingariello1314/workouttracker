@@ -268,8 +268,12 @@ void main(){
 
   c = tonemap(c * (0.82 + u_treble * 0.22 + u_mid * 0.08));
   float alpha = clamp(max(max(aCore, aCorona), max(aHalo, aAmb + filament + ribbon * 0.5)) * mask, 0.0, 1.0);
-  /* Contrat premultiplied : canvas WebGL créé avec premultipliedAlpha:true */
-  outColor = vec4(c * alpha, alpha);
+  /* R034 : c already includes intensity. Re-multiplying c*alpha crushed 8-bit RGB
+     into a black veil (alpha>0, RGB=0). Keep chromatic straight color, then premultiply. */
+  float peak = max(max(c.r, c.g), c.b);
+  vec3 straight = peak > 1e-4 ? clamp(c / peak, 0.0, 1.0) : col;
+  straight = mix(col, straight, smoothstep(0.015, 0.10, peak));
+  outColor = vec4(straight * alpha, alpha);
 }`;
 
 function compile(gl, type, src) {
@@ -331,8 +335,9 @@ export function createEdgeWebglRenderer(canvas) {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
-    /* Lecture pixels / preuves R033 — nécessaire pour readPixels fiable hors frame */
-    preserveDrawingBuffer: true,
+    /* Production : pas de preserveDrawingBuffer (coût permanent).
+       Les preuves lisent pendant la frame via captureDiagGrid. */
+    preserveDrawingBuffer: false,
     powerPreference: 'high-performance'
   });
   if (!gl) return { ok: false, backend: 'none' };
@@ -431,13 +436,57 @@ export function createEdgeWebglRenderer(canvas) {
     premium = null;
   }
 
+  const captureDiagGrid = () => {
+    if (canvas.dataset.diagRead !== '1') return;
+    const w = canvas.width;
+    const h = canvas.height;
+    if (!w || !h) return;
+    const pix = new Uint8Array(4);
+    const pts = [];
+    for (let i = 0; i <= 8; i += 1) {
+      const t = i / 8;
+      pts.push(['top', t * (w - 1), 28]);
+      pts.push(['bot', t * (w - 1), h - 29]);
+      pts.push(['left', 28, t * (h - 1)]);
+      pts.push(['right', w - 29, t * (h - 1)]);
+    }
+    pts.push(['center', w / 2, h / 2]);
+    pts.push(['band24', w / 2, 24]);
+    pts.push(['band40', w / 2, 40]);
+    pts.push(['near6', w / 2, 6]);
+    const samples = [];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    for (const [zone, x, y] of pts) {
+      gl.readPixels(Math.floor(x), Math.floor(h - 1 - y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pix);
+      samples.push({
+        zone,
+        x: Math.floor(x),
+        y: Math.floor(y),
+        r: pix[0],
+        g: pix[1],
+        b: pix[2],
+        a: pix[3]
+      });
+    }
+    canvas._atmDiagGrid = {
+      at: performance.now(),
+      pipeline: canvas.dataset.pipeline || null,
+      format: premium?.targetFormat?.() || null,
+      samples
+    };
+  };
+
   let lost = false;
   const onLost = (e) => {
     e.preventDefault();
     lost = true;
+    canvas.dataset.contextLost = '1';
   };
   const onRestored = () => {
     lost = false;
+    canvas.dataset.contextLost = '0';
+    canvas.dataset.contextRestored = '1';
+    canvas.dispatchEvent(new CustomEvent('atm-edge-context-restored'));
   };
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
@@ -474,6 +523,7 @@ export function createEdgeWebglRenderer(canvas) {
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         canvas.dataset.pipeline = 'clear';
+        captureDiagGrid();
         return;
       }
 
@@ -504,6 +554,8 @@ export function createEdgeWebglRenderer(canvas) {
         });
         if (ok) {
           canvas.dataset.pipeline = useLiquid ? 'fbo-liquid' : 'fbo-bloom';
+          canvas.dataset.fboFormat = premium.targetFormat?.() || '';
+          captureDiagGrid();
           return;
         }
       }
@@ -514,6 +566,7 @@ export function createEdgeWebglRenderer(canvas) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       drawSource(params);
       canvas.dataset.pipeline = 'analytic';
+      captureDiagGrid();
     },
     destroy() {
       canvas.removeEventListener('webglcontextlost', onLost);

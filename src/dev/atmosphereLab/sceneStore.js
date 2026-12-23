@@ -167,9 +167,28 @@ export function createUndoStack(limit = 40, { coalesceMs = 450 } = {}) {
   const future = [];
   let lastKey = null;
   let lastAt = 0;
+  let gestureOpen = false;
   return {
+    beginGesture(pack) {
+      if (gestureOpen) return;
+      past.push(JSON.stringify(pack));
+      if (past.length > limit) past.shift();
+      future.length = 0;
+      lastKey = null;
+      lastAt = Date.now();
+      gestureOpen = true;
+    },
+    endGesture() {
+      gestureOpen = false;
+      lastKey = null;
+    },
     push(pack, { coalesceKey = null } = {}) {
       const now = Date.now();
+      if (gestureOpen) {
+        lastAt = now;
+        future.length = 0;
+        return;
+      }
       if (
         coalesceKey &&
         coalesceKey === lastKey &&

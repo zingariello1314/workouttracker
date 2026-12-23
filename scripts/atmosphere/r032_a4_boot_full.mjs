@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROOF = join(__dirname, '../../diagnostics/momentum-atmosphere/proof');
-const ORIGIN = process.env.R032_ORIGIN || 'http://127.0.0.1:3001';
+const ORIGIN = process.env.R032_ORIGIN || process.env.R034_HMR_ORIGIN || 'http://127.0.0.1:3001';
 mkdirSync(PROOF, { recursive: true });
 
 const report = {
@@ -22,6 +22,7 @@ const step = (name, data = {}) => report.steps.push({ name, ...data });
 
 const userDataDir = mkdtempSync(join(tmpdir(), 'r032-a4-'));
 const ctx = await chromium.launchPersistentContext(userDataDir, {
+  channel: 'chrome',
   headless: true,
   viewport: { width: 1280, height: 800 },
   args: ['--disable-dev-shm-usage']

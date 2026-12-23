@@ -1,0 +1,28 @@
+{
+  "mission": "R034-MOTION-PROFILE",
+  "checks": [
+    {
+      "id": "reduced_motion_keeps_quality_profile",
+      "ok": true,
+      "profile": "quality",
+      "reduced": "1",
+      "pipeline": "fbo-bloom"
+    },
+    {
+      "id": "economy_profile_without_reduced_motion",
+      "ok": true,
+      "profile": "economy",
+      "reduced": "0",
+      "pipeline": "analytic"
+    },
+    {
+      "id": "auto_profile_resolves_runtime",
+      "ok": true,
+      "profile": "quality",
+      "reduced": "0",
+      "pipeline": "fbo-bloom"
+    }
+  ],
+  "ok": true,
+  "endedAt": "2026-12-23T21:35:00.583Z"
+}

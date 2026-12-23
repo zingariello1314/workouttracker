@@ -49,7 +49,9 @@ export function useStagePointerGeometry({
   snapEnabled,
   onSelectItem,
   onMoveItem,
-  onResizeItem
+  onResizeItem,
+  onGestureStart,
+  onGestureEnd
 }) {
   const dragRef = useRef(null);
   const rafRef = useRef(0);
@@ -122,6 +124,7 @@ export function useStagePointerGeometry({
           if (dist < DRAG_ACTIVATE_PX) return;
           d.mode = 'move';
           d.moved = true;
+          onGestureStart?.();
           try {
             ev.preventDefault();
           } catch {
@@ -156,6 +159,7 @@ export function useStagePointerGeometry({
           rafRef.current = 0;
         }
         flushGeom();
+        if (d?.moved) onGestureEnd?.();
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
         window.removeEventListener('pointercancel', onUp);
@@ -166,7 +170,7 @@ export function useStagePointerGeometry({
       window.addEventListener('pointerup', onUp);
       window.addEventListener('pointercancel', onUp);
     },
-    [editMode, flushGeom, onSelectItem, sceneItems, scheduleGeom, snapEnabled, stageRef]
+    [editMode, flushGeom, onGestureEnd, onGestureStart, onSelectItem, sceneItems, scheduleGeom, snapEnabled, stageRef]
   );
 
   const beginResize = useCallback(
@@ -206,6 +210,7 @@ export function useStagePointerGeometry({
         w: Math.max(1, rect.width),
         h: Math.max(1, rect.height)
       };
+      onGestureStart?.();
       const onMove = (ev) => {
         const d = dragRef.current;
         if (!d || d.mode !== 'resize' || d.id !== item.id) return;
@@ -262,6 +267,7 @@ export function useStagePointerGeometry({
           rafRef.current = 0;
         }
         flushGeom();
+        onGestureEnd?.();
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
         window.removeEventListener('pointercancel', onUp);
@@ -271,7 +277,7 @@ export function useStagePointerGeometry({
       window.addEventListener('pointerup', onUp);
       window.addEventListener('pointercancel', onUp);
     },
-    [editMode, flushGeom, scheduleGeom, stageRef]
+    [editMode, flushGeom, onGestureEnd, onGestureStart, scheduleGeom, stageRef]
   );
 
   return { guides, beginPointerMove, beginResize };

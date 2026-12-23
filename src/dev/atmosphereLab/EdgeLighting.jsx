@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createEdgeAudioMod } from './edge/edgeAudioMod';
 import { applyEdgeAudioProfile } from './edge/edgeStyleAudio';
 import { createEdgeWebglRenderer } from './edge/edgeWebglRenderer';
 import { edgeStyleMeta, resolveEdgeStyleKey } from './edge/edgeStyles';
 import { getAtmosphereMotion, motionPresence, notePlaybackMotion } from './motion/atmosphereMotion';
+import { nextAutoMotionProfile } from './motion/resolveMotionProfile';
 
 /**
  * Edge Lighting IAE-01 — WebGL2 SDF/FBM (prioritaire) + fallback Canvas 2D.
@@ -37,6 +38,7 @@ export default function EdgeLighting({
   const ref = useRef(null);
   const levelRef = useRef(audioLevel);
   const bandsRef = useRef(bands);
+  const [restoreKey, setRestoreKey] = useState(0);
   levelRef.current = audioLevel;
   bandsRef.current = bands;
 
@@ -54,11 +56,9 @@ export default function EdgeLighting({
     let lastTs = performance.now();
     let skipTick = 0;
     let profile =
-      reducedMotion
-        ? 'economy'
-        : motionProfile === 'quality' || motionProfile === 'economy'
-          ? motionProfile
-          : 'balanced';
+      motionProfile === 'quality' || motionProfile === 'economy'
+        ? motionProfile
+        : 'balanced';
     let fpsEma = 60;
     let fpsSamples = 0;
 
@@ -194,7 +194,7 @@ export default function EdgeLighting({
       fpsEma = fpsEma * 0.9 + instFps * 0.1;
       fpsSamples += 1;
       if (motionProfile === 'auto' && !reducedMotion && fpsSamples % 45 === 0) {
-        const next = fpsEma < 40 ? 'economy' : fpsEma >= 55 ? 'quality' : 'balanced';
+        const next = nextAutoMotionProfile(profile, fpsEma);
         if (next !== profile) {
           profile = next;
           resize();
@@ -242,6 +242,7 @@ export default function EdgeLighting({
       });
 
       liveCanvas.dataset.motionProfile = profile;
+      liveCanvas.dataset.reducedMotion = reducedMotion ? '1' : '0';
       liveCanvas.dataset.fpsHint = String(Math.round(fpsEma));
       liveCanvas.dataset.level = mod.energy.toFixed(3);
       liveCanvas.dataset.env = mod.energy.toFixed(3);
@@ -342,13 +343,17 @@ export default function EdgeLighting({
     };
 
     raf = requestAnimationFrame(draw);
+    const onRestored = () => setRestoreKey((k) => k + 1);
+    liveCanvas.addEventListener('atm-edge-context-restored', onRestored);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      liveCanvas.removeEventListener('atm-edge-context-restored', onRestored);
       glRenderer?.destroy?.();
       audioMod.reset();
     };
   }, [
+    restoreKey,
     enabled,
     styleKey,
     intensity,

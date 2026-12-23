@@ -1,0 +1,91 @@
+{
+  "mission": "R034",
+  "exportedAt": "2026-12-23T21:36:00.000Z",
+  "activation": "HOLD",
+  "commits": "none",
+  "personalMutations": false,
+  "build": {
+    "origin": "http://127.0.0.1:4173",
+    "hmrOrigin": "http://127.0.0.1:3001",
+    "api": "http://127.0.0.1:8000",
+    "browser": "chrome-channel",
+    "gpu": "ANGLE NVIDIA GeForce RTX 4060 Laptop GPU",
+    "swiftShader": false
+  },
+  "lfsVideos": {
+    "epicBytes": 21388192,
+    "pointer": false,
+    "fallback": "LabBackground HEAD <500B or decode error → FALLBACK_BG",
+    "install": "git lfs checkout -- public/welcome-videos/"
+  },
+  "lot1": {
+    "r033Predicate": "p.a > 8 || luma > 8",
+    "r033Contradiction": "midEdge RGBA(0,0,0,0); deepEdge RGB=0 alpha>0",
+    "causes": [
+      "weak_predicate",
+      "sample_y6_outside_sdf",
+      "shader_double_premultiply_c_times_alpha",
+      "read_outside_frame_with_preserveDrawingBuffer"
+    ],
+    "pixelProbeBeforeFix": "proof/r034_pixel_probe.json",
+    "edgeVerify": {
+      "file": "r034_edge_verify.json",
+      "passed": 18,
+      "failed": 0,
+      "preserveDrawingBuffer": false,
+      "ambientExample": [35, 34, 28, 42]
+    }
+  },
+  "lot2": {
+    "spotify": {
+      "state": "paused",
+      "title": "Ça t'oublie quand tu cannes",
+      "artist": "Jul",
+      "positionMs": 87609,
+      "durationMs": 201000
+    },
+    "clockDeterministic": "proof/r034_clock_sync.json",
+    "native": "proof/r034_native_music.json",
+    "nativeComplete": false,
+    "seekUi": false,
+    "wasapi": { "mode": "loopback", "signal": "silence", "energy": 0 },
+    "lrclib": 200,
+    "coverFlow": "Historique local · pas une file Spotify"
+  },
+  "lot3": {
+    "preflight": "proof/r034_perf_preflight.json",
+    "infrastructureReady": true,
+    "immersiveReady": false,
+    "soakReady": false,
+    "soak30": "not_started",
+    "motion": "proof/r034_motion_profile.json"
+  },
+  "lot4": {
+    "qq": "proof/r034_qq_canonical.json",
+    "isolatedUser": "r034_qq_my0nf9jk",
+    "userId": "e90243d4c7b370d9389d61c7fd952378",
+    "xp": "0→10",
+    "calendar": "proof/r034_calendar_parity.json"
+  },
+  "lot5": {
+    "studioPlayersA4": "proof/r034_studio_players_a4.json",
+    "playersRendered": "35/35",
+    "lyricsFont": "Oswald, sans-serif",
+    "a4": "proof/r034_a4_boot_full.json",
+    "activation": "HOLD"
+  },
+  "lot6": {
+    "security": "proof/r034_security_replay.json",
+    "ok": true
+  },
+  "openDependencies": [
+    "DEP_SPOTIFY_PLAYING",
+    "SEEK_UI_TO_GSMTC",
+    "CLOCK_V3_NATIVE_LIVE",
+    "WASAPI_ENERGY_TO_EDGE",
+    "SOAK_30_IMMERSIVE",
+    "LIQUID_DT_CAMPAIGN",
+    "SMART_GUIDES_DOM",
+    "A4_ACTIVATION_HOLD"
+  ]
+}

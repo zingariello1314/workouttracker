@@ -1,0 +1,88 @@
+{
+  "mission": "R034-QQ-CANONICAL",
+  "personalAccount": false,
+  "isolatedServerAccount": true,
+  "origin": "http://127.0.0.1:4173",
+  "ok": true,
+  "checks": [
+    {
+      "id": "isolated_account_authenticated",
+      "ok": true,
+      "username": "r034_qq_my0nf9jk",
+      "email": "r034_qq_my0nf9jk@r034.local",
+      "userId": "e90243d4c7b370d9389d61c7fd952378",
+      "personal": false
+    },
+    {
+      "id": "program_seeded_isolated_scope",
+      "ok": true,
+      "scope": "user-e90243d4c7b370d9389d61c7fd952378",
+      "today": "2026-12-23"
+    },
+    {
+      "id": "quietquest_engine_live",
+      "ok": true,
+      "present": true,
+      "engine": "updateUserXP",
+      "userId": "e90243d4c7b370d9389d61c7fd952378"
+    },
+    {
+      "id": "widget_check_and_save_clicked",
+      "ok": true,
+      "disabled": false,
+      "save": true
+    },
+    {
+      "id": "widget_action_persisted_canonical",
+      "ok": true,
+      "checked": {
+        "2026-12-23_901": true
+      },
+      "xp": 10,
+      "today": "2026-12-23"
+    },
+    {
+      "id": "quietquest_canonical_award",
+      "ok": true,
+      "beforeXp": 0,
+      "afterXp": 10
+    },
+    {
+      "id": "no_double_award",
+      "ok": true,
+      "afterSave": 10,
+      "afterDup": 10
+    },
+    {
+      "id": "reload_persists",
+      "ok": true,
+      "checked": {
+        "2026-12-23_901": true
+      },
+      "xp": 10,
+      "widget": "‹\nAujourd'hui\n2026-12-23\n›\nHier\nAujourd'hui\nChoisir une date\nPush\n2026-12-23 · 1/1\nPROGRAMME\n✓\nDips R034\n3 × 8\n+ Exceptionnel\nEnregistrer aujourd'hui",
+      "today": "2026-12-23"
+    },
+    {
+      "id": "calendar_widget_present_after_session",
+      "ok": true,
+      "present": true,
+      "text": "Calendrier Sport\nCanonique · user-e90243d4c7b370d9389d61c7fd952378\nCANONIQUE\n1 mois\n2 mois\n3 mois\n4 mois\n6 mois\n8 mois\nAuto\nVertical\nEn-tête compact\nEn-tête standard\nEn-tête détaillé\nMarqueurs compact\nMarqueurs standard\nMarqueurs détaillé\nS",
+      "marked": true
+    },
+    {
+      "id": "sport_today_shows_canonical_exercise",
+      "ok": true,
+      "hasDips": true,
+      "hasToday": true,
+      "snippet": "Momentum - Home Page\n\nWelcome to Momentum. You can navigate to the Dashboard by swiping down on this page, scrolling down with your mouse wheel, or by pressing the 'D' key on your keyboard. Alternatively, use the navigation buttons at the top of the page to access different secti",
+      "today": "2026-12-23"
+    },
+    {
+      "id": "contextdb_refresh_without_f5",
+      "ok": true,
+      "widgetHasNew": true,
+      "widget": "‹\nAujourd'hui\n2026-12-23\n›\nHier\nAujourd'hui\nChoisir une date\nPull\n2026-12-23 · 0/1\nPROGRAMME\n○\nTractions R034\n4 × 6\n+ Exceptionnel\nEnregistrer aujourd'hui"
+    }
+  ]
+}

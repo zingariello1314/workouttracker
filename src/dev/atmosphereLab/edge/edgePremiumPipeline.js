@@ -32,37 +32,47 @@ function link(gl, vsSrc, fsSrc) {
   return p;
 }
 
-function makeTarget(gl, w, h) {
+function makeTarget(gl, w, h, forceRgba8 = false) {
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
   const fbo = gl.createFramebuffer();
-  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-  const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  if (!ok) {
-    // Fallback RGBA8
+  const attach = (internal, type) => {
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, type, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return ok;
+  };
+  let format = 'rgba16f';
+  if (forceRgba8 || !attach(gl.RGBA16F, gl.HALF_FLOAT)) {
+    attach(gl.RGBA, gl.UNSIGNED_BYTE);
+    format = 'rgba8';
   }
-  return { tex, fbo, w, h };
+  return { tex, fbo, w, h, format };
 }
 
-function resizeTarget(gl, target, w, h) {
+function resizeTarget(gl, target, w, h, forceRgba8 = false) {
   if (target.w === w && target.h === h) return target;
-  gl.bindTexture(gl.TEXTURE_2D, target.tex);
-  try {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
-  } catch {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const attach = (internal, type) => {
+    gl.bindTexture(gl.TEXTURE_2D, target.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, type, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target.tex, 0);
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return ok;
+  };
+  if (forceRgba8 || target.format === 'rgba8' || !attach(gl.RGBA16F, gl.HALF_FLOAT)) {
+    attach(gl.RGBA, gl.UNSIGNED_BYTE);
+    target.format = 'rgba8';
+  } else {
+    target.format = 'rgba16f';
   }
   target.w = w;
   target.h = h;
@@ -99,13 +109,14 @@ vec3 tonemap(vec3 x){
   return clamp((x*(a*x+b))/(x*(c*x+d)+e),0.0,1.0);
 }
 void main(){
-  vec4 src = texture(u_src, v_uv); /* pré-multiplié */
-  vec4 bl = texture(u_bloom, v_uv); /* pré-multiplié */
+  vec4 src = texture(u_src, v_uv);
+  vec4 bl = texture(u_bloom, v_uv);
+  float srcLum = max(max(src.r, src.g), src.b);
   float blLum = max(max(bl.r, bl.g), bl.b);
-  /* Le bloom diffuse la lumière ; il ne doit PAS opacifier le centre via bl.a flouté. */
   vec3 hdr = src.rgb + bl.rgb * u_bloomAmt;
-  float a = clamp(src.a + blLum * u_bloomAmt * 0.28 * (0.25 + src.a), 0.0, 0.92);
-  if (src.a < 0.004 && blLum < 0.018) {
+  float bloomCover = (blLum >= 0.012) ? blLum * u_bloomAmt * 0.28 * (0.25 + src.a) : 0.0;
+  float a = clamp(src.a + bloomCover, 0.0, 0.92);
+  if (src.a < 0.004 && srcLum < 0.012 && blLum < 0.018) {
     outColor = vec4(0.0);
     return;
   }
@@ -126,7 +137,9 @@ void main(){
   /* Masque périphérique : empêche l’accumulation au centre */
   float edgeDist = min(min(v_uv.x, 1.0 - v_uv.x), min(v_uv.y, 1.0 - v_uv.y));
   float rim = 1.0 - smoothstep(0.04, 0.22, edgeDist);
-  outColor = min(d * u_dissipate * mix(0.15, 1.0, rim), vec4(1.15));
+  /* Dissipation indépendante du framerate : u_dissipate est calibré à 60 Hz. */
+  float diss = pow(max(u_dissipate, 0.0001), max(u_dt, 0.001) * 60.0);
+  outColor = min(d * diss * mix(0.15, 1.0, rim), vec4(1.15));
 }`;
 
 const DYE_SPLAT = `#version 300 es
@@ -173,8 +186,16 @@ void main(){
  */
 export function createPremiumPasses(gl, deps) {
   const { quadBuf, drawSource } = deps;
+  const forceRgba8 = Boolean(
+    deps.forceRgba8 ||
+      (typeof window !== 'undefined' &&
+        (window.__ATM_EDGE_FORCE_RGBA8__ ||
+          new URLSearchParams(window.location.search).get('edgeRgba8') === '1'))
+  );
   let ext = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
-  void ext;
+  if (!ext) {
+    /* Pas d’extension float : le fallback RGBA8 de makeTarget prend le relais. */
+  }
 
   let blurProg;
   let compProg;
@@ -222,20 +243,20 @@ export function createPremiumPasses(gl, deps) {
     const bh = Math.max(32, Math.floor(h * bloomScale));
     const dw = Math.max(64, Math.floor(w * 0.45));
     const dh = Math.max(64, Math.floor(h * 0.45));
-    if (!src) src = makeTarget(gl, w, h);
-    else resizeTarget(gl, src, w, h);
-    if (!bloomA) bloomA = makeTarget(gl, bw, bh);
-    else resizeTarget(gl, bloomA, bw, bh);
-    if (!bloomB) bloomB = makeTarget(gl, bw, bh);
-    else resizeTarget(gl, bloomB, bw, bh);
-    if (!dyeA) dyeA = makeTarget(gl, dw, dh);
-    else resizeTarget(gl, dyeA, dw, dh);
-    if (!dyeB) dyeB = makeTarget(gl, dw, dh);
-    else resizeTarget(gl, dyeB, dw, dh);
-    if (!velA) velA = makeTarget(gl, dw, dh);
-    else resizeTarget(gl, velA, dw, dh);
-    if (!velB) velB = makeTarget(gl, dw, dh);
-    else resizeTarget(gl, velB, dw, dh);
+    if (!src) src = makeTarget(gl, w, h, forceRgba8);
+    else resizeTarget(gl, src, w, h, forceRgba8);
+    if (!bloomA) bloomA = makeTarget(gl, bw, bh, forceRgba8);
+    else resizeTarget(gl, bloomA, bw, bh, forceRgba8);
+    if (!bloomB) bloomB = makeTarget(gl, bw, bh, forceRgba8);
+    else resizeTarget(gl, bloomB, bw, bh, forceRgba8);
+    if (!dyeA) dyeA = makeTarget(gl, dw, dh, forceRgba8);
+    else resizeTarget(gl, dyeA, dw, dh, forceRgba8);
+    if (!dyeB) dyeB = makeTarget(gl, dw, dh, forceRgba8);
+    else resizeTarget(gl, dyeB, dw, dh, forceRgba8);
+    if (!velA) velA = makeTarget(gl, dw, dh, forceRgba8);
+    else resizeTarget(gl, velA, dw, dh, forceRgba8);
+    if (!velB) velB = makeTarget(gl, dw, dh, forceRgba8);
+    else resizeTarget(gl, velB, dw, dh, forceRgba8);
   };
 
   const drawTo = (fbo, w, h, fn) => {
@@ -246,10 +267,12 @@ export function createPremiumPasses(gl, deps) {
 
   return {
     ok: true,
+    forceRgba8,
+    targetFormat: () => src?.format || (forceRgba8 ? 'rgba8' : 'rgba16f'),
     ensure,
     runLiquid(params) {
       if (!dyeA || !velA) return;
-      const dt = Math.min(0.033, params.dt || 0.016);
+      const dt = Math.min(0.05, Math.max(0.001, params.dt || 0.016));
       const readVel = velFlip ? velB : velA;
       const writeVel = velFlip ? velA : velB;
       drawTo(writeVel.fbo, writeVel.w, writeVel.h, () => {
@@ -315,7 +338,10 @@ export function createPremiumPasses(gl, deps) {
           gl.uniform2f(gl.getUniformLocation(splatProg, 'u_point'), point[0], point[1]);
           gl.uniform3f(gl.getUniformLocation(splatProg, 'u_color'), rgb[0], rgb[1], rgb[2]);
           gl.uniform1f(gl.getUniformLocation(splatProg, 'u_radius'), 0.025 + (params.bass || 0) * 0.03);
-          gl.uniform1f(gl.getUniformLocation(splatProg, 'u_force'), Math.min(0.55, force));
+          gl.uniform1f(
+            gl.getUniformLocation(splatProg, 'u_force'),
+            Math.min(0.55, force * Math.min(2, dt * 60))
+          );
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         });
         dyeFlip = !dyeFlip;

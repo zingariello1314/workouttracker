@@ -1,0 +1,176 @@
+{
+  "round": "R030",
+  "origin": "http://127.0.0.1:3001",
+  "ident": {
+    "ok": true,
+    "username": "r030_cal_my0nad3y",
+    "email": "r030_cal_my0nad3y@r030.local",
+    "userId": "314b83adf09ee05a99606576ebb81109"
+  },
+  "seed": {
+    "ok": true,
+    "scope": "user-314b83adf09ee05a99606576ebb81109",
+    "workoutDay": "2026-12-22",
+    "restDay": "2026-12-21",
+    "emptyDay": "2026-12-16",
+    "stretchDay": "2026-12-20",
+    "runDay": "2026-12-19",
+    "gtgDay": "2026-12-18",
+    "mixDay": "2026-12-17",
+    "restJust": "repos"
+  },
+  "cellProbe": {
+    "rest": null,
+    "empty": null,
+    "domRest": 1,
+    "sampleDates": [],
+    "restDay": "2026-12-21"
+  },
+  "expected": {
+    "byDay": {
+      "workoutDay": {
+        "date": "2026-12-22",
+        "kinds": [
+          "workout"
+        ],
+        "colors": [
+          "#ff5c00"
+        ]
+      },
+      "restDay": {
+        "date": "2026-12-21",
+        "kinds": [],
+        "colors": []
+      },
+      "emptyDay": {
+        "date": "2026-12-16",
+        "kinds": [],
+        "colors": []
+      },
+      "stretchDay": {
+        "date": "2026-12-20",
+        "kinds": [
+          "stretch"
+        ],
+        "colors": [
+          "#ec4899"
+        ]
+      },
+      "runDay": {
+        "date": "2026-12-19",
+        "kinds": [
+          "momentumRun"
+        ],
+        "colors": [
+          "#ff5c00"
+        ]
+      },
+      "gtgDay": {
+        "date": "2026-12-18",
+        "kinds": [
+          "gtg"
+        ],
+        "colors": [
+          "#16a34a"
+        ]
+      },
+      "mixDay": {
+        "date": "2026-12-17",
+        "kinds": [
+          "workout",
+          "stretch"
+        ],
+        "colors": [
+          "#ff5c00",
+          "#ec4899"
+        ]
+      }
+    },
+    "garminStatus": {
+      "checkedTrue": 2,
+      "dayCount": 2,
+      "firstDay": "2026-12-17",
+      "lastDay": "2026-12-22"
+    }
+  },
+  "observations": [
+    {
+      "mode": "compact",
+      "present": true,
+      "markersMode": "compact",
+      "kinds": [
+        "empty",
+        "intensity",
+        "rest",
+        "future"
+      ],
+      "stripeColors": [
+        "rgb(255, 92, 0)",
+        "rgb(22, 163, 74)"
+      ],
+      "statsText": "2 séances · 3 j. entraî. · 64 reps",
+      "restCells": 1,
+      "emptyCells": 20
+    },
+    {
+      "mode": "standard",
+      "present": true,
+      "markersMode": "standard",
+      "kinds": [
+        "empty",
+        "intensity",
+        "rest",
+        "future"
+      ],
+      "stripeColors": [
+        "rgb(255, 92, 0)",
+        "rgb(22, 163, 74)"
+      ],
+      "statsText": "2 séances · 3 j. entraî. · 64 reps",
+      "restCells": 1,
+      "emptyCells": 20
+    },
+    {
+      "mode": "detailed",
+      "present": true,
+      "markersMode": "detailed",
+      "kinds": [
+        "empty",
+        "intensity",
+        "rest",
+        "future"
+      ],
+      "stripeColors": [
+        "rgb(255, 92, 0)",
+        "rgb(236, 72, 153)",
+        "rgb(22, 163, 74)"
+      ],
+      "statsText": "2 séances · 3 j. entraî. · 64 reps",
+      "restCells": 1,
+      "emptyCells": 20
+    }
+  ],
+  "checks": {
+    "hasRest": true,
+    "restVsEmpty": true,
+    "hasWorkoutStripe": true,
+    "hasStretch": true,
+    "hasGtg": true,
+    "hasRun": true,
+    "statsOk": true,
+    "expectedKinds": [
+      "workout",
+      "stretch",
+      "momentumRun",
+      "gtg"
+    ],
+    "kindsAll": [
+      "empty",
+      "intensity",
+      "rest",
+      "future"
+    ],
+    "sleepNote": "sommeil uniquement si Garmin sleep dans le modèle — absent ici (pas inventé)"
+  },
+  "ok": true
+}

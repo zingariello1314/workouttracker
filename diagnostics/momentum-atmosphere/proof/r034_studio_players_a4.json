@@ -1,0 +1,453 @@
+{
+  "mission": "R034-STUDIO-PLAYERS-A4",
+  "activation": "HOLD",
+  "checks": [
+    {
+      "id": "players_families_sizes_rendered",
+      "ok": true,
+      "rendered": 35,
+      "total": 35,
+      "sample": [
+        {
+          "family": "floating",
+          "size": "horizontal",
+          "present": true,
+          "layout": "floating",
+          "w": 662,
+          "h": 126,
+          "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+        },
+        {
+          "family": "floating",
+          "size": "vertical",
+          "present": true,
+          "layout": "floating",
+          "w": 259,
+          "h": 378,
+          "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+        },
+        {
+          "family": "floating",
+          "size": "square",
+          "present": true,
+          "layout": "floating",
+          "w": 403,
+          "h": 252,
+          "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+        },
+        {
+          "family": "floating",
+          "size": "compact",
+          "present": true,
+          "layout": "floating",
+          "w": 317,
+          "h": 72,
+          "text": "Ça t'oublie quand tu cannes\nJul\nCmd"
+        },
+        {
+          "family": "floating",
+          "size": "xl",
+          "present": true,
+          "layout": "floating",
+          "w": 893,
+          "h": 216,
+          "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n1:27\n3:21\n⏮\nCmd\n⏭"
+        },
+        {
+          "family": "liquid-glass",
+          "size": "horizontal",
+          "present": true,
+          "layout": "liquid-glass",
+          "w": 662,
+          "h": 126,
+          "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n1:27\n3:21\n⏮\nCmd\n⏭"
+        }
+      ]
+    },
+    {
+      "id": "studio_chrome_present",
+      "ok": true,
+      "studioOpen": true
+    },
+    {
+      "id": "lyrics_font_applied",
+      "ok": true,
+      "present": true,
+      "fontFamily": "Oswald, sans-serif",
+      "applied": true
+    },
+    {
+      "id": "date_typo_independent_of_lyrics",
+      "ok": true,
+      "lyricsFont": "Oswald, sans-serif",
+      "datePresent": true,
+      "lyricsStillOswald": true
+    },
+    {
+      "id": "studio_drag_and_guides",
+      "ok": true,
+      "dragged": true,
+      "guidesDuringDrag": false
+    },
+    {
+      "id": "undo_long_drag_one_transaction",
+      "ok": true,
+      "afterDrag": {
+        "left": "36.3333%",
+        "top": "72%"
+      },
+      "afterUndo": {
+        "left": "28%",
+        "top": "70%"
+      }
+    },
+    {
+      "id": "studio_escape_deselect",
+      "ok": true,
+      "selected": false
+    },
+    {
+      "id": "studio_import_export_visible",
+      "ok": true,
+      "hasItems": true,
+      "schema": 6
+    },
+    {
+      "id": "a4_experimental_boot_opened",
+      "ok": true,
+      "lab": true,
+      "loading": false,
+      "unlock": true,
+      "lock": true
+    },
+    {
+      "id": "a4_keyboard_focus",
+      "ok": true,
+      "focus": "BUTTON"
+    },
+    {
+      "id": "a4_activation_hold",
+      "ok": true,
+      "activation": "HOLD"
+    }
+  ],
+  "ok": true,
+  "playerRendered": [
+    {
+      "family": "floating",
+      "size": "horizontal",
+      "present": true,
+      "layout": "floating",
+      "w": 662,
+      "h": 126,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "floating",
+      "size": "vertical",
+      "present": true,
+      "layout": "floating",
+      "w": 259,
+      "h": 378,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "floating",
+      "size": "square",
+      "present": true,
+      "layout": "floating",
+      "w": 403,
+      "h": 252,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "floating",
+      "size": "compact",
+      "present": true,
+      "layout": "floating",
+      "w": 317,
+      "h": 72,
+      "text": "Ça t'oublie quand tu cannes\nJul\nCmd"
+    },
+    {
+      "family": "floating",
+      "size": "xl",
+      "present": true,
+      "layout": "floating",
+      "w": 893,
+      "h": 216,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n1:27\n3:21\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "liquid-glass",
+      "size": "horizontal",
+      "present": true,
+      "layout": "liquid-glass",
+      "w": 662,
+      "h": 126,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n1:27\n3:21\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "liquid-glass",
+      "size": "vertical",
+      "present": true,
+      "layout": "liquid-glass",
+      "w": 259,
+      "h": 378,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n1:27\n3:21\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "liquid-glass",
+      "size": "square",
+      "present": true,
+      "layout": "liquid-glass",
+      "w": 403,
+      "h": 252,
+      "text": "Ça t'oublie quand tu cannes\nJul · Rien à prouver\n1:27\n3:21\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "liquid-glass",
+      "size": "compact",
+      "present": true,
+      "layout": "liquid-glass",
+      "w": 317,
+      "h": 72,
+      "text": "Ça t'oublie quand tu cannes\nJul\n1:27\n3:21\n⏮\nCmd\n⏭"
+    },
+    {
+      "family": "liquid-glass",
+      "size": "xl",
+      "present": true,
+      "layout": "liquid-glass",
+      "w": 893,
+      "h": 216,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nConnexion musicale\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "editorial",
+      "size": "horizontal",
+      "present": true,
+      "layout": "editorial",
+      "w": 662,
+      "h": 126,
+      "text": "?\nNOW PLAYING\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indis"
+    },
+    {
+      "family": "editorial",
+      "size": "vertical",
+      "present": true,
+      "layout": "editorial",
+      "w": 259,
+      "h": 378,
+      "text": "?\nNOW PLAYING\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indis"
+    },
+    {
+      "family": "editorial",
+      "size": "square",
+      "present": true,
+      "layout": "editorial",
+      "w": 403,
+      "h": 252,
+      "text": "?\nNOW PLAYING\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indis"
+    },
+    {
+      "family": "editorial",
+      "size": "compact",
+      "present": true,
+      "layout": "editorial",
+      "w": 317,
+      "h": 72,
+      "text": "?\nNOW PLAYING\nAucun lecteur connecté\nOuvrir Connexion musicale\n▶Play"
+    },
+    {
+      "family": "editorial",
+      "size": "xl",
+      "present": true,
+      "layout": "editorial",
+      "w": 893,
+      "h": 216,
+      "text": "?\nNOW PLAYING\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indis"
+    },
+    {
+      "family": "showcase",
+      "size": "horizontal",
+      "present": true,
+      "layout": "showcase",
+      "w": 662,
+      "h": 126,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "showcase",
+      "size": "vertical",
+      "present": true,
+      "layout": "showcase",
+      "w": 259,
+      "h": 378,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "showcase",
+      "size": "square",
+      "present": true,
+      "layout": "showcase",
+      "w": 403,
+      "h": 252,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "showcase",
+      "size": "compact",
+      "present": true,
+      "layout": "showcase",
+      "w": 317,
+      "h": 72,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n▶"
+    },
+    {
+      "family": "showcase",
+      "size": "xl",
+      "present": true,
+      "layout": "showcase",
+      "w": 893,
+      "h": 216,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "vinyl",
+      "size": "horizontal",
+      "present": true,
+      "layout": "vinyl",
+      "w": 662,
+      "h": 126,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "vinyl",
+      "size": "vertical",
+      "present": true,
+      "layout": "vinyl",
+      "w": 259,
+      "h": 378,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "vinyl",
+      "size": "square",
+      "present": true,
+      "layout": "vinyl",
+      "w": 403,
+      "h": 252,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "vinyl",
+      "size": "compact",
+      "present": true,
+      "layout": "vinyl",
+      "w": 317,
+      "h": 72,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\n▶"
+    },
+    {
+      "family": "vinyl",
+      "size": "xl",
+      "present": true,
+      "layout": "vinyl",
+      "w": 893,
+      "h": 216,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\nProgression indisponible\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "hifi",
+      "size": "horizontal",
+      "present": true,
+      "layout": "hifi",
+      "w": 662,
+      "h": 126,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\n?\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "hifi",
+      "size": "vertical",
+      "present": true,
+      "layout": "hifi",
+      "w": 259,
+      "h": 378,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\n?\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "hifi",
+      "size": "square",
+      "present": true,
+      "layout": "hifi",
+      "w": 403,
+      "h": 252,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\n?\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "hifi",
+      "size": "compact",
+      "present": true,
+      "layout": "hifi",
+      "w": 317,
+      "h": 72,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\n?\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "hifi",
+      "size": "xl",
+      "present": true,
+      "layout": "hifi",
+      "w": 893,
+      "h": 216,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\n?\nProgression indisponible\n⏮\n▶\n"
+    },
+    {
+      "family": "compact-bar",
+      "size": "horizontal",
+      "present": true,
+      "layout": "compact-bar",
+      "w": 662,
+      "h": 126,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nConnexion musicale\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "compact-bar",
+      "size": "vertical",
+      "present": true,
+      "layout": "compact-bar",
+      "w": 259,
+      "h": 378,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nConnexion musicale\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "compact-bar",
+      "size": "square",
+      "present": true,
+      "layout": "compact-bar",
+      "w": 403,
+      "h": 252,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nConnexion musicale\n⏮\n▶\n⏭"
+    },
+    {
+      "family": "compact-bar",
+      "size": "compact",
+      "present": true,
+      "layout": "compact-bar",
+      "w": 317,
+      "h": 72,
+      "text": "Aucun lecteur connecté\nOuvrir Connexion musicale\nConnexion musicale\n▶"
+    },
+    {
+      "family": "compact-bar",
+      "size": "xl",
+      "present": true,
+      "layout": "compact-bar",
+      "w": 893,
+      "h": 216,
+      "text": "?\nAucun lecteur connecté\nOuvrir Connexion musicale\nConnexion musicale\n⏮\n▶\n⏭"
+    }
+  ],
+  "endedAt": "2026-12-23T21:31:55.730Z"
+}
