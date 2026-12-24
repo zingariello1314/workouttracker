@@ -63,6 +63,7 @@ export default function AtmosphereStage({
   unlockIntent = 'unlock',
   unlockForceMode = null,
   unlockStayInPlace = false,
+  onUnlockComplete = null,
   studioPreview = 'faithful',
   logicalViewport = null,
   stageScale = 1,
@@ -582,6 +583,7 @@ export default function AtmosphereStage({
                   appLock={appLock}
                   isAuthenticated={isAuthenticated}
                   onRequireAuth={onRequireAuth}
+                  onUnlocked={onUnlockComplete}
                   ready={unlockReady}
                   intent={unlockIntent}
                   forceMode={unlockForceMode}

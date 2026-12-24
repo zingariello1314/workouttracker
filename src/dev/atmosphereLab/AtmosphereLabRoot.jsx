@@ -89,9 +89,22 @@ function leaveLab(kind, href) {
 export function AtmosphereLabRootInner({
   overlay = false,
   productionLock = false,
+  productionSurface = null,
+  sceneIdOverride = null,
+  onSurfaceComplete = null,
   studioHost = false,
   onStudioExit = null
 } = {}) {
+  const hostedSurface =
+    productionSurface === 'loading' || productionSurface === 'welcome' || productionSurface === 'lock'
+      ? productionSurface
+      : productionLock
+        ? 'lock'
+        : null;
+  const productionHosted = Boolean(hostedSurface);
+  const productionLockSurface = hostedSurface === 'lock';
+  const productionWelcomeSurface = hostedSurface === 'welcome';
+  const productionLoadingSurface = hostedSurface === 'loading';
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
   const appLock = useAppLock();
   const {
@@ -117,7 +130,7 @@ export function AtmosphereLabRootInner({
   const [unlockAppearance, setUnlockAppearance] = useState(() => loadUnlockAppearance());
   const [emergencyPinOpen, setEmergencyPinOpen] = useState(false);
   const [lockForgotOpen, setLockForgotOpen] = useState(false);
-  const bootFlow = !overlay && !productionLock && !studioHost && isBootFlowLabMode();
+  const bootFlow = !overlay && !productionHosted && !studioHost && isBootFlowLabMode();
   const [bootLayers, setBootLayers] = useState({
     immediate: 'pending',
     interactive: 'pending',
@@ -126,11 +139,13 @@ export function AtmosphereLabRootInner({
   });
   const bootCriticalReady = !bootFlow || isCriticalBootReady(bootLayers);
   // Overlay transversal : retour réel au contexte Momentum (jamais un handoff, jamais d'auth accordée).
-  const unlockMode = productionLock
+  const unlockMode = productionLockSurface
     ? 'production'
-    : overlay || studioHost
-      ? 'experimental'
-      : resolveAtmosphereUnlockMode();
+    : productionWelcomeSurface
+      ? 'preview'
+      : overlay || studioHost
+        ? 'experimental'
+        : resolveAtmosphereUnlockMode();
   const experimentalLock = unlockMode === 'experimental' || unlockMode === 'production';
   const sportHost = useAtmosphereSportHost();
   const mutationHostMode = sportHost?.mode || readAtmosphereMutationHostMode();
@@ -200,12 +215,12 @@ export function AtmosphereLabRootInner({
     });
     if (decision.action === 'preview-ok') {
       // Quitter le Lab ≠ contourner App Lock : sortie lab seulement
-      if (productionLock) return;
+      if (productionLockSurface) return;
       executeAuthorizedExit('navigate-home', { reason: 'lab-exit-not-security-bypass' });
       return;
     }
     if (decision.action === 'require-auth') {
-      if (productionLock) return;
+      if (productionLockSurface) return;
       window.location.href = '/?returnAtmosphere=1';
       return;
     }
@@ -214,10 +229,17 @@ export function AtmosphereLabRootInner({
       return;
     }
     if (decision.action === 'navigate-home') {
-      if (productionLock) return;
+      if (productionWelcomeSurface) {
+        onSurfaceComplete?.();
+        return;
+      }
+      if (productionLockSurface) {
+        await appLock?.unlockWithoutCode?.();
+        return;
+      }
       executeAuthorizedExit('navigate-home', { reason: 'emergency-no-code' });
     }
-  }, [appLock, isAuthenticated, unlockMode, productionLock]);
+  }, [appLock, isAuthenticated, unlockMode, productionLockSurface, productionWelcomeSurface, onSurfaceComplete]);
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [bgIndex, setBgIndex] = useState(0);
   const [fading, setFading] = useState(false);
@@ -243,7 +265,16 @@ export function AtmosphereLabRootInner({
   const stageRef = useRef(null);
 
   packRef.current = pack;
-  const scene = getActiveScene(pack);
+  const scene = (() => {
+    const chosen =
+      sceneIdOverride && (pack.scenes || []).find((item) => item.id === sceneIdOverride);
+    const base = chosen || getActiveScene(pack);
+    if (!productionLoadingSurface || !base) return base;
+    return {
+      ...base,
+      items: (base.items || []).filter((item) => item.type !== 'unlockButton')
+    };
+  })();
   const undoGesture = {
     begin: () => undoRef.current.beginGesture(packRef.current),
     end: () => undoRef.current.endGesture()
@@ -438,11 +469,11 @@ export function AtmosphereLabRootInner({
   }, [studioHost]);
 
   useEffect(() => {
-    if (!productionLock) return undefined;
+    if (!productionHosted) return undefined;
     setEditMode(false);
     setImmersive(true);
     return undefined;
-  }, [productionLock]);
+  }, [productionHosted]);
 
   // Preuve Chromium / lab probes : appliquer un pack sans reload (R025+).
   useEffect(() => {
@@ -1118,9 +1149,10 @@ export function AtmosphereLabRootInner({
       data-panel={editMode ? '1' : '0'}
       data-edit={editMode ? '1' : '0'}
       data-studio-preview={editMode ? studioPreview : undefined}
-      data-production-lock={productionLock ? '1' : '0'}
+      data-production-lock={productionLockSurface ? '1' : '0'}
+      data-production-surface={hostedSurface || undefined}
       data-studio-host={studioHost ? '1' : '0'}
-      data-testid-lock={productionLock ? 'atmosphere-production-lock' : undefined}
+      data-testid-lock={productionLockSurface ? 'atmosphere-production-lock' : undefined}
     >
       <AtmosphereStage
         scene={scene}
@@ -1256,22 +1288,75 @@ export function AtmosphereLabRootInner({
         appLock={appLock}
         isAuthenticated={Boolean(isAuthenticated)}
         onRequireAuth={() => {
-          if (productionLock) return;
+          if (productionLockSurface) return;
           leaveLab('require-auth', '/?returnAtmosphere=1');
         }}
-        unlockPreviewOnly={unlockMode !== 'experimental' && unlockMode !== 'production'}
-        unlockReady={bootCriticalReady}
-        unlockIntent={overlay && !productionLock ? 'return-context' : 'unlock'}
-        unlockForceMode={productionLock ? 'production' : overlay || studioHost ? 'experimental' : null}
-        unlockStayInPlace={productionLock}
+        unlockPreviewOnly={
+          productionWelcomeSurface || (unlockMode !== 'experimental' && unlockMode !== 'production')
+        }
+        unlockReady={productionLoadingSurface ? false : bootCriticalReady}
+        unlockIntent={overlay && !productionLockSurface ? 'return-context' : 'unlock'}
+        unlockForceMode={
+          productionLockSurface
+            ? 'production'
+            : productionWelcomeSurface
+              ? 'preview'
+              : overlay || studioHost
+                ? 'experimental'
+                : null
+        }
+        unlockStayInPlace={productionLockSurface || productionWelcomeSurface}
+        onUnlockComplete={
+          productionWelcomeSurface
+            ? () => onSurfaceComplete?.()
+            : undefined
+        }
       />
-      {productionLock &&
-      !(scene?.items || []).some((item) => item.type === 'unlockButton' && item.visible !== false) ? (
-        <div className="atm-production-lock-fallback-pin" data-testid="atm-production-fallback-pin">
-          <AppLockCodePanel embedded />
+      {productionLockSurface && !appLock?.lockReady ? (
+        <div
+          className="atm-production-unsecured-badge"
+          data-testid="atm-unsecured-badge"
+          role="status"
+        >
+          Écran immersif — aucune protection par code
         </div>
       ) : null}
-      {bootFlow && isExperimentalLoadingEnabled() ? <AtmosphereBootLoading layers={bootLayers} /> : null}
+      {productionWelcomeSurface &&
+      !(scene?.items || []).some((item) => item.type === 'unlockButton' && item.visible !== false) ? (
+        <div className="atm-production-lock-fallback-pin" data-testid="atm-production-welcome-enter">
+          <button
+            type="button"
+            data-testid="atm-production-welcome-continue"
+            className="atm-production-unlock-without-code"
+            onClick={() => onSurfaceComplete?.()}
+          >
+            Entrer dans Momentum
+          </button>
+        </div>
+      ) : null}
+      {productionLockSurface &&
+      !(scene?.items || []).some((item) => item.type === 'unlockButton' && item.visible !== false) ? (
+        <div className="atm-production-lock-fallback-pin" data-testid="atm-production-fallback-pin">
+          {appLock?.lockReady ? (
+            <AppLockCodePanel embedded />
+          ) : (
+            <button
+              type="button"
+              data-testid="atm-production-unlock-without-code"
+              className="atm-production-unlock-without-code"
+              onClick={() => {
+                if (appLock?.unlockWithoutCode) void appLock.unlockWithoutCode();
+                else void appLock?.unlockWithCode?.('');
+              }}
+            >
+              Entrer dans Momentum
+            </button>
+          )}
+        </div>
+      ) : null}
+      {(productionLoadingSurface || (bootFlow && isExperimentalLoadingEnabled())) ? (
+        <AtmosphereBootLoading layers={bootLayers} />
+      ) : null}
       <UnlockPinPanel
         open={emergencyPinOpen}
         mode={appLock?.record?.mode || 'pin4'}
@@ -1288,7 +1373,7 @@ export function AtmosphereLabRootInner({
           const res = await completeCanonicalUnlockWithCode(appLock, code);
           if (res?.success) {
             setEmergencyPinOpen(false);
-            if (!productionLock) {
+            if (!productionLockSurface) {
               executeAuthorizedExit('navigate-home', { reason: 'emergency-app-lock-code' });
             }
           }

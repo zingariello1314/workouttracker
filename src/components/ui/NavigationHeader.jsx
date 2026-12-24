@@ -35,7 +35,7 @@ const TAB_ARIA = {
 const NavigationHeader = ({ activeTabOverride = null, previewConfig = null } = {}) => {
   const { setActiveTab, activeTab } = useAppNavigation();
   const { isAuthenticated } = useAuth();
-  const { lockReady, lockNow } = useAppLock();
+  const { canLock, lockNow } = useAppLock();
   const t = useTranslation();
   const [applied, setApplied] = useState(() => getAppliedHomeLayout());
 
@@ -154,7 +154,7 @@ const NavigationHeader = ({ activeTabOverride = null, previewConfig = null } = {
             role="img"
           />
         </div>
-        {isAuthenticated && lockReady && !previewConfig ? (
+        {isAuthenticated && canLock && !previewConfig ? (
           <button
             type="button"
             onClick={lockNow}

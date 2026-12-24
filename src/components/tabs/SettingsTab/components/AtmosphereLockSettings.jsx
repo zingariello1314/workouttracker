@@ -5,7 +5,9 @@ import { useAuth } from '../../../../context/AuthContext';
 import { useAppLock } from '../../../../context/AppLockContext';
 import {
   readLockScreenChoice,
-  saveLockScreenChoice
+  readSurfacePrefs,
+  saveLockScreenChoice,
+  saveSurfacePrefs
 } from '../../../../services/atmosphere/atmosphereLockPrefs';
 import {
   describeScenePackLocation,
@@ -49,9 +51,10 @@ export default function AtmosphereLockSettings() {
   const { lockReady, hydrated, record } = useAppLock();
   const userId = currentUser?.id || null;
   const lockHydrating = Boolean(userId) && !hydrated;
-  const atmosphereAvailable = Boolean(lockReady);
+  const atmosphereAvailable = Boolean(userId) && !lockHydrating;
 
   const [screen, setScreen] = useState(() => readLockScreenChoice(userId));
+  const [prefs, setPrefs] = useState(() => readSurfacePrefs(userId));
   const [pack, setPack] = useState(() => loadScenePack({ userId }));
   const [catalog, setCatalog] = useState(null);
   const [msg, setMsg] = useState('');
@@ -62,6 +65,7 @@ export default function AtmosphereLockSettings() {
 
   const reload = useCallback(() => {
     setScreen(readLockScreenChoice(userId));
+    setPrefs(readSurfacePrefs(userId));
     setPack(loadScenePack({ userId }));
   }, [userId]);
 
@@ -97,12 +101,12 @@ export default function AtmosphereLockSettings() {
   const recoverable = userId ? listSceneRecoveryCandidates(userId)[0] || null : null;
 
   useEffect(() => {
-    if (lockReady) {
+    if (!lockHydrating) {
       setErr((current) =>
-        current && /code de verrouillage|chargement du verrouillage/i.test(current) ? '' : current
+        current && /chargement du verrouillage/i.test(current) ? '' : current
       );
     }
-  }, [lockReady]);
+  }, [lockHydrating]);
 
   const persistScreen = (next) => {
     setErr('');
@@ -115,19 +119,16 @@ export default function AtmosphereLockSettings() {
       setErr('Le verrouillage est encore en cours de chargement. Réessayez dans un instant.');
       return;
     }
-    if (next === 'atmosphere' && !lockReady) {
-      setErr(
-        `Momentum Atmosphere ne peut pas être activé : le type de protection actuel est « ${protectionLabel(record?.mode)} ». Définissez d’abord un PIN ou un code texte dans la section Verrouillage, puis recliquez sur Momentum Atmosphere.`
-      );
-      return;
-    }
     setSaving(true);
     try {
       const saved = saveLockScreenChoice(userId, next);
       setScreen(saved);
+      setPrefs(readSurfacePrefs(userId));
       setMsg(
         saved === 'atmosphere'
-          ? 'Momentum Atmosphere est maintenant votre écran de verrouillage.'
+          ? lockReady
+            ? 'Momentum Atmosphere est maintenant l’apparence du verrouillage sécurisé.'
+            : 'Momentum Atmosphere est maintenant votre écran immersif. Sans code, un clic suffit pour entrer. Ce n’est pas un verrouillage.'
           : 'L’écran de verrouillage historique est rétabli. Vos scènes sont conservées.'
       );
     } catch {
@@ -137,16 +138,37 @@ export default function AtmosphereLockSettings() {
     }
   };
 
+  const persistSurfaces = (partial) => {
+    setErr('');
+    setMsg('');
+    if (!userId) {
+      setErr('Connectez-vous pour choisir les surfaces Atmosphere.');
+      return;
+    }
+    try {
+      const saved = saveSurfacePrefs(userId, partial);
+      setPrefs(saved);
+      setScreen(saved.screen);
+      setMsg('Choix des surfaces enregistré. Il sera appliqué au prochain démarrage ou verrouillage.');
+    } catch {
+      setErr('Impossible d’enregistrer ce choix. Réessayez.');
+    }
+  };
+
   const selectScene = (sceneId) => {
     setErr('');
     setMsg('');
     try {
       const saved = saveScenePack({ ...pack, activeSceneId: sceneId }, { userId });
       setPack(saved);
-      setMsg('Scène active enregistrée. Elle sera utilisée au prochain verrouillage.');
+      setMsg('Scène active enregistrée. Elle sera utilisée sur les surfaces Atmosphere.');
     } catch {
       setErr('Impossible d’enregistrer la scène active.');
     }
+  };
+
+  const selectSurfaceScene = (surface, sceneId) => {
+    persistSurfaces({ scenes: { [surface]: sceneId } });
   };
 
   const downloadBackup = () => {
@@ -188,14 +210,15 @@ export default function AtmosphereLockSettings() {
     <Card variant="settings">
       <CardHeader variant="settings">
         <CardTitle tone="settings" className="normal-case tracking-normal">
-          Écran de verrouillage
+          Atmosphere — apparence des écrans
         </CardTitle>
       </CardHeader>
       <CardContent>
         <p className={`mb-4 text-sm ${S.body}`}>
-          Choisissez l’écran affiché lorsque Momentum se verrouille. Le code, le délai
+          L’apparence, la protection et les surfaces sont indépendantes. Le code, le délai
           d’inactivité et le déverrouillage restent ceux de la section Verrouillage.
-          Ceci ne remplace pas le verrouillage de Windows.
+          Atmosphere sans code est un écran immersif, pas un verrouillage. Ceci ne remplace
+          pas le verrouillage de Windows.
         </p>
 
         <div
@@ -203,43 +226,48 @@ export default function AtmosphereLockSettings() {
           data-testid="atm-lock-status"
         >
           <p className={S.body}>
-            Écran actuellement utilisé :{' '}
+            Écran immersif / verrouillage :{' '}
             <strong>{screen === 'atmosphere' ? 'Momentum Atmosphere' : 'Écran historique'}</strong>
           </p>
           <p className={`mt-1 ${S.muted}`}>
-            Scène actuellement utilisée : {active?.name || 'aucune'}
-            {screen === 'atmosphere'
-              ? ' — elle sera affichée au prochain verrouillage.'
-              : ' — choisie, mais l’écran Atmosphere n’est pas encore activé.'}
+            Chargement : {prefs.loading === 'atmosphere' ? 'Momentum Atmosphere' : 'Écran historique'}
+            {' · '}
+            Welcome Gate : {prefs.welcome === 'atmosphere' ? 'Momentum Atmosphere' : 'Écran historique'}
           </p>
           <p className={`mt-1 ${S.muted}`}>
-            Verrouillage Atmosphere :{' '}
+            Scène actuellement utilisée : {active?.name || 'aucune'}
+            {prefs.scenePolicy === 'distinct' ? ' — scènes distinctes selon les surfaces.' : ' — scène commune.'}
+          </p>
+          <p className={`mt-1 ${S.muted}`} data-testid="atm-protection-status">
+            Protection :{' '}
             {lockHydrating
               ? 'chargement…'
               : atmosphereAvailable
-                ? `disponible (${protectionLabel(record?.mode)})`
-                : `indisponible — ${protectionLabel(record?.mode)}`}
+                ? lockReady
+                  ? `${protectionLabel(record?.mode)} — App Lock réel`
+                  : 'aucun code — Atmosphere n’est pas un verrouillage'
+                : 'connectez-vous pour choisir'}
           </p>
         </div>
 
-        {!lockHydrating && userId && !atmosphereAvailable ? (
+        {!lockHydrating && userId && !lockReady ? (
           <div
             className="mb-4 rounded-lg border border-amber-500/50 bg-amber-950/30 p-3 text-sm text-amber-50"
-            data-testid="atm-lock-block-reason"
+            data-testid="atm-lock-optional-pin"
             role="status"
           >
             <p>
-              Momentum Atmosphere reste visible, mais il ne peut pas devenir l’écran de
-              verrouillage tant qu’aucun code n’est configuré. Votre compte est actuellement en
-              « {protectionLabel(record?.mode)} ».
+              Aucun code n’est configuré. Atmosphere reste disponible comme écran immersif,
+              chargement ou Welcome Gate. Un clic suffit pour revenir à Momentum. Ajoutez un
+              code seulement si vous voulez un véritable verrouillage.
             </p>
             <button
               type="button"
               data-testid="atm-lock-configure-pin"
-              className={`${S.btnPrimary} mt-3`}
+              className={`${S.btnSecondary} mt-3`}
               onClick={scrollToAppLockSettings}
             >
-              Configurer un code de verrouillage
+              Ajouter un code, si vous le souhaitez
             </button>
           </div>
         ) : null}
@@ -277,6 +305,105 @@ export default function AtmosphereLockSettings() {
             <p className="mt-3 text-sm text-red-300" data-testid="atm-lock-choice-error" role="alert">
               {err}
             </p>
+          ) : null}
+        </div>
+
+        <div className="mb-5">
+          <p className={`mb-2 text-xs ${S.muted}`}>Écran de chargement</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-testid="atm-loading-choice-historical"
+              aria-pressed={prefs.loading !== 'atmosphere'}
+              className={prefs.loading !== 'atmosphere' ? S.btnPrimary : S.btnSecondary}
+              disabled={saving || !userId}
+              onClick={() => persistSurfaces({ loading: 'historical' })}
+            >
+              Chargement historique
+            </button>
+            <button
+              type="button"
+              data-testid="atm-loading-choice-atmosphere"
+              aria-pressed={prefs.loading === 'atmosphere'}
+              className={prefs.loading === 'atmosphere' ? S.btnPrimary : S.btnSecondary}
+              disabled={saving || !userId}
+              onClick={() => persistSurfaces({ loading: 'atmosphere' })}
+            >
+              Chargement Atmosphere
+            </button>
+          </div>
+        </div>
+
+        <div className="mb-5">
+          <p className={`mb-2 text-xs ${S.muted}`}>Welcome Gate</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-testid="atm-welcome-choice-historical"
+              aria-pressed={prefs.welcome !== 'atmosphere'}
+              className={prefs.welcome !== 'atmosphere' ? S.btnPrimary : S.btnSecondary}
+              disabled={saving || !userId}
+              onClick={() => persistSurfaces({ welcome: 'historical' })}
+            >
+              Welcome historique
+            </button>
+            <button
+              type="button"
+              data-testid="atm-welcome-choice-atmosphere"
+              aria-pressed={prefs.welcome === 'atmosphere'}
+              className={prefs.welcome === 'atmosphere' ? S.btnPrimary : S.btnSecondary}
+              disabled={saving || !userId}
+              onClick={() => persistSurfaces({ welcome: 'atmosphere' })}
+            >
+              Welcome Atmosphere
+            </button>
+          </div>
+        </div>
+
+        <div className="mb-5">
+          <p className={`mb-2 text-xs ${S.muted}`}>Scènes selon les surfaces</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-testid="atm-scene-policy-shared"
+              aria-pressed={prefs.scenePolicy !== 'distinct'}
+              className={prefs.scenePolicy !== 'distinct' ? S.btnPrimary : S.btnSecondary}
+              disabled={saving || !userId}
+              onClick={() => persistSurfaces({ scenePolicy: 'shared' })}
+            >
+              Même scène partout
+            </button>
+            <button
+              type="button"
+              data-testid="atm-scene-policy-distinct"
+              aria-pressed={prefs.scenePolicy === 'distinct'}
+              className={prefs.scenePolicy === 'distinct' ? S.btnPrimary : S.btnSecondary}
+              disabled={saving || !userId}
+              onClick={() => persistSurfaces({ scenePolicy: 'distinct' })}
+            >
+              Scènes distinctes
+            </button>
+          </div>
+          {prefs.scenePolicy === 'distinct' ? (
+            <div className="mt-3 grid gap-2">
+              {['lock', 'loading', 'welcome'].map((surface) => (
+                <label key={surface} className={`text-xs ${S.muted}`}>
+                  {surface === 'lock' ? 'Écran immersif / verrouillage' : surface === 'loading' ? 'Chargement' : 'Welcome Gate'}
+                  <select
+                    data-testid={`atm-scene-surface-${surface}`}
+                    className={`${S.input} mt-1`}
+                    value={prefs.scenes?.[surface] || pack.activeSceneId || ''}
+                    onChange={(event) => selectSurfaceScene(surface, event.target.value)}
+                  >
+                    {(pack.scenes || []).map((scene) => (
+                      <option key={scene.id} value={scene.id}>
+                        {scene.name || scene.id}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+            </div>
           ) : null}
         </div>
 

@@ -10,7 +10,7 @@ import { getAvatarByUserId } from '../../utils/authIndexedDB';
 const Header = () => {
   const { setActiveTab } = useWorkout();
   const { currentUser, isAuthenticated, logout } = useAuth();
-  const { lockReady, lockNow } = useAppLock();
+  const { canLock, lockNow } = useAppLock();
   const t = useTranslation();
   const [avatarUrl, setAvatarUrl] = useState(null);
 
@@ -120,7 +120,7 @@ const Header = () => {
               </Button>
             ) : (
               <div className="flex items-center space-x-3">
-                {lockReady && (
+                {canLock && (
                   <button
                     type="button"
                     onClick={lockNow}

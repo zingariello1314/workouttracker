@@ -34,7 +34,7 @@ Ne remplace pas `R035_BACKLOG.md` ni `R034_ACT_BACKLOG.md`. Les réserves ouvert
 - [ ] Campagnes longues 401/429
 - [ ] Recette App Lock complète (idle, Sport live, WebGL)
 - [ ] Sélection Atmosphere sur le compte personnel (action utilisateur)
-- [ ] Welcome / Loading A4 (**HOLD**)
+- [x] Welcome / Loading A4 — HOLD levé en R035-ACT.1, voir `R035_ACT1_BACKLOG.md`
 
 ## Hors scope
 

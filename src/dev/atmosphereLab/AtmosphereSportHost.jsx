@@ -47,7 +47,7 @@ export function AtmosphereSportHostProvider({ children }) {
   const mode = readAtmosphereMutationHostMode();
 
   const value = useMemo(() => {
-    const privacyLocked = Boolean(appLock?.isLocked && appLock?.lockReady);
+    const privacyLocked = Boolean(appLock?.isLocked && (appLock?.lockReady || appLock?.canLock));
     let harness = null;
     let auth = {
       canMutate: false,
@@ -74,7 +74,7 @@ export function AtmosphereSportHostProvider({ children }) {
       preparedForA43: true,
       productionLockScreenSwap: false
     };
-  }, [mode, appLock?.isLocked, appLock?.lockReady, isAuthenticated, currentUser?.id]);
+  }, [mode, appLock?.isLocked, appLock?.lockReady, appLock?.canLock, isAuthenticated, currentUser?.id]);
 
   return (
     <AtmosphereSportHostContext.Provider value={value}>{children}</AtmosphereSportHostContext.Provider>

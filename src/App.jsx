@@ -214,8 +214,8 @@ const WorkoutTrackerContent = () => {
     saveSessionFeedback
   } = useWorkout();
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
-  const { isLocked, lockReady } = useAppLock();
-  const appLocked = Boolean(isLocked && lockReady);
+  const { isLocked, canLock } = useAppLock();
+  const appLocked = Boolean(isLocked && canLock);
   const isAdmin = isAdminUser(currentUser);
   const [showProfileQuiz, setShowProfileQuiz] = useState(false);
   const [onboardingPromptHandled, setOnboardingPromptHandled] = useState(false);

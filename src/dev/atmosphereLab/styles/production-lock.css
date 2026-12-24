@@ -10,7 +10,8 @@
 }
 
 .atm-production-lock-host {
-  z-index: 10000;
+  z-index: 10050;
+  pointer-events: auto;
 }
 
 .atm-studio-host {
@@ -19,9 +20,53 @@
 
 .atm-lab[data-production-lock='1'] .atm-chrome,
 .atm-lab[data-production-lock='1'] .atm-footer-meta,
-.atm-lab[data-production-lock='1'] .atm-sessions-mini {
+.atm-lab[data-production-lock='1'] .atm-sessions-mini,
+.atm-lab[data-production-surface] .atm-chrome,
+.atm-lab[data-production-surface] .atm-footer-meta,
+.atm-lab[data-production-surface] .atm-sessions-mini {
   display: none !important;
   pointer-events: none !important;
+}
+
+.atm-production-lock-host[data-atm-surface='loading'] {
+  z-index: 10040;
+}
+
+.atm-production-lock-host[data-atm-surface='welcome'] {
+  z-index: 10030;
+}
+
+.atm-production-unsecured-badge {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 10052;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.atm-production-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10041;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 48px;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(5, 5, 8, 0.72), transparent 42%);
+}
+
+.atm-production-loading-copy {
+  margin-top: 12px;
+  color: #e2e8f0;
+  font-size: 13px;
 }
 
 .atm-production-lock-fallback-pin {
@@ -29,10 +74,23 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -42%);
-  z-index: 10001;
+  z-index: 10051;
   width: min(420px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
   overflow: auto;
+  pointer-events: auto;
+}
+
+.atm-production-unlock-without-code {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  padding: 14px 18px;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 .atm-production-lock-fallback-pin .atm-unlock-pin {

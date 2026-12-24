@@ -22,4 +22,36 @@ describe('atmosphereLockPrefs', () => {
     saveLockScreenChoice('user-a', 'historical');
     expect(readLockScreenChoice('user-a')).toBe('historical');
   });
+
+  it('Atmosphere sans code seulement si choisi', async () => {
+    const { canEngageAtmosphereLockWithoutCode } = await import('./atmosphereLockPrefs.js');
+    expect(canEngageAtmosphereLockWithoutCode('user-a')).toBe(false);
+    saveLockScreenChoice('user-a', 'atmosphere');
+    expect(canEngageAtmosphereLockWithoutCode('user-a')).toBe(true);
+  });
+
+  it('surfaces et scènes indépendantes, défaut historique', async () => {
+    const { readSurfacePrefs, saveSurfacePrefs, resolveSurfaceSceneId } = await import(
+      './atmosphereLockPrefs.js'
+    );
+    expect(readSurfacePrefs('user-a')).toMatchObject({
+      screen: 'historical',
+      loading: 'historical',
+      welcome: 'historical',
+      scenePolicy: 'shared'
+    });
+    saveLockScreenChoice('user-a', 'atmosphere');
+    const saved = saveSurfacePrefs('user-a', {
+      loading: 'atmosphere',
+      welcome: 'atmosphere',
+      scenePolicy: 'distinct',
+      scenes: { lock: 'scene-a', loading: 'scene-b' }
+    });
+    expect(saved.screen).toBe('atmosphere');
+    expect(saved.loading).toBe('atmosphere');
+    expect(readSurfacePrefs('user-b').loading).toBe('historical');
+    const pack = { activeSceneId: 'scene-a', scenes: [{ id: 'scene-a' }, { id: 'scene-b' }] };
+    expect(resolveSurfaceSceneId(saved, 'loading', pack)).toBe('scene-b');
+    expect(resolveSurfaceSceneId({ ...saved, scenePolicy: 'shared' }, 'loading', pack)).toBe('scene-a');
+  });
 });

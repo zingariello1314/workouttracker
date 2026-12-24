@@ -1,0 +1,25 @@
+{
+  "mission": "R035-ACT.1",
+  "origin": "http://localhost:3001",
+  "personalAccountMutated": false,
+  "commit": false,
+  "labRequired": false,
+  "recipe": "diagnostics/momentum-atmosphere/proof/r035_act1_recipe.json",
+  "recipeOk": true,
+  "edge": {
+    "localhost3001": { "passed": 18, "total": 18, "source": "proof/r035_act_edge_verify.json", "replayedThisPass": false },
+    "preview4173": { "passed": 18, "total": 18, "source": "proof/r035_act_edge_4173.json", "replayedThisPass": false }
+  },
+  "personalScene": {
+    "id": "scene-music-mxjvjhfc",
+    "rewritten": false,
+    "note": "Pack personnel non ouvert par la recette isolée"
+  },
+  "modes": {
+    "immersive-unsecured": true,
+    "secure-lock": true,
+    "loading": true,
+    "welcome": true
+  },
+  "userValidation": "pending"
+}

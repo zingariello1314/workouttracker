@@ -134,25 +134,48 @@ try {
   await shot('01_settings_no_pin');
 
   const status = await page.locator('[data-testid="atm-lock-status"]').innerText();
-  const block = await page.locator('[data-testid="atm-lock-block-reason"]').count();
-  check('block-reason-visible-without-pin', block > 0, { status, block });
+  const optionalPin = await page.locator('[data-testid="atm-lock-optional-pin"]').count();
+  check('optional-pin-visible-without-blocking', optionalPin > 0 && /sans code|disponible/i.test(status), {
+    status,
+    optionalPin
+  });
 
   await page.locator('[data-testid="atm-lock-choice-atmosphere"]').click();
-  await page.waitForTimeout(300);
-  const errText = await page.locator('[data-testid="atm-lock-choice-error"]').innerText().catch(() => '');
+  await page.waitForTimeout(400);
   const persistedBeforePin = await page.evaluate((userId) => {
     const raw = JSON.parse(localStorage.getItem('momentum.atmosphere.lockScreen.v1') || 'null');
     return raw?.byUser?.[userId]?.screen || null;
   }, ident.userId);
-  const historicalPressed = await page
-    .locator('[data-testid="atm-lock-choice-historical"]')
+  const atmospherePressed = await page
+    .locator('[data-testid="atm-lock-choice-atmosphere"]')
     .getAttribute('aria-pressed');
   check(
-    'click-without-pin-explains-and-does-not-persist',
-    /aucun verrouillage|code/i.test(errText) && persistedBeforePin !== 'atmosphere' && historicalPressed === 'true',
-    { errText, persistedBeforePin, historicalPressed }
+    'click-without-pin-selects-and-persists',
+    persistedBeforePin === 'atmosphere' && atmospherePressed === 'true',
+    { persistedBeforePin, atmospherePressed }
   );
-  await shot('02_click_blocked_no_pin');
+  await shot('02_atmosphere_selected_no_pin');
+
+  const lockBtnNoPin = page.getByRole('button', { name: "Verrouiller l'application", exact: true });
+  const lockBtnNowNoPin = page.getByRole('button', { name: "Verrouiller l'application maintenant" });
+  if (await lockBtnNoPin.count()) await lockBtnNoPin.first().click();
+  else if (await lockBtnNowNoPin.count()) await lockBtnNowNoPin.first().click();
+  else await page.evaluate(() => window.dispatchEvent(new Event('momentum:app-lock-request')));
+  await page.locator('[data-testid="atmosphere-production-lock"]').waitFor({ timeout: 60_000 });
+  check('lock-without-pin-uses-atmosphere', (await page.locator('[data-testid="atmosphere-production-lock"]').count()) > 0);
+  await shot('03_lock_without_pin');
+
+  const unlockNoCode = page.locator('[data-testid="atm-unlock-button"]').first();
+  const enterNoCode = page.locator('[data-testid="atm-production-unlock-without-code"]');
+  if (await enterNoCode.count()) await enterNoCode.click({ force: true }).catch(() => {});
+  else if (await unlockNoCode.count()) await unlockNoCode.click({ force: true }).catch(() => {});
+  await page.waitForSelector('[data-testid="atmosphere-production-lock"]', { state: 'detached', timeout: 12_000 }).catch(() => {});
+  check(
+    'unlock-without-pin',
+    (await page.locator('[data-testid="atmosphere-production-lock"]').count()) === 0
+  );
+  await dismissWelcome();
+  await gotoSettingsLock();
 
   await configurePin();
   await page.locator('[data-testid="atm-lock-choice-atmosphere"]').scrollIntoViewIfNeeded();
@@ -165,13 +188,7 @@ try {
     const raw = JSON.parse(localStorage.getItem('momentum.atmosphere.lockScreen.v1') || 'null');
     return raw?.byUser?.[userId]?.screen || null;
   }, ident.userId);
-  const atmospherePressed = await page
-    .locator('[data-testid="atm-lock-choice-atmosphere"]')
-    .getAttribute('aria-pressed');
-  check('click-with-pin-selects-and-persists', persisted === 'atmosphere' && atmospherePressed === 'true', {
-    persisted,
-    atmospherePressed
-  });
+  check('click-with-pin-keeps-atmosphere', persisted === 'atmosphere', { persisted });
   await shot('03_atmosphere_selected');
 
   await page.reload({ waitUntil: 'domcontentloaded' });

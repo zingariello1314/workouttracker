@@ -10,6 +10,10 @@ import {
   ATMOSPHERE_LOCK_PREFS_EVENT,
   isAtmosphereLockScreenSelected
 } from '../../services/atmosphere/atmosphereLockPrefs';
+import {
+  publishAtmosphereRuntime,
+  resolveAtmosphereRuntime
+} from '../../services/atmosphere/atmosphereRuntimeMode';
 
 const AtmosphereProductionLock = lazy(() => import('../../dev/atmosphereLab/boot/AtmosphereProductionLock.jsx'));
 
@@ -78,7 +82,7 @@ const LockScreen = () => {
 export default LockScreen;
 
 export const AppLockGate = () => {
-  const { isLocked, lockReady } = useAppLock();
+  const { isLocked, lockReady, unlockWithoutCode } = useAppLock();
   const { currentUser } = useAuth();
   const userId = currentUser?.id || null;
   const [atmosphereFailed, setAtmosphereFailed] = useState(false);
@@ -105,11 +109,23 @@ export const AppLockGate = () => {
     return undefined;
   }, [preferAtmosphere]);
 
-  const useAtmosphere = Boolean(isLocked && lockReady && preferAtmosphere && !atmosphereFailed);
+  useEffect(() => {
+    publishAtmosphereRuntime(
+      resolveAtmosphereRuntime({
+        userId,
+        lockReady,
+        isLocked,
+        surface: 'lock'
+      })
+    );
+  }, [userId, lockReady, isLocked, preferAtmosphere]);
+
+  const lockVisible = Boolean(isLocked && (lockReady || preferAtmosphere));
+  const useAtmosphere = Boolean(lockVisible && preferAtmosphere && !atmosphereFailed);
 
   return (
     <AnimatePresence>
-      {isLocked && lockReady ? (
+      {lockVisible ? (
         useAtmosphere ? (
           <Suspense
             key="atm-lock"
@@ -122,9 +138,26 @@ export const AppLockGate = () => {
           >
             <AtmosphereProductionLock onFail={() => setAtmosphereFailed(true)} />
           </Suspense>
-        ) : (
+        ) : lockReady ? (
           <LockScreen key="lock" />
-        )
+        ) : atmosphereFailed && preferAtmosphere ? (
+          <div
+            key="atm-unsecured-fallback"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-zinc-950"
+            data-testid="atm-production-fallback-pin"
+          >
+            <button
+              type="button"
+              data-testid="atm-production-unlock-without-code"
+              className="atm-production-unlock-without-code"
+              onClick={() => {
+                void unlockWithoutCode?.();
+              }}
+            >
+              Entrer dans Momentum
+            </button>
+          </div>
+        ) : null
       ) : null}
     </AnimatePresence>
   );

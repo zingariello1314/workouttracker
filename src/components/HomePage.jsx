@@ -25,6 +25,9 @@ import { getSettings } from '../services/swipeNavigationSettings';
 import { useQuoteDisplay } from '../hooks/useQuoteDisplay';
 import { SplineScene } from './ui/SplineScene';
 import { MomentumWelcomeGate } from './ui/MomentumBrandedLoading';
+import AtmosphereProductionWelcome, {
+  isAtmosphereWelcomeSelected
+} from '../dev/atmosphereLab/boot/AtmosphereProductionWelcome.jsx';
 import {
   getAppliedHomeLayout,
   listHomeWidgetsInZone,
@@ -65,8 +68,8 @@ function getQuoteFontCapRem(lineCount, sandwichBold = false) {
 
 const HomePage = () => {
   const { setActiveTab, activeTab } = useAppNavigation();
-  const { isAuthenticated, loading: authLoading } = useAuth();
-  const { lockNow, lockReady } = useAppLock();
+  const { isAuthenticated, loading: authLoading, currentUser } = useAuth();
+  const { lockNow, canLock } = useAppLock();
   const lockPlayback = useLockWallpaperPlayback();
   const lockWallpaperUrls = lockPlayback.urls;
   const { playback: homePlayback } = useHomeWallpaperPlayback();
@@ -211,8 +214,8 @@ const HomePage = () => {
   const onUnlockHomeWelcome = useCallback(() => {
     setIntroPlaybackDone(true);
     window.dispatchEvent(new CustomEvent('momentum:home-unlocked'));
-    if (lockReady) lockNow();
-  }, [lockReady, lockNow]);
+    if (canLock) lockNow();
+  }, [canLock, lockNow]);
   const initialImageLoadedRef = useRef(false); // Ref pour suivre si l'image initiale a été marquée comme chargée
   
   const imagePreloadedRef = useRef(new Set()); // Images déjà préchargées
@@ -926,7 +929,25 @@ const HomePage = () => {
 
       {/* ✅ Chargement initial : Écran de chargement élégant et professionnel */}
       {/* Ne s'affiche que lors du premier chargement de l'app, pas lors de la navigation */}
-      {shouldShowLoading && (
+      {shouldShowLoading && isAtmosphereWelcomeSelected(currentUser?.id) ? (
+        <AtmosphereProductionWelcome
+          onComplete={onUnlockHomeWelcome}
+          historicalProps={{
+            onUnlock: onUnlockHomeWelcome,
+            title: t('home.loading.title'),
+            subtitle: t('home.loading.subtitle'),
+            unlockLabel: t('home.loading.unlock'),
+            unlockHint: t('home.loading.unlockHint'),
+            syncMessage: t('home.loading.sync'),
+            stepSignals: welcomeStepSignals,
+            lockBackgroundDataUrls: lockWallpaperUrls,
+            lockWallpaperRotationMs: lockPlayback.rotationMs,
+            lockWallpaperAdvanceOnClick: lockPlayback.advanceOnClick,
+            lockWallpaperOrder: lockPlayback.order,
+            lockWallpaperWeights: lockPlayback.weights
+          }}
+        />
+      ) : shouldShowLoading ? (
         <MomentumWelcomeGate
           onUnlock={onUnlockHomeWelcome}
           title={t('home.loading.title')}
@@ -941,7 +962,7 @@ const HomePage = () => {
           lockWallpaperOrder={lockPlayback.order}
           lockWallpaperWeights={lockPlayback.weights}
         />
-      )}
+      ) : null}
 
       {/* ✅ Phase 7: Double buffering image/vidéo — masqué pendant l’intro. */}
       {!shouldShowLoading && backgroundImages.length > 0 && layer0Src && (

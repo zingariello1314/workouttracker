@@ -135,6 +135,19 @@ async function lockApp() {
   );
 }
 
+async function unlockWithoutCode() {
+  const fallback = page.locator('[data-testid="atm-production-unlock-without-code"]');
+  if (await fallback.count()) {
+    await fallback.click({ timeout: 8_000 });
+  } else {
+    const unlock = page.locator('[data-testid="atm-unlock-button"]').first();
+    const emergency = page.locator('[data-testid="atm-unlock-emergency"]');
+    if (await unlock.count()) await unlock.click({ force: true }).catch(() => {});
+    else if (await emergency.count()) await emergency.click({ force: true }).catch(() => {});
+  }
+  await page.waitForTimeout(700);
+}
+
 async function unlockWith(code) {
   const fallbackHost = page.locator('[data-testid="atm-production-fallback-pin"]');
   if (await fallbackHost.count()) {
@@ -162,11 +175,35 @@ try {
   await shot('01_settings');
 
   check('ACT-01-settings-visible', (await page.locator('[data-testid="atm-lock-choice-atmosphere"]').count()) > 0);
-  check('PIN-block-visible', (await page.locator('[data-testid="atm-lock-block-reason"]').count()) > 0);
+  check('PIN-optional-visible', (await page.locator('[data-testid="atm-lock-optional-pin"]').count()) > 0);
 
   await page.locator('[data-testid="atm-lock-choice-atmosphere"]').click();
-  const blocked = await page.locator('[data-testid="atm-lock-choice-error"]').innerText().catch(() => '');
-  check('PIN-required-explained', /aucun verrouillage|code/i.test(blocked), { blocked });
+  await page.waitForTimeout(400);
+  const persistedWithoutPin = await page.evaluate((userId) => {
+    const raw = JSON.parse(localStorage.getItem('momentum.atmosphere.lockScreen.v1') || 'null');
+    return raw?.byUser?.[userId]?.screen || null;
+  }, ident.userId);
+  check('ACT-02-persist-atmosphere-without-pin', persistedWithoutPin === 'atmosphere', {
+    persisted: persistedWithoutPin
+  });
+
+  await lockApp();
+  check(
+    'ACT-06-lock-atmosphere-without-pin',
+    (await page.locator('[data-testid="atmosphere-production-lock"]').count()) > 0
+  );
+  await shot('04_lock_without_pin');
+  await unlockWithoutCode();
+  await page.waitForSelector('[data-testid="atmosphere-production-lock"]', { state: 'detached', timeout: 12_000 }).catch(() => {});
+  check(
+    'ACT-09-unlock-without-pin',
+    (await page.locator('[data-testid="atmosphere-production-lock"]').count()) === 0
+  );
+  if ((await page.locator('[data-testid="atmosphere-production-lock"]').count()) > 0) {
+    throw new Error('unlock_without_pin_failed');
+  }
+  await dismissWelcome();
+  await gotoSettingsLock();
 
   await configurePin();
   await page.locator('[data-testid="atm-lock-choice-atmosphere"]').click();

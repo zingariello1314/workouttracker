@@ -138,6 +138,9 @@ export default function UnlockButton({
         return;
       }
       if (decision.action === 'navigate-home') {
+        if (appLock?.isLocked && !appLock?.lockReady) {
+          await appLock.unlockWithoutCode?.();
+        }
         finishAuthorized(decision.reason);
         return;
       }

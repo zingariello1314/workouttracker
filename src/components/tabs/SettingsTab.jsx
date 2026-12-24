@@ -81,7 +81,7 @@ const SETTINGS_SECTIONS = [
   { id: 'settings-github', label: 'GitHub', searchText: 'github code contributions calendrier oauth jeton pat développeur intégration module dashboard momentum' },
   { id: 'settings-spotify', label: 'Spotify', searchText: 'spotify musique premium oauth lecture player sidebar son en cours piste album api' },
   { id: 'settings-garmin', label: 'Garmin', searchText: 'garmin montre sync synchronisation backfill source comptes multi montres deviceid paramètres' },
-  { id: 'settings-verrou', label: 'Verrouillage', searchText: 'verrouillage cadenas code pin mot de passe inactivité sécurité confidentialité session atmosphere écran scène studio' },
+  { id: 'settings-verrou', label: 'Verrouillage', searchText: 'verrouillage cadenas code pin mot de passe inactivité sécurité confidentialité session atmosphere écran scène studio chargement welcome' },
   { id: 'settings-apparence', label: 'Apparence', searchText: 'apparence fond application ambiance visuel arrière-plan animé statique momentum shader thème calendrier mois tuiles blocs course pas reps kcal ordre glisser barre xp sport couleur accent nutrition onglets infos détail hud page accueil widgets navigation robot preset personnalisation' },
   { id: 'settings-atmosphere', label: 'Atmosphere expérimental', searchText: 'atmosphere expérimental welcome chargement déverrouiller bouton pin panneau accès rapide raccourci transversal overlay lab' },
   { id: 'settings-fonds-ecran', label: 'Fonds d\'écran', searchText: 'fond écran accueil verrouillage arrière-plan wallpaper lock home rotation images bannière' },

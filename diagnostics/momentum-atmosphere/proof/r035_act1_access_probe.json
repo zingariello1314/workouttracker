@@ -13,32 +13,38 @@
     {
       "id": "isolated_account",
       "ok": true,
-      "username": "r035_act1_my0v48jc",
-      "userId": "fa6c1e6a67a7c46a7810fecdcbc8e952"
+      "username": "r035_act1_my1e1xhz",
+      "userId": "5a0103a49be5c8a98304cbbbbd53d90f"
     },
     {
-      "id": "block-reason-visible-without-pin",
+      "id": "optional-pin-visible-without-blocking",
       "ok": true,
-      "status": "Écran actuellement utilisé : Écran historique\n\nScène actuellement utilisée : Music — choisie, mais l’écran Atmosphere n’est pas encore activé.\n\nVerrouillage Atmosphere : indisponible — aucun verrouillage",
-      "block": 1
+      "status": "Écran actuellement utilisé : Écran historique\n\nScène actuellement utilisée : Music — choisie, mais l’écran Atmosphere n’est pas encore activé.\n\nVerrouillage Atmosphere : disponible sans code — un clic suffit pour entrer",
+      "optionalPin": 1
     },
     {
-      "id": "click-without-pin-explains-and-does-not-persist",
+      "id": "click-without-pin-selects-and-persists",
       "ok": true,
-      "errText": "Momentum Atmosphere ne peut pas être activé : le type de protection actuel est « aucun verrouillage ». Définissez d’abord un PIN ou un code texte dans la section Verrouillage, puis recliquez sur Momentum Atmosphere.",
-      "persistedBeforePin": null,
-      "historicalPressed": "true"
+      "persistedBeforePin": "atmosphere",
+      "atmospherePressed": "true"
+    },
+    {
+      "id": "lock-without-pin-uses-atmosphere",
+      "ok": true
+    },
+    {
+      "id": "unlock-without-pin",
+      "ok": true
     },
     {
       "id": "pin-recognized",
       "ok": true,
-      "available": "Écran actuellement utilisé : Écran historique\n\nScène actuellement utilisée : Music — choisie, mais l’écran Atmosphere n’est pas encore activé.\n\nVerrouillage Atmosphere : disponible (PIN à 4 chiffres)"
+      "available": "Écran actuellement utilisé : Momentum Atmosphere\n\nScène actuellement utilisée : Music — elle sera affichée au prochain verrouillage.\n\nVerrouillage Atmosphere : disponible (PIN à 4 chiffres)"
     },
     {
-      "id": "click-with-pin-selects-and-persists",
+      "id": "click-with-pin-keeps-atmosphere",
       "ok": true,
-      "persisted": "atmosphere",
-      "atmospherePressed": "true"
+      "persisted": "atmosphere"
     },
     {
       "id": "preference-survives-reload",
@@ -53,7 +59,8 @@
   ],
   "shots": [
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_01_settings_no_pin.png",
-    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_02_click_blocked_no_pin.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_02_atmosphere_selected_no_pin.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_03_lock_without_pin.png",
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_03_atmosphere_selected.png",
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_04_after_reload.png",
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_05_atmosphere_lock.png"

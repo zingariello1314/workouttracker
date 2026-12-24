@@ -1,0 +1,267 @@
+{
+  "mission": "R035-ACT.1",
+  "origin": "http://localhost:3001",
+  "personalAccount": false,
+  "isolatedServerAccount": true,
+  "labUsed": false,
+  "checks": [
+    {
+      "id": "ACT1-35-no-lab",
+      "ok": true,
+      "url": "http://localhost:3001/"
+    },
+    {
+      "id": "isolated_account",
+      "ok": true,
+      "username": "r035_act1_my1fujyo",
+      "userId": "853e6356d1bce68417e666d0865d61aa"
+    },
+    {
+      "id": "MODE-01",
+      "ok": true,
+      "prefs": {
+        "screen": "atmosphere",
+        "loading": "historical",
+        "welcome": "historical",
+        "scenePolicy": "shared",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:48:47.939Z"
+      },
+      "pinFormOnSelect": 1
+    },
+    {
+      "id": "ACT1-03",
+      "ok": true
+    },
+    {
+      "id": "MODE-10-select",
+      "ok": true,
+      "prefs": {
+        "screen": "atmosphere",
+        "loading": "atmosphere",
+        "welcome": "atmosphere",
+        "scenePolicy": "shared",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:48:48.423Z"
+      }
+    },
+    {
+      "id": "MODE-12-select",
+      "ok": true,
+      "prefs": {
+        "screen": "atmosphere",
+        "loading": "atmosphere",
+        "welcome": "atmosphere",
+        "scenePolicy": "shared",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:48:48.423Z"
+      }
+    },
+    {
+      "id": "MODE-02",
+      "ok": true,
+      "lockVisible": true
+    },
+    {
+      "id": "MODE-04",
+      "ok": true
+    },
+    {
+      "id": "no-pin-form-without-code",
+      "ok": true,
+      "pinPanel": 0
+    },
+    {
+      "id": "runtime-unsecured",
+      "ok": true,
+      "modeAttr": "immersive-unsecured"
+    },
+    {
+      "id": "MODE-03",
+      "ok": true
+    },
+    {
+      "id": "MODE-10",
+      "ok": true,
+      "loadingSeen": true
+    },
+    {
+      "id": "ACT1-18",
+      "ok": true
+    },
+    {
+      "id": "MODE-12",
+      "ok": true,
+      "welcomeSeen": true
+    },
+    {
+      "id": "ACT1-20",
+      "ok": true
+    },
+    {
+      "id": "MODE-16",
+      "ok": true,
+      "prefs": {
+        "screen": "atmosphere",
+        "loading": "atmosphere",
+        "welcome": "atmosphere",
+        "scenePolicy": "shared",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:48:48.423Z"
+      }
+    },
+    {
+      "id": "MODE-05",
+      "ok": true
+    },
+    {
+      "id": "runtime-secure",
+      "ok": true,
+      "modeSecure": "secure-lock"
+    },
+    {
+      "id": "ACT1-15",
+      "ok": true
+    },
+    {
+      "id": "MODE-08",
+      "ok": true
+    },
+    {
+      "id": "MODE-19",
+      "ok": true,
+      "overlayCovers": true
+    },
+    {
+      "id": "MODE-05-unlock",
+      "ok": true
+    },
+    {
+      "id": "MODE-11",
+      "ok": true,
+      "loadingWithPin": true
+    },
+    {
+      "id": "ACT1-21-lock-after-reload",
+      "ok": true
+    },
+    {
+      "id": "MODE-13",
+      "ok": true,
+      "welcomeWithPin": true
+    },
+    {
+      "id": "MODE-06",
+      "ok": true
+    },
+    {
+      "id": "MODE-06-unlock",
+      "ok": true
+    },
+    {
+      "id": "MODE-07",
+      "ok": true
+    },
+    {
+      "id": "MODE-07-unlock",
+      "ok": true
+    },
+    {
+      "id": "MODE-09",
+      "ok": true,
+      "prefs": {
+        "screen": "atmosphere",
+        "loading": "atmosphere",
+        "welcome": "atmosphere",
+        "scenePolicy": "shared",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:49:19.349Z"
+      }
+    },
+    {
+      "id": "MODE-09-unsecured-again",
+      "ok": true
+    },
+    {
+      "id": "MODE-14",
+      "ok": true,
+      "sceneCount": 4,
+      "active": "scene-music-my1fv0fw"
+    },
+    {
+      "id": "MODE-15",
+      "ok": true,
+      "prefs": {
+        "screen": "atmosphere",
+        "loading": "atmosphere",
+        "welcome": "atmosphere",
+        "scenePolicy": "distinct",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:50:18.933Z"
+      }
+    },
+    {
+      "id": "MODE-17",
+      "ok": true,
+      "prefs": {
+        "screen": "historical",
+        "loading": "historical",
+        "welcome": "historical",
+        "scenePolicy": "shared",
+        "scenes": {},
+        "updatedAt": "2026-12-24T10:50:19.401Z"
+      }
+    },
+    {
+      "id": "MODE-17-ui",
+      "ok": true,
+      "uiHistorical": {
+        "lock": "true",
+        "loading": "true",
+        "welcome": "true"
+      }
+    },
+    {
+      "id": "ACT1-28",
+      "ok": true
+    },
+    {
+      "id": "MODE-18",
+      "ok": true,
+      "before": "scene-music-my1fv0fw",
+      "after": "scene-music-my1fv0fw"
+    },
+    {
+      "id": "ACT1-36",
+      "ok": true
+    },
+    {
+      "id": "MODE-20",
+      "ok": true,
+      "fallbackMode": {
+        "surface": "lock",
+        "appearance": "historical",
+        "protection": "none",
+        "mode": "historical",
+        "secured": false,
+        "unsecuredImmersive": false,
+        "pinRequired": false,
+        "canBypassActiveLock": false
+      }
+    },
+    {
+      "id": "ACT1-35",
+      "ok": true,
+      "url": "http://localhost:3001/"
+    }
+  ],
+  "shots": [
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_01_settings.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_02_immersive_unsecured.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_03_welcome.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_04_secure_lock.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act1_05_historical.png"
+  ],
+  "modes": {},
+  "ok": true
+}

@@ -51,6 +51,18 @@ describe('unlockCanonicalFlow (UNLOCK-18/19)', () => {
     expect(d.action).toBe('navigate-home');
   });
 
+  it('production sans code : navigate-home', async () => {
+    const d = await beginCanonicalUnlock({
+      mode: 'production',
+      intent: 'unlock',
+      isAuthenticated: true,
+      appLock: { lockReady: false, record: { mode: 'disabled' }, isLocked: true },
+      treatAsLockScreen: true
+    });
+    expect(d.action).toBe('navigate-home');
+    expect(d.reason).toBe('no-code-configured');
+  });
+
   it('production + code configuré : show-pin', async () => {
     const d = await beginCanonicalUnlock({
       mode: 'production',

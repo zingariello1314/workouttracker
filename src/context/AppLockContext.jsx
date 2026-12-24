@@ -11,6 +11,8 @@ import { useAuth } from './AuthContext';
 import { generateSalt, hashPassword, verifyPassword } from '../utils/authCrypto';
 import { getAppLockRecord, saveAppLockRecord, getDefaultAppLockRecord } from '../services/appLock/appLockStorage';
 import {
+  ATMOSPHERE_LOCK_PREFS_EVENT,
+  canEngageAtmosphereLockWithoutCode,
   clearSessionLocked,
   isAtmosphereLockScreenSelected,
   markSessionLocked,
@@ -65,6 +67,17 @@ export const AppLockProvider = ({ children }) => {
   const wasHiddenRef = useRef(false);
   const recordRef = useRef(record);
   recordRef.current = record;
+  const [prefsEpoch, setPrefsEpoch] = useState(0);
+
+  useEffect(() => {
+    const bump = () => setPrefsEpoch((n) => n + 1);
+    window.addEventListener(ATMOSPHERE_LOCK_PREFS_EVENT, bump);
+    window.addEventListener('storage', bump);
+    return () => {
+      window.removeEventListener(ATMOSPHERE_LOCK_PREFS_EVENT, bump);
+      window.removeEventListener('storage', bump);
+    };
+  }, []);
 
   const bumpActivity = useCallback(() => {
     lastActivityRef.current = Date.now();
@@ -91,9 +104,9 @@ export const AppLockProvider = ({ children }) => {
       // Pas de verrouillage au chargement pour l’écran historique.
       // Atmosphere : restaurer le verrou de session pour qu’un rechargement ne contourne pas App Lock.
       const restoreAtmosphereLock =
-        isLockConfigured(r) &&
         isAtmosphereLockScreenSelected(userId) &&
-        readSessionLockedUserId() === String(userId);
+        readSessionLockedUserId() === String(userId) &&
+        (isLockConfigured(r) || canEngageAtmosphereLockWithoutCode(userId));
       setIsLocked(Boolean(restoreAtmosphereLock));
       setHydrated(true);
       bumpActivity();
@@ -112,7 +125,8 @@ export const AppLockProvider = ({ children }) => {
 
   const lockNow = useCallback(() => {
     if (!userId || !hydrated) return;
-    if (!isLockConfigured(recordRef.current)) return;
+    const configured = isLockConfigured(recordRef.current);
+    if (!configured && !canEngageAtmosphereLockWithoutCode(userId)) return;
     setIsLocked(true);
     if (isAtmosphereLockScreenSelected(userId)) markSessionLocked(userId);
     // Masquage UI immédiat (nécessaire) + révocation serveur via pont hôte (indépendant du montage MI).
@@ -222,13 +236,32 @@ export const AppLockProvider = ({ children }) => {
     [userId, persist],
   );
 
+  const unlockWithoutCode = useCallback(async () => {
+    if (!userId) return { success: false, error: 'NO_USER' };
+    if (isLockConfigured(recordRef.current)) {
+      return { success: false, error: 'CODE_REQUIRED' };
+    }
+    setIsLocked(false);
+    clearSessionLocked();
+    bumpActivity();
+    void (async () => {
+      try {
+        const host = createAssistantHostClient();
+        await host.privacyUnlock();
+      } catch {
+        /* ignore — réappairage reste requis */
+      }
+      window.dispatchEvent(new CustomEvent('momentum:app-unlocked', { detail: { userId } }));
+    })();
+    return { success: true };
+  }, [userId, bumpActivity]);
+
   const unlockWithCode = useCallback(
     async (code) => {
       if (!userId) return { success: false, error: 'NO_USER' };
       const r = recordRef.current;
       if (!isLockConfigured(r)) {
-        setIsLocked(false);
-        return { success: true };
+        return unlockWithoutCode();
       }
       if (r.lockoutUntil) {
         const until = new Date(r.lockoutUntil).getTime();
@@ -263,7 +296,7 @@ export const AppLockProvider = ({ children }) => {
       await applyLockoutIfNeeded(failed);
       return { success: false, error: 'BAD_CODE' };
     },
-    [userId, persist, applyLockoutIfNeeded, bumpActivity],
+    [userId, persist, applyLockoutIfNeeded, bumpActivity, unlockWithoutCode],
   );
 
   const updateSettings = useCallback(
@@ -450,12 +483,12 @@ export const AppLockProvider = ({ children }) => {
   // Inactivité
   useEffect(() => {
     if (!userId || !hydrated || authLoading) return;
-    if (!isLockConfigured(record)) return;
+    if (!isLockConfigured(record) && !canEngageAtmosphereLockWithoutCode(userId)) return;
     if (record.idleMinutes == null) return;
 
     const idleMs = record.idleMinutes * 60_000;
     const tick = () => {
-      if (!isLockConfigured(recordRef.current)) return;
+      if (!isLockConfigured(recordRef.current) && !canEngageAtmosphereLockWithoutCode(userId)) return;
       if (recordRef.current.idleMinutes == null) return;
       const limit = recordRef.current.idleMinutes * 60_000;
       if (Date.now() - lastActivityRef.current >= limit) {
@@ -465,7 +498,7 @@ export const AppLockProvider = ({ children }) => {
     };
     const id = window.setInterval(tick, IDLE_CHECK_MS);
     return () => window.clearInterval(id);
-  }, [userId, hydrated, authLoading, record.idleMinutes, record.mode, record.codeHash, record.salt]);
+  }, [userId, hydrated, authLoading, record.idleMinutes, record.mode, record.codeHash, record.salt, prefsEpoch]);
 
   // Activité utilisateur (fenêtre)
   useEffect(() => {
@@ -502,7 +535,10 @@ export const AppLockProvider = ({ children }) => {
       }
       if (document.visibilityState === 'visible' && wasHiddenRef.current) {
         wasHiddenRef.current = false;
-        if (r.lockOnBackground && isLockConfigured(r)) {
+        if (
+          r.lockOnBackground &&
+          (isLockConfigured(r) || canEngageAtmosphereLockWithoutCode(userId))
+        ) {
           setIsLocked(true);
           if (isAtmosphereLockScreenSelected(userId)) markSessionLocked(userId);
         }
@@ -545,6 +581,8 @@ export const AppLockProvider = ({ children }) => {
 
   const canUseAppLock = !!userId && hydrated && !authLoading;
   const lockReady = canUseAppLock && isLockConfigured(record);
+  const atmosphereSelected = Boolean(prefsEpoch >= 0 && userId && isAtmosphereLockScreenSelected(userId));
+  const canLock = canUseAppLock && (lockReady || atmosphereSelected);
 
   const value = useMemo(
     () => ({
@@ -555,8 +593,11 @@ export const AppLockProvider = ({ children }) => {
       lockoutRemainingMs,
       canUseAppLock,
       lockReady,
+      canLock,
+      atmosphereSelected,
       lockNow,
       unlockWithCode,
+      unlockWithoutCode,
       updateSettings,
       setNewCode,
       clearCodeAndDisable,
@@ -577,8 +618,11 @@ export const AppLockProvider = ({ children }) => {
       lockoutRemainingMs,
       canUseAppLock,
       lockReady,
+      canLock,
+      atmosphereSelected,
       lockNow,
       unlockWithCode,
+      unlockWithoutCode,
       updateSettings,
       setNewCode,
       clearCodeAndDisable,

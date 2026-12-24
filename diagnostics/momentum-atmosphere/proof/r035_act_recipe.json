@@ -14,21 +14,29 @@
     {
       "id": "isolated_account",
       "ok": true,
-      "username": "r035_act_my0vqwe7",
-      "userId": "285b17dba320e5babf45126b5279dde1"
+      "username": "r035_act_my1dzitf",
+      "userId": "9179d8c78b49350b6dd1228e95c1e71d"
     },
     {
       "id": "ACT-01-settings-visible",
       "ok": true
     },
     {
-      "id": "PIN-block-visible",
+      "id": "PIN-optional-visible",
       "ok": true
     },
     {
-      "id": "PIN-required-explained",
+      "id": "ACT-02-persist-atmosphere-without-pin",
       "ok": true,
-      "blocked": "Momentum Atmosphere ne peut pas être activé : le type de protection actuel est « aucun verrouillage ». Définissez d’abord un PIN ou un code texte dans la section Verrouillage, puis recliquez sur Momentum Atmosphere."
+      "persisted": "atmosphere"
+    },
+    {
+      "id": "ACT-06-lock-atmosphere-without-pin",
+      "ok": true
+    },
+    {
+      "id": "ACT-09-unlock-without-pin",
+      "ok": true
     },
     {
       "id": "ACT-02-persist-atmosphere",
@@ -70,6 +78,7 @@
   ],
   "shots": [
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_01_settings.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_04_lock_without_pin.png",
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_02_atmosphere_selected.png",
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_03_studio.png",
     "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_04_lock.png",
