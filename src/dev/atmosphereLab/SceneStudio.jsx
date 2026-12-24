@@ -6,8 +6,11 @@ import {
   describeCollision,
   collisionPairKey,
   detectCollisions,
-  exportSceneSafe
+  exportSceneSafe,
+  migrateImportedScene,
+  presetLabel
 } from './sceneSchema';
+import { duplicateScene, deleteScene, importSceneJson } from './sceneStore';
 import { listWidgetTypes } from './widgetRegistry';
 import WallpaperStudioPanel from './WallpaperStudioPanel';
 import UnlockStudioPanel from './unlock/UnlockStudioPanel';
@@ -17,6 +20,7 @@ import { Field } from './studio/StudioFormControls';
 import ItemGeometryInspector from './studio/inspectors/ItemGeometryInspector';
 import { DomainTypeInspector } from './studio/inspectors/DomainInspectors';
 import LyricsInspector from './studio/inspectors/LyricsInspector';
+import WidgetLibraryThumb from './studio/WidgetLibraryThumb';
 import {
   duplicateCompositionIntoPack,
   listImmersiveCompositions
@@ -31,6 +35,36 @@ const PRESETS = [
   'analytics',
   'custom'
 ];
+
+const LIB_CATS = {
+  clock: 'Temps',
+  date: 'Temps',
+  player: 'Musique',
+  lyrics: 'Musique',
+  coverFlow: 'Musique',
+  edge: 'Ambiance',
+  background: 'Ambiance',
+  calendar: 'Sport',
+  sessionToday: 'Sport',
+  challenges: 'Sport',
+  gtg: 'Sport',
+  unlockButton: 'Système'
+};
+
+const LIB_BLURB = {
+  clock: 'Heure, famille typographique, graisse',
+  date: 'Date indépendante de l’horloge',
+  player: 'Sept familles de lecteurs',
+  lyrics: 'Paroles synchronisées et styles',
+  coverFlow: 'Historique local des pochettes',
+  edge: 'Lumière périphérique réactive',
+  background: 'Fond plein cadre',
+  calendar: 'Calendrier sportif',
+  sessionToday: 'Séance du jour',
+  challenges: 'Défis QuietQuest',
+  gtg: 'Grease the groove',
+  unlockButton: 'Bouton de déverrouillage'
+};
 
 export default function SceneStudio({
   pack,
@@ -56,7 +90,9 @@ export default function SceneStudio({
   appLock = null
 }) {
   const [tab, setTab] = useState('layers');
-  // INSPECTOR-01 — ouvrir l’inspecteur dès qu’un module est sélectionné
+  const [libQuery, setLibQuery] = useState('');
+  const [libCat, setLibCat] = useState('all');
+  const [helpOpen, setHelpOpen] = useState(false);
   useEffect(() => {
     if (selectedItemId) setTab('inspect');
   }, [selectedItemId]);
@@ -72,6 +108,7 @@ export default function SceneStudio({
     () => detectCollisions(scene?.items || [], { ignoredPairs: ignoredCollisionPairs }),
     [scene?.items, ignoredCollisionPairs]
   );
+  const presentTypes = useMemo(() => new Set((scene?.items || []).map((i) => i.type)), [scene?.items]);
 
   const ignoreCollisionPair = (idA, idB) => {
     const key = collisionPairKey(idA, idB);
@@ -119,18 +156,77 @@ export default function SceneStudio({
     });
   };
 
+  const addFromLibrary = (t) => {
+    const maxZ = Math.max(0, ...scene.items.map((i) => i.zIndex || 0));
+    const it = defaultItem(t.id, {
+      props: t.demoOnly ? { demo: true } : {},
+      zIndex: maxZ + 1,
+      x: 0.5,
+      y: 0.45,
+      label: t.label
+    });
+    onChangeScene({ ...scene, items: [...scene.items, it] });
+    onSelectItem(it.id);
+    setTab('inspect');
+  };
+
+  const duplicateLayer = (it) => {
+    const maxZ = Math.max(0, ...scene.items.map((i) => i.zIndex || 0));
+    const copy = {
+      ...JSON.parse(JSON.stringify(it)),
+      id: `${it.type}-${Math.random().toString(36).slice(2, 8)}`,
+      x: Math.min(0.95, (it.x || 0.5) + 0.03),
+      y: Math.min(0.95, (it.y || 0.5) + 0.03),
+      zIndex: maxZ + 1,
+      locked: false,
+      label: `${it.label || WIDGET_TYPES[it.type]?.label || it.type} copie`
+    };
+    onChangeScene({ ...scene, items: [...scene.items, copy] });
+    onSelectItem(copy.id);
+  };
+
+  const filteredTypes = types.filter((t) => {
+    const cat = LIB_CATS[t.id] || 'Autre';
+    if (libCat !== 'all' && cat !== libCat) return false;
+    const q = libQuery.trim().toLowerCase();
+    if (!q) return true;
+    return `${t.label} ${t.id} ${cat} ${LIB_BLURB[t.id] || ''}`.toLowerCase().includes(q);
+  });
+
   return (
     <aside className="atm-studio" data-testid="atmosphere-scene-studio">
       <header className="atm-studio-head">
         <div className="atm-studio-title">
-          <h2>Scene Studio</h2>
+          <div className="atm-studio-kicker">
+            <h2>Scene Studio</h2>
+            <button
+              type="button"
+              className="atm-icon-btn"
+              title="Raccourcis"
+              aria-expanded={helpOpen}
+              onClick={() => setHelpOpen((v) => !v)}
+            >
+              ?
+            </button>
+          </div>
           <input
             className="atm-scene-name"
             value={scene.name}
             onChange={(e) => onChangeScene({ ...scene, name: e.target.value })}
             aria-label="Nom de la scène"
           />
-          {dirty ? <span className="atm-badge atm-badge-warn">Modifié</span> : <span className="atm-badge">Enregistré</span>}
+          {dirty ? (
+            <span className="atm-badge atm-badge-warn">Modifications non enregistrées</span>
+          ) : (
+            <span className="atm-badge">Enregistré</span>
+          )}
+          {item ? (
+            <span className="atm-studio-selection">
+              Sélection · {item.label || WIDGET_TYPES[item.type]?.label || item.type}
+            </span>
+          ) : (
+            <span className="atm-studio-selection is-empty">Aucune sélection</span>
+          )}
         </div>
         <div className="atm-studio-toolbar">
           <button type="button" className="atm-btn" disabled={!canUndo} onClick={onUndo}>
@@ -143,6 +239,11 @@ export default function SceneStudio({
             Fermer
           </button>
         </div>
+        {helpOpen ? (
+          <div className="atm-shortcut-help" role="note">
+            <p>Ctrl+, Studio · Échap désélection puis fermer · Ctrl+Z / Ctrl+Y · flèches déplacer · Maj accélère · Alt désactive le snap · Ctrl+S enregistrer</p>
+          </div>
+        ) : null}
       </header>
 
       <nav className="atm-studio-tabs" aria-label="Sections studio">
@@ -151,10 +252,10 @@ export default function SceneStudio({
           ['layers', 'Calques'],
           ['library', 'Éléments'],
           ['wallpaper', 'Fonds'],
-          ['unlock', 'Déverrouillage'],
-          ['loading', 'Chargement'],
           ['inspect', 'Inspecteur'],
-          ['lyrics', 'Paroles']
+          ['lyrics', 'Paroles'],
+          ['unlock', 'Déverrouillage'],
+          ['loading', 'Chargement']
         ].map(([id, label]) => (
           <button
             key={id}
@@ -198,7 +299,7 @@ export default function SceneStudio({
             );
           })}
           <span className="atm-field-hint">
-            Intersection des boîtes. Un ignore n’affecte que cette paire.
+            Intersection des boîtes. Un ignore n’affecte que cette paire et reste enregistré avec la scène.
           </span>
         </div>
       ) : null}
@@ -208,27 +309,58 @@ export default function SceneStudio({
           <h3>Bibliothèque de scènes</h3>
           <div className="atm-scene-cards">
             {pack.scenes.map((s) => (
-              <button
+              <div
                 key={s.id}
-                type="button"
                 className="atm-scene-card"
                 data-on={pack.activeSceneId === s.id ? '1' : '0'}
-                onClick={() => onChangePack({ ...pack, activeSceneId: s.id })}
               >
-                <span className="atm-scene-card-preview" data-preset={s.preset || 'custom'} />
-                <strong>{s.name}</strong>
-                <small>{s.preset || 'custom'}</small>
-              </button>
+                <button
+                  type="button"
+                  className="atm-scene-card-main"
+                  onClick={() => onChangePack({ ...pack, activeSceneId: s.id })}
+                >
+                  <span className="atm-scene-card-preview" data-preset={s.preset || 'custom'} />
+                  <strong>{s.name}</strong>
+                  <small>{s._fromBuiltInPreset || s.preset || 'custom'}</small>
+                </button>
+                <div className="atm-layer-actions">
+                  <button
+                    type="button"
+                    className="atm-icon-btn"
+                    title="Dupliquer"
+                    onClick={() => onChangePack(duplicateScene(pack, s.id))}
+                  >
+                    ⧉
+                  </button>
+                  <button
+                    type="button"
+                    className="atm-icon-btn"
+                    title="Supprimer"
+                    disabled={pack.scenes.length <= 1}
+                    onClick={() => onChangePack(deleteScene(pack, s.id))}
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
-          <div className="atm-chip-row">
+          <h3>Presets intégrés</h3>
+          <p className="atm-field-hint">
+            Crée une nouvelle scène. Vos scènes personnelles restent intactes.
+          </p>
+          <div className="atm-style-catalog" data-catalog="presets">
             {PRESETS.map((p) => (
               <button
                 key={p}
                 type="button"
-                className="atm-chip"
+                className="atm-style-tile"
+                data-preset={p}
                 onClick={() => {
                   const s = createDefaultScene(p);
+                  s.name = `${presetLabel(p)} · copie`;
+                  s.preset = 'custom';
+                  s._fromBuiltInPreset = p;
                   onChangePack({
                     ...pack,
                     scenes: [...pack.scenes, s],
@@ -236,13 +368,17 @@ export default function SceneStudio({
                   });
                 }}
               >
-                + {p}
+                <span
+                  className="atm-comp-preview atm-preset-thumb"
+                  style={{ backgroundImage: `url(/atmosphere/preset-thumbs/preset-${p}.png)` }}
+                />
+                <strong>{presetLabel(p)}</strong>
               </button>
             ))}
           </div>
           <h3>Compositions immersives</h3>
           <p className="atm-field-hint">
-            Modèles duplicables — n’écrasent jamais vos scènes personnelles ni vos fonds.
+            Modèles duplicables — n’écrasent jamais vos scènes personnelles.
           </p>
           <div className="atm-style-catalog" data-catalog="compositions">
             {listImmersiveCompositions().map((c) => (
@@ -250,8 +386,14 @@ export default function SceneStudio({
                 key={c.id}
                 type="button"
                 className="atm-style-tile"
+                data-composition={c.id}
                 onClick={() => onChangePack(duplicateCompositionIntoPack(pack, c.id))}
               >
+                <span
+                  className="atm-comp-preview"
+                  data-composition={c.id}
+                  style={{ backgroundImage: `url(/atmosphere/preset-thumbs/comp-${c.id}.png)` }}
+                />
                 <strong>{c.label}</strong>
                 <small>{c.blurb}</small>
               </button>
@@ -292,28 +434,43 @@ export default function SceneStudio({
       {tab === 'library' ? (
         <section className="atm-studio-section">
           <h3>Ajouter un élément</h3>
+          <input
+            className="atm-select"
+            type="search"
+            placeholder="Rechercher un élément…"
+            value={libQuery}
+            onChange={(e) => setLibQuery(e.target.value)}
+            aria-label="Rechercher un élément"
+          />
+          <div className="atm-chip-row">
+            {['all', 'Temps', 'Musique', 'Ambiance', 'Sport', 'Système'].map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="atm-chip"
+                data-on={libCat === c ? '1' : '0'}
+                onClick={() => setLibCat(c)}
+              >
+                {c === 'all' ? 'Tous' : c}
+              </button>
+            ))}
+          </div>
           <div className="atm-lib-grid">
-            {types.map((t) => (
+            {filteredTypes.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 className="atm-lib-tile"
                 data-demo={t.demoOnly ? '1' : '0'}
-                onClick={() => {
-                  const maxZ = Math.max(0, ...scene.items.map((i) => i.zIndex || 0));
-                  const it = defaultItem(t.id, {
-                    props: t.demoOnly ? { demo: true } : {},
-                    zIndex: maxZ + 1,
-                    x: 0.5,
-                    y: 0.45
-                  });
-                  onChangeScene({ ...scene, items: [...scene.items, it] });
-                  onSelectItem(it.id);
-                  setTab('inspect');
-                }}
+                data-present={presentTypes.has(t.id) ? '1' : '0'}
+                data-widget={t.id}
+                onClick={() => addFromLibrary(t)}
               >
+                <WidgetLibraryThumb widgetId={t.id} />
                 <strong>{t.label}</strong>
-                {t.demoOnly ? <small>A3</small> : <small>{t.id}</small>}
+                <small>{LIB_BLURB[t.id] || t.id}</small>
+                {presentTypes.has(t.id) ? <em>Déjà présent</em> : null}
+                {t.demoOnly ? <small>A3</small> : null}
               </button>
             ))}
           </div>
@@ -327,14 +484,22 @@ export default function SceneStudio({
             {[...scene.items]
               .sort((a, b) => (b.zIndex || 0) - (a.zIndex || 0))
               .map((it, order) => (
-                <li key={it.id} className="atm-layer-row" data-on={selectedItemId === it.id ? '1' : '0'}>
+                <li
+                  key={it.id}
+                  className="atm-layer-row"
+                  data-on={selectedItemId === it.id ? '1' : '0'}
+                  data-hidden={it.visible === false ? '1' : '0'}
+                  data-locked={it.locked ? '1' : '0'}
+                >
                   <button type="button" className="atm-layer-select" onClick={() => onSelectItem(it.id)}>
                     <span className="atm-layer-name">
-                      {WIDGET_TYPES[it.type]?.label || it.type}
-                      {it.visible === false ? ' (masqué)' : ''}
+                      {it.label || WIDGET_TYPES[it.type]?.label || it.type}
+                      {it.visible === false ? ' · masqué' : ''}
                       {it.locked ? ' · verrouillé' : ''}
                     </span>
-                    <span className="atm-layer-meta">plan {order + 1}</span>
+                    <span className="atm-layer-meta">
+                      {WIDGET_TYPES[it.type]?.label || it.type} · plan {order + 1}
+                    </span>
                   </button>
                   <div className="atm-layer-actions">
                     <button type="button" className="atm-icon-btn" title="Avant" onClick={() => reorderLayer(it.id, 'up')}>
@@ -357,6 +522,29 @@ export default function SceneStudio({
                       }
                     >
                       {it.visible === false ? '○' : '●'}
+                    </button>
+                    <button
+                      type="button"
+                      className="atm-icon-btn"
+                      title="Verrouiller"
+                      onClick={() =>
+                        onChangeScene({
+                          ...scene,
+                          items: scene.items.map((x) =>
+                            x.id === it.id ? { ...x, locked: !x.locked } : x
+                          )
+                        })
+                      }
+                    >
+                      {it.locked ? '■' : '□'}
+                    </button>
+                    <button
+                      type="button"
+                      className="atm-icon-btn"
+                      title="Dupliquer"
+                      onClick={() => duplicateLayer(it)}
+                    >
+                      ⧉
                     </button>
                   </div>
                 </li>
@@ -392,7 +580,15 @@ export default function SceneStudio({
 
       {(tab === 'inspect' || (tab === 'layers' && item)) && item ? (
         <section className="atm-studio-section">
-          <h3>Inspecteur · {WIDGET_TYPES[item.type]?.label || item.type}</h3>
+          <h3>Inspecteur · {item.label || WIDGET_TYPES[item.type]?.label || item.type}</h3>
+          <Field label="Nom du calque">
+            <input
+              className="atm-select"
+              value={item.label || ''}
+              placeholder={WIDGET_TYPES[item.type]?.label || item.type}
+              onChange={(e) => patchItem({ label: e.target.value })}
+            />
+          </Field>
           <ItemGeometryInspector
             item={item}
             patchItem={patchItem}
@@ -406,6 +602,13 @@ export default function SceneStudio({
             unlockAppearance={unlockAppearance}
             onUnlockAppearanceChange={onUnlockAppearanceChange}
           />
+        </section>
+      ) : null}
+
+      {tab === 'inspect' && !item ? (
+        <section className="atm-studio-section">
+          <h3>Inspecteur</h3>
+          <p className="atm-field-hint">Sélectionnez un élément sur le canevas ou dans les calques.</p>
         </section>
       ) : null}
 
@@ -443,23 +646,21 @@ export default function SceneStudio({
               type="file"
               accept="application/json,.json"
               hidden
+              data-testid="atm-scene-import"
               onChange={async (e) => {
                 const f = e.target.files?.[0];
+                e.target.value = '';
                 if (!f) return;
+                if (f.size > 2_000_000) {
+                  setImportMsg('Import refusé : fichier trop volumineux');
+                  return;
+                }
                 try {
                   const data = JSON.parse(await f.text());
-                  if (!data.items) throw new Error('fichier sans items');
-                  const safe = exportSceneSafe({
-                    ...data,
-                    id: `imp-${Date.now().toString(36)}`,
-                    name: data.name || 'Import'
-                  });
-                  onChangePack({
-                    ...pack,
-                    scenes: [...pack.scenes, safe],
-                    activeSceneId: safe.id
-                  });
-                  setImportMsg(`Importé : ${safe.name}`);
+                  migrateImportedScene(data);
+                  const next = importSceneJson(pack, data);
+                  onChangePack(next);
+                  setImportMsg(`Importé : ${data.name || 'Import'}`);
                 } catch (err) {
                   setImportMsg(`Import refusé : ${err.message}`);
                 }
@@ -467,7 +668,11 @@ export default function SceneStudio({
             />
           </label>
         </div>
-        {importMsg ? <p className="atm-muted">{importMsg}</p> : null}
+        {importMsg ? (
+          <p className="atm-muted" data-testid="atm-scene-import-msg" role="status">
+            {importMsg}
+          </p>
+        ) : null}
       </section>
       </div>
 

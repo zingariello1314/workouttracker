@@ -61,6 +61,8 @@ export default function AtmosphereStage({
   unlockPreviewOnly = false,
   unlockReady = true,
   unlockIntent = 'unlock',
+  unlockForceMode = null,
+  unlockStayInPlace = false,
   studioPreview = 'faithful',
   logicalViewport = null,
   stageScale = 1,
@@ -81,15 +83,36 @@ export default function AtmosphereStage({
     onGestureEnd
   });
   const items = [...(scene?.items || [])].sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0));
-  const mediaState = previewPlayback
-    ? {
-        ...(selectedMedia || {}),
-        state: previewPlayback === 'stopped' ? 'paused' : previewPlayback,
-        title: selectedMedia?.title || 'Aperçu démo',
-        artist: selectedMedia?.artist || 'Scene Studio',
-        controls: {}
-      }
-    : selectedMedia;
+  const labeledFixture =
+    typeof window !== 'undefined' && window.__ATM_R035_FIXTURE__?.labeledFixture === true
+      ? {
+          sourceAppId: 'fixture.r035',
+          title: window.__ATM_R035_FIXTURE__.title,
+          artist: window.__ATM_R035_FIXTURE__.artist,
+          album: window.__ATM_R035_FIXTURE__.album || 'Fixture R035',
+          state: 'playing',
+          playbackStatus: 'playing',
+          hasThumbnail: true,
+          thumbnailDataUrl: window.__ATM_R035_FIXTURE__.thumbnailDataUrl || '/wallpaper-bank/thumbs/w264.webp',
+          thumbnailHash: 'r035-fixture',
+          controls: { play: false, pause: false, next: false, previous: false, seek: false },
+          positionMs: 112000,
+          durationMs: 150000,
+          timelineReliable: true,
+          labeledFixture: true
+        }
+      : null;
+  const mediaState = labeledFixture
+    ? labeledFixture
+    : previewPlayback
+      ? {
+          ...(selectedMedia || {}),
+          state: previewPlayback === 'stopped' ? 'paused' : previewPlayback,
+          title: selectedMedia?.title || 'Aperçu démo',
+          artist: selectedMedia?.artist || 'Scene Studio',
+          controls: {}
+        }
+      : selectedMedia;
 
   const faithful = editMode && studioPreview === 'faithful' && logicalViewport?.w && logicalViewport?.h;
 
@@ -253,6 +276,9 @@ export default function AtmosphereStage({
               <ClockFace
                 model={item.props?.model || 'monumental'}
                 fontPx={item.props?.fontPx ?? null}
+                fontFamily={item.props?.fontFamily || null}
+                fontWeight={item.props?.fontWeight ?? null}
+                letterSpacing={item.props?.letterSpacing ?? null}
                 scaleX={item.props?.scaleX ?? null}
                 scaleY={item.props?.scaleY ?? null}
                 sizingMode={item.props?.sizingMode || 'auto'}
@@ -309,12 +335,16 @@ export default function AtmosphereStage({
                   layout={item.props?.layout || 'floating'}
                   layoutMode={item.props?.layoutMode || 'auto'}
                   selected={mediaState || null}
-                  bridgeMode={previewPlayback ? 'mock' : bridgeMode}
-                  controlAllowed={editMode || previewPlayback ? false : controlAllowed}
-                  onCommand={editMode || previewPlayback ? undefined : onCommand}
+                  bridgeMode={labeledFixture || previewPlayback ? 'mock' : bridgeMode}
+                  controlAllowed={editMode || previewPlayback || labeledFixture ? false : controlAllowed}
+                  onCommand={editMode || previewPlayback || labeledFixture ? undefined : onCommand}
                   onRequestConsent={onRequestConsent}
-                  timeline={timeline}
-                  onSeek={editMode || previewPlayback ? null : (ms) => onCommand?.('seek', ms)}
+                  timeline={
+                    labeledFixture
+                      ? { positionMs: labeledFixture.positionMs, durationMs: labeledFixture.durationMs, reliable: true }
+                      : timeline
+                  }
+                  onSeek={editMode || previewPlayback || labeledFixture ? null : (ms) => onCommand?.('seek', ms)}
                   lastCommandError={editMode ? null : lastCommandError}
                   onOpenConnection={onOpenMediaConnection}
                   audioLevel={audioLevel}
@@ -350,7 +380,7 @@ export default function AtmosphereStage({
                   searchNonce={Number(item.props?.searchNonce) || 0}
                   localLrcText={item.props?.localLrcText || ''}
                   emptyMode={item.props?.emptyMode || 'hide'}
-                  userOffsetMs={item.props?.userOffsetMs || 0}
+                  userOffsetMs={item.props?.userOffsetMs ?? 0}
                   showPrevNext={item.props?.showPrevNext ?? sp.showPrevNext ?? true}
                   lineCount={item.props?.maxLines || item.props?.lineCount || sp.lineCount || 5}
                   align={item.props?.align || sp.align || 'center'}
@@ -554,6 +584,8 @@ export default function AtmosphereStage({
                   onRequireAuth={onRequireAuth}
                   ready={unlockReady}
                   intent={unlockIntent}
+                  forceMode={unlockForceMode}
+                  stayInPlace={unlockStayInPlace}
                 />
               </WidgetErrorBoundary>
               {editMode && selected ? <span className="atm-layer-label">Déverrouiller</span> : null}

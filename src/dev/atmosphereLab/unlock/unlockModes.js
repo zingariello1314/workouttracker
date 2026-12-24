@@ -49,12 +49,30 @@ export function setExperimentalLockEnabled(on) {
 }
 
 /**
- * @returns {'off'|'preview'|'experimental'}
+ * Mode production : Atmosphere choisi comme écran de verrouillage Momentum.
+ * N’active ni Welcome Gate ni Loading expérimental.
+ */
+export function isProductionAtmosphereLockActive() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return document?.documentElement?.dataset?.atmProductionLock === '1';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * @returns {'off'|'preview'|'experimental'|'production'}
  */
 export function resolveAtmosphereUnlockMode() {
+  if (isProductionAtmosphereLockActive()) return 'production';
   if (isExperimentalLockEnabled()) return 'experimental';
   if (isAtmosphereLockPreview()) return 'preview';
   return 'off';
+}
+
+export function isLiveAtmosphereUnlockMode(mode = resolveAtmosphereUnlockMode()) {
+  return mode === 'experimental' || mode === 'production';
 }
 
 export function describeUnlockModes() {

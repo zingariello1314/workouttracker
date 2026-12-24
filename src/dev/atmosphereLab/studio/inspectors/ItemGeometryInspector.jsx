@@ -75,6 +75,13 @@ export default function ItemGeometryInspector({ item, patchItem, onChangeScene, 
             unit="%"
             onChange={(v) => patchItem({ h: v / 100 })}
           />
+          <button
+            type="button"
+            className="atm-chip"
+            onClick={() => patchItem({ x: 0.5, y: 0.5 })}
+          >
+            Recentrer
+          </button>
         </details>
       )}
     </>

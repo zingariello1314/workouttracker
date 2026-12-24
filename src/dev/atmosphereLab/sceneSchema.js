@@ -221,6 +221,7 @@ export function createDefaultScene(preset = 'music') {
   };
 
   if (preset === 'ambient') {
+    base.background.mediaIds = ['w237'];
     base.items = [
       defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
       defaultItem('edge', {
@@ -230,15 +231,15 @@ export function createDefaultScene(preset = 'music') {
         y: 0.5,
         w: 1,
         h: 1,
-        props: { style: 'minimal', intensity: 0.35 }
+        props: { style: 'minimal', intensity: 0.28 }
       }),
       defaultItem('clock', {
         id: 'clock',
         zIndex: 20,
         x: 0.5,
-        y: 0.42,
-        w: 0.55,
-        h: 0.32,
+        y: 0.4,
+        w: 0.5,
+        h: 0.26,
         anchor: { x: 'center', y: 'center' },
         props: { model: 'editorial', sizingMode: 'auto', showDate: false }
       }),
@@ -246,14 +247,69 @@ export function createDefaultScene(preset = 'music') {
         id: 'date',
         zIndex: 21,
         x: 0.5,
-        y: 0.62,
-        w: 0.4,
-        h: 0.07,
+        y: 0.58,
+        w: 0.36,
+        h: 0.06,
         anchor: { x: 'center', y: 'center' },
-        props: { format: 'long', uppercase: true }
+        props: { format: 'long', uppercase: true, opacity: 0.78 }
       })
     ];
   } else if (preset === 'lyrics-focus') {
+    base.background.mediaIds = ['w217'];
+    base.items = [
+      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
+      defaultItem('edge', {
+        id: 'edge',
+        zIndex: 1,
+        x: 0.5,
+        y: 0.5,
+        w: 1,
+        h: 1,
+        props: { style: 'minimal', intensity: 0.32 }
+      }),
+      defaultItem('clock', {
+        id: 'clock',
+        zIndex: 15,
+        x: 0.05,
+        y: 0.06,
+        w: 0.18,
+        h: 0.1,
+        anchor: { x: 'left', y: 'top' },
+        props: { model: 'apple', sizingMode: 'auto', showDate: false }
+      }),
+      defaultItem('date', {
+        id: 'date',
+        zIndex: 16,
+        x: 0.95,
+        y: 0.07,
+        w: 0.2,
+        h: 0.05,
+        anchor: { x: 'right', y: 'top' },
+        props: { format: 'short', uppercase: true, align: 'right' }
+      }),
+      defaultItem('lyrics', {
+        id: 'lyrics',
+        zIndex: 30,
+        x: 0.5,
+        y: 0.48,
+        w: 0.76,
+        h: 0.4,
+        props: { model: 'monumental', emptyMode: 'quiet', showPrevNext: true, maxLines: 5 }
+      }),
+      defaultItem('player', {
+        id: 'player',
+        zIndex: 40,
+        x: 0.5,
+        y: 0.93,
+        w: 0.32,
+        h: 0.08,
+        anchor: { x: 'center', y: 'bottom' },
+        props: { layout: 'minimal' }
+      })
+    ];
+    base.background.musicPolicy = 'cover';
+  } else if (preset === 'cover-focus') {
+    base.background.mediaIds = ['w202'];
     base.items = [
       defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
       defaultItem('edge', {
@@ -265,80 +321,39 @@ export function createDefaultScene(preset = 'music') {
         h: 1,
         props: { style: 'aurora', intensity: 0.55 }
       }),
-      defaultItem('clock', {
-        id: 'clock',
-        zIndex: 15,
-        x: 0.06,
-        y: 0.06,
-        w: 0.22,
-        h: 0.14,
-        anchor: { x: 'left', y: 'top' },
-        props: { model: 'apple', fontPx: 64, scaleX: 0.85, scaleY: 1 }
-      }),
-      defaultItem('lyrics', {
-        id: 'lyrics',
-        zIndex: 30,
-        x: 0.5,
-        y: 0.46,
-        w: 0.72,
-        h: 0.42,
-        props: { model: 'monumental', emptyMode: 'hide', showPrevNext: true, maxLines: 5 }
-      }),
-      defaultItem('player', {
-        id: 'player',
-        zIndex: 40,
-        x: 0.5,
-        y: 0.92,
-        w: 0.36,
-        h: 0.09,
-        anchor: { x: 'center', y: 'bottom' },
-        props: { layout: 'minimal' }
-      })
-    ];
-    base.background.musicPolicy = 'cover';
-  } else if (preset === 'cover-focus') {
-    base.items = [
-      defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
-      defaultItem('edge', {
-        id: 'edge',
-        zIndex: 1,
-        x: 0.5,
-        y: 0.5,
-        w: 1,
-        h: 1,
-        props: { style: 'pulse', intensity: 0.7 }
-      }),
       defaultItem('coverFlow', {
         id: 'cf',
         zIndex: 25,
         x: 0.5,
-        y: 0.38,
-        w: 0.42,
-        h: 0.38,
+        y: 0.4,
+        w: 0.48,
+        h: 0.4,
         props: { mode: 'solo' }
       }),
       defaultItem('player', {
         id: 'player',
         zIndex: 40,
         x: 0.5,
-        y: 0.78,
-        w: 0.34,
-        h: 0.2,
+        y: 0.86,
+        w: 0.32,
+        h: 0.18,
         props: { layout: 'cover' }
       }),
       defaultItem('clock', {
         id: 'clock',
         zIndex: 20,
-        x: 0.08,
-        y: 0.08,
-        w: 0.2,
-        h: 0.12,
+        x: 0.05,
+        y: 0.07,
+        w: 0.18,
+        h: 0.1,
         anchor: { x: 'left', y: 'top' },
-        props: { model: 'apple', fontPx: 56 }
+        props: { model: 'minimal', sizingMode: 'auto', showDate: false }
       })
     ];
     base.background.musicPolicy = 'cover';
   } else if (preset === 'training' || preset === 'analytics') {
+    base.background.mediaIds = [preset === 'training' ? 'w264' : 'w259'];
+    const training = preset === 'training';
     base.items = [
       defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
       defaultItem('edge', {
@@ -348,70 +363,70 @@ export function createDefaultScene(preset = 'music') {
         y: 0.5,
         w: 1,
         h: 1,
-        props: { style: 'ambient', intensity: 0.4 }
+        props: { style: 'ambient', intensity: 0.36 }
       }),
       defaultItem('clock', {
         id: 'clock',
         zIndex: 20,
-        x: 0.06,
-        y: 0.1,
-        w: 0.28,
-        h: 0.2,
+        x: 0.05,
+        y: 0.06,
+        w: 0.22,
+        h: 0.12,
         anchor: { x: 'left', y: 'top' },
-        props: { model: 'apple', fontPx: 88 }
+        props: { model: 'apple', sizingMode: 'auto', showDate: false }
       }),
       defaultItem('player', {
         id: 'player',
         zIndex: 40,
-        x: 0.82,
-        y: 0.9,
-        w: 0.3,
-        h: 0.1,
+        x: 0.84,
+        y: 0.92,
+        w: 0.26,
+        h: 0.09,
         anchor: { x: 'center', y: 'bottom' },
         props: { layout: 'compact' }
       }),
       defaultItem('calendar', {
         id: 'cal',
         zIndex: 25,
-        x: 0.78,
-        y: 0.36,
-        w: 0.34,
-        h: 0.42,
-        props: { view: 'heatmap', window: 'rolling-90', metric: 'reps', surface: 'glass' },
+        x: 0.76,
+        y: 0.38,
+        w: 0.36,
+        h: 0.46,
+        props: { view: training ? 'heatmap' : 'month', window: 'rolling-90', metric: 'reps', surface: 'glass' },
         visible: true
       }),
       defaultItem('sessionToday', {
         id: 'session',
         zIndex: 26,
-        x: 0.22,
-        y: 0.48,
-        w: 0.32,
+        x: 0.24,
+        y: 0.42,
+        w: 0.34,
         h: 0.4,
         props: { surface: 'glass' },
-        visible: preset === 'training'
+        visible: training
       }),
       defaultItem('challenges', {
         id: 'challenges',
         zIndex: 27,
-        x: 0.5,
-        y: 0.72,
-        w: 0.28,
-        h: 0.26,
+        x: 0.24,
+        y: 0.8,
+        w: 0.26,
+        h: 0.22,
         props: { surface: 'glass' },
-        visible: preset === 'training'
+        visible: training
       }),
       defaultItem('gtg', {
         id: 'gtg',
         zIndex: 28,
-        x: 0.78,
-        y: 0.78,
-        w: 0.28,
-        h: 0.22,
+        x: 0.52,
+        y: 0.8,
+        w: 0.22,
+        h: 0.2,
         props: { surface: 'glass' },
-        visible: preset === 'training'
+        visible: training
       })
     ];
-    base.name = preset === 'training' ? 'Training' : 'Analytics';
+    base.name = training ? 'Training' : 'Analytics';
   } else if (preset === 'custom') {
     base.items = [
       defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
@@ -419,14 +434,15 @@ export function createDefaultScene(preset = 'music') {
         id: 'clock',
         zIndex: 20,
         x: 0.5,
-        y: 0.4,
-        w: 0.4,
-        h: 0.28,
-        props: { model: 'monumental', fontPx: 120 }
+        y: 0.42,
+        w: 0.42,
+        h: 0.24,
+        props: { model: 'monumental', sizingMode: 'auto' }
       })
     ];
   } else {
-    // music — zones disjointes (horloge haut-gauche, paroles centre-bas, lecteur bas, CF optionnel)
+    // music — zones disjointes
+    base.background.mediaIds = ['w201'];
     base.items = [
       defaultItem('background', { id: 'bg', zIndex: 0, x: 0.5, y: 0.5, w: 1, h: 1 }),
       defaultItem('edge', {
@@ -436,35 +452,35 @@ export function createDefaultScene(preset = 'music') {
         y: 0.5,
         w: 1,
         h: 1,
-        props: { style: 'ambient', intensity: 0.75 }
+        props: { style: 'ambient', intensity: 0.62 }
       }),
       defaultItem('clock', {
         id: 'clock',
         zIndex: 20,
-        x: 0.04,
-        y: 0.08,
-        w: 0.34,
-        h: 0.22,
+        x: 0.05,
+        y: 0.07,
+        w: 0.28,
+        h: 0.16,
         anchor: { x: 'left', y: 'top' },
         props: { model: 'monumental', sizingMode: 'auto', showDate: false }
       }),
       defaultItem('date', {
         id: 'date',
         zIndex: 21,
-        x: 0.04,
-        y: 0.28,
-        w: 0.28,
-        h: 0.06,
+        x: 0.05,
+        y: 0.24,
+        w: 0.24,
+        h: 0.05,
         anchor: { x: 'left', y: 'top' },
         props: { format: 'long', uppercase: true }
       }),
       defaultItem('lyrics', {
         id: 'lyrics',
         zIndex: 30,
-        x: 0.5,
-        y: 0.52,
-        w: 0.62,
-        h: 0.26,
+        x: 0.46,
+        y: 0.5,
+        w: 0.5,
+        h: 0.24,
         anchor: { x: 'center', y: 'center' },
         props: {
           model: 'flow',
@@ -477,8 +493,8 @@ export function createDefaultScene(preset = 'music') {
       defaultItem('coverFlow', {
         id: 'cf',
         zIndex: 25,
-        x: 0.82,
-        y: 0.42,
+        x: 0.84,
+        y: 0.38,
         w: 0.22,
         h: 0.22,
         anchor: { x: 'center', y: 'center' },
@@ -489,9 +505,9 @@ export function createDefaultScene(preset = 'music') {
         id: 'player',
         zIndex: 40,
         x: 0.5,
-        y: 0.9,
-        w: 0.42,
-        h: 0.11,
+        y: 0.91,
+        w: 0.4,
+        h: 0.1,
         anchor: { x: 'center', y: 'bottom' },
         props: { layout: 'floating' }
       })
@@ -501,7 +517,7 @@ export function createDefaultScene(preset = 'music') {
   return base;
 }
 
-function presetLabel(p) {
+export function presetLabel(p) {
   return (
     {
       ambient: 'Ambient',
@@ -966,4 +982,36 @@ export function exportSceneSafe(scene) {
   }
   delete clone._token;
   return clone;
+}
+
+/**
+ * Import historique — migrations idempotentes, conserve les zéros et les ids d’items.
+ * N’applique pas repairCollidingMusicLayout (évite de réécrire une composition volontaire).
+ */
+export function migrateImportedScene(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) {
+    throw new Error('fichier sans items');
+  }
+  let scene = JSON.parse(JSON.stringify(raw));
+  scene = migrateClockDateSplit(scene);
+  scene = migrateIae01Defaults(scene);
+  scene = migrateIae02Defaults(scene);
+  scene = migrateIae03Defaults(scene);
+  scene = migrateIaeFinalDefaults(scene);
+  if (!scene.background || typeof scene.background !== 'object') {
+    scene.background = {
+      mode: 'fixed',
+      rotationSec: 0,
+      shuffle: false,
+      mediaIds: ['w201'],
+      musicPolicy: 'keep',
+      pausePolicy: 'keep',
+      returnDelaySec: 0,
+      associations: []
+    };
+  } else if (!Array.isArray(scene.background.mediaIds) || scene.background.mediaIds.length === 0) {
+    scene.background = { ...scene.background, mediaIds: ['w201'] };
+  }
+  scene.schemaVersion = SCENE_SCHEMA_VERSION;
+  return exportSceneSafe(scene);
 }

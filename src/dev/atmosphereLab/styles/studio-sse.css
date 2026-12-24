@@ -1,0 +1,390 @@
+/* R035 SSE — Scene Studio Experience. Append uniquement. */
+
+.atm-lab,
+.atm-lab[data-edit='1'] {
+  --atm-studio-w: min(400px, 36vw);
+}
+
+.atm-studio {
+  --studio-bg: oklch(0.145 0.012 250 / 0.97);
+  --studio-line: oklch(1 0 0 / 0.07);
+  --studio-accent: oklch(0.84 0.05 85);
+  --studio-muted: oklch(0.68 0.02 250);
+  width: var(--atm-studio-w, min(400px, 36vw));
+  background: var(--studio-bg);
+  color: oklch(0.93 0.01 95);
+  box-shadow: -18px 0 40px oklch(0 0 0 / 0.28);
+}
+
+.atm-studio-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atm-studio h2 {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: oklch(0.78 0.03 85);
+}
+
+.atm-studio h3 {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--studio-muted);
+}
+
+.atm-studio-selection {
+  font-size: 11px;
+  color: oklch(0.8 0.03 85);
+}
+
+.atm-studio-selection.is-empty {
+  color: var(--studio-muted);
+}
+
+.atm-shortcut-help {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: oklch(1 0 0 / 0.04);
+  font-size: 11px;
+  line-height: 1.45;
+  color: oklch(0.78 0.02 95);
+}
+
+.atm-shortcut-help p {
+  margin: 0;
+}
+
+.atm-studio-tabs {
+  gap: 2px;
+  padding-bottom: 10px;
+}
+
+.atm-tab {
+  border-color: transparent;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 9px;
+}
+
+.atm-tab[data-on='1'] {
+  background: oklch(1 0 0 / 0.08);
+  border-color: transparent;
+}
+
+.atm-btn,
+.atm-chip,
+.atm-icon-btn {
+  border-radius: 7px;
+}
+
+.atm-studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(1 0 0 / 0.18) transparent;
+}
+
+.atm-lib-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.atm-lib-tile {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 8px;
+  min-height: 92px;
+}
+
+.atm-lib-thumb {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 6px;
+  background: oklch(0.18 0.02 250);
+  overflow: hidden;
+}
+
+.atm-lib-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: oklch(0.9 0.02 95);
+  font-size: 11px;
+}
+
+.atm-lib-art-clock {
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.atm-lib-art-clock b {
+  font-size: 16px;
+  font-weight: 650;
+}
+.atm-lib-art-clock i {
+  font-style: normal;
+  opacity: 0.7;
+}
+
+.atm-lib-art-date {
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  color: oklch(0.82 0.03 85);
+}
+
+.atm-lib-art-player {
+  gap: 6px;
+  padding: 0 8px;
+  justify-content: flex-start;
+}
+.atm-lib-art-player em {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, oklch(0.55 0.08 40), oklch(0.28 0.04 250));
+  flex: none;
+}
+.atm-lib-art-player span {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+.atm-lib-art-player strong,
+.atm-lib-art-player small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atm-lib-art-player small {
+  opacity: 0.65;
+  font-size: 9px;
+}
+.atm-lib-art-player u {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.atm-lib-art-lyrics {
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.15;
+}
+.atm-lib-art-lyrics small {
+  opacity: 0.45;
+  font-size: 8px;
+}
+.atm-lib-art-lyrics strong {
+  font-size: 11px;
+}
+
+.atm-lib-art-cover {
+  gap: 4px;
+}
+.atm-lib-art-cover i {
+  display: block;
+  width: 18px;
+  height: 26px;
+  border-radius: 2px;
+  background: oklch(0.32 0.04 40);
+}
+.atm-lib-art-cover i:nth-child(2) {
+  width: 24px;
+  height: 34px;
+  background: oklch(0.48 0.06 70);
+}
+
+.atm-lib-art-edge {
+  box-shadow: inset 0 0 0 3px oklch(0.82 0.1 85 / 0.7), inset 0 0 18px oklch(0.7 0.12 200 / 0.35);
+}
+
+.atm-lib-art-bg {
+  background:
+    linear-gradient(180deg, oklch(0.28 0.04 250), oklch(0.18 0.05 140)),
+    oklch(0.2 0.03 250);
+}
+
+.atm-lib-art-cal {
+  display: grid;
+  grid-template-columns: repeat(7, 6px);
+  gap: 3px;
+}
+.atm-lib-art-cal i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: oklch(0.32 0.03 150);
+}
+.atm-lib-art-cal i[data-on='1'] {
+  background: oklch(0.7 0.1 150);
+}
+
+.atm-lib-art-session,
+.atm-lib-art-qq,
+.atm-lib-art-gtg {
+  flex-direction: column;
+  gap: 2px;
+}
+.atm-lib-art-session small,
+.atm-lib-art-qq small,
+.atm-lib-art-gtg small {
+  opacity: 0.65;
+  font-size: 9px;
+}
+
+.atm-lib-art-unlock {
+  font-size: 18px;
+}
+
+.atm-lib-tile em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--studio-accent);
+}
+
+.atm-lib-tile[data-present='1'] {
+  outline: 1px solid oklch(0.84 0.05 85 / 0.25);
+}
+
+.atm-layer-row[data-hidden='1'] {
+  opacity: 0.55;
+}
+
+.atm-layer-select {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+}
+
+.atm-scene-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  align-items: start;
+}
+
+.atm-scene-card-main {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.atm-style-tile {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.atm-comp-preview {
+  display: block;
+  height: 72px;
+  border-radius: 6px;
+  background-color: oklch(0.18 0.02 250);
+  background-size: cover;
+  background-position: center;
+}
+
+.atm-preset-thumb {
+  height: 72px;
+}
+
+.atm-comp-preview[data-composition='nocturne'] {
+  background: linear-gradient(160deg, oklch(0.22 0.04 260), oklch(0.12 0.02 250));
+}
+.atm-comp-preview[data-composition='cinema'] {
+  background: linear-gradient(180deg, oklch(0.16 0.02 40), oklch(0.28 0.04 40));
+}
+.atm-comp-preview[data-composition='album-gallery'] {
+  background: linear-gradient(90deg, oklch(0.3 0.05 40), oklch(0.18 0.03 250), oklch(0.3 0.05 40));
+}
+.atm-comp-preview[data-composition='lyrics-focus'] {
+  background: linear-gradient(180deg, oklch(0.2 0.02 95), oklch(0.32 0.04 85));
+}
+.atm-comp-preview[data-composition='midnight-vinyl'] {
+  background: radial-gradient(circle at 30% 50%, oklch(0.35 0.02 95), oklch(0.1 0.02 250) 42%);
+}
+.atm-comp-preview[data-composition='ambient-room'] {
+  background: linear-gradient(180deg, oklch(0.28 0.03 140), oklch(0.16 0.02 250));
+}
+.atm-comp-preview[data-composition='hifi-lounge'] {
+  background: linear-gradient(135deg, oklch(0.32 0.04 70), oklch(0.14 0.02 250));
+}
+
+.atm-wallpaper-toolbar {
+  grid-template-columns: 1fr 1fr;
+}
+
+.atm-wallpaper-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-height: min(62vh, 640px);
+}
+
+.atm-wall-thumb {
+  min-height: 124px;
+}
+
+.atm-smart-guide {
+  box-shadow: 0 0 0 1px oklch(0.82 0.14 200 / 0.85);
+}
+
+.atm-preview-bar .atm-zoom-readout {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+}
+
+.atm-inspect-section summary {
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--studio-muted);
+}
+
+.atm-bg[data-bg-fit='contain'] {
+  background-size: contain;
+}
+
+.atm-bg[data-bg-fit='contain'] video {
+  object-fit: contain;
+}
+
+.atm-bg[data-bg-zoom]:not([data-bg-zoom='1']) {
+  transform: scale(var(--atm-bg-zoom, 1));
+}
+
+.atm-bg[data-bg-blur]:not([data-bg-blur='0']) {
+  filter: blur(var(--atm-bg-blur, 0px));
+}
+
+.atm-bg[data-bg-dim]:not([data-bg-dim='0'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: oklch(0 0 0 / var(--atm-bg-dim, 0));
+}
+
+.atm-bg-cover[data-bg-zoom]:not([data-bg-zoom='1']) {
+  transform: scale(calc(1.1 * var(--atm-bg-zoom, 1)));
+}
+
+@media (max-width: 1100px) {
+  .atm-lab {
+    --atm-studio-w: min(360px, 44vw);
+  }
+}

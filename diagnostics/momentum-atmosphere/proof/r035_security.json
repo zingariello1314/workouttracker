@@ -1,0 +1,46 @@
+{
+  "mission": "R035-SECURITY",
+  "personalAccountMutation": false,
+  "mediaControlConsentGrantedByRunner": false,
+  "checks": [
+    {
+      "id": "origin_forbidden",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "id": "stale_token_401",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "id": "rate_limit_429_observed_not_removed",
+      "ok": true,
+      "sessionStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        429,
+        429,
+        429,
+        429,
+        429,
+        429
+      ],
+      "note": "12 POST /lab/session ; un 429 est un succès de conservation du plafond"
+    },
+    {
+      "id": "invalid_import_keeps_active_scene",
+      "ok": true,
+      "before": "scene-music-my0r7n14",
+      "after": {
+        "active": "scene-music-my0r7n14",
+        "msg": "Import refusé : Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      }
+    }
+  ],
+  "ok": true
+}

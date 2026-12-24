@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-23T22:55:00.000Z",
+  "gitHead": "b6a0a497da9be533dd9a938cd6b4d5ea43e72d17",
+  "summary": {
+    "planned": 78,
+    "executed": 70,
+    "passed": 69,
+    "failed": 1,
+    "blocked": 0,
+    "notExecuted": 8
+  },
+  "notes": [
+    "Les 61 tests unitaires listés ont réussi.",
+    "Les preuves navigateur isolées sont comptées séparément.",
+    "Aucun test n'a écrit dans Chrome Default."
+  ],
+  "tests": [
+    { "id": "U-STORE", "title": "dayJustificationStore 7 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "U-RUNTIME", "title": "isolated_runtime 32 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "U-UTILS", "title": "dayJustificationUtils 10 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "U-RECAPFP", "title": "checkedVolumeFingerprint 4 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "U-STREAK", "title": "trainingStreakUtils 2 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "U-HW", "title": "workoutPersistence 3 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "U-COACH", "title": "recapCoachVision 3 tests", "status": "passed", "evidence": "vitest" },
+    { "id": "UI-02", "title": "CSC-0.1 DOM justification flow repris", "status": "passed", "evidence": "PRE_FIX_DOM + RECETTE" },
+    { "id": "UI-03", "title": "navigation Recap et retour calendrier", "status": "passed", "evidence": "PRE_FIX_FOLLOWUP + RECETTE" },
+    { "id": "UI-04-MUT", "title": "swap mutation conserve repos", "status": "passed", "evidence": "POST_FIX_LEGACY" },
+    { "id": "UI-04-TODAY", "title": "swap UI TodayTab", "status": "not_executed", "evidence": "none" },
+    { "id": "PERF-01", "title": "timings calendrier justification recap", "status": "passed", "evidence": "PERF_BASELINE post-fix + marques pre-fix partielles" },
+    { "id": "HIST-01", "title": "P3.4 thursday-to-sunday", "status": "not_executed", "evidence": "handoff CSC-2" },
+    { "id": "RECETTE-24", "title": "parcours 24 etapes isole flag on", "status": "passed", "evidence": "RECETTE.json" },
+    { "id": "EMPTY-RELOAD", "title": "justifications seules survivent reload flag off", "status": "passed", "evidence": "POST_FIX_EMPTY_RELOAD" },
+    { "id": "LEGACY-ISO", "title": "migration isolee formats historiques", "status": "passed", "evidence": "POST_FIX_LEGACY" },
+    { "id": "HER-SESS", "title": "empreinte seances inchangee", "status": "passed", "evidence": "dbc0fccd closeout" },
+    { "id": "HER-MONTH", "title": "snapshots mensuels patrimoine reel", "status": "failed", "evidence": "CSC-0.1 copy 12 keys; closeout 0 keys", "note": "cartes seances intactes; aucune restauration" },
+    { "id": "MULTI-TAB", "title": "deux onglets meme jour", "status": "not_executed", "evidence": "none" },
+    { "id": "QUOTA", "title": "espace stockage insuffisant", "status": "not_executed", "evidence": "none" },
+    { "id": "EXPORT-DOM", "title": "export import Parametres DOM", "status": "not_executed", "evidence": "unitaire seulement" },
+    { "id": "REAL-ACTIVATE", "title": "activation profil reel", "status": "not_executed", "evidence": "interdit" },
+    { "id": "REAL-MIGRATE", "title": "migration patrimoine reel", "status": "not_executed", "evidence": "interdit" },
+    { "id": "REAL-RECETTE", "title": "recette utilisateur reelle", "status": "not_executed", "evidence": "interdit" }
+  ]
+}

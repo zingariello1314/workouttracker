@@ -1,0 +1,112 @@
+{
+  "mission": "R035-STUDIO-SSE",
+  "origin": "http://127.0.0.1:4173",
+  "activation": "HOLD",
+  "checks": [
+    {
+      "id": "studio_open",
+      "ok": true
+    },
+    {
+      "tabs": [
+        "Scènes",
+        "Calques",
+        "Éléments",
+        "Fonds",
+        "Inspecteur",
+        "Paroles",
+        "Déverrouillage",
+        "Chargement"
+      ],
+      "studioW": 400,
+      "canvas": true,
+      "id": "studio_tabs",
+      "ok": true
+    },
+    {
+      "thumbCount": 346,
+      "bank": 334,
+      "videos": 10,
+      "hint": "346 médias · banque images 334 · vidéos welcome 10. Catalogue commun avec Paramètres → Images d'accueil. Le fond actif Atmosphere reste indépendant du fond d'accueil Momentum.",
+      "minThumbH": 124,
+      "id": "wallpaper_parity_visible",
+      "ok": true
+    },
+    {
+      "minThumbH": 124,
+      "id": "wallpaper_thumbs_readable",
+      "ok": true
+    },
+    {
+      "videoThumbs": 10,
+      "id": "welcome_videos_listed",
+      "ok": true
+    },
+    {
+      "id": "select_previously_missing_ghibli",
+      "fallback": null,
+      "video": true,
+      "ok": true
+    },
+    {
+      "tiles": 12,
+      "thumbs": 12,
+      "search": true,
+      "id": "library_search_thumbs",
+      "ok": true
+    },
+    {
+      "lock": true,
+      "dup": true,
+      "id": "layers_lock_duplicate",
+      "ok": true
+    },
+    {
+      "guidesDuringDrag": true,
+      "id": "smart_guides_visible_during_drag",
+      "ok": true
+    },
+    {
+      "geomBefore": {
+        "w": 0.28,
+        "h": 0.16
+      },
+      "geomAfter": {
+        "w": 0.28,
+        "h": 0.16
+      },
+      "id": "zoom_does_not_mutate_geometry",
+      "ok": true
+    },
+    {
+      "sceneCountBefore": 4,
+      "sceneCountAfter": 5,
+      "id": "preset_creates_copy_without_removing_scenes",
+      "ok": true
+    },
+    {
+      "name": "Historique R035",
+      "hasDate": true,
+      "offset": 0,
+      "sceneCount": 6,
+      "msg": "Importé : Historique R035",
+      "studio": true,
+      "dirtyDialog": false,
+      "edit": "1",
+      "id": "import_historical_migrates",
+      "ok": true
+    },
+    {
+      "name": "Historique R035",
+      "msg": "Import refusé : Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+      "id": "invalid_import_keeps_scene",
+      "ok": true
+    },
+    {
+      "deselected": true,
+      "id": "escape_deselect_or_close",
+      "ok": true
+    }
+  ],
+  "ok": true
+}

@@ -3,6 +3,7 @@
  */
 import React from 'react';
 import { DATE_FONT_OPTIONS, DATE_FORMAT_OPTIONS } from '../../DateFace';
+
 import { EDGE_PRESETS, EDGE_STYLE_META } from '../../edge/edgeStyles';
 import { MATERIAL_PRESETS } from '../../materials/materialTokens';
 import { PLAYER_RECOMMENDED_SIZE } from '../../player/playerComposition';
@@ -49,6 +50,36 @@ export function ClockInspector({ item, patchProps }) {
             onChange={(v) => patchProps({ fontPx: v })}
           />
         ) : null}
+        <Field label="Famille">
+          <select
+            className="atm-select"
+            value={item.props?.fontFamily || DATE_FONT_OPTIONS[0].id}
+            onChange={(e) => patchProps({ fontFamily: e.target.value })}
+            data-testid="atm-clock-font"
+          >
+            {DATE_FONT_OPTIONS.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <SliderRow
+          label="Graisse"
+          value={item.props?.fontWeight ?? 500}
+          min={300}
+          max={800}
+          step={100}
+          onChange={(v) => patchProps({ fontWeight: v })}
+        />
+        <SliderRow
+          label="Espacement"
+          value={Math.round((item.props?.letterSpacing ?? 0) * 100)}
+          min={-8}
+          max={24}
+          unit="%"
+          onChange={(v) => patchProps({ letterSpacing: v / 100 })}
+        />
         <Field label="Secondes">
           <button
             type="button"
@@ -59,6 +90,48 @@ export function ClockInspector({ item, patchProps }) {
             Afficher
           </button>
         </Field>
+      </details>
+      <details className="atm-inspect-section">
+        <summary>Couleur et opacité</summary>
+        <Field label="Couleur">
+          <input
+            className="atm-select"
+            type="color"
+            value={item.props?.color || '#f4efe4'}
+            onChange={(e) => patchProps({ color: e.target.value })}
+          />
+        </Field>
+        <SliderRow
+          label="Opacité"
+          value={Math.round((item.props?.opacity ?? 1) * 100)}
+          min={10}
+          max={100}
+          unit="%"
+          onChange={(v) => patchProps({ opacity: v / 100 })}
+          onReset={() => patchProps({ opacity: 1 })}
+        />
+        <div className="atm-chip-row">
+          <button
+            type="button"
+            className="atm-chip"
+            onClick={() =>
+              patchProps({
+                fontFamily: null,
+                fontWeight: null,
+                letterSpacing: null
+              })
+            }
+          >
+            Réinit. typographie
+          </button>
+          <button
+            type="button"
+            className="atm-chip"
+            onClick={() => patchProps({ color: null, opacity: 1 })}
+          >
+            Réinit. couleur
+          </button>
+        </div>
       </details>
     </>
   );
@@ -180,7 +253,15 @@ export function DateInspector({ item, patchProps }) {
         </Field>
       </details>
       <details className="atm-inspect-section">
-        <summary>Avancé</summary>
+        <summary>Couleur et opacité</summary>
+        <Field label="Couleur">
+          <input
+            className="atm-select"
+            type="color"
+            value={item.props?.color || '#f4efe4'}
+            onChange={(e) => patchProps({ color: e.target.value })}
+          />
+        </Field>
         <SliderRow
           label="Opacité"
           value={Math.round((item.props?.opacity ?? 1) * 100)}
@@ -188,7 +269,15 @@ export function DateInspector({ item, patchProps }) {
           max={100}
           unit="%"
           onChange={(v) => patchProps({ opacity: v / 100 })}
+          onReset={() => patchProps({ opacity: 1 })}
         />
+        <button
+          type="button"
+          className="atm-chip"
+          onClick={() => patchProps({ color: null, opacity: 1 })}
+        >
+          Réinit. couleur
+        </button>
       </details>
     </>
   );

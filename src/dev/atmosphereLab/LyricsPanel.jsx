@@ -508,7 +508,9 @@ export default function LyricsPanel({
           style={styleVars}
         >
           <div className="atm-lyrics-surface" aria-hidden />
-          <div className="atm-lyrics-quiet">{status === 'searching' ? 'Recherche…' : ''}</div>
+          <div className="atm-lyrics-quiet">
+            {status === 'searching' ? 'Recherche…' : 'Paroles en attente'}
+          </div>
         </div>
       );
     }

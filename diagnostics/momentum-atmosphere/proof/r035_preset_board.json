@@ -1,0 +1,490 @@
+{
+  "mission": "R035-PRESET-BOARD",
+  "origin": "http://127.0.0.1:4173",
+  "activation": "HOLD",
+  "personalAccountMutation": false,
+  "captures": [
+    {
+      "kind": "preset",
+      "id": "ambient",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_ambient.png",
+      "name": "Ambient · copie",
+      "preset": "ambient",
+      "itemCount": 2,
+      "types": [
+        "clock",
+        "date"
+      ],
+      "mediaIds": [
+        "w237"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "preset",
+      "id": "music",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_music.png",
+      "name": "Music · copie",
+      "preset": "music",
+      "itemCount": 5,
+      "types": [
+        "clock",
+        "date",
+        "lyrics",
+        "coverFlow",
+        "player"
+      ],
+      "mediaIds": [
+        "w201"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "preset",
+      "id": "lyrics-focus",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_lyrics-focus.png",
+      "name": "Lyrics Focus · copie",
+      "preset": "lyrics-focus",
+      "itemCount": 4,
+      "types": [
+        "clock",
+        "date",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w217"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "preset",
+      "id": "cover-focus",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_cover-focus.png",
+      "name": "Cover Focus · copie",
+      "preset": "cover-focus",
+      "itemCount": 3,
+      "types": [
+        "coverFlow",
+        "player",
+        "clock"
+      ],
+      "mediaIds": [
+        "w202"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "preset",
+      "id": "training",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_training.png",
+      "name": "Training · copie",
+      "preset": "training",
+      "itemCount": 6,
+      "types": [
+        "clock",
+        "player",
+        "calendar",
+        "sessionToday",
+        "challenges",
+        "gtg"
+      ],
+      "mediaIds": [
+        "w264"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "preset",
+      "id": "analytics",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_analytics.png",
+      "name": "Analytics · copie",
+      "preset": "analytics",
+      "itemCount": 3,
+      "types": [
+        "clock",
+        "player",
+        "calendar"
+      ],
+      "mediaIds": [
+        "w259"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "preset",
+      "id": "custom",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_preset_custom.png",
+      "name": "Personnalisé · copie",
+      "preset": "custom",
+      "itemCount": 1,
+      "types": [
+        "clock"
+      ],
+      "mediaIds": [
+        "w201"
+      ],
+      "sceneCount": 5,
+      "scenesBeforeClick": 4
+    },
+    {
+      "kind": "composition",
+      "id": "nocturne",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_nocturne.png",
+      "name": "Nocturne (copie)",
+      "compositionId": "nocturne",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "date",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w201"
+      ]
+    },
+    {
+      "kind": "composition",
+      "id": "cinema",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_cinema.png",
+      "name": "Cinema (copie)",
+      "compositionId": "cinema",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w259"
+      ]
+    },
+    {
+      "kind": "composition",
+      "id": "album-gallery",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_album-gallery.png",
+      "name": "Album Gallery (copie)",
+      "compositionId": "album-gallery",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "coverFlow",
+        "player"
+      ],
+      "mediaIds": [
+        "w202"
+      ]
+    },
+    {
+      "kind": "composition",
+      "id": "lyrics-focus",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_lyrics-focus.png",
+      "name": "Lyrics Focus (copie)",
+      "compositionId": "lyrics-focus",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "date",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w217"
+      ]
+    },
+    {
+      "kind": "composition",
+      "id": "midnight-vinyl",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_midnight-vinyl.png",
+      "name": "Midnight Vinyl (copie)",
+      "compositionId": "midnight-vinyl",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "player",
+        "lyrics"
+      ],
+      "mediaIds": [
+        "w281"
+      ]
+    },
+    {
+      "kind": "composition",
+      "id": "ambient-room",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_ambient-room.png",
+      "name": "Ambient Room (copie)",
+      "compositionId": "ambient-room",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "date",
+        "player"
+      ],
+      "mediaIds": [
+        "w237"
+      ]
+    },
+    {
+      "kind": "composition",
+      "id": "hifi-lounge",
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_composition_hifi-lounge.png",
+      "name": "Hi-Fi Lounge (copie)",
+      "compositionId": "hifi-lounge",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "coverFlow",
+        "player"
+      ],
+      "mediaIds": [
+        "w257"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "preset_ambient_copy",
+      "ok": true,
+      "name": "Ambient · copie",
+      "preset": "ambient",
+      "itemCount": 2,
+      "types": [
+        "clock",
+        "date"
+      ],
+      "mediaIds": [
+        "w237"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "preset_music_copy",
+      "ok": true,
+      "name": "Music · copie",
+      "preset": "music",
+      "itemCount": 5,
+      "types": [
+        "clock",
+        "date",
+        "lyrics",
+        "coverFlow",
+        "player"
+      ],
+      "mediaIds": [
+        "w201"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "preset_lyrics-focus_copy",
+      "ok": true,
+      "name": "Lyrics Focus · copie",
+      "preset": "lyrics-focus",
+      "itemCount": 4,
+      "types": [
+        "clock",
+        "date",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w217"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "preset_cover-focus_copy",
+      "ok": true,
+      "name": "Cover Focus · copie",
+      "preset": "cover-focus",
+      "itemCount": 3,
+      "types": [
+        "coverFlow",
+        "player",
+        "clock"
+      ],
+      "mediaIds": [
+        "w202"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "preset_training_copy",
+      "ok": true,
+      "name": "Training · copie",
+      "preset": "training",
+      "itemCount": 6,
+      "types": [
+        "clock",
+        "player",
+        "calendar",
+        "sessionToday",
+        "challenges",
+        "gtg"
+      ],
+      "mediaIds": [
+        "w264"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "preset_analytics_copy",
+      "ok": true,
+      "name": "Analytics · copie",
+      "preset": "analytics",
+      "itemCount": 3,
+      "types": [
+        "clock",
+        "player",
+        "calendar"
+      ],
+      "mediaIds": [
+        "w259"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "preset_custom_copy",
+      "ok": true,
+      "name": "Personnalisé · copie",
+      "preset": "custom",
+      "itemCount": 1,
+      "types": [
+        "clock"
+      ],
+      "mediaIds": [
+        "w201"
+      ],
+      "sceneCount": 5
+    },
+    {
+      "id": "composition_nocturne_applied",
+      "ok": true,
+      "name": "Nocturne (copie)",
+      "compositionId": "nocturne",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "date",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w201"
+      ]
+    },
+    {
+      "id": "composition_cinema_applied",
+      "ok": true,
+      "name": "Cinema (copie)",
+      "compositionId": "cinema",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w259"
+      ]
+    },
+    {
+      "id": "composition_album-gallery_applied",
+      "ok": true,
+      "name": "Album Gallery (copie)",
+      "compositionId": "album-gallery",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "coverFlow",
+        "player"
+      ],
+      "mediaIds": [
+        "w202"
+      ]
+    },
+    {
+      "id": "composition_lyrics-focus_applied",
+      "ok": true,
+      "name": "Lyrics Focus (copie)",
+      "compositionId": "lyrics-focus",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "date",
+        "lyrics",
+        "player"
+      ],
+      "mediaIds": [
+        "w217"
+      ]
+    },
+    {
+      "id": "composition_midnight-vinyl_applied",
+      "ok": true,
+      "name": "Midnight Vinyl (copie)",
+      "compositionId": "midnight-vinyl",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "player",
+        "lyrics"
+      ],
+      "mediaIds": [
+        "w281"
+      ]
+    },
+    {
+      "id": "composition_ambient-room_applied",
+      "ok": true,
+      "name": "Ambient Room (copie)",
+      "compositionId": "ambient-room",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "date",
+        "player"
+      ],
+      "mediaIds": [
+        "w237"
+      ]
+    },
+    {
+      "id": "composition_hifi-lounge_applied",
+      "ok": true,
+      "name": "Hi-Fi Lounge (copie)",
+      "compositionId": "hifi-lounge",
+      "types": [
+        "background",
+        "edge",
+        "clock",
+        "coverFlow",
+        "player"
+      ],
+      "mediaIds": [
+        "w257"
+      ]
+    }
+  ],
+  "ok": true
+}

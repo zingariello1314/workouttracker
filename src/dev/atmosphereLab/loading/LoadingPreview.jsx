@@ -30,6 +30,11 @@ export default function LoadingPreview({
         data-model="L07"
         data-indicator="legacy"
         data-testid="atm-loading-preview"
+        data-boot="1"
+        data-boot-immediate={layers.immediate}
+        data-boot-interactive={layers.interactive}
+        data-boot-media={layers.media}
+        data-boot-sport={layers.sport}
       >
         <div className="atm-loading-legacy-card">
           <p className="atm-loading-legacy-kicker">Momentum</p>
@@ -48,6 +53,11 @@ export default function LoadingPreview({
       data-model={appearance.modelId}
       data-indicator={appearance.indicator}
       data-testid="atm-loading-preview"
+      data-boot="1"
+      data-boot-immediate={layers.immediate}
+      data-boot-interactive={layers.interactive}
+      data-boot-media={layers.media}
+      data-boot-sport={layers.sport}
     >
       <div className="atm-loading-preview-stage">
         {appearance.showBrand ? <div className="atm-loading-brand">Momentum</div> : null}

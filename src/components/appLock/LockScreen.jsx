@@ -1,10 +1,17 @@
-import React, { useCallback, useRef } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppLock } from '../../context/AppLockContext';
+import { useAuth } from '../../context/AuthContext';
 import { GlslHills } from '../ui/glsl-hills';
 import { MomentumLockBackground } from '../ui/MomentumBrandedLoading';
 import { useLockWallpaperPlayback } from '../../hooks/useLockWallpaperUrls';
 import AppLockCodePanel from './AppLockCodePanel';
+import {
+  ATMOSPHERE_LOCK_PREFS_EVENT,
+  isAtmosphereLockScreenSelected
+} from '../../services/atmosphere/atmosphereLockPrefs';
+
+const AtmosphereProductionLock = lazy(() => import('../../dev/atmosphereLab/boot/AtmosphereProductionLock.jsx'));
 
 /**
  * Écran de verrouillage plein écran : fond personnalisé + panneau App Lock historique.
@@ -72,9 +79,53 @@ export default LockScreen;
 
 export const AppLockGate = () => {
   const { isLocked, lockReady } = useAppLock();
+  const { currentUser } = useAuth();
+  const userId = currentUser?.id || null;
+  const [atmosphereFailed, setAtmosphereFailed] = useState(false);
+  const [preferAtmosphere, setPreferAtmosphere] = useState(() => isAtmosphereLockScreenSelected(userId));
+
+  useEffect(() => {
+    const sync = () => setPreferAtmosphere(isAtmosphereLockScreenSelected(userId));
+    sync();
+    window.addEventListener(ATMOSPHERE_LOCK_PREFS_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(ATMOSPHERE_LOCK_PREFS_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [userId]);
+
+  useEffect(() => {
+    if (!isLocked) setAtmosphereFailed(false);
+  }, [isLocked]);
+
+  useEffect(() => {
+    if (!preferAtmosphere) return undefined;
+    import('../../dev/atmosphereLab/boot/AtmosphereProductionLock.jsx').catch(() => {});
+    return undefined;
+  }, [preferAtmosphere]);
+
+  const useAtmosphere = Boolean(isLocked && lockReady && preferAtmosphere && !atmosphereFailed);
+
   return (
     <AnimatePresence>
-      {isLocked && lockReady ? <LockScreen key="lock" /> : null}
+      {isLocked && lockReady ? (
+        useAtmosphere ? (
+          <Suspense
+            key="atm-lock"
+            fallback={
+              <div
+                className="fixed inset-0 z-[10000] bg-zinc-950"
+                data-testid="atmosphere-production-lock-fallback-loading"
+              />
+            }
+          >
+            <AtmosphereProductionLock onFail={() => setAtmosphereFailed(true)} />
+          </Suspense>
+        ) : (
+          <LockScreen key="lock" />
+        )
+      ) : null}
     </AnimatePresence>
   );
 };

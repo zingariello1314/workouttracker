@@ -1,0 +1,32 @@
+{
+  "mission": "R035-A4-BOOT",
+  "activation": "HOLD",
+  "personalAccountMutation": false,
+  "checks": [
+    {
+      "id": "data_boot_first_paint",
+      "ok": true,
+      "boot": true,
+      "loading": true,
+      "immediate": "pending",
+      "interactive": "pending",
+      "media": "pending",
+      "sport": "pending",
+      "observedAtMs": null,
+      "stillVisible": true
+    },
+    {
+      "id": "lab_reaches_runtime_or_boot",
+      "ok": true,
+      "lab": true,
+      "bootStill": false,
+      "holdHint": true
+    },
+    {
+      "id": "activation_hold",
+      "ok": true,
+      "activation": "HOLD"
+    }
+  ],
+  "ok": true
+}

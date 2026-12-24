@@ -16,7 +16,55 @@ const FALLBACK_BG = {
 
 export { FALLBACK_BG };
 
-function VideoWallpaper({ bg, cls, probe, clickable, onBgClick, motionProfile, pageVisible }) {
+/** Valeurs absentes = rendu historique. Un zéro explicite reste un zéro. */
+export function resolveBackgroundAppearance(background = {}) {
+  const src = background && typeof background === 'object' ? background : {};
+  const zoom = src.zoom == null ? 1 : Number(src.zoom);
+  const blur = src.blur == null ? 0 : Number(src.blur);
+  const dim = src.dim == null ? 0 : Number(src.dim);
+  const fit = src.fit === 'contain' ? 'contain' : 'cover';
+  const opacity = src.opacity == null ? 1 : Number(src.opacity);
+  return {
+    zoom: Number.isFinite(zoom) ? zoom : 1,
+    blur: Number.isFinite(blur) ? Math.max(0, blur) : 0,
+    dim: Number.isFinite(dim) ? Math.min(1, Math.max(0, dim)) : 0,
+    fit,
+    opacity: Number.isFinite(opacity) ? Math.min(1, Math.max(0, opacity)) : 1
+  };
+}
+
+function appearanceStyle(appearance) {
+  const look = resolveBackgroundAppearance(appearance);
+  const style = {
+    '--atm-bg-zoom': String(look.zoom),
+    '--atm-bg-blur': `${look.blur}px`,
+    '--atm-bg-dim': String(look.dim),
+    '--atm-bg-fit': look.fit
+  };
+  if (appearance && appearance.opacity != null) style.opacity = look.opacity;
+  return style;
+}
+
+function appearanceProbe(appearance) {
+  const look = resolveBackgroundAppearance(appearance);
+  return {
+    'data-bg-fit': look.fit,
+    'data-bg-zoom': String(look.zoom),
+    'data-bg-blur': String(look.blur),
+    'data-bg-dim': String(look.dim)
+  };
+}
+
+function VideoWallpaper({
+  bg,
+  cls,
+  probe,
+  clickable,
+  onBgClick,
+  motionProfile,
+  pageVisible,
+  appearance
+}) {
   const [fallback, setFallback] = useState(null);
 
   useEffect(() => {
@@ -55,14 +103,19 @@ function VideoWallpaper({ bg, cls, probe, clickable, onBgClick, motionProfile, p
         {...probe}
         data-video-fallback={fallback}
         onClick={clickable ? onBgClick : undefined}
-        style={{ backgroundImage: `url(${FALLBACK_BG.src})` }}
+        style={{ backgroundImage: `url(${FALLBACK_BG.src})`, ...appearanceStyle(appearance) }}
         title="Vidéo indisponible (LFS non matérialisé ou décodage impossible). Fallback image."
       />
     );
   }
 
   return (
-    <div className={cls} {...probe} onClick={clickable ? onBgClick : undefined}>
+    <div
+      className={cls}
+      {...probe}
+      onClick={clickable ? onBgClick : undefined}
+      style={appearanceStyle(appearance)}
+    >
       <video
         src={bg.src}
         autoPlay={pageVisible && motionProfile !== 'economy'}
@@ -95,16 +148,19 @@ export default function LabBackground({
   crossfading,
   onBgClick,
   motionProfile = 'balanced',
-  pageVisible = true
+  pageVisible = true,
+  appearance = {}
 }) {
   const cls = `atm-bg${fading ? ' is-fading' : ''}${crossfading ? ' is-crossfading' : ''}`;
   const clickable = Boolean(onBgClick);
+  const look = appearanceStyle(appearance);
   const probe = {
     'data-bg-id': bg?.id || '',
     'data-bg-phase': bg?.phase || 'habitual',
     'data-bg-authorized': bg?.authorized === false ? '0' : '1',
     'data-motion-profile': motionProfile || 'balanced',
-    'data-testid': 'atm-wallpaper'
+    'data-testid': 'atm-wallpaper',
+    ...appearanceProbe(appearance)
   };
   if (!bg || bg.type === 'animated' || bg.type === 'generative') {
     return (
@@ -113,6 +169,7 @@ export default function LabBackground({
         {...probe}
         onClick={clickable ? onBgClick : undefined}
         role={clickable ? 'presentation' : undefined}
+        style={look}
       >
         {motionProfile === 'economy' ? (
           <div className="atm-bg-economy-fallback" aria-hidden="true" />
@@ -132,6 +189,7 @@ export default function LabBackground({
         onBgClick={onBgClick}
         motionProfile={motionProfile}
         pageVisible={pageVisible}
+        appearance={appearance}
       />
     );
   }
@@ -142,7 +200,8 @@ export default function LabBackground({
         {...probe}
         onClick={clickable ? onBgClick : undefined}
         style={{
-          backgroundImage: `linear-gradient(145deg, color-mix(in oklab, var(--atm-accent) 40%, transparent), oklch(0.1 0.03 40)), url(${coverUrl || '/wallpaper-bank/thumbs/w264.webp'})`
+          backgroundImage: `linear-gradient(145deg, color-mix(in oklab, var(--atm-accent) 40%, transparent), oklch(0.1 0.03 40)), url(${coverUrl || '/wallpaper-bank/thumbs/w264.webp'})`,
+          ...look
         }}
       />
     );
@@ -152,7 +211,7 @@ export default function LabBackground({
       className={cls}
       {...probe}
       onClick={clickable ? onBgClick : undefined}
-      style={{ backgroundImage: `url(${bg.src || FALLBACK_BG.src})` }}
+      style={{ backgroundImage: `url(${bg.src || FALLBACK_BG.src})`, ...look }}
     />
   );
 }

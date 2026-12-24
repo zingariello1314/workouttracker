@@ -13,6 +13,8 @@ import {
   prepareExportData, 
   downloadExportFile 
 } from '../../../BodyTracking/utils/exportImport';
+import { isDayJustificationStoreV2Enabled } from '../../../../services/sport/dayJustificationActivation.js';
+import { exportDayJustificationNamespace } from '../../../../services/sport/dayJustificationService.js';
 import { 
   prepareBooksExportData, 
   downloadBooksExportFile 
@@ -181,6 +183,15 @@ export const useSettingsExport = (
         console.warn('⚠️ Erreur récupération données Nutrition pour export global:', error);
       }
       
+      let dayJustificationStore = null;
+      if (isDayJustificationStoreV2Enabled()) {
+        try {
+          dayJustificationStore = await exportDayJustificationNamespace(storageKey);
+        } catch (justErr) {
+          console.warn('[export] Store justifications dédié indisponible:', justErr);
+        }
+      }
+
       const exportObject = {
         version: '2.0',
         exportDate: new Date().toISOString(),
@@ -188,6 +199,7 @@ export const useSettingsExport = (
         appName: 'Momentum',
         sportLocalSnapshot: collectSportLocalSnapshot(),
         data: sportBundle.data,
+        dayJustificationStore,
         sportExport: {
           ...sportBundle.sportExport,
           ...(garminData

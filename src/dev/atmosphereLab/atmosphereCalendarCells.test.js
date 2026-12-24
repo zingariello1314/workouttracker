@@ -34,4 +34,17 @@ describe('atmosphereCalendarCells A3.3', () => {
   it('estime u depuis level 0–4', () => {
     expect(estimateScorebookU({ level: 4 })).toBeGreaterThan(estimateScorebookU({ level: 1 }));
   });
+
+  it('conserve les kinds stripe même si la case reste intensity', () => {
+    const cell = resolveAtmosphereSportCell({
+      level: 3,
+      reps: 40,
+      stripes: [
+        { kind: 'workout' },
+        { kind: 'gtg' }
+      ]
+    });
+    expect(cell.kind).toBe('intensity');
+    expect(cell.activityKinds).toEqual(['workout', 'gtg']);
+  });
 });

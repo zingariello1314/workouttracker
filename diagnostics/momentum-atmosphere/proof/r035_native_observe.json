@@ -1,0 +1,136 @@
+{
+  "mission": "R035-NATIVE-OBSERVE",
+  "startedAt": "2026-12-23T23:17:32.948Z",
+  "personalAccountMutation": false,
+  "mediaControlConsentGrantedByRunner": false,
+  "spotifyCommandSent": false,
+  "activation": "HOLD",
+  "checks": [
+    {
+      "id": "gsmtc_snapshot",
+      "ok": true,
+      "state": "paused",
+      "title": "Instanonymat #3",
+      "artist": "Saïf",
+      "positionMs": 111008,
+      "durationMs": 128000,
+      "seek": true,
+      "controlAllowed": false,
+      "timelineReliable": true
+    },
+    {
+      "id": "spotify_playing",
+      "ok": false,
+      "state": "paused",
+      "note": "lecture absente — recette native incomplète"
+    },
+    {
+      "id": "lab_session",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "wasapi_status_observed",
+      "ok": true,
+      "mode": "wasapi_process",
+      "running": null,
+      "signal": null,
+      "energy": 0,
+      "rms": 0,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source": null
+    },
+    {
+      "id": "wasapi_energy_when_playing",
+      "ok": false,
+      "playing": false,
+      "energy": 0,
+      "rms": 0,
+      "note": "énergie réelle exigée seulement si lecture ; silence ≠ GO immersif"
+    },
+    {
+      "id": "player_shows_live_title",
+      "ok": false,
+      "playerText": "Instanonymat #3\nSaïf\nCmd",
+      "title": "Instanonymat #3"
+    },
+    {
+      "id": "clock_position_advances_while_playing",
+      "ok": false,
+      "before": 111008,
+      "after": 111008,
+      "advanced": false
+    },
+    {
+      "id": "seek_ui_without_control_consent",
+      "ok": true,
+      "seekPresent": false,
+      "seekAttr": null,
+      "controlAllowed": false,
+      "note": "Seek de bout en bout non tenté : Cmd reste OFF, aucune commande Spotify envoyée"
+    },
+    {
+      "id": "lyrics_visible",
+      "ok": false,
+      "lyricsText": null
+    }
+  ],
+  "samples": [],
+  "spotify": {
+    "state": "paused",
+    "title": "Instanonymat #3",
+    "artist": "Saïf",
+    "positionMs": 111008,
+    "durationMs": 128000,
+    "seek": true,
+    "controlAllowed": false,
+    "timelineReliable": true
+  },
+  "wasapi": {
+    "mode": "wasapi_process",
+    "running": null,
+    "signal": null,
+    "energy": 0,
+    "rms": 0,
+    "bands": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": null
+  },
+  "ui0": {
+    "playerText": "Instanonymat #3\nSaïf\nCmd",
+    "lyricsText": null,
+    "clockText": "00\n:\n17",
+    "seekPresent": false,
+    "seekAttr": null,
+    "cmdLabels": [
+      "Cmd",
+      "Commandes OFF"
+    ],
+    "edge": true
+  },
+  "spotifyAfter": {
+    "state": "paused",
+    "positionMs": 111008,
+    "title": "Instanonymat #3"
+  },
+  "ui1": {
+    "playerText": "Instanonymat #3\nSaïf · Instanonymat #3\n⏮\nCmd\n⏭"
+  }
+}

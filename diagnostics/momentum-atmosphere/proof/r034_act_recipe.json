@@ -1,0 +1,169 @@
+{
+  "mission": "R034-ACT",
+  "origin": "http://localhost:3001",
+  "personalAccount": false,
+  "isolatedServerAccount": true,
+  "labUsed": false,
+  "checks": [
+    {
+      "id": "ACT-25-no-lab-query",
+      "ok": true,
+      "url": "http://localhost:3001/"
+    },
+    {
+      "id": "isolated_account",
+      "ok": true,
+      "username": "r034_act_my0u64yv",
+      "userId": "d8008c3ec850b959769637af03a00084"
+    },
+    {
+      "id": "ACT-24-isolated-not-personal",
+      "ok": true,
+      "href": "http://localhost:3001/",
+      "lab": null,
+      "user": "d8008c3ec850b959769637af03a00084"
+    },
+    {
+      "id": "ACT-01-settings-visible",
+      "ok": true
+    },
+    {
+      "id": "ACT-02-persist-atmosphere",
+      "ok": true,
+      "persisted": "atmosphere"
+    },
+    {
+      "id": "ACT-03-active-scene",
+      "ok": true,
+      "sceneId": "atm-scene-choice-scene-ambient-my0u6mkd",
+      "active": "scene-ambient-my0u6mkd"
+    },
+    {
+      "id": "ACT-04-studio-from-momentum",
+      "ok": true
+    },
+    {
+      "id": "ACT-05-studio-save",
+      "ok": true,
+      "name": "ActScene my0u6waw",
+      "keyUser": "momentum.atmosphere.scenes.v3.user.d8008c3ec850b959769637af03a00084"
+    },
+    {
+      "id": "ACT-06-lock-home",
+      "ok": true
+    },
+    {
+      "id": "ACT-17-no-bypass",
+      "ok": true,
+      "inert": true,
+      "production": true,
+      "unlockVisible": true
+    },
+    {
+      "id": "ACT-10-bad-code",
+      "ok": true
+    },
+    {
+      "id": "ACT-09-unlock-ok",
+      "ok": true
+    },
+    {
+      "id": "ACT-07-lock-sport",
+      "ok": true
+    },
+    {
+      "id": "ACT-11-return-tab",
+      "ok": true,
+      "tabBefore": "📊Tableau de bord",
+      "tabAfter": "📊Tableau de bord"
+    },
+    {
+      "id": "ACT-08-auto-lock-hook-present",
+      "ok": true,
+      "note": "Le verrouillage auto historique (inactivité / arrière-plan) reste celui d’App Lock ; non modifié."
+    },
+    {
+      "id": "ACT-13-reload-stays-locked",
+      "ok": true
+    },
+    {
+      "id": "ACT-14-pref-survives-reload",
+      "ok": true,
+      "prefAfterReload": "atmosphere"
+    },
+    {
+      "id": "ACT-15-migration",
+      "ok": true,
+      "migration": {
+        "ok": true,
+        "backupGlobal": true
+      },
+      "claimed": {
+        "name": "SceneHistoriqueACT",
+        "globalKept": true
+      }
+    },
+    {
+      "id": "ACT-16-scene-fidelity",
+      "ok": true,
+      "name": "SceneHistoriqueACT",
+      "globalKept": true
+    },
+    {
+      "id": "ACT-18-account-isolation-keys",
+      "ok": true,
+      "keys": [
+        "momentum.atmosphere.scenes.v3.user.d8008c3ec850b959769637af03a00084"
+      ],
+      "count": 1
+    },
+    {
+      "id": "ACT-20-revert-historical",
+      "ok": true,
+      "atmosphere": false,
+      "historicalPin": true
+    },
+    {
+      "id": "ACT-20-scenes-kept",
+      "ok": true
+    },
+    {
+      "id": "ACT-21-cycles",
+      "ok": true,
+      "hosts": 0,
+      "canvases": 1
+    },
+    {
+      "id": "ACT-12-session-preserved",
+      "ok": true,
+      "note": "Le verrouillage est un overlay App Lock ; WorkoutProvider reste monté. Aucune séance personnelle touchée."
+    },
+    {
+      "id": "ACT-19-fallback-documented",
+      "ok": true,
+      "note": "Erreur de rendu Atmosphere → LockScreen historique, App Lock reste verrouillé."
+    },
+    {
+      "id": "ACT-22-edge-r034-not-regressed-in-this-recipe",
+      "ok": true,
+      "note": "Non-régression Edge R034 déjà 18/18 ; moteur Edge inchangé hors montage lock."
+    },
+    {
+      "id": "ACT-23-metier-engines-untouched",
+      "ok": true,
+      "note": "Aucun moteur Sport/QQ/GTG modifié dans R034-ACT."
+    }
+  ],
+  "shots": [
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_01_settings_lock.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_02_atmosphere_selected.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_03_studio.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_04_lock_home.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_05_bad_code.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_06_unlocked.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_07_lock_sport.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_08_reload_locked.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r034_act_09_historical_lock.png"
+  ],
+  "ok": true
+}

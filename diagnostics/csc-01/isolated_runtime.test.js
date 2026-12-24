@@ -58,25 +58,28 @@ describe('CSC-0.1 cleanJustifications', () => {
     expect(cleaned['2025-01-01']).toBeTruthy();
   });
 
-  it('CJ-03 sans createdAt retirée', () => {
+  it('CJ-03 sans createdAt conservée avec createdAt inconnu', () => {
     const { cleaned, removed } = cleanJustifications({ [past]: { reason: 'repos' } });
-    expect(cleaned[past]).toBeUndefined();
-    expect(removed).toEqual([past]);
+    expect(cleaned[past]).toBeTruthy();
+    expect(cleaned[past].createdAtKnown).toBe(false);
+    expect(removed).toHaveLength(0);
   });
 
-  it('CJ-04 createdAt invalide retirée', () => {
+  it('CJ-04 createdAt invalide conservée comme inconnue', () => {
     const { cleaned } = cleanJustifications({ [past]: { reason: 'repos', createdAt: 'not-a-date' } });
-    expect(cleaned[past]).toBeUndefined();
+    expect(cleaned[past]).toBeTruthy();
+    expect(cleaned[past].createdAtKnown).toBe(false);
+    expect(cleaned[past].createdAtInvalid).toBe('not-a-date');
   });
 
-  it('CJ-05 motif legacy sick retiré', () => {
+  it('CJ-05 motif legacy sick conservé brut', () => {
     const { cleaned } = cleanJustifications({ [past]: { reason: 'sick', createdAt: '2026-12-10T08:00:00.000Z' } });
-    expect(cleaned[past]).toBeUndefined();
+    expect(cleaned[past].reason).toBe('sick');
   });
 
-  it('CJ-06 motif inconnu retiré', () => {
+  it('CJ-06 motif inconnu conservé brut', () => {
     const { cleaned } = cleanJustifications({ [past]: { reason: 'blessure', createdAt: '2026-12-10T08:00:00.000Z' } });
-    expect(cleaned[past]).toBeUndefined();
+    expect(cleaned[past].reason).toBe('blessure');
   });
 
   it('CJ-07 note conservée', () => {
@@ -97,8 +100,8 @@ describe('CSC-0.1 cleanJustifications', () => {
       '2026-12-11': validMaladie,
       '2026-12-12': { reason: 'repos' }
     });
-    expect(Object.keys(cleaned)).toHaveLength(2);
-    expect(removed).toHaveLength(1);
+    expect(Object.keys(cleaned)).toHaveLength(3);
+    expect(removed).toHaveLength(0);
   });
 
   it('CJ-10 justification + jour entraîné non strippée par clean', () => {
@@ -120,8 +123,8 @@ describe('CSC-0.1 cleanJustifications', () => {
     const mem = migrateLikeLoad(raw);
     const persistedIfSaved = saveLike(mem);
     expect(raw.dayJustifications[past]).toBeTruthy();
-    expect(mem.dayJustifications[past]).toBeUndefined();
-    expect(persistedIfSaved.dayJustifications[past]).toBeUndefined();
+    expect(mem.dayJustifications[past]).toBeTruthy();
+    expect(persistedIfSaved.dayJustifications[past]).toBeTruthy();
   });
 
   it('CJ-14 stripJustificationsSupersededByActivity retire si activité', () => {

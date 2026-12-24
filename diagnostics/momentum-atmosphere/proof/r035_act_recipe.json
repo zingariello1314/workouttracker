@@ -1,0 +1,81 @@
+{
+  "mission": "R035-ACT",
+  "origin": "http://localhost:3001",
+  "personalAccount": false,
+  "isolatedServerAccount": true,
+  "labUsedForLockPath": false,
+  "welcomeLoadingActivated": false,
+  "checks": [
+    {
+      "id": "ACT-25-no-lab",
+      "ok": true,
+      "url": "http://localhost:3001/"
+    },
+    {
+      "id": "isolated_account",
+      "ok": true,
+      "username": "r035_act_my0vqwe7",
+      "userId": "285b17dba320e5babf45126b5279dde1"
+    },
+    {
+      "id": "ACT-01-settings-visible",
+      "ok": true
+    },
+    {
+      "id": "PIN-block-visible",
+      "ok": true
+    },
+    {
+      "id": "PIN-required-explained",
+      "ok": true,
+      "blocked": "Momentum Atmosphere ne peut pas être activé : le type de protection actuel est « aucun verrouillage ». Définissez d’abord un PIN ou un code texte dans la section Verrouillage, puis recliquez sur Momentum Atmosphere."
+    },
+    {
+      "id": "ACT-02-persist-atmosphere",
+      "ok": true,
+      "persisted": "atmosphere"
+    },
+    {
+      "id": "catalog-base-available",
+      "ok": true,
+      "count": 348,
+      "personal": 0,
+      "bankImages": 334
+    },
+    {
+      "id": "ACT-04-studio-from-momentum",
+      "ok": true
+    },
+    {
+      "id": "ACT-06-lock-atmosphere",
+      "ok": true
+    },
+    {
+      "id": "ACT-10-bad-code",
+      "ok": true
+    },
+    {
+      "id": "ACT-09-unlock-ok",
+      "ok": true
+    },
+    {
+      "id": "ACT-13-reload-stays-locked",
+      "ok": true
+    },
+    {
+      "id": "ACT-20-return-historical",
+      "ok": true,
+      "historical": "historical"
+    }
+  ],
+  "shots": [
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_01_settings.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_02_atmosphere_selected.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_03_studio.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_04_lock.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_05_unlocked.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_06_reload_locked.png",
+    "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_act_07_historical.png"
+  ],
+  "ok": true
+}

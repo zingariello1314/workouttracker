@@ -550,8 +550,11 @@ export default function AtmosphereCalendarWidget({
                           className={resolved.className}
                           data-level={resolved.rampLevel}
                           data-kind={resolved.kind}
+                          data-activity-kinds={(resolved.activityKinds || []).join(',')}
                           style={resolved.style}
-                          title={`${cell.dateStr} · niv.${resolved.rampLevel || 0} · ${cell.intensity?.reps || 0} reps`}
+                          title={`${cell.dateStr} · niv.${resolved.rampLevel || 0} · ${cell.intensity?.reps || 0} reps${
+                            resolved.activityKinds?.length ? ` · ${resolved.activityKinds.join(', ')}` : ''
+                          }`}
                           role="img"
                           aria-label={`${cell.dateStr}`}
                         >

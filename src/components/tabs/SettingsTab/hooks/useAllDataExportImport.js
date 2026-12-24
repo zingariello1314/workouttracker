@@ -36,6 +36,11 @@ import { importFinanceData } from '../../../../utils/financeExportImport';
 import { importNutritionBackup } from '../utils/importNutritionBackup';
 import { restoreSportLocalSnapshot } from '../utils/sportLocalSnapshot';
 import { withIdbOperationTimeout } from '../../../../utils/sessionSaveTimeout';
+import { isDayJustificationStoreV2Enabled } from '../../../../services/sport/dayJustificationActivation.js';
+import {
+  importDayJustificationNamespace,
+  migrateAggregateJustifications
+} from '../../../../services/sport/dayJustificationService.js';
 
 const PRE_IMPORT_BACKUP_KEY = 'workoutData_preImport_backup';
 let preImportBackupMemory = null;
@@ -218,6 +223,14 @@ export const useAllDataExportImport = (
         bodyTrackingLastUpdated: new Date().toISOString(),
         bodyTrackingPrefs: importedData.bodyTrackingPrefs || existingData.bodyTrackingPrefs || {}
       };
+
+      if (isDayJustificationStoreV2Enabled()) {
+        if (importedData.dayJustificationStore) {
+          await importDayJustificationNamespace(storageKey, importedData.dayJustificationStore);
+        } else {
+          await migrateAggregateJustifications(storageKey, mergedData.dayJustifications || {});
+        }
+      }
 
       await updateData(mergedData);
       
@@ -598,6 +611,14 @@ export const useAllDataExportImport = (
       // On continue Garmin / nutrition / budget même si l’entraînement n’a pas pu s’écrire.
       let workoutSaveError = null;
       try {
+        if (isDayJustificationStoreV2Enabled()) {
+          const dedicated = allDataPreviewData?.rawExport?.dayJustificationStore || importedData.dayJustificationStore;
+          if (dedicated) {
+            await importDayJustificationNamespace(storageKey, dedicated);
+          } else {
+            await migrateAggregateJustifications(storageKey, mergedData.dayJustifications || {});
+          }
+        }
         await updateData(mergedData, {
           strict: true,
           skipReact: true,

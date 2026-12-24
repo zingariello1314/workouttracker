@@ -127,7 +127,7 @@ const AppLockSettingsPanel = () => {
 
   if (!canUseAppLock) {
     return (
-      <Card variant="settings">
+      <Card variant="settings" id="app-lock-settings">
         <CardHeader variant="settings">
           <CardTitle tone="settings" className="flex items-center normal-case tracking-normal">
             <Lock className="mr-2 text-red-400" size={20} />
@@ -142,7 +142,7 @@ const AppLockSettingsPanel = () => {
   }
 
   return (
-    <Card variant="settings">
+    <Card variant="settings" id="app-lock-settings">
       <CardHeader variant="settings">
         <CardTitle tone="settings" className="flex items-center normal-case tracking-normal">
           <Shield className="mr-2 text-red-400" size={20} />

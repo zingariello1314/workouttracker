@@ -17,6 +17,11 @@ export default function AtmosphereBootLoading({ layers }) {
     <div
       className="atm-boot-loading"
       data-testid="atm-boot-loading"
+      data-boot="1"
+      data-boot-immediate={layers?.immediate || 'pending'}
+      data-boot-interactive={layers?.interactive || 'pending'}
+      data-boot-media={layers?.media || 'pending'}
+      data-boot-sport={layers?.sport || 'pending'}
       role="status"
       aria-live="polite"
       style={{

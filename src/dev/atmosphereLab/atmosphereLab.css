@@ -24,3 +24,5 @@
 @import './styles/loading.css'; /* Loading Studio + boot indeterminate */
 @import './styles/unlock-legacy.css'; /* U10 legacy frame (after loading — cascade) */
 @import './styles/session-transversal.css'; /* SESSION-DATE nav + transversal entry */
+@import './styles/studio-sse.css'; /* R035 Scene Studio Experience — append only, ne pas réordonner */
+@import './styles/production-lock.css'; /* R034-ACT — écran de verrouillage produit, append only */

@@ -1,6 +1,9 @@
 /**
  * Smart Guides Atmosphere (GUIDE-01 / GUIDE-02) — référentiel logique 0..1.
  * Magnétisme centres/bords + détection d’espacements égaux.
+ * Les comparaisons se font dans l’espace des bords/centres, puis le delta
+ * est réappliqué à l’ancre (left/center/right), sinon les horloges ancrées
+ * à gauche ne snappent jamais.
  * Ne déplace jamais les voisins.
  */
 
@@ -56,81 +59,64 @@ export function snapMoveToGuides({
   const draft = { ...moving, x: nextX, y: nextY };
   const me = edgesOf(draft);
   const guides = [];
-  let x = nextX;
-  let y = nextY;
   let bestDx = threshold + 1;
   let bestDy = threshold + 1;
+  let snapDx = 0;
+  let snapDy = 0;
 
-  const candidatesX = [];
-  const candidatesY = [];
+  const considerX = (feature, target, type, abs, withId = null) => {
+    const d = Math.abs(feature - target);
+    if (d <= threshold && d < bestDx) {
+      bestDx = d;
+      snapDx = target - feature;
+      guides.push({ axis: 'x', position: abs, type, with: withId });
+    }
+  };
+  const considerY = (feature, target, type, abs, withId = null) => {
+    const d = Math.abs(feature - target);
+    if (d <= threshold && d < bestDy) {
+      bestDy = d;
+      snapDy = target - feature;
+      guides.push({ axis: 'y', position: abs, type, with: withId });
+    }
+  };
 
-  // Centres / bords scène
-  candidatesX.push({ v: 0.5, type: 'scene-center-x', abs: 0.5 });
-  candidatesY.push({ v: 0.5, type: 'scene-center-y', abs: 0.5 });
+  considerX(me.cx, 0.5, 'scene-center-x', 0.5);
+  considerY(me.cy, 0.5, 'scene-center-y', 0.5);
   if (includeMargins) {
-    candidatesX.push(
-      { v: GUIDE_MARGIN + me.w / 2, type: 'scene-margin-left', abs: GUIDE_MARGIN },
-      { v: 1 - GUIDE_MARGIN - me.w / 2, type: 'scene-margin-right', abs: 1 - GUIDE_MARGIN }
-    );
-    candidatesY.push(
-      { v: GUIDE_MARGIN + me.h / 2, type: 'scene-margin-top', abs: GUIDE_MARGIN },
-      { v: 1 - GUIDE_MARGIN - me.h / 2, type: 'scene-margin-bottom', abs: 1 - GUIDE_MARGIN }
-    );
+    considerX(me.left, GUIDE_MARGIN, 'scene-margin-left', GUIDE_MARGIN);
+    considerX(me.right, 1 - GUIDE_MARGIN, 'scene-margin-right', 1 - GUIDE_MARGIN);
+    considerY(me.top, GUIDE_MARGIN, 'scene-margin-top', GUIDE_MARGIN);
+    considerY(me.bottom, 1 - GUIDE_MARGIN, 'scene-margin-bottom', 1 - GUIDE_MARGIN);
   }
-  candidatesX.push(
-    { v: me.w / 2, type: 'scene-edge-left', abs: 0 },
-    { v: 1 - me.w / 2, type: 'scene-edge-right', abs: 1 }
-  );
-  candidatesY.push(
-    { v: me.h / 2, type: 'scene-edge-top', abs: 0 },
-    { v: 1 - me.h / 2, type: 'scene-edge-bottom', abs: 1 }
-  );
+  considerX(me.left, 0, 'scene-edge-left', 0);
+  considerX(me.right, 1, 'scene-edge-right', 1);
+  considerY(me.top, 0, 'scene-edge-top', 0);
+  considerY(me.bottom, 1, 'scene-edge-bottom', 1);
 
   for (const o of others || []) {
     if (!o || o.id === moving.id || o.visible === false) continue;
     if (o.type === 'edge' || o.type === 'background') continue;
     const e = edgesOf(o);
-    // aligner centres
-    candidatesX.push({ v: e.cx, type: 'align-center-x', abs: e.cx, with: o.id });
-    candidatesY.push({ v: e.cy, type: 'align-center-y', abs: e.cy, with: o.id });
-    // Alignement bords (cadre) — pas d’aimantation « coller-à-côté » (trop agressive)
-    candidatesX.push(
-      { v: e.left + me.w / 2, type: 'align-left', abs: e.left, with: o.id },
-      { v: e.right - me.w / 2, type: 'align-right', abs: e.right, with: o.id }
-    );
-    candidatesY.push(
-      { v: e.top + me.h / 2, type: 'align-top', abs: e.top, with: o.id },
-      { v: e.bottom - me.h / 2, type: 'align-bottom', abs: e.bottom, with: o.id }
-    );
+    considerX(me.cx, e.cx, 'align-center-x', e.cx, o.id);
+    considerY(me.cy, e.cy, 'align-center-y', e.cy, o.id);
+    considerX(me.left, e.left, 'align-left', e.left, o.id);
+    considerX(me.right, e.right, 'align-right', e.right, o.id);
+    considerY(me.top, e.top, 'align-top', e.top, o.id);
+    considerY(me.bottom, e.bottom, 'align-bottom', e.bottom, o.id);
   }
 
-  for (const c of candidatesX) {
-    const d = Math.abs(nextX - c.v);
-    if (d <= threshold && d < bestDx) {
-      bestDx = d;
-      x = c.v;
-      guides.push({ axis: 'x', position: c.abs, type: c.type, with: c.with || null });
-    }
-  }
-  for (const c of candidatesY) {
-    const d = Math.abs(nextY - c.v);
-    if (d <= threshold && d < bestDy) {
-      bestDy = d;
-      y = c.v;
-      guides.push({ axis: 'y', position: c.abs, type: c.type, with: c.with || null });
-    }
-  }
+  const x = nextX + snapDx;
+  const y = nextY + snapDy;
 
-  // GUIDE-02 — espacements horizontaux égaux (3+ éléments)
-  const equalSpacings = detectEqualGaps(
-    { ...draft, x, y },
-    others,
-    threshold
-  );
+  const equalSpacings = detectEqualGaps({ ...draft, x, y }, others, threshold);
 
-  // Dédupliquer guides proches
   const uniq = [];
   for (const g of guides) {
+    const last = [...uniq].reverse().find((u) => u.axis === g.axis);
+    if (last && last.type !== g.type && Math.abs(last.position - g.position) < 0.0005) {
+      continue;
+    }
     if (
       !uniq.some(
         (u) => u.axis === g.axis && Math.abs(u.position - g.position) < 0.001 && u.type === g.type
@@ -140,7 +126,17 @@ export function snapMoveToGuides({
     }
   }
 
-  return { x, y, guides: uniq, equalSpacings };
+  const axisGuides = [];
+  const seenAxis = new Set();
+  for (let i = uniq.length - 1; i >= 0; i -= 1) {
+    const g = uniq[i];
+    if (seenAxis.has(g.axis)) continue;
+    seenAxis.add(g.axis);
+    axisGuides.push(g);
+  }
+  axisGuides.reverse();
+
+  return { x, y, guides: axisGuides, equalSpacings };
 }
 
 function detectEqualGaps(moving, others, threshold) {
@@ -151,7 +147,6 @@ function detectEqualGaps(moving, others, threshold) {
     .map((o) => ({ id: o.id, ...edgesOf(o) }));
 
   const result = [];
-  // horizontal: items roughly same vertical band
   const band = peers.filter((p) => !(p.bottom < me.top || p.top > me.bottom));
   const seq = [...band, { id: moving.id, ...me }].sort((a, b) => a.left - b.left);
   if (seq.length >= 3) {
@@ -182,7 +177,7 @@ export function guideLineStyle(guide) {
       top: 0,
       bottom: 0,
       width: 0,
-      borderLeft: '1px solid oklch(0.72 0.18 200)',
+      borderLeft: '1px solid oklch(0.78 0.16 200)',
       pointerEvents: 'none',
       zIndex: 9999
     };
@@ -193,7 +188,7 @@ export function guideLineStyle(guide) {
     left: 0,
     right: 0,
     height: 0,
-    borderTop: '1px solid oklch(0.72 0.18 200)',
+    borderTop: '1px solid oklch(0.78 0.16 200)',
     pointerEvents: 'none',
     zIndex: 9999
   };

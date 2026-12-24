@@ -55,6 +55,7 @@
 
 ## Hors scope jusqu’à décision produit
 
-- Activation Welcome / App Lock définitive (**HOLD**)
+- Activation Welcome / Loading A4 (**HOLD**)
+- Lock Atmosphere : amendé par R034-ACT (sélectionnable, réversible)
 - Mutations compte personnel
 - Nouvelle roadmap artistique

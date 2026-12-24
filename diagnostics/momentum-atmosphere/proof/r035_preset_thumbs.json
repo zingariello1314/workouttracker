@@ -1,0 +1,76 @@
+{
+  "mission": "R035-PRESET-THUMBS",
+  "captures": [
+    {
+      "kind": "preset",
+      "id": "ambient",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-ambient.png"
+    },
+    {
+      "kind": "preset",
+      "id": "music",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-music.png"
+    },
+    {
+      "kind": "preset",
+      "id": "lyrics-focus",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-lyrics-focus.png"
+    },
+    {
+      "kind": "preset",
+      "id": "cover-focus",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-cover-focus.png"
+    },
+    {
+      "kind": "preset",
+      "id": "training",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-training.png"
+    },
+    {
+      "kind": "preset",
+      "id": "analytics",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-analytics.png"
+    },
+    {
+      "kind": "preset",
+      "id": "custom",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\preset-custom.png"
+    },
+    {
+      "kind": "composition",
+      "id": "nocturne",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-nocturne.png"
+    },
+    {
+      "kind": "composition",
+      "id": "cinema",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-cinema.png"
+    },
+    {
+      "kind": "composition",
+      "id": "album-gallery",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-album-gallery.png"
+    },
+    {
+      "kind": "composition",
+      "id": "lyrics-focus",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-lyrics-focus.png"
+    },
+    {
+      "kind": "composition",
+      "id": "midnight-vinyl",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-midnight-vinyl.png"
+    },
+    {
+      "kind": "composition",
+      "id": "ambient-room",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-ambient-room.png"
+    },
+    {
+      "kind": "composition",
+      "id": "hifi-lounge",
+      "dest": "C:\\Users\\zinga\\Desktop\\momentum\\public\\atmosphere\\preset-thumbs\\comp-hifi-lounge.png"
+    }
+  ],
+  "ok": true
+}

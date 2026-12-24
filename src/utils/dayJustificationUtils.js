@@ -510,7 +510,7 @@ export function validateJustification(justification) {
   
   if (!justification.reason) {
     errors.push('Raison manquante');
-  } else if (!isValidJustificationReason(justification.reason)) {
+  } else if (typeof justification.reason !== 'string' || !justification.reason.trim()) {
     errors.push(`Raison invalide: ${justification.reason}`);
   }
   
@@ -518,19 +518,8 @@ export function validateJustification(justification) {
     errors.push(`Note invalide (max ${MAX_NOTE_LENGTH} caractères)`);
   }
   
-  if (!justification.createdAt) {
-    errors.push('createdAt manquant');
-  } else {
-    try {
-      const date = new Date(justification.createdAt);
-      if (isNaN(date.getTime())) {
-        errors.push('createdAt invalide (doit être une date ISO)');
-      }
-    } catch {
-      errors.push('createdAt invalide');
-    }
-  }
-  
+  // createdAt absent ou illisible = inconnu. L'enregistrement reste exploitable.
+
   return {
     isValid: errors.length === 0,
     errors
@@ -542,37 +531,58 @@ export function validateJustification(justification) {
  * @param {Object} dayJustifications - Objet de justifications à nettoyer
  * @returns {{cleaned: Object, removed: string[]}} Justifications nettoyées et dates supprimées
  */
+export function hasJustificationHeritage(data) {
+  if (!data || typeof data !== 'object') return false;
+  if (data.dayJustifications && typeof data.dayJustifications === 'object'
+    && Object.keys(data.dayJustifications).length > 0) {
+    return true;
+  }
+  if (data.dayJustificationQuarantine && typeof data.dayJustificationQuarantine === 'object'
+    && Object.keys(data.dayJustificationQuarantine).length > 0) {
+    return true;
+  }
+  return false;
+}
+
 export function cleanJustifications(dayJustifications) {
   if (!dayJustifications || typeof dayJustifications !== 'object') {
-    return { cleaned: {}, removed: [] };
+    return { cleaned: {}, removed: [], quarantined: {} };
   }
-  
+
   const cleaned = {};
   const removed = [];
-  
+  const quarantined = {};
+
   for (const [dateStr, justification] of Object.entries(dayJustifications)) {
-    // Valider la date
     if (!isValidJustificationDate(dateStr)) {
-      removed.push(dateStr);
+      quarantined[dateStr] = justification;
       continue;
     }
-    
-    // Valider la justification
-    const validation = validateJustification(justification);
-    if (!validation.isValid) {
-      console.warn(`[dayJustificationUtils] Justification invalide pour ${dateStr}:`, validation.errors);
-      removed.push(dateStr);
+    if (!justification || typeof justification !== 'object' || Array.isArray(justification)) {
+      quarantined[dateStr] = justification;
       continue;
     }
-    
-    // Conserver la justification valide
-    cleaned[dateStr] = justification;
+    if (!justification.reason || typeof justification.reason !== 'string') {
+      quarantined[dateStr] = justification;
+      continue;
+    }
+
+    const next = { ...justification };
+    if (next.createdAt) {
+      const parsed = new Date(next.createdAt);
+      if (Number.isNaN(parsed.getTime())) {
+        next.createdAtInvalid = next.createdAt;
+        next.createdAt = null;
+        next.createdAtKnown = false;
+      } else if (next.createdAtKnown !== false) {
+        next.createdAtKnown = true;
+      }
+    } else {
+      next.createdAtKnown = false;
+    }
+    cleaned[dateStr] = next;
   }
-  
-  if (removed.length > 0) {
-    console.log(`[dayJustificationUtils] ${removed.length} justification(s) invalide(s) supprimée(s)`);
-  }
-  
-  return { cleaned, removed };
+
+  return { cleaned, removed, quarantined };
 }
 

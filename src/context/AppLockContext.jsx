@@ -10,6 +10,12 @@ import React, {
 import { useAuth } from './AuthContext';
 import { generateSalt, hashPassword, verifyPassword } from '../utils/authCrypto';
 import { getAppLockRecord, saveAppLockRecord, getDefaultAppLockRecord } from '../services/appLock/appLockStorage';
+import {
+  clearSessionLocked,
+  isAtmosphereLockScreenSelected,
+  markSessionLocked,
+  readSessionLockedUserId
+} from '../services/atmosphere/atmosphereLockPrefs';
 import { preloadLockWallpaperUrls } from '../utils/lockWallpaperPreload';
 import { getLockOnlyWallpaperUrls, lockItemsToPersist, normalizeLockBackgroundItems } from '../utils/wallpaperTargets';
 import { consumeAppLockResetToken } from '../services/appLock/appLockRecoveryApi';
@@ -82,9 +88,13 @@ export const AppLockProvider = ({ children }) => {
       setRecord(r);
       const lockUrls = getLockOnlyWallpaperUrls(r);
       if (lockUrls[0]) preloadLockWallpaperUrls([lockUrls[0]]);
-      // Pas de verrouillage au chargement : l’écran PIN s’affiche après action sur le bouton cadenas
-      // (Header ou barre d’accueil), ou selon inactivité / retour depuis l’arrière-plan si activé dans les réglages.
-      setIsLocked(false);
+      // Pas de verrouillage au chargement pour l’écran historique.
+      // Atmosphere : restaurer le verrou de session pour qu’un rechargement ne contourne pas App Lock.
+      const restoreAtmosphereLock =
+        isLockConfigured(r) &&
+        isAtmosphereLockScreenSelected(userId) &&
+        readSessionLockedUserId() === String(userId);
+      setIsLocked(Boolean(restoreAtmosphereLock));
       setHydrated(true);
       bumpActivity();
     })();
@@ -104,6 +114,7 @@ export const AppLockProvider = ({ children }) => {
     if (!userId || !hydrated) return;
     if (!isLockConfigured(recordRef.current)) return;
     setIsLocked(true);
+    if (isAtmosphereLockScreenSelected(userId)) markSessionLocked(userId);
     // Masquage UI immédiat (nécessaire) + révocation serveur via pont hôte (indépendant du montage MI).
     // Purge locale du jeton même si IntelligenceRuntime n'est pas monté (ex. depuis Sport).
     try {
@@ -232,6 +243,7 @@ export const AppLockProvider = ({ children }) => {
         await persist({ failedAttempts: 0, lockoutUntil: null });
         setLockoutUntilMs(null);
         setIsLocked(false);
+        clearSessionLocked();
         bumpActivity();
         // Déverrouiller l'autorité serveur — sans réactiver les jetons révoqués.
         void (async () => {
@@ -448,6 +460,7 @@ export const AppLockProvider = ({ children }) => {
       const limit = recordRef.current.idleMinutes * 60_000;
       if (Date.now() - lastActivityRef.current >= limit) {
         setIsLocked(true);
+        if (isAtmosphereLockScreenSelected(userId)) markSessionLocked(userId);
       }
     };
     const id = window.setInterval(tick, IDLE_CHECK_MS);
@@ -491,6 +504,7 @@ export const AppLockProvider = ({ children }) => {
         wasHiddenRef.current = false;
         if (r.lockOnBackground && isLockConfigured(r)) {
           setIsLocked(true);
+          if (isAtmosphereLockScreenSelected(userId)) markSessionLocked(userId);
         }
       }
     };
@@ -502,6 +516,7 @@ export const AppLockProvider = ({ children }) => {
   useEffect(() => {
     if (!userId) {
       setIsLocked(false);
+      clearSessionLocked();
     }
   }, [userId]);
 

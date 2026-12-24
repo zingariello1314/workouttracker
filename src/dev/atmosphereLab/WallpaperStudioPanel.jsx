@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { filterWallpapers, loadWallpaperCatalog } from './wallpaperCatalog';
+import { useAuth } from '../../context/AuthContext';
+import { catalogItemsForStudio, filterWallpapers, loadWallpaperCatalog } from './wallpaperCatalog';
 
 /**
  * Wallpaper Studio — catalogue indexé sur wallpaper-bank (Paramètres / accueil)
  * + rotation, likes, filtres, aperçu grand format, fonds animés.
  */
 export default function WallpaperStudioPanel({ background, onPatch }) {
+  const { currentUser } = useAuth();
   const [catalog, setCatalog] = useState({ items: [], themes: [], count: 0 });
   const [query, setQuery] = useState('');
   const [theme, setTheme] = useState('all');
@@ -19,28 +21,30 @@ export default function WallpaperStudioPanel({ background, onPatch }) {
 
   useEffect(() => {
     let cancelled = false;
-    loadWallpaperCatalog().then((c) => {
+    loadWallpaperCatalog({ userId: currentUser?.id || null }).then((c) => {
       if (!cancelled) setCatalog(c);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [currentUser?.id]);
 
   useEffect(() => {
     setLiked(new Set(background?.likedIds || []));
   }, [background?.likedIds]);
 
+  const studioItems = useMemo(() => catalogItemsForStudio(catalog.items), [catalog.items]);
+
   const filtered = useMemo(
     () =>
-      filterWallpapers(catalog.items, {
+      filterWallpapers(studioItems, {
         theme,
         query,
         rotationIds: rotationSet,
         rotationFilter,
         kind
       }),
-    [catalog.items, theme, query, rotationSet, rotationFilter, kind]
+    [studioItems, theme, query, rotationSet, rotationFilter, kind]
   );
 
   const toggleRotation = (id) => {
@@ -71,10 +75,13 @@ export default function WallpaperStudioPanel({ background, onPatch }) {
 
   return (
     <section className="atm-studio-section">
-      <h3>Wallpaper Studio</h3>
+      <h3>Bibliothèque des fonds</h3>
       <p className="atm-field-hint">
-        {(catalog.items?.length || catalog.count || '…')} médias indexés (même banque que Paramètres →
-        Images d&apos;accueil) + animés / vidéos.
+        {studioItems.length || '…'} médias · banque images{' '}
+        {catalog.sources?.bankImages ?? '…'} · vidéos welcome {catalog.sources?.welcomeVideos ?? '…'}
+        {catalog.sources?.personal ? ` · fonds personnels ${catalog.sources.personal}` : ''}.
+        Catalogue commun avec Paramètres → Images d&apos;accueil. Le fond actif Atmosphere reste
+        indépendant du fond d&apos;accueil Momentum.
       </p>
 
       <div className="atm-wallpaper-toolbar">
@@ -141,7 +148,9 @@ export default function WallpaperStudioPanel({ background, onPatch }) {
               className="atm-wall-thumb"
               style={thumb ? { backgroundImage: `url(${thumb})` } : undefined}
               title={`${m.label} · ${m.type}`}
-              onClick={() => toggleRotation(m.id)}
+              onClick={() => {
+                onPatch({ mediaIds: [m.id], mode: 'fixed' });
+              }}
               onDoubleClick={() => setPreview(m)}
             >
               <span className="atm-wall-caption">
@@ -165,6 +174,17 @@ export default function WallpaperStudioPanel({ background, onPatch }) {
                   aria-label="Favori"
                 >
                   {liked.has(m.id) ? '♥' : '♡'}
+                </button>
+                <button
+                  type="button"
+                  className="atm-chip"
+                  style={{ padding: '2px 6px', fontSize: 10 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleRotation(m.id);
+                  }}
+                >
+                  {on ? 'Retirer' : 'Rotation'}
                 </button>
                 <button
                   type="button"
@@ -250,6 +270,80 @@ export default function WallpaperStudioPanel({ background, onPatch }) {
           <option value="revert">Retour habituel</option>
         </select>
       </label>
+
+      <details className="atm-inspect-section">
+        <summary>Apparence du fond</summary>
+        <label className="atm-field">
+          <span className="atm-field-label">Ajustement</span>
+          <select
+            className="atm-select"
+            value={background?.fit === 'contain' ? 'contain' : 'cover'}
+            onChange={(e) => onPatch({ fit: e.target.value })}
+          >
+            <option value="cover">Remplir</option>
+            <option value="contain">Contenir</option>
+          </select>
+        </label>
+        <label className="atm-field">
+          <span className="atm-field-label">Zoom — 1 = original</span>
+          <input
+            className="atm-select"
+            type="number"
+            min={0.5}
+            max={2}
+            step={0.05}
+            value={background?.zoom ?? 1}
+            onChange={(e) => onPatch({ zoom: Number(e.target.value) })}
+          />
+        </label>
+        <label className="atm-field">
+          <span className="atm-field-label">Flou (px) — 0 = aucun</span>
+          <input
+            className="atm-select"
+            type="number"
+            min={0}
+            max={32}
+            step={1}
+            value={background?.blur ?? 0}
+            onChange={(e) => onPatch({ blur: Number(e.target.value) })}
+          />
+        </label>
+        <label className="atm-field">
+          <span className="atm-field-label">Assombrissement — 0 = aucun</span>
+          <input
+            className="atm-select"
+            type="number"
+            min={0}
+            max={1}
+            step={0.05}
+            value={background?.dim ?? 0}
+            onChange={(e) => onPatch({ dim: Number(e.target.value) })}
+          />
+        </label>
+        <label className="atm-field">
+          <span className="atm-field-label">Opacité — 1 = plein</span>
+          <input
+            className="atm-select"
+            type="number"
+            min={0}
+            max={1}
+            step={0.05}
+            value={background?.opacity ?? 1}
+            onChange={(e) => onPatch({ opacity: Number(e.target.value) })}
+          />
+        </label>
+        <label className="atm-field">
+          <span className="atm-field-label">Voile de lisibilité</span>
+          <button
+            type="button"
+            className="atm-chip"
+            data-on={background?.showVeil !== false ? '1' : '0'}
+            onClick={() => onPatch({ showVeil: background?.showVeil === false })}
+          >
+            {background?.showVeil !== false ? 'Actif' : 'Masqué'}
+          </button>
+        </label>
+      </details>
 
       {preview ? (
         <div className="atm-wall-preview" role="dialog" aria-modal="true" aria-label="Aperçu fond">

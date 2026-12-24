@@ -19,6 +19,7 @@ import {
   executeAuthorizedExit
 } from './unlock/unlockCanonicalFlow';
 import UnlockPinPanel from './unlock/UnlockPinPanel';
+import AppLockCodePanel from '../../components/appLock/AppLockCodePanel';
 import LockForgotRecovery from '../../components/appLock/LockForgotRecovery';
 import { isIsolatedMutationHostEnabled, isolatedMutationAuth } from './sportMutationGateway';
 import {
@@ -42,6 +43,7 @@ import { useAtmosphereMediaBridge } from './media/useAtmosphereMediaBridge';
 import {
   createUndoStack,
   getActiveScene,
+  bindScenePackUser,
   loadScenePack,
   saveScenePack
 } from './sceneStore';
@@ -84,7 +86,12 @@ function leaveLab(kind, href) {
   window.location.href = href;
 }
 
-export function AtmosphereLabRootInner({ overlay = false } = {}) {
+export function AtmosphereLabRootInner({
+  overlay = false,
+  productionLock = false,
+  studioHost = false,
+  onStudioExit = null
+} = {}) {
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
   const appLock = useAppLock();
   const {
@@ -100,15 +107,17 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   const sessionDateYmd = getDateStr(currentDate || new Date());
   const [pack, setPack] = useState(() => loadScenePack());
   const [dirty, setDirty] = useState(false);
-  const [editMode, setEditMode] = useState(false);
+  const [editMode, setEditMode] = useState(() => Boolean(studioHost));
   const [studioPreview, setStudioPreview] = useState('faithful'); // faithful | responsive
   const [logicalViewport, setLogicalViewport] = useState(null);
   const [stageScale, setStageScale] = useState(1);
-  const [immersive, setImmersive] = useState(true);
+  const [studioZoom, setStudioZoom] = useState(1);
+  const [snapEnabledUi, setSnapEnabledUi] = useState(true);
+  const [immersive, setImmersive] = useState(() => !studioHost);
   const [unlockAppearance, setUnlockAppearance] = useState(() => loadUnlockAppearance());
   const [emergencyPinOpen, setEmergencyPinOpen] = useState(false);
   const [lockForgotOpen, setLockForgotOpen] = useState(false);
-  const bootFlow = !overlay && isBootFlowLabMode();
+  const bootFlow = !overlay && !productionLock && !studioHost && isBootFlowLabMode();
   const [bootLayers, setBootLayers] = useState({
     immediate: 'pending',
     interactive: 'pending',
@@ -117,8 +126,12 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
   });
   const bootCriticalReady = !bootFlow || isCriticalBootReady(bootLayers);
   // Overlay transversal : retour réel au contexte Momentum (jamais un handoff, jamais d'auth accordée).
-  const unlockMode = overlay ? 'experimental' : resolveAtmosphereUnlockMode();
-  const experimentalLock = unlockMode === 'experimental';
+  const unlockMode = productionLock
+    ? 'production'
+    : overlay || studioHost
+      ? 'experimental'
+      : resolveAtmosphereUnlockMode();
+  const experimentalLock = unlockMode === 'experimental' || unlockMode === 'production';
   const sportHost = useAtmosphereSportHost();
   const mutationHostMode = sportHost?.mode || readAtmosphereMutationHostMode();
   const isolatedMutations = mutationHostMode !== 'none' || isIsolatedMutationHostEnabled();
@@ -141,15 +154,16 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       return undefined;
     }
     const recompute = () => {
-      const studioW = Math.min(420, window.innerWidth * 0.4);
+      const studioW = Math.min(400, window.innerWidth * 0.36);
       const availW = Math.max(120, window.innerWidth - studioW);
       const availH = Math.max(120, window.innerHeight - 104);
-      setStageScale(fitUniformScale(logicalViewport.w, logicalViewport.h, availW, availH, 12));
+      const fit = fitUniformScale(logicalViewport.w, logicalViewport.h, availW, availH, 12);
+      setStageScale(fit * studioZoom);
     };
     recompute();
     window.addEventListener('resize', recompute);
     return () => window.removeEventListener('resize', recompute);
-  }, [editMode, studioPreview, logicalViewport]);
+  }, [editMode, studioPreview, logicalViewport, studioZoom]);
 
   useEffect(() => {
     // MUT-07 : charger les helpers d’isolation / assertions toujours (lecture seule).
@@ -180,16 +194,18 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       appLock,
       isAuthenticated: Boolean(isAuthenticated),
       mode: unlockMode === 'off' ? 'preview' : unlockMode,
-      previewOnly: unlockMode !== 'experimental',
+      previewOnly: unlockMode !== 'experimental' && unlockMode !== 'production',
       intent: 'emergency',
       treatAsLockScreen: true
     });
     if (decision.action === 'preview-ok') {
       // Quitter le Lab ≠ contourner App Lock : sortie lab seulement
+      if (productionLock) return;
       executeAuthorizedExit('navigate-home', { reason: 'lab-exit-not-security-bypass' });
       return;
     }
     if (decision.action === 'require-auth') {
+      if (productionLock) return;
       window.location.href = '/?returnAtmosphere=1';
       return;
     }
@@ -198,9 +214,10 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       return;
     }
     if (decision.action === 'navigate-home') {
+      if (productionLock) return;
       executeAuthorizedExit('navigate-home', { reason: 'emergency-no-code' });
     }
-  }, [appLock, isAuthenticated, unlockMode]);
+  }, [appLock, isAuthenticated, unlockMode, productionLock]);
   const [selectedItemId, setSelectedItemId] = useState(null);
   const [bgIndex, setBgIndex] = useState(0);
   const [fading, setFading] = useState(false);
@@ -384,6 +401,49 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     [commitPack, pack, inspectCoalesceKey]
   );
 
+  useEffect(() => {
+    const userId = currentUser?.id || null;
+    bindScenePackUser(userId);
+    if (!userId || dirty) return undefined;
+    const next = loadScenePack({ userId });
+    setPack(next);
+    setBaselinePack(next);
+    return undefined;
+  }, [currentUser?.id]);
+
+  useEffect(() => {
+    const reload = () => {
+      if (dirty) return;
+      const userId = currentUser?.id || null;
+      const next = loadScenePack({ userId });
+      setPack(next);
+      setBaselinePack(next);
+    };
+    window.addEventListener('momentum:atmosphere-scenes', reload);
+    window.addEventListener('storage', reload);
+    return () => {
+      window.removeEventListener('momentum:atmosphere-scenes', reload);
+      window.removeEventListener('storage', reload);
+    };
+  }, [currentUser?.id, dirty]);
+
+  useEffect(() => {
+    if (!studioHost) return undefined;
+    const logical = captureLogicalViewport(window);
+    setLogicalViewport(logical);
+    setStudioPreview('faithful');
+    setEditMode(true);
+    setImmersive(false);
+    return undefined;
+  }, [studioHost]);
+
+  useEffect(() => {
+    if (!productionLock) return undefined;
+    setEditMode(false);
+    setImmersive(true);
+    return undefined;
+  }, [productionLock]);
+
   // Preuve Chromium / lab probes : appliquer un pack sans reload (R025+).
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -392,7 +452,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       setPack(next);
       setDirty(true);
       try {
-        saveScenePack(next);
+        saveScenePack(next, { userId: currentUser?.id || null });
       } catch {
         /* ignore */
       }
@@ -413,14 +473,14 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       delete window.__ATM_SET_COVER_HISTORY__;
       delete window.__ATM_SET_EDIT_MODE__;
     };
-  }, []);
+  }, [currentUser?.id]);
 
   const persist = useCallback(() => {
-    const saved = saveScenePack(pack);
+    const saved = saveScenePack(pack, { userId: currentUser?.id || null });
     setDirty(false);
     setBaselinePack(saved);
     return saved;
-  }, [pack]);
+  }, [pack, currentUser?.id]);
 
   const requestCloseStudio = useCallback(() => {
     if (dirty) {
@@ -430,15 +490,20 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
     setEditMode(false);
     setImmersive(true);
     setSelectedItemId(null);
-  }, [dirty]);
+    if (studioHost) onStudioExit?.();
+  }, [dirty, studioHost, onStudioExit]);
 
   const requestExitLab = useCallback(() => {
     if (dirty) {
       setDirtyPrompt('exit');
       return;
     }
+    if (studioHost) {
+      onStudioExit?.();
+      return;
+    }
     leaveLab('exit', '/');
-  }, [dirty]);
+  }, [dirty, studioHost, onStudioExit]);
 
   const discardAndClose = useCallback(() => {
     setPack(baselinePack);
@@ -468,13 +533,13 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
 
   useEffect(() => {
     let cancelled = false;
-    loadWallpaperCatalog().then((c) => {
+    loadWallpaperCatalog({ userId: currentUser?.id || null }).then((c) => {
       if (!cancelled) setWallCatalog(c);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [currentUser?.id]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1053,6 +1118,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
       data-panel={editMode ? '1' : '0'}
       data-edit={editMode ? '1' : '0'}
       data-studio-preview={editMode ? studioPreview : undefined}
+      data-production-lock={productionLock ? '1' : '0'}
+      data-studio-host={studioHost ? '1' : '0'}
+      data-testid-lock={productionLock ? 'atmosphere-production-lock' : undefined}
     >
       <AtmosphereStage
         scene={scene}
@@ -1067,7 +1135,10 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         studioPreview={studioPreview}
         logicalViewport={logicalViewport}
         stageScale={stageScale}
-        snapEnabled={studioPreview === STUDIO_PREVIEW_FAITHFUL || studioPreview === 'responsive'}
+        snapEnabled={
+          snapEnabledUi &&
+          (studioPreview === STUDIO_PREVIEW_FAITHFUL || studioPreview === 'responsive')
+        }
         onItemPropsChange={(itemId, propsPartial) => {
           const sc = getActiveScene(pack);
           if (!sc) return;
@@ -1090,6 +1161,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         backgroundNode={
           <LabBackground
             bg={effectiveBg}
+            appearance={scene?.background}
             coverUrl={selected?.thumbnailDataUrl}
             fading={
               fading ||
@@ -1184,12 +1256,21 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
         appLock={appLock}
         isAuthenticated={Boolean(isAuthenticated)}
         onRequireAuth={() => {
+          if (productionLock) return;
           leaveLab('require-auth', '/?returnAtmosphere=1');
         }}
-        unlockPreviewOnly={unlockMode !== 'experimental'}
+        unlockPreviewOnly={unlockMode !== 'experimental' && unlockMode !== 'production'}
         unlockReady={bootCriticalReady}
-        unlockIntent={overlay ? 'return-context' : 'unlock'}
+        unlockIntent={overlay && !productionLock ? 'return-context' : 'unlock'}
+        unlockForceMode={productionLock ? 'production' : overlay || studioHost ? 'experimental' : null}
+        unlockStayInPlace={productionLock}
       />
+      {productionLock &&
+      !(scene?.items || []).some((item) => item.type === 'unlockButton' && item.visible !== false) ? (
+        <div className="atm-production-lock-fallback-pin" data-testid="atm-production-fallback-pin">
+          <AppLockCodePanel embedded />
+        </div>
+      ) : null}
       {bootFlow && isExperimentalLoadingEnabled() ? <AtmosphereBootLoading layers={bootLayers} /> : null}
       <UnlockPinPanel
         open={emergencyPinOpen}
@@ -1207,7 +1288,9 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
           const res = await completeCanonicalUnlockWithCode(appLock, code);
           if (res?.success) {
             setEmergencyPinOpen(false);
-            executeAuthorizedExit('navigate-home', { reason: 'emergency-app-lock-code' });
+            if (!productionLock) {
+              executeAuthorizedExit('navigate-home', { reason: 'emergency-app-lock-code' });
+            }
           }
           return res;
         }}
@@ -1428,25 +1511,62 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
               <button
                 type="button"
                 onClick={() => {
+                  setStudioZoom(1);
                   if (!logicalViewport) return;
-                  const studioW = Math.min(420, window.innerWidth * 0.4);
-                  setStageScale(
-                    fitUniformScale(
-                      logicalViewport.w,
-                      logicalViewport.h,
-                      Math.max(120, window.innerWidth - studioW),
-                      Math.max(120, window.innerHeight - 104),
-                      12
-                    )
+                  const studioW = Math.min(400, window.innerWidth * 0.36);
+                  const fit = fitUniformScale(
+                    logicalViewport.w,
+                    logicalViewport.h,
+                    Math.max(120, window.innerWidth - studioW),
+                    Math.max(120, window.innerHeight - 104),
+                    12
                   );
+                  setStageScale(fit);
                 }}
               >
                 Ajuster
               </button>
-              <button type="button" onClick={() => setStageScale(1)}>
-                100%
+              <button type="button" onClick={() => setStudioZoom(1)}>
+                Zoom 100%
+              </button>
+              <button type="button" onClick={() => setStudioZoom((z) => Math.max(0.5, +(z - 0.1).toFixed(2)))}>
+                −
+              </button>
+              <span className="atm-zoom-readout">{Math.round(studioZoom * 100)}%</span>
+              <button type="button" onClick={() => setStudioZoom((z) => Math.min(1.8, +(z + 0.1).toFixed(2)))}>
+                +
+              </button>
+              <button
+                type="button"
+                data-on={snapEnabledUi ? '1' : '0'}
+                onClick={() => setSnapEnabledUi((v) => !v)}
+                title="Smart Guides"
+              >
+                Snap
               </button>
             </details>
+            <button type="button" onClick={() => setStudioZoom((z) => Math.max(0.5, +(z - 0.1).toFixed(2)))} title="Zoom canevas">
+              −
+            </button>
+            <span className="atm-zoom-readout" data-testid="atm-studio-zoom">
+              {Math.round(studioZoom * 100)}%
+            </span>
+            <button
+              type="button"
+              data-testid="atm-studio-zoom-in"
+              onClick={() => setStudioZoom((z) => Math.min(1.8, +(z + 0.1).toFixed(2)))}
+              title="Zoom canevas"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              data-on={snapEnabledUi ? '1' : '0'}
+              onClick={() => setSnapEnabledUi((v) => !v)}
+              title="Smart Guides"
+            >
+              Snap
+            </button>
             <button type="button" data-on={previewPlayback === 'playing' ? '1' : '0'} onClick={() => setPreviewPlayback('playing')}>
               Play
             </button>
@@ -1486,6 +1606,7 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
               setImmersive(true);
               setSelectedItemId(null);
               setDirtyPrompt(null);
+              if (studioHost) onStudioExit?.();
             }}
             onDiscardAndClose={discardAndClose}
             onExitLab={requestExitLab}
@@ -1516,10 +1637,11 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
               <button
                 type="button"
                 className="atm-btn"
-                onClick={() => {
+                  onClick={() => {
                   if (dirtyPrompt === 'exit') {
                     discardAndClose();
-                    leaveLab('exit', '/');
+                    if (studioHost) onStudioExit?.();
+                    else leaveLab('exit', '/');
                   } else {
                     discardAndClose();
                   }
@@ -1534,11 +1656,13 @@ export function AtmosphereLabRootInner({ overlay = false } = {}) {
                   persist();
                   setDirtyPrompt(null);
                   if (dirtyPrompt === 'exit') {
-                    leaveLab('exit', '/');
+                    if (studioHost) onStudioExit?.();
+                    else leaveLab('exit', '/');
                   } else {
                     setEditMode(false);
                     setImmersive(true);
                     setSelectedItemId(null);
+                    if (studioHost) onStudioExit?.();
                   }
                 }}
               >

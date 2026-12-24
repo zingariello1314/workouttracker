@@ -1,0 +1,48 @@
+{
+  "mission": "R035-LIQUID-DT",
+  "declaredTolerance": 0.02,
+  "physicalTimeSec": 1,
+  "dissipateAt60Hz": 0.955,
+  "energies": {
+    "e30": 0.06312513138233836,
+    "e60": 0.06312513138233825,
+    "e120": 0.06312513138233845,
+    "irregular": {
+      "energy": 0.06275253866131372,
+      "t": 1.002142857142857,
+      "steps": 47
+    }
+  },
+  "comparisons": [
+    {
+      "id": "30_vs_60",
+      "a": 0.06312513138233836,
+      "b": 0.06312513138233825,
+      "rel": 1.7587654873947453e-15,
+      "ok": true
+    },
+    {
+      "id": "60_vs_120",
+      "a": 0.06312513138233825,
+      "b": 0.06312513138233845,
+      "rel": 3.2976852888651425e-15,
+      "ok": true
+    },
+    {
+      "id": "30_vs_120",
+      "a": 0.06312513138233836,
+      "b": 0.06312513138233845,
+      "rel": 1.5389198014703999e-15,
+      "ok": true
+    },
+    {
+      "id": "60_vs_irregular",
+      "a": 0.06312513138233825,
+      "b": 0.06275253866131372,
+      "rel": 0.005902446662135112,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "note": "Campagne formule shader (pow(u_dissipate, dt*60)). Pas une capture GPU pixel. GPU live reste une réserve si soak immersif indisponible."
+}

@@ -1,0 +1,143 @@
+{
+  "mission": "R034-PERF-PREFLIGHT",
+  "origin": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8000",
+  "browser": "chrome-channel",
+  "epicDist": 21388192,
+  "epicPublic": 21388192,
+  "epicIsLfsPointer": false,
+  "startedAt": "2026-12-23T21:35:13.262Z",
+  "checks": [
+    {
+      "id": "epic_media_real",
+      "ok": true,
+      "epicDist": 21388192,
+      "epicPublic": 21388192
+    },
+    {
+      "id": "lfs_pointer_absent",
+      "ok": true,
+      "epicDist": 21388192,
+      "epicPublic": 21388192
+    },
+    {
+      "id": "lab_open",
+      "ok": true
+    },
+    {
+      "id": "non_hmr_preview",
+      "ok": true,
+      "origin": "http://127.0.0.1:4173"
+    },
+    {
+      "id": "video_decoded_playing",
+      "ok": true,
+      "video": {
+        "present": true,
+        "readyState": 4,
+        "paused": false,
+        "videoWidth": 1280,
+        "currentTime": 2.506283,
+        "error": null,
+        "fallback": null
+      }
+    },
+    {
+      "id": "edge_pipeline_identified",
+      "ok": true,
+      "present": true,
+      "backend": "webgl2",
+      "pipeline": "fbo-bloom",
+      "level": "0.000",
+      "silence": "1",
+      "source": "idle"
+    },
+    {
+      "id": "lyrics_active",
+      "ok": true
+    },
+    {
+      "id": "widgets_sport_loaded",
+      "ok": true,
+      "calendar": true,
+      "session": true,
+      "player": true
+    },
+    {
+      "id": "gpu_renderer_identified",
+      "ok": true,
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "swiftShader": false
+    },
+    {
+      "id": "audio_consent_api",
+      "ok": true,
+      "consent": true,
+      "consentStatus": 200,
+      "status": {
+        "ok": true,
+        "consent": true,
+        "mode": "loopback",
+        "running": true,
+        "scopeNote": "Fallback loopback global : tout son de la sortie système peut être analysé (notifications, vidéos, etc.). Aucun PCM n'est enregistré.",
+        "error": null,
+        "lastFeatures": {
+          "source": "wasapi_loopback",
+          "bands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "energy": 0,
+          "rmsRaw": 0,
+          "transient": 0,
+          "silence": true,
+          "ts": 1798061720.2988062,
+          "seq": 2707,
+          "rate": 48000,
+          "channels": 2
+        },
+        "updatedAt": "2026-12-23T21:35:20.307060+00:00",
+        "package": "capture-system-or-process-audio",
+        "license": "Apache-2.0",
+        "seq": 2707,
+        "frames": 2707,
+        "stalled": false,
+        "threadAlive": true,
+        "lastBlockAgeMs": 8,
+        "featureAgeMs": 8,
+        "targetName": "loopback-default",
+        "targetPid": null,
+        "signal": "silence",
+        "mainLoop": true
+      }
+    },
+    {
+      "id": "audio_native_fresh_energy",
+      "ok": false,
+      "fresh": true,
+      "energy": 0,
+      "mode": "loopback",
+      "signal": "silence",
+      "idle": false
+    },
+    {
+      "id": "edge_iae_reactive",
+      "ok": false,
+      "silence": "1",
+      "level": "0.000",
+      "source": "idle"
+    }
+  ],
+  "infrastructureReady": true,
+  "immersiveReady": false,
+  "soakReady": false,
+  "ok": true,
+  "endedAt": "2026-12-23T21:35:20.313Z"
+}

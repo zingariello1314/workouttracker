@@ -1,0 +1,67 @@
+{
+  "mission": "R035-CALENDAR-SIZE",
+  "origin": "http://127.0.0.1:4173",
+  "sizes": [
+    {
+      "name": "1280x720",
+      "w": 461,
+      "h": 331,
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_calendar_1280x720.png",
+      "present": true,
+      "kinds": [],
+      "text": "Calendrier Sport\nAccès Sport indisponible\nINDISPONIBLE\nImpossible d’accéder à tes données Sport.\n\nCette page est sur 127.0.0.1. IndexedDB ne partage pas les données avec localhost.",
+      "indexedDbBanner": true
+    },
+    {
+      "name": "1366x768",
+      "w": 492,
+      "h": 353,
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_calendar_1366x768.png",
+      "present": true,
+      "kinds": [],
+      "text": "Calendrier Sport\nAccès Sport indisponible\nINDISPONIBLE\nImpossible d’accéder à tes données Sport.\n\nCette page est sur 127.0.0.1. IndexedDB ne partage pas les données avec localhost.",
+      "indexedDbBanner": true
+    },
+    {
+      "name": "1920x1080",
+      "w": 691,
+      "h": 497,
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_calendar_1920x1080.png",
+      "present": true,
+      "kinds": [],
+      "text": "Calendrier Sport\nAccès Sport indisponible\nINDISPONIBLE\nImpossible d’accéder à tes données Sport.\n\nCette page est sur 127.0.0.1. IndexedDB ne partage pas les données avec localhost.",
+      "indexedDbBanner": true
+    },
+    {
+      "name": "2560x1440",
+      "w": 922,
+      "h": 662,
+      "shot": "C:\\Users\\zinga\\Desktop\\momentum\\diagnostics\\momentum-atmosphere\\proof\\r035_calendar_2560x1440.png",
+      "present": true,
+      "kinds": [],
+      "text": "Calendrier Sport\nAccès Sport indisponible\nINDISPONIBLE\nImpossible d’accéder à tes données Sport.\n\nCette page est sur 127.0.0.1. IndexedDB ne partage pas les données avec localhost.",
+      "indexedDbBanner": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "calendar_present_all_sizes",
+      "ok": true,
+      "present": 4
+    },
+    {
+      "id": "calendar_activity_kinds_attr",
+      "ok": false,
+      "kinds": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "originBlocked": true,
+      "note": "widgets montés ; cellules absentes car 127.0.0.1 bloque IndexedDB — SIZE-09 données PARTIAL"
+    }
+  ],
+  "ok": true,
+  "size09": "PARTIAL"
+}

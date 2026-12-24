@@ -51,6 +51,21 @@ describe('unlockCanonicalFlow (UNLOCK-18/19)', () => {
     expect(d.action).toBe('navigate-home');
   });
 
+  it('production + code configuré : show-pin', async () => {
+    const d = await beginCanonicalUnlock({
+      mode: 'production',
+      intent: 'unlock',
+      isAuthenticated: true,
+      appLock: {
+        lockReady: true,
+        record: { mode: 'pin4', codeHash: 'x', salt: 'y' },
+        isLocked: true
+      },
+      treatAsLockScreen: true
+    });
+    expect(d.action).toBe('show-pin');
+  });
+
   it('classify distingue preview et experimental', () => {
     const a = classifyUnlockSituation({ mode: 'preview', isAuthenticated: true });
     expect(a.mode).toBe('preview');

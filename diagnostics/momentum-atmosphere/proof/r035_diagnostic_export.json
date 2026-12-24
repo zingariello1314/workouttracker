@@ -1,0 +1,85 @@
+{
+  "mission": "R035",
+  "exportedAt": "2026-12-23T23:25:00.000Z",
+  "activation": "HOLD",
+  "commits": "none",
+  "personalMutations": false,
+  "build": {
+    "origin": "http://127.0.0.1:4173",
+    "hmrOrigin": "http://127.0.0.1:3001",
+    "api": "http://127.0.0.1:8000",
+    "browser": "chrome-channel",
+    "gpu": "ANGLE NVIDIA GeForce RTX 4060 Laptop GPU",
+    "swiftShader": false
+  },
+  "unit": { "file": "src/dev/atmosphereLab/r035.studio.sse.test.js", "passed": 21, "failed": 0 },
+  "sse": {
+    "studio": "proof/r035_studio_sse.json",
+    "rest": "proof/r035_studio_rest.json",
+    "smartGuidesDuringDrag": true,
+    "resize": true,
+    "zoomIndependent": true,
+    "wallpaperThumbs": 346,
+    "presetCopyWithoutOverwrite": true
+  },
+  "wallpapers": {
+    "diff": "R035_WALLPAPER_CATALOG_DIFF.json",
+    "images": 334,
+    "videos": 10,
+    "studioThumbs": 346,
+    "lfsPointers": 0
+  },
+  "presets": {
+    "audit": "R035_PRESET_AUDIT.md",
+    "reconstruction": "R035_PRESET_RECONSTRUCTION.md",
+    "board": "proof/r035_preset_board.json",
+    "artisticUserValidation": "NOT_TESTED",
+    "personalPresetInspected": false
+  },
+  "players": {
+    "file": "proof/r035_players_content.json",
+    "combinations": 35,
+    "fixtureLabeled": true,
+    "compositionDom": true
+  },
+  "edge": {
+    "regression": "proof/r035_edge_verify.json",
+    "passed": 18,
+    "failed": 0,
+    "r034ProofPreserved": true,
+    "liquidDt": "proof/r035_liquid_dt.json",
+    "zonePainter": false
+  },
+  "native": {
+    "playingObservation": "proof/r035_native_observe_playing.json",
+    "finalObservation": "proof/r035_native_observe.json",
+    "finalSpotifyState": "paused",
+    "controlAllowed": false,
+    "seekE2E": false,
+    "wasapiEnergy": 0,
+    "wasapiSignal": "silence",
+    "spotifyCommandSent": false
+  },
+  "perf": {
+    "preflight": "proof/r035_perf_preflight.json",
+    "infrastructureReady": true,
+    "immersiveReady": false,
+    "soakStarted": false
+  },
+  "calendar": { "file": "proof/r035_calendar_size.json", "size09": "PARTIAL" },
+  "a4": { "file": "proof/r035_a4_boot.json", "dataBoot": true, "activation": "HOLD" },
+  "security": { "file": "proof/r035_security.json", "origin403": true, "stale401": true, "rateLimit429": true },
+  "verdicts": {
+    "architecture": "GO",
+    "functioning": "PARTIAL",
+    "integration": "PARTIAL",
+    "persistence": "GO",
+    "performance": "PARTIAL",
+    "security": "GO_TARGETED",
+    "ergonomics": "PARTIAL",
+    "artistic": "NOT_TESTED",
+    "native": "PARTIAL",
+    "immersive": "OPEN",
+    "activation": "HOLD"
+  }
+}

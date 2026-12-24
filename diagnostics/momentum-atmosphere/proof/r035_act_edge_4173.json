@@ -1,0 +1,428 @@
+{
+  "mission": "R035-ACT-EDGE-REGRESSION",
+  "origin": "http://127.0.0.1:4173",
+  "replayedFrom": "r034_edge_verify.mjs",
+  "browser": "chrome-channel",
+  "startedAt": "2026-12-24T01:50:55.871Z",
+  "diagnosisR033": {
+    "predicate": "p.a > 8 || luma > 8 — alpha seul suffisait",
+    "midEdgeAt6px": "bande hors masque SDF (y<=20 souvent vide)",
+    "deepEdge": "RGB=0 alpha>0 = voile noir pré-multiplié, pas une émission",
+    "cause": "shader source re-multipliait c*alpha alors que c contenait déjà l intensité"
+  },
+  "checks": [
+    {
+      "id": "lab_open",
+      "ok": true
+    },
+    {
+      "id": "intensity_zero_region_neutral",
+      "ok": true,
+      "pipeline": "clear",
+      "sampleCount": 40,
+      "offenders": []
+    },
+    {
+      "id": "edge_disabled_no_canvas",
+      "ok": true
+    },
+    {
+      "id": "ambient_rgb_emission_grid",
+      "ok": true,
+      "emitting": 30,
+      "blackVeil": 0,
+      "band": 38,
+      "examples": [
+        {
+          "zone": "top",
+          "x": 159,
+          "y": 28,
+          "r": 35,
+          "g": 34,
+          "b": 27,
+          "a": 42
+        },
+        {
+          "zone": "bot",
+          "x": 159,
+          "y": 691,
+          "r": 31,
+          "g": 30,
+          "b": 24,
+          "a": 37
+        },
+        {
+          "zone": "left",
+          "x": 28,
+          "y": 89,
+          "r": 35,
+          "g": 34,
+          "b": 27,
+          "a": 42
+        },
+        {
+          "zone": "right",
+          "x": 1251,
+          "y": 89,
+          "r": 35,
+          "g": 34,
+          "b": 27,
+          "a": 42
+        }
+      ],
+      "veilExamples": [],
+      "pipeline": "fbo-bloom",
+      "attrs": {
+        "alpha": true,
+        "antialias": false,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      }
+    },
+    {
+      "id": "ambient_center_protected",
+      "ok": true,
+      "center": {
+        "zone": "center",
+        "x": 640,
+        "y": 360,
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    {
+      "id": "ambient_core_halo_transparency",
+      "ok": true,
+      "core": 9,
+      "halo": 21,
+      "transparentHalo": 30
+    },
+    {
+      "id": "preserve_drawing_buffer_off",
+      "ok": true,
+      "attrs": {
+        "alpha": true,
+        "antialias": false,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      }
+    },
+    {
+      "id": "composed_no_involuntary_darkening",
+      "ok": true,
+      "centerL": 238.988,
+      "bandL": [
+        233.627,
+        232.91179999999997,
+        233.9118,
+        232.91179999999997
+      ],
+      "blackCrush": 0,
+      "heavyDark": 0,
+      "hueShift": 4,
+      "farNeutral": true,
+      "composed": {
+        "w": 1280,
+        "h": 720,
+        "center": {
+          "r": 242,
+          "g": 239,
+          "b": 230,
+          "a": 255,
+          "x": 640,
+          "y": 360
+        },
+        "band": [
+          {
+            "r": 237,
+            "g": 234,
+            "b": 220,
+            "a": 255,
+            "x": 640,
+            "y": 28
+          },
+          {
+            "r": 237,
+            "g": 233,
+            "b": 220,
+            "a": 255,
+            "x": 1251,
+            "y": 360
+          },
+          {
+            "r": 238,
+            "g": 234,
+            "b": 221,
+            "a": 255,
+            "x": 640,
+            "y": 691
+          },
+          {
+            "r": 237,
+            "g": 233,
+            "b": 220,
+            "a": 255,
+            "x": 28,
+            "y": 360
+          }
+        ],
+        "far": [
+          {
+            "r": 242,
+            "g": 239,
+            "b": 230,
+            "a": 255,
+            "x": 640,
+            "y": 8
+          },
+          {
+            "r": 242,
+            "g": 239,
+            "b": 230,
+            "a": 255,
+            "x": 8,
+            "y": 360
+          }
+        ]
+      }
+    },
+    {
+      "id": "placement_behind",
+      "ok": true,
+      "place": {
+        "place": "behind",
+        "z": "1"
+      }
+    },
+    {
+      "id": "placement_front",
+      "ok": true,
+      "place": {
+        "place": "front",
+        "z": 40
+      }
+    },
+    {
+      "id": "geometry_local_frame_applied",
+      "ok": true,
+      "geom": {
+        "layerGeom": "local-frame",
+        "canvasGeom": "local-frame",
+        "layerW": 1216,
+        "winW": 1280
+      }
+    },
+    {
+      "id": "forced_rgba8_fallback_emits",
+      "ok": true,
+      "fboFormat": "rgba8",
+      "pipeline": "fbo-bloom",
+      "emitting": 30
+    },
+    {
+      "id": "liquid_matter_motion_no_fill",
+      "ok": true,
+      "liquidVisible": true,
+      "liquidMotion": true,
+      "liquidNoFill": true,
+      "series": [
+        {
+          "t": 0,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "1.000",
+          "energy": 604,
+          "emitting": 17,
+          "centerA": 0,
+          "fingerprint": "0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|8,8,8|0,0,0|9,9,9|0,0,0|9,9,9|8,8,8|0,0,0|0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|10,10,10|9,9,9|0,0,0|9,9,9|0,0,0|8,8,8|0,0,0|0,0,0|0,0,0|0,0,0"
+        },
+        {
+          "t": 1,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "0.977",
+          "energy": 1048,
+          "emitting": 29,
+          "centerA": 0,
+          "fingerprint": "0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|9,9,9|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|0,0,0|10,10,10|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        },
+        {
+          "t": 2,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "1.000",
+          "energy": 1044,
+          "emitting": 29,
+          "centerA": 0,
+          "fingerprint": "0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|9,9,9|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        },
+        {
+          "t": 3,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "0.943",
+          "energy": 1052,
+          "emitting": 29,
+          "centerA": 0,
+          "fingerprint": "0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|9,9,9|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|9,9,9|9,9,9|11,11,11|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        },
+        {
+          "t": 4,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "1.000",
+          "energy": 1052,
+          "emitting": 29,
+          "centerA": 0,
+          "fingerprint": "0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|9,9,9|0,0,0|0,0,0|11,11,11|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        },
+        {
+          "t": 5,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "0.931",
+          "energy": 1052,
+          "emitting": 29,
+          "centerA": 0,
+          "fingerprint": "0,0,0|9,9,9|0,0,0|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|11,11,11|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|9,9,9|0,0,0|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|0,0,0|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        },
+        {
+          "t": 6,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "1.000",
+          "energy": 1412,
+          "emitting": 39,
+          "centerA": 0,
+          "fingerprint": "10,10,10|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|10,10,10|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        },
+        {
+          "t": 7,
+          "pipeline": "fbo-liquid",
+          "silence": "0",
+          "level": "0.933",
+          "energy": 1408,
+          "emitting": 39,
+          "centerA": 0,
+          "fingerprint": "9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|10,10,10|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9|9,9,9"
+        }
+      ]
+    },
+    {
+      "id": "liquid_dissipation_after_cut",
+      "ok": true,
+      "silentEmit": 0,
+      "liveEmit": 29,
+      "liveEnergy": 1056,
+      "afterEnergy": 0,
+      "note": "simulation étiquetée pour matière ; silence coupe l injection ; dissipation ensuite"
+    },
+    {
+      "id": "liquid_dt_series_present",
+      "ok": true,
+      "energies": [
+        604,
+        1048,
+        1044,
+        1052,
+        1052,
+        1052,
+        1412,
+        1408
+      ]
+    },
+    {
+      "id": "webgl_context_restore_emits",
+      "ok": true,
+      "restored": {
+        "ok": true,
+        "pipeline": "fbo-bloom",
+        "restored": "1"
+      }
+    },
+    {
+      "id": "edge_resource_release_on_disable",
+      "ok": true
+    },
+    {
+      "id": "runtime_errors_classified",
+      "ok": true,
+      "errorCount": 12,
+      "byClass": {
+        "resource": 12
+      },
+      "atmosphereDefects": [],
+      "sample": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+          "class": "resource"
+        }
+      ]
+    }
+  ],
+  "ok": true,
+  "endedAt": "2026-12-24T01:51:40.013Z",
+  "summary": {
+    "passed": 18,
+    "failed": 0,
+    "total": 18
+  }
+}

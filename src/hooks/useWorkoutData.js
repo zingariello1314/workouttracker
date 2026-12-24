@@ -1,6 +1,11 @@
 import { useState, useEffect, useRef, useCallback, startTransition } from 'react';
 import { spanTodayDiag } from '../dev/todayDiagnostics/todayDiag';
-import { cleanJustifications } from '../utils/dayJustificationUtils';
+import { cleanJustifications, hasJustificationHeritage } from '../utils/dayJustificationUtils';
+import { isDayJustificationStoreV2Enabled } from '../services/sport/dayJustificationActivation.js';
+import {
+  hydrateDayJustificationsForNamespace,
+  projectDayJustifications
+} from '../services/sport/dayJustificationService.js';
 import { DEFAULT_ADDICTION_QUIT_DATA } from '../utils/addictionQuitConstants';
 import { deriveJourneyStartYmd } from '../utils/sport/recapUserAssessment';
 import {
@@ -376,15 +381,16 @@ export const useWorkoutData = (options = {}) => {
     
     // ✅ Nettoyer les justifications invalides (dates futures, structures invalides)
     // Utilise cleanJustifications importé depuis dayJustificationUtils
-    const { cleaned, removed } = cleanJustifications(rawData.dayJustifications);
-    
-    if (removed.length > 0) {
-      workoutDataLog.debug(`🔄 Migration dayJustifications: ${removed.length} justification(s) invalide(s) supprimée(s)`);
+    const { cleaned, quarantined } = cleanJustifications(rawData.dayJustifications);
+
+    if (quarantined && Object.keys(quarantined).length > 0) {
+      workoutDataLog.debug(`🔄 dayJustifications: ${Object.keys(quarantined).length} entrée(s) mises en quarantaine mémoire`);
     }
-    
+
     return {
       ...rawData,
       dayJustifications: cleaned,
+      dayJustificationQuarantine: quarantined || rawData.dayJustificationQuarantine || {},
       dayJustificationsVersion: rawData.dayJustificationsVersion || '1.0'
     };
   };
@@ -1006,6 +1012,32 @@ export const useWorkoutData = (options = {}) => {
         return reportOutcome ? { acked: false, skipped: 'ephemeral' } : undefined;
       }
 
+      let resolvedDayJustifications = {};
+      if (isDayJustificationStoreV2Enabled() && !ephemeral) {
+        try {
+          resolvedDayJustifications = await projectDayJustifications(effectiveKey);
+        } catch (justErr) {
+          workoutDataLog.warn('Projection justifications indisponible — conservation de la copie agrégat', justErr);
+          if (newData.dayJustifications && typeof newData.dayJustifications === 'object') {
+            resolvedDayJustifications = { ...newData.dayJustifications };
+          } else {
+            const existingRow = await getWorkoutRow(effectiveKey);
+            const existingPayload = existingRow?.data && typeof existingRow.data === 'object' ? existingRow.data : existingRow;
+            resolvedDayJustifications = existingPayload?.dayJustifications && typeof existingPayload.dayJustifications === 'object'
+              ? { ...existingPayload.dayJustifications }
+              : {};
+          }
+        }
+      } else if (newData && newData.dayJustifications && typeof newData.dayJustifications === 'object') {
+        resolvedDayJustifications = { ...newData.dayJustifications };
+      } else {
+        const existingRow = await getWorkoutRow(effectiveKey);
+        const existingPayload = existingRow?.data && typeof existingRow.data === 'object' ? existingRow.data : existingRow;
+        resolvedDayJustifications = existingPayload?.dayJustifications && typeof existingPayload.dayJustifications === 'object'
+          ? { ...existingPayload.dayJustifications }
+          : {};
+      }
+
       // Créer un objet avec la nouvelle structure et validation finale
       const dataToSave = {
         ...projectPersistedWorkout(newData),
@@ -1057,10 +1089,10 @@ export const useWorkoutData = (options = {}) => {
           : {},
         dailyVariationsVersion: newData && newData.dailyVariationsVersion ? newData.dailyVariationsVersion : '1.0',
         // ✅ NOUVEAU : dayJustifications avec validation stricte
-        dayJustifications: newData && newData.dayJustifications && typeof newData.dayJustifications === 'object' 
-          ? { ...newData.dayJustifications } 
-          : {},
-        dayJustificationsVersion: newData && newData.dayJustificationsVersion ? newData.dayJustificationsVersion : '1.0',
+        dayJustifications: resolvedDayJustifications,
+        dayJustificationsVersion: isDayJustificationStoreV2Enabled()
+          ? '2.0'
+          : (newData && newData.dayJustificationsVersion ? newData.dayJustificationsVersion : '1.0'),
         exerciseIntensityCoeffs:
           newData && newData.exerciseIntensityCoeffs && typeof newData.exerciseIntensityCoeffs === 'object'
             ? { ...newData.exerciseIntensityCoeffs }
@@ -1434,7 +1466,16 @@ export const useWorkoutData = (options = {}) => {
 
       if (!stillCurrent()) return;
 
-      if (savedData && hasWorkoutContent(savedData)) {
+      if (savedData && isDayJustificationStoreV2Enabled() && !ephemeral) {
+        try {
+          savedData = await hydrateDayJustificationsForNamespace(storageKey, savedData);
+        } catch (justErr) {
+          workoutDataLog.warn('Chargement justifications dédiées impossible — pas de sauvegarde vide', justErr);
+          savedData = { ...savedData, dayJustificationLoadStatus: 'error' };
+        }
+      }
+
+      if (savedData && (hasWorkoutContent(savedData) || hasJustificationHeritage(savedData))) {
         if (needsWorkoutRepIntegration(savedData)) {
           savedData = applyWorkoutRepIntegrations(savedData, { workoutAggregate: savedData });
           await saveToDB(savedData);
@@ -1665,7 +1706,7 @@ export const useWorkoutData = (options = {}) => {
         debounceTimerRef.current = null;
       }
       const latest = dataRef.current;
-      if (!latest || !hasWorkoutContent(latest)) return;
+      if (!latest || (!hasWorkoutContent(latest) && !hasJustificationHeritage(latest))) return;
       runSerializedSave(() =>
         saveToDB(latest, {
           storageKeyOverride: key,

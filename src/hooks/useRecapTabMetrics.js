@@ -19,6 +19,7 @@ import {
   makeWorkerRequestId
 } from '../utils/sport/recapAdaptiveWorkerContract';
 import { snapshotRevisionOf } from '../utils/sport/recapComputeScope';
+import { fingerprintDayJustifications } from '../services/sport/dayJustificationContract.js';
 import { analysisEditionKey, mayPresentBundleAsCurrent } from '../utils/sport/analysisEdition';
 import { decideProductPublication } from '../utils/sport/p8ConcurrencyGate';
 import { P8_PRODUCT_EVENT } from '../utils/sport/p8ProductBridge';
@@ -529,6 +530,7 @@ function buildRecapMetricsKey({
         : ''
     ),
     checkedVolumeFingerprint(snapshot),
+    fingerprintDayJustifications(snapshot?.dayJustifications),
     isAdmin ? 1 : 0,
     isGymMode ? 1 : 0
   ].join('|');

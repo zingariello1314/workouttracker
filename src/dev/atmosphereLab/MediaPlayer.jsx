@@ -261,6 +261,8 @@ export default function MediaPlayer({
     'data-density': density,
     'data-aspect': plan.aspect,
     'data-grid': plan.grid,
+    'data-composition': `${plan.aspect}/${plan.grid}/${plan.density}`,
+    'data-show-art': plan.showArt ? '1' : '0',
     'data-state': playbackState,
     'data-empty': empty || noMeta ? '1' : '0',
     'data-motion': motionFactor.toFixed(2),

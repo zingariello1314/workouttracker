@@ -1,0 +1,41 @@
+{
+  "mission": "R035-ACT",
+  "commit": false,
+  "personalMutation": false,
+  "welcomeLoading": "HOLD",
+  "dailyOrigin": "http://localhost:3001",
+  "preview4173HasChooser": false,
+  "personalAccount": {
+    "userId": "87d06f9f5405a80352af928b7414a1e6",
+    "lockScreenPref": null,
+    "activeSceneId": "scene-music-mxjvjhfc",
+    "sceneName": "Music",
+    "userEdited": true,
+    "itemCount": 8,
+    "homepagePersonalIds": ["w162", "w164", "w165", "w163", "w157", "w158"]
+  },
+  "otherOriginScene": {
+    "origin": "http://127.0.0.1:3001",
+    "activeSceneId": "scene-music-mxjk0lu2"
+  },
+  "isolatedRecipe": "proof/r035_act_recipe.json",
+  "unit": {
+    "r035": "21/21",
+    "userScope": "pass",
+    "personalWallpapers": "pass"
+  },
+  "edgeReplay": {
+    "status": "PASS",
+    "baselineR035": "proof/r035_edge_verify.json 18/18 on 4173 conserved",
+    "r035Act3001": "proof/r035_act_edge_verify.json 18/18",
+    "r035Act4173": "proof/r035_act_edge_4173.json 18/18"
+  },
+  "verdicts": {
+    "integration": "GO",
+    "activationAvailable": "GO_AFTER_PIN",
+    "activationTestedIsolated": "GO",
+    "personalSelection": "PENDING_USER",
+    "artistic": "OPEN",
+    "immersive": "OPEN"
+  }
+}

@@ -33,8 +33,12 @@ export function classifyUnlockSituation(opts = {}) {
     isLocked,
     intent: opts.intent || 'unlock',
     requiresAuth: !authenticated,
-    requiresCode: authenticated && lockConfigured && (isLocked || mode === 'experimental'),
-    canNavigateHome: mode === 'experimental' && authenticated && (!lockConfigured || !isLocked)
+    requiresCode:
+      authenticated && lockConfigured && (isLocked || mode === 'experimental' || mode === 'production'),
+    canNavigateHome:
+      (mode === 'experimental' || mode === 'production') &&
+      authenticated &&
+      (!lockConfigured || !isLocked)
   };
 }
 
@@ -83,7 +87,7 @@ export async function beginCanonicalUnlock(opts = {}) {
   }
 
   // Mode A — aucun code
-  if (sit.mode === 'experimental' || opts.allowNavigate) {
+  if (sit.mode === 'experimental' || sit.mode === 'production' || opts.allowNavigate) {
     return { action: 'navigate-home', reason: 'no-code-configured' };
   }
 

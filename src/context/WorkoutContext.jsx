@@ -31,6 +31,8 @@ import {
   recordedValueForExceptionalExercise,
 } from '../utils/calendarUtils';
 import { JUSTIFICATION_REASONS } from '../utils/dayJustificationUtils';
+import { isDayJustificationStoreV2Enabled } from '../services/sport/dayJustificationActivation.js';
+import { upsertDayJustification } from '../services/sport/dayJustificationService.js';
 // ✅ PHASE 4 : Les utilitaires de justification sont maintenant dans useWorkoutJustifications
 import { useAuth } from './AuthContext';
 import { registerAppPersistenceFlush } from '../services/persistence/appPersistenceFlush';
@@ -466,7 +468,7 @@ const WorkoutProvider = ({ children }) => {
     setDayJustification,
     removeDayJustification,
     getDayJustification,
-  } = useWorkoutJustifications(getCurrentData, updateData);
+  } = useWorkoutJustifications(getCurrentData, updateData, storageKey);
 
   // ✅ PHASE 4 : openContextDB, saveContextToDB, loadContext, autoSaveContext sont maintenant dans useWorkoutContextStorage
 
@@ -762,7 +764,18 @@ const WorkoutProvider = ({ children }) => {
       const dayJustifications = { ...(currentData.dayJustifications || {}) };
       const fromJust = dayJustifications[swapDateStr];
       if (fromJust?.reason === JUSTIFICATION_REASONS.REPOS) {
-        delete dayJustifications[swapDateStr];
+        const kept = {
+          ...fromJust,
+          conflict: {
+            type: 'rest-swap',
+            message: 'Déclaration de repos conservée après déplacement du repos programmé',
+            swappedAt: new Date().toISOString()
+          }
+        };
+        dayJustifications[swapDateStr] = kept;
+        if (isDayJustificationStoreV2Enabled() && storageKey) {
+          await upsertDayJustification(storageKey, swapDateStr, kept);
+        }
       }
       const nextData = {
         ...currentData,
@@ -782,7 +795,7 @@ const WorkoutProvider = ({ children }) => {
       await updateData(nextData);
       return true;
     },
-    [getCurrentData, updateData]
+    [getCurrentData, updateData, storageKey]
   );
 
   const workoutLogicRef = useRef(workoutLogic);

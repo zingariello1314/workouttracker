@@ -1,0 +1,95 @@
+{
+  "mission": "R035-NATIVE-OBSERVE",
+  "note": "Observation antérieure pendant lecture Spotify réelle. Conservée après un rejeu ultérieur en pause. Aucune commande Spotify. Cmd OFF.",
+  "startedAt": "2026-12-23T22:44:57.092Z",
+  "personalAccountMutation": false,
+  "mediaControlConsentGrantedByRunner": false,
+  "spotifyCommandSent": false,
+  "activation": "HOLD",
+  "checks": [
+    {
+      "id": "gsmtc_snapshot",
+      "ok": true,
+      "state": "playing",
+      "title": "Ghalta",
+      "artist": "Draganov",
+      "positionMs": 54128,
+      "durationMs": 150197,
+      "seek": true,
+      "controlAllowed": false,
+      "timelineReliable": true
+    },
+    {
+      "id": "spotify_playing",
+      "ok": true,
+      "state": "playing",
+      "note": "lecture observée"
+    },
+    {
+      "id": "lab_session",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "wasapi_status_observed",
+      "ok": true,
+      "mode": "wasapi_process",
+      "running": null,
+      "signal": null,
+      "energy": 0,
+      "rms": 0,
+      "bands": [0, 0, 0, 0, 0, 0, 0, 0],
+      "source": null
+    },
+    {
+      "id": "wasapi_energy_when_playing",
+      "ok": false,
+      "playing": true,
+      "energy": 0,
+      "rms": 0,
+      "note": "énergie réelle exigée seulement si lecture ; silence ≠ GO immersif"
+    },
+    {
+      "id": "player_shows_live_title",
+      "ok": true,
+      "playerText": "Ghalta\nDraganov · PAVAROTTI X GHALTA\n⏮\nCmd\n⏭",
+      "title": "Ghalta"
+    },
+    {
+      "id": "clock_position_advances_while_playing",
+      "ok": true,
+      "before": 54128,
+      "after": 63151,
+      "advanced": true
+    },
+    {
+      "id": "seek_ui_without_control_consent",
+      "ok": true,
+      "seekPresent": false,
+      "seekAttr": null,
+      "controlAllowed": false,
+      "note": "Seek de bout en bout non tenté : Cmd reste OFF, aucune commande Spotify envoyée"
+    },
+    {
+      "id": "lyrics_visible",
+      "ok": false,
+      "lyricsText": null
+    }
+  ],
+  "spotify": {
+    "state": "playing",
+    "title": "Ghalta",
+    "artist": "Draganov",
+    "positionMs": 54128,
+    "durationMs": 150197,
+    "seek": true,
+    "controlAllowed": false,
+    "timelineReliable": true
+  },
+  "wasapi": {
+    "mode": "wasapi_process",
+    "energy": 0,
+    "rms": 0
+  },
+  "screenshot": "proof/r035_native_observe.png"
+}

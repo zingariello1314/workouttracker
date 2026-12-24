@@ -1,0 +1,82 @@
+{
+  "mission": "R035-STUDIO-REST",
+  "origin": "http://127.0.0.1:4173",
+  "activation": "HOLD",
+  "checks": [
+    {
+      "id": "contextual_inspect_on_select",
+      "ok": true,
+      "inspectOpen": true
+    },
+    {
+      "id": "resize_changes_geometry",
+      "ok": true,
+      "beforeGeom": {
+        "id": "player",
+        "w": 0.4,
+        "h": 0.1,
+        "type": "player"
+      },
+      "afterGeom": {
+        "id": "player",
+        "w": 0.44444444444444436,
+        "h": 0.13555555555555554,
+        "type": "player"
+      },
+      "handle": true,
+      "handleBox": {
+        "x": 1001,
+        "y": 488,
+        "width": 14,
+        "height": 14
+      }
+    },
+    {
+      "id": "collision_ignore_persisted",
+      "ok": true,
+      "ignored": [
+        "clock::date"
+      ],
+      "ignoredAfter": [
+        "clock::date"
+      ]
+    },
+    {
+      "id": "import_persist_reload",
+      "ok": true,
+      "afterImport": {
+        "name": "Historique R035 persist",
+        "offset": 0,
+        "hasDate": true
+      },
+      "afterReload": {
+        "name": "Historique R035 persist",
+        "offset": 0,
+        "hasDate": true
+      }
+    },
+    {
+      "id": "wallpaper_appearance_controls",
+      "ok": true,
+      "appearance": true
+    },
+    {
+      "id": "wallpaper_select_changes_scene_only",
+      "ok": true,
+      "beforeBg": "w201",
+      "afterBg": {
+        "id": "w004",
+        "blur": "0",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "keyboard_tab_moves_focus",
+      "ok": true,
+      "tag": "INPUT",
+      "className": "atm-select",
+      "text": ""
+    }
+  ],
+  "ok": true
+}

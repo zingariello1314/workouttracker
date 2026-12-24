@@ -1,0 +1,39 @@
+{
+  "mission": "R034-ACT",
+  "commits": false,
+  "personalAccountMutations": false,
+  "r035Started": false,
+  "welcomeLoadingHold": true,
+  "activationOperational": true,
+  "origin": "http://localhost:3001",
+  "recipe": "proof/r034_act_recipe.json",
+  "unitTests": {
+    "atmosphereLockPrefs": "pass",
+    "sceneStore.userScope": "pass",
+    "unlockCanonicalFlow": "pass"
+  },
+  "verdicts": {
+    "integration": "GO",
+    "activation": "GO",
+    "persistence": "GO",
+    "migration": "GO_SAME_ORIGIN",
+    "security": "GO_TARGETED",
+    "unlock": "GO",
+    "reversibility": "GO",
+    "performance": "PARTIAL",
+    "nonRegression": "PARTIAL",
+    "artistic": "OPEN",
+    "nativeImmersive": "OPEN"
+  },
+  "shots": [
+    "proof/r034_act_01_settings_lock.png",
+    "proof/r034_act_02_atmosphere_selected.png",
+    "proof/r034_act_03_studio.png",
+    "proof/r034_act_04_lock_home.png",
+    "proof/r034_act_05_bad_code.png",
+    "proof/r034_act_06_unlocked.png",
+    "proof/r034_act_07_lock_sport.png",
+    "proof/r034_act_08_reload_locked.png",
+    "proof/r034_act_09_historical_lock.png"
+  ]
+}

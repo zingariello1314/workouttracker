@@ -34,10 +34,19 @@ export function estimateScorebookU(intensity) {
   return Math.min(1, Math.max(0, u));
 }
 
+/** Types d’activité réellement présents — jamais inventés. */
+export function resolveAtmosphereActivityKinds(intensity) {
+  const stripes = Array.isArray(intensity?.stripes) ? intensity.stripes : [];
+  const kinds = [...new Set(stripes.map((s) => s?.kind).filter(Boolean))];
+  if (!kinds.length && calendarDayHasWorkoutActivity(intensity)) kinds.push('workout');
+  return kinds;
+}
+
 /**
- * @returns {{ kind: string, style?: object, className: string, rampLevel: number, darkNumber: boolean }}
+ * @returns {{ kind: string, style?: object, className: string, rampLevel: number, darkNumber: boolean, activityKinds: string[] }}
  */
 export function resolveAtmosphereSportCell(intensity, { isToday = false, isFuture = false } = {}) {
+  const activityKinds = resolveAtmosphereActivityKinds(intensity);
   const todayRing = isToday ? '0 0 0 2px rgba(252,211,77,0.95)' : undefined;
   const level = Math.max(0, Math.min(4, intensity?.level || 0));
   const u = estimateScorebookU(intensity);
@@ -49,7 +58,8 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
       className: 'atm-cal-sport-cell is-future',
       style: { boxShadow: todayRing, opacity: 0.45 },
       rampLevel: 0,
-      darkNumber: false
+      darkNumber: false,
+      activityKinds
     };
   }
 
@@ -60,7 +70,8 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
       className: 'atm-cal-sport-cell is-rest',
       style: { boxShadow: todayRing },
       rampLevel: 0,
-      darkNumber: false
+      darkNumber: false,
+      activityKinds
     };
   }
 
@@ -90,7 +101,8 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
         boxShadow: todayRing || 'inset 0 1px 0 oklch(1 0 0 / .28)'
       },
       rampLevel: 0,
-      darkNumber: true
+      darkNumber: true,
+      activityKinds
     };
   }
 
@@ -100,7 +112,8 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
       className: 'atm-cal-sport-cell is-empty',
       style: { boxShadow: todayRing },
       rampLevel: 0,
-      darkNumber: false
+      darkNumber: false,
+      activityKinds
     };
   }
 
@@ -115,7 +128,8 @@ export function resolveAtmosphereSportCell(intensity, { isToday = false, isFutur
       color: '#000'
     },
     rampLevel,
-    darkNumber: true
+    darkNumber: true,
+    activityKinds
   };
 }
 

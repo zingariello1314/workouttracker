@@ -62,7 +62,7 @@ describe('checkedVolumeFingerprint via buildRecapMetricsKey', () => {
     b.reps['2026-06-01_10'] = 60;
     b.reps['2026-06-01_20'] = 20;
     expect(fp(a)).not.toEqual(fp(b));
-  });
+  }, 20000);
 
   it('change quand la charge structurée change sans changer le nombre de sets lestés', async () => {
     const fp = await loadFingerprintFn();

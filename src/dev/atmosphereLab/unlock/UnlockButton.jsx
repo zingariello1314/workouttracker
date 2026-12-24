@@ -8,7 +8,7 @@ import {
   completeCanonicalUnlockWithCode,
   executeAuthorizedExit
 } from './unlockCanonicalFlow.js';
-import { resolveAtmosphereUnlockMode } from './unlockModes.js';
+import { isLiveAtmosphereUnlockMode, resolveAtmosphereUnlockMode } from './unlockModes.js';
 import { peekAtmosphereReturnContext } from '../boot/atmosphereReturnContext.js';
 
 function Icon({ name }) {
@@ -59,15 +59,18 @@ export default function UnlockButton({
   onUnlocked = null,
   intent = 'unlock',
   /** R024 : false tant que les signaux critiques de chargement ne sont pas prêts (état slate désactivé historique). */
-  ready = true
+  ready = true,
+  forceMode = null,
+  stayInPlace = false
 }) {
   const appearance = useMemo(() => resolveUnlockAppearance(appearanceIn || {}), [appearanceIn]);
   const [pinOpen, setPinOpen] = useState(false);
   const [state, setState] = useState('idle');
   const [revealed, setRevealed] = useState(appearance.visibility === 'always');
   const swipeRef = useRef({ x: 0, active: false });
-  const mode = resolveAtmosphereUnlockMode();
-  const effectivePreview = previewOnly || mode === 'preview' || editMode;
+  const mode = forceMode || resolveAtmosphereUnlockMode();
+  const liveUnlock = isLiveAtmosphereUnlockMode(mode);
+  const effectivePreview = previewOnly || mode === 'preview' || editMode || (!liveUnlock && !previewOnly && mode === 'off' && !forceMode);
   const isLegacy = appearance.modelId === 'U10';
   const useLegacyPin = appearance.pinPresentation === 'legacy';
 
@@ -89,13 +92,17 @@ export default function UnlockButton({
         window.setTimeout(() => setState('idle'), appearance.animationMs || 280);
         return;
       }
+      if (stayInPlace) {
+        window.setTimeout(() => setState('idle'), appearance.animationMs || 280);
+        return;
+      }
       const delay =
         appearance.transition === 'T06' ? 0 : Math.min(900, appearance.transitionMs || 420);
       window.setTimeout(() => {
         executeAuthorizedExit('navigate-home', { reason });
       }, delay);
     },
-    [appearance, effectivePreview, onUnlocked]
+    [appearance, effectivePreview, onUnlocked, stayInPlace]
   );
 
   const beginUnlock = useCallback(

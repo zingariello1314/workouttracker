@@ -1,0 +1,49 @@
+/* R034-ACT — Atmosphere comme écran de verrouillage produit.
+ * Append only : ne pas réordonner les imports historiques.
+ */
+
+.atm-production-lock-host,
+.atm-studio-host {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.atm-production-lock-host {
+  z-index: 10000;
+}
+
+.atm-studio-host {
+  z-index: 10020;
+}
+
+.atm-lab[data-production-lock='1'] .atm-chrome,
+.atm-lab[data-production-lock='1'] .atm-footer-meta,
+.atm-lab[data-production-lock='1'] .atm-sessions-mini {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.atm-production-lock-fallback-pin {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -42%);
+  z-index: 10001;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+
+.atm-production-lock-fallback-pin .atm-unlock-pin {
+  position: relative !important;
+  inset: auto !important;
+  background: transparent !important;
+}
+
+.atm-production-lock-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #050508;
+}

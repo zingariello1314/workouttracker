@@ -55,10 +55,16 @@ const IntelligenceTab = lazy(() => import('./modules/intelligence/IntelligenceTa
 const AtmosphereTransversalEntryLazy = lazy(() =>
   import('./dev/atmosphereLab/boot/AtmosphereTransversalEntry.jsx')
 );
+const AtmosphereStudioHostLazy = lazy(() =>
+  import('./dev/atmosphereLab/boot/AtmosphereStudioHost.jsx')
+);
+const AtmosphereSceneClaimLazy = lazy(() =>
+  import('./dev/atmosphereLab/boot/AtmosphereSceneClaim.jsx')
+);
 import SidebarPremium from './components/sidebar/SidebarPremium';
 import { useGarminData } from './hooks/useGarminData';
 import { useAuth } from './context/AuthContext';
-import { AppLockProvider } from './context/AppLockContext';
+import { AppLockProvider, useAppLock } from './context/AppLockContext';
 import { AppLockGate } from './components/appLock/LockScreen';
 import AppBackground from './backgrounds/AppBackground';
 import { useAppBackground } from './backgrounds/useAppBackground';
@@ -208,6 +214,8 @@ const WorkoutTrackerContent = () => {
     saveSessionFeedback
   } = useWorkout();
   const { currentUser, isAuthenticated, loading: authLoading } = useAuth();
+  const { isLocked, lockReady } = useAppLock();
+  const appLocked = Boolean(isLocked && lockReady);
   const isAdmin = isAdminUser(currentUser);
   const [showProfileQuiz, setShowProfileQuiz] = useState(false);
   const [onboardingPromptHandled, setOnboardingPromptHandled] = useState(false);
@@ -554,7 +562,11 @@ const WorkoutTrackerContent = () => {
         }}
       />
       
-      <div className="flex flex-col min-h-screen">
+      <div
+        className="flex flex-col min-h-screen"
+        inert={appLocked ? '' : undefined}
+        aria-hidden={appLocked ? 'true' : undefined}
+      >
         {/* Header et Navigation - Masqués sur home, auth, dashboard et pricing */}
         {activeTab !== 'home' && activeTab !== 'auth' && activeTab !== 'dashboard' && activeTab !== 'pricing' && <Header />}
         {activeTab !== 'home' && activeTab !== 'auth' && activeTab !== 'dashboard' && activeTab !== 'pricing' && <Navigation />}
@@ -718,6 +730,13 @@ const WorkoutTrackerContent = () => {
         {activeTab !== 'pricing' && !(activeTab === 'auth' && !isAuthenticated) ? (
           <React.Suspense fallback={null}>
             <AtmosphereTransversalEntryLazy />
+          </React.Suspense>
+        ) : null}
+
+        {isAuthenticated ? (
+          <React.Suspense fallback={null}>
+            <AtmosphereSceneClaimLazy />
+            <AtmosphereStudioHostLazy />
           </React.Suspense>
         ) : null}
 
